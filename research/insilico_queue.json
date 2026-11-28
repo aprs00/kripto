@@ -8780,6 +8780,33 @@
    "verdict": "OPEN",
    "reason": "price-based migration detection is unreliable (true merger AGIX/OCEAN found, 4 spurious, known migrations missed); mechanism directionally consistent, ledger unchanged",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSB",
+   "prio": 2.3,
+   "group": "T",
+   "title": "DSQ as a book (sizing written before running): 10 % of equity per uncrowded event, gross cap 40 %, daily mark-to-market; SR / drawdown / years, capacity, correlation with main_bn",
+   "src": "DSQ, DSH",
+   "status": "wip",
+   "due": "2026-11-28T23:30",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "event book from the 92 uncrowded events (explore+confirm, seen: descriptive): short 10 % of equity at A+1h, cover S-24h, max 4 concurrent (40 % gross, later events skipped), hourly prices -> daily P&L incl funding and costs; SR, ann return, max DD, worst day, by year; $200 version with $5 min order",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "capacity: position notional vs the coin's hourly $vol at entry and exit (participation at $1k / $10k / $100k equity); share of events where 10 % of a $10k book > 5 % of the entry hour's volume",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "daily correlation with the main_bn configs (blend_nested@bn mix + flow) on common days; marginal SR of a 10-20 % sleeve; written note for the research session",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
