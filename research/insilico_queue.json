@@ -8584,7 +8584,10 @@
     {
      "id": "a",
      "what": "event study, bnall 1h (klines_1h_all + funding_all): every delisted perp, return from T-3d 09:00 to settlement (T 09:00), funding received, by trailing-3d funding bucket (dose), volume; explore = settlements <= 2024 + 2025H1, confirm = 2025H2-2026 (ONE look, frozen rule)",
-     "status": "planned"
+     "status": "done",
+     "result": "explore (S <= 2025-06, 52 coins w/ >= 200 d hourly): long T-3d -> settlement all: mean +4.1 / median -2.1 % (placebo -0.4/-0.4); crowded-short bucket (pre-3d funding < -50 bp/d) n 12: mean +22 % but median -1.9 %, hit .33, ALPACA = 155 % of the sum, VIDT -71 %; uncrowded -10..5 n 26 mean -7 %. Rule (mean AND median > +10 %) fails: the squeeze is a lottery, not a rule",
+     "date": "2026-11-28",
+     "evidence": "dsq_ab"
     },
     {
      "id": "b",
@@ -8595,6 +8598,12 @@
      "id": "c",
      "what": "if a/b explore passes (beats a matched non-delisting baseline of same-vol small caps, positive after costs, dose): prereg a frozen rule + a live forward ledger from exchangeInfo deliveryDate (scripts, no book); else diagnose",
      "status": "planned"
+    },
+    {
+     "id": "b2",
+     "what": "honest short: enter 1 h after the detected announcement (first hour in the final 10 d with hourly $vol > 5x its trailing 30-d median), exit T-1d; same buckets, same-coin placebo with the same detector on earlier windows; explore only",
+     "status": "planned",
+     "added": "2026-11-28"
     }
    ]
   }
