@@ -1990,3 +1990,4 @@ Binance perp listings bring a new, larger leveraged venue to a coin that already
 Change my mind: any window's HL return beats the same-coin placebo by > 2x HL round-trip cost (~20-50 bp) with the same sign in both explore halves -> worth a prereg; else no.
 BLH a/c (is3_blh.py, blh_a/confirm.json): explore n 9 (-24..0 h median +4.4 %), prereg, confirm n 4 fails (median +0.6 %). b skipped (4 events / 16 months). CLOSED OPEN: too few.
 DSQ ledger clause power (bootstrap, 92 seen events, sd 30 %): n 20 power .76, false pass .067 at a +1 % median null; n 30 .87 / .063. Judged once at 20.
+DSV a/b/c (is3_dsv.py, dsv_abc.json): HL own delistings uncrowded n 13 median +14.6 %, clustered t 5.9 (HL-only n 11 t 4.5), placebo -0.7 %. CLOSED OPEN: independent replication of DSQ's mechanism.

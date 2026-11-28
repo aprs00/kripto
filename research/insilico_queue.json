@@ -8864,26 +8864,38 @@
    "group": "T",
    "title": "DSQ on Hyperliquid's OWN delistings (independent events, second venue): HL daily candles of the 56 isDelisted coins, frozen detector adapted to daily bars",
    "src": "DSQ, DSH",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:40",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "HL 1d: S = last day with volume; A = first day in [S-10, S-1] with $vol > 5x the median of the 30 d before S-10; short at A's close, cover at S-1's close, HL funding, 2 x (4.5 bp + slippage); by HL funding at entry (uncrowded = 3-d mean in [-10, 5) bp/day); all dates (unseen venue, independent events); same-coin placebo",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 1d, 56 isDelisted coins, 22 events with a detected spike: all mean +5.5 / median +6.0 %; uncrowded n 13 mean +12.9 / median +14.6 %, hit .85, t 4.91, 9 settle days clustered t 5.90; same-coin placebo uncrowded +1.1 / -0.7 %. Years 2024 +16, 2025 +15, 2026 +7 %",
+     "date": "2026-11-28",
+     "evidence": "dsv_abc"
     },
     {
      "id": "b",
      "what": "split: coins also delisted on Binance within +-30 d (shared events with DSQ) vs HL-only delistings",
-     "status": "planned"
+     "status": "done",
+     "result": "HL-only delistings (not on Binance within +-30 d) n 15 mean +8.0 / median +8.6 %, t 2.77; uncrowded n 11 mean +12.1 / median +14.6 %, 7 settle days clustered t 4.46 (2026 +2.6 %, n 3); shared-with-BN n 7 ~0 (BADGER/OM/OMNI crowded: OM -47 % on -204 bp/d funding = the squeeze risk the funding filter is for)",
+     "date": "2026-11-28",
+     "evidence": "dsv_abc"
     },
     {
      "id": "c",
      "what": "verdict as a replication: same sign and > placebo on HL-only events -> evidence for the mechanism (selling into a delisting), recorded next to the ledger clause; no book",
-     "status": "planned"
+     "status": "done",
+     "result": "replication on an independent venue + independent events: same sign, size (+12-15 % median) and funding condition as DSQ; mechanism (selling into a delisting when shorts are not crowded) gets real support. Not live-actionable on HL (announcements not in /info before isDelisted); recorded next to the DSQ ledger clause, no book",
+     "date": "2026-11-28",
+     "evidence": "dsv_abc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "DSQ replicates on HL's own delistings (uncrowded n 13 median +14.6 %, clustered t 5.9; HL-only n 11 t 4.5); mechanism supported; HL itself not actionable from public data; Binance ledger decides the book",
+   "closed": "2026-11-28"
   }
  ]
 }
