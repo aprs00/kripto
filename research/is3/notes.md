@@ -1979,3 +1979,4 @@ DSQ timing check: 92 uncrowded events, drift in the first 24 h after A median -2
 If announced coins drift -18 % median in a week when shorts are not crowded, any long the books hold there is a known loss and any short a gain; the books are slightly net long
  dying coins (DLX). A guard removes known losses but also ALPACA-type wins (crowded) -> apply only to uncrowded. Both samples are seen: this is a description of what the guard
  would have done, not evidence for adopting it; adoption only via the ledger + a research session. Change my mind: guard changes SR by < .02 on every config -> nothing to do.
+DSF a/b/c (is3_dsf.py, dsf_ab.json): books hold ~nothing in announced coins; guard's SR gain (flow +.12, blend +.04) = LUNA 2022 only. CLOSED OPEN: no filter.

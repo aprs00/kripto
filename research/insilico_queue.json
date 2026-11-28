@@ -8710,26 +8710,38 @@
    "group": "T",
    "title": "DSQ as a filter for the books that already work: main configs' P&L inside post-announcement windows (A..S), by funding crowding; what a 'flat in announced uncrowded coins' guard changes",
    "src": "DSQ, DLX, owner 11-12 (use the signal as a filter for a book that already works)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:30",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "bnall 1d main configs (carry_trend, blend_nested@bn mix, flow lb3 cap .05): long / short P&L in post-announcement windows (day after A .. S) for the DSQ events (explore+confirm, both seen -> descriptive only), crowded vs uncrowded",
-     "status": "planned"
+     "status": "done",
+     "result": "uncrowded DSQ windows (92 events): books hold almost nothing there (top-N volume universes drop dying coins): carry_trend +0.7 % (2024 shorts) only; blend_nested longs 2022 -7.8 %, flow longs 2022 -14.2 % = LUNA's collapse (detector fired on the crash); otherwise < 1 %/yr; crowded events not stored (skipped)",
+     "date": "2026-11-28",
+     "evidence": "dsf_ab"
     },
     {
      "id": "b",
      "what": "guard: zero the target in announced uncrowded coins from the day after A (crowded ones untouched); SR, ann return, worst day, 2025/2026, vs unchanged; and the 'all announced coins' variant (removes ALPACA's win)",
-     "status": "planned"
+     "status": "done",
+     "result": "guard (target 0 in uncrowded windows): SR carry_trend 1.306 -> 1.301, blend_nested 1.595 -> 1.632, flow 1.358 -> 1.475; 2025/26 unchanged (+.00/.03); the whole gain is LUNA 2022 (a collapse, not a scheduled delisting)",
+     "date": "2026-11-28",
+     "evidence": "dsf_ab"
     },
     {
      "id": "c",
      "what": "written decision: a risk rule for the live books via a research session (pre-registered, forward-ledger evidence first) or nothing; backlog line with numbers",
-     "status": "planned"
+     "status": "done",
+     "result": "decision: no live guard. The books' universes already avoid announced coins; the only gain is one 2022 collapse, which a deliveryDate guard would not have caught (LUNA was delisted after the crash). DSQ stays a standalone event (ledger), not a filter. Backlog DSQ line notes it",
+     "date": "2026-11-28",
+     "evidence": "dsf_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "as a filter it does nothing: the main books' volume-ranked universes already hold almost none of the announced coins; the SR gain is LUNA 2022 alone",
+   "closed": "2026-11-28"
   }
  ]
 }
