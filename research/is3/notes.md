@@ -2003,3 +2003,4 @@ DSC a/b/c (is3_dsc.py, dsc_a.json): 9/145 tails; funding, run-up flat; spike top
 delist_ledger end-to-end (11-28 23:40, temp ledger, 2 public requests): VELODROMEUSDT (settled 2026-10-28) scored from fapi klines/funding after settlement: entry 10-21 10:00, exit 10-27 09:00, ret -19.8 %, funding bucket 8.6 bp/d -> not traded. Tool works on dead symbols.
 DSS a/b/c (is3_dss.py, dss_ab.json): stop x1.5 BN uncrowded mean 17.4 -> 14.9, P(tail) .038 -> .086 (6/8 stop-outs retraced); HL 0 triggers. CLOSED DEAD (as a squeeze control): sizing only.
 DSO a/b/c (is3_dso.py, is3_dsc.py dso_b, dso_b.json): OI top tercile 5/9 tails (bar 6/9 missed), OI-falling tercile 0/48 tails. CLOSED OPEN: observation for the ledger look, not a clause.
+DSE a/b/c (is3_dse.py, dse_ab.json): max 8 open, 4-cap binds 3 %, $100 = .016 % of entry-hour vol; engine design in backlog DSQ. CLOSED OPEN.
