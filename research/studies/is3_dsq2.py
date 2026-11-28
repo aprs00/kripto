@@ -2,10 +2,11 @@
 before S-240h. Short from close of A+1h to S-24h (pays entry + exit cost, receives funding if positive); buckets by trailing-3d funding at entry.
 Placebo: the same detector on the same coin's earlier windows (S' = S - 30..180 d, 6 tries). EXPLORE (S <= 2025-06-30) only. NOT registered.
 PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_dsq2 -> research/is3/dsq_b2.json"""
-import json, glob, os
+import json, glob, os, sys
 import numpy as np, pandas as pd
 CUT = pd.Timestamp("2025-06-30 23:59", tz="UTC")   # copied from is3_dsq (importing it re-runs that script)
 H = pd.Timedelta(hours=1)
+CONFIRM = "--confirm" in sys.argv   # DSQ_post_announcement_short prereg: settlements after CUT, ONE look
 BUCKETS = [(-np.inf, -50, "<-50"), (-50, -10, "-50..-10"), (-10, 5, "-10..5"), (5, np.inf, ">5")]
 FEE = 5e-4
 
@@ -47,16 +48,22 @@ def trade(px, qv, fr, A, S):
     return {"pnl": -ret + f - 2 * c, "ret": ret, "pre_bp": pre, "hold_h": (b - a) / H, "lead_h": (S - A) / H, "cost": c}
 
 
+# a settlement = a perp Binance no longer lists as TRADING (exchangeInfo cache). The 1h archive alone ends at the last downloaded month for live coins
+# (first confirm run, 11-28 23:2x: 451 of 466 'events' were live coins at 2026-11-01 00:00) -> required for both samples.
+_info = json.load(open("data/bn/live_exchange_info.json"))
+TRADING = {x["symbol"] for x in _info["symbols"] if x.get("status") == "TRADING"}
 rows, plc, nodet = [], [], 0
 rng = np.random.default_rng(13)
 for fp in sorted(glob.glob("data/bn/klines_1h_all/*.parquet")):
     sym = os.path.basename(fp)[:-8]
+    if sym in TRADING:
+        continue
     d = pd.read_parquet(fp, columns=["t", "c", "qv"]); d.index = pd.to_datetime(d.t, unit="ms", utc=True) + H
     live = d[d.qv > 0]
     if len(live) < 24 * 200:
         continue
     S = live.index[-1]
-    if S > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=5) or S > CUT:
+    if S > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=5) or ((S > CUT) != CONFIRM):
         continue
     ff = f"data/bn/funding_all/{sym}.parquet"
     if not os.path.exists(ff):
@@ -96,4 +103,4 @@ out["uncrowded"] = {"n": len(u), "settle_days": int(len(cl)), "t_day_clustered":
                     "placebo_same_bucket": {"n": int((pl.bucket == "-10..5").sum()), "mean%": round(pl[pl.bucket == "-10..5"].pnl.mean() * 100, 2), "median%": round(pl[pl.bucket == "-10..5"].pnl.median() * 100, 2)},
                     "events": u[["sym", "S", "pnl", "lead_h"]].round(3).to_dict("records")}
 print(json.dumps({k: v for k, v in out.items() if k != "uncrowded"}, indent=1, default=str)); print(json.dumps({k: v for k, v in out["uncrowded"].items() if k != "events"}, indent=1))
-json.dump(out, open("research/is3/dsq_b2.json", "w"), indent=1, default=str)
+json.dump(out, open(f"research/is3/{'dsq_confirm' if CONFIRM else 'dsq_b2'}.json", "w"), indent=1, default=str)

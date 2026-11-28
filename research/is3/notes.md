@@ -1951,3 +1951,7 @@ No chat records (from DLX). Binance announces a perp delisting days ahead and se
  Look-ahead risk: the settlement date is known only from the announcement; T-3 d entry assumes the announcement came >= 3 d before (Binance usually ~5-7 d); confirm in exchangeInfo
  live. Change my mind: long when trailing-3d funding < -50 bp/d: mean AND median T-3 -> T return > +10 % on explore with >= 10 events and positive in 2 of 3 explore years;
  else the ALPACA type is a lottery, not a rule. Short side: median T-7 -> T-3 < -5 % after costs and placebo (same coins' random earlier windows) does not do the same.
+DSQ a/b/b2/c (is3_dsq.py, is3_dsq2.py; dsq_ab/b2/confirm.json): long into settlement = lottery (median -1.9 %, ALPACA 155 % of sum). T-7 short = look-ahead (pre-announcement).
+ Honest post-announcement short (detector: first hour > 5x median $vol in [S-240h, S-24h]; enter A+1h, cover S-24h; funding [-10,5) bp/d): explore n 38 median +14 %, t 3.25;
+ prereg DSQ_post_announcement_short; CONFIRM n 54 mean +17.4 / median +20.0 %, t 3.05, both halves +; placebo median 2.31 % > written 2 % -> fails ONE clause, not CONFIRMED.
+ First confirm run had a sample bug (live coins at the 1h archive end), fixed by the prereg's own 'settlement' definition (non-TRADING), disclosed. Next: form d forward ledger.

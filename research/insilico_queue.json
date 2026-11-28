@@ -8600,7 +8600,10 @@
     {
      "id": "c",
      "what": "if a/b explore passes (beats a matched non-delisting baseline of same-vol small caps, positive after costs, dose): prereg a frozen rule + a live forward ledger from exchangeInfo deliveryDate (scripts, no book); else diagnose",
-     "status": "planned"
+     "status": "done",
+     "result": "CONFIRM (settlements 2025-07..2026-11, ONE look on the corrected sample; a first run counted 451 live coins whose 1h archive ends 2026-11-01 = sample bug, disclosed, file dsq_confirm_buggy_sample.json; its 15 genuine 2025H2 events were seen): uncrowded n 54 mean +17.4 / median +20.0 %, hit .79, 29 settle days clustered t 3.05, top-3 21 %, 2025H2 +16.7 / 2026 +17.7; same-bucket placebo median +2.31 % > the written 2 % -> FAILS one clause (by the letter, not CONFIRMED); excess over placebo ~+15-18 %. Real test = live forward ledger (announcement timing unknown in history)",
+     "date": "2026-11-28",
+     "evidence": "dsq_confirm"
     },
     {
      "id": "b2",
@@ -8610,6 +8613,12 @@
      "result": "post-announcement short (A+1h -> S-24h; A detected 196 h median before S): all n 48 mean +8.0 / median +11.7 % (t .94: ALPACA -340 %); uncrowded funding [-10,5) n 38 mean +19.1 / median +14.2 %, hit .66, 31 settle days, clustered t 3.25, top-3 32 %; same-detector placebo median +1.2 %; years 2022 +34.5, 2024 +2.2 (n 15; migrations AGIX/OCEAN, GAL, MATIC), 2025H1 +28.2. Passes; prereg DSQ_post_announcement_short",
      "date": "2026-11-28",
      "evidence": "dsq_b2"
+    },
+    {
+     "id": "d",
+     "what": "live forward ledger: scripts/delist_ledger.py reads the cached exchangeInfo (no new requests) each trader run, records TRADING perps whose deliveryDate is set (first-seen time = announcement proxy), and scores the frozen rule (short at first-seen+1h, cover S-24h, funding bucket) with fapi klines for that symbol; retro prints it",
+     "status": "planned",
+     "added": "2026-11-28"
     }
    ]
   }

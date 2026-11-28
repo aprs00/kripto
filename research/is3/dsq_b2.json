@@ -1,6 +1,6 @@
 {
  "n_events": 48,
- "no_detection": 3,
+ "no_detection": 2,
  "lead_h_median": 196.5,
  "lead_h_p10_p90": [
   149.4,
@@ -15,9 +15,9 @@
   "cost_median_bp": 10.8
  },
  "placebo": {
-  "n": 246,
-  "mean%": 0.36,
-  "median%": -0.3
+  "n": 237,
+  "mean%": -1.44,
+  "median%": 1.67
  },
  "by_year": {
   "2021": {
@@ -182,9 +182,9 @@
   "funding_mean%": -3.19,
   "ret_median%": -15.5,
   "placebo_same_bucket": {
-   "n": 174,
-   "mean%": 1.62,
-   "median%": 1.19
+   "n": 154,
+   "mean%": -1.12,
+   "median%": 1.52
   },
   "events": [
    {
