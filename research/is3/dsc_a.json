@@ -1,0 +1,267 @@
+{
+ "n": 145,
+ "n_tail": 9,
+ "tails": [
+  {
+   "sym": "ALPACAUSDT",
+   "S": "2025-04-30",
+   "pnl": -3.401,
+   "pre_bp": -110.013,
+   "run_up": 0.017,
+   "fund_slope": -63.646,
+   "spike": 23.375,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "FRONTUSDT",
+   "S": "2024-08-23",
+   "pnl": -0.468,
+   "pre_bp": 1.3,
+   "run_up": -0.053,
+   "fund_slope": 0.183,
+   "spike": 9.468,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "XEMUSDT",
+   "S": "2024-12-09",
+   "pnl": -0.374,
+   "pre_bp": -61.452,
+   "run_up": 0.176,
+   "fund_slope": -42.948,
+   "spike": 8.446,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "BSWUSDT",
+   "S": "2025-09-15",
+   "pnl": -0.493,
+   "pre_bp": 15.733,
+   "run_up": 0.028,
+   "fund_slope": 2.86,
+   "spike": 35.03,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "DAMUSDT",
+   "S": "2026-04-29",
+   "pnl": -0.744,
+   "pre_bp": 21.337,
+   "run_up": -0.322,
+   "fund_slope": 2.469,
+   "spike": 53.802,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "HFTUSDT",
+   "S": "2026-08-07",
+   "pnl": -1.203,
+   "pre_bp": 3.0,
+   "run_up": -0.106,
+   "fund_slope": 0.0,
+   "spike": 20.997,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "OMUSDT",
+   "S": "2026-02-23",
+   "pnl": -0.546,
+   "pre_bp": -74.223,
+   "run_up": 0.195,
+   "fund_slope": -35.062,
+   "spike": 165.268,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "ZKJUSDT",
+   "S": "2026-04-29",
+   "pnl": -0.504,
+   "pre_bp": 3.0,
+   "run_up": -0.06,
+   "fund_slope": 0.0,
+   "spike": 12.254,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  },
+  {
+   "sym": "MEMEFIUSDT",
+   "S": "2025-08-11",
+   "pnl": -1.311,
+   "pre_bp": 3.0,
+   "run_up": 0.013,
+   "fund_slope": -0.058,
+   "spike": 5.142,
+   "oi_chg_24h": NaN,
+   "acct_ls_chg_24h": NaN
+  }
+ ],
+ "features": {
+  "pre_bp": {
+   "n": 145,
+   "tails_with_feature": 9,
+   "terciles": {
+    "low": {
+     "n": 49,
+     "edge": [
+      -300.326,
+      2.506
+     ],
+     "mean%": 10.0,
+     "median%": 17.0,
+     "p_tail": 0.082,
+     "tails": 4
+    },
+    "mid": {
+     "n": 53,
+     "edge": [
+      2.519,
+      3.0
+     ],
+     "mean%": 13.6,
+     "median%": 14.7,
+     "p_tail": 0.057,
+     "tails": 3
+    },
+    "high": {
+     "n": 43,
+     "edge": [
+      3.007,
+      41.395
+     ],
+     "mean%": 18.4,
+     "median%": 19.6,
+     "p_tail": 0.047,
+     "tails": 2
+    }
+   },
+   "spearman_pnl": 0.044
+  },
+  "run_up": {
+   "n": 145,
+   "tails_with_feature": 9,
+   "terciles": {
+    "low": {
+     "n": 49,
+     "edge": [
+      -0.441,
+      -0.05
+     ],
+     "mean%": 8.3,
+     "median%": 11.9,
+     "p_tail": 0.082,
+     "tails": 4
+    },
+    "mid": {
+     "n": 48,
+     "edge": [
+      -0.05,
+      0.018
+     ],
+     "mean%": 11.3,
+     "median%": 18.6,
+     "p_tail": 0.042,
+     "tails": 2
+    },
+    "high": {
+     "n": 48,
+     "edge": [
+      0.019,
+      0.377
+     ],
+     "mean%": 22.0,
+     "median%": 18.6,
+     "p_tail": 0.062,
+     "tails": 3
+    }
+   },
+   "spearman_pnl": 0.113
+  },
+  "fund_slope": {
+   "n": 145,
+   "tails_with_feature": 9,
+   "terciles": {
+    "low": {
+     "n": 49,
+     "edge": [
+      -123.193,
+      -0.206
+     ],
+     "mean%": 11.9,
+     "median%": 16.8,
+     "p_tail": 0.061,
+     "tails": 3
+    },
+    "mid": {
+     "n": 48,
+     "edge": [
+      -0.198,
+      0.23
+     ],
+     "mean%": 9.2,
+     "median%": 11.4,
+     "p_tail": 0.083,
+     "tails": 4
+    },
+    "high": {
+     "n": 48,
+     "edge": [
+      0.237,
+      150.197
+     ],
+     "mean%": 20.4,
+     "median%": 20.0,
+     "p_tail": 0.042,
+     "tails": 2
+    }
+   },
+   "spearman_pnl": 0.121
+  },
+  "spike": {
+   "n": 145,
+   "tails_with_feature": 9,
+   "terciles": {
+    "low": {
+     "n": 49,
+     "edge": [
+      5.006,
+      6.303
+     ],
+     "mean%": 25.0,
+     "median%": 21.6,
+     "p_tail": 0.02,
+     "tails": 1
+    },
+    "mid": {
+     "n": 48,
+     "edge": [
+      6.354,
+      10.887
+     ],
+     "mean%": 14.5,
+     "median%": 11.6,
+     "p_tail": 0.042,
+     "tails": 2
+    },
+    "high": {
+     "n": 48,
+     "edge": [
+      11.206,
+      431.92
+     ],
+     "mean%": 1.7,
+     "median%": 10.7,
+     "p_tail": 0.125,
+     "tails": 6
+    }
+   },
+   "spearman_pnl": -0.248
+  }
+ }
+}

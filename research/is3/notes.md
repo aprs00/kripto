@@ -1999,3 +1999,4 @@ A delisting squeeze needs shorts who cannot leave and a float that vanishes: OI 
  volume decays. So candidates: OI change A-24h..A (+ = shorts arriving), price change S-240h..A, funding slope. Unstated: Binance's last-hours liquidity, the settlement price
  being the last trade (ALPACA). Change my mind: a feature whose top tercile holds >= 2/3 of the < -30 % losses on Binance AND does the same on HL's delistings -> a guard;
  else the tail is unpredictable at entry and only sizing helps.
+DSC a/b/c (is3_dsc.py, dsc_a.json): 9/145 tails; funding, run-up flat; spike top tercile 6/9 tails on BN but reversed on HL (1 tail). CLOSED OPEN: tail unpredictable at entry; size small.

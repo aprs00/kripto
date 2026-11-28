@@ -1189,6 +1189,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
   both halves +; placebo median 2.31 % > the written 2 % → not CONFIRMED. History cannot time the announcement: scripts/delist_ledger.py (live deliveryDate) decides at ≥ 20 traded.
 - DSV (is3_dsv.py): HL's OWN delistings (independent events), uncrowded n 13 median +14.6 %, hit .85, settle-day clustered t 5.9; HL-only n 11 t 4.5; placebo −0.7 %. Mechanism supported; HL not actionable (no announcement data).
 - DSY (is3_dsq2.py --young, unseen coins listed < 200 d): uncrowded n 13 median +21 % vs placebo +4 %, but MEMEFI −131 % → clustered t .72: direction holds, tail fatter.
+- DSC (is3_dsc.py): the squeeze tail (9/145 < −30 %) is not predictable at entry (funding, run-up flat; spike size helps on BN, reverses on HL): only sizing protects.
 - DSB (is3_dsb.py, descriptive): as a book (10 %/event, ≤ 4 open) SR 1.83, +33 %/yr, max DD −15 %, 2024 +3 %, corr with main_bn ≈ 0, capacity ~$10–30k.
 - DSF (is3_dsf.py): as a filter on the main books nothing (they hold almost none of the announced coins; the SR gain is LUNA 2022 alone).
 - DSH (is3_dsh.py): frozen rule on unseen HL prices, uncrowded n 7 median +14.5 %, t 1.79; HL moves 1:1 with BN over the hold (coin-level drift).

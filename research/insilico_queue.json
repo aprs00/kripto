@@ -8942,26 +8942,38 @@
    "group": "T",
    "title": "DSQ squeeze tail: what separates the delisting squeezes that hurt the short (MEMEFI -131 %, ALPACA, VIDT, OM) from the normal bleed; state -> distribution at entry",
    "src": "DSQ, DSY, DSV",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:40",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "all Binance DSQ events (explore+confirm+young, every funding bucket, seen: descriptive): features at entry = price change S-240h..A, funding trend (3-d vs 7-d), volume decay after A, OI change (metrics_full, 5-min, from 2024-11) and all_acct_ls; dose curves of short P&L and of P(pnl < -30 %) per feature",
-     "status": "planned"
+     "status": "done",
+     "result": "145 Binance DSQ events (all buckets, seen), 9 tails < -30 % (ALPACA -340, MEMEFI -131, HFT -120, DAM -74, OM -55, ZKJ -50, BSW -49, FRONT -47, XEM -37). OI / account L/S unavailable (metrics_full has no delisted symbols). Terciles: funding level/slope and run-up flat (rho .04-.12); spike size (A-hour vol / 30-d median) top tercile (> 11x) holds 6/9 tails, P(tail) .125 vs .02, median +10.7 vs +21.6 %, rho -.25 (chosen from 4 features)",
+     "date": "2026-11-28",
+     "evidence": "dsc_a"
     },
     {
      "id": "b",
      "what": "one written candidate guard from (a) (a single threshold, mechanism stated before choosing) applied to the HL delistings (DSV, independent) as the only check; no tuning",
-     "status": "planned"
+     "status": "done",
+     "result": "HL delistings (DSV, independent): only 1 tail (OM, crowded, already excluded by the funding rule); top spike tercile median +12.0 % vs rest +3.5 % = reversed. The spike guard does not replicate",
+     "date": "2026-11-28",
+     "evidence": "dsc_a"
     },
     {
      "id": "c",
      "what": "if b holds on HL: add the guard as a SECOND reported clause in delist_ledger (the frozen rule stays primary); else record the tail as unpredictable and keep size small (DSB 10 %)",
-     "status": "planned"
+     "status": "done",
+     "result": "no second ledger clause: the squeeze tail is not predictable at entry with run-up, funding level/slope or spike size (Binance-only spike pattern reversed on HL); protection = sizing (DSB 10 %/event, max 4 open). OI for delisted coins would need metrics for dead symbols (not in our backfill): noted, not built",
+     "date": "2026-11-28",
+     "evidence": "dsc_a"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "squeeze tail (9/145 events < -30 %) not predictable at entry: funding/run-up flat, spike-size pattern on Binance reverses on HL; sizing is the only protection",
+   "closed": "2026-11-28"
   }
  ]
 }

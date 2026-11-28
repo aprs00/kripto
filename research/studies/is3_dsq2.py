@@ -107,4 +107,5 @@ out["uncrowded"] = {"n": len(u), "settle_days": int(len(cl)), "t_day_clustered":
                     "placebo_same_bucket": {"n": int((pl.bucket == "-10..5").sum()), "mean%": round(pl[pl.bucket == "-10..5"].pnl.mean() * 100, 2), "median%": round(pl[pl.bucket == "-10..5"].pnl.median() * 100, 2)},
                     "events": u[["sym", "S", "pnl", "lead_h"]].round(3).to_dict("records")}
 print(json.dumps({k: v for k, v in out.items() if k != "uncrowded"}, indent=1, default=str)); print(json.dumps({k: v for k, v in out["uncrowded"].items() if k != "events"}, indent=1))
+out["events_all"] = ev.round(5).to_dict("records")   # DSC 11-28: every event (all buckets), same frozen rule
 json.dump(out, open(f"research/is3/{'dsy_a' if YOUNG else ('dsq_confirm' if CONFIRM else 'dsq_b2')}.json", "w"), indent=1, default=str)
