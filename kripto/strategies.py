@@ -421,20 +421,31 @@ def partial_path(w: pd.DataFrame, lam: float, bpd: int = 1) -> pd.DataFrame:
 SLOW_LEGS = ("tsmom", "lowvol")   # PRB2: the HL main book's slow legs (PRL 2026-11-28); listing_short trades in full
 
 
+def breadth_scale(w, breadth_n=None):
+    """BRD (insilico 2026-11-28, pre-registered before any return was computed): a leg holding fewer than `breadth_n`
+    names gets only names/breadth_n of its budget (diversification rule: a leg of 1 name is single-event risk, not a
+    diversified sleeve). None = unchanged. `names` = non-zero weights in the row."""
+    if breadth_n is None:
+        return w
+    names = (w.abs() > 1e-12).sum(axis=1)
+    return w.mul(np.minimum(1.0, names / float(breadth_n)), axis=0)
+
+
 @register
 def blend(panel, target_vol=0.25, every_days=1, unit_vol=0.20, max_gross=3.0, components=None, phase=None,
-          slow_lam=None, slow_legs=SLOW_LEGS):
+          slow_lam=None, slow_legs=SLOW_LEGS, breadth_n=None):
     """Equal-risk blend of the candidate strategies (T4). Each component's (held) target weights are
     rescaled from its own vol target to unit_vol, summed with equal weight 1/n, and the sum is
     vol-targeted to target_vol on a daily grid. One pre-registered rule; no weight search.
-    slow_lam (PRB2): components named in slow_legs move only slow_lam of the way to their target each bar."""
+    slow_lam (PRB2): components named in slow_legs move only slow_lam of the way to their target each bar.
+    breadth_n (BRD): each leg x min(1, names/breadth_n) before the sum; None = unchanged."""
     comps = components or BLEND_COMPONENTS
     bpd = bars_per_day(panel["close"].index)
     tot = 0.0
     for name, p in comps.items():
         tv = p.get("target_vol", inspect.signature(REGISTRY[name]).parameters["target_vol"].default)
         wi = _ffill_targets(REGISTRY[name](panel, **p)) * (unit_vol / tv)
-        wi = wi.reindex(columns=panel["close"].columns, fill_value=0.0)
+        wi = breadth_scale(wi.reindex(columns=panel["close"].columns, fill_value=0.0), breadth_n)
         if slow_lam is not None and name in slow_legs:
             wi = partial_path(wi, slow_lam, bpd)
         tot = tot + wi
@@ -634,7 +645,7 @@ def nested_selection(panel, top=3, refit_days=60, min_days=240, unit_vol=0.20, p
 
 @register
 def blend_nested(panel, top=3, refit_days=60, min_days=240, target_vol=0.25, unit_vol=0.20, max_gross=3.0,
-                 every_days=1, pool=NESTED_POOL, phase=None, slow_lam=None, slow_legs=SLOW_LEGS, select="h4"):
+                 every_days=1, pool=NESTED_POOL, phase=None, slow_lam=None, slow_legs=SLOW_LEGS, select="h4", breadth_n=None):
     """Blend whose components are chosen out-of-sample (H4, pre-registered 2026-11-10). Every `refit_days` days (grid
     anchored at the epoch) rank every pool strategy by its expanding net Sharpe on all data up to that bar (needs
     >= min_days of invested history) and hold the equal-risk blend (same rescaling as `blend`) of the `top` best with
@@ -644,7 +655,7 @@ def blend_nested(panel, top=3, refit_days=60, min_days=240, target_vol=0.25, uni
     comps, sel, _ = nested_selection(panel, top, refit_days, min_days, unit_vol, pool, select)
     tot = pd.DataFrame(0.0, c.index, c.columns)
     for name, w in comps.items():
-        wn = w.mul(sel[name], axis=0)
+        wn = breadth_scale(w, breadth_n).mul(sel[name], axis=0)
         if slow_lam is not None and name in slow_legs:   # PRB2: the slow legs enter, follow and leave gradually
             wn = partial_path(wn, slow_lam, bars_per_day(c.index))
         tot = tot + wn

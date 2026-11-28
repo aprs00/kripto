@@ -319,3 +319,22 @@ def test_combo_choice_prefers_a_diversifying_leg_over_a_duplicate():
     best = _combo_choice(cur, {n: 0 for n in rets}, rets, T - 1, 2, 240, ann)
     assert sorted(best) == ["A", "C"] or sorted(best) == ["B", "C"]
     assert _combo_choice(cur, {n: 0 for n in rets}, rets, T - 1, 2, T + 1, ann) == []   # too short a window: nothing
+
+
+def test_breadth_scale_known_answer_and_blend_default_unchanged():
+    """BRD form a: a leg with 1 name gets 1/5 of its budget, 5+ names full; None = byte-identical blend weights."""
+    from kripto import strategies as st
+    idx = pd.date_range("2024-01-01", periods=3, freq="1D", tz="UTC")
+    w = pd.DataFrame([[0.5, 0, 0, 0, 0, 0], [0.1, -0.1, 0.1, 0, 0, 0], [0.1] * 6], idx, list("ABCDEF"))
+    out = st.breadth_scale(w, 5)
+    assert np.isclose(out.iloc[0, 0], 0.1)                       # 1 name -> x 1/5
+    assert np.allclose(out.iloc[1], w.iloc[1] * 3 / 5)           # 3 names -> x 3/5
+    assert np.allclose(out.iloc[2], w.iloc[2])                   # 6 names -> unchanged
+    assert st.breadth_scale(w, None) is w
+    p = _listing_panel()
+    comps = {"listing_short": {"skip_days": 1, "hold_days": 30, "min_dv": 0}}
+    a = st.blend(p, components=comps, target_vol=0.2, unit_vol=0.2)
+    b = st.blend(p, components=comps, target_vol=0.2, unit_vol=0.2, breadth_n=None)
+    pd.testing.assert_frame_equal(a, b)
+    c = st.blend(p, components=comps, target_vol=0.2, unit_vol=0.2, breadth_n=5)
+    assert c.shape == a.shape

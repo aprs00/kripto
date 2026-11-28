@@ -1901,3 +1901,8 @@ Source: FCY (blend R2 on carry_trend .79/.87 in 2025/26), findings (carry_trend 
 Change my mind: funding P&L per unit gross falling every year since 2023 AND HAC slope t < -2 -> decay; else lull/regime.
 CTD a/b/c (is3_ctd.py, ctd_abc.json): carry_trend source shift: price +93 % (2021) -> -6.9 % (2026), funding +2 % -> +29 % (20 bp/d per unit gross; 8 squeezed coins at -1.6..-3.6 %/d = half).
  Net slope t -1.79 (not decay by rule). CLOSED OPEN -> backlog CTF (X1F-style funding judge on main_bn, live reach of those coins, event risk).
+
+## BRD pre-register the breadth rule (19:06 due; run 22:5x UTC 11-28)
+No chat records (rule from LDR). a: kripto/strategies.breadth_scale + blend/blend_nested breadth_n (None = unchanged), known-answer test; no returns seen.
+b (is3_brd.py, brd_ab.json, no returns): binds ONLY on HL listing_short (2023-25 30/36/18 % of days, mean scale .87/.80/.95; 2026 86 %, scale .48). HL lowvol/tsmom
+ and BN carry_trend/carry/xsmom never bind (>= 15 names). So the BN arm would be the same book: c registers ONE HL config only (no DSR spent on a no-op).

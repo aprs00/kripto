@@ -1,0 +1,252 @@
+{
+ "rule": "leg x min(1, names/5), names = non-zero held weights",
+ "form_a": "kripto/strategies.breadth_scale, tests/test_strategies.py",
+ "hl": {
+  "listing_short": {
+   "2023": {
+    "names_mean": 7.7,
+    "names_median": 6.0,
+    "bind_share": 0.298,
+    "empty_share": 0.0,
+    "mean_scale": 0.868
+   },
+   "2024": {
+    "names_mean": 7.9,
+    "names_median": 7.0,
+    "bind_share": 0.361,
+    "empty_share": 0.104,
+    "mean_scale": 0.797
+   },
+   "2025": {
+    "names_mean": 9.4,
+    "names_median": 7.0,
+    "bind_share": 0.175,
+    "empty_share": 0.0,
+    "mean_scale": 0.95
+   },
+   "2026": {
+    "names_mean": 2.6,
+    "names_median": 3.0,
+    "bind_share": 0.864,
+    "empty_share": 0.211,
+    "mean_scale": 0.484
+   }
+  },
+  "lowvol": {
+   "2023": {
+    "names_mean": 25.0,
+    "names_median": 28.0,
+    "bind_share": 0.021,
+    "empty_share": 0.0,
+    "mean_scale": 0.996
+   },
+   "2024": {
+    "names_mean": 32.1,
+    "names_median": 32.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2025": {
+    "names_mean": 32.3,
+    "names_median": 32.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2026": {
+    "names_mean": 31.6,
+    "names_median": 32.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   }
+  },
+  "tsmom": {
+   "2023": {
+    "names_mean": 15.2,
+    "names_median": 16.0,
+    "bind_share": 0.024,
+    "empty_share": 0.0,
+    "mean_scale": 0.995
+   },
+   "2024": {
+    "names_mean": 19.6,
+    "names_median": 20.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2025": {
+    "names_mean": 18.9,
+    "names_median": 19.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2026": {
+    "names_mean": 19.7,
+    "names_median": 20.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   }
+  }
+ },
+ "bn": {
+  "carry_trend": {
+   "2020": {
+    "names_mean": 12.6,
+    "names_median": 13.0,
+    "bind_share": 0.042,
+    "empty_share": 0.0,
+    "mean_scale": 0.982
+   },
+   "2021": {
+    "names_mean": 15.4,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2022": {
+    "names_mean": 14.5,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2023": {
+    "names_mean": 15.9,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2024": {
+    "names_mean": 15.3,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2025": {
+    "names_mean": 14.8,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2026": {
+    "names_mean": 15.0,
+    "names_median": 15.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   }
+  },
+  "carry": {
+   "2020": {
+    "names_mean": 24.9,
+    "names_median": 26.0,
+    "bind_share": 0.024,
+    "empty_share": 0.0,
+    "mean_scale": 0.992
+   },
+   "2021": {
+    "names_mean": 29.1,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2022": {
+    "names_mean": 29.5,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2023": {
+    "names_mean": 30.0,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2024": {
+    "names_mean": 30.0,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2025": {
+    "names_mean": 30.0,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2026": {
+    "names_mean": 30.0,
+    "names_median": 30.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   }
+  },
+  "xsmom": {
+   "2020": {
+    "names_mean": 25.4,
+    "names_median": 26.0,
+    "bind_share": 0.021,
+    "empty_share": 0.0,
+    "mean_scale": 0.992
+   },
+   "2021": {
+    "names_mean": 30.8,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2022": {
+    "names_mean": 30.9,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2023": {
+    "names_mean": 31.0,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2024": {
+    "names_mean": 31.3,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2025": {
+    "names_mean": 31.2,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   },
+   "2026": {
+    "names_mean": 31.2,
+    "names_median": 31.0,
+    "bind_share": 0.0,
+    "empty_share": 0.0,
+    "mean_scale": 1.0
+   }
+  }
+ },
+ "max_rss_gb": 0.5
+}

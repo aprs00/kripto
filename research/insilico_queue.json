@@ -8350,12 +8350,18 @@
     {
      "id": "a",
      "what": "frozen code: strategies.blend option breadth_n (default None = unchanged), tests (known answer: a leg with 1 name gets 1/5 of its budget; None = byte-identical weights); no returns computed",
-     "status": "planned"
+     "status": "done",
+     "result": "breadth_scale(w,n) in kripto/strategies.py; blend/blend_nested breadth_n=None default; tests 1 name->1/5, 3->3/5, 6->full, None byte-identical; no returns",
+     "date": "2026-11-28",
+     "evidence": "brd_ab"
     },
     {
      "id": "b",
      "what": "binding frequency only (names/day per leg, share of days the rule binds) for HL main (listing_short, lowvol, tsmom) and blend_nested@bn (carry_trend, carry, xsmom) 2021-26",
-     "status": "planned"
+     "status": "done",
+     "result": "binds only on HL listing_short: 2023-25 bind 30/36/18 % of days (mean scale .87/.80/.95), 2026 86 % (2.6 names/day, scale .48, 21 % empty). lowvol/tsmom and all 3 BN legs (carry_trend 15, carry 30, xsmom 31 names) never bind after warm-up -> BN arm byte-identical, not worth a config",
+     "date": "2026-11-28",
+     "evidence": "brd_ab"
     },
     {
      "id": "c",
