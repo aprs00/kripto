@@ -8492,6 +8492,33 @@
    "verdict": "FEATURE",
    "reason": "plumbing: HL-flagged delisted coins (frozen mark, empty book) and pair legs now settle; replays share bt.run's new rule; ladder sleeve WARN only",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "CTP",
+   "prio": 2.0,
+   "group": "T",
+   "title": "Power of CTF's live judge before writing it: carry_trend's funding per unit gross is lumpy (3 days = 2026), so what can 30/60/90 live days tell?",
+   "src": "CTF c, FJP method (is3_fjp.py)",
+   "status": "wip",
+   "due": "2026-11-28T23:10",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "bnall 2025-26 daily funding P&L per unit gross of carry_trend (new engine): mean, SD, autocorrelation; block-bootstrap P(30/60/90-d window mean < 0.5x the full mean) = false-fail rate of a 'live >= 0.5x backtest' clause",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "MDE of live-vs-replay on the SAME days (X1F design: replay funding with live positions removes the lumpiness?) vs live-vs-backtest-average: which clause has power at 30 d",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write the CTF clause (disaster check vs test) into backlog CTF with the numbers; due date",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
