@@ -8538,26 +8538,38 @@
    "group": "T",
    "title": "Do the main books earn (or lose) on coins' final weeks before delisting? (announcement crash: shorts earn it, longs eat it; is that P&L executable)",
    "src": "DLS (168 bnall coins delisted, 56 on HL)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:10",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "event study bnall: each delisted coin's last 30 days (simple return path vs BTC, volume vs its own 90-d median, funding); HL the same for its delisted coins with data",
-     "status": "planned"
+     "status": "done",
+     "result": "bnall 168 delisted coins (70 in 2026): last-30-d median -29.9 % (vs BTC -28.6), last 7 d -18 %, 79 % down, volume last 7 d 2.75x median (announcement), funding median 2.9 bp/d; HL 56: median -11.1 %, 68 % down, vol 1.2x (thin: median /bin/bash.13M/d)",
+     "date": "2026-11-28",
+     "evidence": "dlx_abc"
     },
     {
      "id": "b",
      "what": "main configs (carry_trend, blend_nested@bn mix, flow lb3 cap .05; HL main blend): P&L from positions held in a coin's final 30 days, by side, as share of total P&L by year; SR without those positions",
-     "status": "planned"
+     "status": "done",
+     "result": "final-30-d positions: books are slightly net LONG dying coins (gross .0008-.0019); P&L = two events: ALPACA 2025-04 delisting squeeze (+520 % last day, funding -29 %/d) = flow +19.5 % of its 2025 29.4 %, blend_nested +12.5, carry_trend +6.7; LUNA 2022-05 = flow -15.3, blend -8.7. Otherwise < 1 %/yr. SR without window P&L 1.30/1.61/1.40 vs 1.31/1.59/1.36; HL main 1.66 vs 1.62 (2025 shorts -4.2 %)",
+     "date": "2026-11-28",
+     "evidence": "dlx_abc"
     },
     {
      "id": "c",
      "what": "executability: in the final days volume and the slippage model's cost on those trades; would live have been able to enter/exit (min order, depth proxy = dollar volume)",
-     "status": "planned"
+     "status": "done",
+     "result": "modelled cost in windows 2.4-2.7 vs 2.1-2.3 bp per unit traded (volume spikes, so the model calls it cheap); live top-60 would have held ALPACA (B/d then); not executable as modelled: the +520 % last day is the last daily-kline print, not Binance's settlement price (index average before delisting) -> treat ALPACA as an unverified lottery when judging flow's 2025",
+     "date": "2026-11-28",
+     "evidence": "dlx_abc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "no systematic delisting edge (SR without window P&L moves -.01..+.04); two single events dominate: ALPACA's 2025 delisting squeeze = 2/3 of flow@bn's 2025 P&L (settlement unverified), LUNA 2022 the reverse",
+   "closed": "2026-11-28"
   }
  ]
 }

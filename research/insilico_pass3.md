@@ -247,3 +247,5 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * BRD the rule that shrinks a strategy part holding fewer than five coins is now written into the code and booked as one test for the January refit; it would only ever have bitten the Hyperliquid new-listing short (most days this year), never the Binance book.
 * CTF the Binance book's recent income from being paid funding on squeezed coins is real after their price falls back, but about half is given back and three days made all of this year's share.
 * DLS found and fixed a bookkeeping bug: backtests and the live paper books kept coins that the exchange had delisted; in live this could have silently switched off a book's drawdown stop.
+* CTP a live check of that funding income compared with the backtest's average would fail by chance almost half the time; compared day by day with a replay it can see a real gap within a month.
+* DLX the books do not make money from coins being delisted, but two famous one-off events swing single years: one coin's delisting squeeze is two thirds of the order-flow strategy's 2025 profit.

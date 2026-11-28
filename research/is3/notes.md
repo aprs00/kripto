@@ -1937,3 +1937,6 @@ Mechanism: Binance announces a delisting ~5-10 days ahead; spot holders and mark
  volume falls (or spikes on the announcement), the slippage model prices it from trailing volume; short borrow does not apply to perps, but Binance may raise margin / reduce max
  leverage, forcing exits. Change my mind: if positions in final-30-day windows are > 20 % of a main config's P&L in any year, its edge leans on delisting crashes -> haircut by the
  executability check; < 5 % -> irrelevant, close.
+DLX a/b/c (is3_dlx.py, dlx_abc.json): delisted coins' last 30 d median -30 % (bnall, n 168), -11 % (HL 56). Books slightly net long them; P&L = ALPACA 2025-04 squeeze (+520 % last day)
+ = flow +19.5 % of its 2025 29.4 % (blend_nested +12.5, carry_trend +6.7), LUNA 2022 = flow -15.3. Otherwise noise; SR without: -.01..+.04. ALPACA's last print != settlement price
+ (unverified). CLOSED OPEN: flow@bn's 2025 is mostly one lottery ticket -> FLX2 line.
