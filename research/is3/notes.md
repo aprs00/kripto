@@ -1955,3 +1955,10 @@ DSQ a/b/b2/c (is3_dsq.py, is3_dsq2.py; dsq_ab/b2/confirm.json): long into settle
  Honest post-announcement short (detector: first hour > 5x median $vol in [S-240h, S-24h]; enter A+1h, cover S-24h; funding [-10,5) bp/d): explore n 38 median +14 %, t 3.25;
  prereg DSQ_post_announcement_short; CONFIRM n 54 mean +17.4 / median +20.0 %, t 3.05, both halves +; placebo median 2.31 % > written 2 % -> fails ONE clause, not CONFIRMED.
  First confirm run had a sample bug (live coins at the 1h archive end), fixed by the prereg's own 'settlement' definition (non-TRADING), disclosed. Next: form d forward ledger.
+
+## FIS funding-interval switches (think-through 23:2x UTC 11-28, before any run)
+No chat records (from CTF). Binance shortens a perp's funding interval (8h -> 4h, later -> 1h) when the rate sits at its cap: the public sign that one side is maximally crowded and
+ paying the cap. Who is trapped: the crowded side pays 2-8x more often; with negative funding that is shorts (hedgers, 'goes to zero' traders) -> squeeze continuation (shorts cover)
+ OR the exhausted end of the move (the interval change itself is the top). Unstated: the switch is announced/visible at the first short-interval print, so an honest entry is after
+ that print; the relevant state is the funding sign and how long it has been pinned. Change my mind: next-3-d return in the direction that the crowded side LOSES (neg funding -> up)
+ beats the matched same-funding-decile baseline by > 3 % with the same sign in >= 2 of 3 explore years -> continuation; opposite sign -> exhaustion; neither -> no event beyond the level.

@@ -8627,6 +8627,33 @@
    "verdict": "OPEN",
    "reason": "post-announcement delisting short (uncrowded funding) is large on both samples (explore median +14 %, confirm +20 %, t 3.05) but failed the written placebo clause (2.31 vs 2 %) and history cannot time the announcement; frozen forward ledger from exchangeInfo deliveryDate decides (>= 20 traded)",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "FIS",
+   "prio": 2.5,
+   "group": "T",
+   "title": "Binance funding-interval switches (8h -> 4h -> 1h when funding hits the cap) as a public crowding event: what follows, by funding sign; and as a filter for carry_trend's extreme sleeve",
+   "src": "CTF (2026 income = extreme-funding names), funding_all print times",
+   "status": "wip",
+   "due": "2026-11-28T23:20",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "event study bnall: first print at a shorter interval (detected from print spacing, known at the time); next 1/3/7 d simple return and funding by funding sign; matched baseline = same-coin-free days with the same trailing-3-d funding decile and no switch; explore = events <= 2024-12, years split",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "dose: 8h->4h vs 4h->1h (vs 8h->1h); time since switch; the switch back (interval lengthened) as the end of crowding",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "filter on carry_trend's extreme sleeve (|f7| > 50 bp/d): positions in coins switched within 7 d vs not, explore years; only if a/b show an effect",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
