@@ -7,6 +7,7 @@ import numpy as np, pandas as pd
 CUT = pd.Timestamp("2025-06-30 23:59", tz="UTC")   # copied from is3_dsq (importing it re-runs that script)
 H = pd.Timedelta(hours=1)
 CONFIRM = "--confirm" in sys.argv   # DSQ_post_announcement_short prereg: settlements after CUT, ONE look
+YOUNG = "--young" in sys.argv       # DSY (11-28): the unseen coins with 40-200 d of hourly trading, all dates
 BUCKETS = [(-np.inf, -50, "<-50"), (-50, -10, "-50..-10"), (-10, 5, "-10..5"), (5, np.inf, ">5")]
 FEE = 5e-4
 
@@ -60,10 +61,13 @@ for fp in sorted(glob.glob("data/bn/klines_1h_all/*.parquet")):
         continue
     d = pd.read_parquet(fp, columns=["t", "c", "qv"]); d.index = pd.to_datetime(d.t, unit="ms", utc=True) + H
     live = d[d.qv > 0]
-    if len(live) < 24 * 200:
+    if YOUNG:
+        if not (24 * 40 <= len(live) < 24 * 200):
+            continue
+    elif len(live) < 24 * 200:
         continue
     S = live.index[-1]
-    if S > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=5) or ((S > CUT) != CONFIRM):
+    if S > pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=5) or (not YOUNG and ((S > CUT) != CONFIRM)):
         continue
     ff = f"data/bn/funding_all/{sym}.parquet"
     if not os.path.exists(ff):
@@ -103,4 +107,4 @@ out["uncrowded"] = {"n": len(u), "settle_days": int(len(cl)), "t_day_clustered":
                     "placebo_same_bucket": {"n": int((pl.bucket == "-10..5").sum()), "mean%": round(pl[pl.bucket == "-10..5"].pnl.mean() * 100, 2), "median%": round(pl[pl.bucket == "-10..5"].pnl.median() * 100, 2)},
                     "events": u[["sym", "S", "pnl", "lead_h"]].round(3).to_dict("records")}
 print(json.dumps({k: v for k, v in out.items() if k != "uncrowded"}, indent=1, default=str)); print(json.dumps({k: v for k, v in out["uncrowded"].items() if k != "events"}, indent=1))
-json.dump(out, open(f"research/is3/{'dsq_confirm' if CONFIRM else 'dsq_b2'}.json", "w"), indent=1, default=str)
+json.dump(out, open(f"research/is3/{'dsy_a' if YOUNG else ('dsq_confirm' if CONFIRM else 'dsq_b2')}.json", "w"), indent=1, default=str)

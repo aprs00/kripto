@@ -8903,26 +8903,38 @@
    "group": "T",
    "title": "DSQ frozen rule on the UNSEEN young-coin delistings (perps delisted < 200 d after listing, excluded from DSQ's samples by its 200-day filter)",
    "src": "DSQ (filter len(live) >= 200 d), standing lesson: frozen replication on unseen instruments",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:40",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "is3_dsq2 frozen (detector, entry A+1h, cover S-24h, funding [-10,5)) on Binance perps with 40-200 days of hourly trading before settlement, all dates; mean/median/hit, settle-day clustered t, same-detector placebo",
-     "status": "planned"
+     "status": "done",
+     "result": "frozen rule on unseen young coins (40-200 d of hourly trading): 18 events; uncrowded n 13 mean +12.3 / median +21.2 %, 12 settle days clustered t .72 (MEMEFI 2025-08 -131 %: a squeeze with uncrowded funding at entry), same-bucket placebo +5.9 / +4.2 % (young coins decay anyway). ANTHROPICUSDT's S = archive end (non-standard contract?), +11 %, does not move the median",
+     "date": "2026-11-28",
+     "evidence": "dsy_a"
     },
     {
      "id": "b",
      "what": "split by year and by crowded/uncrowded; compare with DSQ's seasoned-coin numbers",
-     "status": "planned"
+     "status": "done",
+     "result": "uncrowded by year: 2026 n 8 all positive (mean +22.4 %), 2025 n 2 -51.8 (MEMEFI), 2022-24 n 3 mixed; crowded side n 5 >5 bp bucket +42 % mean. Young coins: bigger median, fatter left tail than seasoned (DSQ confirm median +20 %, t 3.05)",
+     "date": "2026-11-28",
+     "evidence": "dsy_a"
     },
     {
      "id": "c",
      "what": "verdict as a replication (same sign and > placebo -> supports; else the effect is a seasoned-coin phenomenon) + note in the ledger clause (the ledger trades young coins too)",
-     "status": "planned"
+     "status": "done",
+     "result": "partial replication: same sign, median excess ~+17 % over placebo, but the mean is not significant (one -131 % squeeze); the ledger trades young coins too: report young (< 200 d listed) vs seasoned separately at the 20-event look, size young-coin events no larger than seasoned",
+     "date": "2026-11-28",
+     "evidence": "dsy_a"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "unseen young-coin delistings: median +21 % vs placebo +4 %, 2026 8/8 positive, but one -131 % squeeze makes the mean insignificant (clustered t .72): supports the direction, flags the tail",
+   "closed": "2026-11-28"
   }
  ]
 }
