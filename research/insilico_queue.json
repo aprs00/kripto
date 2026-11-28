@@ -8453,6 +8453,33 @@
    "verdict": "FEATURE",
    "reason": "plumbing fix, not an edge: engine + live now settle delisted coins at the last price; research SRs move <= .03, reported gross was 3-12 % too high; live books could freeze their kill switch on a delisting",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DLP",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Delisting paths DLS did not cover: HL delisted coins in metaAndAssetCtxs (stale mark?), pair-book legs, ladder sleeve, and the live_vs_backtest replay",
+   "src": "DLS c",
+   "status": "wip",
+   "due": "2026-11-28T23:10",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "HL: do delisted coins stay in meta/assetCtxs (isDelisted, markPx frozen)? if so a held one keeps a stale mark and rebalance tries to trade it; read hl.py/paper.refresh_data + the cached universe; fix so a delisted HL coin is settled, not traded at a stale mark",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "pair books (venue_pair) and the ladder sleeve: what happens to an unquoted leg (code read); extend settle_unmarked or WARN in health if a pair leg is unquoted",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "scripts.live_vs_backtest / forward_score replays: do they call bt.run (now settle_delisted) consistently with live; note in the forward ledger that pre-11-28 numbers used the old rule",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
