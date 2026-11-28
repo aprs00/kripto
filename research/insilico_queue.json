@@ -8382,26 +8382,38 @@
    "group": "T",
    "title": "main_bn's carry_trend income moved to extreme-negative-funding longs (CTD): can live reach it, is it real net of price, and how much event risk",
    "src": "CTD c, backlog CTF",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T22:50",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "live reach: main_bn / shadow:blend_nested@bn / shadow:carry_trend@bn funding rows vs a backtest replay of the same books on the overlapping days (bnall to 11-22): funding per unit gross, share from names with |rate| > 10 bp/8h, which coins live missed and why (universe, min order)",
-     "status": "planned"
+     "status": "done",
+     "result": "overlap 11-17..11-21: bt holds 15-17 names, 18-27 % of gross 'missing' from live top-60 = stale delisted positions (MATIC/ALPACA/TON, engine bug -> DLS) + IRYS 1 day; every live-quoted holding is in the live universe; extreme names in window: IRYS once. Live shadow 2.5 d: 2.0 bp/d funding per unit gross vs bt 2026 18.9 (first look, income is lumpy: no verdict before X1F-style 30 d)",
+     "date": "2026-11-28",
+     "evidence": "ctf_abc"
     },
     {
      "id": "b",
      "what": "dose: carry_trend long positions by trailing funding-level bucket (bnall 2021-26): funding received vs price P&L per unit gross, simple returns, by year; does price give the funding back (squeeze unwind)?",
-     "status": "planned"
+     "status": "done",
+     "result": "longs with trailing funding < -50 bp/d: funding vs price per unit gross 2024 +59/-84, 2025 +151/-39, 2026 +220/-142 bp/d -> net +78..+112 in 2025-26, price gives back 25-65 %; rule (price eats funding in >= 2 of 2024-26) met only 2024 (2.4 gross-days). Income real but half eaten by squeeze unwinds",
+     "date": "2026-11-28",
+     "evidence": "ctf_abc"
     },
     {
      "id": "c",
      "what": "event risk: the extreme-funding sleeve's worst days, top-3-day share, max 1-day loss per name vs the rest of the book; concentration per name at the live 5 % alt cap",
-     "status": "planned"
+     "status": "done",
+     "result": "extreme sleeve (|f7|>50 bp/d) +8.8 %/+8.9 % of carry_trend 2025/26; rest of carry_trend 2026 -0.8 % (the whole 2026 book = this sleeve); top-3 days = 101 % (2026) / 169 % (2025) of sleeve income; worst day -246 bp vs rule -247 (borderline, not past); worst name-day -236 bp (POWER), max name weight .058",
+     "date": "2026-11-28",
+     "evidence": "ctf_abc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "2025-26 carry_trend income = longs in extreme-negative-funding squeezes: net positive after price give-back (+78..+112 bp/d per unit gross), live universe reaches them, but 3 days = all 2026 income; judge live funding at 30 d",
+   "closed": "2026-11-28"
   }
  ]
 }

@@ -1906,3 +1906,16 @@ CTD a/b/c (is3_ctd.py, ctd_abc.json): carry_trend source shift: price +93 % (202
 No chat records (rule from LDR). a: kripto/strategies.breadth_scale + blend/blend_nested breadth_n (None = unchanged), known-answer test; no returns seen.
 b (is3_brd.py, brd_ab.json, no returns): binds ONLY on HL listing_short (2023-25 30/36/18 % of days, mean scale .87/.80/.95; 2026 86 %, scale .48). HL lowvol/tsmom
  and BN carry_trend/carry/xsmom never bind (>= 15 names). So the BN arm would be the same book: c registers ONE HL config only (no DSR spent on a no-op).
+
+## CTF main_bn's extreme-funding income (think-through 22:5x UTC 11-28, before any run)
+Source: CTD (carry_trend 2026: funding +29 %, price -6.9 %; 8 squeezed coins = half). No chat records. carry_trend is LONG below-median-funding names in an uptrend: in 2026 that is
+ squeezed small caps whose shorts pay 1-4 %/day. Unstated: who pays = shorts that cannot leave (hedged airdrop/unlock holders, basis traders short perp vs locked spot), so funding
+ stays extreme until the unlock/hedge ends; the exit is a crash (the long side's spot supply arrives) or Binance capping the rate / shortening the interval / delisting.
+ Three ways the income is not real: (i) live cannot hold those coins (top-60 live universe, min order, depth); (ii) price gives the funding back (dose: more negative funding ->
+ more price loss); (iii) it is a short-gamma tail (few days carry the losses). Data limit: bnall ends 11-21/22, live carry_trend shadow starts 11-26 -> no same-day overlap; (a) is a
+ universe-reach check on 11-17..11-21 plus a 3-day live funding rate quoted as a first look only.
+Change my mind: (b) price per unit gross in the < -50 bp/d bucket more negative than its funding is positive in >= 2 of 2024-26 -> income not real; (c) sleeve's worst day < -3x its mean
+ daily income x 30 -> tail risk dominates.
+CTF a/b/c (is3_ctf.py, ctf_abc.json): live universe reaches every quoted bt holding; the 18-27 % 'missing' gross is STALE positions in delisted coins (bt.run holds forever) -> item DLS.
+ Longs at funding < -50 bp/d: funding +151/+220 vs price -39/-142 bp/d per unit gross (2025/26): real but half eaten. 2026 carry_trend = that sleeve (rest -0.8 %); top-3 days = all of it.
+ Live 2.5 d 2.0 vs bt 18.9 bp/d: too early. CLOSED OPEN: income real, lumpy, event-driven; judge live at 30 d (X1F method) in backlog CTF.
