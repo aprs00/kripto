@@ -8981,26 +8981,38 @@
    "group": "T",
    "title": "OI for the delisting events: fetch 5-min metrics (data.binance.vision, existing kripto.data.bn_download_metrics) for every DSQ symbol's last 14 d before S, then DSC's OI / account-L/S features",
    "src": "DSC (OI unavailable for dead symbols)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:42",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "targets = {sym: 14 days before S} for the 145 DSQ events; bn_download_metrics (4 workers, polite static archive); coverage count",
-     "status": "planned"
+     "status": "done",
+     "result": "fetched 2,004 daily metrics files (data.binance.vision) for the 145 events' last 14 d; OI available for 145/145 at entry",
+     "date": "2026-11-28",
+     "evidence": "dso_b"
     },
     {
      "id": "b",
      "what": "DSC a rerun: OI change 24 h / since A, account L/S level and change at entry, terciles of short P&L and P(pnl < -30 %); one candidate stated with its mechanism before looking at terciles: OI rising after the announcement = shorts piling in",
-     "status": "planned"
+     "status": "done",
+     "result": "pre-stated candidate OI change 24 h before entry: top tercile (> +11.5 %) 5/9 tails, P(tail) .104, median +13.4 %; mid 4/9; low tercile (OI falling, n 48) 0 tails, median +17.6 %; rho -.10. Account L/S level flat (3/3/3), its change: low tercile 4/9. Written threshold (>= 2/3 in the top tercile) NOT met (5/9)",
+     "date": "2026-11-28",
+     "evidence": "dso_b"
     },
     {
      "id": "c",
      "what": "if the OI tercile holds >= 2/3 of the tails: as a second reported ledger clause only (HL has no OI history for delisted coins: no independent check -> not a guard); else close the tail question",
-     "status": "planned"
+     "status": "done",
+     "result": "no second ledger clause (threshold missed, no independent venue with OI for dead coins). Kept as an observation for the 20-event look: all 9 tails had OI rising into entry, none of the 48 with OI falling; the ledger can fetch the archive's metrics at scoring time if a research session wants it",
+     "date": "2026-11-28",
+     "evidence": "dso_b"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "OI rising into entry holds 5/9 squeeze tails (top tercile), 0/48 with OI falling, but misses the written 2/3 bar and has no independent check; tail stays a sizing problem",
+   "closed": "2026-11-28"
   },
   {
    "id": "DSS",
