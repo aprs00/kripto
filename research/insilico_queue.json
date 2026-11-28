@@ -8436,7 +8436,10 @@
     {
      "id": "b",
      "what": "impact on the main books' own configs, old vs new rule: bnall carry_trend, blend(carry_trend, carry, xsmom), flow lb3 cap .05; HL blend(listing_short, lowvol, tsmom, slow .33): SR full / 2024-26, mean gross, stale gross by year",
-     "status": "planned"
+     "status": "done",
+     "result": "old vs new SR full / 2026: carry_trend 1.315/.305 -> 1.306/.282, blend_nested@bn 1.601/1.019 -> 1.595/1.001, flow@bn 1.355/.188 -> 1.358/.176, HL main 1.616/1.813 unchanged; dead gross 2026 .07/.077/.105/.044 = reported gross overstated 3-12 %; old rule also booked phantom funding (~3 bp/d default rate archives publish after delisting, 57 coins). Small on SR, real on gross/turnover stats",
+     "date": "2026-11-28",
+     "evidence": "dls_b"
     },
     {
      "id": "c",
