@@ -1973,3 +1973,4 @@ If the post-announcement drift is selling pressure from Binance-specific forced 
  is the coin, not the contract; < 0 -> Binance-contract-specific.
 DSH a/b (is3_dsh.py, dsh_ab.json): frozen DSQ rule on HL 4h prices: 13 events, uncrowded n 7 mean +8.2 / median +14.5 %, t 1.79 (MDE ~9 %); HL ret = BN ret (median -14.55 vs -14.57):
  drift is the coin's. c skipped (ledger on BN measures it). CLOSED OPEN: same sign/size, too few.
+DSQ timing check: 92 uncrowded events, drift in the first 24 h after A median -2.1 % of -17.7 % (after 24 h -13.6 %): the ledger's <= 24 h exchangeInfo lag costs little.
