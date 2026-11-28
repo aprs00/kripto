@@ -8444,7 +8444,10 @@
     {
      "id": "c",
      "what": "live engine: what paper/venue_bn/venue HL do with a held coin that stops trading (code read + state/paper.db positions in coins no longer in the exchange filters); fix if it holds forever",
-     "status": "planned"
+     "status": "done",
+     "result": "live had the same hole, worse: rebalance skips a held coin with no mark forever, book_equity values it at 0, and 'priced' false freezes peak + kill switch for that book permanently. Fix: paper.settle_unmarked (HL + BN hourly step, inside trade_lock): last mark per held coin in meta, close at it after 3 consecutive unmarked runs, taker fee, WARN + fill reason delisted_settle; pair legs and ladder-sleeve coins not covered (WARN only). Known-answer test; no held coin unquoted today",
+     "date": "2026-11-28",
+     "evidence": "dls_b"
     }
    ]
   }

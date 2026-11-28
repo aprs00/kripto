@@ -209,3 +209,25 @@ def test_small_twins_round_targets_up_to_the_effective_minimum(tmp_path):
     P.rebalance(None, s, "small:x", pd.Series(dtype=float), marks, {}, "retired", round_min=True,
                 fill=lambda c, d: (marks[c], marks[c], 0.0), round_size=lambda c, d: d)
     assert not any(abs(v) > 1e-12 for v in s.positions("small:x").values())
+
+
+def test_unmarked_held_coin_is_settled_at_its_last_mark_after_three_runs(tmp_path):
+    """DLS c: a held coin the venue stops quoting is closed at the last stored mark after 3 consecutive unmarked runs;
+    a one-run gap does nothing; other venues' books are untouched."""
+    from kripto import paper as P
+    s = P.Store(tmp_path / "p.db")
+    s.ensure_book("shadow:x@bn", 1000.0); s.ensure_book("shadow:x", 1000.0)
+    s.x("insert into positions values(?,?,?)", "shadow:x@bn", "DEAD", -10.0)   # short 10: bought back at the last mark 6
+    s.x("insert into positions values(?,?,?)", "shadow:x@bn", "OK", 1.0)
+    s.x("insert into positions values(?,?,?)", "shadow:x", "DEAD", 2.0)        # HL book: venue hl, not touched by the bn call
+    assert P.settle_unmarked(s, "bn", {"DEAD": 5.0, "OK": 2.0}, 0.001) == []
+    assert P.settle_unmarked(s, "bn", {"OK": 2.0}, 0.001) == []                # 1 unmarked run
+    P.settle_unmarked(s, "bn", {"DEAD": 6.0, "OK": 2.0}, 0.001)                 # quoted again: counter resets, last mark 6
+    assert P.settle_unmarked(s, "bn", {"OK": 2.0}, 0.001) == []
+    assert P.settle_unmarked(s, "bn", {"OK": 2.0}, 0.001) == []
+    done = P.settle_unmarked(s, "bn", {"OK": 2.0}, 0.001)                        # 3rd consecutive unmarked run
+    assert done == [("shadow:x@bn", "DEAD", -10.0, 6.0)]
+    assert s.positions("shadow:x@bn") == {"OK": 1.0}
+    assert abs(s.cash("shadow:x@bn") - (1000.0 - 60.0 - 0.06)) < 1e-9
+    assert s.positions("shadow:x") == {"DEAD": 2.0}
+    assert s.q("select reason from fills where book='shadow:x@bn'")[0][0] == "delisted_settle"

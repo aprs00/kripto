@@ -1919,3 +1919,8 @@ Change my mind: (b) price per unit gross in the < -50 bp/d bucket more negative 
 CTF a/b/c (is3_ctf.py, ctf_abc.json): live universe reaches every quoted bt holding; the 18-27 % 'missing' gross is STALE positions in delisted coins (bt.run holds forever) -> item DLS.
  Longs at funding < -50 bp/d: funding +151/+220 vs price -39/-142 bp/d per unit gross (2025/26): real but half eaten. 2026 carry_trend = that sleeve (rest -0.8 %); top-3 days = all of it.
  Live 2.5 d 2.0 vs bt 18.9 bp/d: too early. CLOSED OPEN: income real, lumpy, event-driven; judge live at 30 d (X1F method) in backlog CTF.
+
+## DLS delisted coins (found in CTF a, 23:0x UTC 11-28)
+bt.run kept positions in coins whose prices ended ('keep whatever we hold') forever: zero-return gross + phantom ~3 bp/d post-delisting funding (archives keep a default rate, 57 coins).
+ Fix settle_delisted=True (settle the bar after the last price; prices end > 3 d before panel end). Impact (dls_b.json): SR <= .03 on all four main configs; gross overstated 3-12 % in 2026.
+ Live: an unquoted held coin froze the book's peak/kill switch and was valued at 0 -> paper.settle_unmarked (3 runs, last mark, fee). Pair legs/sleeves not covered. CLOSED (fixed).

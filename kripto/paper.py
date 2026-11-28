@@ -259,6 +259,48 @@ def sleeve(store: Store, book: str) -> dict[str, float]:
     return {c: s for c, s in store.q("select coin, size from sleeve where book=? and size!=0", book)}
 
 
+SETTLE_AFTER_RUNS = 3   # DLS: consecutive hourly runs a held coin may lack a mark before it is treated as delisted
+
+
+def settle_unmarked(store: Store, venue: str, marks: dict[str, float], fee_rate: float, runs: int = SETTLE_AFTER_RUNS) -> list[tuple]:
+    """DLS (insilico 2026-11-28). A held coin that the venue stops quoting (delisted) used to be skipped by `rebalance` forever,
+    valued at 0 in book_equity and it froze the peak / kill switch (`priced` false). Exchanges settle delisted contracts at a
+    settlement price; here: keep the last mark of every held coin (meta last_marks_<venue>), count consecutive runs without a
+    mark (meta unmarked_<venue>) and after `runs` of them close the position at the last mark, paying the taker fee, with a
+    WARN event. Venue books only (not pair legs, not ladder-sleeve coins: those get a WARN and are left alone). Returns settled
+    (book, coin, size, px)."""
+    held = [(b, c, sz) for b, c, sz in store.q("select book, coin, size from positions where size!=0") if book_venue(b) == venue]
+    last = json.loads(store.get_meta(f"last_marks_{venue}", "{}"))
+    miss = json.loads(store.get_meta(f"unmarked_{venue}", "{}"))
+    for _, c, _ in held:
+        if marks.get(c, 0.0) > 0:
+            last[c] = float(marks[c])
+    gone = {c for _, c, _ in held if not marks.get(c, 0.0) > 0}
+    miss = {c: int(miss.get(c, 0)) + 1 for c in gone}
+    done = []
+    for b, c, sz in held:
+        if c not in gone or miss[c] < runs:
+            continue
+        if c not in last:
+            store.event("WARN", f"{b}: {c} has no mark for {miss[c]} runs and no stored last mark; cannot settle")
+            continue
+        if sleeve(store, b).get(c):
+            store.event("WARN", f"{b}: {c} unmarked {miss[c]} runs but held by an overlay sleeve; not settled")
+            continue
+        px = last[c]
+        fee = abs(sz) * px * fee_rate
+        with store.c:
+            store.c.execute("update books set cash=cash+?-? where name=?", (sz * px, fee, b))
+            store.c.execute("update positions set size=0 where book=? and coin=?", (b, c))
+            store.c.execute("insert into fills values(?,?,?,?,?,?,?,?,?)", (now_iso(), b, c, -sz, px, px, fee, 0.0, "delisted_settle"))
+        store.event("WARN", f"{b}: {c} not quoted for {miss[c]} runs (delisted?): settled {sz:+g} at last mark {px:g}")
+        done.append((b, c, sz, px))
+    held_now = {c for _, c, sz in store.q("select book, coin, size from positions where size!=0") if book_venue(_) == venue}
+    store.set_meta(f"last_marks_{venue}", json.dumps({c: v for c, v in last.items() if c in held_now}))
+    store.set_meta(f"unmarked_{venue}", json.dumps({c: n for c, n in miss.items() if c in held_now}))
+    return done
+
+
 def book_equity(store: Store, book: str, marks: dict[str, float]) -> tuple[float, float]:
     pos = store.positions(book)
     eq = store.cash(book) + sum(s * marks.get(c, 0.0) for c, s in pos.items())
@@ -478,6 +520,7 @@ def run_once():
                                               fill=lambda c, d: simulate_fill(hl, c, d, l2),
                                               round_min=book.startswith("small:"))
     with trade_lock():
+        settle_unmarked(store, "hl", marks, TAKER_FEE)
         books = run_books(store, entries, risk, marks, strat_w, last_bar, "main", reb)
     store.set_meta("hl_trades_done", now_iso())   # fill-delay audit: trades finished, before funding/BN/pair/collector
     try:

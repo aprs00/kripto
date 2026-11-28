@@ -248,6 +248,7 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
                     fee_rate=TAKER_FEE_BN, round_min=book.startswith("small:"))
 
     with P.trade_lock():
+        P.settle_unmarked(store, "bn", marks, TAKER_FEE_BN)
         books = P.run_books(store, entries, risk, marks, strat_w, last_bar, "main_bn", reb)
     for b in books:
         eq, gross = P.book_equity(store, b, marks)
