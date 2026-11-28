@@ -1175,7 +1175,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.
-- ALPACA's 2025-04 delisting squeeze (+520 % last day) = flow@bn +19.5 % of its 2025 29.4 % (blend_nested +12.5, carry_trend +6.7); LUNA 2022 −15.3 (flow). Last print ≠ settlement: unverified.
+- ALPACA's 2025-04 delisting squeeze (+520 % last day) = flow@bn +19.5 % of its 2025 29.4 % (blend_nested +12.5, carry_trend +6.7); LUNA 2022 −15.3 (flow). Checked on 1h bars: 0.19 → 1.19 within 9 h on $90–360M/h, trading stopped 04-30 09:00 at 1.19 (= settlement print): real and executable, and symmetric (a short loses 520 %).
 
 ### CTF main_bn's extreme-funding income (2026-11-28 insilico, research/studies/is3_ctf.py, not registered) → OPEN (real, half eaten, 3 days = 2026)
 - carry_trend longs at trailing funding < -50 bp/d: funding +151/+220 vs price -39/-142 bp/d per unit gross (2025/26); 2024 price ate it (tiny). Rest of carry_trend 2026 -0.8 %.

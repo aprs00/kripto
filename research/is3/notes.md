@@ -1940,3 +1940,5 @@ Mechanism: Binance announces a delisting ~5-10 days ahead; spot holders and mark
 DLX a/b/c (is3_dlx.py, dlx_abc.json): delisted coins' last 30 d median -30 % (bnall, n 168), -11 % (HL 56). Books slightly net long them; P&L = ALPACA 2025-04 squeeze (+520 % last day)
  = flow +19.5 % of its 2025 29.4 % (blend_nested +12.5, carry_trend +6.7), LUNA 2022 = flow -15.3. Otherwise noise; SR without: -.01..+.04. ALPACA's last print != settlement price
  (unverified). CLOSED OPEN: flow@bn's 2025 is mostly one lottery ticket -> FLX2 line.
+DLX addendum: ALPACA 1h bars (klines_1h_all): 0.19 -> 1.19 within 9 h on $90-360M/h, trading stopped 04-30 09:00 at 1.19 and archives print 1.19 flat after: settlement = last print.
+ So the +520 % is real and executable (and would have cost a short 520 %); 'unverified' in DLX c is withdrawn.
