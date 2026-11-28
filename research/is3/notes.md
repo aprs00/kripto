@@ -1974,3 +1974,8 @@ If the post-announcement drift is selling pressure from Binance-specific forced 
 DSH a/b (is3_dsh.py, dsh_ab.json): frozen DSQ rule on HL 4h prices: 13 events, uncrowded n 7 mean +8.2 / median +14.5 %, t 1.79 (MDE ~9 %); HL ret = BN ret (median -14.55 vs -14.57):
  drift is the coin's. c skipped (ledger on BN measures it). CLOSED OPEN: same sign/size, too few.
 DSQ timing check: 92 uncrowded events, drift in the first 24 h after A median -2.1 % of -17.7 % (after 24 h -13.6 %): the ledger's <= 24 h exchangeInfo lag costs little.
+
+## DSF DSQ as a filter (think-through 23:3x UTC 11-28)
+If announced coins drift -18 % median in a week when shorts are not crowded, any long the books hold there is a known loss and any short a gain; the books are slightly net long
+ dying coins (DLX). A guard removes known losses but also ALPACA-type wins (crowded) -> apply only to uncrowded. Both samples are seen: this is a description of what the guard
+ would have done, not evidence for adopting it; adoption only via the ledger + a research session. Change my mind: guard changes SR by < .02 on every config -> nothing to do.

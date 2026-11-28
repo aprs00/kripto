@@ -8703,6 +8703,33 @@
    "verdict": "OPEN",
    "reason": "replicates in sign and size on unseen HL prices (uncrowded n 7 median +14.5 %, t 1.79) but n too small; HL = BN price over the hold: coin-level drift; ledger decides",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSF",
+   "prio": 2.4,
+   "group": "T",
+   "title": "DSQ as a filter for the books that already work: main configs' P&L inside post-announcement windows (A..S), by funding crowding; what a 'flat in announced uncrowded coins' guard changes",
+   "src": "DSQ, DLX, owner 11-12 (use the signal as a filter for a book that already works)",
+   "status": "wip",
+   "due": "2026-11-28T23:30",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "bnall 1d main configs (carry_trend, blend_nested@bn mix, flow lb3 cap .05): long / short P&L in post-announcement windows (day after A .. S) for the DSQ events (explore+confirm, both seen -> descriptive only), crowded vs uncrowded",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "guard: zero the target in announced uncrowded coins from the day after A (crowded ones untouched); SR, ann return, worst day, 2025/2026, vs unchanged; and the 'all announced coins' variant (removes ALPACA's win)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "written decision: a risk rule for the live books via a research session (pre-registered, forward-ledger evidence first) or nothing; backlog line with numbers",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
