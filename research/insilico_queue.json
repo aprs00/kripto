@@ -8749,26 +8749,37 @@
    "group": "T",
    "title": "DSQ mechanism check: token migrations (MATIC->POL, AGIX/OCEAN->FET, GAL->G ...) vs real delistings; migrations should not drift",
    "src": "DSQ b2 (2024 weak), DSF",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:30",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "detect migrations in bnall 1d: a perp first listed within S-30d..S+14d whose daily log price ratio to the delisted coin is stable (sd < 0.03 over >= 5 overlapping days); list them, by year",
-     "status": "planned"
+     "status": "done",
+     "result": "price-only migration detectors unreliable: v1 (new perp within S-30..S+14 d, ratio sd < .03 on >= 5 d) matched noise (AGIX->LISTA, YFII->WOO); v2 (locked to any coin over 20 d before S, sd of daily ratio change < .015) catches the true merger AGIX<->OCEAN but also 4 spurious locks in the 2024-05 delisting batch (AUDIO-ZIL, GLMR-ALPHA, RAD-FLM, KLAY-XEM) and misses MATIC->POL, RNDR, GAL, FTM",
+     "date": "2026-11-28",
+     "evidence": "dsm_ab"
     },
     {
      "id": "b",
      "what": "DSQ uncrowded P&L: migrations vs real delistings, explore and confirm separately (both seen: descriptive, mechanism only)",
-     "status": "planned"
+     "status": "done",
+     "result": "with v2's noisy flag: explore 'migrations' n 7 mean +2.2 / median +3.5 % vs 'real' n 31 mean +23.0 / median +17.0 (2024 real n 9 median +13.0); confirm flags 1 (DEFI, spurious). True merger pair AGIX/OCEAN -19.6/-6.2 %: consistent with 'migrations do not drift' but n tiny and the flag is noise",
+     "date": "2026-11-28",
+     "evidence": "dsm_ab"
     },
     {
      "id": "c",
      "what": "if migrations ~0 and real ones stronger: delist_ledger --score flags migrations (same detector on live data at scoring time) and reports the clause both ways (all / non-migrations), written now before any ledger event",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no reliable live-observable migration flag from our data (would need Binance announcements: a new data source = owner's say-so); ledger clause unchanged (all events), migrations stay in as noise against the rule",
+     "date": "2026-11-28"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "price-based migration detection is unreliable (true merger AGIX/OCEAN found, 4 spurious, known migrations missed); mechanism directionally consistent, ledger unchanged",
+   "closed": "2026-11-28"
   }
  ]
 }

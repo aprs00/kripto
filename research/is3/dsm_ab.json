@@ -1,0 +1,145 @@
+{
+ "explore": {
+  "migrations": {
+   "n": 7,
+   "mean%": 2.16,
+   "median%": 3.5,
+   "hit": 0.57
+  },
+  "real": {
+   "n": 31,
+   "mean%": 22.98,
+   "median%": 17.0,
+   "hit": 0.74
+  },
+  "migration_list": [
+   {
+    "coin": "AGIX",
+    "S": "2024-06-25",
+    "migration_to": "OCEAN",
+    "ratio": 1.011,
+    "sd": 0.007,
+    "overlap_d": 20.0,
+    "pnl": -0.196
+   },
+   {
+    "coin": "AUDIO",
+    "S": "2024-05-16",
+    "migration_to": "ZIL",
+    "ratio": 0.14,
+    "sd": 0.009,
+    "overlap_d": 20.0,
+    "pnl": 0.06
+   },
+   {
+    "coin": "GLMR",
+    "S": "2024-05-15",
+    "migration_to": "ALPHA",
+    "ratio": 0.373,
+    "sd": 0.01,
+    "overlap_d": 20.0,
+    "pnl": 0.066
+   },
+   {
+    "coin": "KLAY",
+    "S": "2024-10-22",
+    "migration_to": "XEM",
+    "ratio": 0.139,
+    "sd": 0.015,
+    "overlap_d": 20.0,
+    "pnl": -0.04
+   },
+   {
+    "coin": "OCEAN",
+    "S": "2024-06-25",
+    "migration_to": "AGIX",
+    "ratio": 0.989,
+    "sd": 0.007,
+    "overlap_d": 20.0,
+    "pnl": -0.062
+   },
+   {
+    "coin": "RAD",
+    "S": "2024-05-14",
+    "migration_to": "FLM",
+    "ratio": 0.054,
+    "sd": 0.014,
+    "overlap_d": 20.0,
+    "pnl": 0.035
+   },
+   {
+    "coin": "SC",
+    "S": "2022-06-17",
+    "migration_to": "ICX",
+    "ratio": 70.856,
+    "sd": 0.015,
+    "overlap_d": 20.0,
+    "pnl": 0.288
+   }
+  ],
+  "real_by_year": {
+   "2021": [
+    1,
+    22.8,
+    22.8
+   ],
+   "2022": [
+    9,
+    35.2,
+    14.7
+   ],
+   "2023": [
+    2,
+    21.6,
+    21.6
+   ],
+   "2024": [
+    9,
+    5.3,
+    13.0
+   ],
+   "2025": [
+    10,
+    28.2,
+    26.9
+   ]
+  }
+ },
+ "confirm": {
+  "migrations": {
+   "n": 1,
+   "mean%": -20.2,
+   "median%": -20.2,
+   "hit": 0.0
+  },
+  "real": {
+   "n": 53,
+   "mean%": 18.14,
+   "median%": 20.5,
+   "hit": 0.81
+  },
+  "migration_list": [
+   {
+    "coin": "DEFI",
+    "S": "2025-08-11",
+    "migration_to": "RENDER",
+    "ratio": 0.005,
+    "sd": 0.01,
+    "overlap_d": 20.0,
+    "pnl": -0.202
+   }
+  ],
+  "real_by_year": {
+   "2025": [
+    14,
+    19.3,
+    16.2
+   ],
+   "2026": [
+    39,
+    17.7,
+    23.5
+   ]
+  }
+ }
+}
