@@ -50,11 +50,15 @@ class BTResult:
 
 def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None = None,
         cost: pd.DataFrame | float | None = None, band: float = 0.0, fee: float = TAKER_FEE,
-        cost_mult: float = 1.0, rebalance_every: int = 1, maker: dict | None = None) -> BTResult:
+        cost_mult: float = 1.0, rebalance_every: int = 1, maker: dict | None = None,
+        settle_delisted: bool = True) -> BTResult:
     """maker = execution.maker_fills(...) output + {"fee": maker fee}: trades on (t, asset) cells with hourly data use the
     passive policy (filled at the decision price for the maker fee, else drift since the decision + taker cost);
     other cells pay the taker cost. maker["skip_unfilled"]=True: post-only, an unfilled trade is not done (no drift paid,
-    the position stays where it was until the next rebalance). cost_mult scales fees/slippage, not the drift (a price fact, not an estimate)."""
+    the position stays where it was until the next rebalance). cost_mult scales fees/slippage, not the drift (a price fact, not an estimate).
+    settle_delisted (DLS, insilico 2026-11-28): a coin whose prices END more than 3 days before the panel does is delisted; the bar
+    after its last price the position is settled at that last price (paying the fee), as the exchange does. Before this, a missing
+    price meant 'keep whatever we hold' forever, so dead coins sat in the book as zero-return gross (bnall carry_trend 2026: .07 of .5)."""
     idx, cols = close.index, close.columns
     W = weights.reindex(index=idx, columns=cols).to_numpy()   # native dtype, rows cast to float64 below
     # 2026-11-19: prices, funding and costs stay in their native dtype and are turned into float64 returns/costs ONE ROW at a
@@ -94,6 +98,12 @@ def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None
         nosell = have & (M["fill_sell"] != 1)
 
     T, N = px.shape
+    gone = None
+    if settle_delisted and T > 1:
+        lastv = np.where(tradable.any(axis=0), T - 1 - np.argmax(tradable[::-1], axis=0), -1)
+        step = pd.Series(idx).diff().median()
+        grace = max(1, int(round(pd.Timedelta(days=3) / step))) if pd.notna(step) and step > pd.Timedelta(0) else 3
+        gone = np.where((lastv >= 0) & (lastv < T - 1 - grace), lastv, T)   # settle at t > gone
     w = np.zeros(N)
     out_r, out_g, out_to, out_c, out_f = (np.zeros(T) for _ in range(5))
     held = np.zeros((T, N), dtype=np.float32 if px.dtype == np.float32 else float)   # lean panels: reporting copy only
@@ -112,8 +122,14 @@ def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None
             out_r[t + 1:] = 0.0
             break
         w = w * (1.0 + r) / denom
-        # 2) rebalance at close of t
+        # 2) rebalance at close of t (first settle positions in delisted coins at their last price)
         cost_t = 0.0
+        if gone is not None:
+            sd = (t > gone) & (w != 0)
+            if sd.any():
+                cost_t = float(np.abs(w[sd]).sum()) * fee * cost_mult
+                out_to[t] = float(np.abs(w[sd]).sum())
+                w = np.where(sd, 0.0, w)
         tgt = W[t].astype(float)
         if t % rebalance_every == 0 and np.isfinite(tgt).any():
             tgt = np.where(np.isfinite(tgt) & tradable[t], tgt, 0.0)
@@ -129,10 +145,11 @@ def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None
                 cbt, cst_ = cb[t], cs[t]
             else:
                 cbt = cst_ = cost_row(t)
-            cost_t = float(np.clip(dw, 0, None) @ np.where(np.isfinite(cbt), cbt, 0.0)
-                           + np.clip(-dw, 0, None) @ np.where(np.isfinite(cst_), cst_, 0.0))
+            cost_t += float(np.clip(dw, 0, None) @ np.where(np.isfinite(cbt), cbt, 0.0)
+                            + np.clip(-dw, 0, None) @ np.where(np.isfinite(cst_), cst_, 0.0))
             w = w + dw
-            out_to[t] = np.abs(dw).sum()
+            out_to[t] += np.abs(dw).sum()
+        if cost_t > 0:
             w = w / (1.0 - cost_t) if cost_t < 1 else w
         out_c[t] = cost_t
         out_r[t] = (1.0 + tot) * (1.0 - cost_t) - 1.0

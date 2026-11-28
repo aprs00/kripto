@@ -69,3 +69,23 @@ def test_strategies_do_not_use_future_data(name):
     trunc = st.REGISTRY[name]({k: v.iloc[:cut] for k, v in p.items()})
     a, b = full.iloc[:cut].fillna(0), trunc.fillna(0)
     pd.testing.assert_frame_equal(a, b, check_exact=False, atol=1e-10)
+
+
+def test_delisted_coin_is_settled_at_last_price_but_short_gaps_are_held():
+    """DLS 2026-11-28: a coin whose prices end > 3 days before the panel is settled the bar after its last price (fee paid);
+    a 1-bar gap mid-series is still 'keep what we hold'. settle_delisted=False = the old behaviour."""
+    import numpy as np, pandas as pd
+    from kripto import backtest as bt
+    idx = pd.date_range("2024-01-01", periods=20, freq="1D", tz="UTC")
+    close = pd.DataFrame({"A": np.linspace(100, 119, 20), "B": 50.0, "C": 10.0}, idx)
+    close.loc[idx[6]:, "B"] = np.nan          # B delisted after bar 5
+    close.loc[idx[10], "C"] = np.nan          # C: one missing bar, then quoted again
+    w = pd.DataFrame(0.3, idx, close.columns)
+    new = bt.run(w, close, fee=1e-3)
+    old = bt.run(w, close, fee=1e-3, settle_delisted=False)
+    assert abs(new.weights.loc[idx[6], "B"] - 0.3) < 1e-4          # held through bar 6 (its value is its last price)
+    assert (new.weights.loc[idx[7]:, "B"] == 0).all()              # settled at the close of bar 6
+    assert (old.weights.loc[idx[7]:, "B"] > 0.25).all()            # old: held forever
+    assert np.isclose(new.costs.iloc[6], 0.3 * 1e-3, rtol=0.2)      # settlement fee (B) + small rebalancing drift trades
+    assert new.weights.loc[idx[11], "C"] > 0.29                     # short gap kept
+    assert np.allclose(new.returns.iloc[:6], old.returns.iloc[:6])

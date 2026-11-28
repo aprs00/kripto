@@ -8414,6 +8414,36 @@
    "verdict": "OPEN",
    "reason": "2025-26 carry_trend income = longs in extreme-negative-funding squeezes: net positive after price give-back (+78..+112 bp/d per unit gross), live universe reaches them, but 3 days = all 2026 income; judge live funding at 30 d",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DLS",
+   "prio": 1.4,
+   "group": "T",
+   "title": "bt.run held positions in delisted coins forever (zero-return gross; bnall carry_trend 2026 .07 of .5 gross): settle at the last price, measure what it changes",
+   "src": "CTF a (found), backtest.py 'keep whatever we hold'",
+   "status": "wip",
+   "due": "2026-11-28T23:00",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "fix in kripto/backtest.run (settle_delisted=True: coin whose prices end > 3 d before the panel is settled the next bar at its last price, fee paid; short gaps still held) + known-answer test; lean reference test pinned to the old rule",
+     "status": "done",
+     "result": "settle_delisted=True default in bt.run: settled the bar after the last price (prices end > 3 d before panel end), fee paid; 1-bar gaps held; known-answer test + lean reference test pinned to settle_delisted=False; pytest 232 passed",
+     "date": "2026-11-28",
+     "evidence": "ctf_abc"
+    },
+    {
+     "id": "b",
+     "what": "impact on the main books' own configs, old vs new rule: bnall carry_trend, blend(carry_trend, carry, xsmom), flow lb3 cap .05; HL blend(listing_short, lowvol, tsmom, slow .33): SR full / 2024-26, mean gross, stale gross by year",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "live engine: what paper/venue_bn/venue HL do with a held coin that stops trading (code read + state/paper.db positions in coins no longer in the exchange filters); fix if it holds forever",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }

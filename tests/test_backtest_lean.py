@@ -105,7 +105,7 @@ def test_rowwise_equals_reference():
         for dtype in ("float64", "float32"):
             w, px, fnd, slip = _case(seed, dtype)
             for args, kw in (((fnd, slip), {}), ((fnd, slip), {"band": 0.02, "cost_mult": 2.0}), ((None, 0.001), {}), ((), {})):
-                a, b = ref_run(w, px, *args, **kw), bt.run(w, px, *args, **kw)
+                a, b = ref_run(w, px, *args, **kw), bt.run(w, px, *args, settle_delisted=False, **kw)   # ref = pre-DLS rule
                 # float32 (lean) panels: float32 cost frame and float32 reporting weights -> ~1e-10 on returns, ~1e-7 on weights
                 tol = 1e-12 if dtype == "float64" else 1e-9
                 for f in ("returns", "gross", "turnover", "costs", "funding"):
