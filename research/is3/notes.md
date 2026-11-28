@@ -1930,3 +1930,10 @@ DLP a/b/c: HL meta keeps 56/235 delisted coins with a frozen markPx and empty bo
 ## CTP power of CTF's live funding judge (23:1x UTC 11-28)
 ctp_ab.json: carry_trend funding/gross 2024-26 mean 10.6, median 2.2, sd 23.8 bp/d, AC1 .54 (1.7/7.9/23.6 by year): 'live >= 0.5x bt mean' false-fails 41-47 % of windows.
  Same-days design (1-day-late proxy) MDE 4.5/3.2/2.6 bp/d at 30/60/90 d. Clause in backlog CTF (~12-26). CLOSED OPEN. Also checked: bnall funding = sum of prints per day (1h/4h intervals fine).
+
+## DLX delisting-window P&L (think-through 23:1x UTC 11-28, before any run)
+Mechanism: Binance announces a delisting ~5-10 days ahead; spot holders and market makers dump, open interest unwinds, funding goes extreme either way. Books with a short tilt
+ on dying coins (carry shorts high-funding junk, flow shorts net taker selling, lowvol shorts high-vol names) would earn the crash; longs eat it. Unstated: is this executable?
+ volume falls (or spikes on the announcement), the slippage model prices it from trailing volume; short borrow does not apply to perps, but Binance may raise margin / reduce max
+ leverage, forcing exits. Change my mind: if positions in final-30-day windows are > 20 % of a main config's P&L in any year, its edge leans on delisting crashes -> haircut by the
+ executability check; < 5 % -> irrelevant, close.

@@ -8531,6 +8531,33 @@
    "verdict": "OPEN",
    "reason": "judge written with its power: same-days replay MDE 4.5 bp/d at 30 d; average-based clause has none (41-47 % false fails), kept as disaster check",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DLX",
+   "prio": 2.2,
+   "group": "T",
+   "title": "Do the main books earn (or lose) on coins' final weeks before delisting? (announcement crash: shorts earn it, longs eat it; is that P&L executable)",
+   "src": "DLS (168 bnall coins delisted, 56 on HL)",
+   "status": "wip",
+   "due": "2026-11-28T23:10",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "event study bnall: each delisted coin's last 30 days (simple return path vs BTC, volume vs its own 90-d median, funding); HL the same for its delisted coins with data",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "main configs (carry_trend, blend_nested@bn mix, flow lb3 cap .05; HL main blend): P&L from positions held in a coin's final 30 days, by side, as share of total P&L by year; SR without those positions",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "executability: in the final days volume and the slippage model's cost on those trades; would live have been able to enter/exit (min order, depth proxy = dollar volume)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
