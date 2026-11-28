@@ -8935,6 +8935,33 @@
    "verdict": "OPEN",
    "reason": "unseen young-coin delistings: median +21 % vs placebo +4 %, 2026 8/8 positive, but one -131 % squeeze makes the mean insignificant (clustered t .72): supports the direction, flags the tail",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSC",
+   "prio": 2.4,
+   "group": "T",
+   "title": "DSQ squeeze tail: what separates the delisting squeezes that hurt the short (MEMEFI -131 %, ALPACA, VIDT, OM) from the normal bleed; state -> distribution at entry",
+   "src": "DSQ, DSY, DSV",
+   "status": "wip",
+   "due": "2026-11-28T23:40",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "all Binance DSQ events (explore+confirm+young, every funding bucket, seen: descriptive): features at entry = price change S-240h..A, funding trend (3-d vs 7-d), volume decay after A, OI change (metrics_full, 5-min, from 2024-11) and all_acct_ls; dose curves of short P&L and of P(pnl < -30 %) per feature",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "one written candidate guard from (a) (a single threshold, mechanism stated before choosing) applied to the HL delistings (DSV, independent) as the only check; no tuning",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if b holds on HL: add the guard as a SECOND reported clause in delist_ledger (the frozen rule stays primary); else record the tail as unpredictable and keep size small (DSB 10 %)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
