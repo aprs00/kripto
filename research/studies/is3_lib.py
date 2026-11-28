@@ -229,3 +229,22 @@ if __name__ == "__main__" and sys.argv[1:] == ["fdr"]:
     for k, p in sorted(ps.items(), key=lambda x: x[1]):
         print(f"{'KEEP' if k in keep else '    '} p={p:.4f} {k}")
     print(f"{len(keep)}/{len(ps)} confirm cards survive a 10% false-discovery rate; explore cards run: {sum(r['sample'] == 'explore' for r in rows)}")
+
+
+# ---------------------------------------------------------------- delistings (DSQ 2026-11-28)
+def bn_delisted(info_path: str = "data/bn/live_exchange_info.json") -> set[str]:
+    """Binance USDT perps listed in exchangeInfo but NOT trading now (SETTLING etc.), by symbol (e.g. 'ALPACAUSDT'). Symbols absent from
+    exchangeInfo altogether are not included: check them by hand.
+    Use this, never 'the archive's last bar', to call a coin delisted: monthly archives (klines_1h_all) end at the last downloaded month for
+    live coins too (DSQ's first confirm run counted 451 live coins at 2026-11-01 00:00 as settlements)."""
+    info = json.loads(Path(info_path).read_text())
+    trading = {x["symbol"] for x in info["symbols"] if x.get("status") == "TRADING"}
+    return {x["symbol"] for x in info["symbols"] if x["symbol"] not in trading}
+
+
+def bn_settlement(hourly: pd.DataFrame, symbol: str, delisted: set[str]) -> pd.Timestamp | None:
+    """Settlement time of a delisted perp = close of its last hour with volume (`hourly` indexed by close time, column qv); None if still trading."""
+    if symbol not in delisted:
+        return None
+    live = hourly[hourly["qv"] > 0]
+    return live.index[-1] if len(live) else None

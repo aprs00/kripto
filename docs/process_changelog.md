@@ -279,3 +279,7 @@ bt.run held positions in coins whose prices ended forever (zero-return gross plu
 valued it at 0 and froze the book's peak/kill switch. Fixed both (backtest settle_delisted=True default; paper.settle_unmarked after 3 unmarked runs) with
 known-answer tests. Research numbers before 11-28 23:00 carry the old rule (SR moves <= .03 on the main configs, research/is3/dls_b.json; gross 3-12 % too high).
 Found because a reach check compared research holdings with the live universe directly (standing lesson: compare research inputs with live inputs).
+
+## 2026-11-28 23:3x insilico DSQ: archive end != delisting
+DSQ's first confirm run counted 451 live coins as 'settlements' because the 1h monthly archive ends at the last downloaded month. Added is3_lib.bn_delisted() /
+bn_settlement() (exchangeInfo status) with a test, and a standing lesson in CLAUDE.md. The contaminated run is kept (research/is3/dsq_confirm_buggy_sample.json) and disclosed.

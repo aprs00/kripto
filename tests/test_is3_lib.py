@@ -125,3 +125,17 @@ def test_fdr_keeps_strong_and_drops_weak():
     ps = {"a": 0.0005, "b": 0.04, "c": 0.2, "d": 0.5, "e": 0.9}
     assert L.bh(ps, q=0.10) == {"a", "b"} or L.bh(ps, q=0.10) == {"a"}
     assert L.bh({"a": 0.0005, "b": 0.3, "c": 0.4}, q=0.10) == {"a"}
+
+
+def test_bn_delisted_uses_exchange_status_not_archive_end(tmp_path):
+    import json
+    import pandas as pd
+    from research.studies import is3_lib as L
+    ip = tmp_path / "i.json"
+    ip.write_text(json.dumps({"symbols": [{"symbol": "AUSDT", "status": "TRADING"}, {"symbol": "BUSDT", "status": "SETTLING"}]}))
+    dl = L.bn_delisted(str(ip))
+    assert dl == {"BUSDT"}
+    idx = pd.date_range("2026-10-01", periods=5, freq="1h", tz="UTC")
+    h = pd.DataFrame({"qv": [1.0, 1.0, 1.0, 0.0, 0.0]}, idx)
+    assert L.bn_settlement(h, "AUSDT", dl) is None             # archive ends, coin still trading: not a settlement
+    assert L.bn_settlement(h, "BUSDT", dl) == idx[2]

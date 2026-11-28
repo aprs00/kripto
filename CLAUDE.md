@@ -231,6 +231,8 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   When input data are rebuilt (backfills), re-run the main books' own configs on the new data before quoting them (11-28: HL main headline 1.87 was 1.45).
   Books on different clocks (decision anchors, bar offsets) are compared and averaged only on ONE common clock (hourly P&L, then common days): averaging shifted
   daily windows smooths returns and inflates SR by construction (11-28 PDX: a fake x1.25 'phase diversification' on every leg).
+* **An archive's last bar is not a delisting** (11-28 DLS/DSQ): monthly archives end at the last downloaded month for live coins too. Call a coin delisted by
+  exchangeInfo status (`is3_lib.bn_delisted()`); the engine and the live books now settle delisted positions at the last price (bt.run settle_delisted, paper.settle_unmarked).
 * **A connection is not data; a heartbeat is not health.** Check that data arrives and that each source's last bar is recent (`scripts.data_status`);
   count restarts of auto-restarting services. A number that is legitimately small early on can hide a pipeline that will never grow it.
 * **"Nothing to do" is a fault.** An idle queue, a skipped session, a book that never trades: fix it in the session that sees it (11-26: InSilico idle 40 h).
