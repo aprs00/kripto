@@ -253,3 +253,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * FIS when Binance starts charging funding more often on a coin, nothing new happens beyond what the funding level already says; it is the same squeezed-coin pattern as CTF.
 * DSH the same delisting short checked on Hyperliquid's prices for the same coins points the same way and about as strongly, but only seven cases exist, too few to prove it.
 * DSB run as a small book (a tenth of the account per announced delisting), that short would have earned about a third a year with a worst fall of 15 %, unrelated to the Binance book; this is hindsight on seen data, so the live ledger still has to show it.
+* BLH coins already on Hyperliquid seemed to rise the day before Binance lists them, but only four such listings happened since mid-2025 and they did not repeat it; too rare to use.

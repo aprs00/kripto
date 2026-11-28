@@ -8826,7 +8826,7 @@
    "group": "T",
    "title": "Binance perp listing of a coin already on Hyperliquid (exchangeInfo onboardDate; PENDING_TRADING is live-observable): HL price around the listing (announcement pump, sell-the-news)",
    "src": "DSQ (exchangeInfo as an event source), HLX",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:35",
    "sessions": 1,
    "forms": [
@@ -8841,14 +8841,22 @@
     {
      "id": "b",
      "what": "live lead: when does the cached exchangeInfo first show a PENDING_TRADING perp vs its onboardDate (record the current one; extend scripts/delist_ledger record() to pending listings)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "event rate ~4 per 16 months for coins already on HL (HL listing drought, LDR): a forward ledger would need years; not built",
+     "date": "2026-11-28"
     },
     {
      "id": "c",
      "what": "if a shows a window beating placebo after HL costs: prereg + confirm 2025-07+ once; else diagnose",
-     "status": "planned"
+     "status": "done",
+     "result": "CONFIRM (onboard 2025-07..2026-11, one look): n 4 only; -24..0 h mean +3.2 / median +0.6 %, t .42 -> FAILS (median < 2 %, t < 2); post-listing 0..+24 h -16.4 / -13.5 %. No power (n 4, explore n 9): too few events, not a dead mechanism",
+     "date": "2026-11-28",
+     "evidence": "blh_confirm"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "too few events: explore n 9 (HL rises into the Binance listing, median +4.4 %), confirm n 4 fails the prereg (median +0.6 %, t .42); no power either way",
+   "closed": "2026-11-28"
   }
  ]
 }

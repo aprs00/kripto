@@ -1988,3 +1988,4 @@ Binance perp listings bring a new, larger leveraged venue to a coin that already
  for a perp-only listing the new venue adds shorting capacity -> the HL price may fall after the listing (sell-the-news / hedgers can now short size), HLX found coins already on
  HL decay little after their BN listing. Unstated: timing; Binance announces perp listings hours to a day ahead and exchangeInfo shows PENDING_TRADING before onboardDate.
 Change my mind: any window's HL return beats the same-coin placebo by > 2x HL round-trip cost (~20-50 bp) with the same sign in both explore halves -> worth a prereg; else no.
+BLH a/c (is3_blh.py, blh_a/confirm.json): explore n 9 (-24..0 h median +4.4 %), prereg, confirm n 4 fails (median +0.6 %). b skipped (4 events / 16 months). CLOSED OPEN: too few.
