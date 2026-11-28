@@ -8467,7 +8467,10 @@
     {
      "id": "a",
      "what": "HL: do delisted coins stay in meta/assetCtxs (isDelisted, markPx frozen)? if so a held one keeps a stale mark and rebalance tries to trade it; read hl.py/paper.refresh_data + the cached universe; fix so a delisted HL coin is settled, not traded at a stale mark",
-     "status": "planned"
+     "status": "done",
+     "result": "HL meta keeps 56 delisted coins of 235 with a frozen markPx (no mid, 0 volume/OI): a held one was 'priced' at the settlement price but rebalance would call simulate_fill on an empty book (IndexError, whole HL step). Fix: settle_unmarked(delisted=isDelisted set) settles at once at the frozen mark; test; held & delisted today: none",
+     "date": "2026-11-28",
+     "evidence": "dls_b"
     },
     {
      "id": "b",

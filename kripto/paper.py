@@ -262,13 +262,15 @@ def sleeve(store: Store, book: str) -> dict[str, float]:
 SETTLE_AFTER_RUNS = 3   # DLS: consecutive hourly runs a held coin may lack a mark before it is treated as delisted
 
 
-def settle_unmarked(store: Store, venue: str, marks: dict[str, float], fee_rate: float, runs: int = SETTLE_AFTER_RUNS) -> list[tuple]:
+def settle_unmarked(store: Store, venue: str, marks: dict[str, float], fee_rate: float, runs: int = SETTLE_AFTER_RUNS,
+                    delisted=()) -> list[tuple]:
     """DLS (insilico 2026-11-28). A held coin that the venue stops quoting (delisted) used to be skipped by `rebalance` forever,
     valued at 0 in book_equity and it froze the peak / kill switch (`priced` false). Exchanges settle delisted contracts at a
     settlement price; here: keep the last mark of every held coin (meta last_marks_<venue>), count consecutive runs without a
     mark (meta unmarked_<venue>) and after `runs` of them close the position at the last mark, paying the taker fee, with a
     WARN event. Venue books only (not pair legs, not ladder-sleeve coins: those get a WARN and are left alone). Returns settled
-    (book, coin, size, px)."""
+    (book, coin, size, px). `delisted` (DLP, HL): coins the venue flags as delisted; HL keeps them in its meta with a frozen
+    markPx (the settlement price) and an empty book, so they are settled at once at that mark instead of being traded."""
     held = [(b, c, sz) for b, c, sz in store.q("select book, coin, size from positions where size!=0") if book_venue(b) == venue]
     last = json.loads(store.get_meta(f"last_marks_{venue}", "{}"))
     miss = json.loads(store.get_meta(f"unmarked_{venue}", "{}"))
@@ -277,6 +279,10 @@ def settle_unmarked(store: Store, venue: str, marks: dict[str, float], fee_rate:
             last[c] = float(marks[c])
     gone = {c for _, c, _ in held if not marks.get(c, 0.0) > 0}
     miss = {c: int(miss.get(c, 0)) + 1 for c in gone}
+    for _, c, _ in held:
+        if c in delisted and c in last:
+            gone.add(c)
+            miss[c] = max(miss.get(c, 0), runs)
     done = []
     for b, c, sz in held:
         if c not in gone or miss[c] < runs:
@@ -520,7 +526,7 @@ def run_once():
                                               fill=lambda c, d: simulate_fill(hl, c, d, l2),
                                               round_min=book.startswith("small:"))
     with trade_lock():
-        settle_unmarked(store, "hl", marks, TAKER_FEE)
+        settle_unmarked(store, "hl", marks, TAKER_FEE, delisted={c for c, r in ctx.items() if r.get("isDelisted")})
         books = run_books(store, entries, risk, marks, strat_w, last_bar, "main", reb)
     store.set_meta("hl_trades_done", now_iso())   # fill-delay audit: trades finished, before funding/BN/pair/collector
     try:

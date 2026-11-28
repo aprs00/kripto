@@ -231,3 +231,15 @@ def test_unmarked_held_coin_is_settled_at_its_last_mark_after_three_runs(tmp_pat
     assert abs(s.cash("shadow:x@bn") - (1000.0 - 60.0 - 0.06)) < 1e-9
     assert s.positions("shadow:x") == {"DEAD": 2.0}
     assert s.q("select reason from fills where book='shadow:x@bn'")[0][0] == "delisted_settle"
+
+
+def test_hl_flagged_delisted_coin_is_settled_at_once_at_its_frozen_mark(tmp_path):
+    """DLP a: HL keeps delisted coins in meta with a frozen markPx and an empty book; settle immediately at that mark."""
+    from kripto import paper as P
+    s = P.Store(tmp_path / "p.db")
+    s.ensure_book("shadow:x", 1000.0)
+    s.x("insert into positions values(?,?,?)", "shadow:x", "OLD", 4.0)
+    s.x("insert into positions values(?,?,?)", "shadow:x", "BTC", 0.01)
+    done = P.settle_unmarked(s, "hl", {"OLD": 2.5, "BTC": 90000.0}, 0.0, delisted={"OLD", "NOTHELD"})
+    assert done == [("shadow:x", "OLD", 4.0, 2.5)]
+    assert s.positions("shadow:x") == {"BTC": 0.01} and abs(s.cash("shadow:x") - 1010.0) < 1e-9
