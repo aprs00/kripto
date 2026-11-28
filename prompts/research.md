@@ -105,7 +105,7 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   Quote trades, net bp/trade, day-clustered t, top-3-day share; verdict only at >= 60 z=8 trades AND >= 1 cascade day; no parameter change ever (it is the frozen 11-15 rule).
 * Delisting forward ledger (DSQ d, insilico 2026-11-28): `.venv/bin/python -m scripts.delist_ledger --score` (frozen DSQ_post_announcement_short: short the close of the first
   full hour after a perp's deliveryDate appears in the cached exchangeInfo, cover S-24h, only if trailing-3-d funding is in [-10, 5) bp/day; confirm n 54 median +20 % but
-  placebo clause failed). Quote scheduled / scored / traded and the traded mean+median. At >= 20 traded events: CONFIRMED if mean AND median > +5 % with settlement-day t > 2; then a book (research session).
+  placebo clause failed). Quote scheduled / scored / traded and the traded mean+median. At >= 20 traded events: CONFIRMED if mean AND median > +5 % with settlement-day t > 2 (power .76, false pass .07); judged once at 20, no extension; then a book (research session).
 * Live vs backtest (T0a, LVB 2026-11-28): `nice -n 19 .venv/bin/python -m scripts.live_vs_backtest --since <last alloc/main_scale change>` (shadows)
   and the same with `--main` (main, main_bn + small twins). corr < .7 or live below replay by > 3 % = a fault to chase that day; a small: twin that holds
   far less gross than its sibling is the min-order limit, say so next to its return in STATUS.md.
