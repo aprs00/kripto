@@ -103,6 +103,9 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   history +3.9 bp/unit with ~100 % fills; judge at >= 60 order-days that include a high-vol week (the risk is the rare unfilled runaway, not the mean).
 * Liquidation fade on HL (E1H 2026-11-28): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e1h` (frozen lshock z=8 / z=6 on HL 1-min since 11-12, unseen venue).
   Quote trades, net bp/trade, day-clustered t, top-3-day share; verdict only at >= 60 z=8 trades AND >= 1 cascade day; no parameter change ever (it is the frozen 11-15 rule).
+* Delisting forward ledger (DSQ d, insilico 2026-11-28): `.venv/bin/python -m scripts.delist_ledger --score` (frozen DSQ_post_announcement_short: short the close of the first
+  full hour after a perp's deliveryDate appears in the cached exchangeInfo, cover S-24h, only if trailing-3-d funding is in [-10, 5) bp/day; confirm n 54 median +20 % but
+  placebo clause failed). Quote scheduled / scored / traded and the traded mean+median. At >= 20 traded events: CONFIRMED if mean AND median > +5 % with settlement-day t > 2; then a book (research session).
 * Live vs backtest (T0a, LVB 2026-11-28): `nice -n 19 .venv/bin/python -m scripts.live_vs_backtest --since <last alloc/main_scale change>` (shadows)
   and the same with `--main` (main, main_bn + small twins). corr < .7 or live below replay by > 3 % = a fault to chase that day; a small: twin that holds
   far less gross than its sibling is the min-order limit, say so next to its return in STATUS.md.

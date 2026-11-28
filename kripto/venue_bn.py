@@ -262,4 +262,10 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
             store.set_meta("bn_funding_cache_bar", last_bar)
         except Exception as e:                                   # a stale cache only ages the carry signal
             store.event("WARN", f"bn funding cache refresh failed: {e!r}")
+    try:   # DSQ d (insilico 11-28): forward ledger of scheduled delistings; reads the cached exchangeInfo only, no request
+        from scripts import delist_ledger
+        for sym in delist_ledger.record():
+            store.event("INFO", f"delist ledger: {sym} scheduled for delisting (deliveryDate set)")
+    except Exception as e:
+        store.event("WARN", f"delist ledger record failed: {e!r}")
     return {"bn": bn, "coins": coins, "marks": marks, "filters": filters}

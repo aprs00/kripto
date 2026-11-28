@@ -8577,7 +8577,7 @@
    "group": "T",
    "title": "Scheduled Binance delistings (exchangeInfo deliveryDate, live-observable): the final ~3 days into the 09:00 settlement, side by funding crowding (ALPACA-type squeeze vs the median -18 % last week)",
    "src": "DLX (ALPACA), exchangeInfo deliveryDate",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:15",
    "sessions": 1,
    "forms": [
@@ -8617,10 +8617,16 @@
     {
      "id": "d",
      "what": "live forward ledger: scripts/delist_ledger.py reads the cached exchangeInfo (no new requests) each trader run, records TRADING perps whose deliveryDate is set (first-seen time = announcement proxy), and scores the frozen rule (short at first-seen+1h, cover S-24h, funding bucket) with fapi klines for that symbol; retro prints it",
-     "status": "planned",
-     "added": "2026-11-28"
+     "status": "done",
+     "added": "2026-11-28",
+     "result": "scripts/delist_ledger.py (record from the cached exchangeInfo in the hourly BN step, no request; --score with <= 2 public requests per event; known-answer tests); retro line in prompts/research.md; clause: >= 20 traded events (~4-5 months at 2026's ~1.3 delistings/week), CONFIRMED iff mean AND median > +5 % and settlement-day t > 2 (confirm sd ~25 % -> SE ~5.6 % at 20, MDE ~11 % vs the +17 % confirm mean). 0 scheduled today",
+     "date": "2026-11-28",
+     "evidence": "dsq_confirm"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "post-announcement delisting short (uncrowded funding) is large on both samples (explore median +14 %, confirm +20 %, t 3.05) but failed the written placebo clause (2.31 vs 2 %) and history cannot time the announcement; frozen forward ledger from exchangeInfo deliveryDate decides (>= 20 traded)",
+   "closed": "2026-11-28"
   }
  ]
 }
