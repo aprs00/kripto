@@ -52,8 +52,11 @@ def record(info_path: Path = INFO, path: Path = LEDGER) -> list[str]:
             continue
         key = f"{x['symbol']}:{dd}"
         if key not in led["events"]:
+            ob = int(x.get("onboardDate") or 0)
             led["events"][key] = {"symbol": x["symbol"], "S_ms": dd, "S": str(pd.Timestamp(dd, unit="ms", tz="UTC")),
-                                  "first_seen_ms": seen_ms, "first_seen": str(pd.Timestamp(seen_ms, unit="ms", tz="UTC")), "scored": False}
+                                  "first_seen_ms": seen_ms, "first_seen": str(pd.Timestamp(seen_ms, unit="ms", tz="UTC")), "scored": False,
+                                  # DSY 11-28: report young (listed < 200 d before S) vs seasoned separately at the 20-event look
+                                  "onboard_ms": ob, "young": bool(ob and dd - ob < 200 * 24 * H)}
             new.append(x["symbol"])
     if new:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,6 +110,10 @@ def table(path: Path = LEDGER) -> str:
     head = f"delist ledger: {len(ev)} scheduled, {len(sc)} scored, {len(tr)} traded"
     if tr:
         head += f"; traded mean {np.mean(tr) * 100:+.1f} %, median {np.median(tr) * 100:+.1f} %, hit {np.mean(np.array(tr) > 0):.2f}"
+        for lab, yg in (("young", True), ("seasoned", False)):
+            x = [e["pnl"] for e in sc if e["traded"] and bool(e.get("young")) == yg]
+            if x:
+                head += f"; {lab} n {len(x)} median {np.median(x) * 100:+.1f} %"
     return head
 
 

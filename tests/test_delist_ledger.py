@@ -8,7 +8,8 @@ H = 3_600_000
 
 def test_record_takes_only_trading_perps_with_a_delivery_date(tmp_path):
     info = {"symbols": [
-        {"symbol": "AAAUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "TRADING", "deliveryDate": 1_800_000_000_000},
+        {"symbol": "AAAUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "TRADING", "deliveryDate": 1_800_000_000_000,
+         "onboardDate": 1_790_000_000_000},
         {"symbol": "BBBUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "TRADING", "deliveryDate": 4133404800000},
         {"symbol": "CCCUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "SETTLING", "deliveryDate": 1_700_000_000_000},
         {"symbol": "BTCUSDT_261225", "contractType": "CURRENT_QUARTER", "quoteAsset": "USDT", "status": "TRADING", "deliveryDate": 1_800_000_000_000}]}
@@ -18,6 +19,7 @@ def test_record_takes_only_trading_perps_with_a_delivery_date(tmp_path):
     assert D.record(ip, lp) == []                                   # idempotent
     e = json.loads(lp.read_text())["events"]["AAAUSDT:1800000000000"]
     assert e["first_seen_ms"] == 1_799_000_000_000 and not e["scored"]
+    assert e["young"] is True and e["onboard_ms"] == 1_790_000_000_000        # listed ~116 d before S
 
 
 def test_score_event_known_answer():
