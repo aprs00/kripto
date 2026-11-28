@@ -8375,6 +8375,33 @@
    "verdict": "OPEN",
    "reason": "rule frozen + one HL config pre-registered for the 2027-01-02 refit; binds only on HL listing_short (2026 86 % of days, scale .48); no BN effect",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "CTF",
+   "prio": 2.6,
+   "group": "T",
+   "title": "main_bn's carry_trend income moved to extreme-negative-funding longs (CTD): can live reach it, is it real net of price, and how much event risk",
+   "src": "CTD c, backlog CTF",
+   "status": "wip",
+   "due": "2026-11-28T22:50",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "live reach: main_bn / shadow:blend_nested@bn / shadow:carry_trend@bn funding rows vs a backtest replay of the same books on the overlapping days (bnall to 11-22): funding per unit gross, share from names with |rate| > 10 bp/8h, which coins live missed and why (universe, min order)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "dose: carry_trend long positions by trailing funding-level bucket (bnall 2021-26): funding received vs price P&L per unit gross, simple returns, by year; does price give the funding back (squeeze unwind)?",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "event risk: the extreme-funding sleeve's worst days, top-3-day share, max 1-day loss per name vs the rest of the book; concentration per name at the live 5 % alt cap",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
