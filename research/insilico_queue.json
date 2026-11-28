@@ -8475,7 +8475,10 @@
     {
      "id": "b",
      "what": "pair books (venue_pair) and the ladder sleeve: what happens to an unquoted leg (code read); extend settle_unmarked or WARN in health if a pair leg is unquoted",
-     "status": "planned"
+     "status": "done",
+     "result": "pair books: an unquoted leg was skipped by rebalance forever (other leg closed at the next daily rebalance -> one-legged, only twin_check WARNs); now settle_unmarked(venue 'pair', HL-delisted legs at once) inside venue_pair's trade_lock; test. Ladder sleeve coins: WARN only (60-min holds, top-20 names)",
+     "date": "2026-11-28",
+     "evidence": "dls_b"
     },
     {
      "id": "c",

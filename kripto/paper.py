@@ -553,7 +553,8 @@ def run_once():
         if bn_run and any(venue_of(sc) == "pair" for sc in cfg.values()):
             try:  # two-venue books (X2); needs both venues' marks, never breaks either venue's own books
                 from . import venue_pair
-                venue_pair.run(store, cfg, risk, hl, bn_run, marks, sz_dec, coins)
+                venue_pair.run(store, cfg, risk, hl, bn_run, marks, sz_dec, coins,
+                               hl_delisted={c for c, r in ctx.items() if r.get("isDelisted")})
             except Exception as e:
                 store.event("ERROR", f"pair venue failed: {e!r}")
     if os.environ.get("KRIPTO_COLLECT", "1") == "1":  # T6a: non-backfillable HL data; never breaks trading

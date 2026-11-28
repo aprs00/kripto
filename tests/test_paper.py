@@ -243,3 +243,15 @@ def test_hl_flagged_delisted_coin_is_settled_at_once_at_its_frozen_mark(tmp_path
     done = P.settle_unmarked(s, "hl", {"OLD": 2.5, "BTC": 90000.0}, 0.0, delisted={"OLD", "NOTHELD"})
     assert done == [("shadow:x", "OLD", 4.0, 2.5)]
     assert s.positions("shadow:x") == {"BTC": 0.01} and abs(s.cash("shadow:x") - 1010.0) < 1e-9
+
+
+def test_pair_leg_flagged_delisted_on_hl_is_settled_and_bn_leg_untouched(tmp_path):
+    """DLP b: settle_unmarked on venue 'pair' works on <COIN>@hl / <COIN>@bn legs."""
+    from kripto import paper as P
+    s = P.Store(tmp_path / "p.db")
+    s.ensure_book("shadow:f@pair", 1000.0)
+    s.x("insert into positions values(?,?,?)", "shadow:f@pair", "OLD@hl", -3.0)
+    s.x("insert into positions values(?,?,?)", "shadow:f@pair", "OLD@bn", 3.0)
+    done = P.settle_unmarked(s, "pair", {"OLD@hl": 2.0, "OLD@bn": 2.0}, 0.0, delisted={"OLD@hl"})
+    assert done == [("shadow:f@pair", "OLD@hl", -3.0, 2.0)]
+    assert s.positions("shadow:f@pair") == {"OLD@bn": 3.0}

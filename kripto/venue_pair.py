@@ -250,7 +250,7 @@ def main_live(store: P.Store, entries: dict) -> bool:
 
 
 def run(store: P.Store, cfg: dict, risk: dict, hl, bn_run: dict, hl_marks: dict, sz_dec: dict, hl_coins: list[str],
-        now: pd.Timestamp | None = None):
+        now: pd.Timestamp | None = None, hl_delisted=()):
     """One hourly step for the two-venue books. Funding is accrued every hour; trading happens once per closed day."""
     entries = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == "pair"}
     bn, filters = bn_run["bn"], bn_run["filters"]
@@ -307,6 +307,8 @@ def run(store: P.Store, cfg: dict, risk: dict, hl, bn_run: dict, hl_marks: dict,
                     min_notional=min_notional, fee_rate=lambda col: TAKER_FEE if col.endswith("@hl") else V.TAKER_FEE_BN)
 
     with P.trade_lock():   # every hour: account transfers/guard (KS1), kill switch + retired close-out; trades only when strat_w has the new day
+        # DLP b: a leg the venue stops quoting (or HL flags delisted) is settled at its last mark; the pair's other leg closes at the next daily rebalance
+        P.settle_unmarked(store, "pair", marks, V.TAKER_FEE_BN, delisted={f"{c}@hl" for c in hl_delisted})
         for (b, halted) in store.q("select name, halted from books"):
             if P.book_venue(b) != "pair" or halted:
                 continue
