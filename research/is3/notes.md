@@ -1964,3 +1964,10 @@ No chat records (from CTF). Binance shortens a perp's funding interval (8h -> 4h
  beats the matched same-funding-decile baseline by > 3 % with the same sign in >= 2 of 3 explore years -> continuation; opposite sign -> exhaustion; neither -> no event beyond the level.
 FIS a/b (is3_fis.py, fis_a_to2024.json, fis_ab.json): explore <= 2024 only 30 switches -> extended to 2025-06 before looking (53). Neg-funding switches (f3 -306 bp/d): 3 d price -3.6 mean /
  -8.1 median, funding to longs +7.7 % -> long +4 % mean, median < 0 = CTF sleeve again. The cap forces the switch: no event beyond the level. c skipped. CLOSED OPEN; 2025-07+ unseen.
+
+## DSH DSQ on Hyperliquid prices (think-through 23:2x UTC 11-28, before any run)
+If the post-announcement drift is selling pressure from Binance-specific forced flows (spot delisting, MMs pulling, Binance-only holders), HL's perp of the same coin should be
+ dragged by arbitrage (HL marks to an oracle built from spot venues incl. Binance spot) -> same drift, possibly with a basis. If it is Binance-perp-specific (OI unwind on that
+ contract), HL may not follow. Unstated: HL keeps listing many of these coins, so HL is where a short could be held THROUGH the settlement; HL funding may differ. Only ~23 coins
+ overlap (4h candles), many migrations (FTM, MATIC, RNDR, MKR) where no drift is expected. Change my mind: HL short mean AND median > 0 after HL costs on >= 10 events -> the drift
+ is the coin, not the contract; < 0 -> Binance-contract-specific.

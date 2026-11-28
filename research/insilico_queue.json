@@ -8665,6 +8665,33 @@
    "verdict": "OPEN",
    "reason": "interval switches ~ the funding level itself (forced at the cap); after neg-funding switches longs net +4 % mean / negative median over 3 d = CTF's extreme-funding sleeve; no separate event; 2025-07+ unseen",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSH",
+   "prio": 2.4,
+   "group": "T",
+   "title": "DSQ frozen replication on unseen prices: the same coin's Hyperliquid perp after a Binance delisting announcement (HL keeps listing it)",
+   "src": "DSQ (prereg DSQ_post_announcement_short), standing lesson: frozen replication on unseen instruments",
+   "status": "wip",
+   "due": "2026-11-28T23:25",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "frozen DSQ rule with Binance's detector A, S and funding bucket, P&L on HL 4h candles (short at the first HL 4h close >= A+1h, cover the last 4h close <= S-24h), HL costs (4.5 bp + slippage_model at HL $vol); all samples (HL prices are unseen); n, mean, median, MDE",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "HL funding over the same holds (data/hl/funding): does the HL short pay or receive, and HL price vs BN price over the hold (basis)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if a holds: delist_ledger also scores the HL leg for coins listed on HL (frozen, same clause); else diagnose (migrations, HL listing after the event, n)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
