@@ -8896,6 +8896,33 @@
    "verdict": "OPEN",
    "reason": "DSQ replicates on HL's own delistings (uncrowded n 13 median +14.6 %, clustered t 5.9; HL-only n 11 t 4.5); mechanism supported; HL itself not actionable from public data; Binance ledger decides the book",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSY",
+   "prio": 2.3,
+   "group": "T",
+   "title": "DSQ frozen rule on the UNSEEN young-coin delistings (perps delisted < 200 d after listing, excluded from DSQ's samples by its 200-day filter)",
+   "src": "DSQ (filter len(live) >= 200 d), standing lesson: frozen replication on unseen instruments",
+   "status": "wip",
+   "due": "2026-11-28T23:40",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "is3_dsq2 frozen (detector, entry A+1h, cover S-24h, funding [-10,5)) on Binance perps with 40-200 days of hourly trading before settlement, all dates; mean/median/hit, settle-day clustered t, same-detector placebo",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "split by year and by crowded/uncrowded; compare with DSQ's seasoned-coin numbers",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "verdict as a replication (same sign and > placebo -> supports; else the effect is a seasoned-coin phenomenon) + note in the ledger clause (the ledger trades young coins too)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
