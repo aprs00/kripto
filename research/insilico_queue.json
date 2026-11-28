@@ -8570,6 +8570,33 @@
    "verdict": "OPEN",
    "reason": "no systematic delisting edge (SR without window P&L moves -.01..+.04); two single events dominate: ALPACA's 2025 delisting squeeze = 2/3 of flow@bn's 2025 P&L (settlement unverified), LUNA 2022 the reverse",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSQ",
+   "prio": 2.3,
+   "group": "T",
+   "title": "Scheduled Binance delistings (exchangeInfo deliveryDate, live-observable): the final ~3 days into the 09:00 settlement, side by funding crowding (ALPACA-type squeeze vs the median -18 % last week)",
+   "src": "DLX (ALPACA), exchangeInfo deliveryDate",
+   "status": "wip",
+   "due": "2026-11-28T23:15",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "event study, bnall 1h (klines_1h_all + funding_all): every delisted perp, return from T-3d 09:00 to settlement (T 09:00), funding received, by trailing-3d funding bucket (dose), volume; explore = settlements <= 2024 + 2025H1, confirm = 2025H2-2026 (ONE look, frozen rule)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "the other side: short from T-7d to T-3d when funding is not crowded-short (median -18 % last week): same buckets, same samples; costs from the slippage model at that volume",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if a/b explore passes (beats a matched non-delisting baseline of same-vol small caps, positive after costs, dose): prereg a frozen rule + a live forward ledger from exchangeInfo deliveryDate (scripts, no book); else diagnose",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }

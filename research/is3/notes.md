@@ -1942,3 +1942,12 @@ DLX a/b/c (is3_dlx.py, dlx_abc.json): delisted coins' last 30 d median -30 % (bn
  (unverified). CLOSED OPEN: flow@bn's 2025 is mostly one lottery ticket -> FLX2 line.
 DLX addendum: ALPACA 1h bars (klines_1h_all): 0.19 -> 1.19 within 9 h on $90-360M/h, trading stopped 04-30 09:00 at 1.19 and archives print 1.19 flat after: settlement = last print.
  So the +520 % is real and executable (and would have cost a short 520 %); 'unverified' in DLX c is withdrawn.
+
+## DSQ scheduled-delisting endgame (think-through 23:1x UTC 11-28, before any run)
+No chat records (from DLX). Binance announces a perp delisting days ahead and sets exchangeInfo deliveryDate (settlement 09:00 UTC, the last print). Who is trapped: spot
+ holders dump (spot often delisted too) -> perp shorts pile in for the 'goes to zero' trade, funding goes very negative; longs leave; OI and depth shrink. Into the settlement,
+ shorts must buy back in a vanishing book (ALPACA +520 % in 9 h); when shorts are NOT crowded the coin just bleeds (median -18 % last week). Unstated: (1) side = by funding
+ crowding, (2) size is tiny (thin books: this is a small-account edge), (3) exit = settlement itself (no exit trade), (4) he stays out when spot is not delisted? (unknown here).
+ Look-ahead risk: the settlement date is known only from the announcement; T-3 d entry assumes the announcement came >= 3 d before (Binance usually ~5-7 d); confirm in exchangeInfo
+ live. Change my mind: long when trailing-3d funding < -50 bp/d: mean AND median T-3 -> T return > +10 % on explore with >= 10 events and positive in 2 of 3 explore years;
+ else the ALPACA type is a lottery, not a rule. Short side: median T-7 -> T-3 < -5 % after costs and placebo (same coins' random earlier windows) does not do the same.
