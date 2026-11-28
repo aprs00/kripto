@@ -8742,6 +8742,33 @@
    "verdict": "OPEN",
    "reason": "as a filter it does nothing: the main books' volume-ranked universes already hold almost none of the announced coins; the SR gain is LUNA 2022 alone",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSM",
+   "prio": 2.4,
+   "group": "T",
+   "title": "DSQ mechanism check: token migrations (MATIC->POL, AGIX/OCEAN->FET, GAL->G ...) vs real delistings; migrations should not drift",
+   "src": "DSQ b2 (2024 weak), DSF",
+   "status": "wip",
+   "due": "2026-11-28T23:30",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "detect migrations in bnall 1d: a perp first listed within S-30d..S+14d whose daily log price ratio to the delisted coin is stable (sd < 0.03 over >= 5 overlapping days); list them, by year",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "DSQ uncrowded P&L: migrations vs real delistings, explore and confirm separately (both seen: descriptive, mechanism only)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if migrations ~0 and real ones stronger: delist_ledger --score flags migrations (same detector on live data at scoring time) and reports the clause both ways (all / non-migrations), written now before any ledger event",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
