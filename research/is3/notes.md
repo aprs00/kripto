@@ -1924,3 +1924,5 @@ CTF a/b/c (is3_ctf.py, ctf_abc.json): live universe reaches every quoted bt hold
 bt.run kept positions in coins whose prices ended ('keep whatever we hold') forever: zero-return gross + phantom ~3 bp/d post-delisting funding (archives keep a default rate, 57 coins).
  Fix settle_delisted=True (settle the bar after the last price; prices end > 3 d before panel end). Impact (dls_b.json): SR <= .03 on all four main configs; gross overstated 3-12 % in 2026.
  Live: an unquoted held coin froze the book's peak/kill switch and was valued at 0 -> paper.settle_unmarked (3 runs, last mark, fee). Pair legs/sleeves not covered. CLOSED (fixed).
+DLP a/b/c: HL meta keeps 56/235 delisted coins with a frozen markPx and empty book -> a held one would have raised in simulate_fill; settled at once now (isDelisted). Pair legs
+ settled via settle_unmarked('pair'); replays (evaluate, forward_score, live_vs_backtest) all use bt.run's new rule. CLOSED FEATURE.

@@ -8460,7 +8460,7 @@
    "group": "T",
    "title": "Delisting paths DLS did not cover: HL delisted coins in metaAndAssetCtxs (stale mark?), pair-book legs, ladder sleeve, and the live_vs_backtest replay",
    "src": "DLS c",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:10",
    "sessions": 1,
    "forms": [
@@ -8483,9 +8483,15 @@
     {
      "id": "c",
      "what": "scripts.live_vs_backtest / forward_score replays: do they call bt.run (now settle_delisted) consistently with live; note in the forward ledger that pre-11-28 numbers used the old rule",
-     "status": "planned"
+     "status": "done",
+     "result": "research.evaluate, forward_score (via evaluate) and live_vs_backtest all call bt.run -> new settle rule by default, consistent with live; forward.json is recomputed in full each retro, so the 11-29 retro's numbers carry the rule (process_changelog note); registry lines before 11-28 23:00 used the old rule (SR moves <= .03)",
+     "date": "2026-11-28",
+     "evidence": "dls_b"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "plumbing: HL-flagged delisted coins (frozen mark, empty book) and pair legs now settle; replays share bt.run's new rule; ladder sleeve WARN only",
+   "closed": "2026-11-28"
   }
  ]
 }
