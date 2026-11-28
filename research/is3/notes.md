@@ -1926,3 +1926,7 @@ bt.run kept positions in coins whose prices ended ('keep whatever we hold') fore
  Live: an unquoted held coin froze the book's peak/kill switch and was valued at 0 -> paper.settle_unmarked (3 runs, last mark, fee). Pair legs/sleeves not covered. CLOSED (fixed).
 DLP a/b/c: HL meta keeps 56/235 delisted coins with a frozen markPx and empty book -> a held one would have raised in simulate_fill; settled at once now (isDelisted). Pair legs
  settled via settle_unmarked('pair'); replays (evaluate, forward_score, live_vs_backtest) all use bt.run's new rule. CLOSED FEATURE.
+
+## CTP power of CTF's live funding judge (23:1x UTC 11-28)
+ctp_ab.json: carry_trend funding/gross 2024-26 mean 10.6, median 2.2, sd 23.8 bp/d, AC1 .54 (1.7/7.9/23.6 by year): 'live >= 0.5x bt mean' false-fails 41-47 % of windows.
+ Same-days design (1-day-late proxy) MDE 4.5/3.2/2.6 bp/d at 30/60/90 d. Clause in backlog CTF (~12-26). CLOSED OPEN. Also checked: bnall funding = sum of prints per day (1h/4h intervals fine).

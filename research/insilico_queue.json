@@ -8499,26 +8499,38 @@
    "group": "T",
    "title": "Power of CTF's live judge before writing it: carry_trend's funding per unit gross is lumpy (3 days = 2026), so what can 30/60/90 live days tell?",
    "src": "CTF c, FJP method (is3_fjp.py)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:10",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "bnall 2025-26 daily funding P&L per unit gross of carry_trend (new engine): mean, SD, autocorrelation; block-bootstrap P(30/60/90-d window mean < 0.5x the full mean) = false-fail rate of a 'live >= 0.5x backtest' clause",
-     "status": "planned"
+     "status": "done",
+     "result": "bnall carry_trend funding per unit gross 2024-26: mean 10.6 / median 2.2 bp/d, sd 23.8, AC1 .54, by year 1.7/7.9/23.6; a 'live >= 0.5x backtest mean' clause fails by luck in 47/43/41 % of rolling 30/60/90-d windows (block bootstrap 31/17/11 %); P(window mean < 0) ~0-1 % -> average-based clause = veto only",
+     "date": "2026-11-28",
+     "evidence": "ctp_ab"
     },
     {
      "id": "b",
      "what": "MDE of live-vs-replay on the SAME days (X1F design: replay funding with live positions removes the lumpiness?) vs live-vs-backtest-average: which clause has power at 30 d",
-     "status": "planned"
+     "status": "done",
+     "result": "same-days design (live proxy = rebalance 1 day late, corr .86): diff sd 12.1 bp/d, HAC MDE 4.5/3.2/2.6 bp/d at 30/60/90 d (= .85/.60/.49 of half the mean): the same-days replay judge has power, the average-based one does not",
+     "date": "2026-11-28",
+     "evidence": "ctp_ab"
     },
     {
      "id": "c",
      "what": "write the CTF clause (disaster check vs test) into backlog CTF with the numbers; due date",
-     "status": "planned"
+     "status": "done",
+     "result": "clause in backlog CTF: at >= 30 live days (~12-26) live funding/gross vs same-days replay, fail if < replay - 4.5 bp/d; vs 2024-26 average = disaster check (flag if 60-d live mean < 0)",
+     "date": "2026-11-28",
+     "evidence": "ctp_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "judge written with its power: same-days replay MDE 4.5 bp/d at 30 d; average-based clause has none (41-47 % false fails), kept as disaster check",
+   "closed": "2026-11-28"
   }
  ]
 }
