@@ -1,0 +1,18 @@
+{
+ "_note": "BRD, written by insilico BRD 2026-11-28 BEFORE any return with the rule was computed (research/is3/brd_ab.json = binding frequency only). NOT run yet: the 2027-01-02 refit research session runs it. ONE config on HL 1d: the shipped HL main blend (listing_short, lowvol, tsmom; slow_lam .33) with breadth_n 5 (each leg x min(1, names/5); kripto/strategies.breadth_scale). Binance arm NOT registered: on bnall the rule never binds after warm-up (carry_trend 15, carry 30, xsmom 31 names/day) so it would be the same book (+1 DSR for nothing). Baseline: the shipped params' own WF on the same data (show_result blend hl; else run it as a one-config WF). Pre-registered decision (risk rule, like R1's alt cap): adopt breadth_n 5 in the HL main iff WF OOS SR >= baseline - 0.10 AND robust.worst > 0 AND full-sample max drawdown no worse than baseline's + 1 pp; otherwise keep the unchanged rule. Expected effect is on concentration, not SR: in 2026 the leg runs at mean scale .48 (86 % of days bound), 2023-25 at .80-.95. Report the listing leg's top-3 coin P&L share with and without (LDR: 82 % in 2026).",
+ "blend": {
+  "components": [
+   {
+    "listing_short": {},
+    "lowvol": {},
+    "tsmom": {}
+   }
+  ],
+  "slow_lam": [
+   0.33
+  ],
+  "breadth_n": [
+   5
+  ]
+ }
+}

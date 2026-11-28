@@ -8343,7 +8343,7 @@
    "group": "T",
    "title": "Pre-register the LDR breadth rule (leg budget x min(1, names/5)) BEFORE any performance is seen: frozen code + batch file, and how often it would bind per leg per book (no returns)",
    "src": "LDR c, backlog LDR",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T19:06",
    "sessions": 1,
    "forms": [
@@ -8366,9 +8366,15 @@
     {
      "id": "c",
      "what": "research/batches/<date>_brd.json: ONE config per venue vs the unchanged rule, judged by the written gates, for the research session at the 2027-01-02 refit; backlog line",
-     "status": "planned"
+     "status": "done",
+     "result": "research/batches/2027-01-02_brd.json: ONE HL config (shipped blend + breadth_n 5), decision written before any return: adopt iff OOS SR >= base - .10, robust.worst > 0, mdd <= base + 1 pp; BN arm not registered (rule never binds); backlog LDR line updated",
+     "date": "2026-11-28",
+     "evidence": "brd_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "rule frozen + one HL config pre-registered for the 2027-01-02 refit; binds only on HL listing_short (2026 86 % of days, scale .48); no BN effect",
+   "closed": "2026-11-28"
   }
  ]
 }
