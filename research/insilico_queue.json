@@ -8592,7 +8592,10 @@
     {
      "id": "b",
      "what": "the other side: short from T-7d to T-3d when funding is not crowded-short (median -18 % last week): same buckets, same samples; costs from the slippage model at that volume",
-     "status": "planned"
+     "status": "done",
+     "result": "short T-7d -> T-3d (as written, explore): all n 52 mean -2.8 / median +5.2 % (ALPACA -531 %); uncrowded bucket (-10..5 bp/d) n 40 mean +10.2 / median +9.6 %, hit .68 vs same-coin placebo +1.2/+1.3; years 2022 +25, 2023 +18.5, 2024 -2.4, 2025 +16.7. BUT T-7 is mostly BEFORE Binance's announcement (usually ~5-7 d ahead): the window holds the announcement crash = look-ahead -> not usable; b2 tests the post-announcement version",
+     "date": "2026-11-28",
+     "evidence": "dsq_ab"
     },
     {
      "id": "c",
@@ -8602,8 +8605,11 @@
     {
      "id": "b2",
      "what": "honest short: enter 1 h after the detected announcement (first hour in the final 10 d with hourly $vol > 5x its trailing 30-d median), exit T-1d; same buckets, same-coin placebo with the same detector on earlier windows; explore only",
-     "status": "planned",
-     "added": "2026-11-28"
+     "status": "done",
+     "added": "2026-11-28",
+     "result": "post-announcement short (A+1h -> S-24h; A detected 196 h median before S): all n 48 mean +8.0 / median +11.7 % (t .94: ALPACA -340 %); uncrowded funding [-10,5) n 38 mean +19.1 / median +14.2 %, hit .66, 31 settle days, clustered t 3.25, top-3 32 %; same-detector placebo median +1.2 %; years 2022 +34.5, 2024 +2.2 (n 15; migrations AGIX/OCEAN, GAL, MATIC), 2025H1 +28.2. Passes; prereg DSQ_post_announcement_short",
+     "date": "2026-11-28",
+     "evidence": "dsq_b2"
     }
    ]
   }

@@ -385,5 +385,26 @@
    "frozen_by": "T9K c rule"
   },
   "at": "2026-11-28T11:38:53+00:00"
+ },
+ "DSQ_post_announcement_short": {
+  "claim": "After a Binance perp's delisting is announced (detected as the first hour in [S-240h, S-24h] with hourly $vol > 5x the median hourly $vol of the 30 d before S-240h; S = settlement = close of the last traded hour), the coin keeps falling into settlement when shorts are not crowded.",
+  "rule": "Short at the close of A+1h, cover at S-24h, only if the trailing-3-d mean funding at entry is in [-10, +5) bp/day (mechanism written before any run: crowded shorts = ALPACA-type squeeze risk). P&L = -ret + funding received - 2 x (5 bp fee + slippage_model(trailing 7-d $vol)). CONFIRM sample = settlements after 2025-06-30 (one look, research/studies/is3_dsq2.py with CUT inverted). PASS iff mean AND median P&L > +5 %, settlement-day-clustered t > 2, same-coin same-detector placebo median < 2 %, and mean > 0 in both 2025H2 and 2026. Caveat: the detected spike may precede the real announcement; the live forward ledger (exchangeInfo deliveryDate) is the real test.",
+  "params": {
+   "explore": "S <= 2025-06-30: n 38, mean +19.1 %, median +14.2 %, hit .66, day-clustered t 3.25, top-3 share .32, placebo median +1.2 %; 2024 weak (+2.2 %, token migrations)",
+   "detector_mult": 5,
+   "base_days": 30,
+   "window_h": [
+    240,
+    24
+   ],
+   "entry": "A+1h",
+   "exit": "S-24h",
+   "funding_bucket": [
+    -10,
+    5
+   ],
+   "fee": 0.0005
+  },
+  "at": "2026-11-28T23:13:33+00:00"
  }
 }
