@@ -251,3 +251,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DLX the books do not make money from coins being delisted, but two famous one-off events swing single years: one coin's delisting squeeze is two thirds of the order-flow strategy's 2025 profit.
 * DSQ shorting a Binance coin after its delisting is announced (when traders are not already crowded short) made about 15-20 % per event before and after the cut-off, but it missed one test I wrote in advance by a hair, and history cannot say exactly when announcements came out; a live ledger now records every announced delisting and will decide.
 * FIS when Binance starts charging funding more often on a coin, nothing new happens beyond what the funding level already says; it is the same squeezed-coin pattern as CTF.
+* DSH the same delisting short checked on Hyperliquid's prices for the same coins points the same way and about as strongly, but only seven cases exist, too few to prove it.

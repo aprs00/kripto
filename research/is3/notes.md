@@ -1971,3 +1971,5 @@ If the post-announcement drift is selling pressure from Binance-specific forced 
  contract), HL may not follow. Unstated: HL keeps listing many of these coins, so HL is where a short could be held THROUGH the settlement; HL funding may differ. Only ~23 coins
  overlap (4h candles), many migrations (FTM, MATIC, RNDR, MKR) where no drift is expected. Change my mind: HL short mean AND median > 0 after HL costs on >= 10 events -> the drift
  is the coin, not the contract; < 0 -> Binance-contract-specific.
+DSH a/b (is3_dsh.py, dsh_ab.json): frozen DSQ rule on HL 4h prices: 13 events, uncrowded n 7 mean +8.2 / median +14.5 %, t 1.79 (MDE ~9 %); HL ret = BN ret (median -14.55 vs -14.57):
+ drift is the coin's. c skipped (ledger on BN measures it). CLOSED OPEN: same sign/size, too few.

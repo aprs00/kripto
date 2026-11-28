@@ -8672,26 +8672,37 @@
    "group": "T",
    "title": "DSQ frozen replication on unseen prices: the same coin's Hyperliquid perp after a Binance delisting announcement (HL keeps listing it)",
    "src": "DSQ (prereg DSQ_post_announcement_short), standing lesson: frozen replication on unseen instruments",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:25",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "frozen DSQ rule with Binance's detector A, S and funding bucket, P&L on HL 4h candles (short at the first HL 4h close >= A+1h, cover the last 4h close <= S-24h), HL costs (4.5 bp + slippage_model at HL $vol); all samples (HL prices are unseen); n, mean, median, MDE",
-     "status": "planned"
+     "status": "done",
+     "result": "frozen rule on HL 4h prices (unseen), 13 BN-delisted coins with HL data (129 not on HL): all mean +5.3 / median +4.9 %, uncrowded n 7 mean +8.2 / median +14.5 %, hit .71, t 1.79, SE 4.6 % (MDE ~9 %), HL cost median 27 bp; same sign and size as BN (confirm median +20 %), not significant at n 7",
+     "date": "2026-11-28",
+     "evidence": "dsh_ab"
     },
     {
      "id": "b",
      "what": "HL funding over the same holds (data/hl/funding): does the HL short pay or receive, and HL price vs BN price over the hold (basis)",
-     "status": "planned"
+     "status": "done",
+     "result": "HL price = BN price over the hold (uncrowded median -14.55 vs -14.57 %; oracle arbitrage): the drift is the coin, not the Binance contract; HL funding small for uncrowded (shorts pay .25 % mean), large for crowded (OM -29 %, excluded by the rule)",
+     "date": "2026-11-28",
+     "evidence": "dsh_ab"
     },
     {
      "id": "c",
      "what": "if a holds: delist_ledger also scores the HL leg for coins listed on HL (frozen, same clause); else diagnose (migrations, HL listing after the event, n)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "HL moves 1:1 with BN over the hold, so the BN forward ledger measures the same drift; venue choice (HL keeps listing, a short can be held through Binance's settlement) is for the research session that builds a book after the ledger clause",
+     "date": "2026-11-28"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "replicates in sign and size on unseen HL prices (uncrowded n 7 median +14.5 %, t 1.79) but n too small; HL = BN price over the hold: coin-level drift; ledger decides",
+   "closed": "2026-11-28"
   }
  ]
 }
