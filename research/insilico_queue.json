@@ -8634,7 +8634,7 @@
    "group": "T",
    "title": "Binance funding-interval switches (8h -> 4h -> 1h when funding hits the cap) as a public crowding event: what follows, by funding sign; and as a filter for carry_trend's extreme sleeve",
    "src": "CTF (2026 income = extreme-funding names), funding_all print times",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:20",
    "sessions": 1,
    "forms": [
@@ -8649,14 +8649,22 @@
     {
      "id": "b",
      "what": "dose: 8h->4h vs 4h->1h (vs 8h->1h); time since switch; the switch back (interval lengthened) as the end of crowding",
-     "status": "planned"
+     "status": "done",
+     "result": "explore <= 2025-06, n 53 (31 8h->4h, 8 4h->2h, 7 4h->1h, 5 8h->2h). Neg funding n 39 (f3 median -306 bp/d): 3 d price mean -3.6 / median -8.1 % (excess vs same-decile base -3.8 / -8.6, t -.98), funding to longs +7.7 % -> long mean +4.1 %, median < 0 (= CTF sleeve). Years mixed (2023 -11, 2025 -2.3 mean/-11 median). Depth: 8->2 -16.7 (n 5), 4->2 -8.0 (8), 4->1 -3.0 (7), 8->4 +1.7 (17): n too small. Pos funding n 14: 7 d -8.6 % (t -2.17, 12/14 in 2023). No event beyond the level: the cap forces the switch, so switch ~ funding level",
+     "date": "2026-11-28",
+     "evidence": "fis_ab"
     },
     {
      "id": "c",
      "what": "filter on carry_trend's extreme sleeve (|f7| > 50 bp/d): positions in coins switched within 7 d vs not, explore years; only if a/b show an effect",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a/b show no effect beyond the funding level (the switch is forced by the cap), so a filter on carry_trend's extreme sleeve would test the level again (CTF b did); confirm 2025-07+ left unseen",
+     "date": "2026-11-28"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "interval switches ~ the funding level itself (forced at the cap); after neg-funding switches longs net +4 % mean / negative median over 3 d = CTF's extreme-funding sleeve; no separate event; 2025-07+ unseen",
+   "closed": "2026-11-28"
   }
  ]
 }

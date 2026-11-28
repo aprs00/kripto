@@ -1962,3 +1962,5 @@ No chat records (from CTF). Binance shortens a perp's funding interval (8h -> 4h
  OR the exhausted end of the move (the interval change itself is the top). Unstated: the switch is announced/visible at the first short-interval print, so an honest entry is after
  that print; the relevant state is the funding sign and how long it has been pinned. Change my mind: next-3-d return in the direction that the crowded side LOSES (neg funding -> up)
  beats the matched same-funding-decile baseline by > 3 % with the same sign in >= 2 of 3 explore years -> continuation; opposite sign -> exhaustion; neither -> no event beyond the level.
+FIS a/b (is3_fis.py, fis_a_to2024.json, fis_ab.json): explore <= 2024 only 30 switches -> extended to 2025-06 before looking (53). Neg-funding switches (f3 -306 bp/d): 3 d price -3.6 mean /
+ -8.1 median, funding to longs +7.7 % -> long +4 % mean, median < 0 = CTF sleeve again. The cap forces the switch: no event beyond the level. c skipped. CLOSED OPEN; 2025-07+ unseen.

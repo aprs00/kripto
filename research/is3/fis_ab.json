@@ -1,125 +1,146 @@
 {
  "sample": "explore <= 2024-12",
- "n_events": 30,
+ "n_events": 53,
  "by_from_to": {
-  "8->2": 4,
-  "8->4": 26
+  "4->1": 7,
+  "4->2": 8,
+  "8->1": 2,
+  "8->2": 5,
+  "8->4": 31
  },
  "neg": {
-  "n": 17,
-  "f3_median_bp": -229.7,
+  "n": 39,
+  "f3_median_bp": -306.0,
   "1d": {
-   "ret_mean%": 1.79,
-   "ret_median%": -3.44,
-   "base_mean%": 0.31,
-   "excess_mean%": 1.49,
-   "excess_median%": -3.54,
-   "t": 0.34,
-   "funding_next%": -3.24,
-   "base_funding_next%": -0.11
+   "ret_mean%": -1.73,
+   "ret_median%": -4.86,
+   "base_mean%": 0.08,
+   "excess_mean%": -1.82,
+   "excess_median%": -4.78,
+   "t": -0.66,
+   "funding_next%": -4.7,
+   "base_funding_next%": -0.2
   },
   "3d": {
-   "ret_mean%": -4.9,
-   "ret_median%": -7.19,
-   "base_mean%": 0.81,
-   "excess_mean%": -5.71,
-   "excess_median%": -8.22,
-   "t": -1.68,
-   "funding_next%": -5.18,
-   "base_funding_next%": -0.28
+   "ret_mean%": -3.61,
+   "ret_median%": -8.14,
+   "base_mean%": 0.15,
+   "excess_mean%": -3.76,
+   "excess_median%": -8.56,
+   "t": -0.98,
+   "funding_next%": -7.69,
+   "base_funding_next%": -0.52
   },
   "7d": {
-   "ret_mean%": -4.18,
+   "ret_mean%": -2.35,
    "ret_median%": -11.48,
-   "base_mean%": 1.77,
-   "excess_mean%": -5.94,
-   "excess_median%": -13.22,
-   "t": -1.08,
-   "funding_next%": -7.72,
-   "base_funding_next%": -0.52
+   "base_mean%": 0.36,
+   "excess_mean%": -2.71,
+   "excess_median%": -13.06,
+   "t": -0.55,
+   "funding_next%": -10.35,
+   "base_funding_next%": -1.04
   },
   "3d_excess_by_year%": {
    "2021": [
     1,
-    -8.22,
-    -8.22
+    -8.11,
+    -8.11
    ],
    "2022": [
     2,
-    7.77,
-    7.77
+    7.73,
+    7.73
    ],
    "2023": [
     12,
-    -11.23,
-    -10.13
+    -11.17,
+    -10.02
    ],
    "2024": [
     2,
-    15.16,
-    15.16
+    15.15,
+    15.15
+   ],
+   "2025": [
+    22,
+    -2.28,
+    -11.02
    ]
   },
   "3d_excess_by_depth%": {
+   "4->1": [
+    7,
+    -3.04
+   ],
+   "4->2": [
+    8,
+    -8.01
+   ],
    "8->2": [
-    4,
-    -17.05
+    5,
+    -16.73
    ],
    "8->4": [
-    13,
-    -2.23
+    17,
+    1.69
    ]
   }
  },
  "pos": {
-  "n": 13,
-  "f3_median_bp": 2.5,
+  "n": 14,
+  "f3_median_bp": 2.6,
   "1d": {
-   "ret_mean%": 0.66,
-   "ret_median%": 0.77,
-   "base_mean%": 0.13,
-   "excess_mean%": 0.53,
-   "excess_median%": 0.84,
-   "t": 1.32,
-   "funding_next%": 0.03,
-   "base_funding_next%": 0.02
+   "ret_mean%": 0.21,
+   "ret_median%": 0.58,
+   "base_mean%": 0.16,
+   "excess_mean%": 0.05,
+   "excess_median%": 0.6,
+   "t": 0.08,
+   "funding_next%": 0.04,
+   "base_funding_next%": 0.03
   },
   "3d": {
-   "ret_mean%": 2.55,
-   "ret_median%": 1.5,
-   "base_mean%": 0.46,
-   "excess_mean%": 2.09,
-   "excess_median%": 1.35,
-   "t": 1.05,
-   "funding_next%": 0.08,
-   "base_funding_next%": 0.05
+   "ret_mean%": 1.29,
+   "ret_median%": 1.15,
+   "base_mean%": 0.56,
+   "excess_mean%": 0.73,
+   "excess_median%": 0.89,
+   "t": 0.32,
+   "funding_next%": 0.17,
+   "base_funding_next%": 0.07
   },
   "7d": {
-   "ret_mean%": -4.77,
-   "ret_median%": -5.66,
-   "base_mean%": 1.18,
-   "excess_mean%": -5.95,
-   "excess_median%": -6.46,
-   "t": -1.83,
-   "funding_next%": 0.18,
-   "base_funding_next%": 0.11
+   "ret_mean%": -7.21,
+   "ret_median%": -6.08,
+   "base_mean%": 1.34,
+   "excess_mean%": -8.55,
+   "excess_median%": -7.07,
+   "t": -2.17,
+   "funding_next%": 0.33,
+   "base_funding_next%": 0.14
   },
   "3d_excess_by_year%": {
    "2023": [
     12,
-    2.15,
-    0.91
+    2.14,
+    1.07
    ],
    "2024": [
     1,
-    1.35,
-    1.35
+    1.0,
+    1.0
+   ],
+   "2025": [
+    1,
+    -16.48,
+    -16.48
    ]
   },
   "3d_excess_by_depth%": {
    "8->4": [
-    13,
-    2.09
+    14,
+    0.73
    ]
   }
  }
