@@ -1183,6 +1183,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Long into settlement = lottery (crowded-short bucket median −1.9 %, ALPACA 155 % of the sum). T-7d short = look-ahead (holds the announcement crash).
 - Post-announcement short (first hour > 5x median $vol in the final 10 d, enter +1 h, cover S−24 h, funding [−10, 5) bp/d): explore n 38 median +14 %, t 3.25; CONFIRM n 54 mean +17.4 / median +20.0 %, t 3.05,
   both halves +; placebo median 2.31 % > the written 2 % → not CONFIRMED. History cannot time the announcement: scripts/delist_ledger.py (live deliveryDate) decides at ≥ 20 traded.
+- DSB (is3_dsb.py, descriptive): as a book (10 %/event, ≤ 4 open) SR 1.83, +33 %/yr, max DD −15 %, 2024 +3 %, corr with main_bn ≈ 0, capacity ~$10–30k.
 - DSF (is3_dsf.py): as a filter on the main books nothing (they hold almost none of the announced coins; the SR gain is LUNA 2022 alone).
 - DSH (is3_dsh.py): frozen rule on unseen HL prices, uncrowded n 7 median +14.5 %, t 1.79; HL moves 1:1 with BN over the hold (coin-level drift).
 

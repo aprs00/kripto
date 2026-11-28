@@ -1981,3 +1981,4 @@ If announced coins drift -18 % median in a week when shorts are not crowded, any
  would have done, not evidence for adopting it; adoption only via the ledger + a research session. Change my mind: guard changes SR by < .02 on every config -> nothing to do.
 DSF a/b/c (is3_dsf.py, dsf_ab.json): books hold ~nothing in announced coins; guard's SR gain (flow +.12, blend +.04) = LUNA 2022 only. CLOSED OPEN: no filter.
 DSM a/b (is3_dsm.py, dsm_ab.json): price-only migration flags unreliable (v1 noise; v2 finds AGIX/OCEAN + 4 spurious 2024-05 locks, misses MATIC/RNDR/GAL/FTM). Flagged-real 2024 median +13 % vs flagged-migration +3.5 %: consistent, not proof. CLOSED OPEN; ledger unchanged.
+DSB a/b/c (is3_dsb.py, dsb_abc.json): book SR 1.83, +33.5 %/yr, DD -14.8 %, 2024 +3.4 %; participation .14 % at $10k; corr main_bn mix -.003. CLOSED OPEN (waits on ledger).

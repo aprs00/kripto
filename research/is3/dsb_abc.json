@@ -1,0 +1,74 @@
+{
+ "a": {
+  "events": 92,
+  "taken": 86,
+  "skipped_cap": 6,
+  "days": 1778,
+  "sr": 1.83,
+  "ann%": 33.5,
+  "vol%": 18.3,
+  "max_dd%": -14.8,
+  "worst_day%": -8.55,
+  "invested_day_share": 0.24,
+  "by_year": {
+   "2021": {
+    "ret%": 2.3,
+    "sr": 3.74
+   },
+   "2022": {
+    "ret%": 38.7,
+    "sr": 2.42
+   },
+   "2023": {
+    "ret%": 4.4,
+    "sr": 1.95
+   },
+   "2024": {
+    "ret%": 3.4,
+    "sr": 0.29
+   },
+   "2025": {
+    "ret%": 53.5,
+    "sr": 2.33
+   },
+   "2026": {
+    "ret%": 61.2,
+    "sr": 2.57
+   }
+  }
+ },
+ "b": {
+  "1k_entry": {
+   "median_participation%": 0.014,
+   "share_over_5%": 0.0
+  },
+  "10k_entry": {
+   "median_participation%": 0.14,
+   "share_over_5%": 0.0
+  },
+  "100k_entry": {
+   "median_participation%": 1.398,
+   "share_over_5%": 0.3
+  },
+  "1k_exit": {
+   "median_participation%": 0.019,
+   "share_over_5%": 0.0
+  },
+  "10k_exit": {
+   "median_participation%": 0.194,
+   "share_over_5%": 0.0
+  },
+  "100k_exit": {
+   "median_participation%": 1.939,
+   "share_over_5%": 0.3
+  }
+ },
+ "c": {
+  "common_days": 1778,
+  "corr_with_main_bn_mix": -0.003,
+  "main_bn_mix_sr": 1.11,
+  "mix_plus_10%_sleeve_sr": 1.29,
+  "mix_plus_book_at_full_size_sr": 2.06,
+  "book_sr_same_days": 1.83
+ }
+}

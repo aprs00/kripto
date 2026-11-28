@@ -8787,26 +8787,38 @@
    "group": "T",
    "title": "DSQ as a book (sizing written before running): 10 % of equity per uncrowded event, gross cap 40 %, daily mark-to-market; SR / drawdown / years, capacity, correlation with main_bn",
    "src": "DSQ, DSH",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:30",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "event book from the 92 uncrowded events (explore+confirm, seen: descriptive): short 10 % of equity at A+1h, cover S-24h, max 4 concurrent (40 % gross, later events skipped), hourly prices -> daily P&L incl funding and costs; SR, ann return, max DD, worst day, by year; $200 version with $5 min order",
-     "status": "planned"
+     "status": "done",
+     "result": "86 of 92 uncrowded events taken (6 skipped at 4 open): SR 1.83, +33.5 %/yr, vol 18.3 %, max DD -14.8 %, worst day -8.6 %, invested 24 % of days; years 2022 +38.7, 2023 +4.4, 2024 +3.4 (SR .29, migrations), 2025 +53.5, 2026 +61.2. Hand check B3 2026-04: book price path = event return (+22.03 %), funding sign right. Both samples seen + announcement timing unknown -> descriptive only; $200: 10 % = $20 > $5 min order, same book",
+     "date": "2026-11-28",
+     "evidence": "dsb_abc"
     },
     {
      "id": "b",
      "what": "capacity: position notional vs the coin's hourly $vol at entry and exit (participation at $1k / $10k / $100k equity); share of events where 10 % of a $10k book > 5 % of the entry hour's volume",
-     "status": "planned"
+     "status": "done",
+     "result": "participation of a 10 % position in the entry / exit hour's volume: median .014 / .019 % at $1k, .14 / .19 % at $10k, 1.4 / 1.9 % at $100k (30 % of events > 5 % at $100k): capacity fine to ~$10-30k",
+     "date": "2026-11-28",
+     "evidence": "dsb_abc"
     },
     {
      "id": "c",
      "what": "daily correlation with the main_bn configs (blend_nested@bn mix + flow) on common days; marginal SR of a 10-20 % sleeve; written note for the research session",
-     "status": "planned"
+     "status": "done",
+     "result": "daily corr with the main_bn-style mix (blend_nested@bn + flow, 50/50) -.003 over 1,778 days; mix SR 1.11 -> 1.29 with a 10 % sleeve; full-size book added 2.06. A diversifier if the ledger confirms; for the research session after the DSQ clause",
+     "date": "2026-11-28",
+     "evidence": "dsb_abc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "as a book SR 1.83 / +33 %/yr / max DD -15 % with ~0 corr to main_bn, capacity to ~$10-30k; descriptive (both samples seen, announcement timing unknown): waits on the delist ledger clause",
+   "closed": "2026-11-28"
   }
  ]
 }
