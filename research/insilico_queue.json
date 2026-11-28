@@ -8833,7 +8833,10 @@
     {
      "id": "a",
      "what": "HL 4h candles (since 2024-06): coins on HL >= 3 d before Binance onboardDate; HL simple returns in -48..-24 h, -24..0 h, 0..+24 h, +1..+7 d around onboardDate vs same-coin placebo windows; explore = onboard <= 2025-06, years split",
-     "status": "planned"
+     "status": "done",
+     "result": "explore (onboard 2024-06..2025-06, HL 4h; coins on HL >= 3 d before BN): n 9 only. HL -24..0 h mean +10.1 / median +4.4 % (t 1.84) vs same-coin placebo +0.8/+0.9; -48..-24 h +13.3/+3.6; 0..+24 h -3.6/-3.7 (placebo -2.7/-2.0); +1..+7 d -4.8/-5.1. Both halves + in -24..0 h (2024H2 +11.9, 2025H1 +6.4). Thin; pump into the listing, sell-the-news after",
+     "date": "2026-11-28",
+     "evidence": "blh_a"
     },
     {
      "id": "b",

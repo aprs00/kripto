@@ -406,5 +406,18 @@
    "fee": 0.0005
   },
   "at": "2026-11-28T23:13:33+00:00"
+ },
+ "BLH_long_into_bn_listing": {
+  "claim": "A coin already trading on Hyperliquid rises on HL in the 24 h before its Binance USDT perp starts trading (onboardDate).",
+  "rule": "Long the HL perp from the HL 4h close at or before onboardDate-24h to the HL 4h close at or before onboardDate; coins on HL >= 3 d before; cost 30 bp round trip. CONFIRM = onboardDate 2025-07-01..2026-11-20 (one look, research/studies/is3_blh.py --confirm). PASS iff mean AND median > +2 % after cost, t > 2, median exceeds the same-coin placebo median by > 2 %, and mean > 0 in both 2025H2 and 2026. Caveat: live entry needs the listing known 24 h ahead (exchangeInfo PENDING_TRADING first-seen); history cannot time it.",
+  "params": {
+   "explore": "onboard 2024-06..2025-06, n 9: mean +10.1 %, median +4.4 %, t 1.84, placebo median +0.9 %",
+   "window_h": [
+    -24,
+    0
+   ],
+   "cost_bp": 30
+  },
+  "at": "2026-11-28T23:31:43+00:00"
  }
 }
