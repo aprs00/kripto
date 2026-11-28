@@ -8974,6 +8974,60 @@
    "verdict": "OPEN",
    "reason": "squeeze tail (9/145 events < -30 %) not predictable at entry: funding/run-up flat, spike-size pattern on Binance reverses on HL; sizing is the only protection",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "DSO",
+   "prio": 2.3,
+   "group": "T",
+   "title": "OI for the delisting events: fetch 5-min metrics (data.binance.vision, existing kripto.data.bn_download_metrics) for every DSQ symbol's last 14 d before S, then DSC's OI / account-L/S features",
+   "src": "DSC (OI unavailable for dead symbols)",
+   "status": "wip",
+   "due": "2026-11-28T23:42",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "targets = {sym: 14 days before S} for the 145 DSQ events; bn_download_metrics (4 workers, polite static archive); coverage count",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "DSC a rerun: OI change 24 h / since A, account L/S level and change at entry, terciles of short P&L and P(pnl < -30 %); one candidate stated with its mechanism before looking at terciles: OI rising after the announcement = shorts piling in",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if the OI tercile holds >= 2/3 of the tails: as a second reported ledger clause only (HL has no OI history for delisted coins: no independent check -> not a guard); else close the tail question",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "DSS",
+   "prio": 2.5,
+   "group": "T",
+   "title": "DSQ exit-side squeeze control: one frozen stop (cover if price > entry x 1.5 on an hourly close) vs no stop, Binance events and the independent HL delistings",
+   "src": "DSC (tail not predictable at entry), LSH (stops on squeezes)",
+   "status": "todo",
+   "due": "2026-11-28T23:42",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "Binance DSQ events (all buckets, seen): stop x1.5 on hourly closes vs none: mean / median / worst / P(< -30 %) / clustered t; stop-outs that later retraced (the LSH failure mode)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "same frozen stop on HL's own delistings (DSV, daily closes: stop on the daily close) as the independent check",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "verdict: adopt the stop as the ledger's second reported clause only if it cuts the tail on both venues without lowering the median by > 2 pp; else sizing only",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
