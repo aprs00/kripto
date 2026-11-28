@@ -8421,7 +8421,7 @@
    "group": "T",
    "title": "bt.run held positions in delisted coins forever (zero-return gross; bnall carry_trend 2026 .07 of .5 gross): settle at the last price, measure what it changes",
    "src": "CTF a (found), backtest.py 'keep whatever we hold'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:00",
    "sessions": 1,
    "forms": [
@@ -8449,7 +8449,10 @@
      "date": "2026-11-28",
      "evidence": "dls_b"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "plumbing fix, not an edge: engine + live now settle delisted coins at the last price; research SRs move <= .03, reported gross was 3-12 % too high; live books could freeze their kill switch on a delisting",
+   "closed": "2026-11-28"
   }
  ]
 }

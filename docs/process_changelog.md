@@ -273,3 +273,9 @@ put a lesson into CLAUDE.md "Standing lessons" only if a future session must act
 - 2026-11-28 (insilico FJP): I wrote a forward cost clause (TLQ2 <= .85) that the backtest shows fails 95 % of 90-d windows by chance; fixed before any run. CLAUDE.md standing lesson: compute a forward clause's power (MDE, chance failure) before writing it.
 - 2026-11-28 (insilico): T3S re-tested part of FC1C because the findings grep used 'spread', FC1C says 'gap'. prompts/review.md 3b: grep synonyms of the mechanism and the inputs.
 - 2026-11-28 (insilico T5E): I wrote a hypothesis in words ('winners fade') and coded its flag in the wrong sign of a composite feature (F3 = dOI x -sign(ret3)); caught by reading the numbers against the story before opening the unseen sample. Lesson: state a hypothesis in the feature's own sign, next to its definition, before coding the pass flag.
+
+## 2026-11-28 23:0x insilico DLS: delisted coins
+bt.run held positions in coins whose prices ended forever (zero-return gross plus phantom post-delisting funding); live skipped an unquoted held coin forever,
+valued it at 0 and froze the book's peak/kill switch. Fixed both (backtest settle_delisted=True default; paper.settle_unmarked after 3 unmarked runs) with
+known-answer tests. Research numbers before 11-28 23:00 carry the old rule (SR moves <= .03 on the main configs, research/is3/dls_b.json; gross 3-12 % too high).
+Found because a reach check compared research holdings with the live universe directly (standing lesson: compare research inputs with live inputs).
