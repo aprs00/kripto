@@ -8819,6 +8819,33 @@
    "verdict": "OPEN",
    "reason": "as a book SR 1.83 / +33 %/yr / max DD -15 % with ~0 corr to main_bn, capacity to ~$10-30k; descriptive (both samples seen, announcement timing unknown): waits on the delist ledger clause",
    "closed": "2026-11-28"
+  },
+  {
+   "id": "BLH",
+   "prio": 2.6,
+   "group": "T",
+   "title": "Binance perp listing of a coin already on Hyperliquid (exchangeInfo onboardDate; PENDING_TRADING is live-observable): HL price around the listing (announcement pump, sell-the-news)",
+   "src": "DSQ (exchangeInfo as an event source), HLX",
+   "status": "wip",
+   "due": "2026-11-28T23:35",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "HL 4h candles (since 2024-06): coins on HL >= 3 d before Binance onboardDate; HL simple returns in -48..-24 h, -24..0 h, 0..+24 h, +1..+7 d around onboardDate vs same-coin placebo windows; explore = onboard <= 2025-06, years split",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "live lead: when does the cached exchangeInfo first show a PENDING_TRADING perp vs its onboardDate (record the current one; extend scripts/delist_ledger record() to pending listings)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if a shows a window beating placebo after HL costs: prereg + confirm 2025-07+ once; else diagnose",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }

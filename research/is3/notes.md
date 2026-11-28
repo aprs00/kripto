@@ -1982,3 +1982,9 @@ If announced coins drift -18 % median in a week when shorts are not crowded, any
 DSF a/b/c (is3_dsf.py, dsf_ab.json): books hold ~nothing in announced coins; guard's SR gain (flow +.12, blend +.04) = LUNA 2022 only. CLOSED OPEN: no filter.
 DSM a/b (is3_dsm.py, dsm_ab.json): price-only migration flags unreliable (v1 noise; v2 finds AGIX/OCEAN + 4 spurious 2024-05 locks, misses MATIC/RNDR/GAL/FTM). Flagged-real 2024 median +13 % vs flagged-migration +3.5 %: consistent, not proof. CLOSED OPEN; ledger unchanged.
 DSB a/b/c (is3_dsb.py, dsb_abc.json): book SR 1.83, +33.5 %/yr, DD -14.8 %, 2024 +3.4 %; participation .14 % at $10k; corr main_bn mix -.003. CLOSED OPEN (waits on ledger).
+
+## BLH Binance listing of an HL coin (think-through 23:3x UTC 11-28, before any run)
+Binance perp listings bring a new, larger leveraged venue to a coin that already trades on HL. Who acts: announcement buyers (the 'Binance listing pump', mostly spot listings);
+ for a perp-only listing the new venue adds shorting capacity -> the HL price may fall after the listing (sell-the-news / hedgers can now short size), HLX found coins already on
+ HL decay little after their BN listing. Unstated: timing; Binance announces perp listings hours to a day ahead and exchangeInfo shows PENDING_TRADING before onboardDate.
+Change my mind: any window's HL return beats the same-coin placebo by > 2x HL round-trip cost (~20-50 bp) with the same sign in both explore halves -> worth a prereg; else no.
