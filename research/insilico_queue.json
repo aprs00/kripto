@@ -9008,26 +9008,38 @@
    "group": "T",
    "title": "DSQ exit-side squeeze control: one frozen stop (cover if price > entry x 1.5 on an hourly close) vs no stop, Binance events and the independent HL delistings",
    "src": "DSC (tail not predictable at entry), LSH (stops on squeezes)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-28T23:42",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "Binance DSQ events (all buckets, seen): stop x1.5 on hourly closes vs none: mean / median / worst / P(< -30 %) / clustered t; stop-outs that later retraced (the LSH failure mode)",
-     "status": "planned"
+     "status": "done",
+     "result": "BN DSQ events, stop x1.5 on hourly closes: uncrowded n 105 mean 17.4 -> 14.9 %, median 17.3 -> 16.1, worst -131 -> -79 %, P(< -30 %) .038 -> .086, clustered t 4.26 -> 3.40; 8 stopped, 6 later retraced below the stop (LSH failure mode); all buckets: worst -340 -> -99, mean 13.8 -> 12.2",
+     "date": "2026-11-28",
+     "evidence": "dss_ab"
     },
     {
      "id": "b",
      "what": "same frozen stop on HL's own delistings (DSV, daily closes: stop on the daily close) as the independent check",
-     "status": "planned"
+     "status": "done",
+     "result": "HL own delistings (daily closes): 0 of 22 events ever closed above entry x 1.5 -> stop never triggers; no independent check possible",
+     "date": "2026-11-28",
+     "evidence": "dss_ab"
     },
     {
      "id": "c",
      "what": "verdict: adopt the stop as the ledger's second reported clause only if it cuts the tail on both venues without lowering the median by > 2 pp; else sizing only",
-     "status": "planned"
+     "status": "done",
+     "result": "rejected by the written rule: it does not cut the tail on HL (untestable, 0 triggers) and on BN it doubles P(< -30 %) and lowers the mean 2.6 pp (stop-outs retrace); protection stays sizing (10 %/event) + the funding filter",
+     "date": "2026-11-28",
+     "evidence": "dss_ab"
     }
-   ]
+   ],
+   "verdict": "DEAD",
+   "reason": "a x1.5 stop turns retracing squeezes into realised losses (6/8 stop-outs retraced), doubles the tail share and lowers mean/median on Binance; never triggers on HL: as a squeeze control for DSQ it fails; third failed squeeze control family after SQZ/LSV/LSW (listing shorts)",
+   "closed": "2026-11-28"
   }
  ]
 }

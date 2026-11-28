@@ -2,7 +2,7 @@
 research/is3/{dsq_b2,dsq_confirm,dsy_a}.json events_all; all seen: descriptive). Features known at entry: run-up S-240h..A+1h, funding slope (3-d minus
 7-d mean before entry, bp/d), spike size (A-hour $vol / 30-d median), OI change A+1h-24h..A+1h and all_acct_ls level/change (metrics_full, from 2024-11).
 Terciles per feature: n, mean / median short P&L, P(pnl < -30 %). NOT registered. PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_dsc"""
-import json, os
+import json, os, sys
 import numpy as np, pandas as pd
 
 H = pd.Timedelta(hours=1)
@@ -44,4 +44,4 @@ for ftr in ("pre_bp", "run_up", "fund_slope", "spike", "oi_chg_24h", "acct_ls", 
                                                   "median%": round(g.pnl.median() * 100, 1), "p_tail": round(float(g.is_tail.mean()), 3), "tails": int(g.is_tail.sum())} for k, g in x.groupby(q, observed=True)},
                             "spearman_pnl": round(float(x[ftr].rank().corr(x.pnl.rank())), 3)}
 print(json.dumps(out, indent=1))
-json.dump(out, open("research/is3/dsc_a.json", "w"), indent=1)
+json.dump(out, open(f"research/is3/{sys.argv[1] if len(sys.argv) > 1 else 'dsc_a'}.json", "w"), indent=1)   # DSO b: dso_b
