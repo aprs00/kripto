@@ -10840,27 +10840,39 @@
    "group": "T",
    "title": "Interim false-discovery check over every InSilico confirm card so far (Z1 a, early): which confirmed results survive BH at 10 %, and does any CONFIRMED/FEATURE close rest on a card that does not",
    "src": "Z1 form a (blocked by N5 etc.); is3_lib fdr; 33 confirm-card files in research/is3",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:38",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: PYTHONPATH=. python -m research.studies.is3_lib fdr: the BH table at q .10 over the last confirm card per (name, sample)",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_lib fdr: 5 of 25 indexed confirm cards survive BH q .10: T1f_k30 C (p .001), T1i T (.001), T1f_k20 C (.0025), T1k30 C (.005), T5e upspike C (.0095); next T1k20 C .028 drops. 8 more confirm files (F1g, F2d, FC1Cd, T5c filter cards) are outside the index, all failed (p .36-.93); with 33 tests the same 5 keep",
+     "date": "2026-11-29",
+     "evidence": "fdri_abc"
     },
     {
      "id": "b",
      "what": "b: join to the queue's closes: every item closed CONFIRMED or FEATURE, its confirm cards, KEEP or not; list any verdict resting only on a non-surviving card",
-     "status": "planned"
+     "status": "done",
+     "result": "closes: the only CONFIRMED is T1 (resting bids = ladder@bn): all four of its cards keep. The 17 FEATURE closes (SMR, TWC, SMXB, DLS, DQB, FLA, ...) are tooling/plumbing with no confirm card. No verdict rests on a dropped card. T5e upspike keeps on confirmC but its confirmT (p .075) does not: one of two samples",
+     "date": "2026-11-29",
+     "evidence": "fdri_abc"
     },
     {
      "id": "c",
      "what": "c: write the list into findings (one line per affected verdict, relabel if a verdict rests on a dropped card) and a note for Z1",
-     "status": "planned"
+     "status": "done",
+     "result": "nothing to relabel; note for Z1 a: rerun is3_lib fdr with the unindexed filter cards added (33 tests -> same 5); T1/ladder is the only family that survives multiple testing so far, T5e half-survives",
+     "date": "2026-11-29",
+     "evidence": "fdri_abc"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "interim BH (q .10) over 33 confirm cards: 5 survive, 4 of them T1 (resting-bid ladder, the only CONFIRMED close) plus T5e upspike on one of its two samples; no CONFIRMED/FEATURE verdict rests on a dropped card. Z1 a reruns it at the end",
+   "closed": "2026-11-29"
   }
  ]
 }

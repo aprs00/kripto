@@ -1,0 +1,18 @@
+{
+ "bh_q": 0.1,
+ "indexed_cards": 25,
+ "keep_indexed": [
+  "T1f_k30__confirmC",
+  "T1i__confirmT",
+  "T1f_k20__confirmC",
+  "T1k30__confirmC",
+  "T5e_upspike_z8_b2_h60__confirmC"
+ ],
+ "unindexed_filter_cards_all_failed": 8,
+ "with_33_tests_keep": 5,
+ "confirmed_closes": {
+  "T1": "all four T1 cards KEEP"
+ },
+ "feature_closes": "17 FEATURE closes are plumbing/tooling with no confirm card",
+ "note_for_Z1": "T5e upspike confirmC keeps (p .0095) but its confirmT does not (p .075): one of two samples"
+}
