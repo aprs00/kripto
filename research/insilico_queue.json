@@ -10793,6 +10793,34 @@
    "verdict": "OPEN",
    "reason": "precheck refreshed: only ladder@bn's DSR verdict depends on the trial-count convention (.975 WF / .97 middle rule / .889 all forms); today's 53 forms touched no ladder-family config; numbers in backlog DSRC for the deciding research session",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "KSC",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Kill switch from where main_bn is now: P(-25 % from peak) within 90 d / 1 y starting at today's drawdown, under the 11-29 live-rule replica (2025-26 and 2021-26 distributions); KSW 11-27 measured it from a fresh peak at the old rules",
+   "src": "insilico KSW 11-27 (P(kill in 2 y) main_bn 11 % on the backtest edge); RQX/PWR 11-29 (live-rule replica 2025-26 SR .74; live drawdown ~7 % from the $1,000 peak)",
+   "status": "todo",
+   "due": "2026-11-29T17:36",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: today's live drawdown from peak for main, main_bn (equity table: peak vs latest) and the remaining distance to -25 %",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: 20-d block bootstrap of the live-rule replica daily returns (RQX config main_bn, HLQ main), starting at today's drawdown: P(kill) within 90 / 365 d under 2025-26 and 2021-26, and under zero edge (demeaned)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the numbers into backlog KS1b; decision rule unchanged unless P(kill within 1 y | backtest edge) > 25 % (then the research session takes KS1 up first)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
