@@ -10880,7 +10880,7 @@
    "group": "T",
    "title": "T5e upspike (frozen 11-24: >= 8 sigma up minute with breadth >= 2, long 60 min one bar late) as a FORWARD ledger on HL's own 1-min bars since 11-12 (never seen by any T5 test), weekly like E1H",
    "src": "FDRI 11-29: T5e confirmC keeps under BH (p .0095) but confirmT failed on power (MDE 59 bp); prereg.json T5e_upspike_z8_b2_h60; standing preference for evidence that accrues with time",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:40",
    "sessions": 1,
    "forms": [
@@ -10895,15 +10895,24 @@
     {
      "id": "b",
      "what": "b: frozen replay research/studies/is3_ft5e.py implementing the prereg rule exactly (sigma = 24-h sd of 1-min log returns, shift 1; breadth among the panel's coins; one event per coin per 15 min; entry close q+1, exit q+61; base = 3 same-coin 3-5 sigma up moves), with a synthetic known-answer test (one planted spike + one breadth partner -> exactly one event at the right bars)",
-     "status": "planned"
+     "status": "done",
+     "result": "research/studies/is3_ft5e.py: the prereg rule verbatim (24-h sigma shift 1, z >= 8, breadth >= 2 incl. itself, 15-min thinning, q+1 -> q+61), universe fixed before scoring (45 coins traded >= 80 % of minutes); synthetic known answer passes (planted spike + partner -> exactly 1 event, right bars and return; no partner -> none); causality ok; null (10 sign-flip surrogates) +67 bp, se 22: NOT zero, because random-signed log paths have positive simple-return mean (convexity ~sigma^2/2 on thin coins) -> the forward judge compares with the null, not with 0",
+     "date": "2026-11-29",
+     "evidence": "ft5e_c"
     },
     {
      "id": "c",
      "what": "c: first score (n, mean vs base, day-clustered t, top-3 share, gross and net at 13 bp) and add it to the retro's weekly steps next to E1H",
-     "status": "planned"
+     "status": "done",
+     "result": "first forward score 11-12..11-28: n 170 on 13 days, 43 coins; mean +52 bp, median +1.4, win .50, ex-top-3 -48 bp, top-3 share 1.4, p .36, MDE80 138; vs same-coin 3-5 sigma base -9.5 bp: +62 (p .27); null +67. No evidence for or against yet (below the convexity null). Rate 13/day (not 2.7): n 500 by ~12-24. Added to the retro's weekly steps (prompts/research.md) next to E1H",
+     "date": "2026-11-29",
+     "evidence": "ft5e_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "T5e up-spike rule now accrues as a frozen forward ledger on HL 1-min bars (weekly in the retro); first 13 days n 170: +52 bp mean but median +1 and ex-top-3 -48, below the sign-flip null (+67, simple-return convexity) -> no evidence yet; judge at n >= 500 (~12-24) against the null, base and taker costs",
+   "closed": "2026-11-29"
   }
  ]
 }

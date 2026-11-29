@@ -2249,3 +2249,4 @@ FDRI a/b/c (fdri_abc.json): BH q .10 over 33 confirm cards: 5 keep (T1 x4, T5e c
 Frozen rule (prereg T5e_upspike_z8_b2_h60, 11-24) applied unchanged to HL's flow minute bars 11-12..: one decision made BEFORE any score: HL minutes without trades carry a forward-filled close
  (45 % of coin-minutes), which deflates the 24-h sigma and inflates '8 sigma' in thin coins; so the universe = coins with trades in >= 80 % of minutes (closest to the liquid Binance sets the rule was
  built on), breadth counted among those coins. Power is weak: per-event sd ~560 bp (confirmT MDE 59 at n 559) -> ~2,000 events for a 30 bp MDE; weekly accrual, judged at n >= 500 (MDE ~60).
+FT5E a/b/c (is3_ft5e.py, ft5e_a/c.json): frozen T5e forward ledger on HL minute bars: selftest + causal ok; null +67 bp (convexity on thin coins, not zero); first n 170 (13 d): +52 mean, median +1, ex-top-3 -48. No evidence yet; retro weekly, judge at n >= 500 vs null. CLOSED OPEN.
