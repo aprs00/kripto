@@ -1,0 +1,411 @@
+{
+ "small:main_bn": {
+  "days": [
+   {
+    "day": "2026-11-12"
+   },
+   {
+    "day": "2026-11-13",
+    "big_gross": 0.313,
+    "big_names": 21,
+    "big_btc_share": 0.0,
+    "big_top_coin": "SOL"
+   },
+   {
+    "day": "2026-11-14",
+    "big_gross": 0.296,
+    "big_names": 21,
+    "big_btc_share": 0.0,
+    "big_top_coin": "SOL",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.2
+   },
+   {
+    "day": "2026-11-15",
+    "big_gross": 0.332,
+    "big_names": 23,
+    "big_btc_share": 0.0,
+    "big_top_coin": "SOL",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.17
+   },
+   {
+    "day": "2026-11-16",
+    "big_gross": 0.306,
+    "big_names": 24,
+    "big_btc_share": 0.0,
+    "big_top_coin": "SOL",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.19
+   },
+   {
+    "day": "2026-11-17",
+    "big_gross": 0.282,
+    "big_names": 25,
+    "big_btc_share": 0.0,
+    "big_top_coin": "BNB",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.21
+   },
+   {
+    "day": "2026-11-18",
+    "big_gross": 0.257,
+    "big_names": 24,
+    "big_btc_share": 0.0,
+    "big_top_coin": "BNB",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.23
+   },
+   {
+    "day": "2026-11-19",
+    "big_gross": 0.257,
+    "big_names": 23,
+    "big_btc_share": 0.0,
+    "big_top_coin": "ETH",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.23
+   },
+   {
+    "day": "2026-11-20",
+    "big_gross": 0.253,
+    "big_names": 22,
+    "big_btc_share": 0.0,
+    "big_top_coin": "ETH",
+    "small_gross": 0.058,
+    "small_names": 2,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.23
+   },
+   {
+    "day": "2026-11-21",
+    "big_gross": 0.361,
+    "big_names": 23,
+    "big_btc_share": 0.16,
+    "big_top_coin": "BTC",
+    "small_gross": 0.083,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.23
+   },
+   {
+    "day": "2026-11-22",
+    "big_gross": 0.348,
+    "big_names": 22,
+    "big_btc_share": 0.17,
+    "big_top_coin": "BTC",
+    "small_gross": 0.083,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-23",
+    "big_gross": 0.343,
+    "big_names": 23,
+    "big_btc_share": 0.18,
+    "big_top_coin": "BTC",
+    "small_gross": 0.084,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-24",
+    "big_gross": 0.256,
+    "big_names": 23,
+    "big_btc_share": 0.0,
+    "big_top_coin": "BNB",
+    "small_gross": 0.084,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.33
+   },
+   {
+    "day": "2026-11-25",
+    "big_gross": 0.28,
+    "big_names": 25,
+    "big_btc_share": 0.0,
+    "big_top_coin": "BNB",
+    "small_gross": 0.083,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.3
+   },
+   {
+    "day": "2026-11-26",
+    "big_gross": 0.292,
+    "big_names": 24,
+    "big_btc_share": 0.0,
+    "big_top_coin": "BNB",
+    "small_gross": 0.084,
+    "small_names": 3,
+    "small_btc_share": 0.0,
+    "small_top_coin": "SOL",
+    "deployed": 0.29
+   },
+   {
+    "day": "2026-11-27",
+    "big_gross": 0.402,
+    "big_names": 28,
+    "big_btc_share": 0.33,
+    "big_top_coin": "BTC",
+    "small_gross": 0.093,
+    "small_names": 4,
+    "small_btc_share": 0.0,
+    "small_top_coin": "MMT",
+    "deployed": 0.23
+   },
+   {
+    "day": "2026-11-28",
+    "big_gross": 0.529,
+    "big_names": 30,
+    "big_btc_share": 0.25,
+    "big_top_coin": "BTC",
+    "small_gross": 0.148,
+    "small_names": 6,
+    "small_btc_share": 0.0,
+    "small_top_coin": "MMT",
+    "deployed": 0.28
+   },
+   {
+    "day": "2026-11-29",
+    "big_gross": 0.53,
+    "big_names": 29,
+    "big_btc_share": 0.25,
+    "big_top_coin": "BTC",
+    "small_gross": 0.553,
+    "small_names": 11,
+    "small_btc_share": 0.54,
+    "small_top_coin": "BTC",
+    "deployed": 1.04
+   }
+  ],
+  "n_days": 16,
+  "days_btc_gt_50%": 1,
+  "median_btc_share": 0.0,
+  "median_deployed": 0.23,
+  "median_names_small_vs_big": [
+   3.0,
+   23.0
+  ]
+ },
+ "small:main": {
+  "days": [
+   {
+    "day": "2026-11-12"
+   },
+   {
+    "day": "2026-11-13",
+    "big_gross": 0.612,
+    "big_names": 19,
+    "big_btc_share": 0.32,
+    "big_top_coin": "BTC",
+    "small_gross": 0.194,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.32
+   },
+   {
+    "day": "2026-11-15",
+    "big_gross": 0.614,
+    "big_names": 20,
+    "big_btc_share": 0.29,
+    "big_top_coin": "BTC",
+    "small_gross": 0.196,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.32
+   },
+   {
+    "day": "2026-11-16",
+    "big_gross": 0.859,
+    "big_names": 21,
+    "big_btc_share": 0.33,
+    "big_top_coin": "BTC",
+    "small_gross": 0.417,
+    "small_names": 2,
+    "small_btc_share": 0.68,
+    "small_top_coin": "BTC",
+    "deployed": 0.49
+   },
+   {
+    "day": "2026-11-17",
+    "big_gross": 0.62,
+    "big_names": 21,
+    "big_btc_share": 0.28,
+    "big_top_coin": "BTC",
+    "small_gross": 0.174,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.28
+   },
+   {
+    "day": "2026-11-18",
+    "big_gross": 0.636,
+    "big_names": 23,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.174,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.27
+   },
+   {
+    "day": "2026-11-19",
+    "big_gross": 0.64,
+    "big_names": 23,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.175,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.27
+   },
+   {
+    "day": "2026-11-20",
+    "big_gross": 0.637,
+    "big_names": 23,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.175,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.27
+   },
+   {
+    "day": "2026-11-21",
+    "big_gross": 0.683,
+    "big_names": 25,
+    "big_btc_share": 0.26,
+    "big_top_coin": "BTC",
+    "small_gross": 0.178,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.26
+   },
+   {
+    "day": "2026-11-22",
+    "big_gross": 0.706,
+    "big_names": 26,
+    "big_btc_share": 0.26,
+    "big_top_coin": "BTC",
+    "small_gross": 0.177,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.25
+   },
+   {
+    "day": "2026-11-23",
+    "big_gross": 0.716,
+    "big_names": 25,
+    "big_btc_share": 0.26,
+    "big_top_coin": "BTC",
+    "small_gross": 0.175,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-24",
+    "big_gross": 0.714,
+    "big_names": 24,
+    "big_btc_share": 0.28,
+    "big_top_coin": "BTC",
+    "small_gross": 0.176,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.25
+   },
+   {
+    "day": "2026-11-25",
+    "big_gross": 0.724,
+    "big_names": 25,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.177,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-26",
+    "big_gross": 0.727,
+    "big_names": 25,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.176,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-27",
+    "big_gross": 0.737,
+    "big_names": 25,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.175,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.24
+   },
+   {
+    "day": "2026-11-28",
+    "big_gross": 0.692,
+    "big_names": 26,
+    "big_btc_share": 0.27,
+    "big_top_coin": "BTC",
+    "small_gross": 0.176,
+    "small_names": 1,
+    "small_btc_share": 1.0,
+    "small_top_coin": "BTC",
+    "deployed": 0.25
+   }
+  ],
+  "n_days": 15,
+  "days_btc_gt_50%": 15,
+  "median_btc_share": 1.0,
+  "median_deployed": 0.26,
+  "median_names_small_vs_big": [
+   1.0,
+   24.0
+  ]
+ }
+}

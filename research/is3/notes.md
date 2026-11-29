@@ -2145,3 +2145,10 @@ BNY b (is3_bny_b.py, bny_b.json): main_bn mix since 2025H2 earns funding (+13/+2
 BNY c (bny_c.json): HL main blend fine in 2025-26 (SR 3.35/2.03/1.47/2.35 by half); fspread_hold income compresses steadily (16 -> 3 %/half). BN weakness = BN's factor families, not the market.
 BNY a (is3_bny_a.py, bny_a.json): mix SR 2.10 -> .98 (p .15, CI of drop [-.57, 2.71]), n_eff 4.5; only carry significant alone (p .02 of 9). Unproven drop, carry-led.
 BNY d (is3_bny_d.py, bny_d.json): main_bn mix $1,000 2025-26 SR .97 [-.06, 2.03] (full 2.00 inside); $200 2025-26 -.18, deployed .25: the twin is a rounded-up BTC hedge. CLOSED OPEN.
+
+## SMB $200 twins as live holds them (think-through 13:0x UTC 11-29, before any run)
+No chat records (from BNY d). Backtest: the $200 main_bn twin's alt targets (median .8 % of equity = $1.6) fall below half a $5 minimum, the BTC hedge rounds up to $50 (live: step .001 x $59k = $59,
+ 30 % of equity) and flips. Live twin_deployed said 1.05 on one day: either live weights are larger (main_scale 1.16, ladder sleeve, live universe = top-60 not bnall's top-30?) or the snapshot was a
+ BTC-on day. Unstated: what a $200 account really is = a few rounded names + whatever BTC does; its P&L is then BTC beta, not the strategy. Change my mind: live BTC share of small gross < 30 % on most
+ days AND names >= 1/3 of the sibling's -> the backtest replica is wrong (find why) and SMBH drops; BTC > 50 % on most days -> SMBH's rule test (form c) is worth it.
+SMB a (is3_smb.py, smb_ad.json): pre-SMX twins = BTC-only (HL) / 2-4 names (BN), deployed .2-.3; post-SMX 11-29: BN 11 names, deployed 1.04, BTC 54 %; HL 7 names, .72, BTC 36 %. Live main_bn gross .53 vs replica .31.

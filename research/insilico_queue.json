@@ -10001,14 +10001,17 @@
    "group": "T",
    "title": "$200 twins as live holds them: is small:main_bn a rounded-up BTC hedge, and which $200 rule fixes it (SMBH precheck)",
    "src": "insilico BNY d 11-29 (bny_d.json: $200 main_bn 2025-26 deployed .25, SR -.18); backlog SMBH, SMX, CTG",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T12:57",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: live ledger: per day since SMX (11-28) and before, small:main_bn (and small:main) BTC share of held gross, names, deployed share vs the $1,000 sibling; how often BTC > 50 % of gross",
-     "status": "planned"
+     "status": "done",
+     "result": "live ledger rebuilt from fills (matches the positions table exactly, 4 books): BEFORE SMX (11-14..11-28) small:main_bn held 2-4 names (SOL first), deployed .17-.33 of main_bn, BTC 0; small:main (HL) held BTC ONLY on 14/15 days, deployed .24-.32. AFTER SMX (11-29, 1 day): small:main_bn 11 names, deployed 1.04, BTC $59 = 54 % of gross (step .001 x $59k); small:main 7 names, BTC 36 %, deployed .72. So the old $200 numbers were a BTC-only (HL) / 2-name (BN) book; post-SMX is 1 day: BTC > 50 % on 1 of 1 BN days, can't call 'most days' yet. Also found: live main_bn gross .53 vs my bnall replica .31 (live 4h panel + main_scale 1.16; blend_nested@bn live BTC +.275 from carry_trend), so BNY d's $200 deployment (.25) is a replica artefact candidate: form b re-runs it with live's scale and step",
+     "date": "2026-11-29",
+     "evidence": "smb_ad"
     },
     {
      "id": "b",
