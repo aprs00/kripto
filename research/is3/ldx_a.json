@@ -1,0 +1,346 @@
+{
+ "no_trade_frac": 0.01,
+ "books": {
+  "shadow:blend": {
+   "equity": 2173.7,
+   "names": 21,
+   "gross": 1.147,
+   "old_thr$": 10.0,
+   "new_thr$": 21.7,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.005,
+   "untraded_names_new": 1
+  },
+  "shadow:blend@bn": {
+   "equity": 1896.0,
+   "names": 20,
+   "gross": 0.523,
+   "old_thr$": 5.0,
+   "new_thr$": 19.0,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.007,
+   "untraded_names_new": 1
+  },
+  "shadow:blend_nested": {
+   "equity": 2008.1,
+   "names": 38,
+   "gross": 0.779,
+   "old_thr$": 10.0,
+   "new_thr$": 20.1,
+   "untraded_gross_share_old": 0.013,
+   "untraded_gross_share_new": 0.052,
+   "untraded_names_new": 15
+  },
+  "shadow:blend_nested@bn": {
+   "equity": 1963.0,
+   "names": 31,
+   "gross": 0.768,
+   "old_thr$": 5.0,
+   "new_thr$": 19.6,
+   "untraded_gross_share_old": 0.005,
+   "untraded_gross_share_new": 0.062,
+   "untraded_names_new": 12
+  },
+  "shadow:blend_nested_lam1": {
+   "equity": 1993.5,
+   "names": 33,
+   "gross": 0.785,
+   "old_thr$": 10.0,
+   "new_thr$": 19.9,
+   "untraded_gross_share_old": 0.015,
+   "untraded_gross_share_new": 0.049,
+   "untraded_names_new": 10
+  },
+  "shadow:carry@bn": {
+   "equity": 1907.4,
+   "names": 31,
+   "gross": 0.319,
+   "old_thr$": 5.0,
+   "new_thr$": 19.1,
+   "untraded_gross_share_old": 0.041,
+   "untraded_gross_share_new": 0.202,
+   "untraded_names_new": 17
+  },
+  "shadow:carry_trend@bn": {
+   "equity": 1974.0,
+   "names": 15,
+   "gross": 0.504,
+   "old_thr$": 5.0,
+   "new_thr$": 19.7,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.055,
+   "untraded_names_new": 4
+  },
+  "shadow:flow@bn": {
+   "equity": 1863.5,
+   "names": 30,
+   "gross": 0.437,
+   "old_thr$": 5.0,
+   "new_thr$": 18.6,
+   "untraded_gross_share_old": 0.004,
+   "untraded_gross_share_new": 0.097,
+   "untraded_names_new": 9
+  },
+  "shadow:fspread_hold@pair": {
+   "equity": 2014.9,
+   "names": 16,
+   "gross": 1.6,
+   "old_thr$": 10.0,
+   "new_thr$": 20.1,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.0,
+   "untraded_names_new": 0
+  },
+  "shadow:listing_short": {
+   "equity": 1979.8,
+   "names": 0,
+   "gross": 0.0,
+   "old_thr$": 10.0,
+   "new_thr$": 19.8,
+   "untraded_gross_share_old": null,
+   "untraded_gross_share_new": null,
+   "untraded_names_new": 0
+  },
+  "shadow:tsmom": {
+   "equity": 2225.0,
+   "names": 12,
+   "gross": 0.46,
+   "old_thr$": 10.0,
+   "new_thr$": 22.3,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.0,
+   "untraded_names_new": 0
+  },
+  "shadow:tsmom@bn": {
+   "equity": 2230.3,
+   "names": 12,
+   "gross": 0.524,
+   "old_thr$": 5.0,
+   "new_thr$": 22.3,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.019,
+   "untraded_names_new": 2
+  },
+  "shadow:xsmom": {
+   "equity": 1975.4,
+   "names": 31,
+   "gross": 1.288,
+   "old_thr$": 10.0,
+   "new_thr$": 19.8,
+   "untraded_gross_share_old": 0.004,
+   "untraded_gross_share_new": 0.012,
+   "untraded_names_new": 3
+  },
+  "shadow:xsmom@bn": {
+   "equity": 1761.1,
+   "names": 30,
+   "gross": 0.509,
+   "old_thr$": 5.0,
+   "new_thr$": 17.6,
+   "untraded_gross_share_old": 0.004,
+   "untraded_gross_share_new": 0.07,
+   "untraded_names_new": 8
+  },
+  "shadow:xsmom_k": {
+   "equity": 2016.5,
+   "names": 10,
+   "gross": 0.963,
+   "old_thr$": 10.0,
+   "new_thr$": 20.2,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.0,
+   "untraded_names_new": 0
+  },
+  "shadow:xsmom_k@bn": {
+   "equity": 1808.6,
+   "names": 11,
+   "gross": 0.386,
+   "old_thr$": 5.0,
+   "new_thr$": 18.1,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.0,
+   "untraded_names_new": 0
+  },
+  "small:blend": {
+   "equity": 207.4,
+   "names": 21,
+   "gross": 1.147,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.355,
+   "untraded_gross_share_new": 0.355,
+   "untraded_names_new": 15
+  },
+  "small:blend@bn": {
+   "equity": 198.4,
+   "names": 20,
+   "gross": 0.523,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.359,
+   "untraded_gross_share_new": 0.359,
+   "untraded_names_new": 11
+  },
+  "small:blend_nested": {
+   "equity": 188.4,
+   "names": 38,
+   "gross": 0.779,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.736,
+   "untraded_gross_share_new": 0.736,
+   "untraded_names_new": 37
+  },
+  "small:blend_nested@bn": {
+   "equity": 196.5,
+   "names": 31,
+   "gross": 0.768,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.283,
+   "untraded_gross_share_new": 0.283,
+   "untraded_names_new": 22
+  },
+  "small:blend_nested_lam1": {
+   "equity": 196.7,
+   "names": 33,
+   "gross": 0.785,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.734,
+   "untraded_gross_share_new": 0.734,
+   "untraded_names_new": 32
+  },
+  "small:carry@bn": {
+   "equity": 189.2,
+   "names": 31,
+   "gross": 0.319,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.855,
+   "untraded_gross_share_new": 0.855,
+   "untraded_names_new": 30
+  },
+  "small:carry_trend@bn": {
+   "equity": 199.4,
+   "names": 15,
+   "gross": 0.504,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.38,
+   "untraded_gross_share_new": 0.38,
+   "untraded_names_new": 13
+  },
+  "small:flow@bn": {
+   "equity": 197.4,
+   "names": 30,
+   "gross": 0.437,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.758,
+   "untraded_gross_share_new": 0.758,
+   "untraded_names_new": 26
+  },
+  "small:fspread_hold@pair": {
+   "equity": 201.2,
+   "names": 16,
+   "gross": 1.6,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.0,
+   "untraded_gross_share_new": 0.0,
+   "untraded_names_new": 0
+  },
+  "small:listing_short": {
+   "equity": 198.1,
+   "names": 0,
+   "gross": 0.0,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": null,
+   "untraded_gross_share_new": null,
+   "untraded_names_new": 0
+  },
+  "small:tsmom": {
+   "equity": 214.3,
+   "names": 12,
+   "gross": 0.46,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.668,
+   "untraded_gross_share_new": 0.668,
+   "untraded_names_new": 10
+  },
+  "small:tsmom@bn": {
+   "equity": 211.0,
+   "names": 12,
+   "gross": 0.524,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.019,
+   "untraded_gross_share_new": 0.019,
+   "untraded_names_new": 2
+  },
+  "small:xsmom@bn": {
+   "equity": 185.1,
+   "names": 30,
+   "gross": 0.509,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.629,
+   "untraded_gross_share_new": 0.629,
+   "untraded_names_new": 24
+  },
+  "small:xsmom_k": {
+   "equity": 203.1,
+   "names": 10,
+   "gross": 0.963,
+   "old_thr$": 10.0,
+   "new_thr$": 10.0,
+   "untraded_gross_share_old": 0.064,
+   "untraded_gross_share_new": 0.064,
+   "untraded_names_new": 2
+  },
+  "small:xsmom_k@bn": {
+   "equity": 193.2,
+   "names": 11,
+   "gross": 0.386,
+   "old_thr$": 5.0,
+   "new_thr$": 5.0,
+   "untraded_gross_share_old": 0.088,
+   "untraded_gross_share_new": 0.088,
+   "untraded_names_new": 2
+  }
+ },
+ "flag_gt_30pct": [
+  "small:blend",
+  "small:blend@bn",
+  "small:blend_nested",
+  "small:blend_nested_lam1",
+  "small:carry@bn",
+  "small:carry_trend@bn",
+  "small:flow@bn",
+  "small:tsmom",
+  "small:xsmom@bn"
+ ],
+ "main_books": {
+  "main_bn": {
+   "equity": 927.2,
+   "names": 30,
+   "gross": 0.554,
+   "untraded_share_old": 0.008,
+   "untraded_share_new": 0.119,
+   "names_below_new": 10,
+   "new_thr": 9.27
+  },
+  "main": {
+   "equity": 997.5,
+   "names": 38,
+   "gross": 0.679,
+   "untraded_share_old": 0.052,
+   "untraded_share_new": 0.052,
+   "names_below_new": 15,
+   "new_thr": 10.0
+  }
+ }
+}

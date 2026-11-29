@@ -10554,14 +10554,17 @@
    "group": "T",
    "title": "After-effects of the LDD band change (live threshold max(min, .01 x equity)) on every live book: untraded target share per book, tracker end-to-end, no book silently stops trading",
    "src": "insilico LDD 11-29 (commit 'live no-trade band = research band'); standing lessons 'run every new tool end-to-end once', 'a book that never trades is a fault'",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:27",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per live book (main, main_bn, main@pair, shadows, small twins): share of today's target gross and names below the new per-book threshold vs the old one (targets table x latest equity); flag any book with > 30 % of target gross untraded",
-     "status": "planned"
+     "status": "done",
+     "result": "today's targets vs the new threshold max(min, .01 x eq): main_bn 11.9 % of target gross untraded (10 of 30 names < $9.27; was .8 % at $5) = exactly research's band; HL main unchanged 5.2 % ($10 both). Shadows ($1,760-2,230): carry@bn 20 % (was 4 %), flow@bn 9.7 %, xsmom@bn 7 %, others <= 6 %; none > 30 %. Small twins: threshold = venue minimum before and after (their high shares are pre-SMX-round-up and not caused by this change)",
+     "date": "2026-11-29",
+     "evidence": "ldx_a"
     },
     {
      "id": "b",
