@@ -1253,6 +1253,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### EXP execution parameters, research vs each venue's live rule (2026-11-29 insilico, research/studies/is3_exp_b.py, not registered) → OPEN (fee fixed; slippage model conservative)
 - research.evaluate / main_scale charged HL's 4.5 bp on Binance data (live 5 bp): main_bn mix SR 1.805 → 1.785 (−.4 %/yr). Fixed: research.venue_fee (registry lines record `fee` from 11-29).
 - 2,212 live fills vs bt.slippage_model (cost vs mid): BN 1.2 vs 2.0 bp, HL 4.7 vs 6.9 bp (notional-weighted); HL orders > $200 13.8 vs 9.6 bp (n 18, backlog EXPS). Band: LDD.
+- Qualifier: slip_bps is vs the mid AT the fill; the ~12-min decision-to-fill drift (assumption 20: HL +5..+17 bp, BN +.4) is extra, so all-in HL cost is ABOVE the model, BN slightly below. 'Dead at taker costs' on HL does not flip.
 
 ### SQZ squeezed coins in the whole main_bn mix, both sides (2026-11-29 insilico, research/studies/is3_sqz*.py, not registered) → OPEN (long side pays; tail = high-funding shorts)
 - Frozen mix (band .01), exact held-weight P&L: squeezed longs (f7 < −50 bp/d) 1–10 % of gross, net per half 2023–26 −3.3/+23.0/−2.0/+.6/+13.8/+.8/+15.5/−5.9 %; per unit gross +94..+372 bp/d in 5/6 years.
