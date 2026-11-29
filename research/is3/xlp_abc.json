@@ -1,0 +1,76 @@
+{
+ "hl": {
+  "a": {
+   "1000": {
+    "alt_name_notional_median$": 87.6,
+    "alt_name_notional_p10$": 37.1,
+    "btc_hedge_median$": 564.9,
+    "share_cells_placeable": 1.0,
+    "btc_hedge_placeable": 1.0,
+    "deployed_after_roundup": 1.0
+   },
+   "200": {
+    "alt_name_notional_median$": 17.5,
+    "alt_name_notional_p10$": 7.4,
+    "btc_hedge_median$": 113.0,
+    "share_cells_placeable": 0.992,
+    "btc_hedge_placeable": 0.996,
+    "deployed_after_roundup": 1.009
+   }
+  },
+  "alt_names_per_day_median": 4.0,
+  "avg_gross": 0.97,
+  "b": {
+   "pick_days": 4032,
+   "dv_median_musd": 6.5,
+   "dv_p10_musd": 1.31,
+   "pos_pct_of_dv_at_1000": 0.00135,
+   "pos_pct_of_dv_p10_at_10k": 0.0668,
+   "young_share": 0.302,
+   "dying_share": 0.005
+  },
+  "c": {
+   "book": "blend_nested",
+   "share_book_short": 0.725,
+   "share_book_long": 0.275,
+   "share_book_flat": 0.0
+  }
+ },
+ "bnall": {
+  "a": {
+   "1000": {
+    "alt_name_notional_median$": 66.0,
+    "alt_name_notional_p10$": 26.0,
+    "btc_hedge_median$": 453.5,
+    "share_cells_placeable": 0.994,
+    "btc_hedge_placeable": 0.971,
+    "deployed_after_roundup": 1.0
+   },
+   "200": {
+    "alt_name_notional_median$": 13.2,
+    "alt_name_notional_p10$": 5.2,
+    "btc_hedge_median$": 90.7,
+    "share_cells_placeable": 0.953,
+    "btc_hedge_placeable": 0.875,
+    "deployed_after_roundup": 0.997
+   }
+  },
+  "alt_names_per_day_median": 4.0,
+  "avg_gross": 0.84,
+  "b": {
+   "pick_days": 4284,
+   "dv_median_musd": 210.83,
+   "dv_p10_musd": 59.61,
+   "pos_pct_of_dv_at_1000": 3e-05,
+   "pos_pct_of_dv_p10_at_10k": 0.0011,
+   "young_share": 0.186,
+   "dying_share": 0.002
+  },
+  "c": {
+   "book": "blend_nested@bn",
+   "share_book_short": 0.891,
+   "share_book_long": 0.109,
+   "share_book_flat": 0.0
+  }
+ }
+}

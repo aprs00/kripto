@@ -9587,6 +9587,45 @@
    "verdict": "OPEN",
    "reason": "only ladder@bn's DSR verdict depends on the count convention (.895 all forms vs .97 family); decision text prepared for the research session",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "XLP",
+   "prio": 2.4,
+   "group": "T",
+   "title": "Losers-short WF config (backlog XSH, written 11-29) sizing precheck: names, min-order fit at $200/$1,000, liquidity, overlap with the main books (no P&L)",
+   "src": "XLS, backlog XSH",
+   "status": "closed",
+   "due": "2026-11-29T11:05",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "bottom-3 of the top-30 (28-d vol-normalised score) on bnall and HL, daily 2023-26: per-name notional at 25 % vol target with BTC hedge for a $1,000 and a $200 book; share of names >= half the min order (BN $5 / per-symbol, HL $10); deployed share after SMX round-up",
+     "status": "done",
+     "result": "2023-26 bottom-3 short + BTC hedge at 25 % vol: ~4 alt names/day; $1,000: alt name median $88 HL / $66 BN (p10 $37/$26), hedge $565/$454; $200: $17.5/$13.2 (p10 $7.4/$5.2), placeable .99/.95 of cells, BTC hedge .996/.875; deployed after round-up ~1.0 on both: sizing is no obstacle",
+     "date": "2026-11-29",
+     "evidence": "xlp_abc"
+    },
+    {
+     "id": "b",
+     "what": "liquidity: the selected names' trailing 7-d $vol median and p10 at selection; position as % of daily $vol at $1,000 and at $10k; how often a pick is in its first 120 d (young) or later delisted within 60 d",
+     "status": "done",
+     "result": "picks' 7-d $vol median $6.5M HL (p10 $1.3M) / $211M BN (p10 $60M): a $1,000 position = .001 % of $vol, $10k at p10 .07 % HL; young (< 120 d) 30 % HL / 19 % BN, dying .5 %/.2 %: capacity fine, HL picks lean young",
+     "date": "2026-11-29",
+     "evidence": "xlp_abc"
+    },
+    {
+     "id": "c",
+     "what": "overlap with what the main books already short: share of days the picks are short in main_bn / HL main targets (live targets table since start + the backtest weights of blend_nested@bn / HL blend on 2023-26): a losers short that the books already hold adds nothing",
+     "status": "done",
+     "result": "the main books' own weights are already SHORT the picks on 72.5 % (HL blend_nested) / 89 % (bnall blend_nested@bn) of pick-days, never flat: the losers short is mostly held already (tsmom/xsmom legs); a separate WF would re-measure the books",
+     "date": "2026-11-29",
+     "evidence": "xlp_abc"
+    }
+   ],
+   "verdict": "OPEN",
+   "reason": "placeable at $200 and $1,000 with ample capacity, but the main books already short these losers 73-89 % of the time: a losers-short sleeve adds little; XSH WF deprioritised to LOW",
+   "closed": "2026-11-29"
   }
  ]
 }

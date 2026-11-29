@@ -2102,3 +2102,5 @@ XLS a/b/c/d (is3_xls.py [--dying], xls_abc.json): bnall bottom decile -75 bp/3d 
 
 ## DSP2 DSRC precheck (11:0x UTC 11-29): no chat records; descriptive. Think-through: the convention question matters only where a verdict flips; count forms per family by title and by rule-shaping.
 DSP2 a/b/c (dsp2_ab.json): ladder@bn DSR .975 (WF 91) / .895 (+716 forms) / .970-.972 (+family 17-25); fspread 1.00 always; others fail at 91. Arguments + middle rule in backlog DSRC. CLOSED OPEN.
+XLP a/b/c (is3_xlp.py, xlp_abc.json): bottom-3 short sizes fine at $200 (.95-.99 placeable) and $1,000; capacity ample; but the main books are already short the picks 73 % (HL) / 89 % (BN)
+ of pick-days. CLOSED OPEN; XSH WF back to LOW.

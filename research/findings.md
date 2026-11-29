@@ -1120,6 +1120,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Not dying/young coins: excluding coins dead within 60 d and < 120 d old: bnall −51 (t −1.95), HL −61 (t −2.6, every year). On BN's biggest coins shared with HL: −1.5 (none).
 - Funding: bnall losers' shorts receive +4 bp/3d (winners carry negative funding, +39 to longs); HL flat. Net short bottom bnall +79 bp/3d (t 3.35), HL +54 (t 2.3). Seen history: a WF must judge.
 
+- XLP (is3_xlp.py): bottom-3 short placeable at $200 (.95–.99 of cells) and capacity ample, but blend_nested / blend_nested@bn already short the picks 73 % / 89 % of pick-days: little to add.
 ### LBH Binance perp launch seen on HL prices (2026-11-29 insilico, research/studies/is3_lbh.py) → OPEN (small n; first-sight logger built)
 - 17 BN perp launches of coins with ≥ 14 d on HL (2023-11…2026-01, HL daily for cached coins only): HL rel return L−4→L−1 median +6.9 % (13/17 up, t 1.8), L−1→L+1 −0.6 %, L+1→L+7 −4.9 % (5/17 up, t −2.2); placebo −1.3/−0.9/−2.5 %.
 - Young HL coins (≤ 100 d) fade after launch −6.1 % (1/9 up); older −0.7 %. MDE ≈ 10 % at n 17.
