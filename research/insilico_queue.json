@@ -9429,26 +9429,38 @@
    "group": "T",
    "title": "Binance new listing seen on HL prices: does an HL perp drift around the coin's Binance perp launch (LBX descriptive precheck from onboardDate + HL history)",
    "src": "backlog LBX (retro 11-29)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T10:50",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "event set: BN perps whose onboardDate is after the coin's first HL bar (HL listed first); HL hourly return from BN launch-72h to launch+72h, market-relative (HL equal-weight top-30), vs random-hour placebo on the same coins; explore = launches <= 2025-06-30",
-     "status": "planned"
+     "status": "done",
+     "result": "17 BN perp launches of coins already on HL >= 14 d (2023-11..2026-01; HL daily only for 235 cached coins, hourly only since 2026-04): HL rel return pre (L-4->L-1) median +6.9 %, 13/17 up, t 1.81; launch (L-1->L+1) -0.6 %, 8/17; post (L+1->L+7) -4.9 %, 5/17 up, t -2.15; placebo (170 random days same coins) -1.3/-0.9/-2.5 %. Post fade minus placebo ~-2.5 pp median, -6.5 pp mean; MDE ~10 % at n 17: run-up visible, fade marginal",
+     "date": "2026-11-29",
+     "evidence": "lbh_ab"
     },
     {
      "id": "b",
      "what": "dose-response: drift by the coin's HL age and HL $vol tercile at launch; and whether the move is before launch (announcement, needs first-sight timing) or after (late buyers): which part a forward ledger could ever catch",
-     "status": "planned"
+     "status": "done",
+     "result": "by HL age: young (<= 100 d, n 9) post -6.1 % median, 1/9 up, t -2.27; older (n 8) post -0.7 %, 4/8; pre +4.2 vs +9.4 % (mean +18.8 vs +7.0, ZORA/KAS/MAVIA). Daily bars cannot place the BN announcement inside L-4..L-1, so the run-up is catchable only with first-sight timing; the post fade (young coins) is catchable from onboardDate alone but n 9",
+     "date": "2026-11-29",
+     "evidence": "lbh_ab"
     },
     {
      "id": "c",
      "what": "visibility: from data/bn/live_exchange_info.json and any older cached copies, how many PENDING_TRADING symbols are visible now and their lead to onboardDate; decide whether a listing ledger is buildable (written in backlog LBX)",
-     "status": "planned"
+     "status": "done",
+     "result": "visibility not measurable from history (one cache snapshot, 1 stale PENDING: GAIB onboard 2025-11-20); built first-sight logger delist_ledger.record_listings -> research/listing_ledger.json (baseline 658 perps 11-29 01:16, hourly BN step, no request, test); rule: LBX scoring only after >= 5 new perps seen with lead_h > 24",
+     "date": "2026-11-29",
+     "evidence": "lbh_c"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "HL coins run up +6.9 % median (13/17) in the 3 d before their Binance perp launch and young ones fade -6 % (1/9 up) in the week after; n 17 / 9, MDE ~10 %; the run-up is catchable only if listings are visible ahead: first-sight logger built to measure that",
+   "closed": "2026-11-29"
   },
   {
    "id": "DQH",
@@ -9456,23 +9468,110 @@
    "group": "T",
    "title": "DSQ-HL: delist_ledger --score also scores each event on HL prices when the coin trades on HL (report only)",
    "src": "backlog DSQ-HL (retro 11-29), DSH/DSV",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T10:50",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "score_event_hl: same entry/exit hours on HL hourly candles + HL funding (public info endpoint, cached), returns ret/funding/pnl at HL taker 4.5 bp; known-answer test on a past DSH event from local data",
-     "status": "planned"
+     "status": "done",
+     "result": "score_event_hl (same entry/exit hours, HL 1h candles + hourly funding, 4.5 bp + slippage at HL 7-d $vol) + hl_coin map; synthetic known-answer test; end-to-end on real IP 06-28 delisting (3 HL + 2 BN public requests): HL ret +7.79 % vs BN +7.24 % same hours, HL pnl -8.5 % vs DSH's 4h replay -8.7 %",
+     "date": "2026-11-29",
+     "evidence": "dqh_abc"
     },
     {
      "id": "b",
      "what": "wire into --score/table as a report-only column (never the clause); pytest; trader unaffected (script only)",
-     "status": "planned"
+     "status": "done",
+     "result": "wired into delist_ledger.score() (HL attempt per scored event, errors recorded, never blocks the BN score) and table() 'HL (report only) n, median'; never the clause; pytest 6/6 in test_delist_ledger",
+     "date": "2026-11-29",
+     "evidence": "dqh_abc"
     },
     {
      "id": "c",
      "what": "coverage: which currently TRADING Binance perps also trade on HL (share of the past 92 events that had an HL perp), so the HL column's expected n per year is written in the backlog",
+     "status": "done",
+     "result": "coverage: 173 of 522 TRADING BN USDT perps also trade on HL (33 %), but past delisted coins only 20/152 (13 %) had HL bars: expect ~1 HL-scored event per 8 ledger events (~6/yr), so the HL column stays descriptive",
+     "date": "2026-11-29",
+     "evidence": "dqh_abc"
+    }
+   ],
+   "verdict": "FEATURE",
+   "reason": "HL report-only scoring of every delisting ledger event built, tested and verified on a real event; expected n ~6/yr",
+   "closed": "2026-11-29"
+  },
+  {
+   "id": "XLS",
+   "prio": 2.3,
+   "group": "T",
+   "title": "xsmom losers side: is 'losers keep losing' (XSD, HL) a general cross-venue fact or HL-mined? decile curve on bnall + funding of the bottom decile",
+   "src": "XSD b (HL decile curve), backlog XSH",
+   "status": "closed",
+   "due": "2026-11-29T11:00",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "bnall 1d top-30 universe, same score (28-d vol-normalised, skip 1), non-overlapping 3-d windows: decile rel-return curve by year 2020-26; top-bottom and middle spreads with t",
+     "status": "done",
+     "result": "bnall 1d 2020-26 top-30, 814 non-overlapping 3-d windows: bottom decile rel -75 bp/3d (t -3.2), top +19 (t .65), top-bottom t 2.3; bottom < -20 bp in 5/7 years (2022/23 +22); curve not monotone in the middle. Losers side carries it on bnall too",
+     "date": "2026-11-29",
+     "evidence": "xls_abc"
+    },
+    {
+     "id": "b",
+     "what": "the same on HL and bnall restricted to the common dates 2023-26 and to coins listed on both venues: does the bottom-decile drift agree in sign and size",
+     "status": "done",
+     "result": "common dates 2023-26 + coins on both venues: HL bottom -50 bp (t -2.2) but bnall bottom on the SAME coins -1.5 bp (t -.07); bnall all coins 2023-26 -85 (t -2.9). The bnall losers effect lives in Binance-only coins; on shared coins only HL shows it -> suspect dying coins (BN delistings / HL young coins), not momentum",
+     "date": "2026-11-29",
+     "evidence": "xls_abc"
+    },
+    {
+     "id": "c",
+     "what": "funding the bottom (short) and top (long) deciles pay/receive per 3 d on each venue; net-of-funding losers-short and winners-long legs separately: which leg survives funding",
+     "status": "done",
+     "result": "funding per 3 d received by a long: bnall bottom -4 bp (short RECEIVES +4), top +39 (winners carry negative funding: crowded shorts, CTF), HL flat -10 across deciles (cancels). Net of funding: short bottom bnall +79 bp/3d t 3.35, HL +54 t 2.3; long top bnall +58 t 1.9, HL +14 t .6. Funding does not kill the losers short; it helps on bnall",
+     "date": "2026-11-29",
+     "evidence": "xls_abc"
+    },
+    {
+     "id": "d",
+     "what": "diagnostic (look-ahead, not tradeable): bnall and HL bottom decile excluding coins whose last valid bar is within 60 d after t (dying / delisted) and, on HL, coins listed < 120 d before t: if the bottom drift vanishes, 'losers keep losing' = dying/young coins, already traded by DSQ/listing_short",
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "look-ahead diagnostic: excluding coins that die within 60 d: bnall bottom -73 bp (t -3.1), HL -54 (t -2.2); also excluding coins < 120 d old: bnall -51 (t -1.95), HL -61 (t -2.6, every year -36..-86). Not dying/young coins. Shared-coin null on BN (form b) = BN's universe picks the big coins where it is absent: a mid/small-cap effect",
+     "date": "2026-11-29",
+     "evidence": "xls_abc"
+    }
+   ],
+   "verdict": "OPEN",
+   "reason": "losers-keep-losing is cross-venue (bnall 5/7 years, HL 4/4 excluding dying+young coins), survives funding, absent on the biggest shared coins; seen history only: worth ONE pre-registered losers-short WF in a research session (backlog XSH), not a book",
+   "closed": "2026-11-29"
+  },
+  {
+   "id": "DSP2",
+   "prio": 2.5,
+   "group": "T",
+   "title": "DSRC precheck: DSR of each held-back strategy if InSilico forms of its own idea family count as trials (descriptive, for the research session's DSRC decision)",
+   "src": "backlog DSRC (retro 11-29, assumptions row 21)",
+   "status": "todo",
+   "due": "2026-11-29T11:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "re-run research/studies/dsr_trials.py on the current registry; table: strategy, WF N, DSR at WF N, at WF N + all forms, at the family-only count",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "family count: InSilico items/forms whose title/src cites the strategy's idea family (ladder/maker/resting for ladder@bn; fspread/basis/pair for fspread_hold@pair) and whose data touched the WF OOS period; list them",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write both arguments (general, no strategy result) and the middle rule's numbers in the backlog DSRC line; the decision and design.md change stay with the research session (not applied in the session that writes it)",
      "status": "planned"
     }
    ]

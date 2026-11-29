@@ -2076,3 +2076,26 @@ XSD a (inspect_strategy, xsd_a.txt; full sample HL 1d 2023-26): xsmom price-only
  2023 cost 17 % (thin HL). xsmom_k price-only .90, net .32. => execution + hedge drag, not a dead signal.
 XSD b/c (is3_xsd.py, xsd_bc.json): decile curve: edge in the bottom deciles (-52/-32 bp/3d rel), middle ~0, top-bottom t 1.97. lam .33 keeps .93 of price P&L, cuts cost only 36 %
  (bar 50 %): turnover = daily vol-target rescale. CLOSED OPEN: losers-only short + rescale band is the untried research-session form (backlog XSH).
+
+## LBH BN perp listing seen on HL prices (think-through 10:5x UTC 11-29, before any run)
+No chat records (backlog LBX). When Binance lists a perp for a coin that already trades on HL, new leverage and a bigger audience arrive: late buyers chase (pump into launch, then fade as
+ Binance shorts can finally short it), or the listing is an exit for HL early holders (sell the news). Unstated: the announcement precedes the launch by ~1-3 days (Binance notice), so
+ the 'before launch' part needs first-sight timing a ledger would have (PENDING_TRADING in exchangeInfo); the 'after launch' part is catchable from onboardDate alone. Data limit found
+ at once: HL hourly only since 2026-04, HL daily only for 235 coins alive in the cache -> 17 events where HL traded >= 14 d before the BN launch (2023-11..2026-01; many are HL pre-launch
+ markets: JUP, W, ZRO, EIGEN, HYPE). MDE at n 17 with event sd ~15 %/3 d is ~10 %: only a large effect is visible. Change my mind: |median rel| > 5 % in one window with sign agreement
+ >= 13/17 and placebo ~0 -> a listing ledger (LBX) is worth building; else LBX stays LOW and untested forward.
+LBH a/b/c (is3_lbh.py, lbh_ab.json, lbh_c.json): 17 BN launches of HL coins: pre +6.9 % rel median 13/17 (t 1.8), post -4.9 % (young -6.1 %, 1/9 up), placebo -1..-2.5 %.
+ Lead time of listings unmeasurable from one cache snapshot -> first-sight logger (delist_ledger.record_listings, research/listing_ledger.json). CLOSED OPEN.
+
+## DQH DSQ-HL scorer (think-through 11:0x UTC 11-29): build item, no chat records. The HL column must use the same hours as the BN rule (else it measures a different trade), HL costs, HL funding sign;
+ report only. Risk: coin-name mapping (1000X -> kX) and HL's 5000-candle limit (fine: scoring runs days after S).
+DQH a/b/c (dqh_abc.json): built + tested; IP 06-28 end-to-end HL +7.8 % vs BN +7.2 % same hours; 33 % of live BN perps on HL but 13 % of past delisted coins -> ~6 HL-scored/yr. CLOSED FEATURE.
+
+## XLS losers side of xsmom, cross-venue (think-through 11:0x UTC 11-29, before any run)
+No chat records (from XSD). XSD found HL's cross-sectional momentum lives in the bottom deciles (losers keep losing). Mechanism candidates: (1) slow information diffusion on bad news
+ (holders anchor, sell late); (2) on perps, losers often have negative funding (crowded shorts) -> a losers short PAYS funding, and squeezes; (3) HL-specific: HL lists many young coins that
+ bleed after launch (the listing_short effect), so 'losers' may just be young coins. Unstated: who is trapped is longs averaging down; the short side is where costs + funding bite.
+ Change my mind: bnall bottom-decile rel drift < -20 bp/3d in >= 4/7 years AND same sign on the common 2023-26 coins -> losers continuation is general (a losers-short form is a cross-venue
+ hypothesis, not HL-mined); if the losers' funding cost per 3 d >= half their drift, the short leg is dead net of funding and the XSH form is dropped.
+XLS a/b/c/d (is3_xls.py [--dying], xls_abc.json): bnall bottom decile -75 bp/3d (t -3.2, 5/7 y), HL -50; excl. dying (60 d) and young (120 d) coins: -51/-61, still there; funding helps the short on
+ bnall (+4 bp/3d), neutral on HL; on BN's biggest shared coins ~0. CLOSED OPEN -> one losers-short WF config written in backlog XSH (research session).

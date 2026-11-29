@@ -63,3 +63,36 @@ def test_start_ms_is_the_ledger_start_and_missed_only_counts_later_settlements(t
     ip.write_text(json.dumps(info))
     assert D.record(ip, lp) == []
     assert list(json.loads(lp.read_text())["missed"]) == [f"NEWUSDT:{D.START_MS + 5 * 24 * H}"]
+
+
+def test_record_listings_baseline_then_new_with_lead(tmp_path):
+    """LBH c: the first call stores the listed perps as a baseline (only PENDING_TRADING recorded); a later new perp gets first_seen + lead."""
+    sym = lambda s, st, ob=0: {"symbol": s, "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": st, "onboardDate": ob}
+    ip, lp = tmp_path / "info.json", tmp_path / "lst.json"
+    ip.write_text(json.dumps({"symbols": [sym("AAAUSDT", "TRADING", 1), sym("PPPUSDT", "PENDING_TRADING", 1_800_000_000_000), sym("OLDUSDT", "PENDING_TRADING", 5),
+                                          {"symbol": "BTCUSDT_261225", "contractType": "CURRENT_QUARTER", "quoteAsset": "USDT", "status": "TRADING"}]}))
+    os.utime(ip, (1_799_000_000, 1_799_000_000))
+    assert D.record_listings(ip, lp) == ["PPPUSDT"]
+    led = json.loads(lp.read_text())
+    assert led["baseline"] == ["AAAUSDT", "OLDUSDT"] and np.isclose(led["listings"]["PPPUSDT"]["lead_h"], 1_000_000_000 / H, atol=0.1)
+    ip.write_text(json.dumps({"symbols": [sym("AAAUSDT", "TRADING", 1), sym("PPPUSDT", "TRADING", 1_800_000_000_000),
+                                          sym("NNNUSDT", "TRADING", 1_799_100_000_000 - 2 * H)]}))
+    os.utime(ip, (1_799_100_000, 1_799_100_000))
+    assert D.record_listings(ip, lp) == ["NNNUSDT"]                    # PPP not re-added, AAA baseline
+    assert D.record_listings(ip, lp) == []
+    assert json.loads(lp.read_text())["listings"]["NNNUSDT"]["lead_h"] == -2.0   # launched before the cache saw it
+    assert "2 new perps" in D.listings_table(lp)
+
+
+def test_score_event_hl_known_answer():
+    """DQH a: same hours as the Binance rule on HL candles/funding; HL fee 4.5 bp; short receives +rate."""
+    seen, S = 200 * H + 123, 400 * H
+    cd = [{"t": t * H, "c": "10" if t <= 201 else "9", "v": "100000"} for t in range(0, 390)]
+    fr = [{"time": 150 * H, "fundingRate": "0.0005"}, {"time": 250 * H, "fundingRate": "-0.0001"}, {"time": 380 * H, "fundingRate": "0.01"}]
+    r = D.score_event_hl({"first_seen_ms": seen, "S_ms": S}, cd, fr)
+    assert r["hl_status"] == "scored" and np.isclose(r["hl_ret"], -0.1) and np.isclose(r["hl_funding"], -0.0001)   # only the print inside the hold
+    dv = 100000 * 10 * 168 / 7
+    assert np.isclose(r["hl_cost"], 4.5e-4 + D.cost(dv), atol=1e-5)
+    assert np.isclose(r["hl_pnl"], 0.1 - 0.0001 - 2 * r["hl_cost"], atol=1e-5)
+    assert D.score_event_hl({"first_seen_ms": seen, "S_ms": S}, [], [])["hl_status"] == "no_hl"
+    assert D.hl_coin("1000PEPEUSDT") == "kPEPE" and D.hl_coin("FIOUSDT") == "FIO"

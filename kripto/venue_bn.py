@@ -268,4 +268,10 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
             store.event("INFO", f"delist ledger: {sym} scheduled for delisting (deliveryDate set)")
     except Exception as e:
         store.event("WARN", f"delist ledger record failed: {e!r}")
+    try:   # LBH c (insilico 11-29): first sight of new Binance perps (listing lead time), cached exchangeInfo only, no request
+        from scripts import delist_ledger
+        for sym in delist_ledger.record_listings():
+            store.event("INFO", f"listing ledger: new perp {sym} first seen")
+    except Exception as e:
+        store.event("WARN", f"listing ledger record failed: {e!r}")
     return {"bn": bn, "coins": coins, "marks": marks, "filters": filters}

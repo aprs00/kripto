@@ -1,0 +1,6 @@
+{
+ "item": "LBH c",
+ "visibility_now": "1 PENDING_TRADING in the 11-29 01:16 cache (GAIBUSDT, onboardDate 2025-11-20 = stale/cancelled); single snapshot, no older cached copies: lead times not measurable from history",
+ "built": "scripts/delist_ledger.record_listings -> research/listing_ledger.json (baseline 11-29 01:16 = 658 USDT perps; first sight + lead_h of every later new perp; hourly BN step, no request); test tests/test_delist_ledger.py",
+ "decision": "LBX ledger scoring (HL price from first sight) only after >= 5 listings show lead_h > 24 (run-up catchable); post-launch fade (young HL coins, n 9) needs onboardDate only and is scored from history when n >= 20"
+}

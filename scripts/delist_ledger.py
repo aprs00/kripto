@@ -74,6 +74,50 @@ def record(info_path: Path = INFO, path: Path = LEDGER) -> list[str]:
     return new
 
 
+LISTINGS = ROOT / "research" / "listing_ledger.json"
+
+
+def record_listings(info_path: Path = INFO, path: Path = LISTINGS) -> list[str]:
+    """LBH c (insilico 11-29): first sight of every NEW USDT perpetual in the cached exchangeInfo (no request), to measure how far ahead of its
+    onboardDate a Binance listing is visible (lead_h = onboardDate - first_seen; resolution = the cache's daily refresh). The first call stores the
+    symbols already listed as a baseline (never recorded); PENDING_TRADING symbols are recorded even then. Returns the symbols added."""
+    if not info_path.exists():
+        return []
+    info = json.loads(info_path.read_text())
+    seen_ms = int(os.path.getmtime(info_path) * 1000)
+    perps = [x for x in info.get("symbols", []) if x.get("contractType") == "PERPETUAL" and x.get("quoteAsset") == "USDT"]
+    led = json.loads(path.read_text()) if path.exists() else None
+    if led is None:
+        # a PENDING_TRADING perp whose onboardDate has passed is a stale/cancelled listing (GAIBUSDT, onboard 2025-11-20): baseline, not a lead
+        upcoming = lambda x: x.get("status") == "PENDING_TRADING" and int(x.get("onboardDate") or 0) > seen_ms
+        led = {"baseline_ms": seen_ms, "baseline": sorted(x["symbol"] for x in perps if not upcoming(x)), "listings": {}}
+    known = set(led["baseline"]) | set(led["listings"])
+    new = []
+    for x in perps:
+        if x["symbol"] in known:
+            continue
+        ob = int(x.get("onboardDate") or 0)
+        led["listings"][x["symbol"]] = {"first_seen": str(pd.Timestamp(seen_ms, unit="ms", tz="UTC")), "first_seen_ms": seen_ms, "status": x.get("status"),
+                                        "onboard": str(pd.Timestamp(ob, unit="ms", tz="UTC")) if ob else None,
+                                        "lead_h": round((ob - seen_ms) / H, 1) if ob else None}
+        new.append(x["symbol"])
+    if new or not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(led, indent=1) + "\n")
+    return new
+
+
+def listings_table(path: Path = LISTINGS) -> str:
+    if not path.exists():
+        return "listing ledger: not started"
+    L = list(json.loads(path.read_text())["listings"].values())
+    lead = [x["lead_h"] for x in L if x["lead_h"] is not None]
+    head = f"listing ledger: {len(L)} new perps seen"
+    if lead:
+        head += f"; lead to onboardDate median {np.median(lead):+.0f} h, seen ahead (lead > 0) {sum(v > 0 for v in lead)}/{len(lead)}"
+    return head
+
+
 def score_event(ev: dict, klines: list[list], funding: list[dict]) -> dict:
     """Frozen rule on one event. klines = fapi 1h rows [open_ms, o, h, l, c, v, close_ms, quote_vol, ...]; funding = [{fundingTime, fundingRate}]."""
     k = pd.DataFrame([(int(r[0]), float(r[4]), float(r[7])) for r in klines], columns=["open", "c", "qv"]).set_index("open")
@@ -94,7 +138,37 @@ def score_event(ev: dict, klines: list[list], funding: list[dict]) -> dict:
             "traded": bool(BUCKET[0] <= pre < BUCKET[1]), "pnl": round(pnl, 5)}
 
 
-def score(path: Path = LEDGER, now_ms: int | None = None, bn=None) -> int:
+FEE_HL = 4.5e-4
+
+
+def hl_coin(symbol: str) -> str:
+    """Binance USDT perp -> Hyperliquid coin name (1000PEPEUSDT -> kPEPE, the inverse of kripto.data's k-prefix rule)."""
+    b = symbol.removesuffix("USDT")
+    return "k" + b[4:] if b.startswith("1000") else b
+
+
+def score_event_hl(ev: dict, candles: list[dict], funding: list[dict]) -> dict:
+    """DQH (insilico 11-29), REPORT ONLY (the frozen clause is judged on Binance): the same entry/exit hours as score_event on HL 1h candles
+    ({t: open ms, c, v} as /info candleSnapshot returns them) and HL hourly funding ({time, fundingRate}; a short receives +rate);
+    cost 2 x (4.5 bp + slippage_model at HL trailing 7-d $ volume). Same 'traded' bucket as the Binance score (decided on Binance funding)."""
+    if not candles:
+        return {"hl_status": "no_hl"}
+    k = pd.DataFrame([(int(x["t"]), float(x["c"]), float(x["v"]) * float(x["c"])) for x in candles], columns=["open", "c", "qv"]).set_index("open")
+    entry_open = -(-ev["first_seen_ms"] // H) * H
+    exit_open = ev["S_ms"] - 25 * H
+    if entry_open not in k.index or exit_open not in k.index or exit_open <= entry_open:
+        return {"hl_status": "no_bars"}
+    a_ms, b_ms = entry_open + H, exit_open + H
+    pa, pb = k.at[entry_open, "c"], k.at[exit_open, "c"]
+    f = pd.Series({int(x["time"]): float(x["fundingRate"]) for x in funding}, dtype=float)
+    fund = float(f[(f.index > a_ms) & (f.index <= b_ms)].sum()) if len(f) else 0.0
+    dv = float(k.loc[(k.index >= entry_open - 167 * H) & (k.index <= entry_open), "qv"].sum() / 7)
+    c = FEE_HL + cost(dv)
+    return {"hl_status": "scored", "hl_ret": round(pb / pa - 1, 5), "hl_funding": round(fund, 5), "hl_cost": round(c, 5),
+            "hl_pnl": round(-(pb / pa - 1) + fund - 2 * c, 5)}
+
+
+def score(path: Path = LEDGER, now_ms: int | None = None, bn=None, hl=None) -> int:
     led = load(path)
     now_ms = now_ms or int(pd.Timestamp.now("UTC").timestamp() * 1000)
     todo = [e for e in led["events"].values() if not e.get("scored") and now_ms > e["S_ms"] - 24 * H + H]
@@ -109,6 +183,14 @@ def score(path: Path = LEDGER, now_ms: int | None = None, bn=None) -> int:
         fr = bn.funding_rate(e["symbol"], start - 72 * H, e["S_ms"])
         e.update(score_event(e, kl, fr))
         e["scored"] = e["status"] == "scored"
+        try:   # DQH: the same event on HL prices when the coin trades there (report only; a failure never blocks the Binance score)
+            if hl is None:
+                from kripto.hl import HL
+                hl = HL(min_interval=3.0)
+            coin = hl_coin(e["symbol"])
+            e.update(score_event_hl(e, hl.candles(coin, "1h", start, e["S_ms"]), hl.funding_history(coin, start, e["S_ms"])))
+        except Exception as ex:
+            e["hl_status"] = f"error: {ex!r}"[:120]
     path.write_text(json.dumps(led, indent=1) + "\n")
     return len(todo)
 
@@ -121,6 +203,9 @@ def table(path: Path = LEDGER) -> str:
     miss = load(path).get("missed", {})
     if miss:   # DSR b: settlements the ledger never saw while TRADING (deliveryDate not visible ahead): the pipeline is blind to them
         head += f"; MISSED {len(miss)} (never seen TRADING with a deliveryDate: {', '.join(sorted(m['symbol'] for m in miss.values())[:5])})"
+    hl = [e["hl_pnl"] for e in sc if e["traded"] and e.get("hl_status") == "scored"]
+    if hl:   # DQH: report only, never the clause
+        head += f"; HL (report only) n {len(hl)} median {np.median(hl) * 100:+.1f} %"
     if tr:
         head += f"; traded mean {np.mean(tr) * 100:+.1f} %, median {np.median(tr) * 100:+.1f} %, hit {np.mean(np.array(tr) > 0):.2f}"
         for lab, yg in (("young", True), ("seasoned", False)):
@@ -136,4 +221,6 @@ if __name__ == "__main__":
         score()
     if added:
         print("new scheduled delistings:", ", ".join(added))
+    record_listings()
     print(table())
+    print(listings_table())

@@ -178,3 +178,5 @@ so 2022–23 currently holds only coins with SHORT top-60 spells (BTC starts 202
 → 3. E1 + LQ1 (≈ 12-01) → 4. fill-delay re-measure ≈ 12-09 → 5. T6b HL positioning (≈ 12-07) → 6. W2 re-check ≈ 12-23
 → 8. (FPD low after PDX) → 9. low prior: W3b, FC1(c) pre-2024-07 HL funding, LV1 funding-filtered short leg, FF1 market-relative.
 **2026-11-26 PC session (journal):** LD1, LV1, LO1, FC1(a)(b), E2 done descriptively, 0 walk-forwards spent; carry/carry_trend HL audited (DEAD holds). C1 monthly (≈ 12-25). Weekly: T0a in the retro. T2b(f) listing-day costs DONE 11-26 (robust; findings).
+
+- [x] DSQ-HL (retro 11-29, prior MEDIUM-LOW, cheap) extend scripts/delist_ledger --score to also score each event on HL prices when the coin trades on HL (DSH: same sign n 7, DSV: HL's own delistings n 13 clustered t 5.9). Report only; the frozen BN clause stays the judge. Known-answer test on a past event. **Done 11-29 insilico DQH** (research/is3/dqh_abc.json): delist_ledger.score_event_hl, report-only column in the table; ~13 % of events have an HL perp.

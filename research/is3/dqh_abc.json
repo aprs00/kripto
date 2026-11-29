@@ -1,0 +1,32 @@
+{
+ "hl_universe_live": 179,
+ "bn_trading_usdt_perps": 522,
+ "bn_also_on_hl": 173,
+ "share": 0.331,
+ "past_events_dsh": {
+  "bn_events_considered": 152,
+  "with_hl_bars": 13,
+  "skipped": {
+   "no_hl": 129,
+   "no_detect": 3,
+   "no_hl_bars": 7
+  }
+ },
+ "ip_end_to_end": {
+  "hl": {
+   "ret": 0.07787,
+   "funding": -0.00213,
+   "cost": 0.00267,
+   "pnl": -0.08535
+  },
+  "bn": {
+   "ret": 0.07239,
+   "funding": -0.00625,
+   "cost": 0.00109,
+   "pnl": -0.08082,
+   "traded": true
+  },
+  "dsh_4h_hl_ret": 0.0802,
+  "dsh_pnl": -0.0873
+ }
+}
