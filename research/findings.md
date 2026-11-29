@@ -485,31 +485,18 @@ did not hold (+140 → −8). Strategy: bnall WF OOS −0.44 (0/8 >0, mdd −99%
 mean ≈ 0). High-volume new LOWS also keep falling (−143 / −297 bp over 10 d): no capitulation bounce in the cross-section (R6 not supported).
 
 ### friday_follow: Friday's move continues into Saturday (opposite of InSilico R21; bn 1h, 2026-11-15) → OPEN (passes the walk-forward; survivorship check before candidate)
-Follow each liquid coin's ≥ 2–4% move of the 24 h before Friday 17:00 New York for 24 h. Event study +88 bp (2020–23, t 2.8) and +104 bp
-(2024–26, t 2.7); no other weekday does this (Saturday's move reverses). WF bn_1h OOS 1.21 (8/8 >0, worst 1.02); with the clock time traded
-as four tranches (12/15/17/20 h) **OOS 1.06, grid med 0.98, 4/4 >0, worst 0.78, $200 0.84, corr BTC −0.03, cagr 20%, mdd −30%; 2021 negative.**
-Weak points: the 82 coins are hand-picked survivors; on the full top-100 at the UTC-day cut it is +46 / +47 bp (t 1.0 / 1.5), top-30: nothing. → FF1.
-**FF1(a) survivorship check (2026-11-19, pre-registered 11-17, bn100 = all 698 perps ever in the point-in-time top 100, hourly, delisted incl.) → stays
-OPEN (weaker than thought), no book.** WF OOS pick 0.78 / 6.1y, **grid avg 0.61**, med 0.47, 4/4 >0, worst 0.43 (2× costs), $200 −0.11, DSR 0.30; rule
-needed min(pick, avg) > 0.8. Decomposition (research/studies/ff1_decomp.py): +42 bp gross per Friday (t 2.7; top-3 weeks 25%), costs ≈ 11 bp/week
-(turnover 82×); the P&L is the long leg of the hand-picked 82 (+1.11 of +1.55); coins outside them +14 bp/week 2020–23 and **+0.8 bp 2024–26**; 2026 −13%.
-Diagnosis: on survivors "follow the move" is partly "be long what later survived". Untried: market-relative move (excess over the universe), shorts only.
-FF2 (insilico 11-26, research/studies/is3_ff2.py, bn100 1h, tranches 12/15/17/20 NY): no coin-specific part (follow the excess over the top-30 universe −3 bp t 0.6; shorts-only hedged −5..−10).
-It is the UNIVERSE's Friday move continuing: explore 2020–23 +65 bp/24 h t 3.1 (Thu +10, Sat −27; up-Fridays +111), preregistered confirm 2024–26 **+32 bp t 1.2 (fail), 2026 ≈ 0**. Fading weekend drift; no book.
+- Follow each liquid coin's ≥ 2–4 % move of the 24 h before Friday 17:00 NY for 24 h: on the hand-picked 82 coins WF OOS 1.06 (4 tranches), event +88 / +104 bp.
+- FF1 survivorship check (bn100, 698 perps incl. delisted): pick .78, grid avg .61, DSR .30, $200 −.11: fails min(pick, avg) > .8. P&L = long leg of the survivors; outside them +0.8 bp 2024–26.
+- FF2: no coin-specific part (excess over the universe −3 bp); it is the universe's Friday move continuing: explore +65 bp t 3.1, pre-registered confirm 2024–26 +32 bp t 1.2 (fail).
+- Verdict: no book; on survivors 'follow the move' was partly 'be long what later survived'.
+- Full detail: research/is3/friday_follow_summary.md.
 
 ### Weekend fades, second pass (InSilico R21, 82 coins 1h, 2026-11-15) → gap fade DEAD; Sunday-move fade OPEN
-Fading the Friday→Sunday gap: −8 / +33 bp (n.s.), with the first pass's six walk-forward configs that form is dead; fading Friday's own move
-loses (−88 / −104 bp: it continues, see friday_follow). Fading the Sunday 12:00→18:00 New York move for 24 h: +20 bp (t 1.1) / +105 bp (t 2.6),
-positive in both samples but not pre-registered: one confirmation on new coins before it counts.
-**W3 replication (2026-11-19, pre-registered rule, research/studies/w3_sunday_fade.py) → CONFIRMED; OPEN pending its walk-forward.** 616 bn100 coins NOT in the
-82, point-in-time top 100: +61.9 bp per event in SIMPLE returns (median +51.5, n 9,398, 343 Sundays, t 2.32 on event-day means), ≤ 2023 +28 bp (t 1.2),
-≥ 2024 +88 bp (t 2.3), every year + (2023 only +8). Plumbing check reproduces 11-15 on the 82 (+19.7 / +106 bp log). Caveats: most of it may be a
-market-wide Sunday fade (one bet per Sunday, ≈ 50 a year), fades of down moves are skewed (mean 77, median 33 bp). Next: pre-registered WF (backlog W3).
-**W3 walk-forward (2026-11-25, pre-registered raw per-coin fade, bn100 1h 6.1 y, 4 configs, tranches 17/18/19 NY) → OPEN (weaker than thought), no book.**
-Pick 0.44 / grid avg 0.23 / worst 0.30 (2× costs) / $200 −0.86 / mdd −35% / DSR 0.08 (rule needed > 0.8). Before costs SR 0.79; costs 5.1%/yr at 69× turnover. By year:
-2020 +1.37, 2021–23 ≈ 0 (0.06 / 0.09 / −0.32), 2024–26 +1.65 / +0.62 / +0.80: a 2024+ effect. Explore decomposition (≤ 2023, w3_decomp.py): it is ~all market-wide
-(raw +36 bp of which market +33; excess-only +10 bp t 1.0; one market bet t 0.6, median −24 bp). Untried as WF: BTC+ETH-only (cheap overlay), prior low.
-W3B (insilico 11-26, is3_w3b.py): BTC+ETH-only overlay, explore 2020–23: Sunday fade −13 bp per Sunday (t −0.3, MDE 109), no dose → no confirm; the fade is an alt / 2024+ effect.
+- Friday→Sunday gap fade: −8 / +33 bp, dead; fading Friday's own move loses (it continues: friday_follow).
+- Sunday 12→18 NY move fade for 24 h: W3 pre-registered replication on 616 unseen bn100 coins +62 bp/event (t 2.3), every year +, but ~all market-wide (excess-only +10 bp, t 1.0).
+- W3 WF (bn100 1h, 4 configs): pick .44, grid avg .23, DSR .08, $200 −.86; pre-cost SR .79, costs 5.1 %/yr at 69× turnover; a 2024+ effect (2021–23 ≈ 0). No book.
+- W3B BTC+ETH-only overlay: −13 bp per Sunday (t −0.3): the fade is an alt / 2024+ effect.
+- Full detail: research/is3/weekend_fades_summary.md.
 
 ### Unit-price bias (InSilico R28, bnall top-100, 2026-11-15) → DEAD (an alt-season effect)
 Cheapest fifth by price per unit vs the universe: +52 bp/week in 2020–23 (t 2.1), −52 bp/week in 2024–26 (t −1.3); vs the dearest fifth
@@ -891,17 +878,11 @@ HFR (is3_hfr.py): monthly drag −0.95 % (AR(1) .19); rank corr with the prior m
 flow/carry/carry_trend/xsmom hold ≤ 0.2 % of gross in coins without a 20-d beta (cached bnall 2020–26): the beta-1 fill matters only in listing_short (HBL2).
 
 ### PRB/PRL partial rebalancing of the HL main book (2026-11-28 insilico, research/studies/is3_prb*.py, is3_prl*.py, prereg PRB_b, PRL_c, not a WF) → OPEN (HL-specific, no replication; backlog PRB2)
-**PRX frozen replication on bnall (same 3-leg book): 2021–23 .73 vs .81 (fail), 2024–26 .52 vs .43; bnall tsmom lam .33 = lam 1 (1.29/1.30): not a general law.** HTN: HL tsmom turnover 105x = bnall 100x, but cost per unit 8–22 bp vs 6 bp: the gain is a venue-cost effect (lasts while HL coins stay thin).
-At the fills-fitted cost (slip × .5, L3S) slow33 ≥ lam1 every year 2023–26 (1.09/1.06/2.41/1.81 vs 1.09/.85/2.23/1.56).
-Trade lam .33 of the gap to target. Whole book: held-out HL 2025–26 1.94 vs 1.86. Slow legs only (tsmom, lowvol; listing_short in full; tsmom = over half the costs, turnover 35–64x):
-explore .95/1.01 vs .87/.75, **held-out 2.10 vs 1.86, costs 7.0 → 4.0 %/yr, pre-cost 2.24 vs 2.11**; band .01 ≥ full 3/4 years, 2× cost better every year, causal (truncation test 0).
-Caveat: 2025–26 was opened twice (PRB b whole-book, then PRL c slow legs): PRL's held-out is a second look, so forward days are the real test. Fails at $200 (band .05, 2026 .14 vs 1.28) and on fast BN books (bnall blend_bn 2.10 → 1.84, flow 1.60 → 1.34): a $1,000 HL cost lever, needs forward evidence.
-PRD (is3_prd.py): plateau, not knife-edge: every lam .15–.75 ≥ lam 1 in all four HL years 2023–26; both slow legs contribute (tsmom via costs, lowvol via pre-cost).
-CMB (is3_cmb*.py): with HBL's beta fix additive; under the live $10-at-$1,000 min-order rule slow33 .78/.98/2.17/1.81 vs lam1 .85/.65/2.02/1.59 vs band .99/.94/1.66/1.57 (2023–26): spec = lam .33 + $10 accumulation.
-TSB (is3_tsb.py): a per-coin band .02 on the slow legs instead of lam: explore 1.00/.92 vs .95/1.01 (fails 2024) but 11 % vs 56 % of trades < $10 at $1,000: PRB2's fallback.
-VTS (is3_vts.py): holding every vol-target scalar until it moves > 10 % removes no turnover (+1 %, HL blend, BN blend, flow): the costs are in position targets, not rescaling.
-CPB (is3_cpb.py): a per-coin band .02 on fast BN books fails too (flow 1.60 → 1.28, blend_bn 2.10 → 1.23, 2021 halves): there the turnover is signal under both filters.
-PRN (is3_prn.py): BN blend's fastest leg (carry_trend, 61x) at lam .33: 2.09 vs 2.10, worse 2021/2023 (cost saving = signal loss): PRL is HL-specific.
+- Trade lam .33 of the gap to target on the HL main book's slow legs (tsmom, lowvol): held-out 2025–26 2.10 vs 1.86, costs 7.0 → 4.0 %/yr; plateau over lam .15–.75 in all 4 HL years (PRD). Shipped (slow_lam .33).
+- HL-specific: frozen replication on bnall fails (2021–23 .73 vs .81), fast BN books lose (flow 1.60 → 1.34, carry_trend = signal loss); a venue-cost effect (HL cost/unit 8–22 bp vs BN 6).
+- Caveat: 2025–26 was opened twice (PRB b, then PRL c): forward days are the real test (PRB2-F). Fails at $200 under the old truncation; with $10 accumulation (CMB) slow33 ≥ lam 1 in 3/4 years.
+- Turnover is in position targets, not vol-target rescaling (VTS); per-coin bands fail on BN (CPB), are PRB2's HL fallback (TSB).
+- Full detail: research/is3/prb_prl_summary.md.
 
 ### HLI HL main book when listing_short is idle (2026-11-27 insilico, research/studies/is3_hli.py, not registered) → OPEN (explained; backlog HLI2)
 listing_short held nothing on 3 / 10 / 0 / 21 % of days (2023/24/25/26); 11-27 live and research both empty (not a pipeline fault). Cause: HL's qualifying listings 69 / 64 / 57 / 10 (2026 to
