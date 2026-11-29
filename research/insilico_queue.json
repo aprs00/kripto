@@ -10294,6 +10294,15 @@
      "result": "band .01 (research, HL $10/$1,000) vs .005 (live BN $5): main_bn mix SR 1.81 vs 1.64 (2021-26, ann 37.1 vs 32.8 %), .99 vs .56 (2025-26, 22.1 vs 11.8 %/yr); costs only 5.3 vs 6.2 %/yr; legs alone barely move (flow 1.08/1.06, blend_nested 1.57/1.56): in the mix each leg's alt weight is halved, so more targets fall in [.005, .01) and the .01 band never opens them. Research overstates live main_bn by ~4 %/yr (full) / ~10 %/yr (2025-26)",
      "date": "2026-11-29",
      "evidence": "ldd_d"
+    },
+    {
+     "id": "e",
+     "what": "e: dose and stability before any live change: mix SR/ann by year at band .0025/.005/.01/.02; vol (60-d) and |f7| of the coin-days the .01 band keeps out vs those it lets in; whether the gain is a few jump days (top-5 days' share of the .01-.005 difference)",
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "mix by year band .01 minus .005: +2.3/+1.3/+1.4/+.6/+1.8 %/yr 2021-25 (5/5 positive), +19.6 in 2026; all-years +4.25 %/yr, t 2.61, top-5 days .38. Dose: .0025 ~ .005; .02 worse than .01 every year but 2025 (staleness). What .01 keeps out: 1.4 % of coin-days, vol60 186 % vs 120 % held, next |ret| 705 vs 464 bp, own P&L -1.0 %/yr: the band keeps out the highest-vol (smallest vol-scaled) micro-cap targets. A consistent mechanism, not one event; 2026's size is the micro-cap jump regime",
+     "date": "2026-11-29",
+     "evidence": "ldd_e"
     }
    ],
    "added": "2026-11-29"
