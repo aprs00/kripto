@@ -10258,14 +10258,17 @@
    "group": "T",
    "title": "main_bn live -9.3 % in 17 trading days (11-12..11-28): luck inside the backtest's distribution, or a fault (composition change 11-26, ladder sleeve, execution)",
    "src": "journal 11-29 (retro: 'too few days to judge'); ledger_decomp main_bn (price -94, funding +4.7, fees 1.0; worst days 11-13 -36, 11-22 -41, 11-27 -22)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:01",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: chance of a <= -9.3 % 17-day path under the backtest: block bootstrap (5-d blocks) of the frozen live main_bn mix's daily net returns at the live scale (bnall 1d x main_scale 1.156, and x1.2 for RLG's live heat), full 2021-26 and 2025-26; plus the backtest's own 17-day windows' empirical quantile",
-     "status": "planned"
+     "status": "done",
+     "result": "P(17-d <= -9.3 %) under bnall 1d backtest: NOW mix (flow+blend_nested 1/2) x1.156: emp/boot .012/.012 (2021-26), .015/.019 (2025-26); x1.39 (RLG heat) .024/.023, .037/.035. OLD mix (flow, xsmom, blend 1/3; live 11-12..11-25) x1.156: 0/.003, 0/.006; x1.39 .005/.009, .004/.015. Backtest 17-d mean +1.3..+2.6 %, q05 -5..-8 %. Rare (1-4 %) -> by the written rule look for a fault (b/c) before calling it luck",
+     "date": "2026-11-29",
+     "evidence": "ldd_a"
     },
     {
      "id": "b",

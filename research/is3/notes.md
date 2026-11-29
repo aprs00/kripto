@@ -2206,3 +2206,9 @@ FSCP a/b (is3_fscp.py, fscp_ab.json): neither trigger fires in 43 months; top-5 
  So 'retire on a level' never triggers: the decision is an opportunity-cost one (2 %/yr on half of main@pair), which is an allocation question, not a broken-edge trigger.
 VTH a/b/c (is3_vth.py, vth_ab.json): daily-block cov vs 4h cov on 4h books: TE bn .179 vs .195 (better), HL .209 vs .168 (worse); SR/DD within 1 se. Mixed -> 4h stays. CLOSED OPEN.
 FSCP c (fscp_c.json): margin trigger at the 2x-cost convention (income/cost per pair-day < 2 for 3 month-ends) or 6-m loss; fired once (2025-12), now 2.8. Review prompt, no power. CLOSED OPEN; backlog FSCR updated.
+
+## LDD main_bn live -9.3 % in 17 days (think-through 17:0x UTC 11-29, before any run)
+No chat records (retro 11-29 said 'too few days'). At ~25-30 % vol a 17-day sd is ~6 %; -9.3 % is ~-1.6 sd before the positive mean, so luck is plausible, but 'too few days' without a number is how a fault
+ hides. Unstated: main_bn changed composition on 11-26 (flow+xsmom+blend 1/3 -> flow+blend_nested 1/2), carries a ladder sleeve, live runs ~1.2x hot (RLG) and BN books earned funding while losing
+ price in 2025-26 (BNY b): so the right null is the 2025-26 distribution at the live scale, not the full-sample one. Change my mind: P(<= -9.3 % in 17 d) >= 10 % under 2025-26 at live scale -> luck,
+ note it; < 2 % under both samples -> look for a fault first (b/c attribution), not luck.
