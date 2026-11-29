@@ -2239,3 +2239,5 @@ HLQ a/b/c (is3_hlq.py, hlq_abc.json): HL main x.871 2025-26 SR 2.31 [1.22, 3.32]
 PWR a/b/c (is3_pwr.py, pwr_ab.json): power vs 0 at 365 d: main_bn 18 %, HL main 81 %, fspread x.5 99 % (87 % at 180 d). main_bn's first 17 live days breached the 2.5 % bound (-9.0 vs -8.2 %); clock restarted 11-30 (backlog MBD). CLOSED OPEN.
 LSZ a/b/c (lsz_abc.json): listing_short flat since 11-17 = real (research flat too; 3 HL listings since Aug, none eligible now; live universe has them). CLOSED OPEN.
 SCL a/b/c (is3_scl.py, scl_ab.json): main_bn 2025-26 SR .55-.97 across scales at band .01 (spread .42; full sample 1.69-1.78 stable); band .005 smooth .50-.69. Switching 1.3 % coin-days (ALPACA) = -6 %/yr. CLOSED OPEN.
+LDX a/b/c (ldx_a.json, ldx_lvb.txt): band change consistent: main_bn 12 % untraded (= research), no book > 20 %, lvb exit 0. CLOSED OPEN. Fill check -> TWV d.
+ALT a/b/c (is3_alt.py, alt_abc.json): HL main 1.46 (25-26 2.29), main_bn 1.57 (25-26 .74), main@pair 3-6 %/yr near-cash; $200: HL 1.91 vs BN .20 (25-26); corr ~0. CLOSED OPEN.

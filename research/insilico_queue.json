@@ -10560,7 +10560,7 @@
    "group": "T",
    "title": "After-effects of the LDD band change (live threshold max(min, .01 x equity)) on every live book: untraded target share per book, tracker end-to-end, no book silently stops trading",
    "src": "insilico LDD 11-29 (commit 'live no-trade band = research band'); standing lessons 'run every new tool end-to-end once', 'a book that never trades is a fault'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:27",
    "sessions": 1,
    "forms": [
@@ -10575,15 +10575,24 @@
     {
      "id": "b",
      "what": "b: scripts.live_vs_backtest --main and one shadow book run end-to-end after the change (exit 0, corr lines printed); fills since the 17:1x trader run respect the threshold (no fill < max(min, .01 x eq) except closes)",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts.live_vs_backtest --main after both changes: exit 0, all six main books printed (main corr .95, small:main .99; main_bn .69 / small:main_bn .46 because the replay now applies the new .01 band and today's composition to all 20 days while live used the $5 rule and the 1/3 mix until 11-26: not like for like; LVF 12-13 judges post-fix days). No fills since the change at 17:30 (no new bar): fill check moved to TWV d (11-30 00:40)",
+     "date": "2026-11-29",
+     "evidence": "ldx_a"
     },
     {
      "id": "c",
      "what": "c: write the outcome; if a book is starved, decide (its research band is the same .01, so starving = the backtest also holds nothing: report it as that book's own fact)",
-     "status": "planned"
+     "status": "done",
+     "result": "no book starved: max untraded target share among $1,000/$2,000 books 20 % (shadow:carry@bn), main_bn 12 % = research's band exactly; tracker and both trader runs (17:10, 17:17) succeeded; post-fix fills checked by TWV d, post-fix tracking by LVF",
+     "date": "2026-11-29",
+     "evidence": "ldx_a"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "the band change is consistent end to end: main_bn leaves 12 % of target gross unopened (= research), no book > 20 %, tracker exit 0, trader ran twice successfully; post-fix fills (TWV d) and tracking (LVF) are scheduled",
+   "closed": "2026-11-29"
   },
   {
    "id": "PWR",
@@ -10711,27 +10720,39 @@
    "group": "T",
    "title": "The three homes for the reference $1,000 (main HL, main_bn, main@pair) side by side under their live rules: one table for STATUS and the next research session (facts, not an allocation decision)",
    "src": "insilico RQX/HLQ/PWR/SCL 11-29 (each book re-quoted separately today)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:32",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: $1,000: 2023-26 / 2025-26 / 2026 SR, ann, vol, maxDD of each book's live-rule replica on its own dataset (hl, bnall, pair), common days",
-     "status": "planned"
+     "status": "done",
+     "result": "live-rule replicas, common days 2023-07..2026-11: main (HL) SR 1.46 (36 %/yr, vol 25 %, maxDD -18.8), 2025-26 2.29 (58 %), 2026 1.88; main_bn 1.57 (36 %, -17.4), 2025-26 .74 (18 %; .55-.97 by SCL), 2026 .94; main@pair 7.66 but 5.9 %/yr at .8 % vol (2025-26 4.13 / 2.8 %/yr): a near-cash book",
+     "date": "2026-11-29",
+     "evidence": "alt_abc"
     },
     {
      "id": "b",
      "what": "b: $200 twins of each (SMX round-up), deployed share",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 twins: main SR 1.03 (2023H2-26; maxDD -35 %), 2025-26 1.91 (45 %/yr), deployed .72; main_bn 1.21, 2025-26 .20 (4.8 %/yr), deployed .82; main@pair 9.1 / 5.7 (3 %/yr), deployed .92. At $200 only HL main earns a meaningful return in 2025-26",
+     "date": "2026-11-29",
+     "evidence": "alt_abc"
     },
     {
      "id": "c",
      "what": "c: daily correlations between the three on common days 2023-26 and 2025-26, and the equal-risk mix of the three as a reference line (not a proposal)",
-     "status": "planned"
+     "status": "done",
+     "result": "daily correlations ~0 (main-main_bn .03, main-pair .07/.02, main_bn-pair .05/-.05). Equal-risk mix reference SR 5.9 / 3.9 (2025-26) is NOT deployable: it levers the .8 %-vol pair book ~30x to equal risk. The usable fact: HL main and main_bn are uncorrelated, so a $1,000 split would diversify; the decision belongs to a research session with the DSR/forward evidence",
+     "date": "2026-11-29",
+     "evidence": "alt_abc"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "under live rules: HL main SR 1.46 (2025-26 2.29), main_bn 1.57 (2025-26 .74, band-edge noisy), main@pair ~3-6 %/yr near-cash; $200: only HL main earns in 2025-26 (1.91 vs .20 / 3 %/yr); the three are uncorrelated (|r| <= .07). Facts for STATUS and the next research session; no allocation change here",
+   "closed": "2026-11-29"
   }
  ]
 }
