@@ -1,0 +1,14 @@
+{
+ "item": "TWV",
+ "ts": "2026-11-29T11:00Z",
+ "twin_check": [
+  "small:main@pair: one-legged pair GRAM@bn -10.2 (no hl hedge)"
+ ],
+ "explained": {
+  "GRAM": "fix in code, first acts at 11-30 00:14 pair step (journal 11-29 04:35)",
+  "ZEC fspread small": "0.027 bn vs -0.02 hl = 0.74 ratio, in band; HL step 0.01 ZEC = $7.2 at $721, rounding residue ~$5",
+  "DOGE small:flow": "dust closed 04:10, now -89 same sign as shadow",
+  "INIT pairs": "82/-83 and 143/-143 balanced"
+ },
+ "fills_11_29": "25 small fills checked: BN fee 4.9-5.0 bp, HL 4.5 bp of notional; pair legs placed in opposite-sign equal size (WLFI, XMR, kPEPE); ZEC orphan closed at 00:14 (bn +5.02/hl -14.34); no new one-legged trade"
+}

@@ -260,3 +260,5 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DSN guessing which coins Binance will delist next, from their low trading volume, picks the right coin only one time in 25, and shorting the guesses loses money because most small coins do fine; the edge exists only after the announcement.
 * DSN2 open interest and long/short positioning data do not pick the next delisted coins any better than trading volume does; the delisting trade starts only when Binance announces it.
 * DSL when Binance announces delistings, the other small coins do not fall in fear of being next; if anything they rise a little over three days, too little to pay for trading them.
+* SMXB the $200 paper twins now round small orders up to the exchange minimum, and after the first day they hold 64 to 106 % of what their $1,000 siblings hold, instead of 0 to 90 %; the $200 result now measures the strategy, not the cash.
+* DSR the delisting forward ledger is checked against three past events and now flags any delisting it failed to see in advance; whether Binance shows the date early enough can only be answered by the next live delisting batch.

@@ -1,0 +1,108 @@
+{
+ "item": "SMXB c",
+ "before": "sxr_a.json (11-28, truncation)",
+ "after": "scripts.twin_deployed 11-29 11:10 UTC",
+ "rows": [
+  {
+   "twin": "small:blend",
+   "before_11_28": 0.89,
+   "after_11_29": 0.99
+  },
+  {
+   "twin": "small:blend@bn",
+   "before_11_28": null,
+   "after_11_29": null
+  },
+  {
+   "twin": "small:blend_nested",
+   "before_11_28": 0.21,
+   "after_11_29": 0.7
+  },
+  {
+   "twin": "small:blend_nested@bn",
+   "before_11_28": 0.7,
+   "after_11_29": 0.86
+  },
+  {
+   "twin": "small:blend_nested_lam1",
+   "before_11_28": 0.28,
+   "after_11_29": 0.96
+  },
+  {
+   "twin": "small:carry@bn",
+   "before_11_28": 0.0,
+   "after_11_29": 0.84
+  },
+  {
+   "twin": "small:carry_trend@bn",
+   "before_11_28": 0.06,
+   "after_11_29": 0.95
+  },
+  {
+   "twin": "small:flow@bn",
+   "before_11_28": 0.15,
+   "after_11_29": 0.95
+  },
+  {
+   "twin": "small:fspread_hold@pair",
+   "before_11_28": 0.9,
+   "after_11_29": 0.91
+  },
+  {
+   "twin": "small:ladder@bn",
+   "before_11_28": null,
+   "after_11_29": null
+  },
+  {
+   "twin": "small:listing_short",
+   "before_11_28": null,
+   "after_11_29": null
+  },
+  {
+   "twin": "small:main",
+   "before_11_28": 0.24,
+   "after_11_29": 0.71
+  },
+  {
+   "twin": "small:main@pair",
+   "before_11_28": 0.75,
+   "after_11_29": 0.97
+  },
+  {
+   "twin": "small:main_bn",
+   "before_11_28": 0.22,
+   "after_11_29": 1.05
+  },
+  {
+   "twin": "small:tsmom",
+   "before_11_28": 0.85,
+   "after_11_29": 1.06
+  },
+  {
+   "twin": "small:tsmom@bn",
+   "before_11_28": null,
+   "after_11_29": null
+  },
+  {
+   "twin": "small:xsmom@bn",
+   "before_11_28": 0.4,
+   "after_11_29": 0.85
+  },
+  {
+   "twin": "small:xsmom_k",
+   "before_11_28": null,
+   "after_11_29": null
+  },
+  {
+   "twin": "small:xsmom_k@bn",
+   "before_11_28": 0.51,
+   "after_11_29": 0.64
+  }
+ ],
+ "live_vs_backtest_main_wcorr": {
+  "small:main": 0.97,
+  "small:main_bn": 0.99,
+  "small:main@pair": 0.92
+ },
+ "twin_check": "1 violation: GRAM@bn orphan small:main@pair (pre-existing, fix acts 11-30 00:14)"
+}

@@ -1,0 +1,10 @@
+{
+ "item": "DSR",
+ "b": "guard in scripts/delist_ledger.py (commit cdeda19): MISSED log for settlements after START_MS never seen TRADING; test tests/test_delist_ledger.py",
+ "state_2026_11_29": {
+  "scheduled": 0,
+  "scored": 0,
+  "missed": 0
+ },
+ "c": "decision rule in research/backlog.md DSQ line (first live batch MISSED -> second source or UNTESTABLE + retire ledger)"
+}

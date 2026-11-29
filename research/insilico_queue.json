@@ -6844,18 +6844,24 @@
    "title": "Verify the 00:xx rebalances cleared the twin/hedge violations (GRAM/ZEC orphans, INIT imbalance, DOGE flip) with the new engine rules",
    "src": "TWC, SMP",
    "status": "todo",
-   "due": "2026-11-29T04:30",
-   "sessions": 0,
+   "due": "2026-11-30T00:40",
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "scripts.twin_check after the 00:13 pair and 04:xx BN rebalances: list what is left; each left violation explained or a fault",
-     "status": "planned"
+     "status": "done",
+     "result": "twin_check 11:00: 1 violation left, GRAM@bn -10.2 orphan in small:main@pair, explained (fix acts at 11-30 00:14); ZEC, INIT, DOGE cleared; ZEC fspread small leg ratio .74 = HL 0.01 step residue",
+     "date": "2026-11-29",
+     "evidence": "twv_ab"
     },
     {
      "id": "b",
      "what": "fills of small:main@pair / small:fspread_hold@pair / small:flow@bn on 11-29: the orphan closes happened at the expected size and fee; no new one-legged trade",
-     "status": "planned"
+     "status": "done",
+     "result": "25 small-twin fills 11-29: fees 4.5 bp HL / 5 bp BN of notional, pair legs equal and opposite, ZEC orphan closed 00:14, DOGE dust closed 04:10, no new one-legged trade",
+     "date": "2026-11-29",
+     "evidence": "twv_ab"
     },
     {
      "id": "c",
@@ -6863,7 +6869,7 @@
      "status": "planned"
     }
    ],
-   "defer_why": "daily HL/BN books rebalance at 04:06-04:13 UTC (4h bar closing 04:00), pair books 00:13: check after both"
+   "defer_why": "GRAM orphan fix acts at the 11-30 00:14 pair step; verdict form c after it"
   },
   {
    "id": "SXR",
@@ -7027,9 +7033,9 @@
    "group": "T",
    "title": "BUILD SMX: small: twins round small targets UP to the effective minimum (spec frozen by SMD/SMY/SMP/CTG), so the \\$200 books hold their strategy",
    "src": "backlog SMX (frozen spec), SMD/SMY/SMP/CTG/SXR",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T04:30",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -7050,10 +7056,16 @@
     {
      "id": "c",
      "what": "after the next daily rebalances: live_vs_backtest --main small:main / small:main_bn and scripts.twin_check: twins' gross now >= .6 of the big sibling, no violations; record the before/after deployed share per twin (SXR table)",
-     "status": "planned"
+     "status": "done",
+     "result": "after the first rounded rebalances: every trading twin deployed >= .64 of its sibling (before .00-.90): small:main .24->.71, small:main_bn .22->1.05, small:main@pair .75->.97, carry@bn 0->.84, flow@bn .15->.95; live_vs_backtest --main wcorr .97/.99/.92; twin_check 1 pre-existing GRAM orphan only. Bar .6 met",
+     "date": "2026-11-29",
+     "evidence": "smxb_c"
     }
    ],
-   "defer_why": "SMX's first rounded rebalance of the HL/BN small: twins happens at 04:06-04:13, not 00:00"
+   "defer_why": "SMX's first rounded rebalance of the HL/BN small: twins happens at 04:06-04:13, not 00:00",
+   "verdict": "FEATURE",
+   "reason": "round-up shipped and verified live: the $200 twins now hold their strategy (deployed .64-1.06 vs .00-.90 before)",
+   "closed": "2026-11-29"
   },
   {
    "id": "SMXR",
@@ -9300,9 +9312,9 @@
    "group": "T",
    "title": "DSQ forward ledger plumbing: known-answer vs the research rule, and a guard that makes a blind pipeline visible (deliveryDate-while-TRADING is unverified: last perp delisting 10-28, ledger started 11-28)",
    "src": "standing lessons 'a number legitimately small early can hide a pipeline that never grows' + 'a tracking tool needs its own known-answer check'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T02:00",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -9315,14 +9327,23 @@
     {
      "id": "b",
      "what": "guard: record() also logs every PERPETUAL USDT symbol that is SETTLING/CLOSE with a deliveryDate after the ledger start but was never recorded while TRADING as a 'missed' entry (not traded, not scored; it proves deliveryDate was not visible ahead); table() prints the missed count; test; pytest; trader run",
-     "status": "planned"
+     "status": "done",
+     "result": "guard built in review cdeda19: SETTLING/CLOSE perps settled after START_MS never seen TRADING logged MISSED, table prints count, known-answer test; START_MS bug (75 false misses) fixed; ledger now 0 scheduled 0 missed",
+     "date": "2026-11-29",
+     "evidence": "dsr_bc"
     },
     {
      "id": "c",
      "what": "write the decision rule in the backlog DSQ line: if the first live delisting batch shows up as 'missed', the ledger needs another announcement source within the whitelisted endpoints (status change / onboarding fields) or the DSQ path is untestable forward; check at the retro",
-     "status": "planned"
+     "status": "done",
+     "result": "decision rule in backlog DSQ line: first live batch MISSED -> second announcement source in whitelisted endpoints or DSQ forward UNTESTABLE + ledger retired; scheduled -> pipeline proven; retro check",
+     "date": "2026-11-29",
+     "evidence": "dsr_bc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "plumbing verified on 3 known events and guarded against blindness; whether deliveryDate is visible ahead is answerable only by the first live batch (rule written)",
+   "closed": "2026-11-29"
   },
   {
    "id": "DSW",

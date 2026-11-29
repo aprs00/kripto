@@ -2053,3 +2053,6 @@ No chat records (from DSQ/DSN). A batch notice tells holders of every OTHER smal
  market-relative 24-h or 72-h return beyond the random-hour placebo by > 2x round trip (~30 bp) with the same sign in >= 2 explore years -> prereg; else no spillover.
 DSL a/b (is3_dsl.py [--lookalike], dsl_a/b.json): after a batch notice the other small coins rise +44-60 bp market-relative over 72 h (t 1.1-2.3), look-alikes no worse; placebo ~0-17 bp.
  Relief, not fear; below a small-basket round trip (~60 bp). CLOSED OPEN. (RSS 1.3 GB in the data window: daily $vol at load kept it under 1.5.)
+DSR b/c: guard (cdeda19) recorded; decision rule for the first live batch written in backlog DSQ. CLOSED OPEN (answerable only by a live batch).
+SMXB c (smxb_c.json): after the 11-29 rebalances all trading $200 twins deploy .64-1.06 of their sibling (small:main .24->.71, small:main_bn .22->1.05, carry@bn 0->.84). CLOSED FEATURE.
+TWV a/b (twv_ab.json): only the GRAM@bn orphan left (fix acts 11-30 00:14); fills/fees right; deferred to 11-30 00:40 for c.
