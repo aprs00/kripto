@@ -10873,6 +10873,34 @@
    "verdict": "OPEN",
    "reason": "interim BH (q .10) over 33 confirm cards: 5 survive, 4 of them T1 (resting-bid ladder, the only CONFIRMED close) plus T5e upspike on one of its two samples; no CONFIRMED/FEATURE verdict rests on a dropped card. Z1 a reruns it at the end",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "FT5E",
+   "prio": 1.2,
+   "group": "T",
+   "title": "T5e upspike (frozen 11-24: >= 8 sigma up minute with breadth >= 2, long 60 min one bar late) as a FORWARD ledger on HL's own 1-min bars since 11-12 (never seen by any T5 test), weekly like E1H",
+   "src": "FDRI 11-29: T5e confirmC keeps under BH (p .0095) but confirmT failed on power (MDE 59 bp); prereg.json T5e_upspike_z8_b2_h60; standing preference for evidence that accrues with time",
+   "status": "todo",
+   "due": "2026-11-29T17:40",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: data and power: HL flow minute panel 11-12..now (coins, minutes, gaps); expected events/week from the explore rate scaled to 60 coins; weeks to an MDE of ~30 bp",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: frozen replay research/studies/is3_ft5e.py implementing the prereg rule exactly (sigma = 24-h sd of 1-min log returns, shift 1; breadth among the panel's coins; one event per coin per 15 min; entry close q+1, exit q+61; base = 3 same-coin 3-5 sigma up moves), with a synthetic known-answer test (one planted spike + one breadth partner -> exactly one event at the right bars)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: first score (n, mean vs base, day-clustered t, top-3 share, gross and net at 13 bp) and add it to the retro's weekly steps next to E1H",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
