@@ -10317,7 +10317,7 @@
    "group": "T",
    "title": "Audit every execution parameter research takes from HL defaults against each venue's live rule (after LDD's band): taker fee (research bt.run default 4.5 bp on BN data vs live 5 bp), slippage model vs live fills' slip_bps, per-symbol minimums, fill time",
    "src": "insilico LDD 11-29 (band .01 = HL $10 applied to Binance data; fixed); research.evaluate and scripts.main_scale call bt.run without fee= (TAKER_FEE = HL 4.5 bp)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:14",
    "sessions": 1,
    "forms": [
@@ -10340,10 +10340,16 @@
     {
      "id": "c",
      "what": "c: corrections ranked by impact (each in %/yr on the main_bn and HL main mixes): what to change in research (venue-correct fee in evaluate) vs live, with a known-answer test; implement the ones that are pure bookkeeping, list the rest for the research session",
-     "status": "planned"
+     "status": "done",
+     "result": "ranked: (1) band: live = research .01 (DONE, LDD; ~+4 %/yr on main_bn vs the old live rule); (2) fee: research.venue_fee, evaluate + main_scale charge BN 5 bp (DONE; -.4 %/yr, SR 1.805 -> 1.785), registry lines record fee, known-answer tests; (3) fill delay: measured (assumption 20, FDJ 12-10); (4) slippage model conservative on both venues except HL orders > $200 (13.8 vs 9.6 bp, n 18) -> backlog EXPS at n >= 60; (5) BN per-symbol minimums: tracker handles, main book BTC target usually > $50. pytest 255, trader run",
+     "date": "2026-11-29",
+     "evidence": "exp_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "after LDD's band, the only other research-vs-live execution mismatch with money in it was the fee (HL 4.5 bp charged on Binance data, -.4 %/yr on main_bn): fixed in research.evaluate and main_scale. Slippage model is conservative vs 2,212 live fills (BN 1.2 vs 2.0 bp, HL 4.7 vs 6.9) except large HL orders (n 18); fill delay is FDJ's. Nothing else to correct",
+   "closed": "2026-11-29"
   },
   {
    "id": "FTM",

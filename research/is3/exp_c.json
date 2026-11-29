@@ -1,0 +1,29 @@
+{
+ "ranked_corrections": [
+  {
+   "what": "live no-trade band = research band (LDD)",
+   "impact_main_bn": "SR 1.81 vs 1.64 at live's old .005; ~+4 %/yr full, ~+10 %/yr 2025-26",
+   "status": "DONE 11-29 (paper.no_trade_frac + tracker)"
+  },
+  {
+   "what": "research fee by venue (BN 5 bp)",
+   "impact_main_bn": "SR 1.805 -> 1.785, -.4 %/yr",
+   "status": "DONE 11-29 (research.venue_fee in evaluate + main_scale)"
+  },
+  {
+   "what": "fill delay ~12 min after the decision close",
+   "impact": "assumption 20: HL drift +5..+17 bp per run, BN +0.4 bp",
+   "status": "already measured; FDJ judges on 12-10"
+  },
+  {
+   "what": "slippage model vs live",
+   "impact": "model conservative (BN 1.2 vs 2.0 bp, HL 4.7 vs 6.9); HL > $200 orders 13.8 vs 9.6 bp (n 18)",
+   "status": "no change; HL large-order cell to re-check at n >= 60 (backlog EXPS)"
+  },
+  {
+   "what": "BN per-symbol minimums (BTC $50) in research at $1,000",
+   "impact": "BTC hedge targets < $50 not opened live; tracker already zeroes them",
+   "status": "not changed: main book BTC target is usually > $50; small twins use small_minima"
+  }
+ ]
+}
