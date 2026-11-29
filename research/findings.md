@@ -1233,3 +1233,4 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Pair 1d, eligible top-20: top-5 |14-d HL−BN funding spread| .83/.61/.45/.26/.24/.20/.13/.13 per half 2023H1–2026H2 (HAC slope −.15/yr, t −5.4); median .30 → .03–.05 (t −4.5).
 - Pairs above the .10 entry 16 → 3 (t −9.0); book still holds ~9 pairs by hysteresis; funding per open pair-day .88 → .22 bp of equity (t −4.2).
 - 2026 net ≈ 2 %/yr at $1,000 (funding 6.6 %, costs 2.8, basis −1.9). Broad, not a few pairs: the payer is being arbitraged away. Retire-review trigger in backlog FSCR.
+- FSCP 11-29 (fscp_ab/c.json): the level trigger never fires 2023-26; review prompt = income/cost per pair-day < 2 for 3 month-ends or 6-m net ≤ 0 (fired once, 2025-12; now 2.8).
