@@ -2132,3 +2132,11 @@ No chat records (backlog XSH; follows XSD/XLS/XLP). XSD: HL xsmom price-only SR 
 XSW a/b (is3_xsw.py, xsw_ab.json): ed3/7/14 tranches keep price P&L (.98-.96 broad, .90-.83 k) but cut cost only 30-50 %; ed7+lam .33 no better than ed14. Cost floor = rank churn of the
  28-d score itself (30x/yr per unit gross at 14 d, vol target +10 %, hedge ~0): signal decay, not execution. Best net: xsmom_k ed14 SR .44 (2026 -3.6 %, 2025 carries).
 XSW c (is3_xsw_c.py, xsw_c.json): + xsmom_k leg to HL main blend: SR 1.62 -> 1.51/1.51/1.45 (ed3/7/14), corr .13, years mixed. CLOSED OPEN.
+
+## BNY Binance books' 2025-26 weakness (think-through 12:5x UTC 11-29, before any run)
+No chat records (retro 11-29). Nine BN factor books (WF on bnall 1d) show fold OOS SR ~.5 in 2025-26 vs ~1.2 in 2023-24; per book within noise. But the books are correlated
+ (blend/blend_nested contain carry, xsmom, tsmom), so 'common across nine' may be ~3 independent observations, and the pooled drop may still be noise. Candidate common causes:
+ (1) lower cross-sectional dispersion (factor spreads shrink when alts move together); (2) funding regime change (carry income moved to squeezed coins, CTD); (3) costs rising with more
+ tiny listings in the top universe; (4) plain luck. Unstated: what main_bn trades is a 3-leg mix + overlays, so the number that matters is the mix's halves, not the nine.
+ Change my mind: pooled equal-weight mix SR drop 2023-24 -> 2025-26 with block-bootstrap p < .05 AND effective books >= 3 -> a common regime shift, quote the 2025-26 band as the
+ expectation; p > .2 -> noise, quote the full-sample band with the low half named. Reconstruction: stitch each WF's fold choices re-run on today's bnall (log=False); check fold SRs vs stored.
