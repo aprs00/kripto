@@ -1,0 +1,36 @@
+{
+ "item": "XSD a",
+ "src": "scripts.inspect_strategy xsmom|xsmom_k hl {} 1d (registry-logged evaluate)",
+ "xsmom": {
+  "net_sr": 0.016,
+  "price_only_sr": 0.53,
+  "cost_yr": 0.104,
+  "turnover_yr": 73.7,
+  "funding_yr": -0.021,
+  "btc_leg_ann": -0.062,
+  "alt_legs_ann": 0.19,
+  "alt_legs_sr": 0.78,
+  "2x_cost_sr": -0.41,
+  "by_year_ret": {
+   "2023": -0.293,
+   "2024": 0.029,
+   "2025": 0.305,
+   "2026": -0.04
+  },
+  "cost_by_year": {
+   "2023": 0.17,
+   "2024": 0.084,
+   "2025": 0.054,
+   "2026": 0.073
+  }
+ },
+ "xsmom_k": {
+  "net_sr": 0.32,
+  "price_only_sr": 0.9,
+  "cost_yr": 0.117,
+  "turnover_yr": 87.1,
+  "funding_yr": -0.024,
+  "btc_leg_ann": -0.065,
+  "alt_legs_sr": 1.14
+ }
+}

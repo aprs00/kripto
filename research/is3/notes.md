@@ -2066,3 +2066,11 @@ No chat records (from DSQ/DSC/DSS). The frozen rule shorts from A+1h to S-24h. I
  if the drift keeps accruing to S-1h with no extra tail mass -> S-6h candidate. Either way the frozen S-24h ledger rule is unchanged (form c). Descriptive, seen samples: context, not evidence.
 DSW a/b/c (is3_dsw.py, dsw_ab.json): drift >= .9 in by S-48h (median), last day = small median, fat left tail (min -348 %); tails start at entry (4/8) or mid-hold (4/8);
  S-48h exit saves DAM/ZKJ (one batch), worsens BSW. Frozen S-24h exit stays, no new exit prereg. CLOSED OPEN.
+
+## XSD xsmom on HL: signal or execution? (think-through 10:5x UTC 11-29, before any run)
+No chat records (backlog XSH, dead-list audit). Broad xsmom on HL failed WF (-0.09) while top-k +0.73 and bnall 1.34. HL's universe is thinner, its taker costs per $ traded are
+ higher for the tail names, funding on HL alts is paid by longs (momentum longs = crowded longs). Unstated: a 3-day full rebalance of 30 names trades the middle ranks whose expected return
+ is ~0 but cost is full; so the broad form may carry the signal but pay for noise. Change my mind: price-only (pre-cost, pre-funding) SR <= 0 on HL -> dead signal, no WF; > .4 with costs
+ eating it -> execution, and a slow-rebalance WF (lam .33) is worth one trial if form c shows the lag loses < 1/3 of gross while saving > 1/2 of cost.
+XSD a (inspect_strategy, xsd_a.txt; full sample HL 1d 2023-26): xsmom price-only SR .53, net .02: costs 10.4 %/yr (turnover 74x), funding -2.1 %/yr, BTC hedge leg -6.2 %/yr, alt legs +19 %/yr (SR .78).
+ 2023 cost 17 % (thin HL). xsmom_k price-only .90, net .32. => execution + hedge drag, not a dead signal.
