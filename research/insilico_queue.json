@@ -10485,9 +10485,9 @@
    "group": "T",
    "title": "HL main book under its live rules (band .01, fee 4.5 bp, x main_scale): expectation at $1,000 and $200 and its band sensitivity, the HL counterpart of RQX/LDD",
    "src": "insilico RQX/LDD 11-29 (main_bn's result moved with the band and scale); main_scale now .83 vs written .871",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:25",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -10514,7 +10514,7 @@
    "title": "Forward judge of the LDD fix: live main_bn vs its research replica after 11-29 (band .01 live)",
    "src": "insilico LDD 11-29 (replica vs live 11-12..11-28 corr .73, cum -7.0 vs -9.0 %, gap = AKE the replica could not hold)",
    "status": "todo",
-   "due": "2026-11-29T17:25",
+   "due": "2026-12-13T06:00",
    "sessions": 0,
    "forms": [
     {
@@ -10533,7 +10533,8 @@
      "status": "planned"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "defer_why": "needs >= 14 live days after the 11-29 band fix"
   }
  ]
 }
