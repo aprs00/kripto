@@ -2131,3 +2131,4 @@ No chat records (backlog XSH; follows XSD/XLS/XLP). XSD: HL xsmom price-only SR 
  combined must do the same; as a blend leg (c) marginal SR < +.05 every year -> DEAD as an HL leg. XLP already says the books hold the losers short 73 % of pick-days, so c is the real test.
 XSW a/b (is3_xsw.py, xsw_ab.json): ed3/7/14 tranches keep price P&L (.98-.96 broad, .90-.83 k) but cut cost only 30-50 %; ed7+lam .33 no better than ed14. Cost floor = rank churn of the
  28-d score itself (30x/yr per unit gross at 14 d, vol target +10 %, hedge ~0): signal decay, not execution. Best net: xsmom_k ed14 SR .44 (2026 -3.6 %, 2025 carries).
+XSW c (is3_xsw_c.py, xsw_c.json): + xsmom_k leg to HL main blend: SR 1.62 -> 1.51/1.51/1.45 (ed3/7/14), corr .13, years mixed. CLOSED OPEN.

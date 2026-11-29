@@ -9946,7 +9946,7 @@
    "group": "T",
    "title": "xsmom on HL: the untried horizon and leg forms (XSH a/b), descriptive before any WF",
    "src": "backlog XSH, findings XSD (HL price-only SR .53 vs net .02, turnover 74x) and XLS/XLP (losers short mostly already in the books)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T11:48",
    "sessions": 1,
    "forms": [
@@ -9969,10 +9969,16 @@
     {
      "id": "c",
      "what": "c: as a blend leg only: marginal SR of adding weekly xsmom_k to blend_nested at equal risk on HL, net, by year, and its daily corr with the existing short-momentum exposure; if marginal < +.05 every year write it DEAD as an HL leg with the reason",
-     "status": "planned"
+     "status": "done",
+     "result": "HL main blend (listing_short+lowvol+tsmom, lam .33; SR 1.62 full sample 2023-26, seen) + xsmom_k as 4th equal-risk leg, weight level (legs net), ed3/7/14: SR 1.51/1.51/1.45 = marginal -.11/-.11/-.17; by year mixed (ed7: 2023 -.21, 2024 -.12, 2025 +.13, 2026 -.32); leg corr with main .13 (tsmom .24, listing_short .09, lowvol -.14). Letter of the bar (DEAD only if < +.05 EVERY year) not met (one year each), but it dilutes the book at every dose: no case as an HL leg. 3 doses tried",
+     "date": "2026-11-29",
+     "evidence": "xsw_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "HL xsmom keeps a real pre-cost signal (price SR .55 broad, .8-.9 k) but its cost floor is the 28-d score's own rank churn (30x/yr per unit gross even at 14-d tranches): weekly/14-d/lam .33 cut cost 30-50 %, short of the bar except k at 14 d; as a 4th HL main-blend leg it lowers SR at every dose (-.11..-.17, years mixed). No broad/k WF on HL; only XSH's losers-short WF stays (LOW).",
+   "closed": "2026-11-29"
   }
  ]
 }
