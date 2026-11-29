@@ -10397,19 +10397,25 @@
    "group": "T",
    "title": "Re-quote main_bn's expectation under the corrected live rules (LDD band .01 live, EXP fee 5 bp): $1,000 and $200 SR/ann/vol/DD full and 2025-26, and main_scale at the new fee",
    "src": "insilico LDD + EXP 11-29 (live band and research fee changed the same day); STATUS quotes main_bn 2025-26 SR .97 (BNY d, fee 4.5 bp)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:20",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: $1,000: frozen main_bn mix on bnall 1d at fee 5 bp, band .01, x main_scale: SR, ann, vol, maxDD, worst month, 2021-26 / 2025-26 / 2026 YTD, block-bootstrap 90 % CI of the 2025-26 SR",
-     "status": "planned"
+     "status": "done",
+     "result": "$1,000 main_bn mix x1.156, band .01, fee 5 bp, bnall 1d: 2021-26 SR 1.77, ann 40.9 %, vol 23 %, maxDD -28.6 %, worst month -17.0; 2025-26 SR .74 [90 % CI -.29, 1.92], ann 17.8 %, maxDD -17.4; 2026 YTD .94 (22.6 %). NB x1 gave 2025-26 .99 (LDD d): scaling by 1.156 lifts more small high-vol targets over the .01 band -> the result is sensitive to which tiny positions open (VOLX). Honest live expectation: 2025-26 band, ~18 %/yr at 24 % vol, CI spans 0",
+     "date": "2026-11-29",
+     "evidence": "rqx_ab"
     },
     {
      "id": "b",
      "what": "b: $200 twin: same mix with SMX round-up to per-symbol effective minimums (research.round_to_min, small_minima), deployed share, SR 2025-26",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 twin (SMX round-up to symbol minimums / 200, band 5/200): 2021-26 SR 1.35, ann 31.7 %, maxDD -37.4 %; 2025-26 SR .20 [-.97, 1.43], ann 4.8 %, maxDD -28 %; 2026 -.09; deployed .81 of the sibling, 12.5 names, daily corr .88. The $200 Binance account earns roughly nothing in 2025-26 in the replica",
+     "date": "2026-11-29",
+     "evidence": "rqx_ab"
     },
     {
      "id": "c",
