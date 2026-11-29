@@ -1,0 +1,417 @@
+{
+ "last_bar_live": "2026-11-29 08:00:00+00:00",
+ "live_universe_n": 64,
+ "in_bnall": 64,
+ "blend_nested@bn": {
+  "L": {
+   "gross": 0.768,
+   "names": 31,
+   "BTC": 0.275,
+   "bar": "2026-11-29 00:00:00+00:00"
+  },
+  "R4": {
+   "gross": 0.768,
+   "names": 31,
+   "BTC": 0.275,
+   "corr_with_live": 1.0,
+   "bar": "2026-11-29 08:00:00+00:00"
+  },
+  "D30": {
+   "gross": 0.632,
+   "names": 32,
+   "BTC": 0.291,
+   "corr_with_live": 0.987,
+   "bar": "2026-11-28 00:00:00+00:00"
+  },
+  "D_LU": {
+   "gross": 0.649,
+   "names": 31,
+   "BTC": 0.308,
+   "corr_with_live": 0.987,
+   "bar": "2026-11-28 00:00:00+00:00"
+  },
+  "hist_median": {
+   "ratio": 1.45,
+   "corr": 0.99,
+   "corr_exBTC": 0.905,
+   "names_overlap": 28.5
+  }
+ },
+ "flow@bn": {
+  "L": {
+   "gross": 0.437,
+   "names": 30,
+   "BTC": -0.016,
+   "bar": "2026-11-29 00:00:00+00:00"
+  },
+  "R4": {
+   "gross": 0.437,
+   "names": 30,
+   "BTC": -0.016,
+   "corr_with_live": 1.0,
+   "bar": "2026-11-29 08:00:00+00:00"
+  },
+  "D30": {
+   "gross": 0.41,
+   "names": 30,
+   "BTC": -0.13,
+   "corr_with_live": 0.533,
+   "bar": "2026-11-28 00:00:00+00:00"
+  },
+  "D_LU": {
+   "gross": 0.391,
+   "names": 30,
+   "BTC": -0.113,
+   "corr_with_live": 0.596,
+   "bar": "2026-11-28 00:00:00+00:00"
+  },
+  "hist_median": {
+   "ratio": 1.4649999999999999,
+   "corr": 0.87,
+   "corr_exBTC": 0.875,
+   "names_overlap": 27.5
+  }
+ },
+ "hist": {
+  "blend_nested@bn": [
+   {
+    "bar": "2026-11-16",
+    "gross_live": 0.897,
+    "gross_bnall": 0.518,
+    "ratio": 1.73,
+    "corr": 0.99,
+    "corr_exBTC": 0.92,
+    "BTC_live": 0.389,
+    "BTC_bnall": 0.229,
+    "names_overlap": 27,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-17",
+    "gross_live": 0.869,
+    "gross_bnall": 0.469,
+    "ratio": 1.85,
+    "corr": 0.99,
+    "corr_exBTC": 0.87,
+    "BTC_live": 0.388,
+    "BTC_bnall": 0.205,
+    "names_overlap": 27,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-18",
+    "gross_live": 0.875,
+    "gross_bnall": 0.478,
+    "ratio": 1.83,
+    "corr": 0.99,
+    "corr_exBTC": 0.85,
+    "BTC_live": 0.399,
+    "BTC_bnall": 0.231,
+    "names_overlap": 27,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-19",
+    "gross_live": 0.901,
+    "gross_bnall": 0.413,
+    "ratio": 2.18,
+    "corr": 0.99,
+    "corr_exBTC": 0.81,
+    "BTC_live": 0.409,
+    "BTC_bnall": 0.21,
+    "names_overlap": 26,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-20",
+    "gross_live": 0.9,
+    "gross_bnall": 0.398,
+    "ratio": 2.26,
+    "corr": 0.99,
+    "corr_exBTC": 0.81,
+    "BTC_live": 0.41,
+    "BTC_bnall": 0.198,
+    "names_overlap": 27,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-21",
+    "gross_live": 0.939,
+    "gross_bnall": 0.556,
+    "ratio": 1.69,
+    "corr": 0.99,
+    "corr_exBTC": 0.88,
+    "BTC_live": 0.438,
+    "BTC_bnall": 0.294,
+    "names_overlap": 27,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-22",
+    "gross_live": 0.78,
+    "gross_bnall": 0.558,
+    "ratio": 1.4,
+    "corr": 0.99,
+    "corr_exBTC": 0.87,
+    "BTC_live": 0.337,
+    "BTC_bnall": 0.295,
+    "names_overlap": 28,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-23",
+    "gross_live": 0.836,
+    "gross_bnall": 0.575,
+    "ratio": 1.45,
+    "corr": 0.99,
+    "corr_exBTC": 0.95,
+    "BTC_live": 0.365,
+    "BTC_bnall": 0.298,
+    "names_overlap": 29,
+    "names_live": 31
+   },
+   {
+    "bar": "2026-11-24",
+    "gross_live": 0.827,
+    "gross_bnall": 0.569,
+    "ratio": 1.45,
+    "corr": 0.99,
+    "corr_exBTC": 0.91,
+    "BTC_live": 0.36,
+    "BTC_bnall": 0.297,
+    "names_overlap": 29,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-25",
+    "gross_live": 0.749,
+    "gross_bnall": 0.588,
+    "ratio": 1.27,
+    "corr": 0.99,
+    "corr_exBTC": 0.9,
+    "BTC_live": 0.296,
+    "BTC_bnall": 0.323,
+    "names_overlap": 29,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-26",
+    "gross_live": 0.812,
+    "gross_bnall": 0.661,
+    "ratio": 1.23,
+    "corr": 0.99,
+    "corr_exBTC": 0.94,
+    "BTC_live": 0.326,
+    "BTC_bnall": 0.371,
+    "names_overlap": 29,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-27",
+    "gross_live": 0.767,
+    "gross_bnall": 0.616,
+    "ratio": 1.24,
+    "corr": 0.99,
+    "corr_exBTC": 0.95,
+    "BTC_live": 0.295,
+    "BTC_bnall": 0.297,
+    "names_overlap": 29,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-28",
+    "gross_live": 0.806,
+    "gross_bnall": 0.69,
+    "ratio": 1.17,
+    "corr": 0.99,
+    "corr_exBTC": 0.96,
+    "BTC_live": 0.299,
+    "BTC_bnall": 0.343,
+    "names_overlap": 30,
+    "names_live": 30
+   },
+   {
+    "bar": "2026-11-29",
+    "gross_live": 0.768,
+    "gross_bnall": 0.632,
+    "ratio": 1.21,
+    "corr": 0.99,
+    "corr_exBTC": 0.95,
+    "BTC_live": 0.275,
+    "BTC_bnall": 0.291,
+    "names_overlap": 30,
+    "names_live": 30
+   }
+  ],
+  "flow@bn": [
+   {
+    "bar": "2026-11-16",
+    "gross_live": 0.552,
+    "gross_bnall": 0.37,
+    "ratio": 1.49,
+    "corr": 0.93,
+    "corr_exBTC": 0.78,
+    "BTC_live": 0.128,
+    "BTC_bnall": 0.086,
+    "names_overlap": 26,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-17",
+    "gross_live": 0.531,
+    "gross_bnall": 0.299,
+    "ratio": 1.77,
+    "corr": 0.94,
+    "corr_exBTC": 0.83,
+    "BTC_live": 0.118,
+    "BTC_bnall": 0.067,
+    "names_overlap": 26,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-18",
+    "gross_live": 0.41,
+    "gross_bnall": 0.283,
+    "ratio": 1.45,
+    "corr": 0.11,
+    "corr_exBTC": 0.77,
+    "BTC_live": -0.024,
+    "BTC_bnall": 0.08,
+    "names_overlap": 26,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-19",
+    "gross_live": 0.452,
+    "gross_bnall": 0.325,
+    "ratio": 1.39,
+    "corr": 0.64,
+    "corr_exBTC": 0.77,
+    "BTC_live": 0.036,
+    "BTC_bnall": 0.1,
+    "names_overlap": 26,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-20",
+    "gross_live": 0.466,
+    "gross_bnall": 0.341,
+    "ratio": 1.36,
+    "corr": 0.79,
+    "corr_exBTC": 0.81,
+    "BTC_live": 0.049,
+    "BTC_bnall": 0.087,
+    "names_overlap": 27,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-21",
+    "gross_live": 0.535,
+    "gross_bnall": 0.357,
+    "ratio": 1.5,
+    "corr": 0.95,
+    "corr_exBTC": 0.85,
+    "BTC_live": 0.127,
+    "BTC_bnall": 0.113,
+    "names_overlap": 27,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-22",
+    "gross_live": 0.501,
+    "gross_bnall": 0.323,
+    "ratio": 1.55,
+    "corr": 0.96,
+    "corr_exBTC": 0.91,
+    "BTC_live": 0.098,
+    "BTC_bnall": 0.076,
+    "names_overlap": 27,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-23",
+    "gross_live": 0.508,
+    "gross_bnall": 0.367,
+    "ratio": 1.38,
+    "corr": 0.86,
+    "corr_exBTC": 0.86,
+    "BTC_live": 0.07,
+    "BTC_bnall": 0.101,
+    "names_overlap": 28,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-24",
+    "gross_live": 0.456,
+    "gross_bnall": 0.3,
+    "ratio": 1.52,
+    "corr": 0.91,
+    "corr_exBTC": 0.89,
+    "BTC_live": -0.052,
+    "BTC_bnall": -0.047,
+    "names_overlap": 28,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-25",
+    "gross_live": 0.428,
+    "gross_bnall": 0.292,
+    "ratio": 1.47,
+    "corr": 0.88,
+    "corr_exBTC": 0.93,
+    "BTC_live": -0.024,
+    "BTC_bnall": -0.038,
+    "names_overlap": 28,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-26",
+    "gross_live": 0.388,
+    "gross_bnall": 0.266,
+    "ratio": 1.46,
+    "corr": 0.91,
+    "corr_exBTC": 0.97,
+    "BTC_live": -0.0,
+    "BTC_bnall": -0.02,
+    "names_overlap": 29,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-27",
+    "gross_live": 0.408,
+    "gross_bnall": 0.25,
+    "ratio": 1.63,
+    "corr": 0.79,
+    "corr_exBTC": 0.97,
+    "BTC_live": 0.042,
+    "BTC_bnall": -0.007,
+    "names_overlap": 29,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-28",
+    "gross_live": 0.444,
+    "gross_bnall": 0.328,
+    "ratio": 1.35,
+    "corr": 0.72,
+    "corr_exBTC": 0.98,
+    "BTC_live": 0.013,
+    "BTC_bnall": -0.044,
+    "names_overlap": 29,
+    "names_live": 29
+   },
+   {
+    "bar": "2026-11-29",
+    "gross_live": 0.437,
+    "gross_bnall": 0.41,
+    "ratio": 1.06,
+    "corr": 0.53,
+    "corr_exBTC": 0.9,
+    "BTC_live": -0.016,
+    "BTC_bnall": -0.13,
+    "names_overlap": 28,
+    "names_live": 29
+   }
+  ]
+ }
+}

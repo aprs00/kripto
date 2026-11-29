@@ -2164,3 +2164,11 @@ No chat records (from BNY c). The pair book's funding income fell from 16 %/half
  payer is gone and the edge ends for structural reasons, not luck. Change my mind: |spread| of the top-5 eligible pairs flat (HAC slope n.s.) and only breadth fell -> the book is
  waiting for its events (keep, expect lumpy); top-5 |spread| falling with HAC t < -2 -> structural convergence, expect ~today's 3 %/half or less and write that into STATUS's expectation.
 FSC a/b/c (is3_fsc.py, fsc_ab.json): spreads converge broad (top-5 .61 -> .13/yr, t -5.4; above-.10 pairs 16 -> 3); per pair-day income 4x lower; 2026 ~2 %/yr net. CLOSED OPEN, backlog FSCR.
+
+## RLG research replica vs live gross on main_bn (think-through 13:1x UTC 11-29, before any run)
+No chat records (from SMB). Live main_bn gross .53 vs bnall 1d replica .31 (11-28). Every BN research number (SR, vol, DD, $200) comes from the replica; live trades the 4h live panel
+ (venue_bn.live_panel, ~HISTORY_DAYS of 4h bars, funding from funding_panel, recorded universe ~75 coins). Candidates: (1) vol target estimated on 4h returns (intraday mean reversion makes
+ 4h-annualised vol differ from daily: if 4h vol < daily-annualised, the 25 % target buys more gross); (2) universe: live's 75 coins vs bnall's point-in-time top-30 changes ranks and the
+ BTC hedge; (3) carry_trend's BTC +.275 = a different trend state on 4h bars; (4) main_scale. Change my mind: if the live-panel rebuild matches the targets table (known answer) and the
+ bnall-restricted-to-live-universe replica stays at ~.31, bar size / vol estimation is the cause -> live runs hotter than every BN backtest and its vol/DD expectation must be scaled.
+RLG a (is3_rlg.py, rlg_ab.json): live = live-panel rebuild exactly; live/research gross 1.45x median on both legs (blend 1.2-2.3, flow 1.1-1.8), signals same ex-BTC (.8-.97).

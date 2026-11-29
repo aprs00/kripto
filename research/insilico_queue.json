@@ -10098,14 +10098,17 @@
    "group": "T",
    "title": "main_bn research replica runs at ~60 % of live gross: which input differs (universe, bar size, vol estimate, BTC leg) and what it does to every BN number",
    "src": "insilico SMB a/b 11-29: live main_bn gross .53 / 29 names vs bnall 1d replica .31 on 11-28 (Nov mean .44); live blend@bn BTC +.275; standing lesson 'compare research inputs with live inputs directly'",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T13:07",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per coin, live saved targets (targets table: blend_nested@bn, flow@bn and the 3 blend components' shadows) vs the bnall 1d replica on the same bars (last 7 bars): gross, names, BTC, per-leg ratio",
-     "status": "planned"
+     "status": "done",
+     "result": "known answer: the live-panel rebuild equals the saved live targets exactly (corr 1.000, gross .768/.437). Last 14 days at 00:00 vs the bnall 1d bar of the previous day: blend_nested@bn live gross .75-.94 vs research .40-.69, ratio 1.17-2.26 (median 1.45), weight corr .99 (ex-BTC .81-.96), BTC live .28-.44 vs .20-.37; flow@bn ratio 1.06-1.77 (median 1.47), corr ex-BTC .77-.98 (with BTC .11-.96: the beta hedge differs most). Same signals, ~1.45x the size: every BN backtest runs at ~2/3 of live's gross",
+     "date": "2026-11-29",
+     "evidence": "rlg_ab"
     },
     {
      "id": "b",
