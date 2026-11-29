@@ -10098,7 +10098,7 @@
    "group": "T",
    "title": "main_bn research replica runs at ~60 % of live gross: which input differs (universe, bar size, vol estimate, BTC leg) and what it does to every BN number",
    "src": "insilico SMB a/b 11-29: live main_bn gross .53 / 29 names vs bnall 1d replica .31 on 11-28 (Nov mean .44); live blend@bn BTC +.275; standing lesson 'compare research inputs with live inputs directly'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T13:07",
    "sessions": 1,
    "forms": [
@@ -10121,10 +10121,16 @@
     {
      "id": "c",
      "what": "c: consequence: realised vol of live main_bn since 11-26 vs the replica's target 25 %; if live runs hotter, the WF SR is unchanged but drawdown and the $200 deployment are not: state the corrected vol / DD expectation",
-     "status": "planned"
+     "status": "done",
+     "result": "realised, not ex-ante: bn100 2020-26 blend leg traded at 4h vs 1d: daily vol .275 vs .267 (ratio 1.03; by year 2022-26 1.00-1.15), gross 1.07 vs 1.01, SR 1.50 vs 1.68 (diff ~1 se), implied main_scale .997 vs 1.025. Live 220-d panel (149 d after burn-in): 4h/1d vol blend 1.23, flow 1.11, mix 1.20 (se .06). Live main_bn realised 27 % / 17 d. HL main 4h vs 1d 0.96. So the 1.45x gross gap is a recent state (cross-coin lead-lag in late 2026), not a permanent offset: BN vol/DD expectations stand within ~5 % long-run; live currently ~1.2x hot, inside main_scale's monthly correction horizon. No engine change",
+     "date": "2026-11-29",
+     "evidence": "rlg_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "live trades the same signals as the bnall 1d replica (corr .99); the ~1.45x gross gap is vol_target on 4h covariance, which in late 2026 under-states the daily vol of the hedged book (variance ratio ~2); over 2020-26 the realised 4h/1d vol ratio is 1.03 and SR equal within 1 se, so it is a state, not a bias. Watch: if live main_bn realised vol stays > 30 % over 60 d, compute main_scale on the 4h book (backlog RLGW)",
+   "closed": "2026-11-29"
   },
   {
    "id": "CRY",

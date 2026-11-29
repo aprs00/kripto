@@ -2184,3 +2184,4 @@ No chat records (from BNY a: carry WF OOS SR 1.97 -> -.40, the one book whose dr
  returns (regime) and carry's 1/3 in the blend is the question for the next nested refit, not a rule change now.
 CRY a (is3_cry.py, cry_a.json): carry (lb7 default and WF lb1/ed3) SR .66/-1.85/1.82/-.19 by half since 2025, gross 1.0 -> .3; long funding +9..+19 %/half vs long price -7..-25 %. 2025H2's -15.5 % = worst-5
  -26.9 % (MYX/AIA/LIGHT squeezes, both sides). Tail on squeezed coins + funding given back in price; form b tests the dose by funding bucket.
+RLG c (is3_rlg_c.py, is3_rlg_c2.py, rlg_c.json): long-run 4h/1d realised vol 1.03 (bn100 blend 2020-26), HL .96; live 220-d panel mix 1.20; live main_bn 27 % / 17 d. State, not bias. CLOSED OPEN (backlog RLGW).
