@@ -9217,6 +9217,60 @@
    "verdict": "DEAD",
    "reason": "with price/volume features (3 forms: bottom $vol decile, + weak 90-d return, + volume decay): selection only 2-2.5x the 1.7 % base rate and the false picks (illiquid coins) outperform; even an oracle earns only ~+5 %/month rel before the announcement. Untested angle: OI/positioning (T5b) or announcement-review calendars as selectors.",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "DSN2",
+   "prio": 2.5,
+   "group": "T",
+   "title": "Who gets delisted next, second angle: open interest and positioning (T5b metrics) as selectors, since price/volume gave only 2.3x the base rate (DSN)",
+   "src": "DSN (DEAD with price/volume selectors; OI untested), Binance delisting notices cite liquidity and open interest",
+   "status": "todo",
+   "due": "2026-11-29T02:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "coverage first: share of delisted perps with metrics_full rows 14-104 d before S, by year; explore = months <= 2025-06 restricted to covered coin-months",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "features at m: 30-d mean OI in \\$ (oiv) percentile, OI trend (30-d vs 90-d earlier), OI/\\$vol, top-trader and all-account long/short ratios: AUC each, bottom-decile OI precision and lift vs the 1.7 % base, OI + \\$vol combined",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "only if a selector reaches lift >= 4x: its 30-d market-relative short (as DSN b) on explore; else diagnose against the DSN oracle bound (+4-6 %/month rel): the precision any selector would need",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "DSL",
+   "prio": 2.6,
+   "group": "T",
+   "title": "Delisting-announcement spillover: when Binance announces a batch, do the OTHER small coins (not in the batch) fall (fear of the next batch) or rise (relief), and is it tradeable from the announcement hour",
+   "src": "DSQ detector (announcement hour A), DSN (small coins generally outperform), backlog DSQ ledger (live announcement timing exists)",
+   "status": "todo",
+   "due": "2026-11-29T02:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "event study on explore (A <= 2025-06-30, announcement hours = DSQ detector hits clustered within 6 h into one batch): bottom-tercile-\\$vol non-delisted coins' market-relative return (vs top-100 equal weight) over A+1..A+24h and A+1..A+72h vs 200 random placebo hours; day-clustered t; dose by batch size",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "split the peers: same sector / similar age / similar \\$vol to the batch coins vs the rest (who is 'next' in the holders' eyes); and HL prices of the same peers (if a short works it must work where it can be held)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if a is beyond placebo by > 2x round-trip cost with the same sign in 2 explore years: prereg and confirm once on A > 2025-06-30; else diagnose",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
