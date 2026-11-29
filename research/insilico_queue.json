@@ -10485,27 +10485,39 @@
    "group": "T",
    "title": "HL main book under its live rules (band .01, fee 4.5 bp, x main_scale): expectation at $1,000 and $200 and its band sensitivity, the HL counterpart of RQX/LDD",
    "src": "insilico RQX/LDD 11-29 (main_bn's result moved with the band and scale); main_scale now .83 vs written .871",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:25",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
      "what": "a: $1,000 HL main (blend_nested live config) on hl 1d x .871: SR, ann, vol, maxDD, worst month 2023-26 / 2025-26 / 2026, 20-d block CI of 2025-26 SR; and at x .83",
-     "status": "planned"
+     "status": "done",
+     "result": "HL main (blend listing_short/lowvol/tsmom, slow .33) hl 1d, fee 4.5 bp, band .01: x.871 2023-26 SR 1.63 (40.7 %/yr, vol 25 %, maxDD -18.8, worst month -10.3); 2025-26 2.31 [90 % CI 1.22, 3.32] (58.7 %/yr, maxDD -13.0); 2026 1.92. x.83: same SR, ~4 %/yr less. In-sample config (the nested choice) -> research numbers, not a forward expectation",
+     "date": "2026-11-29",
+     "evidence": "hlq_abc"
     },
     {
      "id": "b",
      "what": "b: $200 HL twin: SMX round-up to $10 / 200, band 10/200: SR, deployed share, names, corr with the $1,000 book, 2025-26",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 HL twin (SMX round-up to $10, band .05): 2023-26 SR 1.21 (maxDD -35 %), 2025-26 1.92 (45 %/yr, maxDD -15.3), 2026 1.96; deployed .72, 8.1 names, daily corr .74 with the $1,000 book: a usable $200 option on HL (unlike BN's .20)",
+     "date": "2026-11-29",
+     "evidence": "hlq_abc"
     },
     {
      "id": "c",
      "what": "c: band sensitivity .005 / .01 / .02 on HL main (as LDD d/e on BN): SR and ann by year; if HL shows the BN-like dependence, name it in the expectation",
-     "status": "planned"
+     "status": "done",
+     "result": "band .005/.01/.02: all-years SR 1.54/1.63/1.38 (turnover 38/33/26x); by year 2023 1.05/1.17/1.02, 2024 .94/.64/.78, 2025 2.32/2.68/2.14, 2026 1.70/1.92/1.54. Moderate, mixed by year (2024 prefers .005); no BN-like dependence. Live HL has always used .01 (=$10/$1,000)",
+     "date": "2026-11-29",
+     "evidence": "hlq_abc"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "HL main under live rules: $1,000 2025-26 SR 2.31 [1.22, 3.32], 2023-26 1.63; $200 twin 2025-26 1.92 (deployed .72); band sensitivity moderate and mixed by year, HL live = research band since 11-10. The nested-choice config is in-sample, so these are research numbers; the forward ledger and live days judge it",
+   "closed": "2026-11-29"
   },
   {
    "id": "LVF",

@@ -2235,3 +2235,4 @@ No chat records (from LDD e / RQX: the .01 band helps by never opening the small
  and concentration (R1: removing alt shorts collapsed the books). Change my mind: explore 2021-23 per-unit-gross P&L falls monotonically in the top vol deciles on both sides and the placebo is flat ->
  pre-register ONE rule (drop names above the daily cross-sectional 90th pct of vol60, before vol targeting) and confirm 2024-26 once; flat or non-monotone -> the band effect is name luck, DEAD-ish (OPEN).
 VOLX a/c/d (is3_volx*.py, volx_a/d.json): explore 2021-23: top vol decile +57 bp/d (placebo 25), small weights +9..+15, only-.005 positions ~0; band .01 gain = resize/turnover. No rule, confirm unopened. CLOSED OPEN.
+HLQ a/b/c (is3_hlq.py, hlq_abc.json): HL main x.871 2025-26 SR 2.31 [1.22, 3.32], 2023-26 1.63; $200 twin 1.92 (deployed .72, corr .74); band .005/.01/.02 SR 1.54/1.63/1.38 mixed by year. CLOSED OPEN.
