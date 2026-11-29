@@ -247,6 +247,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   daily difference series (research/studies/is3_fjp.py); a clause with no power is a veto (disaster check), not a test.
 * **No verdict on one formulation; split by year before spending a confirm;** placebo levels for "levels"; judge tail rules against a size-matched base;
   a mixed-sign grid is two hypotheses. A failed-then-promising result gets a frozen replication on unseen instruments.
+* **Before a refill, a cause or a ranking: read the earlier finding in full, not its one-line reason** (11-29: LBH repeated BLH; an XSD 'cause' contradicted VTS; a Z1 rank came from a truncated LSX line). `insilico_queue add` prints similar findings; a mechanism stated in a result needs its own test or a citation.
 * **When re-deriving by a rule, walk every clause against every venue in writing,** especially when the answer is "no change".
 * **Model what would really hold the money:** account structure (one margin account vs two), what live can trade (contract types, point-in-time universe),
   real fill timing. Compare research inputs with live inputs directly; a check that reuses live's own input cannot see that input is wrong.
