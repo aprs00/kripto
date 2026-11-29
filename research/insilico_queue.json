@@ -9555,26 +9555,38 @@
    "group": "T",
    "title": "DSRC precheck: DSR of each held-back strategy if InSilico forms of its own idea family count as trials (descriptive, for the research session's DSRC decision)",
    "src": "backlog DSRC (retro 11-29, assumptions row 21)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T11:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "re-run research/studies/dsr_trials.py on the current registry; table: strategy, WF N, DSR at WF N, at WF N + all forms, at the family-only count",
-     "status": "planned"
+     "status": "done",
+     "result": "dsr_trials re-run: WF N 91, forms done 716, registry 2056. DSR at 91 / 807 (WF+all forms): ladder@bn .975/.895 (bar .9), fspread 1.00/1.00, flow@bn .871/.660, carry_trend .861/.645, blend .806/.562, others lower; only ladder's verdict depends on the convention",
+     "date": "2026-11-29",
+     "evidence": "dsp2_ab"
     },
     {
      "id": "b",
      "what": "family count: InSilico items/forms whose title/src cites the strategy's idea family (ladder/maker/resting for ladder@bn; fspread/basis/pair for fspread_hold@pair) and whose data touched the WF OOS period; list them",
-     "status": "planned"
+     "status": "done",
+     "result": "family forms: ladder (titles ladder/resting) 5 items 25 forms, rule-shaping T1/LD2/LD3 17; fspread (fspread/basis/funding-spread) 16 items 47 forms, rule-shaping FSM/X1H/PBT/T3S 12. DSR at WF+family: ladder .970 (N 116) / .972 (108), fspread 1.00: both pass under a family rule",
+     "date": "2026-11-29",
+     "evidence": "dsp2_ab"
     },
     {
      "id": "c",
      "what": "write both arguments (general, no strategy result) and the middle rule's numbers in the backlog DSRC line; the decision and design.md change stay with the research session (not applied in the session that writes it)",
-     "status": "planned"
+     "status": "done",
+     "result": "both arguments + the middle rule (WF + same-family rule-shaping forms) written in backlog DSRC with the numbers; decision and design.md change left to a research session, not applied here (HARD RULE 5)",
+     "date": "2026-11-29",
+     "evidence": "dsp2_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "only ladder@bn's DSR verdict depends on the count convention (.895 all forms vs .97 family); decision text prepared for the research session",
+   "closed": "2026-11-29"
   }
  ]
 }

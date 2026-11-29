@@ -1,0 +1,180 @@
+{
+ "wf_N": 91,
+ "forms_done_all": 716,
+ "ladder@bn": {
+  "sr": 1.939,
+  "years": 5.18,
+  "wf": {
+   "N": 91,
+   "dsr": 0.975,
+   "bar_sr": 1.1
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.895,
+   "bar_sr": 1.4
+  },
+  "wf+family_all": {
+   "N": 116,
+   "dsr": 0.97,
+   "bar_sr": 1.13
+  },
+  "wf+family_rule_shaping": {
+   "N": 108,
+   "dsr": 0.972,
+   "bar_sr": 1.12
+  },
+  "family": {
+   "family_all": 25,
+   "rule_shaping": 17,
+   "items_all": [
+    "T1",
+    "E2",
+    "LD2",
+    "LD3",
+    "DLP"
+   ],
+   "items_rule_shaping": [
+    "T1",
+    "LD2",
+    "LD3"
+   ]
+  }
+ },
+ "fspread_hold@pair": {
+  "sr": 5.662,
+  "years": 2.85,
+  "wf": {
+   "N": 91,
+   "dsr": 1.0,
+   "bar_sr": 1.48
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 1.0,
+   "bar_sr": 1.89
+  },
+  "wf+family_all": {
+   "N": 138,
+   "dsr": 1.0,
+   "bar_sr": 1.57
+  },
+  "wf+family_rule_shaping": {
+   "N": 103,
+   "dsr": 1.0,
+   "bar_sr": 1.51
+  },
+  "family": {
+   "family_all": 47,
+   "rule_shaping": 12,
+   "items_all": [
+    "X1C",
+    "FSM",
+    "X1H",
+    "X1V",
+    "X1U",
+    "PBT",
+    "VRT",
+    "PAC",
+    "HFX",
+    "HFY",
+    "FSO",
+    "T9R",
+    "LVP",
+    "T3S",
+    "X1P",
+    "X1F"
+   ],
+   "items_rule_shaping": [
+    "FSM",
+    "X1H",
+    "PBT",
+    "T3S"
+   ]
+  }
+ },
+ "blend_nested": {
+  "sr": 1.17,
+  "years": 5.48,
+  "wf": {
+   "N": 91,
+   "dsr": 0.596,
+   "bar_sr": 1.07
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.324,
+   "bar_sr": 1.36
+  }
+ },
+ "blend": {
+  "sr": 1.35,
+  "years": 6.15,
+  "wf": {
+   "N": 91,
+   "dsr": 0.806,
+   "bar_sr": 1.01
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.562,
+   "bar_sr": 1.29
+  }
+ },
+ "flow@bn": {
+  "sr": 1.448,
+  "years": 6.16,
+  "wf": {
+   "N": 91,
+   "dsr": 0.871,
+   "bar_sr": 1.01
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.66,
+   "bar_sr": 1.29
+  }
+ },
+ "carry_trend@bn": {
+  "sr": 1.443,
+  "years": 6.08,
+  "wf": {
+   "N": 91,
+   "dsr": 0.861,
+   "bar_sr": 1.01
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.645,
+   "bar_sr": 1.3
+  }
+ },
+ "carry@bn": {
+  "sr": 1.296,
+  "years": 6.16,
+  "wf": {
+   "N": 91,
+   "dsr": 0.767,
+   "bar_sr": 1.01
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.509,
+   "bar_sr": 1.29
+  }
+ },
+ "xsmom@bn": {
+  "sr": 1.271,
+  "years": 6.16,
+  "wf": {
+   "N": 91,
+   "dsr": 0.743,
+   "bar_sr": 1.01
+  },
+  "wf+all_forms": {
+   "N": 807,
+   "dsr": 0.484,
+   "bar_sr": 1.29
+  }
+ }
+}

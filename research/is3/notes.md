@@ -2099,3 +2099,6 @@ No chat records (from XSD). XSD found HL's cross-sectional momentum lives in the
  hypothesis, not HL-mined); if the losers' funding cost per 3 d >= half their drift, the short leg is dead net of funding and the XSH form is dropped.
 XLS a/b/c/d (is3_xls.py [--dying], xls_abc.json): bnall bottom decile -75 bp/3d (t -3.2, 5/7 y), HL -50; excl. dying (60 d) and young (120 d) coins: -51/-61, still there; funding helps the short on
  bnall (+4 bp/3d), neutral on HL; on BN's biggest shared coins ~0. CLOSED OPEN -> one losers-short WF config written in backlog XSH (research session).
+
+## DSP2 DSRC precheck (11:0x UTC 11-29): no chat records; descriptive. Think-through: the convention question matters only where a verdict flips; count forms per family by title and by rule-shaping.
+DSP2 a/b/c (dsp2_ab.json): ladder@bn DSR .975 (WF 91) / .895 (+716 forms) / .970-.972 (+family 17-25); fspread 1.00 always; others fail at 91. Arguments + middle rule in backlog DSRC. CLOSED OPEN.
