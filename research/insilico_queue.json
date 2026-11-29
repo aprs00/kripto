@@ -10310,6 +10310,62 @@
    "verdict": "OPEN",
    "reason": "main_bn's live -9.3 %/17 d (1-4 % under the backtest) = 4 micro-cap jumps on 3 days (AKE +350 % short, EVAA/IDOL/AKE -48..-64 % longs); legs match the book (corr .98), no fill fault. But the replica could not see them: research's band .01 (HL $10) on BN data never opens .5-1 % targets, which live BN ($5 min) did; main_bn mix SR 1.81 vs 1.64 at .005 (2025-26 .99 vs .56), consistent 5/5 years 2021-25, keeps out the highest-vol coin-days. Fixed: live no-trade band = research band (paper.no_trade_frac), tracker in the same commit. Live main_bn from now should track the replica; judge at 30 d post-fix",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "EXP",
+   "prio": 1.1,
+   "group": "T",
+   "title": "Audit every execution parameter research takes from HL defaults against each venue's live rule (after LDD's band): taker fee (research bt.run default 4.5 bp on BN data vs live 5 bp), slippage model vs live fills' slip_bps, per-symbol minimums, fill time",
+   "src": "insilico LDD 11-29 (band .01 = HL $10 applied to Binance data; fixed); research.evaluate and scripts.main_scale call bt.run without fee= (TAKER_FEE = HL 4.5 bp)",
+   "status": "todo",
+   "due": "2026-11-29T17:14",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: inventory (code read, no returns): every bt.run call path used for registered results and main_scale (research.evaluate, research_run, main_scale, inspect_strategy, walk_forward) and which venue parameters each takes (fee, band, slippage, min order, delay); table research value vs live value per venue",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: live fills vs the slippage model: per fill in main / main_bn / shadow books since 11-12, slip_bps (vs mid) against bt.slippage_model's prediction at that coin's trailing volume; median ratio, by size bucket and venue; and the fee 4.5 vs 5 bp impact on the main_bn mix (SR, ann)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: corrections ranked by impact (each in %/yr on the main_bn and HL main mixes): what to change in research (venue-correct fee in evaluate) vs live, with a known-answer test; implement the ones that are pure bookkeeping, list the rest for the research session",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "FTM",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Funding accounting live vs research: does live pay/receive the same funding as the backtest for the same holdings (print timing, 1h/4h intervals on squeezed coins, positions opened between prints)",
+   "src": "insilico SQZ/CTF 11-29 (squeezed longs earn +6..+19 %/half funding in research; live main_bn funding +4.7 $ in 17 d); paper funding accrual vs research loaders (print at tau pays the period ending tau)",
+   "status": "todo",
+   "due": "2026-11-29T17:14",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: code read: how kripto.paper/venue_bn accrue funding (which prints, which size, at which time) vs data.load_bn_all_panel / funding_panel (daily sums); write the exact rule of each",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: main_bn and shadow:flow@bn since 11-12: live funding ledger per coin-day vs held size x the prints in data/bn/live_funding_bn for that day; ratio and the largest gaps",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: replica funding (bt.run res.funding on bnall for the live days, LDD c composition) vs live funding per day; if the gap > 20 % of live funding, find which coins/prints",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
