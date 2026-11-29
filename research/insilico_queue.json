@@ -9059,19 +9059,25 @@
    "group": "T",
    "title": "DSQ placebo robustness: is the failed placebo clause (2.31 vs 2 %) just the 2025-26 alt downtrend? market-relative P&L and a matched non-delisted placebo",
    "src": "DSQ c (placebo clause failed by .31 pp)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-28T23:45",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "events and same-coin placebo re-scored market-relative (short coin minus short of the equal-weight bnall top-100 alt index over the same hours): uncrowded mean/median/t, explore and confirm separately (seen: descriptive, the prereg verdict stays)",
-     "status": "planned"
+     "status": "done",
+     "result": "explore uncrowded n 38 raw median +14.2 -> market-relative +5.7 % (idx median -6.0 %), same-coin placebo rel +0.9 %: gap 4.8 pp (my bar 5 pp, missed by a hair; 2024 migrations). CONFIRM n 54 raw +20.1 -> rel +15.5 % (t 3.84, hit .83), placebo raw 2.31 -> rel 0.66 % (< the 2 % clause). Counts reproduce DSQ exactly. Verdict: the placebo clause's 0.31 pp miss was the 2025-26 alt downtrend; the event drift is not.",
+     "date": "2026-11-29",
+     "evidence": "dsp_ab"
     },
     {
      "id": "b",
      "what": "matched placebo: for each event 5 NON-delisted coins with similar 30-d $vol and trailing 30-d return on the same dates, same detector-free window (A+1h..S-24h): their short P&L distribution vs the events",
-     "status": "planned"
+     "status": "done",
+     "result": "5 matched live coins/event (log 30-d $vol, trailing 30-d ret; feature medians match: r30 -.16 vs -.16). CONFIRM matched raw median +0.55 % (rel -0.72), event minus matched median +17.6 pp, mean +19.1. EXPLORE matched raw +7.6 % (2024 small-cap bleed), event minus matched median +7.4 pp: explore weaker, confirm strong. Verdict: drift is delisting-specific in 2025-26; generic small-cap decay explains at most half in 2024.",
+     "date": "2026-11-29",
+     "evidence": "dsp_ab"
     },
     {
      "id": "c",

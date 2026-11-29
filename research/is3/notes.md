@@ -2004,3 +2004,16 @@ delist_ledger end-to-end (11-28 23:40, temp ledger, 2 public requests): VELODROM
 DSS a/b/c (is3_dss.py, dss_ab.json): stop x1.5 BN uncrowded mean 17.4 -> 14.9, P(tail) .038 -> .086 (6/8 stop-outs retraced); HL 0 triggers. CLOSED DEAD (as a squeeze control): sizing only.
 DSO a/b/c (is3_dso.py, is3_dsc.py dso_b, dso_b.json): OI top tercile 5/9 tails (bar 6/9 missed), OI-falling tercile 0/48 tails. CLOSED OPEN: observation for the ledger look, not a clause.
 DSE a/b/c (is3_dse.py, dse_ab.json): max 8 open, 4-cap binds 3 %, $100 = .016 % of entry-hour vol; engine design in backlog DSQ. CLOSED OPEN.
+
+## DSP DSQ placebo robustness (think-through 02:5x UTC 11-29, before any run)
+No chat records (from DSQ c). The same-coin placebo (earlier 5-d windows of coins later delisted) earned median +2.31 % short in the confirm years: dying coins bleed anyway and
+ 2025-26 was an alt downtrend. Question: is the +20 % median post-announcement drift the announcement, or generic small-cap decay that a sceptic gets from any small falling coin?
+ Unstated: who sells after the announcement (spot holders forced by the spot delisting, MMs pulling quotes, index/copy funds) is absent in the placebo and in live coins of the
+ same size; so market-relative, the event should keep ~all of its drift and the placebo should drop to ~0; matched live coins (same $vol, same trailing 30-d return, same dates)
+ should drift little. Index = equal-weight buy-and-hold of the top-100 by trailing-30-d $vol at entry (ex BTC/ETH/the coin), from data/bn/klines_1h_all (untouched since 11-17).
+ Change my mind: event market-relative median minus placebo market-relative median < 5 pp, or matched-live median > 1/2 of the event median -> the drift is generic decay, not
+ delisting (DSQ's ledger then needs the matched baseline as its clause). Descriptive only: both samples are seen; the prereg verdict (one clause failed) stays.
+DSP a/b (is3_dsp.py, dsp_ab.json; counts reproduce DSQ exactly): CONFIRM uncrowded n 54 raw median +20.1 % -> market-relative +15.5 % (t 3.84); same-coin placebo 2.31 -> 0.66 % rel;
+ 5 matched live coins/event (same $vol, same trailing 30-d ret) median +0.55 % raw, event minus matched median +17.6 pp. EXPLORE weaker: rel +5.7 vs placebo rel +0.9, matched live
+ +7.6 % raw (2024 small caps bled too), event minus matched +7.4 pp: my written bar (5 pp / half) missed by a hair in explore, passed widely in confirm. The failed placebo clause = alt downtrend.
+ Process slip: the run peaked at 2.34 GB RSS (698 wide float32 frames + per-coin copies) inside the 01:15-03:30 window (limit 1.5 GB); next time probe, or drop the wide frames to the top-150 coins.
