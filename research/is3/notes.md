@@ -2188,3 +2188,19 @@ RLG c (is3_rlg_c.py, is3_rlg_c2.py, rlg_c.json): long-run 4h/1d realised vol 1.0
 CRY b (is3_cry_b.py, cry_b.json): D1-D10 bp/wk +671/+61/+145/+297/-498 (med -27)/+607 (2021-26). 2025 = tails both sides: D10 +607 excess (short squeezes), squeezed longs -938 px vs +606 fund; D1 ex-squeezed fine.
  Squeezed bucket net sign flips by year: a cap rule would be fitted to 2025. Next: c (does carry's loss reach main_bn after carry_trend/xsmom netting).
 CRY c (is3_cry_c.py, cry_c.json): inside blend_nested@bn 2025-26 carry +4.9 % vs carry_trend +14.0, xsmom +23.3 (book +42.2, gross of costs); one bad half (2025H2 -9.4). CLOSED OPEN.
+
+## VTH vol-target horizon on 4h books (think-through 17:0x UTC 11-29, before any run)
+No chat records (from RLG). Live books trade 4h bars and vol_target annualises a 60-d covariance of 4h returns x6x365; the book is held ~a day (daily rebalance grid), so the risk that matters is
+ daily. If the hedged book's 4h returns are autocorrelated (lead-lag across coins: RLG b, variance ratio ~2 in late 2026), 4h cov mis-states daily risk in either direction. Fix candidate: covariance of
+ daily-summed 4h returns (60 non-overlapping 6-bar blocks ending at the bar), same window. Unstated: it costs estimation noise (60 obs instead of 360 per pair, 30+ coins: a 30x30 cov from 60 obs is
+ noisy -> overconfident small-vol rows, higher gross); L6M showed a faster estimator helped BN, failed HL. Change my mind: daily-cov TE (quarterly log, L6M's metric) lower on BOTH bn100 blend leg and
+ HL main AND worst month not worse -> write the general rule + batch (c); TE mixed across venues -> 4h stays (same bar as L6M).
+
+## FSCP fspread_hold@pair retire-trigger precheck (think-through 17:0x UTC 11-29, before any run)
+No chat records (backlog FSCR). A retire trigger is a forward rule; its value is when it fires and how often it would have fired falsely. FSC: top-5 |spread| fell .83 -> .13 per half, so the
+ proposed 'top-5 < .10 for 3 months' may never have fired (then it is late by construction) or fire only now. Unstated: the book's income is in bursts (new spreads at listings / squeezes), so a
+ quiet quarter is normal and a level trigger alone mis-fires in lulls; an income-vs-cost trigger measures what the owner cares about (does it pay its costs) but is noisier. Change my mind: the trigger
+ whose fires are followed by worse 6-month net than random 3-month windows (placebo distribution), with <= 1 false alarm 2023-25, is the one to write; if neither separates, write the level trigger as a
+ review prompt only (a human-style review, not an automatic retire) and say it has no tested power.
+FSCP a/b (is3_fscp.py, fscp_ab.json): neither trigger fires in 43 months; top-5 floor .10-.16 in 2026; funding/cost per pair-day 1.0-3.6x in 2026 (was 10-30x 2023). Every 6-month net > 0.
+ So 'retire on a level' never triggers: the decision is an opportunity-cost one (2 %/yr on half of main@pair), which is an allocation question, not a broken-edge trigger.

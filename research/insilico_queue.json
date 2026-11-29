@@ -10178,9 +10178,9 @@
    "group": "T",
    "title": "Vol-target horizon: live books trade 4h bars and estimate covariance on 4h returns; does a daily-return covariance (the holding horizon: rebalanced daily) track the 25 % target better and change SR/DD",
    "src": "insilico RLG 11-29 (rlg_b/c: live weights .25 ex-ante on 4h cov vs .30-.39 on daily cov in late Nov; 2020-26 ratio 1.03; 4h SR 1.50 vs 1d 1.68 on bn100 blend)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T16:57",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -10206,19 +10206,25 @@
    "group": "T",
    "title": "fspread_hold@pair retire-review trigger precheck: when would FSCR's rule (eligible top-5 |spread| < entry .10 for 3 straight months) have fired, and does it separate the book's good months from bad ones",
    "src": "backlog FSCR (insilico FSC 11-29, research/is3/fsc_ab.json)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T16:57",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: monthly series 2023-26 of eligible top-5 |14-d spread| (is3_fsc), the first month the 3-month rule fires, and the book's net return in the 6 months after vs before each fire",
-     "status": "planned"
+     "status": "done",
+     "result": "level trigger (monthly eligible top-5 |14-d spread| < .10 for 3 months) never fires 2023-05..2026-11 (43 months): top-5 bottomed .10-.16 through 2026 (min .1027 Apr 2026), because the hysteresis pairs and new listings keep a few spreads near the entry. Book net per month 2026 -.3..+.6 %, 6-month sums all > 0 (placebo after-6m mean 4.2 %, p10 .7 %). The rule as proposed is late by construction: it would not fire before the income is gone",
+     "date": "2026-11-29",
+     "evidence": "fscp_ab"
     },
     {
      "id": "b",
      "what": "b: alternative trigger: trailing 90-d net income per open pair-day vs its cost per pair-day (income below costs for 3 months): fire dates and the same after/before table; placebo: random 3-month windows",
-     "status": "planned"
+     "status": "done",
+     "result": "income trigger (trailing 90-d funding per open pair-day < costs per pair-day, 3 month-ends): never fires; 1 month true (2026-02: .138 vs .146 bp). 2026 income/cost 1.0-3.6x (Nov 2.8x: .25 vs .09 bp per pair-day); 2023 was 10-30x. The book still pays its trading costs; what fell is the margin over them (and basis drag -1.9 %/yr, outside this ratio). Neither trigger separates periods: no fire to score, so no false-alarm count either",
+     "date": "2026-11-29",
+     "evidence": "fscp_ab"
     },
     {
      "id": "c",
