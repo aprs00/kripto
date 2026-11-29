@@ -2212,3 +2212,5 @@ No chat records (retro 11-29 said 'too few days'). At ~25-30 % vol a 17-day sd i
  hides. Unstated: main_bn changed composition on 11-26 (flow+xsmom+blend 1/3 -> flow+blend_nested 1/2), carries a ladder sleeve, live runs ~1.2x hot (RLG) and BN books earned funding while losing
  price in 2025-26 (BNY b): so the right null is the 2025-26 distribution at the live scale, not the full-sample one. Change my mind: P(<= -9.3 % in 17 d) >= 10 % under 2025-26 at live scale -> luck,
  note it; < 2 % under both samples -> look for a fault first (b/c attribution), not luck.
+LDD a-e (is3_ldd*.py, ldd_a..e.json): P(-9.3 %/17 d) 1-4 % under backtest; loss = AKE/EVAA/IDOL/INIT jumps; replica held 0 AKE because band .01 (HL $10) never opens BN targets < 1 %, live ($5) did.
+ Mix SR 1.81 (.01) vs 1.64 (.005), diff +.6..+2.3 %/yr every year 2021-25, +19.6 in 2026; kept-out coin-days vol 186 %. FIX committed: live band = max(min, .01 x eq) (paper.no_trade_frac). CLOSED OPEN.

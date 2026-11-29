@@ -10258,7 +10258,7 @@
    "group": "T",
    "title": "main_bn live -9.3 % in 17 trading days (11-12..11-28): luck inside the backtest's distribution, or a fault (composition change 11-26, ladder sleeve, execution)",
    "src": "journal 11-29 (retro: 'too few days to judge'); ledger_decomp main_bn (price -94, funding +4.7, fees 1.0; worst days 11-13 -36, 11-22 -41, 11-27 -22)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:01",
    "sessions": 1,
    "forms": [
@@ -10305,7 +10305,10 @@
      "evidence": "ldd_e"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "main_bn's live -9.3 %/17 d (1-4 % under the backtest) = 4 micro-cap jumps on 3 days (AKE +350 % short, EVAA/IDOL/AKE -48..-64 % longs); legs match the book (corr .98), no fill fault. But the replica could not see them: research's band .01 (HL $10) on BN data never opens .5-1 % targets, which live BN ($5 min) did; main_bn mix SR 1.81 vs 1.64 at .005 (2025-26 .99 vs .56), consistent 5/5 years 2021-25, keeps out the highest-vol coin-days. Fixed: live no-trade band = research band (paper.no_trade_frac), tracker in the same commit. Live main_bn from now should track the replica; judge at 30 d post-fix",
+   "closed": "2026-11-29"
   }
  ]
 }
