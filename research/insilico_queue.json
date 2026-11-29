@@ -9293,6 +9293,60 @@
    "verdict": "OPEN",
    "reason": "spillover is mild relief, not fear: other small coins +44-60 bp market-relative over 72 h after a batch notice (t 1.1-2.1), look-alikes no worse than the rest; below a small-basket round trip. Too small to trade; consistent with DSN (small coins outperform).",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "DSR",
+   "prio": 2.1,
+   "group": "T",
+   "title": "DSQ forward ledger plumbing: known-answer vs the research rule, and a guard that makes a blind pipeline visible (deliveryDate-while-TRADING is unverified: last perp delisting 10-28, ledger started 11-28)",
+   "src": "standing lessons 'a number legitimately small early can hide a pipeline that never grows' + 'a tracking tool needs its own known-answer check'",
+   "status": "todo",
+   "due": "2026-11-29T02:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "known answer: scripts.delist_ledger.score_event on 3 seen events (uncrowded winner, squeeze loser, crowded = not traded) fed from data/bn/klines_1h_all + funding_all reproduces is3_dsq2's entry/exit/ret/funding/cost/pnl when first_seen = the detector hour; test in tests/test_delist_ledger.py",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "guard: record() also logs every PERPETUAL USDT symbol that is SETTLING/CLOSE with a deliveryDate after the ledger start but was never recorded while TRADING as a 'missed' entry (not traded, not scored; it proves deliveryDate was not visible ahead); table() prints the missed count; test; pytest; trader run",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write the decision rule in the backlog DSQ line: if the first live delisting batch shows up as 'missed', the ledger needs another announcement source within the whitelisted endpoints (status change / onboarding fields) or the DSQ path is untestable forward; check at the retro",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "DSW",
+   "prio": 2.7,
+   "group": "T",
+   "title": "DSQ hold anatomy: where between entry and settlement the drift and the squeeze losses happen (engine design; the frozen ledger rule is not changed by this)",
+   "src": "DSQ/DSC/DSS (tail unpredictable at entry; stops hurt), DSB/DSK (book design)",
+   "status": "todo",
+   "due": "2026-11-29T02:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "seen uncrowded events (92): median and mean cumulative short P&L by hours since entry and by hours to S (S-216h..S-1h), explore and confirm separately; share of the final drift earned by S-48h / S-24h",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "the 9 < -30 % tails: hour of the squeeze start relative to S and to entry; did they happen inside the frozen window or after S-24h (i.e. does the S-24h exit already dodge them)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "written decision for the engine (backlog DSQ): keep the frozen S-24h exit for the ledger; any alternative exit (S-48h / S-6h) is a NEW preregistered rule scored only on ledger events after it is written; record the seen-sample numbers as context, not evidence",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
