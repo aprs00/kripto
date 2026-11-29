@@ -159,7 +159,7 @@ def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp
     bpd = bars_per_day(panel["close"].index)
     slip = bt.slippage_model(panel["volume"], bpd)
     fee = {"bn": 0.0005, "pair": (0.0005 + bt.TAKER_FEE) / 2}.get(venue, bt.TAKER_FEE)   # pair: the two legs' mean taker fee
-    res = bt.run(w, panel["close"], panel.get("funding"), slip, band=MIN_ORDER[venue] / eq0, fee=fee)
+    res = bt.run(w, panel["close"], panel.get("funding"), slip, band=max(MIN_ORDER[venue] / eq0, P.no_trade_frac()), fee=fee)   # LDD 11-29: live skips trades < max(min, .01 x equity)
     res.target = w   # targets incl. the last bar's rebalance (res.weights = held DURING a bar, i.e. before it)
     return res, panel
 

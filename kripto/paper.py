@@ -36,6 +36,17 @@ RISK = ROOT / "config" / "risk.json"
 LIVE_INTERVAL = "4h"
 LIVE_UNIVERSE = int(os.environ.get("KRIPTO_LIVE_UNIVERSE", "60"))  # top coins by volume kept fresh (+ anything held)
 MIN_NOTIONAL = 10.0        # HL minimum order value
+
+
+def no_trade_frac() -> float:
+    """LDD 11-29: the no-trade band every backtest is evaluated at (research.default_band(): HL $10 / start_equity = .01 of equity), applied
+    live on EVERY venue and book size: a trade smaller than max(venue minimum, this x book equity) is not sent (closing trades always are).
+    Before, Binance books skipped only trades < $5 (.005 at $1,000), so the bnall replica (band .01) never opened the smallest, most volatile
+    alt targets that live held (AKE 11-13: -1 % short, +350 % day); main_bn mix 2021-26 SR 1.81 at .01 vs 1.64 at .005 (research/is3/ldd_d.json)."""
+    try:
+        return MIN_NOTIONAL / float(json.loads(RISK.read_text())["start_equity"])
+    except Exception:
+        return 0.01
 HISTORY_DAYS = 220
 
 SCHEMA = """
@@ -379,6 +390,7 @@ def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[
     min_notional = min_notional or (lambda c: MIN_NOTIONAL)
     step = step or (lambda c: 10.0 ** -meta_sz.get(c, 4))
     eq, _ = book_equity(store, book, marks)
+    band_usd = no_trade_frac() * eq        # LDD: research's band, live (see no_trade_frac)
     if round_min and reason not in ("kill_switch", "retired"):
         target_w = round_targets_to_min(target_w, eq, {c: effective_min(min_notional(c), step(c), marks[c])
                                                        for c in target_w.index if c in marks})
@@ -405,7 +417,7 @@ def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[
                                          or (tgt_sz * cur < 0 and abs(tgt_sz) * marks[c] < min_notional(c)))
         if closing:
             d = -pos.get(c, 0.0)
-        if d == 0 or (abs(d) * marks[c] < min_notional(c) and not closing):
+        if d == 0 or (abs(d) * marks[c] < max(min_notional(c), band_usd) and not closing):
             continue
         px, mid, slip = fill(c, d)
         fee = abs(d) * px * (fee_rate(c) if callable(fee_rate) else fee_rate)

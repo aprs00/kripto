@@ -255,3 +255,23 @@ def test_pair_leg_flagged_delisted_on_hl_is_settled_and_bn_leg_untouched(tmp_pat
     done = P.settle_unmarked(s, "pair", {"OLD@hl": 2.0, "OLD@bn": 2.0}, 0.0, delisted={"OLD@hl"})
     assert done == [("shadow:f@pair", "OLD@hl", -3.0, 2.0)]
     assert s.positions("shadow:f@pair") == {"OLD@bn": 3.0}
+
+
+def test_live_no_trade_band_matches_research_band(tmp_path):
+    """LDD 11-29: live skips a trade below max(venue minimum, research band x equity), as bt.run(band=default_band()) does; closing always trades."""
+    import pandas as pd
+    from kripto import paper as P
+    from kripto.research import default_band
+    assert abs(P.no_trade_frac() - default_band()) < 1e-12
+    s = Store(tmp_path / "p.db")
+    s.ensure_book("main_bn", 1000.0)
+    s.x("insert into positions values('main_bn','EVAA',3.0)")        # $6 long, target 0 -> must close
+    marks = {"AKE": 0.0025, "SOL": 100.0, "EVAA": 2.0}
+    fills = []
+    tgt = pd.Series({"AKE": -0.007, "SOL": 0.012})                    # AKE $7 (> $5 BN minimum, < $10 band): skipped; SOL $12 traded
+    P.rebalance(None, s, "main_bn", tgt, marks, {"AKE": 0, "SOL": 2, "EVAA": 1}, "bar",
+                fill=lambda c, d: (fills.append((c, d)), (marks[c], marks[c], 0.0))[1], min_notional=lambda c: 5.0)
+    got = dict(fills)
+    band = P.no_trade_frac() * P.book_equity(s, "main_bn", marks)[0]
+    assert "AKE" not in got and abs(0.007 * 1000) < band
+    assert got["SOL"] > 0 and got["EVAA"] == -3.0

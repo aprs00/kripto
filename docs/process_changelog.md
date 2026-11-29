@@ -312,3 +312,10 @@ Backlog: superseded priority lines moved to backlog_done.md.
 - 2026-11-29 insilico: data_status pointed T5b at the old data/bn/metrics (showed 1063 d) and read monthly ctx/meta file names as the 1st (28.5 d); fixed (test). The fixed tool then showed T5b metrics really 7.5 d stale: bn_metrics_targets stopped at the bnall panel's last day and bnall is not refreshed nightly; targets now carry the last top-60 membership forward to now-2d (test). 'A connection is not data' again: a status tool that cannot see staleness is worse than none.
 - 2026-11-29 insilico: health.py WARNs when an accruing / non-backfillable source is older than its MAX_AGE_D (hl ctx/meta/positions/l2/flow, bn liq, T5b metrics, funding); monthly archives exempt. T5b gap backfilled the same hour (360 coin-days).
 - 2026-11-29 (review 12:40): watchdog re-triggered a review for an already-handled problem when another problem cleared (set comparison). should_trigger now fires only on a reason not already handed to a review (subset = known) or after 12 h. Test in tests/test_ops.py.
+
+## 2026-11-29 insilico LDD: live no-trade band = research band
+Found while explaining main_bn's live -9.3 % (research/is3/ldd_*.json): research.default_band() (HL $10/$1,000 = .01) was used for EVERY dataset, while live Binance skipped only trades < $5.
+The bnall replica therefore never opened the smallest (= most volatile, vol-scaled) alt targets that live held (AKE 11-13, +350 % day); main_bn mix SR 1.81 (band .01) vs 1.64 (.005),
+2025-26 .99 vs .56. Fix: kripto.paper.no_trade_frac() — live skips a trade below max(venue minimum, .01 x book equity) on every venue and book (closing trades always go), and
+scripts/live_vs_backtest replays with the same band in the same commit. Direction chosen = make live execute the configuration every BN result, gate and main_scale were evaluated at
+(not a new parameter). Lesson: an execution parameter that research takes from one venue must be checked against every venue's live rule.
