@@ -1,0 +1,221 @@
+[
+ {
+  "strategy": "blend",
+  "params": {
+   "target_vol": 0.25
+  },
+  "days": 19.0,
+  "ret_new": 0.0076,
+  "ret_stored": 0.0077,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "blend_nested",
+  "params": {
+   "top": 3
+  },
+  "days": 18.0,
+  "ret_new": -0.0887,
+  "ret_stored": -0.0886,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "carry",
+  "params": {
+   "lookback": 1,
+   "every_days": 7
+  },
+  "days": 2.0,
+  "ret_new": -0.0125,
+  "ret_stored": -0.0125,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "carry_trend",
+  "params": {
+   "lookback": 7,
+   "every_days": 3
+  },
+  "days": 2.0,
+  "ret_new": -0.0103,
+  "ret_stored": -0.0103,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "flow",
+  "params": {
+   "lookback": 14,
+   "sign": 1,
+   "resid": false
+  },
+  "days": 19.0,
+  "ret_new": -0.018,
+  "ret_stored": -0.018,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "flow",
+  "params": {
+   "lookback": 3,
+   "sign": 1,
+   "resid": false
+  },
+  "days": 19.0,
+  "ret_new": -0.081,
+  "ret_stored": -0.0809,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "listing_short",
+  "params": {
+   "skip_days": 1,
+   "hold_days": 30,
+   "min_dv": 1000000
+  },
+  "days": 19.0,
+  "ret_new": -0.0438,
+  "ret_stored": -0.0438,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "resrev",
+  "params": {
+   "lookback": 14,
+   "thr": 2.0
+  },
+  "days": 19.0,
+  "ret_new": 0.041,
+  "ret_stored": 0.0411,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "spike_high_short",
+  "params": {
+   "zthr": 2.0,
+   "hold_days": 10,
+   "top_n": 100
+  },
+  "days": 13.0,
+  "ret_new": 0.0745,
+  "ret_stored": 0.0747,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "tsmom",
+  "params": {
+   "lookbacks": [
+    14,
+    28,
+    56
+   ],
+   "every_days": 1,
+   "long_only": false
+  },
+  "days": 19.0,
+  "ret_new": 0.1233,
+  "ret_stored": 0.1233,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "tsmom",
+  "params": {
+   "lookbacks": [
+    14,
+    28,
+    56
+   ],
+   "every_days": 3,
+   "long_only": false
+  },
+  "days": 3.0,
+  "ret_new": 0.0048,
+  "ret_stored": 0.0048,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom",
+  "params": {
+   "lookback": 14,
+   "every_days": 1
+  },
+  "days": 19.0,
+  "ret_new": -0.1701,
+  "ret_stored": -0.17,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom",
+  "params": {
+   "lookback": 28,
+   "every_days": 1
+  },
+  "days": 19.0,
+  "ret_new": -0.0699,
+  "ret_stored": -0.0699,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom",
+  "params": {
+   "lookback": 56,
+   "every_days": 1
+  },
+  "days": 3.0,
+  "ret_new": 0.0231,
+  "ret_stored": 0.0231,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom_k",
+  "params": {
+   "lookback": 14,
+   "k": 5,
+   "every_days": 7
+  },
+  "days": 19.0,
+  "ret_new": -0.1089,
+  "ret_stored": -0.1088,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom_k",
+  "params": {
+   "lookback": 28,
+   "k": 5,
+   "every_days": 3
+  },
+  "days": 19.0,
+  "ret_new": 0.0042,
+  "ret_stored": 0.0043,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ },
+ {
+  "strategy": "xsmom_k",
+  "params": {
+   "lookback": 14,
+   "k": 3,
+   "every_days": 3
+  },
+  "days": 3.0,
+  "ret_new": -0.025,
+  "ret_stored": -0.0249,
+  "data_end_new": "2026-11-28 00:00:00+00:00",
+  "data_end_stored": "2026-11-28 00:00:00+00:00"
+ }
+]

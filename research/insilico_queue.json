@@ -11000,27 +11000,39 @@
    "group": "T",
    "title": "Forward-ledger discontinuity from the 11-29 fee fix: Binance entries in research/forward.json were scored at 4.5 bp; the next retro scores them at 5 bp. Size the step so it is not read as decay",
    "src": "insilico EXP 11-29 + base_dataset fix; scripts.forward_score (retro weekly)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:49",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: forward_score on the Binance datasets now (new fee) vs the stored research/forward.json rows: per entry the change in forward SR / mean",
-     "status": "planned"
+     "status": "done",
+     "result": "forward_score main('bnall_1d') in memory (forward.json untouched: the CLI would overwrite it with one dataset's rows): 17 rows, same data end 11-28, forward cumulative return new (5 bp) minus stored (4.5 bp): mean -.006 %, min -.02 %, max 0 over 2-19 days",
+     "date": "2026-11-29",
+     "evidence": "fwdf_a"
     },
     {
      "id": "b",
      "what": "b: write the per-entry step into forward.json's notes or the journal so the 12-06 retro subtracts it",
-     "status": "planned"
+     "status": "done",
+     "result": "step recorded here and in the journal: < .02 % per entry so far (~-.4 %/yr at main_bn turnover); the 12-06 retro needs no adjustment beyond noting it",
+     "date": "2026-11-29",
+     "evidence": "fwdf_a"
     },
     {
      "id": "c",
      "what": "c: if any entry's step > .05 SR, flag it in backlog for the retro",
-     "status": "planned"
+     "status": "done",
+     "result": "no entry's step > .05 SR-equivalent (all |diff| <= 2 bp): nothing flagged. Side finding: scripts.forward_score <dataset> overwrites research/forward.json with only that dataset's rows (the usage line invites it); retro runs it without an argument, so no harm so far -> backlog FWDS",
+     "date": "2026-11-29",
+     "evidence": "fwdf_a"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "the 11-29 fee fix moves Binance forward-ledger returns by <= 2 bp per entry (mean -.6 bp over ~19 days): no discontinuity to correct. forward_score's one-dataset mode overwrites the full ledger (backlog FWDS)",
+   "closed": "2026-11-29"
   }
  ]
 }

@@ -2252,3 +2252,4 @@ Frozen rule (prereg T5e_upspike_z8_b2_h60, 11-24) applied unchanged to HL's flow
 FT5E a/b/c (is3_ft5e.py, ft5e_a/c.json): frozen T5e forward ledger on HL minute bars: selftest + causal ok; null +67 bp (convexity on thin coins, not zero); first n 170 (13 d): +52 mean, median +1, ex-top-3 -48. No evidence yet; retro weekly, judge at n >= 500 vs null. CLOSED OPEN.
 CVX a/b/c (is3_cvx.py, cvx_a.json): sign-flip nulls rule-specific (FT5E +67, E1H -78, T1 -34 bp); T1 judge vs 0 conservative; retro lines quote the null. CLOSED OPEN.
 NRP a/b/c (nrp_ab.json): H4 keeps both configs at 11-03; bnall gap .13 (carry 2nd), HL tsmom vs xsmom_k gap .10 and shrinking. CLOSED OPEN.
+FWDF a/b/c (fwdf_a.json): fee step on BN forward ledger <= 2 bp; forward_score one-dataset mode clobbers forward.json (backlog FWDS). CLOSED OPEN.
