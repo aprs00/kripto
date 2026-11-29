@@ -26,6 +26,7 @@ FAR = 4_000_000_000_000          # Binance uses 4133404800000 (2100-12-25) for '
 H = 3_600_000
 FEE = 5e-4
 BUCKET = (-10.0, 5.0)            # bp/day, trailing-3-d mean funding at entry
+START_MS = 1_795_909_200_000     # 2026-11-28 23:40 UTC, the ledger's first record() (DSR b: a settlement after this that was never seen TRADING = missed)
 
 
 def cost(dv: float) -> float:
@@ -44,13 +45,22 @@ def record(info_path: Path = INFO, path: Path = LEDGER) -> list[str]:
     info = json.loads(info_path.read_text())
     seen_ms = int(os.path.getmtime(info_path) * 1000)
     led, new = load(path), []
+    missed = led.setdefault("missed", {})
+    n_missed = len(missed)
     for x in info.get("symbols", []):
-        if x.get("contractType") != "PERPETUAL" or x.get("quoteAsset") != "USDT" or x.get("status") != "TRADING":
+        if x.get("contractType") != "PERPETUAL" or x.get("quoteAsset") != "USDT":
             continue
         dd = int(x.get("deliveryDate") or FAR)
         if dd >= FAR:
             continue
         key = f"{x['symbol']}:{dd}"
+        if x.get("status") != "TRADING":
+            # DSR b (insilico 11-29): a perp that settles after the ledger started but was never recorded while TRADING proves the
+            # deliveryDate was not visible ahead (or the cache missed it): the ledger is blind to that event; logged, never traded
+            if dd > led.get("start_ms", START_MS) and key not in led["events"] and key not in missed:
+                missed[key] = {"symbol": x["symbol"], "S": str(pd.Timestamp(dd, unit="ms", tz="UTC")), "status": x.get("status"),
+                               "noticed": str(pd.Timestamp(seen_ms, unit="ms", tz="UTC"))}
+            continue
         if key not in led["events"]:
             ob = int(x.get("onboardDate") or 0)
             led["events"][key] = {"symbol": x["symbol"], "S_ms": dd, "S": str(pd.Timestamp(dd, unit="ms", tz="UTC")),
@@ -58,7 +68,7 @@ def record(info_path: Path = INFO, path: Path = LEDGER) -> list[str]:
                                   # DSY 11-28: report young (listed < 200 d before S) vs seasoned separately at the 20-event look
                                   "onboard_ms": ob, "young": bool(ob and dd - ob < 200 * 24 * H)}
             new.append(x["symbol"])
-    if new:
+    if new or len(missed) != n_missed:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(led, indent=1) + "\n")
     return new
@@ -108,6 +118,9 @@ def table(path: Path = LEDGER) -> str:
     sc = [e for e in ev if e.get("status") == "scored"]
     tr = [e["pnl"] for e in sc if e["traded"]]
     head = f"delist ledger: {len(ev)} scheduled, {len(sc)} scored, {len(tr)} traded"
+    miss = load(path).get("missed", {})
+    if miss:   # DSR b: settlements the ledger never saw while TRADING (deliveryDate not visible ahead): the pipeline is blind to them
+        head += f"; MISSED {len(miss)} (never seen TRADING with a deliveryDate: {', '.join(sorted(m['symbol'] for m in miss.values())[:5])})"
     if tr:
         head += f"; traded mean {np.mean(tr) * 100:+.1f} %, median {np.median(tr) * 100:+.1f} %, hit {np.mean(np.array(tr) > 0):.2f}"
         for lab, yg in (("young", True), ("seasoned", False)):

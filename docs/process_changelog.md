@@ -287,3 +287,9 @@ bn_settlement() (exchangeInfo status) with a test, and a standing lesson in CLAU
 ## 2026-11-29 00:4x review: orphan pair legs
 venue_pair.whole_pair_trades froze a one-legged pair (small:main@pair GRAM@bn) when the held leg's resize was below minimum while the hedge could open. Orphans now get
 their hedge or are closed (test added). Lesson already standing ("verify the plumbing"): yesterday's fix was checked only on a both-legs-held case; the twin check caught the gap one step later.
+
+## 2026-11-29 04:35 review: epoch constant one year off
+An unfinished InSilico change (DSR b) hard-coded START_MS as 2025-11-28 instead of 2026-11-28. The hourly trader step ran it, so 75 old settlements were
+flagged as "missed". Fixed, with a test that decodes the constant to its stated date. Rule: any hand-typed epoch-ms constant gets a test that asserts the
+human-readable date in its comment (the "verify the plumbing" lesson). Work-in-progress in scripts/ that the trader imports runs live even before it is
+committed: a review checks `git status` first.

@@ -50,3 +50,16 @@ def test_score_event_reproduces_research_rule_on_real_events():
         assert np.isclose(r["cost"], x["cost"], atol=2e-5), (ev["symbol"], r["cost"], x["cost"])
         assert np.isclose(r["pnl"], x["pnl"], atol=5e-5), (ev["symbol"], r["pnl"], x["pnl"])
         assert r["traded"] == (x["bucket"] == "-10..5"), ev["symbol"]
+
+
+def test_start_ms_is_the_ledger_start_and_missed_only_counts_later_settlements(tmp_path):
+    """Review 11-29: START_MS was written one year early (2025-11-28), so 75 settlements from Feb-Aug 2026 were logged as 'missed'."""
+    import pandas as pd
+    assert pd.Timestamp(D.START_MS, unit="ms", tz="UTC") == pd.Timestamp("2026-11-28 23:40", tz="UTC")
+    info = {"symbols": [
+        {"symbol": "OLDUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "SETTLING", "deliveryDate": D.START_MS - 90 * 24 * H},
+        {"symbol": "NEWUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "SETTLING", "deliveryDate": D.START_MS + 5 * 24 * H}]}
+    ip, lp = tmp_path / "info.json", tmp_path / "led.json"
+    ip.write_text(json.dumps(info))
+    assert D.record(ip, lp) == []
+    assert list(json.loads(lp.read_text())["missed"]) == [f"NEWUSDT:{D.START_MS + 5 * 24 * H}"]
