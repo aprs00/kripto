@@ -9913,9 +9913,9 @@
    "group": "T",
    "title": "Binance books 2025-26 weakness: one common cause or nine noises? (attribution, then the honest expectation for main_bn)",
    "src": "retro 11-29 Direction (journal): fold OOS SR ~.5 in 2025-26 vs ~1.2 in 2023-24 across the 9 BN factor books; each alone within noise (FLX, CTD, FLD); T8R regime filters DEAD (so attribution only, no filter)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T11:48",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -9925,7 +9925,10 @@
     {
      "id": "b",
      "what": "b: decompose the main_bn mix's 2025-26 shortfall into price / funding / costs / turnover per half-year, and against market state (cross-sectional dispersion, BTC 30-d vol, market funding level) per quarter: descriptive, no thresholds chosen",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn directional mix (.5 blend(carry_trend,carry,xsmom) + .5 flow(3,cap .05)), bnall 1d full sample, frozen, seen: SR by half 2023H1..2026H2 .79/4.18/1.19/2.77/.77/.45/2.68/-.59. Since 2025H2 the PRICE side is negative (mix -7.1/+10.5/-10.4 %; blend leg -16.2/+0.7/-21.9 %) and funding carries it (+13/+22/+7 %; blend leg +15/+31/+12): the blend is now a funding harvest paying it back in price. Gross fell .8-.9 -> .35-.39 (vol target vs rising vol), turnover and cost fell with it. State: dispersion ROSE (450 -> 650-940 bp/day), market funding deeply negative (-12..-69 %/yr), BTC vol 30-50; quarterly Spearman of net with dispersion .08, BTC vol .14, funding .30, n 28: no state variable explains it. Common cause candidate = crowded-short coins (paid funding, falling price), not low dispersion",
+     "date": "2026-11-29",
+     "evidence": "bny_b"
     },
     {
      "id": "c",

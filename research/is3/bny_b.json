@@ -1,0 +1,1528 @@
+{
+ "blend_cct": {
+  "half": {
+   "2020H1": {
+    "net%": -10.6,
+    "price%": -8.96,
+    "funding%": 6.4,
+    "cost%": 8.06,
+    "turnover": 80.24,
+    "gross": 1.72,
+    "sr": -0.68
+   },
+   "2020H2": {
+    "net%": 67.65,
+    "price%": 58.59,
+    "funding%": 14.38,
+    "cost%": 5.31,
+    "turnover": 65.89,
+    "gross": 1.42,
+    "sr": 4.09
+   },
+   "2021H1": {
+    "net%": 71.7,
+    "price%": 70.0,
+    "funding%": 3.42,
+    "cost%": 1.73,
+    "turnover": 27.66,
+    "gross": 0.72,
+    "sr": 4.67
+   },
+   "2021H2": {
+    "net%": 47.53,
+    "price%": 45.77,
+    "funding%": 4.6,
+    "cost%": 2.84,
+    "turnover": 46.89,
+    "gross": 0.92,
+    "sr": 3.74
+   },
+   "2022H1": {
+    "net%": 9.68,
+    "price%": 8.25,
+    "funding%": 4.98,
+    "cost%": 3.55,
+    "turnover": 58.33,
+    "gross": 1.21,
+    "sr": 0.69
+   },
+   "2022H2": {
+    "net%": -12.65,
+    "price%": -14.78,
+    "funding%": 5.7,
+    "cost%": 3.57,
+    "turnover": 57.04,
+    "gross": 1.09,
+    "sr": -1.19
+   },
+   "2023H1": {
+    "net%": 11.81,
+    "price%": 7.6,
+    "funding%": 8.29,
+    "cost%": 4.08,
+    "turnover": 66.66,
+    "gross": 1.34,
+    "sr": 0.98
+   },
+   "2023H2": {
+    "net%": 36.43,
+    "price%": 14.31,
+    "funding%": 25.09,
+    "cost%": 2.97,
+    "turnover": 47.06,
+    "gross": 1.06,
+    "sr": 2.95
+   },
+   "2024H1": {
+    "net%": 5.01,
+    "price%": 5.63,
+    "funding%": 2.59,
+    "cost%": 3.21,
+    "turnover": 52.35,
+    "gross": 0.95,
+    "sr": 0.46
+   },
+   "2024H2": {
+    "net%": 34.03,
+    "price%": 32.16,
+    "funding%": 5.39,
+    "cost%": 3.52,
+    "turnover": 57.3,
+    "gross": 1.08,
+    "sr": 2.81
+   },
+   "2025H1": {
+    "net%": 13.81,
+    "price%": 2.97,
+    "funding%": 13.06,
+    "cost%": 2.22,
+    "turnover": 35.96,
+    "gross": 0.86,
+    "sr": 0.98
+   },
+   "2025H2": {
+    "net%": -3.46,
+    "price%": -16.17,
+    "funding%": 15.09,
+    "cost%": 2.38,
+    "turnover": 38.81,
+    "gross": 0.68,
+    "sr": -0.35
+   },
+   "2026H1": {
+    "net%": 30.17,
+    "price%": 0.71,
+    "funding%": 30.96,
+    "cost%": 1.5,
+    "turnover": 22.94,
+    "gross": 0.51,
+    "sr": 2.4
+   },
+   "2026H2": {
+    "net%": -11.13,
+    "price%": -21.94,
+    "funding%": 11.99,
+    "cost%": 1.17,
+    "turnover": 18.01,
+    "gross": 0.48,
+    "sr": -1.06
+   }
+  },
+  "quarter": {
+   "2020Q1": {
+    "net%": -21.5,
+    "price%": -20.99,
+    "funding%": 2.05,
+    "cost%": 2.57,
+    "turnover": 30.29,
+    "sr": -2.77,
+    "gross": 1.46
+   },
+   "2020Q2": {
+    "net%": 10.9,
+    "price%": 12.03,
+    "funding%": 4.35,
+    "cost%": 5.49,
+    "turnover": 49.95,
+    "sr": 1.49,
+    "gross": 1.97
+   },
+   "2020Q3": {
+    "net%": 29.12,
+    "price%": 23.37,
+    "funding%": 8.57,
+    "cost%": 2.81,
+    "turnover": 33.11,
+    "sr": 3.38,
+    "gross": 1.61
+   },
+   "2020Q4": {
+    "net%": 38.53,
+    "price%": 35.22,
+    "funding%": 5.81,
+    "cost%": 2.5,
+    "turnover": 32.78,
+    "sr": 4.85,
+    "gross": 1.23
+   },
+   "2021Q1": {
+    "net%": 36.6,
+    "price%": 35.12,
+    "funding%": 2.25,
+    "cost%": 0.78,
+    "turnover": 12.1,
+    "sr": 4.07,
+    "gross": 0.64
+   },
+   "2021Q2": {
+    "net%": 35.1,
+    "price%": 34.88,
+    "funding%": 1.17,
+    "cost%": 0.95,
+    "turnover": 15.56,
+    "sr": 5.77,
+    "gross": 0.8
+   },
+   "2021Q3": {
+    "net%": 30.03,
+    "price%": 30.24,
+    "funding%": 1.26,
+    "cost%": 1.47,
+    "turnover": 24.15,
+    "sr": 4.24,
+    "gross": 0.97
+   },
+   "2021Q4": {
+    "net%": 17.5,
+    "price%": 15.53,
+    "funding%": 3.34,
+    "cost%": 1.37,
+    "turnover": 22.74,
+    "sr": 3.17,
+    "gross": 0.88
+   },
+   "2022Q1": {
+    "net%": 20.12,
+    "price%": 19.66,
+    "funding%": 2.28,
+    "cost%": 1.82,
+    "turnover": 29.75,
+    "sr": 2.89,
+    "gross": 1.28
+   },
+   "2022Q2": {
+    "net%": -10.44,
+    "price%": -11.41,
+    "funding%": 2.7,
+    "cost%": 1.73,
+    "turnover": 28.58,
+    "sr": -1.51,
+    "gross": 1.15
+   },
+   "2022Q3": {
+    "net%": -17.22,
+    "price%": -17.43,
+    "funding%": 2.1,
+    "cost%": 1.89,
+    "turnover": 30.54,
+    "sr": -4.11,
+    "gross": 1.06
+   },
+   "2022Q4": {
+    "net%": 4.57,
+    "price%": 2.65,
+    "funding%": 3.6,
+    "cost%": 1.68,
+    "turnover": 26.5,
+    "sr": 0.73,
+    "gross": 1.12
+   },
+   "2023Q1": {
+    "net%": 2.28,
+    "price%": 1.25,
+    "funding%": 3.33,
+    "cost%": 2.3,
+    "turnover": 37.88,
+    "sr": 0.37,
+    "gross": 1.45
+   },
+   "2023Q2": {
+    "net%": 9.53,
+    "price%": 6.35,
+    "funding%": 4.96,
+    "cost%": 1.78,
+    "turnover": 28.78,
+    "sr": 1.59,
+    "gross": 1.22
+   },
+   "2023Q3": {
+    "net%": 21.41,
+    "price%": 3.14,
+    "funding%": 19.68,
+    "cost%": 1.41,
+    "turnover": 22.23,
+    "sr": 3.5,
+    "gross": 1.01
+   },
+   "2023Q4": {
+    "net%": 15.02,
+    "price%": 11.17,
+    "funding%": 5.41,
+    "cost%": 1.56,
+    "turnover": 24.83,
+    "sr": 2.4,
+    "gross": 1.11
+   },
+   "2024Q1": {
+    "net%": 4.13,
+    "price%": 4.26,
+    "funding%": 1.17,
+    "cost%": 1.3,
+    "turnover": 21.27,
+    "sr": 0.81,
+    "gross": 0.88
+   },
+   "2024Q2": {
+    "net%": 0.88,
+    "price%": 1.37,
+    "funding%": 1.42,
+    "cost%": 1.91,
+    "turnover": 31.08,
+    "sr": 0.15,
+    "gross": 1.02
+   },
+   "2024Q3": {
+    "net%": 15.03,
+    "price%": 15.12,
+    "funding%": 2.25,
+    "cost%": 2.34,
+    "turnover": 37.82,
+    "sr": 2.45,
+    "gross": 1.34
+   },
+   "2024Q4": {
+    "net%": 19.0,
+    "price%": 17.04,
+    "funding%": 3.14,
+    "cost%": 1.18,
+    "turnover": 19.48,
+    "sr": 3.17,
+    "gross": 0.82
+   },
+   "2025Q1": {
+    "net%": 2.09,
+    "price%": 0.14,
+    "funding%": 2.94,
+    "cost%": 0.99,
+    "turnover": 16.21,
+    "sr": 0.34,
+    "gross": 0.85
+   },
+   "2025Q2": {
+    "net%": 11.72,
+    "price%": 2.83,
+    "funding%": 10.12,
+    "cost%": 1.23,
+    "turnover": 19.75,
+    "sr": 1.47,
+    "gross": 0.86
+   },
+   "2025Q3": {
+    "net%": -0.54,
+    "price%": -6.9,
+    "funding%": 7.77,
+    "cost%": 1.41,
+    "turnover": 23.0,
+    "sr": -0.11,
+    "gross": 0.76
+   },
+   "2025Q4": {
+    "net%": -2.92,
+    "price%": -9.27,
+    "funding%": 7.32,
+    "cost%": 0.97,
+    "turnover": 15.81,
+    "sr": -0.59,
+    "gross": 0.61
+   },
+   "2026Q1": {
+    "net%": 11.92,
+    "price%": -6.41,
+    "funding%": 19.11,
+    "cost%": 0.78,
+    "turnover": 12.13,
+    "sr": 1.72,
+    "gross": 0.56
+   },
+   "2026Q2": {
+    "net%": 18.25,
+    "price%": 7.12,
+    "funding%": 11.85,
+    "cost%": 0.72,
+    "turnover": 10.81,
+    "sr": 3.28,
+    "gross": 0.46
+   },
+   "2026Q3": {
+    "net%": 10.0,
+    "price%": 0.74,
+    "funding%": 9.95,
+    "cost%": 0.68,
+    "turnover": 10.38,
+    "sr": 2.02,
+    "gross": 0.44
+   },
+   "2026Q4": {
+    "net%": -21.13,
+    "price%": -22.68,
+    "funding%": 2.04,
+    "cost%": 0.49,
+    "turnover": 7.63,
+    "sr": -4.1,
+    "gross": 0.52
+   }
+  }
+ },
+ "flow": {
+  "half": {
+   "2020H1": {
+    "net%": 1.73,
+    "price%": 9.81,
+    "funding%": -0.28,
+    "cost%": 7.81,
+    "turnover": 71.57,
+    "gross": 0.92,
+    "sr": 0.27
+   },
+   "2020H2": {
+    "net%": 64.91,
+    "price%": 65.95,
+    "funding%": 5.72,
+    "cost%": 6.75,
+    "turnover": 82.51,
+    "gross": 1.09,
+    "sr": 5.28
+   },
+   "2021H1": {
+    "net%": 20.46,
+    "price%": 19.9,
+    "funding%": 3.79,
+    "cost%": 3.22,
+    "turnover": 51.57,
+    "gross": 0.68,
+    "sr": 1.62
+   },
+   "2021H2": {
+    "net%": 43.68,
+    "price%": 46.03,
+    "funding%": 1.06,
+    "cost%": 3.41,
+    "turnover": 55.94,
+    "gross": 0.78,
+    "sr": 3.94
+   },
+   "2022H1": {
+    "net%": 2.91,
+    "price%": 5.27,
+    "funding%": 2.1,
+    "cost%": 4.47,
+    "turnover": 73.55,
+    "gross": 0.93,
+    "sr": 0.24
+   },
+   "2022H2": {
+    "net%": 0.26,
+    "price%": 0.9,
+    "funding%": 4.38,
+    "cost%": 5.01,
+    "turnover": 80.57,
+    "gross": 0.92,
+    "sr": 0.02
+   },
+   "2023H1": {
+    "net%": -0.11,
+    "price%": 2.98,
+    "funding%": 3.3,
+    "cost%": 6.39,
+    "turnover": 104.18,
+    "gross": 1.15,
+    "sr": -0.01
+   },
+   "2023H2": {
+    "net%": 39.11,
+    "price%": 28.48,
+    "funding%": 16.42,
+    "cost%": 5.8,
+    "turnover": 92.47,
+    "gross": 1.02,
+    "sr": 3.81
+   },
+   "2024H1": {
+    "net%": 16.75,
+    "price%": 20.6,
+    "funding%": 1.52,
+    "cost%": 5.37,
+    "turnover": 88.08,
+    "gross": 0.93,
+    "sr": 1.72
+   },
+   "2024H2": {
+    "net%": 3.9,
+    "price%": 8.74,
+    "funding%": 1.22,
+    "cost%": 6.06,
+    "turnover": 98.9,
+    "gross": 1.02,
+    "sr": 0.36
+   },
+   "2025H1": {
+    "net%": 6.3,
+    "price%": 4.28,
+    "funding%": 8.0,
+    "cost%": 5.97,
+    "turnover": 96.81,
+    "gross": 0.84,
+    "sr": 0.39
+   },
+   "2025H2": {
+    "net%": 13.36,
+    "price%": 6.57,
+    "funding%": 10.56,
+    "cost%": 3.77,
+    "turnover": 61.15,
+    "gross": 0.58,
+    "sr": 1.17
+   },
+   "2026H1": {
+    "net%": 19.82,
+    "price%": 11.18,
+    "funding%": 11.6,
+    "cost%": 2.97,
+    "turnover": 45.91,
+    "gross": 0.51,
+    "sr": 1.48
+   },
+   "2026H2": {
+    "net%": -18.43,
+    "price%": -17.93,
+    "funding%": 1.45,
+    "cost%": 1.94,
+    "turnover": 29.84,
+    "gross": 0.44,
+    "sr": -2.59
+   }
+  },
+  "quarter": {
+   "2020Q1": {
+    "net%": -0.73,
+    "price%": 1.85,
+    "funding%": -0.55,
+    "cost%": 2.03,
+    "turnover": 22.24,
+    "sr": -0.22,
+    "gross": 0.74
+   },
+   "2020Q2": {
+    "net%": 2.46,
+    "price%": 7.96,
+    "funding%": 0.27,
+    "cost%": 5.78,
+    "turnover": 49.33,
+    "sr": 0.83,
+    "gross": 1.1
+   },
+   "2020Q3": {
+    "net%": 17.52,
+    "price%": 17.74,
+    "funding%": 3.58,
+    "cost%": 3.8,
+    "turnover": 44.38,
+    "sr": 3.04,
+    "gross": 1.12
+   },
+   "2020Q4": {
+    "net%": 47.39,
+    "price%": 48.21,
+    "funding%": 2.14,
+    "cost%": 2.95,
+    "turnover": 38.13,
+    "sr": 7.34,
+    "gross": 1.06
+   },
+   "2021Q1": {
+    "net%": -2.2,
+    "price%": -3.37,
+    "funding%": 2.64,
+    "cost%": 1.46,
+    "turnover": 22.65,
+    "sr": -0.3,
+    "gross": 0.62
+   },
+   "2021Q2": {
+    "net%": 22.66,
+    "price%": 23.27,
+    "funding%": 1.15,
+    "cost%": 1.76,
+    "turnover": 28.92,
+    "sr": 4.62,
+    "gross": 0.74
+   },
+   "2021Q3": {
+    "net%": 22.23,
+    "price%": 23.9,
+    "funding%": 0.35,
+    "cost%": 2.02,
+    "turnover": 33.0,
+    "sr": 3.62,
+    "gross": 0.93
+   },
+   "2021Q4": {
+    "net%": 21.45,
+    "price%": 22.13,
+    "funding%": 0.71,
+    "cost%": 1.39,
+    "turnover": 22.94,
+    "sr": 4.37,
+    "gross": 0.62
+   },
+   "2022Q1": {
+    "net%": 12.57,
+    "price%": 14.52,
+    "funding%": 0.35,
+    "cost%": 2.31,
+    "turnover": 37.9,
+    "sr": 2.28,
+    "gross": 1.02
+   },
+   "2022Q2": {
+    "net%": -9.66,
+    "price%": -9.25,
+    "funding%": 1.75,
+    "cost%": 2.16,
+    "turnover": 35.65,
+    "sr": -1.46,
+    "gross": 0.84
+   },
+   "2022Q3": {
+    "net%": -9.19,
+    "price%": -6.73,
+    "funding%": -0.4,
+    "cost%": 2.06,
+    "turnover": 33.39,
+    "sr": -2.19,
+    "gross": 0.8
+   },
+   "2022Q4": {
+    "net%": 9.45,
+    "price%": 7.63,
+    "funding%": 4.78,
+    "cost%": 2.95,
+    "turnover": 47.18,
+    "sr": 1.45,
+    "gross": 1.05
+   },
+   "2023Q1": {
+    "net%": -5.21,
+    "price%": -2.57,
+    "funding%": 0.55,
+    "cost%": 3.19,
+    "turnover": 52.33,
+    "sr": -1.15,
+    "gross": 1.17
+   },
+   "2023Q2": {
+    "net%": 5.1,
+    "price%": 5.55,
+    "funding%": 2.75,
+    "cost%": 3.2,
+    "turnover": 51.85,
+    "sr": 1.11,
+    "gross": 1.13
+   },
+   "2023Q3": {
+    "net%": 24.1,
+    "price%": 14.43,
+    "funding%": 12.84,
+    "cost%": 3.18,
+    "turnover": 50.35,
+    "sr": 5.0,
+    "gross": 1.1
+   },
+   "2023Q4": {
+    "net%": 15.01,
+    "price%": 14.05,
+    "funding%": 3.58,
+    "cost%": 2.62,
+    "turnover": 42.12,
+    "sr": 2.76,
+    "gross": 0.94
+   },
+   "2024Q1": {
+    "net%": 7.25,
+    "price%": 8.59,
+    "funding%": 1.13,
+    "cost%": 2.47,
+    "turnover": 40.66,
+    "sr": 1.37,
+    "gross": 0.89
+   },
+   "2024Q2": {
+    "net%": 9.5,
+    "price%": 12.01,
+    "funding%": 0.39,
+    "cost%": 2.9,
+    "turnover": 47.42,
+    "sr": 2.15,
+    "gross": 0.97
+   },
+   "2024Q3": {
+    "net%": -4.36,
+    "price%": -1.56,
+    "funding%": 0.66,
+    "cost%": 3.46,
+    "turnover": 56.11,
+    "sr": -0.86,
+    "gross": 1.13
+   },
+   "2024Q4": {
+    "net%": 8.26,
+    "price%": 10.3,
+    "funding%": 0.56,
+    "cost%": 2.6,
+    "turnover": 42.79,
+    "sr": 1.41,
+    "gross": 0.92
+   },
+   "2025Q1": {
+    "net%": -12.78,
+    "price%": -11.79,
+    "funding%": 1.84,
+    "cost%": 2.82,
+    "turnover": 46.19,
+    "sr": -2.36,
+    "gross": 0.8
+   },
+   "2025Q2": {
+    "net%": 19.08,
+    "price%": 16.07,
+    "funding%": 6.16,
+    "cost%": 3.15,
+    "turnover": 50.62,
+    "sr": 1.91,
+    "gross": 0.87
+   },
+   "2025Q3": {
+    "net%": 12.52,
+    "price%": 9.99,
+    "funding%": 4.87,
+    "cost%": 2.34,
+    "turnover": 38.08,
+    "sr": 2.44,
+    "gross": 0.69
+   },
+   "2025Q4": {
+    "net%": 0.84,
+    "price%": -3.42,
+    "funding%": 5.69,
+    "cost%": 1.43,
+    "turnover": 23.07,
+    "sr": 0.13,
+    "gross": 0.47
+   },
+   "2026Q1": {
+    "net%": 20.02,
+    "price%": 14.56,
+    "funding%": 7.1,
+    "cost%": 1.65,
+    "turnover": 25.82,
+    "sr": 3.06,
+    "gross": 0.55
+   },
+   "2026Q2": {
+    "net%": -0.2,
+    "price%": -3.38,
+    "funding%": 4.5,
+    "cost%": 1.32,
+    "turnover": 20.09,
+    "sr": -0.03,
+    "gross": 0.47
+   },
+   "2026Q3": {
+    "net%": -9.92,
+    "price%": -9.37,
+    "funding%": 0.59,
+    "cost%": 1.13,
+    "turnover": 17.16,
+    "sr": -2.4,
+    "gross": 0.42
+   },
+   "2026Q4": {
+    "net%": -8.51,
+    "price%": -8.56,
+    "funding%": 0.86,
+    "cost%": 0.81,
+    "turnover": 12.68,
+    "sr": -2.85,
+    "gross": 0.46
+   }
+  }
+ },
+ "MIX": {
+  "half": {
+   "2020H1": {
+    "net%": -1.96,
+    "price%": 1.25,
+    "funding%": 3.04,
+    "cost%": 6.24,
+    "turnover": 59.97,
+    "gross": 0.99,
+    "sr": -0.23
+   },
+   "2020H2": {
+    "net%": 67.8,
+    "price%": 62.33,
+    "funding%": 10.05,
+    "cost%": 4.58,
+    "turnover": 55.95,
+    "gross": 1.0,
+    "sr": 5.9
+   },
+   "2021H1": {
+    "net%": 46.42,
+    "price%": 44.68,
+    "funding%": 3.45,
+    "cost%": 1.72,
+    "turnover": 27.45,
+    "gross": 0.55,
+    "sr": 4.4
+   },
+   "2021H2": {
+    "net%": 47.03,
+    "price%": 46.52,
+    "funding%": 2.79,
+    "cost%": 2.27,
+    "turnover": 37.37,
+    "gross": 0.68,
+    "sr": 4.55
+   },
+   "2022H1": {
+    "net%": 4.7,
+    "price%": 4.07,
+    "funding%": 3.53,
+    "cost%": 2.91,
+    "turnover": 47.82,
+    "gross": 0.85,
+    "sr": 0.4
+   },
+   "2022H2": {
+    "net%": -4.09,
+    "price%": -5.82,
+    "funding%": 4.94,
+    "cost%": 3.2,
+    "turnover": 51.35,
+    "gross": 0.78,
+    "sr": -0.43
+   },
+   "2023H1": {
+    "net%": 6.69,
+    "price%": 4.79,
+    "funding%": 5.82,
+    "cost%": 3.91,
+    "turnover": 63.71,
+    "gross": 0.94,
+    "sr": 0.79
+   },
+   "2023H2": {
+    "net%": 40.95,
+    "price%": 23.64,
+    "funding%": 20.53,
+    "cost%": 3.22,
+    "turnover": 51.14,
+    "gross": 0.83,
+    "sr": 4.18
+   },
+   "2024H1": {
+    "net%": 10.02,
+    "price%": 11.18,
+    "funding%": 1.96,
+    "cost%": 3.13,
+    "turnover": 51.11,
+    "gross": 0.72,
+    "sr": 1.19
+   },
+   "2024H2": {
+    "net%": 25.34,
+    "price%": 25.44,
+    "funding%": 3.31,
+    "cost%": 3.39,
+    "turnover": 55.27,
+    "gross": 0.8,
+    "sr": 2.77
+   },
+   "2025H1": {
+    "net%": 11.12,
+    "price%": 3.37,
+    "funding%": 10.81,
+    "cost%": 3.06,
+    "turnover": 49.54,
+    "gross": 0.64,
+    "sr": 0.77
+   },
+   "2025H2": {
+    "net%": 3.82,
+    "price%": -7.06,
+    "funding%": 13.01,
+    "cost%": 2.14,
+    "turnover": 34.76,
+    "gross": 0.48,
+    "sr": 0.45
+   },
+   "2026H1": {
+    "net%": 30.81,
+    "price%": 10.53,
+    "funding%": 21.78,
+    "cost%": 1.51,
+    "turnover": 23.35,
+    "gross": 0.39,
+    "sr": 2.68
+   },
+   "2026H2": {
+    "net%": -4.33,
+    "price%": -10.35,
+    "funding%": 7.01,
+    "cost%": 0.98,
+    "turnover": 15.06,
+    "gross": 0.35,
+    "sr": -0.59
+   }
+  },
+  "quarter": {
+   "2020Q1": {
+    "net%": -10.21,
+    "price%": -9.13,
+    "funding%": 0.73,
+    "cost%": 1.81,
+    "turnover": 21.23,
+    "sr": -2.37,
+    "gross": 0.85
+   },
+   "2020Q2": {
+    "net%": 8.25,
+    "price%": 10.38,
+    "funding%": 2.31,
+    "cost%": 4.43,
+    "turnover": 38.74,
+    "sr": 2.06,
+    "gross": 1.13
+   },
+   "2020Q3": {
+    "net%": 23.68,
+    "price%": 20.16,
+    "funding%": 6.02,
+    "cost%": 2.5,
+    "turnover": 29.14,
+    "sr": 3.89,
+    "gross": 1.07
+   },
+   "2020Q4": {
+    "net%": 44.12,
+    "price%": 42.17,
+    "funding%": 4.03,
+    "cost%": 2.08,
+    "turnover": 26.81,
+    "sr": 8.25,
+    "gross": 0.92
+   },
+   "2021Q1": {
+    "net%": 15.86,
+    "price%": 14.23,
+    "funding%": 2.39,
+    "cost%": 0.77,
+    "turnover": 11.85,
+    "sr": 2.98,
+    "gross": 0.5
+   },
+   "2021Q2": {
+    "net%": 30.56,
+    "price%": 30.45,
+    "funding%": 1.06,
+    "cost%": 0.95,
+    "turnover": 15.6,
+    "sr": 5.84,
+    "gross": 0.61
+   },
+   "2021Q3": {
+    "net%": 25.02,
+    "price%": 25.47,
+    "funding%": 0.81,
+    "cost%": 1.26,
+    "turnover": 20.73,
+    "sr": 4.27,
+    "gross": 0.73
+   },
+   "2021Q4": {
+    "net%": 22.01,
+    "price%": 21.05,
+    "funding%": 1.98,
+    "cost%": 1.01,
+    "turnover": 16.64,
+    "sr": 5.01,
+    "gross": 0.62
+   },
+   "2022Q1": {
+    "net%": 16.71,
+    "price%": 16.9,
+    "funding%": 1.31,
+    "cost%": 1.5,
+    "turnover": 24.59,
+    "sr": 2.94,
+    "gross": 0.89
+   },
+   "2022Q2": {
+    "net%": -12.01,
+    "price%": -12.83,
+    "funding%": 2.22,
+    "cost%": 1.41,
+    "turnover": 23.23,
+    "sr": -2.03,
+    "gross": 0.81
+   },
+   "2022Q3": {
+    "net%": -13.38,
+    "price%": -12.74,
+    "funding%": 0.8,
+    "cost%": 1.44,
+    "turnover": 23.32,
+    "sr": -4.05,
+    "gross": 0.73
+   },
+   "2022Q4": {
+    "net%": 9.29,
+    "price%": 6.92,
+    "funding%": 4.14,
+    "cost%": 1.76,
+    "turnover": 28.03,
+    "sr": 1.61,
+    "gross": 0.84
+   },
+   "2023Q1": {
+    "net%": -1.73,
+    "price%": -1.64,
+    "funding%": 1.97,
+    "cost%": 2.05,
+    "turnover": 33.7,
+    "sr": -0.48,
+    "gross": 0.96
+   },
+   "2023Q2": {
+    "net%": 8.42,
+    "price%": 6.43,
+    "funding%": 3.85,
+    "cost%": 1.86,
+    "turnover": 30.01,
+    "sr": 1.75,
+    "gross": 0.92
+   },
+   "2023Q3": {
+    "net%": 21.61,
+    "price%": 7.3,
+    "funding%": 16.03,
+    "cost%": 1.72,
+    "turnover": 27.19,
+    "sr": 4.46,
+    "gross": 0.83
+   },
+   "2023Q4": {
+    "net%": 19.34,
+    "price%": 16.34,
+    "funding%": 4.5,
+    "cost%": 1.5,
+    "turnover": 23.95,
+    "sr": 3.89,
+    "gross": 0.83
+   },
+   "2024Q1": {
+    "net%": 4.0,
+    "price%": 4.28,
+    "funding%": 1.08,
+    "cost%": 1.37,
+    "turnover": 22.43,
+    "sr": 0.96,
+    "gross": 0.7
+   },
+   "2024Q2": {
+    "net%": 6.02,
+    "price%": 6.9,
+    "funding%": 0.88,
+    "cost%": 1.76,
+    "turnover": 28.68,
+    "sr": 1.41,
+    "gross": 0.75
+   },
+   "2024Q3": {
+    "net%": 7.86,
+    "price%": 8.46,
+    "funding%": 1.47,
+    "cost%": 2.06,
+    "turnover": 33.35,
+    "sr": 1.78,
+    "gross": 0.94
+   },
+   "2024Q4": {
+    "net%": 17.48,
+    "price%": 16.98,
+    "funding%": 1.84,
+    "cost%": 1.33,
+    "turnover": 21.92,
+    "sr": 3.69,
+    "gross": 0.65
+   },
+   "2025Q1": {
+    "net%": -8.1,
+    "price%": -9.15,
+    "funding%": 2.48,
+    "cost%": 1.43,
+    "turnover": 23.27,
+    "sr": -2.13,
+    "gross": 0.62
+   },
+   "2025Q2": {
+    "net%": 19.22,
+    "price%": 12.52,
+    "funding%": 8.33,
+    "cost%": 1.63,
+    "turnover": 26.27,
+    "sr": 2.04,
+    "gross": 0.67
+   },
+   "2025Q3": {
+    "net%": 4.32,
+    "price%": -0.84,
+    "funding%": 6.49,
+    "cost%": 1.34,
+    "turnover": 21.82,
+    "sr": 1.32,
+    "gross": 0.56
+   },
+   "2025Q4": {
+    "net%": -0.5,
+    "price%": -6.22,
+    "funding%": 6.52,
+    "cost%": 0.8,
+    "turnover": 12.94,
+    "sr": -0.1,
+    "gross": 0.39
+   },
+   "2026Q1": {
+    "net%": 14.84,
+    "price%": 2.58,
+    "funding%": 13.09,
+    "cost%": 0.84,
+    "turnover": 13.18,
+    "sr": 2.38,
+    "gross": 0.41
+   },
+   "2026Q2": {
+    "net%": 15.97,
+    "price%": 7.95,
+    "funding%": 8.69,
+    "cost%": 0.67,
+    "turnover": 10.17,
+    "sr": 3.06,
+    "gross": 0.37
+   },
+   "2026Q3": {
+    "net%": 3.32,
+    "price%": -1.59,
+    "funding%": 5.47,
+    "cost%": 0.55,
+    "turnover": 8.32,
+    "sr": 0.91,
+    "gross": 0.31
+   },
+   "2026Q4": {
+    "net%": -7.65,
+    "price%": -8.76,
+    "funding%": 1.54,
+    "cost%": 0.43,
+    "turnover": 6.74,
+    "sr": -2.17,
+    "gross": 0.39
+   }
+  }
+ },
+ "state_quarter": {
+  "2020Q1": {
+   "net%": -10.21,
+   "price%": -9.13,
+   "funding%": 0.73,
+   "cost%": 1.81,
+   "turnover": 21.23,
+   "sr": -2.37,
+   "gross": 0.85,
+   "disp_bp": 223.5,
+   "btc_vol%": 54.8,
+   "mkt_funding%yr": 17.8,
+   "names": 9.0
+  },
+  "2020Q2": {
+   "net%": 8.25,
+   "price%": 10.38,
+   "funding%": 2.31,
+   "cost%": 4.43,
+   "turnover": 38.74,
+   "sr": 2.06,
+   "gross": 1.13,
+   "disp_bp": 189.6,
+   "btc_vol%": 75.1,
+   "mkt_funding%yr": 9.2,
+   "names": 24.0
+  },
+  "2020Q3": {
+   "net%": 23.68,
+   "price%": 20.16,
+   "funding%": 6.02,
+   "cost%": 2.5,
+   "turnover": 29.14,
+   "sr": 3.89,
+   "gross": 1.07,
+   "disp_bp": 411.7,
+   "btc_vol%": 52.7,
+   "mkt_funding%yr": 21.6,
+   "names": 30.0
+  },
+  "2020Q4": {
+   "net%": 44.12,
+   "price%": 42.17,
+   "funding%": 4.03,
+   "cost%": 2.08,
+   "turnover": 26.81,
+   "sr": 8.25,
+   "gross": 0.92,
+   "disp_bp": 408.3,
+   "btc_vol%": 56.7,
+   "mkt_funding%yr": 4.5,
+   "names": 30.0
+  },
+  "2021Q1": {
+   "net%": 15.86,
+   "price%": 14.23,
+   "funding%": 2.39,
+   "cost%": 0.77,
+   "turnover": 11.85,
+   "sr": 2.98,
+   "gross": 0.5,
+   "disp_bp": 630.1,
+   "btc_vol%": 97.2,
+   "mkt_funding%yr": 61.6,
+   "names": 30.0
+  },
+  "2021Q2": {
+   "net%": 30.56,
+   "price%": 30.45,
+   "funding%": 1.06,
+   "cost%": 0.95,
+   "turnover": 15.6,
+   "sr": 5.84,
+   "gross": 0.61,
+   "disp_bp": 526.7,
+   "btc_vol%": 86.6,
+   "mkt_funding%yr": 11.6,
+   "names": 30.0
+  },
+  "2021Q3": {
+   "net%": 25.02,
+   "price%": 25.47,
+   "funding%": 0.81,
+   "cost%": 1.26,
+   "turnover": 20.73,
+   "sr": 4.27,
+   "gross": 0.73,
+   "disp_bp": 476.0,
+   "btc_vol%": 66.0,
+   "mkt_funding%yr": 10.9,
+   "names": 30.0
+  },
+  "2021Q4": {
+   "net%": 22.01,
+   "price%": 21.05,
+   "funding%": 1.98,
+   "cost%": 1.01,
+   "turnover": 16.64,
+   "sr": 5.01,
+   "gross": 0.62,
+   "disp_bp": 465.0,
+   "btc_vol%": 68.1,
+   "mkt_funding%yr": 8.9,
+   "names": 30.0
+  },
+  "2022Q1": {
+   "net%": 16.71,
+   "price%": 16.9,
+   "funding%": 1.31,
+   "cost%": 1.5,
+   "turnover": 24.59,
+   "sr": 2.94,
+   "gross": 0.89,
+   "disp_bp": 384.9,
+   "btc_vol%": 65.4,
+   "mkt_funding%yr": -1.4,
+   "names": 30.0
+  },
+  "2022Q2": {
+   "net%": -12.01,
+   "price%": -12.83,
+   "funding%": 2.22,
+   "cost%": 1.41,
+   "turnover": 23.23,
+   "sr": -2.03,
+   "gross": 0.81,
+   "disp_bp": 455.6,
+   "btc_vol%": 69.2,
+   "mkt_funding%yr": -12.4,
+   "names": 30.0
+  },
+  "2022Q3": {
+   "net%": -13.38,
+   "price%": -12.74,
+   "funding%": 0.8,
+   "cost%": 1.44,
+   "turnover": 23.32,
+   "sr": -4.05,
+   "gross": 0.73,
+   "disp_bp": 338.7,
+   "btc_vol%": 62.6,
+   "mkt_funding%yr": -3.7,
+   "names": 30.0
+  },
+  "2022Q4": {
+   "net%": 9.29,
+   "price%": 6.92,
+   "funding%": 4.14,
+   "cost%": 1.76,
+   "turnover": 28.03,
+   "sr": 1.61,
+   "gross": 0.84,
+   "disp_bp": 300.8,
+   "btc_vol%": 37.5,
+   "mkt_funding%yr": -6.3,
+   "names": 30.0
+  },
+  "2023Q1": {
+   "net%": -1.73,
+   "price%": -1.64,
+   "funding%": 1.97,
+   "cost%": 2.05,
+   "turnover": 33.7,
+   "sr": -0.48,
+   "gross": 0.96,
+   "disp_bp": 343.4,
+   "btc_vol%": 51.0,
+   "mkt_funding%yr": 4.2,
+   "names": 30.0
+  },
+  "2023Q2": {
+   "net%": 8.42,
+   "price%": 6.43,
+   "funding%": 3.85,
+   "cost%": 1.86,
+   "turnover": 30.01,
+   "sr": 1.75,
+   "gross": 0.92,
+   "disp_bp": 302.3,
+   "btc_vol%": 41.9,
+   "mkt_funding%yr": -1.4,
+   "names": 30.0
+  },
+  "2023Q3": {
+   "net%": 21.61,
+   "price%": 7.3,
+   "funding%": 16.03,
+   "cost%": 1.72,
+   "turnover": 27.19,
+   "sr": 4.46,
+   "gross": 0.83,
+   "disp_bp": 338.8,
+   "btc_vol%": 34.6,
+   "mkt_funding%yr": -27.9,
+   "names": 30.0
+  },
+  "2023Q4": {
+   "net%": 19.34,
+   "price%": 16.34,
+   "funding%": 4.5,
+   "cost%": 1.5,
+   "turnover": 23.95,
+   "sr": 3.89,
+   "gross": 0.83,
+   "disp_bp": 476.4,
+   "btc_vol%": 44.1,
+   "mkt_funding%yr": 11.0,
+   "names": 30.0
+  },
+  "2024Q1": {
+   "net%": 4.0,
+   "price%": 4.28,
+   "funding%": 1.08,
+   "cost%": 1.37,
+   "turnover": 22.43,
+   "sr": 0.96,
+   "gross": 0.7,
+   "disp_bp": 459.3,
+   "btc_vol%": 51.9,
+   "mkt_funding%yr": 19.8,
+   "names": 30.0
+  },
+  "2024Q2": {
+   "net%": 6.02,
+   "price%": 6.9,
+   "funding%": 0.88,
+   "cost%": 1.76,
+   "turnover": 28.68,
+   "sr": 1.41,
+   "gross": 0.75,
+   "disp_bp": 347.8,
+   "btc_vol%": 52.9,
+   "mkt_funding%yr": 4.9,
+   "names": 30.0
+  },
+  "2024Q3": {
+   "net%": 7.86,
+   "price%": 8.46,
+   "funding%": 1.47,
+   "cost%": 2.06,
+   "turnover": 33.35,
+   "sr": 1.78,
+   "gross": 0.94,
+   "disp_bp": 380.5,
+   "btc_vol%": 49.0,
+   "mkt_funding%yr": 2.6,
+   "names": 30.0
+  },
+  "2024Q4": {
+   "net%": 17.48,
+   "price%": 16.98,
+   "funding%": 1.84,
+   "cost%": 1.33,
+   "turnover": 21.92,
+   "sr": 3.69,
+   "gross": 0.65,
+   "disp_bp": 418.5,
+   "btc_vol%": 45.0,
+   "mkt_funding%yr": 9.2,
+   "names": 30.0
+  },
+  "2025Q1": {
+   "net%": -8.1,
+   "price%": -9.15,
+   "funding%": 2.48,
+   "cost%": 1.43,
+   "turnover": 23.27,
+   "sr": -2.13,
+   "gross": 0.62,
+   "disp_bp": 557.4,
+   "btc_vol%": 44.7,
+   "mkt_funding%yr": -4.5,
+   "names": 30.0
+  },
+  "2025Q2": {
+   "net%": 19.22,
+   "price%": 12.52,
+   "funding%": 8.33,
+   "cost%": 1.63,
+   "turnover": 26.27,
+   "sr": 2.04,
+   "gross": 0.67,
+   "disp_bp": 475.2,
+   "btc_vol%": 37.8,
+   "mkt_funding%yr": -26.0,
+   "names": 30.0
+  },
+  "2025Q3": {
+   "net%": 4.32,
+   "price%": -0.84,
+   "funding%": 6.49,
+   "cost%": 1.34,
+   "turnover": 21.82,
+   "sr": 1.32,
+   "gross": 0.56,
+   "disp_bp": 454.7,
+   "btc_vol%": 29.3,
+   "mkt_funding%yr": -4.6,
+   "names": 30.0
+  },
+  "2025Q4": {
+   "net%": -0.5,
+   "price%": -6.22,
+   "funding%": 6.52,
+   "cost%": 0.8,
+   "turnover": 12.94,
+   "sr": -0.1,
+   "gross": 0.39,
+   "disp_bp": 647.8,
+   "btc_vol%": 43.2,
+   "mkt_funding%yr": -29.6,
+   "names": 30.0
+  },
+  "2026Q1": {
+   "net%": 14.84,
+   "price%": 2.58,
+   "funding%": 13.09,
+   "cost%": 0.84,
+   "turnover": 13.18,
+   "sr": 2.38,
+   "gross": 0.41,
+   "disp_bp": 641.4,
+   "btc_vol%": 51.1,
+   "mkt_funding%yr": -69.2,
+   "names": 30.0
+  },
+  "2026Q2": {
+   "net%": 15.97,
+   "price%": 7.95,
+   "funding%": 8.69,
+   "cost%": 0.67,
+   "turnover": 10.17,
+   "sr": 3.06,
+   "gross": 0.37,
+   "disp_bp": 869.3,
+   "btc_vol%": 39.7,
+   "mkt_funding%yr": -12.0,
+   "names": 30.0
+  },
+  "2026Q3": {
+   "net%": 3.32,
+   "price%": -1.59,
+   "funding%": 5.47,
+   "cost%": 0.55,
+   "turnover": 8.32,
+   "sr": 0.91,
+   "gross": 0.31,
+   "disp_bp": 937.0,
+   "btc_vol%": 35.9,
+   "mkt_funding%yr": -53.2,
+   "names": 30.0
+  },
+  "2026Q4": {
+   "net%": -7.65,
+   "price%": -8.76,
+   "funding%": 1.54,
+   "cost%": 0.43,
+   "turnover": 6.74,
+   "sr": -2.17,
+   "gross": 0.39,
+   "disp_bp": 692.8,
+   "btc_vol%": 38.1,
+   "mkt_funding%yr": -8.2,
+   "names": 30.0
+  }
+ },
+ "corr_quarter_net_vs_state": {
+  "disp_bp": 0.08,
+  "btc_vol%": 0.14,
+  "mkt_funding%yr": 0.3,
+  "names": 0.23
+ },
+ "corr_quarter_price_vs_disp": 0.01,
+ "n_quarters": 28
+}

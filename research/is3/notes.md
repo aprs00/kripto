@@ -2140,3 +2140,5 @@ No chat records (retro 11-29). Nine BN factor books (WF on bnall 1d) show fold O
  tiny listings in the top universe; (4) plain luck. Unstated: what main_bn trades is a 3-leg mix + overlays, so the number that matters is the mix's halves, not the nine.
  Change my mind: pooled equal-weight mix SR drop 2023-24 -> 2025-26 with block-bootstrap p < .05 AND effective books >= 3 -> a common regime shift, quote the 2025-26 band as the
  expectation; p > .2 -> noise, quote the full-sample band with the low half named. Reconstruction: stitch each WF's fold choices re-run on today's bnall (log=False); check fold SRs vs stored.
+BNY b (is3_bny_b.py, bny_b.json): main_bn mix since 2025H2 earns funding (+13/+22/+7 %/half) and loses price (-7/+11/-10 %); blend leg price -16/+1/-22 %. Gross .35-.39 (was .8-.9). Dispersion UP, market funding
+ deeply negative; quarterly Spearman net vs state <= .30 (n 28). My candidate cause (1) low dispersion is wrong in sign; the pattern is CTD's squeezed-coin funding harvest.
