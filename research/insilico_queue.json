@@ -10091,6 +10091,62 @@
    "verdict": "OPEN",
    "reason": "HL-Binance funding spreads are converging market-wide (top-5 |spread| .61 -> .13/yr since 2023H2, HAC t -5.4; pairs above .10: 16 -> 3, t -9.0; income per pair-day 4x lower): the payer (one venue's crowded longs) is being arbitraged away. fspread_hold@pair's honest expectation is 0-2 %/yr net and falling; no live window can confirm it within a year (X1P). Retire-review trigger proposed (FSCR).",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "RLG",
+   "prio": 1.2,
+   "group": "T",
+   "title": "main_bn research replica runs at ~60 % of live gross: which input differs (universe, bar size, vol estimate, BTC leg) and what it does to every BN number",
+   "src": "insilico SMB a/b 11-29: live main_bn gross .53 / 29 names vs bnall 1d replica .31 on 11-28 (Nov mean .44); live blend@bn BTC +.275; standing lesson 'compare research inputs with live inputs directly'",
+   "status": "todo",
+   "due": "2026-11-29T13:07",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per coin, live saved targets (targets table: blend_nested@bn, flow@bn and the 3 blend components' shadows) vs the bnall 1d replica on the same bars (last 7 bars): gross, names, BTC, per-leg ratio",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: attribution: rebuild the replica on the live BN panel (venue_bn.live_panel, 4h) vs bnall 1d restricted to live's recorded universe: which switch closes the gap (universe / bar size / vol-target lookback / funding panel)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: consequence: realised vol of live main_bn since 11-26 vs the replica's target 25 %; if live runs hotter, the WF SR is unchanged but drawdown and the $200 deployment are not: state the corrected vol / DD expectation",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "CRY",
+   "prio": 1.7,
+   "group": "T",
+   "title": "carry on bnall collapsed in 2025-26 (OOS SR 1.97 -> -.40, the only significant book in BNY a): which leg, which coins, and does it reach main_bn",
+   "src": "insilico BNY a 11-29 (bny_a.json); CTD/CTF/CTP (carry_trend income moved to extreme-negative-funding longs)",
+   "status": "todo",
+   "due": "2026-11-29T13:07",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: carry (frozen bnall config, 1d) decomposed by half-year 2023-26 into long/short leg x price/funding/costs; top-5 coins' share of each half's loss",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: state -> distribution: carry's next-7-d per-coin return (price and funding separately) by funding-rank bucket (deciles of trailing funding) per year; is the 2025-26 loss in the extreme buckets (squeezes) or everywhere",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: overlap: how much of main_bn's carry exposure is cancelled by carry_trend in the same coins (net vs gross per coin, 2025-26); i.e. does carry's collapse reach the main book at all",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
