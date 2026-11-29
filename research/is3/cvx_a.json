@@ -1,0 +1,33 @@
+{
+ "z8": {
+  "real": {
+   "n": 2,
+   "gross_bp": 202.4
+  },
+  "null_n_mean": 2.8,
+  "null_gross_bp_mean": -78.5,
+  "null_gross_bp_sd": 262.3,
+  "surrogates_with_trades": 9
+ },
+ "z6": {
+  "real": {
+   "n": 4,
+   "gross_bp": 198.0
+  },
+  "null_n_mean": 5.2,
+  "null_gross_bp_mean": -71.0,
+  "null_gross_bp_sd": 175.1,
+  "surrogates_with_trades": 10
+ },
+ "b": {
+  "confirm_cards": 25,
+  "without_base": 13,
+  "families": {
+   "T1 (resting bids, CONFIRMED)": "null -34 bp (se 18) recorded in T1 j: negative -> judge vs 0 conservative",
+   "L1f": "failed anyway",
+   "M2b": "failed anyway"
+  },
+  "explore_cards_without_base": "81 of 335"
+ },
+ "c": "minute-level forward ledgers judge against (sign-flip null, matched base); E1H/FT5E retro lines say so"
+}

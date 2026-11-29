@@ -101,7 +101,7 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   if BOTH bounds agree in sign; history (T9P, 11-10..27): conservative -32, optimistic +4 bp/unit: the bounds disagree, so expect 'undecided' unless minute data settles it.
   HL books (T9WH): `.venv/bin/python -m scripts.maker_ledger --venue hl` (main + shadow:blend_nested on HL 1-min paths, T9Q k0/q5) -> research/maker_forward_hl.json;
   history +3.9 bp/unit with ~100 % fills; judge at >= 60 order-days that include a high-vol week (the risk is the rare unfilled runaway, not the mean).
-* Liquidation fade on HL (E1H 2026-11-28): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e1h` (frozen lshock z=8 / z=6 on HL 1-min since 11-12, unseen venue).
+* Liquidation fade on HL (E1H 2026-11-28): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e1h` (frozen lshock z=8 / z=6 on HL 1-min since 11-12, unseen venue; CVX 11-29: its sign-flip null is -78 bp, sd 262 at n ~3: quote the null next to the mean, never judge vs 0 alone).
 * Up-spike continuation on HL (FT5E 2026-11-29): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_ft5e` (frozen T5e z>=8 breadth>=2 long 60 min; judge at n >= 500 against the sign-flip null, which is POSITIVE (~+67 bp at n 170: simple-return convexity on thin coins), not against 0).
   Quote trades, net bp/trade, day-clustered t, top-3-day share; verdict only at >= 60 z=8 trades AND >= 1 cascade day; no parameter change ever (it is the frozen 11-15 rule).
 * Delisting forward ledger (DSQ d, insilico 2026-11-28): `.venv/bin/python -m scripts.delist_ledger --score` (frozen DSQ_post_announcement_short: short the close of the first
