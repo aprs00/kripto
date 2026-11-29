@@ -2074,3 +2074,5 @@ No chat records (backlog XSH, dead-list audit). Broad xsmom on HL failed WF (-0.
  eating it -> execution, and a slow-rebalance WF (lam .33) is worth one trial if form c shows the lag loses < 1/3 of gross while saving > 1/2 of cost.
 XSD a (inspect_strategy, xsd_a.txt; full sample HL 1d 2023-26): xsmom price-only SR .53, net .02: costs 10.4 %/yr (turnover 74x), funding -2.1 %/yr, BTC hedge leg -6.2 %/yr, alt legs +19 %/yr (SR .78).
  2023 cost 17 % (thin HL). xsmom_k price-only .90, net .32. => execution + hedge drag, not a dead signal.
+XSD b/c (is3_xsd.py, xsd_bc.json): decile curve: edge in the bottom deciles (-52/-32 bp/3d rel), middle ~0, top-bottom t 1.97. lam .33 keeps .93 of price P&L, cuts cost only 36 %
+ (bar 50 %): turnover = daily vol-target rescale. CLOSED OPEN: losers-only short + rescale band is the untried research-session form (backlog XSH).

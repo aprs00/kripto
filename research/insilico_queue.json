@@ -9390,7 +9390,7 @@
    "group": "T",
    "title": "xsmom on HL relabelled OPEN (XSH): is the HL failure the signal or the execution? decomposition before any new WF",
    "src": "backlog XSH (retro 11-29 dead-list audit)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T10:50",
    "sessions": 1,
    "forms": [
@@ -9405,14 +9405,23 @@
     {
      "id": "b",
      "what": "state view: per-year gross SR of the broad form vs top-k on the SAME HL universe and dates; is the broad form's gross diluted by the middle ranks (rank-decile spread dose-response of next-day return)",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 1d 420 non-overlapping 3-d windows: decile curve (bp/3d rel) -52,-32,-4,8,-11,18,24,23,-24,22; top-bottom 74 bp t 1.97, middle d7-9 minus d2-4 17 bp t .91; spearman .64. The edge is the bottom deciles (losers keep losing: 2025 -101/-92); top side noisy, middle ranks ~0 -> broad form pays full cost for noise",
+     "date": "2026-11-29",
+     "evidence": "xsd_bc"
     },
     {
      "id": "c",
      "what": "precheck of a slow rebalance (lam .33) without a WF: from the backtest's daily target weights, turnover and cost saved vs the gross lost to lag (descriptive), so a research session knows if the XSH WF is worth one trial",
-     "status": "planned"
+     "status": "done",
+     "result": "descriptive bt.run on smoothed own weights: lam 1 / .5 / .33 / .2 net SR -.04/.07/.13/.17, price P&L 13.5/12.9/12.6/11.6 %/yr (kept .93 at .33), cost 12.3/9.4/7.9/6.3 %/yr (cut 36 % at .33 < written 50 % bar), turnover 89->57x: daily vol-targeting, not the schedule, drives turnover; still 2023 -16 %. Bar failed: slow rebalance not worth a WF trial",
+     "date": "2026-11-29",
+     "evidence": "xsd_bc"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "signal alive before costs on HL (price-only SR .53, top-bottom decile t 1.97) but carried by the losers' side; costs from daily vol-target churn and the BTC hedge leg (-6 %/yr) kill it; slow rebalance alone cuts too little. Untried angle: losers-only short with a vol-target band (no daily rescale), as a research-session WF",
+   "closed": "2026-11-29"
   },
   {
    "id": "LBH",
