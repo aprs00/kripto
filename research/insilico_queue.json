@@ -10547,6 +10547,62 @@
    ],
    "added": "2026-11-29",
    "defer_why": "needs >= 14 live days after the 11-29 band fix"
+  },
+  {
+   "id": "LDX",
+   "prio": 1.0,
+   "group": "T",
+   "title": "After-effects of the LDD band change (live threshold max(min, .01 x equity)) on every live book: untraded target share per book, tracker end-to-end, no book silently stops trading",
+   "src": "insilico LDD 11-29 (commit 'live no-trade band = research band'); standing lessons 'run every new tool end-to-end once', 'a book that never trades is a fault'",
+   "status": "todo",
+   "due": "2026-11-29T17:27",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per live book (main, main_bn, main@pair, shadows, small twins): share of today's target gross and names below the new per-book threshold vs the old one (targets table x latest equity); flag any book with > 30 % of target gross untraded",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: scripts.live_vs_backtest --main and one shadow book run end-to-end after the change (exit 0, corr lines printed); fills since the 17:1x trader run respect the threshold (no fill < max(min, .01 x eq) except closes)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the outcome; if a book is starved, decide (its research band is the same .01, so starving = the backtest also holds nothing: report it as that book's own fact)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "PWR",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Power of the live evidence: how many live days before main_bn / HL main / main@pair can distinguish their backtest mean from 0, and when a disaster check could fire",
+   "src": "standing lesson 'a forward clause needs its power first' (11-28 PRBF/FJP); retro 11-29 'too few days to judge'; RQX/HLQ 11-29 expectations",
+   "status": "todo",
+   "due": "2026-11-29T17:27",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: from each main book's live-rule replica daily returns (RQX, HLQ, fspread pair): daily sd, mean; days needed for 80 % power to reject mean 0 at the 2025-26 mean (one-sided 5 %), and MDE at 30/90/180 days",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: disaster check: the live cumulative return below which the 2025-26 distribution puts < 2.5 % (block bootstrap) at 30/60/90 days; today's live position vs it (main_bn -9 % at 17 d)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: one line per book for STATUS / scoreboard: 'live evidence can first say X on date Y'",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
