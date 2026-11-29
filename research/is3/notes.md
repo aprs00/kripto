@@ -2204,3 +2204,4 @@ No chat records (backlog FSCR). A retire trigger is a forward rule; its value is
  review prompt only (a human-style review, not an automatic retire) and say it has no tested power.
 FSCP a/b (is3_fscp.py, fscp_ab.json): neither trigger fires in 43 months; top-5 floor .10-.16 in 2026; funding/cost per pair-day 1.0-3.6x in 2026 (was 10-30x 2023). Every 6-month net > 0.
  So 'retire on a level' never triggers: the decision is an opportunity-cost one (2 %/yr on half of main@pair), which is an allocation question, not a broken-edge trigger.
+VTH a/b/c (is3_vth.py, vth_ab.json): daily-block cov vs 4h cov on 4h books: TE bn .179 vs .195 (better), HL .209 vs .168 (worse); SR/DD within 1 se. Mixed -> 4h stays. CLOSED OPEN.

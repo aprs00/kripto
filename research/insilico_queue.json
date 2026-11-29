@@ -10178,27 +10178,39 @@
    "group": "T",
    "title": "Vol-target horizon: live books trade 4h bars and estimate covariance on 4h returns; does a daily-return covariance (the holding horizon: rebalanced daily) track the 25 % target better and change SR/DD",
    "src": "insilico RLG 11-29 (rlg_b/c: live weights .25 ex-ante on 4h cov vs .30-.39 on daily cov in late Nov; 2020-26 ratio 1.03; 4h SR 1.50 vs 1d 1.68 on bn100 blend)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T16:57",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: bn100 4h blend_nested@bn leg and hl 4h HL main: rolling 60-d realised daily vol vs 25 % under 4h-cov (live) and daily-cov (patched vol_target: covariance of daily-summed returns over the same 60 d) targeting: mean |log(vol/target)|, share of 60-d windows outside 20-35 %, by year",
-     "status": "planned"
+     "status": "done",
+     "result": "known answer: daily-block cov == vol_target on 1d (exact). Tracking vs .25: bn100 blend_nested@bn 2020-26 quarterly log TE 4h-cov .195 vs daily-cov .179, rv60 outside .20-.35 .23 vs .30 (daily-cov runs under target 2024-26: vol .217-.242), worst month -19.5 vs -19.1; HL main hl 4h 2024-26 TE .168 vs .209, outside .045 vs .072, worst month -9.3 vs -12.2. Mixed by venue (L6M's bar: TE down on both books) -> fails",
+     "date": "2026-11-29",
+     "evidence": "vth_ab"
     },
     {
      "id": "b",
      "what": "b: same runs: SR, maxDD, worst 30-d, gross, turnover by year (descriptive, gross and net); a difference within 1 se is no reason to change the engine",
-     "status": "planned"
+     "status": "done",
+     "result": "SR bn 1.73 vs 1.68 (diff -.05, se ~.07), HL 2.04 vs 2.05 (se .13); maxDD bn -30.8 vs -28.3, HL -15.7 vs -16.9; gross bn 1.06 vs 1.01, HL 1.09 vs 1.13; turnover/costs equal (bn 100x, 6.6 %/yr). No SR or DD reason either way; daily corr .98-.99",
+     "date": "2026-11-29",
+     "evidence": "vth_ab"
     },
     {
      "id": "c",
      "what": "c: if a/b favour daily cov: the general rule text (risk measured at the holding horizon), a known-answer test for the patched function, and the FLXB-style one-config batch for the research session; else write why 4h stays",
-     "status": "planned"
+     "status": "done",
+     "result": "4h covariance stays: daily-block covariance improves tracking on BN and worsens it on HL (2 years of 4h data there), SR/DD equal within 1 se; no general reason (same as L6M) to adopt a venue-specific estimator. RLG's late-2026 1.4x gap is a state that long-run tracking does not show (bn100 4h-cov realised vol .257 in 2025-26, on target). Nothing for the research session; RLGW watch stays",
+     "date": "2026-11-29",
+     "evidence": "vth_ab"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "covariance horizon (4h vs daily blocks) on the live 4h books: tracking better on BN (TE .18 vs .20), worse on HL (.21 vs .17), SR/DD within 1 se on both; L6M's written bar (better on both books) fails, so the engine keeps 4h covariance. Not DEAD: only one alternative estimator tried; a shrunk daily cov is untried and low value",
+   "closed": "2026-11-29"
   },
   {
    "id": "FSCP",
