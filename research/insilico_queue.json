@@ -9944,7 +9944,10 @@
     {
      "id": "d",
      "what": "d: write the expectation STATUS should quote for main_bn at $1,000 and $200 (small_acct_min, deployed share) from 2025-26 OOS only next to the full-sample one; if the 2025-26 band excludes the full-sample SR, add a written demotion-watch line in design-consistent terms (no gate change)",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn directional mix (frozen, bnall 1d, ladder excluded, seen): $1,000 full SR 2.00 [1.41, 2.72] 50 %/yr at 25 % vol, 2025-26 .97 [-.06, 2.03] 24 %/yr at 25 % vol, DD -12 %; full SR is inside the 2025-26 band (barely) -> no demotion-watch line at $1,000, quote the 2025-26 band as the expectation. $200 (SMX round-up, symbol minima): full 1.25, 2025-26 -.18 [-1.31, 1.09], deployed share .25 (2023-24 .49): band EXCLUDES the full-sample SR. Cause found: the per-name targets (median .8 % of equity) fall below half a $5 minimum, so the $200 book is mostly the BTC beta hedge rounded up to $50 (25 % of equity) flipping in and out (last 6 days 2-6 names, gross .08-.38). Live's 1.05 deployed share is one snapshot of that flip",
+     "date": "2026-11-29",
+     "evidence": "bny_d"
     }
    ],
    "added": "2026-11-29"
