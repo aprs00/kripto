@@ -10913,6 +10913,34 @@
    "verdict": "OPEN",
    "reason": "T5e up-spike rule now accrues as a frozen forward ledger on HL 1-min bars (weekly in the retro); first 13 days n 170: +52 bp mean but median +1 and ex-top-3 -48, below the sign-flip null (+67, simple-return convexity) -> no evidence yet; judge at n >= 500 (~12-24) against the null, base and taker costs",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "CVX",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Simple-return convexity in minute-level event studies on thin coins: the sign-flip null is positive (+67 bp in FT5E), so a judge against 0 is biased upward; which forward ledgers / verdicts are affected (E1H first)",
+   "src": "insilico FT5E 11-29 (null +67 bp, se 22, HL 45 coins 60-min holds)",
+   "status": "todo",
+   "due": "2026-11-29T17:42",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: E1H's frozen lshock on HL 1-min with is3_lib.null_check (10 sign-flip surrogates): null mean vs its current judge (mean vs 0)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: grep the minute-level InSilico verdicts (pass 3, HL or BN minute data, holds >= 15 min) for judges against 0 without a matched base: list them with their null if a script reruns cheaply",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the fix: forward ledgers at minute level judge against (null, base); add the line to the E1H retro step; findings note",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
