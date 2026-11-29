@@ -1,0 +1,24 @@
+{
+ "research_hl1d_names_held_nov": "1 to 11-07 (USELESS), 0 from 11-08 except 11-15 (XTEN)",
+ "hl_listings_since_08_01": {
+  "PONS": [
+   "2026-08-31",
+   105.2
+  ],
+  "USELESS": [
+   "2026-09-08",
+   4.1
+  ],
+  "XTEN": [
+   "2026-10-27",
+   0.7
+  ]
+ },
+ "min_dv_musd": 1.0,
+ "live_universe_has": [
+  "PONS",
+  "XTEN"
+ ],
+ "shadow_fills_total": 4,
+ "verdict": "real: no eligible HL listing in the 1-61 d window with 7-d dv >= 1M; next entry = next HL listing above 1M/d"
+}

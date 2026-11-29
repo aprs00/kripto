@@ -10625,27 +10625,39 @@
    "group": "T",
    "title": "listing_short (HL, candidate; a component of HL main's blend) has empty live targets since 11-17: no eligible listings (real) or a fault (listing-date source, universe, live panel window)",
    "src": "trader 11-29: shadow:listing_short last fill 2026-11-17T04:10, targets row {} at bar 2026-11-29; standing lesson 'a book that never trades is a fault until proven otherwise'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:30",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: the rule's eligible set per day 11-01..11-29 from the live panel (kripto.paper live HL panel, 220 d) vs the research panel (hl 1d): listings it would short, entry/exit dates; print the last held positions and why each exited",
-     "status": "planned"
+     "status": "done",
+     "result": "research listing_short on hl 1d (all 235 coins) holds 1 name until 11-07 (USELESS, listed 09-08, 60-d window ends 11-08), 0 from 11-08 except XTEN on 11-15; live shadow: 4 fills ever (XTEN 11-16 open, 11-17 close). Live = research: flat because nothing is eligible",
+     "date": "2026-11-29",
+     "evidence": "lsz_abc"
     },
     {
      "id": "b",
      "what": "b: HL listings since 2026-08 from the research data (first bar per coin) vs what the live panel sees (first bar inside the 220-d window, min-history filters): does the live panel's window or a filter drop new coins",
-     "status": "planned"
+     "status": "done",
+     "result": "HL listings since 08-01: PONS (08-31, 7-d dv $105 M, window ended 10-31), USELESS (09-08, $4.1 M), XTEN (10-27, $0.7 M < the $1 M floor, eligible 1 day). Live HL universe (61) contains PONS and XTEN: the top-60 + held universe does not drop new listings here; no filter fault",
+     "date": "2026-11-29",
+     "evidence": "lsz_abc"
     },
     {
      "id": "c",
      "what": "c: verdict: real (state the next expected entry) or fault (fix, test, trader run); and what HL main's blend does while the component is empty (its 1/3 budget re-spread or idle)",
-     "status": "planned"
+     "status": "done",
+     "result": "verdict REAL, not a fault: HL listed 3 coins in 3 months and none is in its 1-61 d window above $1 M/d now; next entry = the next HL listing with 7-d dv >= $1 M. Meanwhile HL main's blend sums comps/3 and the outer vol target rescales the total (max_gross 3), so listing_short's budget is re-spread to lowvol + tsmom, not idle",
+     "date": "2026-11-29",
+     "evidence": "lsz_abc"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "listing_short's empty targets since 11-17 are real: research on the full HL panel is flat too; only 3 HL listings since August (PONS, USELESS aged out; XTEN below the $1 M floor); the live universe holds new listings. HL main's outer vol target re-spreads the empty leg's budget",
+   "closed": "2026-11-29"
   }
  ]
 }

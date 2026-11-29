@@ -2237,3 +2237,4 @@ No chat records (from LDD e / RQX: the .01 band helps by never opening the small
 VOLX a/c/d (is3_volx*.py, volx_a/d.json): explore 2021-23: top vol decile +57 bp/d (placebo 25), small weights +9..+15, only-.005 positions ~0; band .01 gain = resize/turnover. No rule, confirm unopened. CLOSED OPEN.
 HLQ a/b/c (is3_hlq.py, hlq_abc.json): HL main x.871 2025-26 SR 2.31 [1.22, 3.32], 2023-26 1.63; $200 twin 1.92 (deployed .72, corr .74); band .005/.01/.02 SR 1.54/1.63/1.38 mixed by year. CLOSED OPEN.
 PWR a/b/c (is3_pwr.py, pwr_ab.json): power vs 0 at 365 d: main_bn 18 %, HL main 81 %, fspread x.5 99 % (87 % at 180 d). main_bn's first 17 live days breached the 2.5 % bound (-9.0 vs -8.2 %); clock restarted 11-30 (backlog MBD). CLOSED OPEN.
+LSZ a/b/c (lsz_abc.json): listing_short flat since 11-17 = real (research flat too; 3 HL listings since Aug, none eligible now; live universe has them). CLOSED OPEN.
