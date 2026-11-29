@@ -10760,27 +10760,39 @@
    "group": "T",
    "title": "DSRC precheck refresh after 11-29's forms: re-run research/studies/dsr_trials.py and DSP2's family counts with today's queue state, so the deciding research session has current numbers",
    "src": "backlog DSRC ('Re-run dsr_trials.py first'); 11-29 insilico added ~40 forms (none in the ladder family)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:35",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: re-run research.studies.dsr_trials (and is3 DSP2's counting) now: ladder@bn DSR at WF N, + all forms, + family forms, + rule-shaping forms",
-     "status": "planned"
+     "status": "done",
+     "result": "dsr_trials re-run: WF N 91, forms done 806 (DSP2 had 716), registry 2,056. ladder@bn DSR .975 @91 (bar SR 1.10), .889 @897 (1.42), .814 @2,862 (1.56); fspread 1.000 at any N; blend_nested .596, blend .806, flow@bn .871, carry_trend@bn .861, carry@bn .767, xsmom@bn .743 at 91 (fail already)",
+     "date": "2026-11-29",
+     "evidence": "dsr3_abc"
     },
     {
      "id": "b",
      "what": "b: count today's forms by idea family (execution audit, carry, power, ...) and whether any touched the ladder family or changed a WF config/rule",
-     "status": "planned"
+     "status": "done",
+     "result": "today's ~53 forms by family: execution audit 20 (RLG, VTH, LDD, EXP, FTM, LDX), expectation/power 15 (RQX, HLQ, PWR, SCL, ALT), carry/funding 6 (CRY, SQZ), fspread 3 (FSCP), VOLX 3 (confirm unopened), LSZ 3, DSR3 3. None in the ladder family (still 25 forms -> DSR .97 at the middle rule); no form changed a family's WF config; EXP changed research's BN fee for all future results (general)",
+     "date": "2026-11-29",
+     "evidence": "dsr3_abc"
     },
     {
      "id": "c",
      "what": "c: write the refreshed numbers into the DSRC backlog line (no decision: that is the research session's, applied no earlier than the next session)",
-     "status": "planned"
+     "status": "done",
+     "result": "refreshed numbers written into the DSRC backlog line; decision left to a research session (design.md protocol change, applied no earlier than the next session)",
+     "date": "2026-11-29",
+     "evidence": "dsr3_abc"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "precheck refreshed: only ladder@bn's DSR verdict depends on the trial-count convention (.975 WF / .97 middle rule / .889 all forms); today's 53 forms touched no ladder-family config; numbers in backlog DSRC for the deciding research session",
+   "closed": "2026-11-29"
   }
  ]
 }

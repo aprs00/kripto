@@ -2241,3 +2241,4 @@ LSZ a/b/c (lsz_abc.json): listing_short flat since 11-17 = real (research flat t
 SCL a/b/c (is3_scl.py, scl_ab.json): main_bn 2025-26 SR .55-.97 across scales at band .01 (spread .42; full sample 1.69-1.78 stable); band .005 smooth .50-.69. Switching 1.3 % coin-days (ALPACA) = -6 %/yr. CLOSED OPEN.
 LDX a/b/c (ldx_a.json, ldx_lvb.txt): band change consistent: main_bn 12 % untraded (= research), no book > 20 %, lvb exit 0. CLOSED OPEN. Fill check -> TWV d.
 ALT a/b/c (is3_alt.py, alt_abc.json): HL main 1.46 (25-26 2.29), main_bn 1.57 (25-26 .74), main@pair 3-6 %/yr near-cash; $200: HL 1.91 vs BN .20 (25-26); corr ~0. CLOSED OPEN.
+DSR3 a/b/c (dsr3_abc.json): ladder@bn DSR .975 (WF 91) / .97 (family 25) / .889 (all 806 forms); no ladder-family form today; DSRC line refreshed. CLOSED OPEN.

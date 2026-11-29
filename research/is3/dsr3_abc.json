@@ -1,0 +1,29 @@
+{
+ "run": "2026-11-29 17:3x",
+ "wf_N": 91,
+ "forms_done_all": 806,
+ "registry_lines": 2056,
+ "ladder@bn": {
+  "dsr_at_wf91": 0.975,
+  "dsr_at_wf+all_forms_897": 0.889,
+  "dsr_at_2862_registry": 0.814,
+  "family_forms_unchanged": 25,
+  "dsr_wf+family_116": 0.97
+ },
+ "fspread_hold@pair": {
+  "dsr_any_N": 1.0,
+  "family_forms": "47 + FSCP 3 = 50"
+ },
+ "others": "every other candidate fails at N 91 already (blend_nested .596, blend .806, flow@bn .871, carry_trend@bn .861, carry@bn .767, xsmom@bn .743)",
+ "today_forms_by_family": {
+  "execution audit (RLG, VTH, LDD, EXP, FTM, LDX)": 20,
+  "carry/funding (CRY, SQZ)": 6,
+  "fspread (FSCP)": 3,
+  "expectation/power (RQX, HLQ, PWR, SCL, ALT)": 15,
+  "main_bn filter (VOLX, confirm unopened)": 3,
+  "listing_short ops (LSZ)": 3,
+  "DSR3": 3
+ },
+ "touched_ladder_family": false,
+ "changed_wf_config_or_rule": "none family-specific; EXP changed research's fee on Binance datasets for ALL future results (general bookkeeping, ~-.02 SR); LDD changed live execution to match research (no WF change)"
+}
