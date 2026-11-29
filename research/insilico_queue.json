@@ -10251,6 +10251,34 @@
    "verdict": "OPEN",
    "reason": "FSCR's level trigger (top-5 < .10 for 3 months) never fires 2023-26 (floor .10-.16): late by construction. Replaced by a margin trigger at the 2x-cost convention (income/cost per pair-day < 2 for 3 month-ends) or a 6-month loss; it fired once (2025-12, weak 6 months after), ratio now 2.8. One event: no power, so it is a review prompt; the allocation question (2 %/yr on half of main@pair) is the research session's",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "LDD",
+   "prio": 1.2,
+   "group": "T",
+   "title": "main_bn live -9.3 % in 17 trading days (11-12..11-28): luck inside the backtest's distribution, or a fault (composition change 11-26, ladder sleeve, execution)",
+   "src": "journal 11-29 (retro: 'too few days to judge'); ledger_decomp main_bn (price -94, funding +4.7, fees 1.0; worst days 11-13 -36, 11-22 -41, 11-27 -22)",
+   "status": "todo",
+   "due": "2026-11-29T17:01",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: chance of a <= -9.3 % 17-day path under the backtest: block bootstrap (5-d blocks) of the frozen live main_bn mix's daily net returns at the live scale (bnall 1d x main_scale 1.156, and x1.2 for RLG's live heat), full 2021-26 and 2025-26; plus the backtest's own 17-day windows' empirical quantile",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: attribution of the live loss: per day and per leg (flow@bn, blend legs, xsmom@bn before 11-26, ladder sleeve) from the shadow books scaled by alloc, and per coin for the three worst days (BTC beta vs alt residual vs one coin)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: replay of the same days by the research replica (bnall 1d, same composition by date) vs live: return corr and gap; a gap beyond the replica's own day-to-day noise is a fault to find",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
