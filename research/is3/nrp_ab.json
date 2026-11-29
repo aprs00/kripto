@@ -1,0 +1,72 @@
+{
+ "bnall": [
+  [
+   "2026-07-06",
+   {
+    "carry_trend": 1.51,
+    "carry": 1.39,
+    "xsmom": 1.32,
+    "tsmom": 1.12,
+    "xsmom_k": 1.11,
+    "listing_short": 0.33,
+    "lowvol": 0.16
+   }
+  ],
+  [
+   "2026-09-04",
+   {
+    "carry_trend": 1.51,
+    "carry": 1.36,
+    "xsmom": 1.34,
+    "tsmom": 1.12,
+    "xsmom_k": 1.11,
+    "listing_short": 0.27,
+    "lowvol": 0.17
+   }
+  ],
+  [
+   "2026-11-03",
+   {
+    "carry_trend": 1.45,
+    "carry": 1.32,
+    "xsmom": 1.23,
+    "tsmom": 1.1,
+    "xsmom_k": 1.03,
+    "listing_short": 0.33,
+    "lowvol": 0.17
+   }
+  ]
+ ],
+ "hl": [
+  [
+   "2026-07-06",
+   {
+    "listing_short": 1.36,
+    "lowvol": 0.51,
+    "tsmom": 0.45,
+    "xsmom_k": 0.15,
+    "xsmom": 0.14
+   }
+  ],
+  [
+   "2026-09-04",
+   {
+    "listing_short": 1.35,
+    "lowvol": 0.62,
+    "tsmom": 0.42,
+    "xsmom_k": 0.27,
+    "xsmom": 0.11
+   }
+  ],
+  [
+   "2026-11-03",
+   {
+    "listing_short": 1.39,
+    "lowvol": 0.73,
+    "tsmom": 0.39,
+    "xsmom_k": 0.29,
+    "xsmom": 0.04
+   }
+  ]
+ ]
+}

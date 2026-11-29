@@ -10960,27 +10960,39 @@
    "group": "T",
    "title": "Nested-refit precheck: what the H4 rule (scripts.nested_choice) picks on today's data for bnall and hl vs the configured blend_nested components, ahead of the 2027-01-02 refit (CRY left carry's place to it)",
    "src": "insilico CRY 11-29; config blend_nested@bn due 2027-01-02 (refit 11-03: carry_trend 1.46, carry 1.33, xsmom 1.24)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:43",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: python -m scripts.nested_choice bnall and hl now: the last refits' choices and their expanding SRs vs config",
-     "status": "planned"
+     "status": "done",
+     "result": "nested_choice bnall: carry_trend/carry/xsmom chosen at every 2026 refit (01-07..11-03; 11-03: 1.45/1.32/1.23) = config. Full ranking (top=10) hl 11-03: listing_short 1.39, lowvol .73, tsmom .39, xsmom_k .29, xsmom .04 = config (listing_short, lowvol, tsmom)",
+     "date": "2026-11-29",
+     "evidence": "nrp_ab"
     },
     {
      "id": "b",
      "what": "b: if the next refit's ranking is within .1 SR between the 3rd and 4th pool member, say so (a coin flip at the refit); name carry's rank",
-     "status": "planned"
+     "status": "done",
+     "result": "3rd vs 4th gap at the last three refits: bnall xsmom - tsmom .20/.22/.13 (carry 2nd at 1.32, safe); hl tsmom - xsmom_k .30/.15/.10, narrowing: HL main's tsmom leg is close to a coin flip with xsmom_k at its next refit. Expanding SRs move slowly (60-d refits)",
+     "date": "2026-11-29",
+     "evidence": "nrp_ab"
     },
     {
      "id": "c",
      "what": "c: note in config due_what / backlog (no change before the rule's own date: the H4 rule is pre-registered)",
-     "status": "planned"
+     "status": "done",
+     "result": "no change before the rule's own dates (H4 pre-registered); noted for the refit sessions: bnall keeps carry (2nd); HL may swap tsmom -> xsmom_k (gap .10 and shrinking) - XSW 11-29 found + xsmom_k ed14 as an HL leg lowers the blend SR (1.62 -> 1.45), so a swap would be the rule's choice, not an improvement claim",
+     "date": "2026-11-29",
+     "evidence": "nrp_ab"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "H4 refit rule on today's data keeps both configs (bnall carry_trend/carry/xsmom, carry 2nd; hl listing_short/lowvol/tsmom); HL's 3rd/4th gap (tsmom .39 vs xsmom_k .29) is narrowing and may flip at its next refit; no action before the pre-registered dates",
+   "closed": "2026-11-29"
   }
  ]
 }
