@@ -1,0 +1,111 @@
+{
+ "sample": "explore 2021-01..2023-12",
+ "band_0.01": {
+  "<.005|L": {
+   "bp_per_unit_gross_day": 27.4,
+   "gross_share": 0.005
+  },
+  "<.005|S": {
+   "bp_per_unit_gross_day": -10.0,
+   "gross_share": 0.005
+  },
+  "<.005|all": {
+   "bp_per_unit_gross_day": 9.0,
+   "gross_share": 0.01
+  },
+  ".005-.01|L": {
+   "bp_per_unit_gross_day": 35.5,
+   "gross_share": 0.014
+  },
+  ".005-.01|S": {
+   "bp_per_unit_gross_day": -2.1,
+   "gross_share": 0.016
+  },
+  ".005-.01|all": {
+   "bp_per_unit_gross_day": 15.5,
+   "gross_share": 0.029
+  },
+  ".01-.02|L": {
+   "bp_per_unit_gross_day": 16.3,
+   "gross_share": 0.053
+  },
+  ".01-.02|S": {
+   "bp_per_unit_gross_day": 2.3,
+   "gross_share": 0.056
+  },
+  ".01-.02|all": {
+   "bp_per_unit_gross_day": 9.1,
+   "gross_share": 0.109
+  },
+  ">.02|L": {
+   "bp_per_unit_gross_day": 37.5,
+   "gross_share": 0.432
+  },
+  ">.02|S": {
+   "bp_per_unit_gross_day": 3.5,
+   "gross_share": 0.419
+  },
+  ">.02|all": {
+   "bp_per_unit_gross_day": 20.8,
+   "gross_share": 0.851
+  }
+ },
+ "band_0.005": {
+  "<.005|L": {
+   "bp_per_unit_gross_day": 20.2,
+   "gross_share": 0.005
+  },
+  "<.005|S": {
+   "bp_per_unit_gross_day": -2.2,
+   "gross_share": 0.006
+  },
+  "<.005|all": {
+   "bp_per_unit_gross_day": 8.6,
+   "gross_share": 0.011
+  },
+  ".005-.01|L": {
+   "bp_per_unit_gross_day": 32.8,
+   "gross_share": 0.014
+  },
+  ".005-.01|S": {
+   "bp_per_unit_gross_day": -3.5,
+   "gross_share": 0.016
+  },
+  ".005-.01|all": {
+   "bp_per_unit_gross_day": 13.7,
+   "gross_share": 0.03
+  },
+  ".01-.02|L": {
+   "bp_per_unit_gross_day": 23.2,
+   "gross_share": 0.052
+  },
+  ".01-.02|S": {
+   "bp_per_unit_gross_day": 6.7,
+   "gross_share": 0.055
+  },
+  ".01-.02|all": {
+   "bp_per_unit_gross_day": 14.7,
+   "gross_share": 0.107
+  },
+  ">.02|L": {
+   "bp_per_unit_gross_day": 36.8,
+   "gross_share": 0.432
+  },
+  ">.02|S": {
+   "bp_per_unit_gross_day": 1.8,
+   "gross_share": 0.42
+  },
+  ">.02|all": {
+   "bp_per_unit_gross_day": 19.6,
+   "gross_share": 0.852
+  }
+ },
+ "diff_explore_ann%": 2.25,
+ "only_in_005": {
+  "<.005": 0.0,
+  ".005-.01": 0.03,
+  ".01-.02": 0.0,
+  ">.02": 0.0
+ },
+ "only_in_005_total_ann%": 0.03
+}

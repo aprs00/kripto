@@ -2234,3 +2234,4 @@ No chat records (from LDD e / RQX: the .01 band helps by never opening the small
  small but non-zero weight. Unstated: the band is an accidental, size-dependent filter (changes with equity and scale); an explicit rule would be size-independent. But dropping names changes the hedge
  and concentration (R1: removing alt shorts collapsed the books). Change my mind: explore 2021-23 per-unit-gross P&L falls monotonically in the top vol deciles on both sides and the placebo is flat ->
  pre-register ONE rule (drop names above the daily cross-sectional 90th pct of vol60, before vol targeting) and confirm 2024-26 once; flat or non-monotone -> the band effect is name luck, DEAD-ish (OPEN).
+VOLX a/c/d (is3_volx*.py, volx_a/d.json): explore 2021-23: top vol decile +57 bp/d (placebo 25), small weights +9..+15, only-.005 positions ~0; band .01 gain = resize/turnover. No rule, confirm unopened. CLOSED OPEN.

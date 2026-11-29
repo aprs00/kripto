@@ -10437,7 +10437,7 @@
    "group": "T",
    "title": "High-vol name exclusion as a filter for the Binance books: the .01 band's benefit came from never opening the most volatile (smallest vol-scaled) targets; does an explicit vol rule do the same out of sample",
    "src": "insilico LDD e 11-29 (kept-out coin-days vol60 186 % vs 120 %, own P&L -1 %/yr; band .01 - .005 +.6..+2.3 %/yr every year 2021-25, +19.6 in 2026)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:20",
    "sessions": 1,
    "forms": [
@@ -10459,16 +10459,25 @@
     {
      "id": "c",
      "what": "c: diagnose: overlap with the band (how many dropped names the band already keeps out), and with R1's per-name cap; if b fails, which unstated condition (listing age, funding state) would make it work",
-     "status": "planned"
+     "status": "done",
+     "result": "diagnosis (volx_a/d): neither high vol (top decile +57 bp/d vs placebo 25) nor small size (small positions +9..+15 bp/d) loses on explore 2021-23, and only-.005 positions earn ~0 there; the band works as a resize band (turnover). The 2026 band effect (+19.6 %/yr) = a few tiny jump names (AKE, LDD) in one regime. R1's 5 % cap does not bind on these (weights < 1 %). No name filter to write",
+     "date": "2026-11-29",
+     "evidence": "volx_d"
     },
     {
      "id": "d",
      "what": "d: the unstated condition = signal strength, not vol: tiny |w| = middle ranks of xs_demean_rank (weak signal) x vol scaling. Explore 2021-23: P&L per unit gross by |w| bucket among held positions (< .005, .005-.01, .01-.02, > .02) and by side; and the band .01-.005 difference's explore part decomposed by those buckets",
-     "status": "planned",
-     "added": "2026-11-29"
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "explore 2021-23: per unit gross by |held w|: < .005 +9.0, .005-.01 +15.5, .01-.02 +9.1, > .02 +20.8 bp/d (band .01); small longs earn, small shorts ~0. Positions held only at band .005: +.03 %/yr. Yet .01 - .005 = +2.25 %/yr on explore: the band's gain is on RESIZES of existing positions (turnover/cost ~.9 %/yr + not trimming), not on keeping names out. Signal strength by size: no loss either",
+     "date": "2026-11-29",
+     "evidence": "volx_d"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "an explicit high-vol exclusion fails its explore precondition (2021-23: top vol decile earns most, +57 vs placebo 25 bp/d per unit gross; small weights do not lose; positions only opened at the looser band earn ~0). The .01 band's consistent gain is a resize/turnover band effect; its 2026 size is jump luck in a few tiny names. Confirm 2024-26 never opened. Not DEAD: listing-age or funding-state conditioned forms untried, low prior",
+   "closed": "2026-11-29"
   }
  ]
 }
