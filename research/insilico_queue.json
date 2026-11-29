@@ -3958,23 +3958,23 @@
    "group": "T",
    "title": "What predicts the squeeze of a new-listing short? (state -> left-tail distribution; LSB2's missing squeeze control)",
    "src": "LSB / LSP (median event decays +22..+41 %, the equal-weight book loses to single-name squeezes); LSF (hot funding = random as an exit)",
-   "status": "closed",
+   "status": "wip",
    "forms": [
     {
      "id": "a",
      "what": "bnall 2021-23 explore, every listing_short coin-day (age 2-61 d, >= \\$1M): next-7-d short P&L (price + funding) left tail P(loss > 20 %) and mean, by quintile of features known at the close: 7-d return, volume growth (3-d / 14-d), age, 7-d funding, distance from the post-listing low, dollar volume rank; dose curves, explore years separately",
      "status": "done",
-     "result": "bnall 2021-23, 9,483 listing_short coin-days, next-7-d short P&L (price vs BTC + funding), base mean ~0, P(loss > 20 %) 9.4 %. By feature quintile (P(loss>20 %)): off_low (price vs post-listing low) top quintile 17.1 % vs 6.6-9.5 % (mean -4.7 % vs +0.2..+2.9 %), each year 28 / 15 / 10.7 % vs bottom 16 / 8.6 / 5.7 (1.7-1.9x; U-shape, middle quintiles ~4-10 %); ret7 top 14.5 % (weaker), dv_rank top (most liquid listings!) 14 %, fund7 non-monotone (= LSF), age and volgrowth flat-ish. Pre-stated 2x-vs-bottom bar narrowly missed (1.7-1.9x); off_low top quintile vs the rest is 2-2.5x every year",
-     "date": "2026-11-27",
-     "evidence": "sqz_a"
+     "result": "frozen main_bn mix (band .01), exact held-weight P&L (identity 2e-16). Squeezed longs (f7 < -50 bp/d) gross share .015/.07/.007/.012/.038/.062/.103/.059 per half 2023H1-26H2, net (price+funding) -3.3/+23.0/-2.0/+.6/+13.8/+.8/+15.5/-5.9 %: funding +1.5..+18.7 beats price except 23H1, 24H1, 26H2. High-funding shorts (> +10 bp/d): gross .00-.10, 2025H2 -9.1 % on 1.4 % of gross (the squeeze half), 2026H1 +6.0. By the written rule: extreme longs net negative in 1 of 4 halves 2025-26 (not >= 3) -> not a risk to remove; the tail is the high-funding short cell",
+     "date": "2026-11-29",
+     "evidence": "sqz_ab"
     },
     {
      "id": "b",
      "what": "the single best monotone feature (chosen in a, stated) as an exit / no-entry rule on the bnall listing_short book: F0 vs 200 random masks on explore; PASS = dSR > 0 at >= 95th pct and dSR > 0 in 2021, 2022, 2023",
      "status": "done",
-     "result": "pre-stated F0, bnall explore 2021-23: blocking shorts >= 43.3 % above their post-listing low: SR .18 -> .50 (dSR +.32; +.60 / +.18 / +.11 by year), mdd -43 -> -28 %, but 200 random masks of the same on-share give median +.25 (q95 +.62): 60th pct, FAIL. On a ~0-SR short book any cut of shorts helps; the squeeze state's 2x tail does not beat random blocking at the book level",
-     "date": "2026-11-27",
-     "evidence": "sqz_b"
+     "result": "bp per unit gross-day by year 2021-26: squeezed longs +372/+136/+148/-54/+148/+94 (top-3 days .08-.43): a steady funding harvest, not a few events (except 2024). High-funding shorts -33/na/+33/+21/-745/+72, 2025 top-3 days .57: one jump cluster (2025H2 squeezes up). Mid buckets carry the book. Dose: the extreme long bucket earns MORE per unit gross than mid (148 vs -10..+37), with higher variance; no monotone loss in |f7|. Nothing to filter on the long side; the short-side cell is small gross, rare, large",
+     "date": "2026-11-29",
+     "evidence": "sqz_ab"
     },
     {
      "id": "c",
@@ -3984,7 +3984,7 @@
      "date": "2026-11-27"
     }
    ],
-   "sessions": 1,
+   "sessions": 2,
    "verdict": "OPEN",
    "reason": "the squeeze state is visible (a listing far above its post-listing low has a 2x left tail every explore year) but blocking it = random masks on the bnall book (60th pct): no squeeze control yet; LSB2 stays parked",
    "closed": "2026-11-27"

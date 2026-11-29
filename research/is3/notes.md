@@ -2214,3 +2214,11 @@ No chat records (retro 11-29 said 'too few days'). At ~25-30 % vol a 17-day sd i
  note it; < 2 % under both samples -> look for a fault first (b/c attribution), not luck.
 LDD a-e (is3_ldd*.py, ldd_a..e.json): P(-9.3 %/17 d) 1-4 % under backtest; loss = AKE/EVAA/IDOL/INIT jumps; replica held 0 AKE because band .01 (HL $10) never opens BN targets < 1 %, live ($5) did.
  Mix SR 1.81 (.01) vs 1.64 (.005), diff +.6..+2.3 %/yr every year 2021-25, +19.6 in 2026; kept-out coin-days vol 186 %. FIX committed: live band = max(min, .01 x eq) (paper.no_trade_frac). CLOSED OPEN.
+
+## SQZ squeezed coins in the whole main_bn mix (think-through 17:1x UTC 11-29, before any run)
+No chat records (from CRY: carry's 2025 loss = two-sided squeeze tails; LDD: live's loss = micro-cap jumps). The mix holds squeezed coins via three routes: carry/carry_trend long the receivers,
+ xsmom/flow long the risers (often the squeezed-up shorts' coins) and short the payers. Unstated: who is trapped = the side paying extreme funding; the exit is a jump against them (short squeeze up,
+ or the long side's unlock dump), so P&L in |f7| > 50 bp/d coin-days is jump P&L with funding as the premium. Now that live uses the .01 band (LDD), the tiniest vol-scaled weights are out; what is left
+ is the size the book really carries. Change my mind: extreme-bucket gross share < 10 % and its net P&L share within +-20 % of its gross share every half -> not a special risk, nothing to do;
+ extreme-bucket net negative in >= 3 of 4 halves 2025-26 with price loss > funding -> a live risk to price into the expectation (and a filter idea for a research session).
+SQZ a/b (is3_sqz.py, sqz_ab.json): squeezed longs = funding harvest net + in 5/8 halves (26H1 +15.5 %), per unit gross +94..+372 bp/d 5/6 years; the tail is high-funding SHORTS (2025H2 -9.1 % on 1.4 % gross, top-3 .57).
