@@ -2172,3 +2172,5 @@ No chat records (from SMB). Live main_bn gross .53 vs bnall 1d replica .31 (11-2
  BTC hedge; (3) carry_trend's BTC +.275 = a different trend state on 4h bars; (4) main_scale. Change my mind: if the live-panel rebuild matches the targets table (known answer) and the
  bnall-restricted-to-live-universe replica stays at ~.31, bar size / vol estimation is the cause -> live runs hotter than every BN backtest and its vol/DD expectation must be scaled.
 RLG a (is3_rlg.py, rlg_ab.json): live = live-panel rebuild exactly; live/research gross 1.45x median on both legs (blend 1.2-2.3, flow 1.1-1.8), signals same ex-BTC (.8-.97).
+RLG b (is3_rlg_b.py, rlg_b.json): live panel aggregated to 1d == bnall 1d replica exactly (both legs, 14 days): universe/source irrelevant. Cause = 4h covariance in vol_target: live weights are .25 ex-ante
+ on 4h cov but .30-.39 on daily cov (x1.38 blend, x1.48 flow); per-coin 1d/4h vol .93, so it is cross-coin lead-lag (portfolio variance ratio ~2), not coin vol. Form c: does realised daily vol of live/long history confirm?

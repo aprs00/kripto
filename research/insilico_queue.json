@@ -10113,7 +10113,10 @@
     {
      "id": "b",
      "what": "b: attribution: rebuild the replica on the live BN panel (venue_bn.live_panel, 4h) vs bnall 1d restricted to live's recorded universe: which switch closes the gap (universe / bar size / vol-target lookback / funding panel)",
-     "status": "planned"
+     "status": "done",
+     "result": "live 4h panel aggregated to 1d = bnall 1d replica exactly (gross equal, corr 1.00, 14 days, both legs): universe/data source/funding explain nothing. Whole gap = bar size in vol_target: live weights' ex-ante vol is .25 on 4h cov (x6x365) but .30-.36 (blend) / .35-.39 (flow) on daily cov of the same 60 days (ratio med 1.38/1.48). Per coin 1d/4h ann vol .93 (no per-coin effect): the long-short portfolio's 4h returns are positively autocorrelated (lead-lag across coins). Live runs ~1.4x the risk every BN backtest assumes",
+     "date": "2026-11-29",
+     "evidence": "rlg_b"
     },
     {
      "id": "c",
