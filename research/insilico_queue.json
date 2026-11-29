@@ -10001,7 +10001,7 @@
    "group": "T",
    "title": "$200 twins as live holds them: is small:main_bn a rounded-up BTC hedge, and which $200 rule fixes it (SMBH precheck)",
    "src": "insilico BNY d 11-29 (bny_d.json: $200 main_bn 2025-26 deployed .25, SR -.18); backlog SMBH, SMX, CTG",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T12:57",
    "sessions": 1,
    "forms": [
@@ -10032,7 +10032,10 @@
     {
      "id": "d",
      "what": "d: same check for small:main on HL ($10 minimum, deployed .72): does the HL twin hold the strategy or a few rounded names",
-     "status": "planned"
+     "status": "done",
+     "result": "HL main (blend LS+lowvol+tsmom lam .33, x main_scale .87, apply_risk) at $200 with SMX $10 rounding, hl 1d by year 2023-26: deployed .88/.70/.64/.77, names 9.1/7.5/6.2/10.3, BTC share of gross .37/.52/.61/.35, daily corr with $1,000 .89/.79/.60/.87, SR $200 vs $1,000 1.28 vs 1.10 / -.04 vs .46 / 2.17 vs 2.75 / 2.18 vs 2.03; full 1.27 vs 1.65. Live post-SMX (11-29) 7 names, BTC 36 %, deployed .72 = inside the replica's range. The HL twin holds the strategy in a BTC-heavy, 6-10-name form: a usable proxy, about .4 SR below the $1,000 book",
+     "date": "2026-11-29",
+     "evidence": "smb_d"
     },
     {
      "id": "e",
@@ -10044,7 +10047,10 @@
      "evidence": "smb_e"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "The $200 Binance twin is not a stable object: its deployment is a steep function of the book's gross (x1 -> x2: .25 -> .69 in 2025-26) because the per-name targets sit near half the $5 minimum, so its Sharpe is name-count noise (.05..1.32 between adjacent doses); no pre-written $200 rule (drop/scale the hedge, top-8) beats plain SMX in both samples. Before SMX the twins were BTC-only (HL) and 2-4 names (BN); after SMX 11/7 names. The HL $200 twin is a usable proxy (SR 1.27 vs 1.65). Report $200 BN by deployed share + names; judge forward on live post-SMX days.",
+   "closed": "2026-11-29"
   },
   {
    "id": "FSC",

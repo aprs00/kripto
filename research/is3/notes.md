@@ -2155,3 +2155,4 @@ SMB a (is3_smb.py, smb_ad.json): pre-SMX twins = BTC-only (HL) / 2-4 names (BN),
 SMB b (is3_smb_b.py, smb_b.json): $200 replica 2025-26 holds ~1 name (R2 SR .05, deployed .25) but live post-SMX holds 11: replica per-name weight half of live's -> $200 sits on the half-minimum cliff; form e = gross dose.
 SMB e (is3_smb_e.py, smb_e.json): $200 deployed .25->.69 as book gross x1->x2; SR .05/1.32/.67/.70 = name-count noise. Live ~ x1.2.
 SMB c (is3_smb_c.py, smb_c.json): nohedge / scaled hedge / top-8 concentrate vs SMX at m 1, 1.3: none wins both samples at both doses (top-8 explore +.6-.9, confirm +.65 / -1.03). No $200 rule.
+SMB d (is3_smb_d.py, smb_d.json): HL $200 twin deployed .64-.88, 6-10 names, BTC .35-.61 of gross, corr .6-.9, SR 1.27 vs 1.65: a usable proxy. CLOSED OPEN.
