@@ -10478,6 +10478,62 @@
    "verdict": "OPEN",
    "reason": "an explicit high-vol exclusion fails its explore precondition (2021-23: top vol decile earns most, +57 vs placebo 25 bp/d per unit gross; small weights do not lose; positions only opened at the looser band earn ~0). The .01 band's consistent gain is a resize/turnover band effect; its 2026 size is jump luck in a few tiny names. Confirm 2024-26 never opened. Not DEAD: listing-age or funding-state conditioned forms untried, low prior",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "HLQ",
+   "prio": 1.3,
+   "group": "T",
+   "title": "HL main book under its live rules (band .01, fee 4.5 bp, x main_scale): expectation at $1,000 and $200 and its band sensitivity, the HL counterpart of RQX/LDD",
+   "src": "insilico RQX/LDD 11-29 (main_bn's result moved with the band and scale); main_scale now .83 vs written .871",
+   "status": "todo",
+   "due": "2026-11-29T17:25",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: $1,000 HL main (blend_nested live config) on hl 1d x .871: SR, ann, vol, maxDD, worst month 2023-26 / 2025-26 / 2026, 20-d block CI of 2025-26 SR; and at x .83",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: $200 HL twin: SMX round-up to $10 / 200, band 10/200: SR, deployed share, names, corr with the $1,000 book, 2025-26",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: band sensitivity .005 / .01 / .02 on HL main (as LDD d/e on BN): SR and ann by year; if HL shows the BN-like dependence, name it in the expectation",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "LVF",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Forward judge of the LDD fix: live main_bn vs its research replica after 11-29 (band .01 live)",
+   "src": "insilico LDD 11-29 (replica vs live 11-12..11-28 corr .73, cum -7.0 vs -9.0 %, gap = AKE the replica could not hold)",
+   "status": "todo",
+   "due": "2026-11-29T17:25",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: at >= 14 live days after 11-29: rerun research.studies.is3_ldd_c with the composition and scale by date for 11-30 onward: daily corr, cum gap, gap sd; pass = corr >= .9 (LVB's main corr .97-1.00 standard)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if corr < .9: per-coin decomposition of the worst gap days (as LDD b), name the input that differs",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the result into the live-vs-backtest scoreboard line and close",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
