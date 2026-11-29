@@ -1,0 +1,702 @@
+{
+ "default_lb7_ed1": {
+  "identity_corr": 1.0,
+  "identity_maxabs_bp": 0.12,
+  "halves": {
+   "2023H1": {
+    "SR": 2.31,
+    "net%": 22.5,
+    "gross": 1.09,
+    "long_price%": 26.2,
+    "long_fund%": 4.7,
+    "short_price%": -8.0,
+    "short_fund%": 2.5,
+    "cost%": 2.9,
+    "worst5": [
+     {
+      "coin": "CTSI",
+      "pnl%": -4.54,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -3.2
+     },
+     {
+      "coin": "LINA",
+      "pnl%": -4.05,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -24.2
+     },
+     {
+      "coin": "BTC",
+      "pnl%": -3.6,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 2.0
+     },
+     {
+      "coin": "FTM",
+      "pnl%": -2.91,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 2.6
+     },
+     {
+      "coin": "1000SHIB",
+      "pnl%": -2.7,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 3.5
+     }
+    ],
+    "worst5_sum%": -17.8
+   },
+   "2023H2": {
+    "SR": 1.78,
+    "net%": 17.4,
+    "gross": 0.86,
+    "long_price%": 22.1,
+    "long_fund%": 16.4,
+    "short_price%": -21.4,
+    "short_fund%": 2.7,
+    "cost%": 2.3,
+    "worst5": [
+     {
+      "coin": "ARK",
+      "pnl%": -4.84,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -2.6
+     },
+     {
+      "coin": "STORJ",
+      "pnl%": -3.32,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -2.9
+     },
+     {
+      "coin": "BTC",
+      "pnl%": -3.17,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 2.2
+     },
+     {
+      "coin": "OP",
+      "pnl%": -2.77,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 3.7
+     },
+     {
+      "coin": "APE",
+      "pnl%": -2.11,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -0.9
+     }
+    ],
+    "worst5_sum%": -16.2
+   },
+   "2024H1": {
+    "SR": 0.52,
+    "net%": 4.3,
+    "gross": 0.73,
+    "long_price%": 2.6,
+    "long_fund%": -1.6,
+    "short_price%": 1.1,
+    "short_fund%": 4.1,
+    "cost%": 1.9,
+    "worst5": [
+     {
+      "coin": "WIF",
+      "pnl%": -3.94,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 13.6
+     },
+     {
+      "coin": "1000PEPE",
+      "pnl%": -3.41,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 9.3
+     },
+     {
+      "coin": "FTM",
+      "pnl%": -2.31,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 3.9
+     },
+     {
+      "coin": "HIGH",
+      "pnl%": -2.27,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -0.6
+     },
+     {
+      "coin": "ENA",
+      "pnl%": -1.95,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -8.7
+     }
+    ],
+    "worst5_sum%": -13.9
+   },
+   "2024H2": {
+    "SR": 5.04,
+    "net%": 49.1,
+    "gross": 0.84,
+    "long_price%": 31.7,
+    "long_fund%": 2.4,
+    "short_price%": 14.7,
+    "short_fund%": 2.6,
+    "cost%": 2.2,
+    "worst5": [
+     {
+      "coin": "1000FLOKI",
+      "pnl%": -3.92,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -2.0
+     },
+     {
+      "coin": "POPCAT",
+      "pnl%": -2.95,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.8
+     },
+     {
+      "coin": "PEOPLE",
+      "pnl%": -2.3,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 1.7
+     },
+     {
+      "coin": "BCH",
+      "pnl%": -1.9,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -4.7
+     },
+     {
+      "coin": "NEIROETH",
+      "pnl%": -1.56,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 10.8
+     }
+    ],
+    "worst5_sum%": -12.6
+   },
+   "2025H1": {
+    "SR": 0.66,
+    "net%": 6.5,
+    "gross": 0.61,
+    "long_price%": -25.2,
+    "long_fund%": 10.8,
+    "short_price%": 21.5,
+    "short_fund%": 0.9,
+    "cost%": 1.5,
+    "worst5": [
+     {
+      "coin": "WCT",
+      "pnl%": -2.4,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -56.8
+     },
+     {
+      "coin": "AUCTION",
+      "pnl%": -2.05,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -74.9
+     },
+     {
+      "coin": "API3",
+      "pnl%": -1.55,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -34.6
+     },
+     {
+      "coin": "ALCH",
+      "pnl%": -1.51,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 7.1
+     },
+     {
+      "coin": "AGLD",
+      "pnl%": -1.5,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -19.1
+     }
+    ],
+    "worst5_sum%": -9.0
+   },
+   "2025H2": {
+    "SR": -1.85,
+    "net%": -15.5,
+    "gross": 0.35,
+    "long_price%": -7.0,
+    "long_fund%": 10.5,
+    "short_price%": -18.7,
+    "short_fund%": 0.7,
+    "cost%": 0.9,
+    "worst5": [
+     {
+      "coin": "MYX",
+      "pnl%": -11.18,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -208.1
+     },
+     {
+      "coin": "AIA",
+      "pnl%": -5.87,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -58.6
+     },
+     {
+      "coin": "LIGHT",
+      "pnl%": -4.97,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -69.7
+     },
+     {
+      "coin": "BANANAS31",
+      "pnl%": -3.37,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -10.4
+     },
+     {
+      "coin": "SPK",
+      "pnl%": -1.48,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -37.2
+     }
+    ],
+    "worst5_sum%": -26.9
+   },
+   "2026H1": {
+    "SR": 1.82,
+    "net%": 18.0,
+    "gross": 0.34,
+    "long_price%": -6.6,
+    "long_fund%": 19.0,
+    "short_price%": 5.3,
+    "short_fund%": 1.1,
+    "cost%": 0.8,
+    "worst5": [
+     {
+      "coin": "PIPPIN",
+      "pnl%": -5.74,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -65.2
+     },
+     {
+      "coin": "BTC",
+      "pnl%": -4.44,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 0.3
+     },
+     {
+      "coin": "VELVET",
+      "pnl%": -2.98,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.5
+     },
+     {
+      "coin": "EDEN",
+      "pnl%": -1.49,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -19.6
+     },
+     {
+      "coin": "BULLA",
+      "pnl%": -1.33,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -50.4
+     }
+    ],
+    "worst5_sum%": -16.0
+   },
+   "2026H2": {
+    "SR": -0.19,
+    "net%": -1.3,
+    "gross": 0.29,
+    "long_price%": -11.6,
+    "long_fund%": 8.8,
+    "short_price%": 1.5,
+    "short_fund%": 0.6,
+    "cost%": 0.6,
+    "worst5": [
+     {
+      "coin": "LAB",
+      "pnl%": -1.68,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -192.0
+     },
+     {
+      "coin": "BTC",
+      "pnl%": -1.38,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 1.7
+     },
+     {
+      "coin": "BANK",
+      "pnl%": -1.34,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -37.2
+     },
+     {
+      "coin": "SLX",
+      "pnl%": -1.26,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -147.7
+     },
+     {
+      "coin": "AGT",
+      "pnl%": -1.21,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 12.3
+     }
+    ],
+    "worst5_sum%": -6.9
+   }
+  }
+ },
+ "wf_lb1_ed3": {
+  "identity_corr": 1.0,
+  "identity_maxabs_bp": 0.16,
+  "halves": {
+   "2023H1": {
+    "SR": 2.62,
+    "net%": 27.2,
+    "gross": 1.07,
+    "long_price%": 34.9,
+    "long_fund%": 5.6,
+    "short_price%": -11.4,
+    "short_fund%": 2.5,
+    "cost%": 4.4,
+    "worst5": [
+     {
+      "coin": "OP",
+      "pnl%": -4.63,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 1.1
+     },
+     {
+      "coin": "MAGIC",
+      "pnl%": -2.95,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 2.4
+     },
+     {
+      "coin": "1000SHIB",
+      "pnl%": -2.09,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 3.4
+     },
+     {
+      "coin": "KAVA",
+      "pnl%": -2.03,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -13.1
+     },
+     {
+      "coin": "LTC",
+      "pnl%": -1.98,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 2.3
+     }
+    ],
+    "worst5_sum%": -13.7
+   },
+   "2023H2": {
+    "SR": 1.43,
+    "net%": 13.4,
+    "gross": 0.82,
+    "long_price%": 16.1,
+    "long_fund%": 17.7,
+    "short_price%": -20.1,
+    "short_fund%": 2.7,
+    "cost%": 2.9,
+    "worst5": [
+     {
+      "coin": "ARK",
+      "pnl%": -5.95,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -1.9
+     },
+     {
+      "coin": "STORJ",
+      "pnl%": -3.68,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -2.4
+     },
+     {
+      "coin": "OP",
+      "pnl%": -2.96,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 3.7
+     },
+     {
+      "coin": "LINK",
+      "pnl%": -2.38,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 2.9
+     },
+     {
+      "coin": "1000PEPE",
+      "pnl%": -1.96,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 3.8
+     }
+    ],
+    "worst5_sum%": -16.9
+   },
+   "2024H1": {
+    "SR": -0.36,
+    "net%": -3.2,
+    "gross": 0.74,
+    "long_price%": 1.3,
+    "long_fund%": -1.5,
+    "short_price%": -4.4,
+    "short_fund%": 4.2,
+    "cost%": 2.8,
+    "worst5": [
+     {
+      "coin": "WIF",
+      "pnl%": -7.67,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 13.7
+     },
+     {
+      "coin": "1000PEPE",
+      "pnl%": -5.0,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 9.4
+     },
+     {
+      "coin": "ENA",
+      "pnl%": -3.25,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -8.7
+     },
+     {
+      "coin": "ETHFI",
+      "pnl%": -2.72,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -2.6
+     },
+     {
+      "coin": "XAI",
+      "pnl%": -1.83,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.6
+     }
+    ],
+    "worst5_sum%": -20.5
+   },
+   "2024H2": {
+    "SR": 2.91,
+    "net%": 28.9,
+    "gross": 0.81,
+    "long_price%": 22.6,
+    "long_fund%": 2.6,
+    "short_price%": 4.5,
+    "short_fund%": 2.6,
+    "cost%": 3.4,
+    "worst5": [
+     {
+      "coin": "FET",
+      "pnl%": -4.58,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 0.6
+     },
+     {
+      "coin": "1000FLOKI",
+      "pnl%": -3.9,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -1.9
+     },
+     {
+      "coin": "POPCAT",
+      "pnl%": -2.85,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 12.0
+     },
+     {
+      "coin": "NEIROETH",
+      "pnl%": -1.54,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.3
+     },
+     {
+      "coin": "BCH",
+      "pnl%": -1.48,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -4.4
+     }
+    ],
+    "worst5_sum%": -14.3
+   },
+   "2025H1": {
+    "SR": -0.21,
+    "net%": -2.0,
+    "gross": 0.61,
+    "long_price%": -25.8,
+    "long_fund%": 9.6,
+    "short_price%": 15.6,
+    "short_fund%": 0.8,
+    "cost%": 2.2,
+    "worst5": [
+     {
+      "coin": "WCT",
+      "pnl%": -2.56,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -54.3
+     },
+     {
+      "coin": "AUCTION",
+      "pnl%": -2.07,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -71.4
+     },
+     {
+      "coin": "USUAL",
+      "pnl%": -1.91,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -40.1
+     },
+     {
+      "coin": "AGLD",
+      "pnl%": -1.76,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -17.9
+     },
+     {
+      "coin": "ENA",
+      "pnl%": -1.75,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -4.3
+     }
+    ],
+    "worst5_sum%": -10.1
+   },
+   "2025H2": {
+    "SR": -1.11,
+    "net%": -10.1,
+    "gross": 0.35,
+    "long_price%": -4.6,
+    "long_fund%": 8.5,
+    "short_price%": -13.1,
+    "short_fund%": 0.2,
+    "cost%": 1.2,
+    "worst5": [
+     {
+      "coin": "MYX",
+      "pnl%": -12.23,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -190.1
+     },
+     {
+      "coin": "LIGHT",
+      "pnl%": -4.57,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -63.6
+     },
+     {
+      "coin": "AIA",
+      "pnl%": -3.01,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -58.4
+     },
+     {
+      "coin": "BANANAS31",
+      "pnl%": -1.28,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -9.8
+     },
+     {
+      "coin": "LINK",
+      "pnl%": -0.96,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 1.7
+     }
+    ],
+    "worst5_sum%": -22.0
+   },
+   "2026H1": {
+    "SR": 0.44,
+    "net%": 3.8,
+    "gross": 0.32,
+    "long_price%": -9.5,
+    "long_fund%": 18.6,
+    "short_price%": -5.4,
+    "short_fund%": 1.1,
+    "cost%": 0.9,
+    "worst5": [
+     {
+      "coin": "VELVET",
+      "pnl%": -4.12,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.3
+     },
+     {
+      "coin": "PIPPIN",
+      "pnl%": -3.11,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -63.8
+     },
+     {
+      "coin": "SIREN",
+      "pnl%": -2.09,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -70.7
+     },
+     {
+      "coin": "BULLA",
+      "pnl%": -1.88,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -44.0
+     },
+     {
+      "coin": "EDEN",
+      "pnl%": -1.5,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -17.8
+     }
+    ],
+    "worst5_sum%": -12.7
+   },
+   "2026H2": {
+    "SR": -1.0,
+    "net%": -5.9,
+    "gross": 0.27,
+    "long_price%": -13.0,
+    "long_fund%": 7.3,
+    "short_price%": -0.4,
+    "short_fund%": 0.8,
+    "cost%": 0.6,
+    "worst5": [
+     {
+      "coin": "AKE",
+      "pnl%": -5.69,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -10.2
+     },
+     {
+      "coin": "AGT",
+      "pnl%": -2.77,
+      "side": "S",
+      "mean_f7_bp_d_when_held": 11.5
+     },
+     {
+      "coin": "BTC",
+      "pnl%": -2.7,
+      "side": "L",
+      "mean_f7_bp_d_when_held": 1.7
+     },
+     {
+      "coin": "BTW",
+      "pnl%": -2.31,
+      "side": "S",
+      "mean_f7_bp_d_when_held": -30.4
+     },
+     {
+      "coin": "Q",
+      "pnl%": -1.52,
+      "side": "L",
+      "mean_f7_bp_d_when_held": -23.3
+     }
+    ],
+    "worst5_sum%": -15.0
+   }
+  }
+ }
+}

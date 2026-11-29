@@ -2174,3 +2174,13 @@ No chat records (from SMB). Live main_bn gross .53 vs bnall 1d replica .31 (11-2
 RLG a (is3_rlg.py, rlg_ab.json): live = live-panel rebuild exactly; live/research gross 1.45x median on both legs (blend 1.2-2.3, flow 1.1-1.8), signals same ex-BTC (.8-.97).
 RLG b (is3_rlg_b.py, rlg_b.json): live panel aggregated to 1d == bnall 1d replica exactly (both legs, 14 days): universe/source irrelevant. Cause = 4h covariance in vol_target: live weights are .25 ex-ante
  on 4h cov but .30-.39 on daily cov (x1.38 blend, x1.48 flow); per-coin 1d/4h vol .93, so it is cross-coin lead-lag (portfolio variance ratio ~2), not coin vol. Form c: does realised daily vol of live/long history confirm?
+
+## CRY carry's 2025-26 collapse on bnall (think-through 16:5x UTC 11-29, before any run)
+No chat records (from BNY a: carry WF OOS SR 1.97 -> -.40, the one book whose drop is significant, p .02 of 9 tests -> ~.17 after multiplicity). carry = short the top funding-payers, long the
+ receivers, beta-hedged; blend_nested@bn holds it with default params (1/6 of main_bn). In 2025-26 market funding was deeply negative and the receivers were squeezed small caps (-1..-4 %/d, CTD/CTF).
+ Unstated: carry has no trend filter, so it is long the squeezed coin through the unlock / hedge exit, when the trapped shorts leave and spot supply lands = the crash that pays for the funding;
+ and short the payers = the strong alts in a rally (short-squeeze on the short leg). Change my mind: top-5 coins >= 50 % of the 2025-26 loss and they sit in the extreme-negative-funding long
+ bucket -> a tail on one sleeve (a cap on |funding| rank or a trend filter is the fix to test, i.e. carry_trend already is); loss spread over buckets/coins -> funding stopped ranking residual
+ returns (regime) and carry's 1/3 in the blend is the question for the next nested refit, not a rule change now.
+CRY a (is3_cry.py, cry_a.json): carry (lb7 default and WF lb1/ed3) SR .66/-1.85/1.82/-.19 by half since 2025, gross 1.0 -> .3; long funding +9..+19 %/half vs long price -7..-25 %. 2025H2's -15.5 % = worst-5
+ -26.9 % (MYX/AIA/LIGHT squeezes, both sides). Tail on squeezed coins + funding given back in price; form b tests the dose by funding bucket.

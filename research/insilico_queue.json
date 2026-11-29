@@ -10132,14 +10132,17 @@
    "group": "T",
    "title": "carry on bnall collapsed in 2025-26 (OOS SR 1.97 -> -.40, the only significant book in BNY a): which leg, which coins, and does it reach main_bn",
    "src": "insilico BNY a 11-29 (bny_a.json); CTD/CTF/CTP (carry_trend income moved to extreme-negative-funding longs)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T13:07",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: carry (frozen bnall config, 1d) decomposed by half-year 2023-26 into long/short leg x price/funding/costs; top-5 coins' share of each half's loss",
-     "status": "planned"
+     "status": "done",
+     "result": "carry bnall 1d by half (default lb7 = blend's leg; WF lb1/ed3), identity exact: SR 2.3/1.8/.5/5.0 (2023-24) -> .66/-1.85/1.82/-.19 (2025H1-26H2), gross 1.0 -> .3. Long leg funding +11/+11/+19/+9 %/half but long price -25/-7/-7/-12: funding eaten. 2025H2 loss -15.5 % = worst-5 coins -26.9 % (MYX -11, AIA, LIGHT: squeezed, f7 -60..-208 bp/d), short leg price -18.7 (squeezes). lb1 the same pattern, worse. A tail on squeezed coins + price giving back funding, not a broad loss of the funding ranking (2024H2 +49 %, 2026H1 +18 %)",
+     "date": "2026-11-29",
+     "evidence": "cry_a"
     },
     {
      "id": "b",
