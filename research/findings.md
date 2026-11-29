@@ -331,21 +331,18 @@ thresholded BTC-residual reversion = resrev; hourly x-sec reversal = L1; minute 
 moves CONTINUE (price-only SR −0.72), intraday reversal is real (t ≈ 8) but 2–5 bp vs ≥ 12 bp round trip. Untried, low prior: bnall (T10).
 
 ### lowvol: betting against volatility, beta-hedged (2026-11-08, re-run 11-09) → OPEN, 4 forms failed on Binance with a diagnosis (LV1 2026-11-26); HL blend leg
-HL WF −0.24; BN-82 0.44 (med −0.01); default config HL full-sample 0.90 → picked by blend_nested on HL. LV1 (PC, bnall 1d survivorship-free, explore 2020–23 / confirm 2024+,
-rank-hedged net of funding, before costs; no WF by the pre-written rule): total top-30 −0.06/−0.06, idio vol −0.06/−0.09, top-100 0.02/0.01, idio top-100 0.11/−0.08.
-**Why:** price-only is positive (0.17–0.31 / 0.69–0.92) but the high-vol shorts are crowded (confirm Q5 funding mean −102%/yr, median +9.7%: RIVER, LAB, PIPPIN, MYX), so the
-short leg pays its price gain back in funding; delistings few (9/15 in top-100), not survivorship; 2021 −0.9 every form. Its HL 0.90 rests on ~2 y: a warning for the HL main
-book's blend leg (refit 2027-01-02 decides by rule). Untried: short leg excluding negative-funding names (shaped after confirm: needs HL/forward as its confirm). R1 = (c).
-LV2 (2026-11-27, is3_lv2.py): dropping negative-funding shorts = random drops (2020-23), funding-adjusted vol ranks = price ranks. HL leg check (funding backfilled to 2023-05): SR 0.70, 2023 −0.01 / 2024 0.50 / **2025 2.36** / 2026 −0.11, without its best 10 days 0.23, pays 4–5 %/yr funding every year: **FRAGILE**, the HL main book's lowvol leg is one year deep (input for the 2027-01-02 refit and the next research session). **Research 11-27:** the HL panel already holds that funding; nested_choice hl still picks lowvol at every 2026 refit (expanding SR 0.73): no change by rule.
+- HL WF −0.24; BN-82 .44; HL full-sample .90 → picked by blend_nested on HL (nested_choice keeps it at every 2026 refit).
+- LV1 (bnall survivorship-free, explore 2020–23 / confirm 2024+): 4 forms −0.09…+0.11: price-only positive (.17–.92) but crowded high-vol shorts pay it back in funding (confirm Q5 −102 %/yr mean).
+- LV2: dropping negative-funding shorts = random drops. HL leg SR .70 but 2025 alone 2.36, w/o best 10 days .23, pays 4–5 %/yr funding: FRAGILE, one year deep.
+- LVH: works on HL and on bnall restricted to HL-listed coins (.90), not full bnall (.05): a universe effect. Input for the 2027-01-02 refit.
+- Full detail: research/is3/lowvol_summary.md.
 
 ### funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3)
-FC1C (2026-11-27, HL funding backfilled to 2023-05, is3_fc1c*.py): gap top-10% short 2023-05..2024-06 +39 bp net, t_price 1.4, 2023 −175 / 2024 +189, U-shaped dose: FAIL. As a listing_short filter (exit gap≤0 shorts) dSR −0.13; the
-dose was REVERSED (high-gap shorts −106 bp next day): blocking high-gap shorts explore +0.74 SR (lag-robust) → frozen confirm 2025-07+ +0.08 at 92nd pct: FAIL. (c) gap SLOPE (|7d|≥|14d|) as fspread_hold entry gate: dSR +0.45 (97th pct) but ann 26.6→25.0%, 2024 half down,
-per-trip dose reversed: FAIL (book slot-bound, P&L all funding). Gap = carry, not a crowding/price signal.
-WF HL −0.81, BN −0.42. FC1 (PC, research/studies/fc1_funding_contra.py, bnall top-100 explore 2020–23, rule: price leg t>2 every year, corr carry<0.5; nothing passed → no confirm, no WF):
-(a) long funding < −0.3%/d: price leg t −2.4..0.4; new listings −84..−96 bp/d (hedged supply, = listing_short); seasoned top-30 SR 1.63 is funding (+100 bp/d), top-10 days 104% of net
-(TRB/AXS/BLZ), corr carry 0.46 = carry's long tail. (b) short funding > 0.1%/d after a 1–7 d stall: −35..−60 bp/d whatever the stall; loss = worst 1% (squeezes); the working filter is
-carry_trend's 14–56 d trend. (c) short top-10% HL−BN gap +122..148 bp/7 d, t 1.1–1.5, only 12 mo (local HL funding from 2024-07), corr listing_short 0.49 → re-explore pre-2024-07 on the server.
+- WF HL −0.81, BN −0.42. FC1 (bnall explore 2020–23, rule: price leg t > 2 every year, corr carry < .5): nothing passed; long extreme-negative funding = funding income (carry's tail), not price.
+- Short funding spikes after a stall: −35..−60 bp/d, loss in the worst 1 % (squeezes); the working filter is carry_trend's trend.
+- HL−BN gap (FC1C, HL funding to 2023-05): top-10 % short +39 bp net, 2023 −175 / 2024 +189, U-shaped dose: FAIL; as listing_short / fspread filters: frozen confirms FAIL.
+- Verdict: the gap is carry, not a crowding/price signal.
+- Full detail: research/is3/funding_contra_summary.md.
 
 ### resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD (audited 2026-11-29: holds)
 New angle vs xsrev (threshold, residuals, low turnover). Still 0/9 >0 on HL 1d (OOS −0.59), bnall 1d (−0.85), BN 4h (−1.13);
@@ -470,13 +467,11 @@ volume and the small-sold/large-bought split (n=93) add nothing; failed breaks o
 low, with and without the size split) that is three formulations; reason: reclaiming ANY broken low is followed by the generic dip bounce.
 
 ### lshock, second pass (InSilico R5, 2026-11-15) → OPEN (tail-event; unchanged verdict, better understood)
-**Correction 11-22:** of L1–L6 only L1 (+ a z dose-response) has code. L2 premium, L3 cascade-only, L4 wait-for-end, L5 risk filter, L6 pessimistic fills were NOT run; E1's live book was never started. → IS3
-Dose-response on 2021–23 is monotonic (z=4 +6 bp, 5 +28, 6 +70, 8 +150, 10 +194 net per trade; short side negative; half engulf ≈ 0): what
-forced selling predicts. But held-out, z=8: original coins 2024–26 +219 bp of which −3 bp without the three best days; 20 unseen coins +188 bp,
-+30 without them, days with 1–2 triggers −6 bp. Open-interest split fails (5-min OI too coarse, missing in the wildest minutes). The pattern
-exists only on 1-minute bars (5-min: 21 trades, negative). **Pre-registered test on 53 unseen coins, z=8: +44.8 bp net (n=387), both periods
-and 1–2-trigger days positive, but t on daily sums 1.57 → NOT confirmed.** All 73 never-selected coins, z=8: +91 bp (n=571, 181 days), every year
-positive, 64% of trade-days profitable, t 1.9 on daily sums / 2.4 with one vote per day; three days = 73% of P&L, the rest +27 bp. → E1 (live book, z=8).
+- Liquidation-bar reversal on 1-min bars: dose monotone on 2021–23 (z 4 +6 bp … z 10 +194 net/trade); short side negative; only on 1-min bars.
+- Held-out z=8: original coins 2024–26 +219 bp but −3 without the 3 best days; pre-registered 53 unseen coins +44.8 bp (n 387), t 1.57 → NOT confirmed.
+- All 73 never-selected coins z=8 +91 bp (n 571), t 1.9 daily / 2.4 one vote per day; 3 days = 73 % of P&L: a tail-event effect.
+- Correction 11-22: only L1 + dose had code; the E1 live book was never started → E1H weekly HL replay (forward).
+- Full detail: research/is3/lshock_summary.md.
 
 ### spike_high_short: short a new 20-day high made on a volume spike (InSilico R8, bnall + hl 1d, 2026-11-15) → DEAD as a trade (median effect real)
 Event study: such coins lag the top-100 by 170 bp (2020–23, t −3.1) and 374 bp (2024–26, t −7.0) over 10 days in log terms; low-volume highs
@@ -566,14 +561,11 @@ low-volume exit is also a squeeze filter (thin dying coins, volume returning on 
 (threshold names cost ≈ 3× the model live). research/studies/t2b_hyst.py.
 
 ### InSilico T1 resting bids 30 σ below the last price, causal top-20 coins, exit 60 min (2026-11-22, is3_ladtop.py) → CONFIRMED; incubation 2026-11-27 (overlay sleeve of main_bn)
-2026-11-27: incubation, alloc 1.0 as an overlay sleeve of main_bn + small:main_bn (design.md 'Overlay sleeves'; `sleeve` table); held back 11-23..27 by an unwritten clause (my error).
-Explore 2021–23 +187 bp/fill (n 644, 215 d, every year +), pre-registered 2024–25 +259 (n 356, p .001, two lottery fills 35% of it), 2026 vault once +203 (n 142, p .006, ex-top3 +150).
-Account 10% × 5 slots: SR 2.3 / 1.9 / 2.8, cagr 35–38%, worst booked day −8%; 5% size halves everything. Any-coin version refuted (60 fresh coins +13 bp), so the narrowing to liquid coins was post hoc before the vault.
-Not yet real: entry at max(limit, minute close) +115 / +150 / +84 (2026 p .18), so the edge is the resting fill; 2025-10-10 marks −34% inside the hour at 10% size (booked −8%). Stops, calm filters and "don't quote when BTC falls" all make it worse
-(the cascade is what pays). Needs: live resting-order paper with real queue and outage behaviour, walk-forward, costs ×2 (E2).
-E2a 2026-11-23 (is3_e2.py, registered WF `ladder`/bntop20_1m): 18 configs k20–40 × hold 15–240 × slots 5/10, 5%/order, PERCENT_PRICE band: OOS SR 1.94, +14.7%/yr, booked mdd −6%, DSR .98, every year +; all 18 positive but the pick < grid avg 2.19, so trade the FROZEN k30 h60 (2.14; 2× cost 2.04; one bar late 2.14; $200 2.16). Incubation-eligible on Binance; the live resting-order book (E2b) is the missing proof.
-E2b 2026-11-23: live paper book running (kripto/ladder.py, kripto-ladder.service): shadow:ladder@bn $2,000 + small $200, candidate, one-bar-late quotes, fills only 30 bp through on later minutes. Not in main_bn until live fills match the backtest (~5 fills/week, ~116 bp/fill gross one-bar-late).
-E2c/d 2026-11-23 (is3_e2risk.py, is3_e2d.py): minute-low mark worst −17% of equity at 5%/order (2025-10-10, 2024-01-03) vs booked worst day −4.6%; daily loss caps change nothing (loss lands in one batch minute); exits 3 h late on cascade days do not hurt. Not short insurance: +11% in the main_bn mix's 20 worst weeks, weekly corr −0.12. Live size cut to 2.9% (pre-set: −50% on the largest batch, 17 fills, must stay above the 25% kill); BTC no longer fills in the $2,000 shadow.
+- Rule: resting bids 30 σ below the last price on the causal top-20 Binance coins, exit 60 min. Explore 2021–23 +187 bp/fill (n 644), pre-registered 2024–25 +259 (p .001), 2026 vault once +203 (p .006).
+- WF E2a (18 configs): OOS SR 1.94, +14.7 %/yr, booked mdd −6 %, DSR .98, every year +; trade the FROZEN k30 h60 (2.14; 2× cost 2.04; $200 2.16). Any-coin version refuted.
+- The edge is the resting fill (market entry +84..150 bp, 2026 p .18); stops/calm filters hurt (the cascade pays). Minute-mark worst −17 % at 5 %/order (2025-10-10): live size 2.9 %.
+- Live: kripto/ladder.py since 11-23; incubation 11-27 as an overlay sleeve of main_bn (held back 4 days by my unwritten clause). DSR depends on trial counting (DSP2: .895–.975).
+- Full detail: research/is3/t1_ladder_summary.md.
 
 ### HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (too few: 7 fills)
 Our websocket minute bars (data/hl/flow, 60 coins, 11-12..11-27 = explore; confirm = 11-28 onward, accrues). Frozen ladder@bn rule, HL fees + 5 bp exit slip: 7 fills / 15 d (Binance shadow: 2 since 11-23),
@@ -761,14 +753,12 @@ survives entry depth). From the ladder's own quote there is NO gap (+8 bp): hole
 (one-sided flushes bounce MORE, as T1). Only tradeable form (taker add-on at t+1 on holes) confirm 2024–25: −27 bp vs flush (2025 −210, MDE 180) → FAIL. Nothing for the live ladder.
 
 ### T9F post-only / rest-below execution for the Binance daily books (flow, carry_trend, carry, xsmom; 2026-11-28 insilico, research/studies/is3_t9f.py, not registered) → OPEN (fill-model-bound; backlog T9G)
-bnall 1d explore 2021–23, fills from bn100 1h (strict trade-through within 24 h, sim = bt.run exactly): 98–99.7 % fill; filled orders not adversely selected; the unfilled 1–3 % run +4–7 %/24h.
-flow (taker 34.5 %/yr, costs 11.4): post-only at the close +4.9 %/yr at q0 but −2.3 at 5 bp stress. Rest k bp below, filled there, + 3 bp stress: k10 flow +2.1 (.55/1.12/4.47), carry_trend +2.7, carry +3.0, xsmom ≈ 0.
-Written bar (≥ +1 %/yr at 5 bp, every year) fails for every book; the passing k10 cells are post-hoc (16 per book): no confirm. The value is in the fill model; only live queue/trade-print fills decide (T9G).
-T9K dose (is3_t9f k/kp, t9k_*.json): flow rest k 10/20/30/50/100 bp +2.1/+3.6/+5.7/+9.1/+10.6 %/yr (fill 97→80 %); matched random-fill placebo: maker fee alone +7.8–9.0, the level k is paid
-back by selection ~1:1, k10 is 5.8 %/yr worse than random fills. HL slow legs +0.8–1.7 ≤ placebo. Frozen for T9G: flow k 50, carry_trend k 20 bp.
-T9L live replay (is3_t9l.py): 370 shadow:flow@bn orders 11-10..27 as k50 rest-below: fill 88 % (backtest 90 %); filled −264 vs unfilled +543 bp at 24 h; live slip 1.1 bp → maker saving ≈ 4 bp/unit.
-**T9C PRE-REGISTERED confirm 2024–26 (t9c_confirm.json): FAIL both.** flow k50 vs taker +11.3/+14.1/−1.0 %/yr, vs random fee-only fills +2.9/+4.7/−9.7 (pooled −0.16); carry_trend k20 +2.2/+4.2/+1.1 vs taker,
-−0.95 vs placebo. Out of sample the gain over taker = the maker fee; the resting depth buys nothing. T9G → LOW-MEDIUM (plain maker fills, forward only).
+- bnall 1d explore 2021–23, fills from bn100 1h (strict trade-through): 98–99.7 % fill; post-only at the close flow +4.9 %/yr at q0 but −2.3 at 5 bp stress; written bar fails every book.
+- T9K dose: rest k 10–100 bp below +2.1…+10.6 %/yr, but a matched random-fill placebo earns the maker fee alone (+7.8–9.0): the level is paid back by selection ~1:1.
+- T9L live replay of 370 flow@bn orders: k50 fill 88 % (backtest 90 %), filled −264 vs unfilled +543 bp at 24 h (adverse selection), maker saving ≈ 4 bp/unit.
+- T9C pre-registered confirm 2024–26: FAIL both (gain over taker = the maker fee; depth buys nothing). T9G → plain maker fills, forward ledger only.
+- Full detail: research/is3/t9f_summary.md.
+
 ### T9D post-only orders for PRB2's slow legs (backlog T9c, library N15; 2026-11-28 insilico, research/studies/is3_t9d.py, not registered) → OPEN (~+1 %/yr on HL, nothing on BN)
 BN-82 explore 2021–23: 99 % of slow-leg orders trade-through-fill within 24 h at the close (98.5 % in 1 h); filled orders' next-24h move = all orders' (no adverse selection); the 0.3–4 % unfilled run +450–700 bp/24h.
 Daily sim (known answer vs bt.run 0.0): BN post-only cuts costs 2.18 → .65 %/yr but nets +.9 %/yr at a 1-tick queue, 0 at 5 bp, −1.6 at 10 bp; envelope (taker beyond 1× step) in between.
@@ -923,14 +913,11 @@ Path stops −100/−50/−30 % (crossing close, gap paid ~−25 %): pooled mean
 Books with 5/10 concurrent names: SR −.08/−.16, with stop100 .30/.42; 2025–26 ≤ .5 everywhere. 4 squeeze controls failed (SQZ, LSV, LSW, stop): listing shorts stay HL-only.
 LSH hourly stop (is3_lsh.py): loss beyond the level −9 % (daily −30 %), more stop-outs on retracing squeezes, event mean unchanged (6.5 vs 6.9 %), vs placebo 4/7 years (2021): selection, not the gap. 5 controls failed.
 ### LSB new-listing shorts on Binance by year, HL-listed vs BN-only (2026-11-27 insilico, research/studies/is3_lsb.py, not registered) → OPEN (alive in the median; backlog LSB2)
-bnall listings reaching $1M 7-d volume, short-vs-BTC d2→d61 incl. funding: per month 7 / 5 / 3 / 8 / 11 / 20 / 5.7 (2020–26); median +36 / +22 / +24 / +35 / +41 / +35 / +23 %, win 69–85 %
-every year; mean +38 / −79 / +7 / +14 / +25 / +4 / +9 % (a squeezed minority; month-clustered t ≤ 3.1). Shorts pay 6–7 % funding per event in 2025–26. HL-listed vs BN-only flips sign by year.
-Binance still lists ~5× HL's 2026 rate: a candidate to refill the listing leg (LSB2).
-LSP precheck (is3_lsp.py): as an equal-weight book (bnall, band .005) SR .18, by year −1.64 / .42 / 1.49 / 1.22 / −.40 / −.33; alt shorts −44 / +41 / +9 / −12 / −7 / +2 %, the 2023–24 profit is
-the BTC hedge leg; worst days are single-name squeezes (MARSCOIN −11 % of equity 2026-09-03); w/o worst 10 days .66. The median event's decay does not survive equal weighting: LSB2 needs a squeeze control.
-SQZ (is3_sqz.py): the squeeze state is 'far above the post-listing low' (top quintile P(7-d loss > 20 %) 17 % vs 7–10 %, every 2021–23 year), but blocking it on the bnall book = random masks
-(dSR +.32 vs random median +.25, 60th pct): no squeeze control yet, LSB2 parked.
-LSW (is3_lsw.py, 11-28): inverse own-days vol weights SR .24 vs .18 but 73rd pct of permuted weights, 2023 −.25; worst days unchanged. 3rd failed squeeze control (SQZ, LSV, LSW): listing shorts stay HL-only.
+- bnall listings ≥ $1M 7-d volume, short-vs-BTC d2→d61 incl. funding: median +22…+41 % every year 2020–26 (win 69–85 %), mean +38 / −79 / +7 / +14 / +25 / +4 / +9 % (squeezed minority).
+- Shorts pay 6–7 % funding per event in 2025–26; Binance lists ~5× HL's 2026 rate.
+- As an equal-weight book (LSP) SR .18 (2023–24 profit = the BTC hedge); worst days are single-name squeezes.
+- Squeeze controls failed: SQZ, LSV, LSW (= random masks / permutations); LSX: books −.08/−.16, .30/.42 with stops: listing shorts stay HL-only.
+- Full detail: research/is3/lsb_summary.md.
 
 ### FRG market funding regime vs the carry books' next month (2026-11-27 insilico, research/studies/is3_frg.py, not registered) → OPEN (income forecastable, net not)
 Monthly 2021–26: next-month funding income of carry / carry_trend / main_bn vs this month's market median 7-d funding: Spearman −.48 / −.44 / −.42 (BN carry is paid by crowded shorts in LOW

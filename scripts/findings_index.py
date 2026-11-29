@@ -33,7 +33,7 @@ def too_long(text: str, limit: int = 5) -> list[tuple[str, int]]:
     out = []
     for part in re.split(r"\n(?=### )", text):
         if part.startswith("### "):
-            body = [l for l in part.strip().splitlines()[1:] if l.strip()]
+            body = [l for l in part.strip().splitlines()[1:] if l.strip() and not l.startswith(">")]   # section notes are not entry lines
             if len(body) > limit:
                 out.append((part.splitlines()[0][4:60], len(body)))
     return sorted(out, key=lambda x: -x[1])
