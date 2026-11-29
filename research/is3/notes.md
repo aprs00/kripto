@@ -2152,3 +2152,4 @@ No chat records (from BNY d). Backtest: the $200 main_bn twin's alt targets (med
  BTC-on day. Unstated: what a $200 account really is = a few rounded names + whatever BTC does; its P&L is then BTC beta, not the strategy. Change my mind: live BTC share of small gross < 30 % on most
  days AND names >= 1/3 of the sibling's -> the backtest replica is wrong (find why) and SMBH drops; BTC > 50 % on most days -> SMBH's rule test (form c) is worth it.
 SMB a (is3_smb.py, smb_ad.json): pre-SMX twins = BTC-only (HL) / 2-4 names (BN), deployed .2-.3; post-SMX 11-29: BN 11 names, deployed 1.04, BTC 54 %; HL 7 names, .72, BTC 36 %. Live main_bn gross .53 vs replica .31.
+SMB b (is3_smb_b.py, smb_b.json): $200 replica 2025-26 holds ~1 name (R2 SR .05, deployed .25) but live post-SMX holds 11: replica per-name weight half of live's -> $200 sits on the half-minimum cliff; form e = gross dose.
