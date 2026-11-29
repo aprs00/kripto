@@ -9906,6 +9906,67 @@
    "verdict": "FEATURE",
    "reason": "every forward ledger's input now has an age check; the T5b staleness was the only silent failure found",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "BNY",
+   "prio": 1.8,
+   "group": "T",
+   "title": "Binance books 2025-26 weakness: one common cause or nine noises? (attribution, then the honest expectation for main_bn)",
+   "src": "retro 11-29 Direction (journal): fold OOS SR ~.5 in 2025-26 vs ~1.2 in 2023-24 across the 9 BN factor books; each alone within noise (FLX, CTD, FLD); T8R regime filters DEAD (so attribution only, no filter)",
+   "status": "todo",
+   "due": "2026-11-29T11:48",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: pooled test on the 9 books' OOS daily returns (bnall 1d, frozen configs): equal-weight mix and each book, 2023-24 vs 2025-26 SR difference with a 20-d block bootstrap that keeps the cross-book correlation; report the effective number of independent books",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: decompose the main_bn mix's 2025-26 shortfall into price / funding / costs / turnover per half-year, and against market state (cross-sectional dispersion, BTC 30-d vol, market funding level) per quarter: descriptive, no thresholds chosen",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: the same split for the HL books (blend_nested, blend_nested_lam1, fspread_hold) on HL 1d: venue-specific or market-wide?",
+     "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "d: write the expectation STATUS should quote for main_bn at $1,000 and $200 (small_acct_min, deployed share) from 2025-26 OOS only next to the full-sample one; if the 2025-26 band excludes the full-sample SR, add a written demotion-watch line in design-consistent terms (no gate change)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "XSW",
+   "prio": 1.2,
+   "group": "T",
+   "title": "xsmom on HL: the untried horizon and leg forms (XSH a/b), descriptive before any WF",
+   "src": "backlog XSH, findings XSD (HL price-only SR .53 vs net .02, turnover 74x) and XLS/XLP (losers short mostly already in the books)",
+   "status": "todo",
+   "due": "2026-11-29T11:48",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: weekly rebalance (7-d tranches) of broad xsmom and xsmom_k on HL 1d 2023-26: price-only vs net SR, turnover, cost share; by year",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: weekly + slow partial rebalance (lam .33) combined: does cost fall >= 50 % while keeping >= .8 of price P&L (XSD's bar)?",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: as a blend leg only: marginal SR of adding weekly xsmom_k to blend_nested at equal risk on HL, net, by year, and its daily corr with the existing short-momentum exposure; if marginal < +.05 every year write it DEAD as an HL leg with the reason",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
