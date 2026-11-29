@@ -60,3 +60,14 @@ out["corr_quarter_price_vs_disp"] = round(float(J["price%"].corr(J["disp_bp"], m
 out["n_quarters"] = len(J)
 print(J.to_string()); print(out["corr_quarter_net_vs_state"], out["corr_quarter_price_vs_disp"])
 json.dump(out, open(f"research/is3/bny_{'b' if VENUE == 'bn' else 'c'}.json", "w"), indent=1, default=str)
+if VENUE == "hl":   # c: the two-venue funding book as configured (pair dataset), same half-year split
+    pp = data.load_panel("pair", "1d")
+    res = bt.run(_ffill_targets(REGISTRY["fspread_hold"](pp, lookback=14, enter=0.1)), pp["close"], pp.get("funding"),
+                 bt.slippage_model(pp["volume"], bars_per_day(pp["close"].index)), band=band)
+    h = split(res, "Q"); hy = h.copy(); hy.index = [f"{q.year}H{1 if q.quarter <= 2 else 2}" for q in h.index]
+    hs = hy.groupby(level=0).agg({"net%": "sum", "price%": "sum", "funding%": "sum", "cost%": "sum", "turnover": "sum", "gross": "mean"})
+    r = res.returns[res.gross.cumsum() > 0]
+    hs["sr"] = r.groupby([f"{t.year}H{1 if t.month <= 6 else 2}" for t in r.index]).apply(lambda x: mx.sharpe(x, 365))
+    out["fspread_hold@pair"] = {"half": hs.round(2).to_dict("index")}
+    print("fspread_hold@pair"); print(hs.round(2).to_string())
+    json.dump(out, open("research/is3/bny_c.json", "w"), indent=1, default=str)

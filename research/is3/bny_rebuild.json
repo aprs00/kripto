@@ -1,0 +1,101 @@
+{
+ "listing_short": {
+  "file": "20261125-064224_1080913_listing_short_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 2,
+  "stored_oos_sr": 0.809,
+  "rebuilt_oos_sr": 0.81,
+  "fold_sr_corr": 1.0,
+  "fold_sr_maxabsdiff": 0.34,
+  "start": "2020-09-28",
+  "end": "2026-11-28"
+ },
+ "tsmom": {
+  "file": "20261125-064233_1080914_tsmom_bnall_1d.json",
+  "n_folds": 37,
+  "n_param_sets": 6,
+  "stored_oos_sr": 0.792,
+  "rebuilt_oos_sr": 0.79,
+  "fold_sr_corr": 1.0,
+  "fold_sr_maxabsdiff": 0.01,
+  "start": "2020-10-23",
+  "end": "2026-11-20"
+ },
+ "xsmom": {
+  "file": "20261125-064155_1080913_xsmom_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 4,
+  "stored_oos_sr": 1.271,
+  "rebuilt_oos_sr": 1.25,
+  "fold_sr_corr": 1.0,
+  "fold_sr_maxabsdiff": 0.07,
+  "start": "2020-09-26",
+  "end": "2026-11-28"
+ },
+ "xsmom_k": {
+  "file": "20261125-064155_1080914_xsmom_k_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 4,
+  "stored_oos_sr": 0.987,
+  "rebuilt_oos_sr": 0.94,
+  "fold_sr_corr": 0.997,
+  "fold_sr_maxabsdiff": 1.01,
+  "start": "2020-10-04",
+  "end": "2026-11-28"
+ },
+ "blend": {
+  "file": "20261125-064237_1080912_blend_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 1,
+  "stored_oos_sr": 1.35,
+  "rebuilt_oos_sr": 1.33,
+  "fold_sr_corr": 0.997,
+  "fold_sr_maxabsdiff": 1.07,
+  "start": "2020-09-28",
+  "end": "2026-11-28"
+ },
+ "blend_nested": {
+  "file": "20261125-064256_1080913_blend_nested_bnall_1d.json",
+  "n_folds": 34,
+  "n_param_sets": 1,
+  "stored_oos_sr": 1.17,
+  "rebuilt_oos_sr": 1.13,
+  "fold_sr_corr": 0.999,
+  "fold_sr_maxabsdiff": 0.68,
+  "start": "2021-06-02",
+  "end": "2026-11-28"
+ },
+ "flow": {
+  "file": "20261125-064158_1080912_flow_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 2,
+  "stored_oos_sr": 1.448,
+  "rebuilt_oos_sr": 1.42,
+  "fold_sr_corr": 0.992,
+  "fold_sr_maxabsdiff": 2.09,
+  "start": "2020-09-26",
+  "end": "2026-11-28"
+ },
+ "carry_trend": {
+  "file": "20261126-070420_1724598_carry_trend_bnall_1d.json",
+  "n_folds": 37,
+  "n_param_sets": 3,
+  "stored_oos_sr": 1.443,
+  "rebuilt_oos_sr": 1.43,
+  "fold_sr_corr": 1.0,
+  "fold_sr_maxabsdiff": 0.06,
+  "start": "2020-10-23",
+  "end": "2026-11-20"
+ },
+ "carry": {
+  "file": "20261126-070438_1724597_carry_bnall_1d.json",
+  "n_folds": 38,
+  "n_param_sets": 3,
+  "stored_oos_sr": 1.296,
+  "rebuilt_oos_sr": 1.29,
+  "fold_sr_corr": 0.999,
+  "fold_sr_maxabsdiff": 0.73,
+  "start": "2020-09-26",
+  "end": "2026-11-28"
+ }
+}

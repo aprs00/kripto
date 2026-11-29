@@ -9933,7 +9933,10 @@
     {
      "id": "c",
      "what": "c: the same split for the HL books (blend_nested, blend_nested_lam1, fspread_hold) on HL 1d: venue-specific or market-wide?",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 1d, same split, frozen configs, seen: HL main blend (slow) SR by half 2023H1..2026H2 3.40/-.42/.80/.81/3.35/2.03/1.47/2.35 = NO 2025-26 weakness (price +39/+34/+30 %/half, funding -1..-9); lam1 same shape, lower. fspread_hold@pair: funding income per half 5.4/16.2/12.6/7.8/4.8/4.7/3.6/3.0 %, net 14.1 (2023H2) -> .7/1.2 % in 2026: a monotone spread compression, not a 2025 break. So the BN weakness is not market-wide: it sits in BN's carry/xsmom families (price side), while HL's tsmom/lowvol/listing_short mix did well; families differ, so venue vs family cannot be separated here",
+     "date": "2026-11-29",
+     "evidence": "bny_c"
     },
     {
      "id": "d",
