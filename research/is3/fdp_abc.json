@@ -1,0 +1,52 @@
+{
+ "bn": {
+  "before": {
+   "runs": 16,
+   "run_mean_bp": 2.7,
+   "run_median_bp": -6.0,
+   "run_sd_bp": 52.8,
+   "t": 0.21,
+   "median_delay_min": 13.4
+  },
+  "after": {
+   "runs": 4,
+   "run_mean_bp": -14.3,
+   "run_median_bp": -14.9,
+   "run_sd_bp": 21.3,
+   "t": -1.35,
+   "median_delay_min": 10.3
+  },
+  "run_sd_all_bp": 48.2,
+  "mde80_now_bp": 75.4,
+  "after_runs_per_day": 1.09,
+  "after_runs_needed_for_mde": {
+   "5": null,
+   "10": null
+  }
+ },
+ "hl": {
+  "before": {
+   "runs": 17,
+   "run_mean_bp": 9.5,
+   "run_median_bp": 4.9,
+   "run_sd_bp": 15.1,
+   "t": 2.6,
+   "median_delay_min": 11.2
+  },
+  "after": {
+   "runs": 4,
+   "run_mean_bp": -2.4,
+   "run_median_bp": -2.7,
+   "run_sd_bp": 2.3,
+   "t": -2.08,
+   "median_delay_min": 6.6
+  },
+  "run_sd_all_bp": 14.3,
+  "mde80_now_bp": 22.3,
+  "after_runs_per_day": 1.09,
+  "after_runs_needed_for_mde": {
+   "5": null,
+   "10": 315
+  }
+ }
+}

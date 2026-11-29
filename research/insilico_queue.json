@@ -9826,6 +9826,46 @@
    "verdict": "OPEN",
    "reason": "live fills cannot test the ladder within months (per-fill sd ~1,180 bp); a written disaster check at 40 trips is all they can do; live 5 trips +462 bp mean",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "FDP",
+   "prio": 2.4,
+   "group": "T",
+   "title": "fill-delay judge precheck (assumption row 20): HL main fills' delay and signed drift from the decision bar close, before vs after the 11-25 reorder, and the n the 12-09 judge needs",
+   "src": "assumptions row 20, backlog fill-delay (~12-09)",
+   "status": "closed",
+   "due": "2026-11-29T11:30",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "every HL fill of main/shadow books since 11-09: delay (fill ts - decision bar close) and signed drift (mid at fill vs the decision bar close, sign of the trade), before vs after 2026-11-25",
+     "status": "done",
+     "result": "fill_delay definition, shadow books, run-clustered: HL before 11-25 17 runs drift +9.5 bp (t 2.6, median delay 11.2 min), after 4 runs -2.4 bp (delay 6.6 min); BN before +2.7 (t .2, 13 min), after -14.3 (4 runs, noise, sd 48)",
+     "date": "2026-11-29",
+     "evidence": "fdp_abc"
+    },
+    {
+     "id": "b",
+     "what": "MDE of the before/after drift difference from the per-run (per rebalance) clustered sd; days needed at the current run rate",
+     "status": "done",
+     "result": "HL run sd 14 bp: before/after difference MDE80 now 22 bp and 10 bp needs ~315 after-runs (bounded by the 17 before-runs); after-mean vs 0: 10 bp MDE at ~16 runs (~15 d at 1.1 runs/day), 5 bp at ~61 runs (~8 weeks); BN sd 48 bp: undecidable, and BN drift was ~0 already",
+     "date": "2026-11-29",
+     "evidence": "fdp_abc"
+    },
+    {
+     "id": "c",
+     "what": "write in the backlog fill-delay line: what n / date the judge can decide at, and what it should compare",
+     "status": "done",
+     "result": "judge FDJ written in backlog: >= 16 HL after-runs (12-10), after-mean < 5 bp and t < 2 -> row 20 closed for HL; > 10 bp t > 2 -> C1 adds drift to HL cost; else re-run at ~61 runs; BN no judge",
+     "date": "2026-11-29",
+     "evidence": "fdp_abc"
+    }
+   ],
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "HL drift since the 11-25 reorder looks gone (-2.4 bp, 4 runs, delay 6.6 min) but n 4; a written judge decides at 16 runs (12-10)",
+   "closed": "2026-11-29"
   }
  ]
 }

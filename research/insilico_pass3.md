@@ -274,3 +274,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * Z0 the 167 pass-3 ideas left 'open' were sorted by what they are waiting for; the two worth building next are a simpler way to pick the Binance main book's legs and a delisting-short book.
 * DQB a delisting-short book could not trade most events as the live system stands, because 96 % of the announced coins are too small to be in the 60 coins it follows; the changes needed are listed for the session that builds it.
 * LDF the resting-order ladder's live trades are so variable that even 100 of them could not prove or disprove its edge; a written 'stop if clearly losing' check at 40 trades is all they can give, so its approval still rests on the backtest.
+* FDP since the 25 November change Hyperliquid orders reach the market about 7 minutes after the signal instead of 11, and the small price drift that cost the book money seems gone; a written check decides on 10 December.

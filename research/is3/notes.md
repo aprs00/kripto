@@ -2120,3 +2120,4 @@ DQB a/b/c (dqb_a.json, dqb_b.json): events.py ignores funding + bar-count holds 
  through on later minutes, so the live mean should sit below the backtest's (E2b: ~116 bp gross). Change my mind: if even 60 fills cannot fail a true-zero edge with >= 80 % chance,
  the clause is a disaster check only and the real decision stays with the DSR convention.
 LDF a/b/c (is3_ldf.py, ldf_abc.json): live 5 trips mean +462 / median +62 bp, fees right; backtest sd 1177 bp/fill -> no powered pass test in 100 fills; disaster bar n 40 -142 bp (backlog LDF-CLAUSE). CLOSED OPEN. Caught a pandas row.size bug via the fee check.
+FDP a/b/c (is3_fdp.py, fdp_abc.json): HL drift before 11-25 +9.5 bp (t 2.6, 11 min), after -2.4 (4 runs, 6.6 min); judge FDJ at 16 runs (12-10, MDE 10 bp). CLOSED OPEN.

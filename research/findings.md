@@ -541,6 +541,7 @@ The Binance 24h-volume proxy said 95.1% (2026: 87%) and a bad blend@bn, but it i
 Live decides ≈ 12 min after the bar close the backtest trades at. HL notional-weighted +15 bp (alts +17, BTC +6), median run +5–7 bp, +6 without the two largest runs;
 Binance +0.4 (t 0.3). Weak, but HL's live "0.9–4.7 bp slippage" measures against the mid at the fill and omits it, so "×0.56" must include a drift term → C1.
 
+- FDP (is3_fdp.py, 11-29): after the 11-25 reorder HL drift −2.4 bp (4 runs, delay 6.6 vs 11.2 min) vs +9.5 (t 2.6) before; judge FDJ at 16 runs (12-10).
 ### T0a live-vs-backtest tracking: 10 single-entry shadow books, 7–8 live days (scripts/live_vs_backtest.py, 2026-11-17) → live = backtest on HL
 HL books track their replay almost exactly: daily corr 0.99–1.00, tracking error 5–21 bp/day, turnover equal (tsmom 1.06 vs 1.09), position
 corr 0.88–0.98, cumulative tsmom +8.32% vs +8.25%. Costs: live ≤ model except listing_short (0.20% vs 0.13% of equity: new listings are
