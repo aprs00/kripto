@@ -10218,7 +10218,7 @@
    "group": "T",
    "title": "fspread_hold@pair retire-review trigger precheck: when would FSCR's rule (eligible top-5 |spread| < entry .10 for 3 straight months) have fired, and does it separate the book's good months from bad ones",
    "src": "backlog FSCR (insilico FSC 11-29, research/is3/fsc_ab.json)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T16:57",
    "sessions": 1,
    "forms": [
@@ -10241,10 +10241,16 @@
     {
      "id": "c",
      "what": "c: write the chosen trigger text for FSCR (general rationale: a carry book whose entry signal no longer appears holds only hysteresis positions), its false-alarm count 2023-25 and the scoreboard number to print",
-     "status": "planned"
+     "status": "done",
+     "result": "written for FSCR: REVIEW (not auto-retire) fspread_hold@pair when trailing-90-d funding income per open pair-day < 2x modelled cost per pair-day at 3 consecutive month-ends (2x = the project's cost-stress convention, not fitted), OR trailing 6-month net <= 0. 2023-26: margin clause fires once (2025-12; next 6 months +.71 %, 4th lowest of 31 windows), loss clause never; ratio now 2.79 -> no review due. One event = no power: a prompt, not a test. Scoreboard number: the monthly income/cost ratio (is3_fscp prints it)",
+     "date": "2026-11-29",
+     "evidence": "fscp_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "FSCR's level trigger (top-5 < .10 for 3 months) never fires 2023-26 (floor .10-.16): late by construction. Replaced by a margin trigger at the 2x-cost convention (income/cost per pair-day < 2 for 3 month-ends) or a 6-month loss; it fired once (2025-12, weak 6 months after), ratio now 2.8. One event: no power, so it is a review prompt; the allocation question (2 %/yr on half of main@pair) is the research session's",
+   "closed": "2026-11-29"
   }
  ]
 }

@@ -1,0 +1,378 @@
+{
+ "months": 43,
+ "from": "2023-05-31",
+ "to": "2026-11-30",
+ "placebo_after6": {
+  "mean": 4.24,
+  "p10": 0.71,
+  "n": 31
+ },
+ "triggers": {
+  "level_top5_lt_.10": {
+   "fires": [],
+   "months_true": 0
+  },
+  "income_lt_cost": {
+   "fires": [],
+   "months_true": 1
+  }
+ },
+ "monthly": {
+  "2023-05-31": {
+   "top5": 0.4981,
+   "net": 0.0016,
+   "inc_ppd_bp": null,
+   "cost_ppd_bp": null,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-06-30": {
+   "top5": 0.9031,
+   "net": 0.0505,
+   "inc_ppd_bp": null,
+   "cost_ppd_bp": null,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-07-31": {
+   "top5": 0.6654,
+   "net": 0.0226,
+   "inc_ppd_bp": 1.1489,
+   "cost_ppd_bp": 0.068,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-08-31": {
+   "top5": 0.4606,
+   "net": 0.0261,
+   "inc_ppd_bp": 1.1136,
+   "cost_ppd_bp": 0.0409,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-09-30": {
+   "top5": 0.6654,
+   "net": 0.0245,
+   "inc_ppd_bp": 0.8294,
+   "cost_ppd_bp": 0.0339,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-10-31": {
+   "top5": 0.3761,
+   "net": 0.0056,
+   "inc_ppd_bp": 0.664,
+   "cost_ppd_bp": 0.0559,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-11-30": {
+   "top5": 0.5946,
+   "net": 0.0203,
+   "inc_ppd_bp": 0.6871,
+   "cost_ppd_bp": 0.1513,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2023-12-31": {
+   "top5": 0.8684,
+   "net": 0.0434,
+   "inc_ppd_bp": 0.9505,
+   "cost_ppd_bp": 0.1923,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-01-31": {
+   "top5": 0.5935,
+   "net": 0.0187,
+   "inc_ppd_bp": 1.0701,
+   "cost_ppd_bp": 0.1752,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-02-29": {
+   "top5": 0.5519,
+   "net": 0.03,
+   "inc_ppd_bp": 1.0905,
+   "cost_ppd_bp": 0.1171,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-03-31": {
+   "top5": 0.7475,
+   "net": 0.0402,
+   "inc_ppd_bp": 1.0297,
+   "cost_ppd_bp": 0.1034,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-04-30": {
+   "top5": 0.3206,
+   "net": 0.0081,
+   "inc_ppd_bp": 0.9434,
+   "cost_ppd_bp": 0.0973,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-05-31": {
+   "top5": 0.2205,
+   "net": 0.0078,
+   "inc_ppd_bp": 0.7114,
+   "cost_ppd_bp": 0.0973,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-06-30": {
+   "top5": 0.2468,
+   "net": 0.0059,
+   "inc_ppd_bp": 0.348,
+   "cost_ppd_bp": 0.1135,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-07-31": {
+   "top5": 0.2227,
+   "net": 0.0074,
+   "inc_ppd_bp": 0.3527,
+   "cost_ppd_bp": 0.1103,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-08-31": {
+   "top5": 0.1401,
+   "net": 0.001,
+   "inc_ppd_bp": 0.2542,
+   "cost_ppd_bp": 0.1256,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-09-30": {
+   "top5": 0.1898,
+   "net": 0.0061,
+   "inc_ppd_bp": 0.2486,
+   "cost_ppd_bp": 0.111,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-10-31": {
+   "top5": 0.2503,
+   "net": 0.0094,
+   "inc_ppd_bp": 0.2582,
+   "cost_ppd_bp": 0.0927,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-11-30": {
+   "top5": 0.3469,
+   "net": 0.0253,
+   "inc_ppd_bp": 0.5035,
+   "cost_ppd_bp": 0.0596,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2024-12-31": {
+   "top5": 0.3944,
+   "net": 0.0157,
+   "inc_ppd_bp": 0.6037,
+   "cost_ppd_bp": 0.0572,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-01-31": {
+   "top5": 0.2877,
+   "net": 0.0063,
+   "inc_ppd_bp": 0.5937,
+   "cost_ppd_bp": 0.0545,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-02-28": {
+   "top5": 0.2294,
+   "net": 0.0046,
+   "inc_ppd_bp": 0.372,
+   "cost_ppd_bp": 0.0635,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-03-31": {
+   "top5": 0.2041,
+   "net": 0.0033,
+   "inc_ppd_bp": 0.2167,
+   "cost_ppd_bp": 0.0725,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-04-30": {
+   "top5": 0.1997,
+   "net": 0.0009,
+   "inc_ppd_bp": 0.1849,
+   "cost_ppd_bp": 0.1085,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-05-31": {
+   "top5": 0.3693,
+   "net": 0.0126,
+   "inc_ppd_bp": 0.3006,
+   "cost_ppd_bp": 0.1189,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-06-30": {
+   "top5": 0.1326,
+   "net": 0.0028,
+   "inc_ppd_bp": 0.32,
+   "cost_ppd_bp": 0.1163,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-07-31": {
+   "top5": 0.3717,
+   "net": 0.0133,
+   "inc_ppd_bp": 0.4652,
+   "cost_ppd_bp": 0.096,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-08-31": {
+   "top5": 0.1601,
+   "net": 0.0047,
+   "inc_ppd_bp": 0.3381,
+   "cost_ppd_bp": 0.0748,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-09-30": {
+   "top5": 0.1605,
+   "net": 0.0028,
+   "inc_ppd_bp": 0.323,
+   "cost_ppd_bp": 0.0692,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-10-31": {
+   "top5": 0.1975,
+   "net": 0.0039,
+   "inc_ppd_bp": 0.2158,
+   "cost_ppd_bp": 0.1103,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-11-30": {
+   "top5": 0.2111,
+   "net": 0.0014,
+   "inc_ppd_bp": 0.2234,
+   "cost_ppd_bp": 0.1532,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2025-12-31": {
+   "top5": 0.1244,
+   "net": 0.0018,
+   "inc_ppd_bp": 0.2234,
+   "cost_ppd_bp": 0.1619,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-01-31": {
+   "top5": 0.1098,
+   "net": -0.0007,
+   "inc_ppd_bp": 0.1542,
+   "cost_ppd_bp": 0.1383,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-02-28": {
+   "top5": 0.1399,
+   "net": -0.0029,
+   "inc_ppd_bp": 0.1382,
+   "cost_ppd_bp": 0.1459,
+   "lvl": 0.0,
+   "incl": 1.0
+  },
+  "2026-03-31": {
+   "top5": 0.1118,
+   "net": 0.0025,
+   "inc_ppd_bp": 0.1452,
+   "cost_ppd_bp": 0.1395,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-04-30": {
+   "top5": 0.1027,
+   "net": 0.0037,
+   "inc_ppd_bp": 0.1736,
+   "cost_ppd_bp": 0.1094,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-05-31": {
+   "top5": 0.1623,
+   "net": 0.0063,
+   "inc_ppd_bp": 0.244,
+   "cost_ppd_bp": 0.0689,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-06-30": {
+   "top5": 0.1583,
+   "net": -0.0018,
+   "inc_ppd_bp": 0.2972,
+   "cost_ppd_bp": 0.0692,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-07-31": {
+   "top5": 0.1197,
+   "net": 0.0051,
+   "inc_ppd_bp": 0.2895,
+   "cost_ppd_bp": 0.0674,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-08-31": {
+   "top5": 0.1239,
+   "net": 0.0017,
+   "inc_ppd_bp": 0.2304,
+   "cost_ppd_bp": 0.0738,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-09-30": {
+   "top5": 0.1313,
+   "net": 0.0047,
+   "inc_ppd_bp": 0.2015,
+   "cost_ppd_bp": 0.0698,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-10-31": {
+   "top5": 0.1121,
+   "net": -0.0005,
+   "inc_ppd_bp": 0.1743,
+   "cost_ppd_bp": 0.0726,
+   "lvl": 0.0,
+   "incl": 0.0
+  },
+  "2026-11-30": {
+   "top5": 0.1504,
+   "net": 0.0011,
+   "inc_ppd_bp": 0.2488,
+   "cost_ppd_bp": 0.0892,
+   "lvl": 0.0,
+   "incl": 0.0
+  }
+ },
+ "c": {
+  "trigger": "review (not auto-retire) when trailing-90-d funding income per open pair-day < 2x modelled cost per pair-day at 3 consecutive month-ends, OR trailing 6-month net <= 0",
+  "threshold_source": "the project's 2x-cost stress convention (scripts.inspect_strategy), not fitted",
+  "fires_2023_26": [
+   "2025-12-31"
+  ],
+  "after6_net_pct": 0.71,
+  "placebo_rank": "4th lowest of 31 (p~.13)",
+  "loss_clause_fires": 0,
+  "ratio_now_2026_11": 2.79,
+  "power": "one event: no tested power; a review prompt, not a test"
+ }
+}
