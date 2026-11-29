@@ -10618,6 +10618,34 @@
    "verdict": "OPEN",
    "reason": "power of live evidence: HL main ~1 year to confirm (81 % at 365 d), fspread pair leg ~6 months, main_bn never on a usable horizon (18 % at 1 y) -> main_bn is judged by its backtest + a disaster check; its first 17 live days breached the 2.5 % bound (-9.0 vs -8.2 %), cause found and fixed (LDD band); disaster clock restarted 11-30, bound -10.3 % at 30 d",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "LSZ",
+   "prio": 0.9,
+   "group": "T",
+   "title": "listing_short (HL, candidate; a component of HL main's blend) has empty live targets since 11-17: no eligible listings (real) or a fault (listing-date source, universe, live panel window)",
+   "src": "trader 11-29: shadow:listing_short last fill 2026-11-17T04:10, targets row {} at bar 2026-11-29; standing lesson 'a book that never trades is a fault until proven otherwise'",
+   "status": "todo",
+   "due": "2026-11-29T17:30",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: the rule's eligible set per day 11-01..11-29 from the live panel (kripto.paper live HL panel, 220 d) vs the research panel (hl 1d): listings it would short, entry/exit dates; print the last held positions and why each exited",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: HL listings since 2026-08 from the research data (first bar per coin) vs what the live panel sees (first bar inside the 220-d window, min-history filters): does the live panel's window or a filter drop new coins",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict: real (state the next expected entry) or fault (fix, test, trader run); and what HL main's blend does while the component is empty (its 1/3 budget re-spread or idle)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
