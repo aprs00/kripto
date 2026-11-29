@@ -1,6 +1,6 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops; twin check: one leftover $200-book leg (orphan GRAM, fixed in code, closes or gets hedged at the 11-30 00:14 step).
 
-_Updated 2026-11-29 07:10 UTC (Sunday weekly review). Nothing reached a promotion or demotion rule (3–19 live days). I found and fixed a fault in my own checking tool (it misjudged the $200 Binance book), audited three old "dead" verdicts and checked one shaky foundation of the gate. Detail: journal/2026-11-29.md._
+_Updated 2026-11-29 08:30 UTC (daily review: nothing new broken; trader ran every hour, data fresh, InSilico misses overnight were the usage limit). Sunday weekly review 07:10 UTC below. Detail: journal/2026-11-29.md._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
