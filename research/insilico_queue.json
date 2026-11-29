@@ -10273,7 +10273,10 @@
     {
      "id": "b",
      "what": "b: attribution of the live loss: per day and per leg (flow@bn, blend legs, xsmom@bn before 11-26, ladder sleeve) from the shadow books scaled by alloc, and per coin for the three worst days (BTC beta vs alt residual vs one coin)",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn = its legs' combination (daily corr .98, beta .91; residual +2.0 pts = scale/sleeve/netting): no main-book execution fault. Leg contributions 17 d: xsmom -5.4 pts (shadow -14 %), flow -3.1 (-7.8 %), blend -2.8 (-5.5 %); BTC -19.8 % but corr(main, BTC) -.10. Worst days are sub-cent micro-cap jumps: 11-13 AKE short +350 % in a day = -7 of -6; 11-22 EVAA -64 %, IDOL -51 %, AKE -48 % longs = -9 of -2; 11-27 INIT -37 %, EVAA -47 % (top-3 .69). ~-8 of -4 price loss in 3 days, 4 coins: jump tails in both directions, not beta, not fills",
+     "date": "2026-11-29",
+     "evidence": "ldd_b"
     },
     {
      "id": "c",

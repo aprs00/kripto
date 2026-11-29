@@ -1,0 +1,239 @@
+{
+ "days": 17,
+ "cum_pct": {
+  "main_bn": -9.01,
+  "legs_comb": -10.9,
+  "flow": -7.78,
+  "xsmom": -13.97,
+  "blend": -5.5,
+  "BTC": -19.79
+ },
+ "cum_old_pct": {
+  "main_bn": -6.72,
+  "legs_comb": -8.57,
+  "flow": -4.91,
+  "xsmom": -15.46,
+  "blend": -5.5
+ },
+ "corr_main_legs": 0.982,
+ "beta_main_to_comb": 0.91,
+ "corr_main_btc": -0.1,
+ "contrib_pct": {
+  "flow": -3.13,
+  "xsmom": -5.36,
+  "blend(old)+blend_nested": -2.77,
+  "resid": 2.05
+ },
+ "rows": {
+  "2026-11-12": {
+   "main_bn": -1.61,
+   "legs_comb": -2.43,
+   "flow": -3.06,
+   "xsmom": -3.05,
+   "blend": -1.19,
+   "blend_nested": null,
+   "BTC": -3.46,
+   "resid": 0.82
+  },
+  "2026-11-13": {
+   "main_bn": -3.68,
+   "legs_comb": -4.62,
+   "flow": 2.95,
+   "xsmom": -9.93,
+   "blend": -6.88,
+   "blend_nested": null,
+   "BTC": -4.4,
+   "resid": 0.94
+  },
+  "2026-11-14": {
+   "main_bn": 0.84,
+   "legs_comb": 0.56,
+   "flow": -0.59,
+   "xsmom": -0.46,
+   "blend": 2.73,
+   "blend_nested": null,
+   "BTC": -6.08,
+   "resid": 0.28
+  },
+  "2026-11-15": {
+   "main_bn": -0.66,
+   "legs_comb": -0.59,
+   "flow": -0.82,
+   "xsmom": 0.22,
+   "blend": -1.17,
+   "blend_nested": null,
+   "BTC": 1.84,
+   "resid": -0.07
+  },
+  "2026-11-16": {
+   "main_bn": -0.4,
+   "legs_comb": -0.42,
+   "flow": -1.22,
+   "xsmom": -0.34,
+   "blend": 0.28,
+   "blend_nested": null,
+   "BTC": -0.69,
+   "resid": 0.02
+  },
+  "2026-11-17": {
+   "main_bn": -0.57,
+   "legs_comb": -0.54,
+   "flow": 0.22,
+   "xsmom": -0.83,
+   "blend": -0.99,
+   "blend_nested": null,
+   "BTC": 0.1,
+   "resid": -0.03
+  },
+  "2026-11-18": {
+   "main_bn": 0.74,
+   "legs_comb": 0.71,
+   "flow": 0.65,
+   "xsmom": 0.35,
+   "blend": 1.14,
+   "blend_nested": null,
+   "BTC": -2.9,
+   "resid": 0.02
+  },
+  "2026-11-19": {
+   "main_bn": 0.6,
+   "legs_comb": 0.72,
+   "flow": 0.64,
+   "xsmom": 0.46,
+   "blend": 1.05,
+   "blend_nested": null,
+   "BTC": -1.71,
+   "resid": -0.12
+  },
+  "2026-11-20": {
+   "main_bn": 1.09,
+   "legs_comb": 0.94,
+   "flow": -0.22,
+   "xsmom": -0.19,
+   "blend": 3.23,
+   "blend_nested": null,
+   "BTC": -4.91,
+   "resid": 0.16
+  },
+  "2026-11-21": {
+   "main_bn": 0.38,
+   "legs_comb": 0.3,
+   "flow": 0.53,
+   "xsmom": 0.56,
+   "blend": -0.21,
+   "blend_nested": null,
+   "BTC": 2.17,
+   "resid": 0.08
+  },
+  "2026-11-22": {
+   "main_bn": -4.19,
+   "legs_comb": -4.07,
+   "flow": -3.67,
+   "xsmom": -4.49,
+   "blend": -4.05,
+   "blend_nested": null,
+   "BTC": 1.74,
+   "resid": -0.12
+  },
+  "2026-11-23": {
+   "main_bn": -0.17,
+   "legs_comb": -0.12,
+   "flow": -0.32,
+   "xsmom": -0.08,
+   "blend": 0.05,
+   "blend_nested": null,
+   "BTC": 0.0,
+   "resid": -0.05
+  },
+  "2026-11-24": {
+   "main_bn": -0.38,
+   "legs_comb": -0.41,
+   "flow": -1.04,
+   "xsmom": -0.42,
+   "blend": 0.24,
+   "blend_nested": null,
+   "BTC": -2.35,
+   "resid": 0.02
+  },
+  "2026-11-25": {
+   "main_bn": 1.25,
+   "legs_comb": 1.26,
+   "flow": 1.1,
+   "xsmom": 2.1,
+   "blend": 0.56,
+   "blend_nested": null,
+   "BTC": 1.05,
+   "resid": -0.0
+  },
+  "2026-11-26": {
+   "main_bn": -0.08,
+   "legs_comb": 0.14,
+   "flow": -1.83,
+   "xsmom": 0.93,
+   "blend": null,
+   "blend_nested": 2.11,
+   "BTC": 0.19,
+   "resid": -0.22
+  },
+  "2026-11-27": {
+   "main_bn": -2.35,
+   "legs_comb": -2.19,
+   "flow": -1.33,
+   "xsmom": -2.33,
+   "blend": null,
+   "blend_nested": -3.06,
+   "BTC": -1.08,
+   "resid": -0.16
+  },
+  "2026-11-28": {
+   "main_bn": -0.04,
+   "legs_comb": -0.5,
+   "flow": 0.12,
+   "xsmom": 3.23,
+   "blend": null,
+   "blend_nested": -1.13,
+   "BTC": -0.92,
+   "resid": 0.47
+  }
+ },
+ "worst_days_by_coin": {
+  "2026-11-13": {
+   "main_bn_pnl": -36.0,
+   "AKE_short": {
+    "pnl": -37.3,
+    "ret%": 350.2,
+    "notional": -10.7
+   },
+   "top3_share": 1.14
+  },
+  "2026-11-22": {
+   "main_bn_pnl": -42.3,
+   "EVAA_long": {
+    "pnl": -19.4,
+    "ret%": -63.9
+   },
+   "IDOL_long": {
+    "pnl": -14.5,
+    "ret%": -51.2
+   },
+   "AKE_long": {
+    "pnl": -5.6,
+    "ret%": -48.1
+   },
+   "top3_share": 0.93
+  },
+  "2026-11-27": {
+   "main_bn_pnl": -12.2,
+   "INIT_long": {
+    "pnl": -3.4,
+    "ret%": -37.5
+   },
+   "EVAA_long": {
+    "pnl": -3.1,
+    "ret%": -47.2
+   },
+   "top3_share": 0.69
+  },
+  "method": "holdings = cumulative fills before 00:05, price change from data/bn/live_4h closes (last 4h bar before each day boundary)"
+ }
+}
