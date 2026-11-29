@@ -9300,14 +9300,17 @@
    "group": "T",
    "title": "DSQ forward ledger plumbing: known-answer vs the research rule, and a guard that makes a blind pipeline visible (deliveryDate-while-TRADING is unverified: last perp delisting 10-28, ledger started 11-28)",
    "src": "standing lessons 'a number legitimately small early can hide a pipeline that never grows' + 'a tracking tool needs its own known-answer check'",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T02:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "known answer: scripts.delist_ledger.score_event on 3 seen events (uncrowded winner, squeeze loser, crowded = not traded) fed from data/bn/klines_1h_all + funding_all reproduces is3_dsq2's entry/exit/ret/funding/cost/pnl when first_seen = the detector hour; test in tests/test_delist_ledger.py",
-     "status": "planned"
+     "status": "done",
+     "result": "score_event on 3 real seen events (FIO +54.6 %, HFT -120.3 % squeeze, AERGO crowded = not traded; raw rows in tests/fixtures/delist_known.json) reproduces is3_dsq2 ret/pre/cost/pnl to 5e-5 with first_seen = the detector hour; a 1-h shift moves pnl by ~1 pp, so the test discriminates. Test added; passes.",
+     "date": "2026-11-29",
+     "evidence": "dsq_confirm"
     },
     {
      "id": "b",

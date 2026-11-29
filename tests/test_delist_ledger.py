@@ -34,3 +34,19 @@ def test_score_event_known_answer():
     dv = 7e6 * 168 / 7
     assert np.isclose(r["cost"], 5e-4 + D.cost(dv), atol=1e-5) and r["traded"]
     assert np.isclose(r["pnl"], 0.2 + 0.0002 - 2 * r["cost"], atol=1e-5)
+
+
+def test_score_event_reproduces_research_rule_on_real_events():
+    """DSR a (insilico 11-29): the live scorer on 3 seen DSQ events (raw Binance rows in a fixture) = is3_dsq2's numbers, when first_seen = the
+    research detector hour: an uncrowded winner (FIO), the worst squeeze (HFT, -120 %) and a crowded event that must not be traded (AERGO)."""
+    from pathlib import Path
+    fx = json.loads((Path(__file__).parent / "fixtures" / "delist_known.json").read_text())["events"]
+    for ev in fx:
+        r = D.score_event({"first_seen_ms": ev["first_seen_ms"], "S_ms": ev["S_ms"]}, ev["klines"], ev["funding"])
+        x = ev["expect"]
+        assert r["status"] == "scored", ev["symbol"]
+        assert np.isclose(r["ret"], x["ret"], atol=2e-5), (ev["symbol"], r["ret"], x["ret"])
+        assert np.isclose(r["pre_bp_day"], x["pre_bp"], atol=0.02), (ev["symbol"], r["pre_bp_day"], x["pre_bp"])
+        assert np.isclose(r["cost"], x["cost"], atol=2e-5), (ev["symbol"], r["cost"], x["cost"])
+        assert np.isclose(r["pnl"], x["pnl"], atol=5e-5), (ev["symbol"], r["pnl"], x["pnl"])
+        assert r["traded"] == (x["bucket"] == "-10..5"), ev["symbol"]
