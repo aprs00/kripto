@@ -40,6 +40,8 @@ SOURCES = [
     ("hl positions", "data/hl/positions", None),
     ("hl l2", "data/hl/l2", None),
     ("hl flow (ws)", "data/hl/flow", None),
+    ("bn live 4h (venue)", "data/bn/live_4h", ["BTC.parquet"]),
+    ("bn exchangeInfo cache", "data/bn/live_exchange_info.json", "file"),   # delist + listing ledgers read only this (11-29)
     ("paper ledger", "state/paper.db", "file"),
 ]
 _DATE = re.compile(r"(\d{4}-\d{2}(?:-\d{2})?)")

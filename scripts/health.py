@@ -146,7 +146,8 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
 
 # days a source may lag (daily-dated files read as 00:00 of their day, so >= 2 for those); monthly archives (bn 1h/1m, bn100) are not here: they lag a month by design
 MAX_AGE_D = {"hl ctx": 0.5, "hl meta flags": 0.5, "hl positions": 2, "hl l2": 2, "hl flow (ws)": 2, "bn liquidations": 2, "hl funding": 1,
-             "bnall funding": 3, "bn metrics (T5b)": 4, "hl 4h candles": 1, "paper ledger": 0.2}
+             "bnall funding": 3, "bn metrics (T5b)": 4, "hl 4h candles": 1, "paper ledger": 0.2,
+             "bn live 4h (venue)": 0.5, "bn exchangeInfo cache": 1.5}
 
 
 def assess(f: dict, now: datetime) -> tuple[str, list[str]]:

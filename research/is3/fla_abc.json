@@ -1,0 +1,25 @@
+{
+ "item": "FLA",
+ "ledgers": {
+  "delist_ledger": "input data/bn/live_exchange_info.json (trader daily) -> now in data_status + health 1.5 d; known-answer tests yes",
+  "listing_ledger": "same input; test yes",
+  "maker_ledger bn": "data/bn/live_4h (venue, fresh) -> now in data_status + health .5 d; known answer T9P",
+  "maker_ledger hl": "data/hl/flow (health 2 d); known answer T9Q",
+  "forward_score": "bnall (manual refresh; retro refreshes before scoring) - stale between retros by design",
+  "E1H replay": "data/hl/flow",
+  "live_vs_backtest": "live klines + universe table",
+  "T5b metrics": "FIXED today (targets past stale bnall; health 4 d)",
+  "HL positions/L2/flow/tsz": "health 2 d (daily files)",
+  "BN liq": "health 2 d",
+  "hl meta flags": "new today, health .5 d"
+ },
+ "gaps_fixed": [
+  "exchangeInfo cache age",
+  "BN venue live_4h age",
+  "T5b targets + data_status path",
+  "monthly file dating"
+ ],
+ "gaps_left": [
+  "forward_score/bnall: no nightly bnall refresh (by design, ~1 h job); retro must refresh first (already in its routine)"
+ ]
+}

@@ -9866,6 +9866,46 @@
    "verdict": "OPEN",
    "reason": "HL drift since the 11-25 reorder looks gone (-2.4 bp, 4 runs, delay 6.6 min) but n 4; a written judge decides at 16 runs (12-10)",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "FLA",
+   "prio": 1.7,
+   "group": "T",
+   "title": "Forward-ledger plumbing audit after the silent T5b staleness: every ledger / accruing pipeline has fresh inputs and recent output",
+   "src": "11-29 T5b metrics 7.5 d stale with no warning; standing lesson 'a connection is not data'",
+   "status": "closed",
+   "due": "2026-11-29T11:38",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "list every forward ledger and accruing data product (delist/listing ledgers, maker_ledger bn/hl, forward_score, E1H replay, HL positions/L2/flow/tsz, BN liq, live_vs_backtest inputs): its input files' last bar and its own last output",
+     "status": "done",
+     "result": "10 ledgers/pipelines listed with inputs: all outputs dated today; inputs fresh except bnall (manual refresh by design) and T5b metrics (fixed today); maker ledgers' 0 orders = 24-h window since the 11-29 start, not a fault",
+     "date": "2026-11-29",
+     "evidence": "fla_abc"
+    },
+    {
+     "id": "b",
+     "what": "for each: does a known-answer test exist, and would health.py warn if it went stale; list gaps",
+     "status": "done",
+     "result": "known-answer tests exist for delist/listing/maker(bn,hl)/forward ledgers; health age gaps: the exchangeInfo cache (both delisting and listing ledgers read only it) and the BN venue's live_4h had no staleness check",
+     "date": "2026-11-29",
+     "evidence": "fla_abc"
+    },
+    {
+     "id": "c",
+     "what": "fix the gaps that are cheap now (health ages, a missing test), log the rest in the backlog",
+     "status": "done",
+     "result": "added both to data_status + health MAX_AGE_D (1.5 d / .5 d); remaining by design: bnall is not nightly (forward_score depends on the retro refreshing it first, already in its routine)",
+     "date": "2026-11-29",
+     "evidence": "fla_abc"
+    }
+   ],
+   "added": "2026-11-29",
+   "verdict": "FEATURE",
+   "reason": "every forward ledger's input now has an age check; the T5b staleness was the only silent failure found",
+   "closed": "2026-11-29"
   }
  ]
 }
