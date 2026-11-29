@@ -10671,27 +10671,39 @@
    "group": "T",
    "title": "Scale fragility of main_bn: SR as a function of the book multiplier at band .01 (RQX: x1 -> x1.156 moved 2025-26 SR .99 -> .74): smooth or name luck at the band edge, and what it means for main_scale's monthly changes",
    "src": "insilico RQX 11-29 (rqx_ab.json); LDD d/e (band effects)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:31",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: frozen main_bn mix (fee 5 bp, band .01) at scale .8/.9/1.0/1.1/1.156/1.2/1.3/1.5: SR, ann, names held by year 2021-26 and 2025-26; also the same grid at band .005 (where scale should only scale returns)",
-     "status": "planned"
+     "status": "done",
+     "result": "band .01: 2021-26 SR 1.69-1.78 at every scale .8-1.5 (stable); 2025-26 .71/.94/.97/.72/.74/.55/.66/.72 at .8/.9/1.0/1.1/1.156/1.2/1.3/1.5 (spread .42 over .9-1.3); 2026 .52-1.42. Control band .005: 2025-26 .50-.69 (spread .11), 2021-26 1.61-1.67. The .01 band beats .005 at every scale (+.07-.16 full SR). The jumpy 2025-26 number at .01 is name luck at the band edge",
+     "date": "2026-11-29",
+     "evidence": "scl_ab"
     },
     {
      "id": "b",
      "what": "b: mechanism: per scale step, the coin-days that switch between held/not held and their P&L share of the SR change (top-5 coins)",
-     "status": "planned"
+     "status": "done",
+     "result": "x1.0 -> x1.156 (band .01, 2025-26): 281 coin-days switch held/not held (1.3 % of held), size-adjusted P&L change -6.1 %/yr; top-5 negative ALPACA -3.7 % (the DLX delisting squeeze), Q -1.4, ENA -1.2, TUT -1.2, SIREN -1.1; positive MYX +1.7. A few single events in switched names move the 2-year SR by .2",
+     "date": "2026-11-29",
+     "evidence": "scl_ab"
     },
     {
      "id": "c",
      "what": "c: consequence: the spread of 2025-26 SR across scales .9-1.3 as an extra uncertainty band next to the bootstrap CI; if it is > .3, quote it in the expectation and note that main_scale changes alter the name set, not just the size",
-     "status": "planned"
+     "status": "done",
+     "result": "extra uncertainty for main_bn 2025-26: SR .55-.97 across plausible scales (spread .42 > .3) on top of the bootstrap CI [-.29, 1.92]; quote 2025-26 SR as ~.5-1.0 (centre ~.7), full sample ~1.7. main_scale changes alter the name set at the band edge, so month-to-month replica numbers will jump; the full-sample SR is the stable number",
+     "date": "2026-11-29",
+     "evidence": "scl_ab"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "main_bn's 2025-26 SR at the live band is name luck at the band edge: .55-.97 across scales .9-1.3 (full sample stable 1.69-1.78; at band .005 smooth .50-.69); switching 1.3 % of coin-days (ALPACA's squeeze etc.) moves it .2. Quote ~.5-1.0 for 2025-26 and the full-sample number as the stable one",
+   "closed": "2026-11-29"
   }
  ]
 }
