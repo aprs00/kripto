@@ -2143,3 +2143,4 @@ No chat records (retro 11-29). Nine BN factor books (WF on bnall 1d) show fold O
 BNY b (is3_bny_b.py, bny_b.json): main_bn mix since 2025H2 earns funding (+13/+22/+7 %/half) and loses price (-7/+11/-10 %); blend leg price -16/+1/-22 %. Gross .35-.39 (was .8-.9). Dispersion UP, market funding
  deeply negative; quarterly Spearman net vs state <= .30 (n 28). My candidate cause (1) low dispersion is wrong in sign; the pattern is CTD's squeezed-coin funding harvest.
 BNY c (bny_c.json): HL main blend fine in 2025-26 (SR 3.35/2.03/1.47/2.35 by half); fspread_hold income compresses steadily (16 -> 3 %/half). BN weakness = BN's factor families, not the market.
+BNY a (is3_bny_a.py, bny_a.json): mix SR 2.10 -> .98 (p .15, CI of drop [-.57, 2.71]), n_eff 4.5; only carry significant alone (p .02 of 9). Unproven drop, carry-led.

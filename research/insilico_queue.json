@@ -9920,7 +9920,10 @@
     {
      "id": "a",
      "what": "a: pooled test on the 9 books' OOS daily returns (bnall 1d, frozen configs): equal-weight mix and each book, 2023-24 vs 2025-26 SR difference with a 20-d block bootstrap that keeps the cross-book correlation; report the effective number of independent books",
-     "status": "planned"
+     "status": "done",
+     "result": "9 BN books' stitched WF OOS (rebuilt on today's bnall: OOS SR within .04 of stored, fold SR corr >= .99), equal-risk mix, 20-d block bootstrap 5000 joint draws: mix SR 2023-24 2.10 vs 2025-26 .98, drop 1.12, 90 % CI [-.57, 2.71], p .15; n_eff books 4.5 (mean pair corr .28). Per book only carry is significant (1.97 -> -.40, p .02; 1 of 9, Bonferroni ~.19); listing_short p .12, blend_nested .15, others .30-.46, tsmom rose. Change-my-mind bar: neither p < .05 (no proven regime shift) nor p > .2 (not clean noise): a real but unproven drop, concentrated in carry; mix 2025-26 SR CI [-.04, 2.12]",
+     "date": "2026-11-29",
+     "evidence": "bny_a"
     },
     {
      "id": "b",
