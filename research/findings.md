@@ -1126,6 +1126,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Young HL coins (≤ 100 d) fade after launch −6.1 % (1/9 up); older −0.7 %. MDE ≈ 10 % at n 17.
 - The run-up needs the listing visible ahead: scripts/delist_ledger.record_listings logs first sight + lead (research/listing_ledger.json, baseline 11-29). Score only at ≥ 5 leads > 24 h (backlog LBX).
 
+- LBY (is3_lby.py): HL listing_short / blend_nested hold 5/9 young-coin fades (tiny weights); the 4 unheld fell −4.75 % median: not already in the books, too few to act.
 ### SMV rounded $200 twins' gross/vol tail vs the $1,000 sibling (2026-11-28 insilico, research/studies/is3_smv.py) → DEAD (no fault, no cap)
 - HL 2023–26 / BN 2021–26 main mixes, round-to-min $200 vs $1,000: gross ratio p50 .72/.85, p90 .95/1.01, > 1.25 on 1 day each; 60-d vol ratio p50 .98/1.04, p90 1.20/1.19 (bar 1.25), p99 1.55/1.43.
 - Yearly vol p90 peaks HL 2024 1.53, BN 2025 1.31: concentration in few minimum-sized names at ordinary gross, so a gross cap would not help. Full-sample vol 24.9 vs 24.3 / 23.4 vs 23.5 %.

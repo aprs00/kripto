@@ -2104,3 +2104,7 @@ XLS a/b/c/d (is3_xls.py [--dying], xls_abc.json): bnall bottom decile -75 bp/3d 
 DSP2 a/b/c (dsp2_ab.json): ladder@bn DSR .975 (WF 91) / .895 (+716 forms) / .970-.972 (+family 17-25); fspread 1.00 always; others fail at 91. Arguments + middle rule in backlog DSRC. CLOSED OPEN.
 XLP a/b/c (is3_xlp.py, xlp_abc.json): bottom-3 short sizes fine at $200 (.95-.99 placeable) and $1,000; capacity ample; but the main books are already short the picks 73 % (HL) / 89 % (BN)
  of pick-days. CLOSED OPEN; XSH WF back to LOW.
+
+## LBY LBH fade vs what the HL books hold (11-1x UTC 11-29): no chat records; overlap question like XLP. listing_short shorts HL coins from day skip+1 after their HL listing for 60 d,
+ so coins listed on HL < 60 d before their BN launch are probably already short; the young-coin fade (1/9 up) may be listing_short's own effect seen from a new angle.
+LBY a/b/c (is3_lby.py, lby_abc.json): HL books short 5/9 young-coin post-launch fades at tiny weight; 4 unheld median -4.75 %. CLOSED OPEN (forward ledger).

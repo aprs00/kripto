@@ -9626,6 +9626,46 @@
    "verdict": "OPEN",
    "reason": "placeable at $200 and $1,000 with ample capacity, but the main books already short these losers 73-89 % of the time: a losers-short sleeve adds little; XSH WF deprioritised to LOW",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "LBY",
+   "prio": 2.6,
+   "group": "T",
+   "title": "LBH's post-launch fade of young HL coins: already held by HL listing_short / the HL main book?",
+   "src": "LBH b, XLP (overlap logic)",
+   "status": "closed",
+   "due": "2026-11-29T11:13",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "for the 17 LBH events: sign of listing_short's and blend_nested's own HL weights (current config) at the launch day L+1 and through L+7",
+     "status": "done",
+     "result": "17 LBH events, own HL weights L+1..L+7 (config params): listing_short short 5/17 (young 5/9), blend_nested short 7/17 (young 5/9), weights tiny (-0.3..-4 % of book per name)",
+     "date": "2026-11-29",
+     "evidence": "lby_abc"
+    },
+    {
+     "id": "b",
+     "what": "post-launch fade (L+1->L+7 rel) of events the books are NOT short vs those they are; n and medians",
+     "status": "done",
+     "result": "post fade median: books short -6.1 % (n 7), not short -4.75 % (n 10; young not short n 4: KAS, BRETT, ZORA, MEGA, -4.75 %); n far below any MDE",
+     "date": "2026-11-29",
+     "evidence": "lby_abc"
+    },
+    {
+     "id": "c",
+     "what": "decision in backlog LBX: if the books already short >= 2/3 of the young-coin fades, the post-launch part adds nothing; only the pre-launch run-up (first-sight timing) remains",
+     "status": "done",
+     "result": "books short 56 % of the young-coin fades (< 2/3 bar) and at tiny weight: the post-launch part is not already held, but n 4 unheld; decision in backlog LBX: both parts scored only forward by the listing ledger",
+     "date": "2026-11-29",
+     "evidence": "lby_abc"
+    }
+   ],
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "the HL books hold about half of the young-coin post-launch fades at tiny weight; too few events (4 unheld) to act; forward ledger decides",
+   "closed": "2026-11-29"
   }
  ]
 }

@@ -1,0 +1,171 @@
+{
+ "rows": [
+  {
+   "sym": "KASUSDT",
+   "L": "2023-11-17",
+   "hl_age_d": 36,
+   "post": -0.0458,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "WIFUSDT",
+   "L": "2024-01-18",
+   "hl_age_d": 27,
+   "post": 0.0253,
+   "listing_short": -0.0218,
+   "blend_nested": -0.0166,
+   "any_short": true
+  },
+  {
+   "sym": "JUPUSDT",
+   "L": "2024-01-31",
+   "hl_age_d": 59,
+   "post": -0.0995,
+   "listing_short": -0.0031,
+   "blend_nested": -0.0024,
+   "any_short": true
+  },
+  {
+   "sym": "TONUSDT",
+   "L": "2024-03-01",
+   "hl_age_d": 131,
+   "post": -0.0402,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "WUSDT",
+   "L": "2024-04-03",
+   "hl_age_d": 56,
+   "post": -0.2261,
+   "listing_short": -0.0154,
+   "blend_nested": -0.011,
+   "any_short": true
+  },
+  {
+   "sym": "TAOUSDT",
+   "L": "2024-04-11",
+   "hl_age_d": 52,
+   "post": -0.061,
+   "listing_short": -0.0251,
+   "blend_nested": -0.0146,
+   "any_short": true
+  },
+  {
+   "sym": "ZROUSDT",
+   "L": "2024-06-20",
+   "hl_age_d": 287,
+   "post": -0.1664,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "BANANAUSDT",
+   "L": "2024-08-15",
+   "hl_age_d": 335,
+   "post": -0.1625,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "BRETTUSDT",
+   "L": "2024-08-20",
+   "hl_age_d": 70,
+   "post": -0.0628,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "POPCATUSDT",
+   "L": "2024-08-22",
+   "hl_age_d": 116,
+   "post": 0.0257,
+   "listing_short": 0.0,
+   "blend_nested": -0.0392,
+   "any_short": true
+  },
+  {
+   "sym": "EIGENUSDT",
+   "L": "2024-10-01",
+   "hl_age_d": 154,
+   "post": 0.0972,
+   "listing_short": 0.0,
+   "blend_nested": -0.0003,
+   "any_short": true
+  },
+  {
+   "sym": "MAVIAUSDT",
+   "L": "2025-03-26",
+   "hl_age_d": 414,
+   "post": 0.0712,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "MERLUSDT",
+   "L": "2025-05-29",
+   "hl_age_d": 401,
+   "post": -0.0497,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "HYPEUSDT",
+   "L": "2025-05-30",
+   "hl_age_d": 176,
+   "post": 0.055,
+   "listing_short": 0.0,
+   "blend_nested": 0.0439,
+   "any_short": false
+  },
+  {
+   "sym": "ZORAUSDT",
+   "L": "2025-07-25",
+   "hl_age_d": 93,
+   "post": -0.0168,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  },
+  {
+   "sym": "FOGOUSDT",
+   "L": "2026-01-10",
+   "hl_age_d": 30,
+   "post": -0.4452,
+   "listing_short": -0.0217,
+   "blend_nested": -0.0158,
+   "any_short": true
+  },
+  {
+   "sym": "MEGAUSDT",
+   "L": "2026-01-30",
+   "hl_age_d": 100,
+   "post": -0.0493,
+   "listing_short": 0.0,
+   "blend_nested": 0.0,
+   "any_short": false
+  }
+ ],
+ "listing_short_short_share": {
+  "all": 0.29,
+  "young": 0.56
+ },
+ "blend_nested_short_share": {
+  "all": 0.41,
+  "young": 0.56
+ },
+ "post_median%_book_short": -6.1,
+ "n_book_short": 7,
+ "post_median%_book_not_short": -4.75,
+ "n_not_short": 10,
+ "young_post_median%_not_short": -4.75,
+ "n_young_not_short": 4
+}
