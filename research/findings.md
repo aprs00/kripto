@@ -161,7 +161,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - SMXB live check of the SMX round-up (2026-11-29 insilico, research/is3/smxb_c.json) → FEATURE (verified live)
 - XSD xsmom on HL: signal or execution? (2026-11-29 insilico, research/studies/is3_xsd.py, inspect_strategy) → OPEN (alive pre-cost, killed by execution)
 - XLS losers side of xsmom, cross-venue (2026-11-29 insilico, research/studies/is3_xls.py) → OPEN (one losers-short WF written in backlog XSH)
-- LBH Binance perp launch seen on HL prices (2026-11-29 insilico, research/studies/is3_lbh.py) → OPEN (small n; first-sight logger built)
+- LBH Binance perp launch seen on HL prices (2026-11-29 insilico, research/studies/is3_lbh.py) → OPEN (REPEATS BLH 11-28, not independent; first-sight logger built)
 - SMV rounded $200 twins' gross/vol tail vs the $1,000 sibling (2026-11-28 insilico, research/studies/is3_smv.py) → DEAD (no fault, no cap)
 - LSH2 listing_short hold 60 vs 90 vs 120 d (T2b(d); 2026-11-28 insilico, research/studies/is3_lsh2.py, not registered) → DEAD (60 d stays)
 - T9W / T9WH maker forward ledgers (2026-11-28 insilico, scripts/maker_ledger.py, tests/test_maker_ledger.py) → FEATURE (forward evidence, frozen specs)
@@ -1122,12 +1122,13 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 
 - XLP (is3_xlp.py): bottom-3 short placeable at $200 (.95–.99 of cells) and capacity ample, but blend_nested / blend_nested@bn already short the picks 73 % / 89 % of pick-days: little to add.
 - XLC (is3_xlc.py): broad, not a few windows (top-3 = 12 % bnall / 23 % HL, median window −104 / −65 bp) and not beta (losers' β ≈ 1; β-adjusted keeps 89 / 82 %); HL's part sits in down markets.
-### LBH Binance perp launch seen on HL prices (2026-11-29 insilico, research/studies/is3_lbh.py) → OPEN (small n; first-sight logger built)
+### LBH Binance perp launch seen on HL prices (2026-11-29 insilico, research/studies/is3_lbh.py) → OPEN (REPEATS BLH 11-28, not independent; first-sight logger built)
 - 17 BN perp launches of coins with ≥ 14 d on HL (2023-11…2026-01, HL daily for cached coins only): HL rel return L−4→L−1 median +6.9 % (13/17 up, t 1.8), L−1→L+1 −0.6 %, L+1→L+7 −4.9 % (5/17 up, t −2.2); placebo −1.3/−0.9/−2.5 %.
 - Young HL coins (≤ 100 d) fade after launch −6.1 % (1/9 up); older −0.7 %. MDE ≈ 10 % at n 17.
 - The run-up needs the listing visible ahead: scripts/delist_ledger.record_listings logs first sight + lead (research/listing_ledger.json, baseline 11-29). Score only at ≥ 5 leads > 24 h (backlog LBX).
 
 - LBY (is3_lby.py): HL listing_short / blend_nested hold 5/9 young-coin fades (tiny weights); the 4 unheld fell −4.75 % median: not already in the books, too few to act.
+- My slip: BLH (11-28, same question, prereg failed on confirm n 4) was not grepped first; LBH's 17 events include BLH's confirm sample, so they are not new evidence; prior stays LOW.
 ### SMV rounded $200 twins' gross/vol tail vs the $1,000 sibling (2026-11-28 insilico, research/studies/is3_smv.py) → DEAD (no fault, no cap)
 - HL 2023–26 / BN 2021–26 main mixes, round-to-min $200 vs $1,000: gross ratio p50 .72/.85, p90 .95/1.01, > 1.25 on 1 day each; 60-d vol ratio p50 .98/1.04, p90 1.20/1.19 (bar 1.25), p99 1.55/1.43.
 - Yearly vol p90 peaks HL 2024 1.53, BN 2025 1.31: concentration in few minimum-sized names at ordinary gross, so a gross cap would not help. Full-sample vol 24.9 vs 24.3 / 23.4 vs 23.5 %.

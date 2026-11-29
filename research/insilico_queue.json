@@ -9706,6 +9706,34 @@
    "verdict": "OPEN",
    "reason": "XLS's losers drift is broad (top-3 windows 12-23 %), not beta (losers' beta ~1, 82-89 % survives adjustment); HL's part is a down-market effect",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "Z0",
+   "prio": 1.9,
+   "group": "T",
+   "title": "Z1 groundwork: triage the 167 OPEN closes by what they wait for (forward data / a WF / more events / dead at costs) and rank the WF candidates",
+   "src": "queue close reasons, pass3 §6, Z1",
+   "status": "wip",
+   "due": "2026-11-29T11:17",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "machine triage of every OPEN close reason by keywords into buckets (forward/ledger, WF/prereg/research session, underpowered n/MDE, costs/no tradeable edge, other), saved with ids",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "hand-read the WF bucket and the 'other' bucket (titles + reasons); correct the machine labels; one line each",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "ranked top WF candidates (expected value: effect size after costs, independence from the main books, small-size advantage) written as the Z1 input list in the backlog; no WF run here",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }

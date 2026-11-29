@@ -98,3 +98,12 @@ def test_add_refill_item_is_due_now_and_needs_three_forms(env):
     assert q.next_item()["id"] == "B1"                                  # prio 0.5 and due now -> next
     with pytest.raises(SystemExit):
         q.add("B1", "1", "t", "s", "a", "b", "c")                       # no duplicate ids
+
+
+def test_similar_findings_flags_an_earlier_test(tmp_path, monkeypatch):
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "findings.md").write_text(
+        "- BLH HL price around a Binance perp listing of an HL coin (2026-11-28) → OPEN\n- XYZ funding carry on thin names → DEAD\n")
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    hits = q.similar_findings("Binance perp listing seen on HL prices around the launch")
+    assert len(hits) == 1 and hits[0].startswith("- BLH")

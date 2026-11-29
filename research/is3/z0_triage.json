@@ -1,0 +1,1533 @@
+[
+ {
+  "id": "L1",
+  "title": "Liquidation fade: the planned tests that were never run",
+  "reason": "Real effect (pattern beats equal drops, null data ~0, every year + on 73 coins) but a taker entry after the close is too late and too dear: 30 bp worse fills kill it; misses the pre-registered bar. Untested: resting entries (T1), context (T2, T3), real liquidations (L2), live fills (E1).",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-22"
+ },
+ {
+  "id": "W1",
+  "title": "Weekend and CME: the collar price and the gap rules as he states them",
+  "reason": "Gravity is real (collar/gap touched 9-15 points more often than weekday placebo) but unpaid: fat left tail, only 2021 positive; every form MDE 80-200 bp, so underpowered rather than refuted. W3 (Sunday 12-18 fade) stays with the research session. Note for W3: fading works on rising volume only in ex",
+  "buckets": [
+   "wf",
+   "underpowered"
+  ],
+  "closed": "2026-11-22"
+ },
+ {
+  "id": "C1",
+  "title": "Calendar claims, including the ones I called untestable",
+  "reason": "9/9 forms, explore 2021-23, BTC and EW top-30. No calendar tag reaches significance after the 176-cell FDR or exceeds its MDE: FOMC day before/day +122/+218 bp (p .05-.06, MDE 173/325), first day of month +127 (MDE 176), turn of month +62 (MDE 83), pre-US-holiday +160 (MDE 245); lunar flips sign bet",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "C2",
+  "title": "Kill zones, CME break hour, illiquid-hour moves, time-of-day flow",
+  "reason": "7/7 forms, explore COINS10 2021-23, NY clock. Dead parts (MDE 9-14 bp): kill-zone continuation (-7 bp vs placebo), filler given back (+1.5), London collar as NY target (49%), same-clock half-hour persistence (reverses 1 bp), Monday US-open TWAP (no drift or imbalance). Illiquid-hour moves fade less ",
+  "buckets": [
+   "underpowered",
+   "costs"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "N2",
+  "title": "Spot delta vs perp delta",
+  "reason": "general claim dead with power: spot-led rallies = same-size rallies (-17 bp/3d), spot delta adds nothing to perp flow (+1 bp/1d, MDE 19). His narrow case (rally + perp selling + spot buying, + rich funding) is directionally positive in b and d (+62 bp/1d vs matched, p .22) but only ~60 events a year",
+  "buckets": [
+   "underpowered",
+   "costs"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "N3",
+  "title": "Tape behaviour: swings, streaks, change of character, VWAP, shakeouts",
+  "reason": "11/11 forms, explore 2021-23. Absorption (heavy taker selling while price holds, long 5 d) passed explore (+146 bp vs matched, dose monotone) and FAILED both confirms (2024-25 -72, unseen coins +47 p .27) -> dead as a trade. Shrinking swings (+15 bp vs strong swings at 1h, p .002) and, from O2 j, fa",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "M0",
+  "title": "Data: micro move bars from aggTrades",
+  "reason": "data item, no hypothesis: micro move bars for BTC ETH SOL 2021-01..2026-10 built and reconciled to 1-min klines; bad-day list complete; confirmT (2024-25) and vault (2026) usable for M-forms",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "M2",
+  "title": "Order velocity x10",
+  "reason": "order velocity as he states it is dead with power: 5-20x trade-count changes are the norm at 0.1% bars on Binance 2021+, no reversal or continuation vs within-day matched (MDE 2-11 bp), engine-lag and exhaustion rows backwards; count drops are torn-book bars. Only survivor: a >= 10x burst on a slow ",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "M4",
+  "title": "Capitulation with adaptive buckets and inside a trend",
+  "reason": "7 forms (daily adaptive buckets, his literal picture, 4-h bars, R2 on bnall, buying breadth, pitstop on 1-h and on his 0.5% range bars): none beats its matched baseline, no dose anywhere, and the strongest cells have the OPPOSITE sign (R2 anti-dose in lookback, pitstop -38..-45 bp vs green bars at 4",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "F0",
+  "title": "Filter harness: does a signal improve a book that already works?",
+  "reason": "tool item, no hypothesis: harness built and verified on known answers (oracle passes, random fails; a random mask alone cut the drawdown by 7 points, which is why every filter is judged against 200 same-share same-persistence masks). Verdicts belong to F1/F2/X1",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "F1",
+  "title": "Filters and features for flow / xsmom / xsmom_k (Binance)",
+  "reason": "8 filter forms on flow / xsmom (bnall 1d, F0 harness vs 200 random masks): size-bucket breadth, cascade-day short block (2 / 1 day), volume-spike highs, pinned RSI, value-area location (3 readings), round numbers, poor extremes, value-location reversal standalone. One explore pass (g: 1-day short bl",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "F2",
+  "title": "Filters for tsmom, blend, listing shorts, funding pair",
+  "reason": "6 forms on tsmom@bn / blend@bn / listing_short (bnall 1d, F0 random-mask harness, explore 2021-23; funding pair has no explore history): no execution-hour tilt (b: delay costs +1..+13 bp/unit traded), volume-on-rally (c) and value location (e) backwards or random, the failed-new-high trim (f) costs.",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-25"
+ },
+ {
+  "id": "T2",
+  "title": "Forensics: reconstruct every dated trade and chart example he posts and find what distinguishes them",
+  "reason": "forensics of his own examples: (a) 8 dated tradable examples were good (+3.5% at 1 d, ~80th pct of their month) but are his chosen winners; (b) nothing distinguishes his 4 capitulation days from other >= -3% down days, and 'all TSize buckets negative' is the base rate (54% of such days, no forward d",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "T4",
+  "title": "Exits as decisions, not timers: manage the trade as he describes",
+  "reason": "every decision exit tested on the live ladder fills (stall, stall after 15 min, first opposite climax, quick exit on lone fills) is WORSE than the fixed 61-min market exit, by 3-94 bp (three of four p < .01); the hindsight best close (+385 vs +148) shows exits matter but not these. Not DEAD only bec",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "T5",
+  "title": "1-minute bounces and continuations in general (not only liquidations), by context",
+  "reason": "8/8 forms. Ordinary 1-min shocks fade +2 bp and no context (level, round number, breadth, trade size, BTC residual) moves them beyond costs (MDE ~5 bp: well powered, DEAD-grade for those forms). Effort-without-result reversed: large-range climaxes bounce (+17), absorption bars do not (+2). One live ",
+  "buckets": [
+   "underpowered",
+   "costs"
+  ],
+  "closed": "2026-11-24"
+ },
+ {
+  "id": "E2",
+  "title": "Resting-ladder book: walk-forward and live paper (only if T1 closes CONFIRMED); READ research/is3/T1i_audit.md FIRST",
+  "reason": "Engineering of the confirmed T1 ladder; its own confirmation is the live book, not a card. WF OOS SR 1.94 (grid avg 2.19 -> trade frozen T1k30 h60), gate passed, live since 11-23. Minute-mark worst -17% at 5% (2025-10-10); pre-set worst-case rule cut size to 2.9%; loss caps/stops useless, size is th",
+  "buckets": [
+   "forward",
+   "wf"
+  ],
+  "closed": "2026-11-23"
+ },
+ {
+  "id": "LD2",
+  "title": "Ladder flush-batch control: cap of open positions, size re-derivation, inventory skew (from LD1, PC 2026-11-26)",
+  "reason": "cap of open positions = a size effect on the full server universe (worst5 +8% vs a return-matched base, 74th pct of random thinning); inventory skew k=30(1+0.5 n_open) better SR in 5 of 6 years (explore +0.39, confirm +0.12) but below the pre-set +0.2, and it cannot see the flush batch that makes th",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-26"
+ },
+ {
+  "id": "FC1C",
+  "title": "HL-vs-Binance funding gap as a crowding measure (FC1 form c; only form with the right price sign)",
+  "reason": "4 forms: standalone gap short t 1.4 one regime U-dose; listing_short filter wrong sign; reversed filter confirm 92nd pct; slope gate in fspread_hold raises SR via lower vol only, 2024 down, dose reversed. The gap is carry (fspread_hold earns it), not a crowding price signal; MDE 150 bp > 100 bp bar ",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LV2",
+  "title": "lowvol minus carry: short leg without the crowded negative-funding names (LV1 diagnosis)",
+  "reason": "a: dropping negative-funding shorts = random drops; b: funding-adjusted vol ranks = price ranks; c: the HL blend leg is one year (2025) and 10 days deep, pays funding every year. The carry-exclusion idea had no effect in 2020-23 (the squeeze is 2024+), so untested where it might matter",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "E2B",
+  "title": "Execution clock at the CME break for Binance daily books (E2 passed, small and fading)",
+  "reason": "anchor move costs nothing (a) but the deferred-sell gain at the CME break (+5.3 bp/unit, t 1.05) is matched by 3-h deferrals at other anchors (08 UTC +6.5): the E2 hourly drift does not survive translation into blend_nested@bn's real trades; HL untestable until 2027-04-14. Not adopted.",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-26"
+ },
+ {
+  "id": "FF2",
+  "title": "friday_follow without the survivor long: market-relative move, shorts only (FF1 diagnosis)",
+  "reason": "friday_follow has no idiosyncratic part (coin minus universe -3 bp, shorts-only hedged -5..-10): it is the alt universe's Friday move continuing into Saturday (explore +65 bp t 3.1, Thu/Sat placebo negative), mostly up-Fridays; confirm 2024-26 +32 bp t 1.2, 2026 ~0: fading, below the bar. Explains F",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-26"
+ },
+ {
+  "id": "W3B",
+  "title": "Sunday-move fade as a BTC+ETH-only overlay (W3's one untried form)",
+  "reason": "BTC+ETH-only Sunday fade has no explore effect (-13 bp, t -0.3, MDE 109): W3's fade lives in alts and in 2024+, so a cheap two-coin overlay cannot be built from explore evidence; 2024+ cannot be its explore without spending it.",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-26"
+ },
+ {
+  "id": "W3S",
+  "title": "Saturday 12->18 NY thin-book move fade on BTC+ETH (data-mined placebo surprise in W3B)",
+  "reason": "data-mined placebo cell did not replicate (+1.8 bp t 0.07 vs explore +43 t 1.9): chance; one form only by construction, nothing left to test",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-26"
+ },
+ {
+  "id": "LD3",
+  "title": "Ladder fills in liquidity holes vs heavy-volume flushes (does a thin-book fill bounce more?)",
+  "reason": "Explore (2021-23) pre-reg pass for hole fills bouncing more from t+1 (+84 bp, dose, not entry depth), but from the ladder's own quote no gap at all (+8), and the only tradeable form (taker add-on at c[t+1]) reversed on confirmT 2024-25 (-27 bp, 2025 -210, MDE 180). Volume-only splits weaker; taker-s",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "L6V",
+  "title": "Range / HAR vol forecasts for the books' vol targeting (risk, not alpha)",
+  "reason": "ewm20 per-coin variances (correlations from 60 d) forecast next-week vol 10% better (QLIKE) than the 60-d sample used by vol_target and track the books' vol target 9-23% better in all 6 book x sample cells, but the pre-registered xsmom confirm failed (TE -12%, SR -0.21) and the SR effect is mixed: a",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LS1",
+  "title": "listing_short on HL with the backfilled HL funding (the 28% funding-coverage hole, T2b a)",
+  "reason": "Robustness check passed: with HL funding backfilled (coverage 56% -> 95% of short exposure) listing_short HL SR 1.36 (was 1.44), the shorts pay 7-10%/yr funding in 3 of 4 years, but not FRAGILE (w/o best 10 days .82, before 2024-07 .78). Per event the median listing pays the short; a squeezed minori",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LSF",
+  "title": "listing_short: exit the squeezed tail (short paying heavy funding) - state -> remaining decay, filter vs random masks, B",
+  "reason": "Hypothesis (exit the squeezed shorts that pay heavy funding) REVERSED on bnall 2021-23: paying shorts do fine afterwards (+157 bp/7d), shorts receiving high funding (crowded longs, pumps) lose in the mean (-157..-328 bp/7d) but not the median, mostly 2021; the reversed exit rule = random masks (dSR ",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "X1H",
+  "title": "fspread_hold churn: trip-level costs and a wider exit band (2026 costs ~half of gross; BN 4h-interval coins churn 2x)",
+  "reason": "fspread churn is real in 2025-26 (short trips 22/14 per year, -0.7 %/yr) but a wider exit band trades it for lost carry: 2023-24 net -0.6..-1.3 %/yr, 2025-26 +0.34 %/yr (x .05, SR 3.6 -> 4.3, costs halved) < the +0.5 bar. The gap-closing decay is not a cost problem the exit can fix; revisit if 2026 ",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LVH",
+  "title": "Why does lowvol work on HL (main book leg, SR .70) when it is dead on bnall (LV1/LV3)?",
+  "reason": "Explained: lowvol works on HL (SR .73) and on bnall restricted to HL-listed coins (SR .90) but not on full bnall (SR .05) over the same dates, because Binance-only small caps (17% of exposure, mostly shorts) pay -92 % /yr funding per unit and get squeezed (-12.4 %/yr, worst 2025-26). The HL main boo",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "X1V",
+  "title": "Why fspread_hold@pair's live price-P&L vol is ~3x the backtest (mark definitions, leg timing, or real)",
+  "reason": "explained: live 10-d vol 3.1% = the backtest's own vol on the same days (98th pct window, Nov sell-off); marks+timing <= ~25% of variance; but live holds different pairs (4.2/7.4 overlap: live universe = both live top-60 + 60-d path) - track live-vs-backtest on the live universe",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "BNH",
+  "title": "HL main book (blend_nested) dependence on its fragile lowvol leg (LV2c: HL lowvol SR 0.70, 2025 only)",
+  "reason": "kept: lowvol was picked OOS (2025-01 refit, SR .43 on prior data) and then paid in 2025; it is a majors-vs-alts regime spread, diffuse across coins, ~0 outside 2025; the HL blend's Sharpe is 1.30 without it vs 1.34 with: no dependence, no change before the 2027-01-02 refit",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "L3S",
+  "title": "Backtest slippage model vs the live paper fills' L2 book walks (costs are the binding constraint)",
+  "reason": "measured: the backtest slippage model has the right shape (slope -.5 on log ADV) but ~2x the level of 2,363 live L2 book walks; it never under-states; costs in every backtest are conservative by 0.6-2.2 %/yr (HL most). Kept as is (margin for what a snapshot walk misses)",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "X1U",
+  "title": "fspread_hold@pair on the LIVE universe and a cold start: does the live book earn what research claims? (X1V: only 4 of 7",
+  "reason": "explained, no action: live universe = research when held legs are kept (4.2 vs 4.1 %/yr 2025-26); the live/backtest pair mismatch is the path (BN funding cache started 09-13, a cold start converges in ~60 d at ~0.3 % one-off cost); funding inputs identical; residual = borderline ranks",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LSV",
+  "title": "listing_short sizing: is a new coin's vol under-estimated by the vol target (pre-listing returns = 0), and does a per-na",
+  "reason": "bias real (4x per name at age < 8 d, book vol 1.25-1.35x target) but the fix fails: a 150 % floor puts vol on target and cuts the worst days yet lowers SR (young names carry the decay); main_scale already corrects book vol monthly. No change",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "KSW",
+  "title": "Kill switch (-25 % from peak, every book): false-alarm rate on a real edge vs power to stop a dead one, per main book",
+  "reason": "measured: the -25 % switch fires on a real edge 11-15 % of the time in 2 y vs 72-84 % on a zero edge (power ~6x); it is a fixed number that should scale with vol (k 1.25 x vol: 4 % false / 50-65 % power); pair book needs a per-account guard. Proposal to backlog for a research session (design.md chan",
+  "buckets": [
+   "wf",
+   "underpowered"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "PBT",
+  "title": "fspread_hold@pair entry timing by the HL-BN price basis (open when the rich venue is the one shorted)",
+  "reason": "entry basis mean-reverts and predicts the pair trip's price P&L (q4-q0 ~30 bp/leg unit, both explore years), but a wait-for-good-basis rule adds -0.4..+0.46 %/yr (bar +0.5, not both years): the effect is ~1-1.5 bp of equity per trip and only partly visible at the live fill minute. Not adopted; an in",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "HLI",
+  "title": "HL main book when listing_short is idle (no qualifying HL listings: live and research both empty on 11-27)",
+  "reason": "explained: listing_short idles because HL's qualifying listings fell from ~5 to ~1 a month in 2026 (not the $1M floor: only 21 events ever fail it, weaker ones); the HL book then runs lowvol + tsmom at full vol (SR ~1.06). Forward HL expectation should be quoted with that; cash-on-idle +.05 SR -> ba",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "TSH",
+  "title": "tsmom leg of the HL main book: what it is (beta timing? few coins? funding?) and whether the 2027-01-02 refit keeps it",
+  "reason": "kept, well-motivated: tsmom is a convex alt-trend leg (BTC's worst 20 weeks +3.1 %/wk, best +1.9, other weeks -0.3: 2024-25 bleed), hedges listing_short's squeeze days (+0.5 % vs -4.7 %), not market timing (19 % of gross); 3rd nested pick at .50 vs the 4th .30",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "F0C",
+  "title": "HLI2 precheck: is 'listing_short's third in cash when idle' more than less exposure? (F0 random day-masks)",
+  "reason": "cash-on-idle = random day masks (54th pct, dSR +.06 vs random median +.04): no idle-day information beyond exposure; HLI2 closed; confirm not spent",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "BNB",
+  "title": "main_bn (0.5 flow@bn + 0.5 blend_nested@bn): which leg carries it, by year, convexity, and 2025-26 weakness of flow",
+  "reason": "main_bn is balanced (2024-26 P&L flow 45 % / blend_nested@bn 55 %) but in 2025-26 both legs earn only funding (price ~0 / -10..-16 % in the carry-heavy blend): it has become a funding-carry book; not convex; nested 3rd slot xsmom vs tsmom within .08",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "CRB",
+  "title": "blend_nested@bn's carry legs: funding received vs price lost by funding level (2025-26: +16..23 % funding, -10..-16 % pr",
+  "reason": "carry's funding comes from the extreme decile (longs in deeply negative-funding names: 2026 +177 bp/unit-day funding vs -118 price); price loss ~0.7-1x the funding there, no clean dose; dropping that decile is worse than random (carry dSR -.38, 1st pct). Carry is paid to hold the squeeze risk; keep ",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "FLD",
+  "title": "flow@bn: is the taker-flow signal still there before costs (2025-26 price P&L ~0)?",
+  "reason": "decayed: flow's 1-day IC was .034 (t 2.4) in 2021, ~0 since (2025 -.019), alive only in the liquid third in 2022/2024; its recent return is funding, not flow. Flagged for the \u00a74 live check; not DEAD (one formulation, IC MDE not met in single years)",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "VRT",
+  "title": "Venue routing for directional books: hold each leg on the venue where its funding is cheaper (HL longs pay more than Bin",
+  "reason": "the HL book pays 12 %/yr funding on HL (longs), routing legs to the cheaper venue would have saved 7-14 %/yr net in 2023-24 but +1.6 / -1.6 in 2025-26: the HL-BN funding gap closed. No design item; re-check when the pair book's carry reopens",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LSB",
+  "title": "New-listing shorts on Binance while HL's listing flow is dry: BN listing counts and the d2-d61 short P&L by year, HL-lis",
+  "reason": "Binance's listing decay is alive (median event +22..+41 % short-vs-BTC every year 2020-26, win 69-85 %) with a squeeze tail that sets the mean (2021 -79 %); BN lists ~5x HL's rate in 2026; HL-listed vs BN-only has no stable sign. Backlog LSB2 (research WF in main_bn)",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "FLQ",
+  "title": "flow@bn on the most liquid names only (FLD: liquid-tercile IC +.04/+.05 in 2022/2024, ~0 elsewhere)",
+  "reason": "liquid-only flow (top-10) SR .67 vs 1.58 on 2021-23: the liquid tercile's IC does not make a book; flow@bn stays flagged (FLD)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LSP",
+  "title": "LSB2 precheck: listing_short as a book on bnall (band .005): by year, short legs vs the BTC hedge (the 11-09 'BTC-leg ar",
+  "reason": "the Binance listing decay is real in the median event but the equal-weight short book loses to single-name squeezes (SR .18; 2025-26 negative; its 2023-24 profit is the BTC hedge leg); LSB2 waits for a squeeze control",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "SQZ",
+  "title": "What predicts the squeeze of a new-listing short? (state -> left-tail distribution; LSB2's missing squeeze control)",
+  "reason": "the squeeze state is visible (a listing far above its post-listing low has a 2x left tail every explore year) but blocking it = random masks on the bnall book (60th pct): no squeeze control yet; LSB2 stays parked",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "FRG",
+  "title": "Funding regime: does market-wide funding level forecast what the carry-earning books (main_bn, main@pair) make next mont",
+  "reason": "market funding state forecasts next month's carry INCOME (BN carry books: higher when the median is low, rho -.42..-.48; pair book: higher when the median is high, rho +.61) and income persists (AR .5-.66), but BN net returns are not forecastable (price offsets income). Now: low median -> pair book ",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "KSA",
+  "title": "KS1 support: per-venue-account drawdowns of main@pair (two accounts, no netting) and what guard / transfer rule keeps ea",
+  "reason": "two-account pair book: without transfers an account halves within 2 y with >= 90 % probability and the historical path liquidates one; a 'rebalance when one account < 70 % of the other' rule (~14 transfers/yr) caps the worst account at -29 %. KS1 updated; the funding case for main@pair must include ",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "CRS",
+  "title": "Carry's extreme-decile longs (crowded-short coins paying 1-2 %/day): which of them keep falling? (state -> distribution,",
+  "reason": "fading funding marks the carry longs that keep falling (-3 %/7 d, same sign every explore year), but blocking them does not change the carry book (dSR -.01, 36th pct of random): too small and rare; no control",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "TFF",
+  "title": "HL book's tsmom longs pay 3.5-12 %/yr funding: skip trend longs where HL funding is extreme (crowded) - F0 on HL",
+  "reason": "HL trend longs with the most expensive funding (~95 %/yr) still out-earn it (net +61 / +9 bp/day in 2023 / 2024) and price edge rises with funding: no funding filter for tsmom's longs",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "PAC",
+  "title": "Live check of KSA: per-venue account equity of shadow:fspread_hold@pair and main@pair from the ledger (fills, funding pe",
+  "reason": "the live pair book's two venue accounts already diverged +28 / -27 % (shadow, gross 2; ~+/-14 % at main@pair size) in two weeks of an alt sell-off, inside KSA's backtest range (12.5th pct); a 70 % transfer would have been due by 11-20. Spec for per-account equity in venue_pair added to KS1",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "OVL",
+  "title": "The three main books together: correlation, shared worst days and coin overlap (if the owner funds more than one home)",
+  "reason": "main, main_bn and main@pair are nearly uncorrelated (daily corr .05-.08, worst days not shared); together SR 2.07-2.26 and drawdown -7..-11 % vs -13..-20 % alone in the backtest; 10 of 15 shared live coins have the same sign",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "HLD",
+  "title": "Is HL's 2026 listing drought real, or have new listings moved where our data does not look (builder-deployed perp dexes,",
+  "reason": "explained: HL's crypto listings really fell (main dex 54/59/51/8 per year 2023-26, all live coins covered); HL's new activity is builder-dex tradfi perps (xyz $4.1B/day of stock/index perps), out of scope. listing_short's HL dry spell is the market, not our data",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "XST",
+  "title": "blend_nested@bn's 3rd slot: xsmom (1.25) vs tsmom (1.17) on bnall - convexity and fit with the carry legs (the refit may",
+  "reason": "tsmom would be the more convex 3rd leg for blend_nested@bn (hedges carry's worst days, corr with carry lower) at slightly deeper drawdowns; the nested rule decides at the refit, no override",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "FLB",
+  "title": "Verify the plumbing: FLD's 3-day IC (+.03, t ~2 in 2023) disagrees in sign with its lag-1..3 ICs (all negative in 2023)",
+  "reason": "plumbing verified (known-answer tests pass); the 3-d vs daily IC sign split in 2023 is a fat-tail effect (rank of the 3-d sum vs sum of daily ranks), not a bug",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-27"
+ },
+ {
+  "id": "LSW",
+  "title": "Binance listing shorts weighted by inverse own-days vol instead of equally (the squeeze tail is set by a few names; LSP ",
+  "reason": "inverse-vol weighting = permutation of the same weights (73rd pct), 2023 worse; squeeze tail hits names whose prior vol was ordinary; LSB2 stays parked",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRB",
+  "title": "HL main book (blend_nested hl) trades a fraction of the gap to target each day (aim-portfolio partial rebalancing) inste",
+  "reason": "partial rebalancing (lam .33) halves the HL main book's costs and beat lam 1 on pre-registered 2025-26 (1.94 vs 1.86) and at band .01 in 3/4 years; it hurts fast Binance books and the $200 twin: candidate shadow variant of the HL main book only (backlog PRB2)",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HBL",
+  "title": "HL listing_short: P&L of the shorts vs the BTC hedge leg by year, and the young-coin beta (assumed 1 below 20 d)",
+  "reason": "HL listing_short is a hedged spread (corr BTC ~0; the leg split misleads, incl. LSP's 'BTC leg made 2023-24'); young coins' beta is 1.3-1.46 on both venues, so beta 1 leaves ~.35 net short; the 1.35 hedge is cleaner at -.06 SR held-out: risk fix for a research session (backlog HBL2)",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRL",
+  "title": "Where the HL main book's costs go (per leg) and partial rebalancing only on the slow legs (keep listing entries immediat",
+  "reason": "partial rebalancing (lam .33) of the slow legs (tsmom, lowvol) with listing_short traded in full: explore + pre-registered held-out + $1,000 band + 2x cost all >= full rebalancing (held-out 2.10 vs 1.86, costs 7.0 -> 4.0 %/yr); fails at $200: candidate engine option for the $1,000 HL main book (back",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HBM",
+  "title": "Do the Binance main books also hedge young coins at beta 1 (beta_to NaN < 20 d)? share of gross and the effect of the 1.",
+  "reason": "no exposure: Binance main books hold < 0.2 % of gross in coins without a 20-d beta; young-coin beta is a listing_short-only question (HBL2)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRN",
+  "title": "Per-leg costs and slow-leg partial rebalancing on the Binance blend (carry, carry_trend, xsmom): does PRL transfer?",
+  "reason": "PRL does not transfer to the Binance blend: whole-book (PRB c) and fastest-leg (carry_trend) partial rebalancing save costs but lose as much pre-cost signal; the gain is specific to HL's tsmom/lowvol legs, whose turnover is target noise",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TSB",
+  "title": "HL main book: a wider no-trade band on the tsmom/lowvol legs instead of partial rebalancing (simpler engine change; same",
+  "reason": "a per-leg band .02 saves less cost than lam .33 and loses 2024; same mechanism, weaker form; it trades far fewer sub-$10 orders, so it is PRB2's fallback if live min-order skips hurt the lam form",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "VTS",
+  "title": "Vol-target scalar hysteresis: how much turnover is the daily vol-target rescale, and does updating it only on > 10 % mov",
+  "reason": "the daily vol-target rescale is not where turnover comes from (hysteresis removes 0 %, band .005 already absorbs it); the books' turnover is in the legs' position targets (PRL: tsmom)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SML",
+  "title": "The $200 HL account: which leg of the main book dies at the $200 band (.05), and is a smaller book better there?",
+  "reason": "at the $200 band (.05) the HL book's legs are frozen (98-100 % of target changes skipped): yearly SR swings (listing 2025 .02 vs 2.17 at .005) are path luck, so neither dropping lowvol nor partial rebalancing can be chosen; quote the $200 twin with that uncertainty, judge it on its live small: ledge",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRD",
+  "title": "Dose-response of PRL: lam grid and leg choice for the HL main book's slow-leg partial rebalancing (is .33 a knife-edge?)",
+  "reason": "PRL's gain is a plateau over lam .15-.75 in all four HL years, carried by both slow legs: not a knife-edge; PRB2 = lam .33 on tsmom + lowvol",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TSN",
+  "title": "Where HL tsmom's turnover (35-64x/yr) comes from: signal flips, per-coin vol rescaling, or universe churn",
+  "reason": "HL tsmom's turnover is its own signal drift (monthly hold -73 %), not vol rescaling or universe churn; smoothing it does not cost SR on today's data (T1c's loss came from the 11-09 panel: relabelled OPEN); the monthly-signal book fails 2024: PRL's lam .33 remains the form",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CPB",
+  "title": "Fast Binance books (flow@bn, blend carry/carry_trend/xsmom): a per-coin no-trade band .02 keeps big signal changes immed",
+  "reason": "fast Binance books lose with both cost filters (lam: PRB c/PRN; per-coin band .02: flow 1.60 -> 1.28, blend 2.10 -> 1.23): their turnover is signal; the cost lever is HL-slow-leg-specific",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CMB",
+  "title": "PRB2 + HBL2 together on the HL main book, and the live min-order rule PRB2 needs (accumulate sub-$10 gaps at $1,000)",
+  "reason": "PRL and HBL are additive; under the live $10 min-order rule at $1,000 the slow-leg lam .33 keeps most of its gain (3/4 years better, 2023 worse) and beats the band form: PRB2 spec = lam .33 with sub-$10 gaps accumulated",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRX",
+  "title": "Frozen replication of PRL on unseen instruments: the same 3-leg book (listing_short, lowvol, tsmom) on Binance bnall, sl",
+  "reason": "PRL does not replicate on unseen instruments (bnall 2021-23 .73 vs .81; 2024-26 .52 vs .43; bnall tsmom neutral): the gain is HL-specific (HL tsmom's 100x turnover on a thinner universe), not a general noise-filter law; PRB2 rests on forward evidence, prior lowered to medium",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HTN",
+  "title": "Why HL tsmom turns over ~100x/yr (bnall tsmom far less) and whether that noise is a lasting HL feature (PRB2's mechanism",
+  "reason": "HL tsmom is not noisier than Binance's (105x vs 100x); its trades cost 8-22 bp per unit vs 6 bp: PRL's gain is a venue-cost effect (explains PRX), durable while HL coins stay thin",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HLF",
+  "title": "HL main book's funding drag (-5..-16 %/yr in the backtest, as large as its trading costs): which leg pays it, and is the",
+  "reason": "HL funding drag is market-wide (longs pay on every major in up years): the BTC hedge pays 1.6-8.9 %/yr but ETH costs as much and tracks worse; deliverable = the per-leg funding table (hlf_a.json); a cross-venue hedge (BN leg) is the only real saving and that is main@pair's structure",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HLE",
+  "title": "HL listing_short events: fresh tokens vs coins that already traded on Binance (established coin, new on HL): which ones ",
+  "reason": "HL listing decay is a new-float effect: fresh / new-to-Binance tokens +25-29 % mean, t 2.1-2.4; established Binance coins listing on HL +1 % (t .1, 2023 -13 %); filter idea = backlog HLE2, needs a held-out (bnall) before use",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HLX",
+  "title": "Held-out for HLE: Binance listings of coins already trading on HL >= 60 d (established) vs new float, frozen split",
+  "reason": "HLE replicates on Binance: listings of coins already on HL >= 60 d do not decay (buy-hold median -5 %, win .30, n 10) vs new float +36 %, win .77; listing decay is a new-float effect on both venues; HLE2 -> one pre-registered WF",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HLB",
+  "title": "Book-level effect of the HLE skip rule (no short in coins with >= 60 d of trading on the other venue): listing_short on ",
+  "reason": "the new-float event contrast (HLE/HLX) does not survive at book level: skipping established coins lowers HL listing_short 1.37 -> 1.21 and the main blend in 3/4 years; HLE2 downgraded to a description (explains the drought), not a filter",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HFR",
+  "title": "HL main book's monthly funding drag: persistent, and forecastable from the HL market funding state (FRG for the HL book)",
+  "reason": "HL main book's funding drag (-11 %/yr) is larger in low-funding regimes (rank corr +.47 with the prior month's market funding): now low (23rd pct) -> expect ~-1.4 %/month; descriptive, 42 months",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LVS",
+  "title": "HL lowvol leg by side: long low-vol vs short high-vol legs' price and funding by year (input for the 2027-01-02 nested r",
+  "reason": "HL lowvol leg: sides are opposite market bets; spread small and funded away except 2025 (high-vol shorts); one-year-deep expectation, no state filter (b); refit by rule",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HSQ",
+  "title": "SQZ's squeeze state on HL listing events (descriptive replication on the live venue): does 'far above the post-listing l",
+  "reason": "SQZ squeeze state replicates on HL as a tail description (14 vs 9 %, 3/4 years) but its quintile carries the strongest median decay: no filter, no sizing gain",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TLQ",
+  "title": "HL tsmom cost by liquidity: does the thin end of the top-20 universe earn its trading cost? (tsmom = over half the HL ma",
+  "reason": "HL tsmom's thinnest third (ranks 15-20) loses 3/4 years with no price edge after 2023; top_n 10 pre-registered confirm tied 2025 (-0.02, rule fails), won 2026 (+0.5) at lower cost; overlaps half of PRB2. Research-session WF candidate, no claim",
+  "buckets": [
+   "wf",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HFX",
+  "title": "HL main book's BTC hedge funding on Binance instead of HL: per-year saving vs the cost of a second account",
+  "reason": "HL book's long legs (BTC hedge + long alts) on Binance would save 2-9 %/yr of book funding (2026 ~2 %); shorts belong on HL; blocked by the two-account risk rule (KS1)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TLX",
+  "title": "Held-out test of TLQ's mechanism on Binance: does the thin end of tsmom's top-20 universe lack a trend edge there too (p",
+  "reason": "TLQ held-out on Binance fails: thin top-20 names trend as well as liquid ones there (2/6 years worse), top 10 worse 5/7 years: TLQ is HL-specific (thin HL names = fresh listings)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LVQ",
+  "title": "HL lowvol leg by liquidity tier: are 2025's winning high-vol shorts the thin coins (cost-insensitive weekly leg)?",
+  "reason": "HL lowvol's 2025 gain = broad short on thinner high-vol alts (83 coins, top-5 33 %); liquid high-vol shorts lost 2023-24; shares a factor with listing_short (corr .27-.57)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "ERC",
+  "title": "HL main blend: legs share a factor (LVQ: lowvol vs listing_short corr .27-.57): does equal-risk-contribution leg weighti",
+  "reason": "HL blend: 72-84 % of risk in the two short-alt legs (ERC a), but 90-d ERC weights fail explore (2024 .48 vs .75): noisy covariance on 3 legs; equal weights stay",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "NPC",
+  "title": "blend_nested selection with a correlation cap: pick top-3 by expanding Sharpe but skip a candidate whose expanding daily",
+  "reason": "correlation-capped nested selection passed its pre-registered rule on HL (1.27 vs 1.21) and bnall (1.72 vs 1.52), but 2026 (vault) sits inside the test and HL's binding corr is at the cap: research-session WF candidate NPC2",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "HFZ",
+  "title": "HFX2 precondition: per-account swings if the HL book's longs sit on Binance and shorts on HL (7-d account returns, trans",
+  "reason": "longs-on-BN / shorts-on-HL split: shorts account vol 109 %, worst 7-d -57 %, 122 transfers in 3.5 y: the funding saving is not operable without cross-margin; HFX2 low prior",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FTL",
+  "title": "A fourth HL leg: which nested-pool strategies are positive on HL and uncorrelated with the short-alt factor (listing_sho",
+  "reason": "HL pool: only listing_short positive 4/4; xsmom_k is the one factor-free leg positive 3/4 (weak, SR .25-.85); NPC's cap gain partly real diversification, partly dropping lowvol; NPC2 must compare with a 2-leg slot-empty book",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FSO",
+  "title": "Do the owner's books already net out the HL BTC funding drag? main@pair (fspread_hold) pairs vs the HL main book's long ",
+  "reason": "main@pair offsets only 10-30 % of the HL book's long-side funding (11 % gross overlap): complementary books, HFX's saving is not already captured; no action",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "ASR",
+  "title": "Alt-season state vs the short-alt factor (listing_short + lowvol = 72-84 % of HL book risk): does trailing alt-vs-BTC st",
+  "reason": "alt-minus-BTC trailing strength does not predict the short-alt factor's next month on HL (Spearman +.08) or bnall 2020-26 (+.04, 2021 included): the beta hedge absorbs alt-season beta; losses are idiosyncratic squeezes (LVS b, HSQ). Coarse (MDE ~7 %/month)",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FTB",
+  "title": "FTL on Binance: nested pool standalone SR by year and correlation structure on cached bnall (what NPC's cap swaps in ble",
+  "reason": "bnall: cap removes carry (corr .49 with carry_trend) and frees a slot for tsmom (positive 6/6 years): NPC's BN gain is real diversification; HL side weaker (FTL)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "NPS",
+  "title": "NPC robustness: cap .3 / .5 and the 2-leg (top 2) baseline on HL and cached bnall; is NPC_cap04 a plateau or a knife-edg",
+  "reason": "NPC's 0.4 cap is a knife-edge: .5 inert, .3 loses on both venues (HL 1.10, bnall 1.07 vs 1.21/1.52): NPC2 downgraded to low, H4 stays",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9D",
+  "title": "T9c sizing: would post-only orders fill PRB2's slow-leg daily gaps? descriptive fill rates on BN-82 1h (explore <= 2023)",
+  "reason": "Post-only for PRB2's slow legs: fills are not adversely selected and 99 % fill at the touch, but the 1-4 % unfilled runaways (+450-700 bp/24h) cost back most of the saving. BN: +.9 %/yr at q0, 0 at q5 (dead on BN). HL 7.5 mo (seen): +1.4 %/yr q0, +.4 q5 at fitted cost, HL spreads 1.2 bp -> ~+1 %/yr ",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LSX",
+  "title": "LSB2 precheck: bnall listing_short P&L without the BTC hedge leg, worst-10-event stress, and per-year with funding",
+  "reason": "Binance listing shorts: the median event decays (+20..37 % every year, alt leg alone) but the mean is owned by a squeezed minority; a hard stop on the daily path helps only in 2021 (vs a same-size random-exit placebo it loses in 2020 and 2024-26), and any concurrency-capped book is SR <= .42 with 20",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "E2C",
+  "title": "E2b phase check: does moving flow@bn's daily decision anchor from 00:00 to 16:00/20:00 UTC cost signal P&L? (bn 1h, desc",
+  "reason": "CME-break execution for flow@bn: sell deferral +2-3 bp/unit, 2024-only, ranks 19-20/23 vs placebo hours = DEAD at its size (~0.2 %/yr); moving the decision anchor costs nothing (00 UTC is the worst of 6 anchors). Side finding: flow@bn's phase noise is large (SR .63-1.10 by anchor) and averaging the ",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FPT",
+  "title": "True hourly taker split for flow@bn (data build) + anchors and the 6-anchor average on ONE hourly clock (PDX lesson): is",
+  "reason": "data built and checked (439 coins true 1h taker split); on one hourly clock avg6 adds +.035 SR over the mean single (rho .91): phase noise is one sub-book's luck, not diversifiable; FPD closed; flow@bn's anchor stays 00",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9F",
+  "title": "Post-only execution for flow@bn (main_bn's fastest leg, ~175x/yr): fills, unfilled runaways, net vs taker on bnall 1d + ",
+  "reason": "Post-only/rest-below execution for the Binance daily books: fills are free and not adversely selected; the 1-3 % unfilled runaways (+4-7 %/24h) cost back the saving at 5 bp of queue stress (every book fails the written bar), but resting deeper (k 10 bp, filled at the better price) shows +2-3 %/yr on",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9K",
+  "title": "T9G sizing: dose of the rest-below depth k (10..100 bp) for the Binance daily books and the HL slow legs, explore only, ",
+  "reason": "Rest-below depth dose: gains rise with k on BN (flow +2 -> +10.6 %/yr k10 -> k100) but a matched random-fill placebo shows the price improvement is paid back by adverse selection ~1:1 and the robust part is the maker fee (+8-9 %/yr on flow's ~150x turnover); shallow resting is worse than random fill",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LSH",
+  "title": "Binance listing shorts with an HOURLY squeeze stop (LSX's named revisit): does exiting at the crossing hour instead of t",
+  "reason": "Hourly squeeze stops for Binance listing shorts: the hourly exit cuts the loss beyond the stop from ~-30 % to ~-9 %, but fires more often on squeezes that retrace, so the event mean is unchanged (6.5 vs 6.9 %) and the gain over a same-size random-exit placebo is again 2021 alone (4/7 years). Five sq",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9L",
+  "title": "T9G live precheck: would shadow:flow@bn's LIVE orders (11-10..11-27) have filled as rest-below k 50 bp orders within 24 ",
+  "reason": "Live replay of flow@bn's 370 November orders: a 50 bp rest-below order fills 88 % (backtest 90 %), filled ones are the wrong-way half (-264 vs +543 bp at 24 h) as the placebo predicted; live taker slip is 1.1 bp, so the maker saving is ~4 bp/unit. Consistent with T9F/T9K; 18 days cannot measure the ",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9C",
+  "title": "Confirm (once, 2024-01..2026-10) of T9K's frozen rest-below policy for flow@bn: skip, k 50 bp, q 3 bp, vs taker and vs t",
+  "reason": "Confirm 2024-26 of the frozen rest-below policies FAILS both pre-registered rules: vs taker the gain is large (flow +8.7, carry_trend +2.5 %/yr pooled) but equal to or below random fills paying the same maker fee, and flow 2026 is below taker. Resting deeper buys nothing out of sample; what is left ",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FLL",
+  "title": "shadow:flow@bn -9 % in its first 19 live days: inside the backtest's distribution of 19-day windows? decomposition and s",
+  "reason": "shadow:flow@bn's -9 % in 19 live days is the strategy's own loss (same-days replay -13.6 %, weights corr .97), from price not costs, at the 3-5th percentile of its backtest 19-day windows (2026 had 9-11 % of windows this bad). Nothing to fix; the kill switch (-25 %) and the retro's forward ledger ar",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FHM",
+  "title": "flow on HL prices (hlx) at MAKER fees: does L2b's 'dead at HL taker costs' leg come alive as a post-only book? (frozen l",
+  "reason": "flow on HL prices at maker fees: even the selection-free upper bound (random 90 % maker fills, 1.5 bp) gives SR .39 2023-26 (-.79/.79/.50/.65) at 228x turnover; taker ~0. Uncorrelated with the HL book (.06) but far from a leg; revisit only with a slower flow variant whose gross survives (L2b: lb14 +",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "MBL",
+  "title": "main_bn -9.1 % in 19 live days: same-days replay, P&L decomposition, percentile among the backtest's 19-day windows (the",
+  "reason": "main_bn -9.1 % in 19 live days: price-driven (fees -$0.9, funding +$4.1), both halves down, the flow half's own replay lost more than live; at the 2-3rd percentile of the mix's backtest 19-day windows. Not an implementation fault; watch with the forward ledger. Tool gap: live_vs_backtest cannot repl",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LVB",
+  "title": "live_vs_backtest for the MAIN books (main, main_bn): replay scale x sum(alloc x entry target) through apply_risk at $1,0",
+  "reason": "main books track their mix (corr .95); main_bn's loss is the strategies (MBL); new fault found: the $200 Binance twin is ~10 % deployed because of per-symbol minimum orders, and research small_acct ignores those minima -> SMB",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9P",
+  "title": "Plain maker at the touch for flow@bn on LIVE November orders (T9G precheck after T9C: depth adds nothing, only the fee s",
+  "reason": "maker at the touch fills ~always on minute paths (99.9 %, median 1 min), so live it is the fee+slip saving, ~+4 bp/unit, not a selection trade; the 4h-bar loss was a resolution artefact. Only a live resting shadow (T9G, spec frozen) can show queue effects",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMQ",
+  "title": "\\$200 Binance account with per-symbol minimum orders: how much of main_bn's backtest survives, and what a \\$200-able BN ",
+  "reason": "the $200 BN backtest Sharpe roughly holds where positions exist (1.70 vs 1.75) but the account is mostly cash since 2025 (deployed .39/.19), because the universe grew (113 -> 532 names) and weights per name shrank below $5/$50 minima; today's small_acct (one band) hides it. Fix = report deployed gro",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9Q",
+  "title": "Maker at the touch on HL's OWN live fills with HL 1-min paths (exact venue, no proxy): main + HL shadows; HL taker 4.5 b",
+  "reason": "HL at-touch post-only fills ~always on HL's own minute paths; the saving is the fee + slip (~4 bp/unit), ~+1.2 %/yr at the main book's turnover; runaways on thin names are the only cost; queue position needs a live shadow (T9c/T9G spec frozen)",
+  "buckets": [
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMH",
+  "title": "\\$200 HL main book with the \\$10 minimum order: deployed gross and SR over history (small:main -4.2 % vs main -0.15 % li",
+  "reason": "the $10 HL minimum leaves the $200 HL book with BTC + 1-2 names; its SR (1.12) is a different, BTC-timing book; today's small_acct (.86, one band) measures neither. Both $200 twins are min-order limited -> SMB",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMD",
+  "title": "A \\$200-able book: can a few-name or round-to-minimum version of the main books keep the edge at \\$200 (HL \\$10, BN per-",
+  "reason": "a $200 account CAN hold most of the main books if it rounds small targets up to the minimum order (HL 77 %, BN 85 % of the $1,000 Sharpe, tracking .78/.91, 60-80 % deployed) instead of dropping them (today's engine: BTC only on HL); needs the small twins to trade that rule live (SMX)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMY",
+  "title": "SMX precheck: round-to-minimum replayed on the LIVE period for small:main and small:main_bn (would they have tracked the",
+  "reason": "round-to-min would have tracked the big siblings live (corr .94 / .87, truncation -.63 / .40 = today's twins exactly); churn acceptable, hysteresis worse; SMX spec frozen for the research session",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T9R",
+  "title": "Maker at the touch for the two-venue pair book (fspread_hold@pair, main@pair): fill share per leg and the LEG RISK when ",
+  "reason": "pair legs fill ~always at the touch (+3 bp/leg unit net) but a 2-h p90 leg gap and a 1-in-46 one-leg event (-306 bp) fail the a-priori leg-risk clause; the pair book stays taker; the single-venue books keep the T9G/T9c spec",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMP",
+  "title": "\\$200 pair book (small:main@pair): does a two-leg book clear both venues' minimums at \\$200?",
+  "reason": "engine fault found and fixed: the $200 pair twin held one-legged positions (27 % of gross live); history: per-leg truncation SR 1.32 vs whole pairs 6.57 vs $1,000 7.34; SMX adds round-up of both legs",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LVP",
+  "title": "live_vs_backtest for the pair books (shadow:fspread_hold@pair, main@pair): the tool skips them today",
+  "reason": "pair shadow tracks its replay (corr .82, funding within 7 %); tool now covers every book type except overlay sleeves; main@pair too young",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T6P",
+  "title": "T6b precheck: HL top-account positioning data integrity, signal sizing (MDE at 12-07) and the explore/confirm split fixe",
+  "reason": "data complete; power is the binding constraint (60 d confirm needed); T6b pre-registered",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FLX",
+  "title": "Is flow@bn decaying? yearly SR 2.06/1.21/.33/.31 (2023-26) and live -9 %: trend test, where the 2025-26 loss of edge sit",
+  "reason": "no statistically significant decay (HAC t -1.0) and no retire clause met; but flow@bn's 2025-26 return is funding carry, its price edge ~0: backlog FLX2 for the research session",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SXR",
+  "title": "Deployment of every small: shadow twin vs its \\$2,000 shadow (live): which entries can a \\$200 account hold at all?",
+  "reason": "most $200 shadow twins hold < 50 % of their book (carry@bn nothing); round-to-min would bring every entry to >= 79 %; list in backlog SMX",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CTG",
+  "title": "small:carry_trend@bn holds .06 of its shadow's gross while its target clears the minima at 64 %: why?",
+  "reason": "small:carry_trend@bn is BTC-heavy and BTC's one-step size (> $56) exceeds its target: step rounding, not a fault; SMX must round to the step too",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FLP",
+  "title": "FLX2 precheck: main_bn mix with flow vs blend alone vs flow restricted (descriptive, bnall 1d, by year, vol-matched)",
+  "reason": "flow adds +.09 SR full-sample, -.12 in 2025-26, its funding overlaps blend's (per-coin corr .85); FLX2 WF pre-registered with a +.1 keep bar",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "SMXR",
+  "title": "Dry-run SMX on today's live targets before the first 00:00 rebalance: what each small: twin will hold, caps, churn",
+  "reason": "SMX dry-run clean (no cap breach, deployed .62-1.36, $0.34 transition); open point: rounded twins can carry more gross than the sibling (main_bn x1.36 today) - judged by SMXB c and 30-d tracking",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TLQP",
+  "title": "TLQ2 precheck: HL main blend tsmom top_n 10 vs 20 by year, phase and cost, no new WF",
+  "reason": "top10 adds +.14 SR over the shipped slow-.33 main (3/4 years, robust to 2x cost) but overlaps PRB2 almost fully and the years were already seen; Binance held-out failed: one WF (shipped vs top10, both slow .33) is worth its DSR count, prior LOW-MEDIUM unchanged",
+  "buckets": [
+   "wf",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "PRBF",
+  "title": "Power of the PRB2-F forward judge (slow .33 vs lam 1 shadows): which differences can 30/60/90 live days detect",
+  "reason": "forward judge restated to its power: cost clause has power only at ~90 d, P&L clause never confirms (MDE 5x expected gain) and stays a disaster check",
+  "buckets": [
+   "forward",
+   "underpowered",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FLXF",
+  "title": "FLX2 precheck: how much of flow@bn is funding carry, and a funding-neutral flow defined a priori for the FLX2 WF",
+  "reason": "flow@bn = half carry (receiving side earns funding, little price since 2025), half price edge that faded 2025-26; funding-neutral flow keeps the price part at corr .17 to blend; mix ties in-sample -> FLX2 WF decides",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "NPC3",
+  "title": "Threshold-free nested selection: pick the 3-leg set with the best expanding COMBINED Sharpe (NPC2's open form; NPS showe",
+  "reason": "threshold-free selection removes a duplicated factor on bnall (carry + carry_trend -> tsmom, 1.82 vs 1.52, 6/6 years) and is noise on HL where the legs are distinct; one WF on bnall decides",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "TLQB",
+  "title": "TLQ2 pre-registered batch: shipped HL main blend (slow .33) with tsmom top_n 10, one config, written + probed (not run)",
+  "reason": "batch written and probed; the WF itself is a research-session run",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T3S",
+  "title": "HL-vs-Binance funding spread as a directional crowding signal (backlog T3, never tested; fspread_hold only captures it)",
+  "reason": "HL funding premium over Binance leans FOLLOW (+.02 IC at 7 d, t 1.4-1.7 after carry/momentum controls, placebo 0), under the MDE on 46 coins x 2 y; confirm sample unopened",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FJP",
+  "title": "Power of the forward judges of today's three batches (FLX2 iii vs i, NPC2 combo vs H4, TLQ2 top10 vs top20): what 90/180",
+  "reason": "no forward P&L clause has power within a year (MDE 3-7x each gap); the forward days can only veto; TLQ2's cost clause was unpassable and is fixed",
+  "buckets": [
+   "forward",
+   "underpowered",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "L1T",
+  "title": "L1 lead-lag (DEAD as a strategy at taker costs) as EXECUTION TIMING for the HL main book's daily trades: trade now or wa",
+  "reason": "one formulation (wait-or-trade by the 1-h lag) saves nothing: HL main prices continue 3.7 bp/h in the trade direction, the lag marks free delays only; untried: thin-name subset, earlier decision bar",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "A1T",
+  "title": "Dead-list audit (A1) of the last two entries: T9 maker execution and the 11-10 minute-bar ideas: forms tested, diagnosis",
+  "reason": "audit done: T9 header relabelled (maker fee alive, forward-only); minute-bar and resrev verdicts hold with diagnoses",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "E1H",
+  "title": "Liquidation fade (lshock, frozen z=8 / z=6 reference) replayed on HL's own 1-min bars since 2026-11-12: unseen venue + f",
+  "reason": "frozen lshock on HL 1-min: 2 trades in 16 d (+178 bp mean), no cascade day; evidence accrues weekly, verdict at >= 60 trades",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "T5E",
+  "title": "T5b F3 (OI built against the 3-d move) regime hypothesis, tested once on the never-seen 2021-22 metrics (coverage 100 % ",
+  "reason": "regime story for F3's sign not supported on the seen years under a split frozen in advance (fade on trend days, not range); 2021-22 kept unseen for a better hypothesis",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LSH3",
+  "title": "listing_short weighted by age (LSH2: on HL the 0-30 d tranche earns +48 bp/unit/day vs +5.6 at 90-125): front-loaded wei",
+  "reason": "front-loading helps on bnall explore (3/4 y, SR .49 -> .91/1.14) but the written two-venue rule failed on HL 2024; bnall 2024-26 kept unseen; HL main unchanged",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "X1P",
+  "title": "Power of the X1f forward judge (main@pair / fspread_hold@pair at >= 30 live days, 12-12): what can 30/60/90 days detect,",
+  "reason": "forward judge has no power at the 2026 edge (MDE 2.1x mean at 90 d, ~1x at 365 d; false-retire 16.5 % on 60-d SR<0): clause restated as a disaster veto with backtest-derived thresholds; the funding cash-flow comparison is the only short-horizon test with power (12-12)",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "X1F",
+  "title": "fspread_hold@pair: live funding collected per pair-day vs what the backtest credits for the same pairs and days (X1P: th",
+  "reason": "funding is collected exactly as modelled on 10 overlap days (x1.007 of the replay; per unit gross 7.0 vs bt 6.1 bp/d): the cash-flow judge works and has power (MDE .36 bp for plumbing, 2.25 bp for carry at 30 d); repeat at 12-12",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LFV",
+  "title": "Listing venue order: do HL-first listings (not yet on Binance perps) decay faster / more front-loaded than listings alre",
+  "reason": "venue-order mechanism reversed on HL (n 64, MDE ~15 pp) and the bnall decay sits in hot launches, back-loaded; LSH3's flat30 gain is squeeze-tail avoidance on quiet launches; launch-heat holding idea to backlog, bnall 2024-26 unseen",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LHT",
+  "title": "listing_short held by launch heat (LFV: bnall decay sits in hot launches, quiet launches squeeze late): dose-response an",
+  "reason": "launch heat has no dose: bnall's quiet-launch late squeezes are 5 events in the 2021 alt mania (CHZ, ANKR, ALPHA, GALA, SAND), other years flat; HL reverses on relative heat (MDE 23 pp). LSH3's flat30 gain = avoiding 2021-style mania squeezes, a regime, not a rule",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FCX",
+  "title": "flow@bn vs carry: is main_bn's flow half the same funding carry the blend half already holds? (FLX: flow's 2025-26 retur",
+  "reason": "flow@bn has had no alpha after carry_trend since 2025 (beta .7-.8, R2 .24-.29), like the 2022 lull; main_bn's two halves overlap in carry_trend now. Not a retire (2022 lull recovered: 2023-24 alpha +21/+22 %/yr); FLX2 should judge flow's alpha after carry_trend, not its SR",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "LDR",
+  "title": "HL main in a listing drought (HLD: 8 HL listings in 2026 vs 51-59/yr): what does the shipped blend do when its listing_s",
+  "reason": "drought thins the listing leg to 2.6 names/day (17 coins in 2026, top-3 82 % of its P&L) but it still earns; the blend re-scales others (k up to 2.8), so the risk is concentration, not idle cash; breadth rule queued for the refit session",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FCY",
+  "title": "Does the funding-residualised flow arm (FLXF iii) remove flow@bn's carry_trend overlap (FCX: beta .7-.8 in 2025-26)?",
+  "reason": "funding-residualised flow (iii) keeps a .6 beta to carry_trend in 2025-26; holdings overlap is flat (~.34 same-side every year), so the overlap is return co-movement, not shared positions; no arm removes it. main_bn's flow half helped 2021-25, cost .45 SR in 2026 YTD; FLX2 decides on alpha after car",
+  "buckets": [
+   "forward",
+   "costs"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CTD",
+  "title": "carry_trend decay check on bnall (FCY: it explains .79-.87 of the Binance blend's variance in 2025-26, so main_bn is mos",
+  "reason": "carry_trend is not decaying by the written rule (net slope t -1.79, rolling SR 35th pct) but its source moved from price (+93 % 2021) to funding (+29 % 2026, half from 8 squeezed coins at -1.6..-3.6 %/day funding): main_bn is now largely an extreme-negative-funding harvest; X1F-style funding judge f",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "BRD",
+  "title": "Pre-register the LDR breadth rule (leg budget x min(1, names/5)) BEFORE any performance is seen: frozen code + batch fil",
+  "reason": "rule frozen + one HL config pre-registered for the 2027-01-02 refit; binds only on HL listing_short (2026 86 % of days, scale .48); no BN effect",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CTF",
+  "title": "main_bn's carry_trend income moved to extreme-negative-funding longs (CTD): can live reach it, is it real net of price, ",
+  "reason": "2025-26 carry_trend income = longs in extreme-negative-funding squeezes: net positive after price give-back (+78..+112 bp/d per unit gross), live universe reaches them, but 3 days = all 2026 income; judge live funding at 30 d",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "CTP",
+  "title": "Power of CTF's live judge before writing it: carry_trend's funding per unit gross is lumpy (3 days = 2026), so what can ",
+  "reason": "judge written with its power: same-days replay MDE 4.5 bp/d at 30 d; average-based clause has none (41-47 % false fails), kept as disaster check",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DLX",
+  "title": "Do the main books earn (or lose) on coins' final weeks before delisting? (announcement crash: shorts earn it, longs eat ",
+  "reason": "no systematic delisting edge (SR without window P&L moves -.01..+.04); two single events dominate: ALPACA's 2025 delisting squeeze = 2/3 of flow@bn's 2025 P&L (settlement unverified), LUNA 2022 the reverse",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSQ",
+  "title": "Scheduled Binance delistings (exchangeInfo deliveryDate, live-observable): the final ~3 days into the 09:00 settlement, ",
+  "reason": "post-announcement delisting short (uncrowded funding) is large on both samples (explore median +14 %, confirm +20 %, t 3.05) but failed the written placebo clause (2.31 vs 2 %) and history cannot time the announcement; frozen forward ledger from exchangeInfo deliveryDate decides (>= 20 traded)",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "FIS",
+  "title": "Binance funding-interval switches (8h -> 4h -> 1h when funding hits the cap) as a public crowding event: what follows, b",
+  "reason": "interval switches ~ the funding level itself (forced at the cap); after neg-funding switches longs net +4 % mean / negative median over 3 d = CTF's extreme-funding sleeve; no separate event; 2025-07+ unseen",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSH",
+  "title": "DSQ frozen replication on unseen prices: the same coin's Hyperliquid perp after a Binance delisting announcement (HL kee",
+  "reason": "replicates in sign and size on unseen HL prices (uncrowded n 7 median +14.5 %, t 1.79) but n too small; HL = BN price over the hold: coin-level drift; ledger decides",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSF",
+  "title": "DSQ as a filter for the books that already work: main configs' P&L inside post-announcement windows (A..S), by funding c",
+  "reason": "as a filter it does nothing: the main books' volume-ranked universes already hold almost none of the announced coins; the SR gain is LUNA 2022 alone",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSM",
+  "title": "DSQ mechanism check: token migrations (MATIC->POL, AGIX/OCEAN->FET, GAL->G ...) vs real delistings; migrations should no",
+  "reason": "price-based migration detection is unreliable (true merger AGIX/OCEAN found, 4 spurious, known migrations missed); mechanism directionally consistent, ledger unchanged",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSB",
+  "title": "DSQ as a book (sizing written before running): 10 % of equity per uncrowded event, gross cap 40 %, daily mark-to-market;",
+  "reason": "as a book SR 1.83 / +33 %/yr / max DD -15 % with ~0 corr to main_bn, capacity to ~$10-30k; descriptive (both samples seen, announcement timing unknown): waits on the delist ledger clause",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "BLH",
+  "title": "Binance perp listing of a coin already on Hyperliquid (exchangeInfo onboardDate; PENDING_TRADING is live-observable): HL",
+  "reason": "too few events: explore n 9 (HL rises into the Binance listing, median +4.4 %), confirm n 4 fails the prereg (median +0.6 %, t .42); no power either way",
+  "buckets": [
+   "wf",
+   "underpowered"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSV",
+  "title": "DSQ on Hyperliquid's OWN delistings (independent events, second venue): HL daily candles of the 56 isDelisted coins, fro",
+  "reason": "DSQ replicates on HL's own delistings (uncrowded n 13 median +14.6 %, clustered t 5.9; HL-only n 11 t 4.5); mechanism supported; HL itself not actionable from public data; Binance ledger decides the book",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSY",
+  "title": "DSQ frozen rule on the UNSEEN young-coin delistings (perps delisted < 200 d after listing, excluded from DSQ's samples b",
+  "reason": "unseen young-coin delistings: median +21 % vs placebo +4 %, 2026 8/8 positive, but one -131 % squeeze makes the mean insignificant (clustered t .72): supports the direction, flags the tail",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSC",
+  "title": "DSQ squeeze tail: what separates the delisting squeezes that hurt the short (MEMEFI -131 %, ALPACA, VIDT, OM) from the n",
+  "reason": "squeeze tail (9/145 events < -30 %) not predictable at entry: funding/run-up flat, spike-size pattern on Binance reverses on HL; sizing is the only protection",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSO",
+  "title": "OI for the delisting events: fetch 5-min metrics (data.binance.vision, existing kripto.data.bn_download_metrics) for eve",
+  "reason": "OI rising into entry holds 5/9 squeeze tails (top tercile), 0/48 with OI falling, but misses the written 2/3 bar and has no independent check; tail stays a sizing problem",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSP",
+  "title": "DSQ placebo robustness: is the failed placebo clause (2.31 vs 2 %) just the 2025-26 alt downtrend? market-relative P&L a",
+  "reason": "placebo-clause miss (2.31 vs 2 %) = 2025-26 alt downtrend: market-relative the placebo is +0.66 % and the event +15.5 % (confirm), matched live coins +0.55 %; explore 2024 weaker (matched +7.6 %). Mechanism strengthened; verdict still waits on the forward ledger (veto clause added).",
+  "buckets": [
+   "forward"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSE",
+  "title": "DSQ shadow-book design precheck (research-session item's queue work): concurrency, $200 min orders, engine fit, depth at",
+  "reason": "design facts for a DSQ book: rarely > 4 open, positions tiny vs volume, $200 twin fits; engine = a strategy in the hourly BN step reading the ledger + universe tweak; for the research session after the ledger clause",
+  "buckets": [
+   "forward",
+   "wf"
+  ],
+  "closed": "2026-11-28"
+ },
+ {
+  "id": "DSK",
+  "title": "DSQ event book hedge design: unhedged vs alt-index hedge vs BTC-only hedge, per event and as a book, and whether a hedge",
+  "reason": "no hedge: book SR raw 1.75 vs 1.50-1.65 hedged, DD not lower, the losses are coin-specific squeezes no market hedge touches; the $200 twin could not place one anyway. The event book (backlog DSQ) stays single-leg.",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSN2",
+  "title": "Who gets delisted next, second angle: open interest and positioning (T5b metrics) as selectors, since price/volume gave ",
+  "reason": "coverage-limited (OI covers 17 % of labels, 28 events): best OI/positioning lift 3.1x vs ~30 % precision needed by the oracle bound; not worth a backfill. With DSN (DEAD for price/volume) the delisting trade starts only at the announcement (DSQ).",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSL",
+  "title": "Delisting-announcement spillover: when Binance announces a batch, do the OTHER small coins (not in the batch) fall (fear",
+  "reason": "spillover is mild relief, not fear: other small coins +44-60 bp market-relative over 72 h after a batch notice (t 1.1-2.1), look-alikes no worse than the rest; below a small-basket round trip. Too small to trade; consistent with DSN (small coins outperform).",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSR",
+  "title": "DSQ forward ledger plumbing: known-answer vs the research rule, and a guard that makes a blind pipeline visible (deliver",
+  "reason": "plumbing verified on 3 known events and guarded against blindness; whether deliveryDate is visible ahead is answerable only by the first live batch (rule written)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSW",
+  "title": "DSQ hold anatomy: where between entry and settlement the drift and the squeeze losses happen (engine design; the frozen ",
+  "reason": "drift is front-loaded and the tails start at entry or mid-hold: the S-24h exit is a reasonable compromise; no exit hour removes squeeze risk, only sizing does (as DSC/DSS)",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "XSD",
+  "title": "xsmom on HL relabelled OPEN (XSH): is the HL failure the signal or the execution? decomposition before any new WF",
+  "reason": "signal alive before costs on HL (price-only SR .53, top-bottom decile t 1.97) but carried by the losers' side; costs from daily vol-target churn and the BTC hedge leg (-6 %/yr) kill it; slow rebalance alone cuts too little. Untried angle: losers-only short with a vol-target band (no daily rescale), ",
+  "buckets": [
+   "wf",
+   "costs"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "LBH",
+  "title": "Binance new listing seen on HL prices: does an HL perp drift around the coin's Binance perp launch (LBX descriptive prec",
+  "reason": "HL coins run up +6.9 % median (13/17) in the 3 d before their Binance perp launch and young ones fade -6 % (1/9 up) in the week after; n 17 / 9, MDE ~10 %; the run-up is catchable only if listings are visible ahead: first-sight logger built to measure that",
+  "buckets": [
+   "underpowered"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "XLS",
+  "title": "xsmom losers side: is 'losers keep losing' (XSD, HL) a general cross-venue fact or HL-mined? decile curve on bnall + fun",
+  "reason": "losers-keep-losing is cross-venue (bnall 5/7 years, HL 4/4 excluding dying+young coins), survives funding, absent on the biggest shared coins; seen history only: worth ONE pre-registered losers-short WF in a research session (backlog XSH), not a book",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "DSP2",
+  "title": "DSRC precheck: DSR of each held-back strategy if InSilico forms of its own idea family count as trials (descriptive, for",
+  "reason": "only ladder@bn's DSR verdict depends on the count convention (.895 all forms vs .97 family); decision text prepared for the research session",
+  "buckets": [
+   "wf"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "XLP",
+  "title": "Losers-short WF config (backlog XSH, written 11-29) sizing precheck: names, min-order fit at $200/$1,000, liquidity, ove",
+  "reason": "placeable at $200 and $1,000 with ample capacity, but the main books already short these losers 73-89 % of the time: a losers-short sleeve adds little; XSH WF deprioritised to LOW",
+  "buckets": [
+   "wf",
+   "costs"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "LBY",
+  "title": "LBH's post-launch fade of young HL coins: already held by HL listing_short / the HL main book?",
+  "reason": "the HL books hold about half of the young-coin post-launch fades at tiny weight; too few events (4 unheld) to act; forward ledger decides",
+  "buckets": [
+   "forward",
+   "underpowered"
+  ],
+  "closed": "2026-11-29"
+ },
+ {
+  "id": "XLC",
+  "title": "XLS robustness: is the losers drift a few windows, or beta (losers fall more in down markets)?",
+  "reason": "XLS's losers drift is broad (top-3 windows 12-23 %), not beta (losers' beta ~1, 82-89 % survives adjustment); HL's part is a down-market effect",
+  "buckets": [
+   "other"
+  ],
+  "closed": "2026-11-29"
+ }
+]

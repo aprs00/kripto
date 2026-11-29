@@ -97,6 +97,23 @@ def add_form(i: str, f: str, what: str) -> None:
     save(d)
 
 
+def similar_findings(text: str, k: int = 5) -> list[str]:
+    """Index lines of research/findings.md sharing >= 3 distinctive words (>= 5 letters) with the text, best first."""
+    import re
+    f = ROOT / "research" / "findings.md"
+    if not f.exists():
+        return []
+    stop = {"which", "their", "there", "about", "after", "before", "while", "where", "since", "would", "could", "insilico", "research", "study", "studies"}
+    words = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", text)} - stop
+    scored = []
+    for line in f.read_text().splitlines():
+        if line.startswith("- ") and "→" in line:
+            n = len(words & {w.lower() for w in re.findall(r"[A-Za-z]{5,}", line)})
+            if n >= 3:
+                scored.append((n, line[:160]))
+    return [x for _, x in sorted(scored, reverse=True)[:k]]
+
+
 def add(i: str, prio: str, title: str, src: str, *forms: str) -> None:
     """Refill (11-29: four hand edits of the JSON in one session): a new item due now with >= 3 planned forms a, b, c, ..."""
     d = load()
@@ -104,6 +121,8 @@ def add(i: str, prio: str, title: str, src: str, *forms: str) -> None:
         raise SystemExit(f"{i} exists")
     if len(forms) < 3:
         raise SystemExit("a refill item needs >= 3 forms (prompts/review.md 3b)")
+    for line in similar_findings(title + " " + src):   # 11-29: LBH repeated BLH because nobody grepped findings before the refill
+        print("  similar finding (check it first):", line)
     d["items"].append({"id": i, "prio": float(prio), "group": "T", "title": title, "src": src, "status": "todo", "due": now_iso(), "sessions": 0,
                        "forms": [{"id": chr(97 + k), "what": w, "status": "planned"} for k, w in enumerate(forms)], "added": today()})
     save(d)
