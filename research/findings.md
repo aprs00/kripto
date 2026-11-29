@@ -309,17 +309,12 @@ Funding +2–3%/yr on HL can't pay ~5–8%/yr costs.
 Audited 2026-11-29: HL DEAD holds; it was one of the three forms in carry's 11-26 audit (broad, concentrated, trend-conditioned) and the cost diagnosis is numeric.
 
 ### listing_short: short new perps 1–14d after listing for 30–90d, BTC-beta hedged (T2, 2026-11-09) → ALIVE (candidate, shadow)
-**v2: HL 1d OOS 0.89 / 2.95y (med 1.34, 9/9 >0; cfg (1,60) worst 1.33), bnall 0.86 / 6.1y (med 0.42, 9/9; corr BTC 0.00).** At band
-0.01 the old bnall band artifact (corr BTC 0.63) is gone and the short leg shows. Holds one and two days late (1.47 → 1.27 → 1.01).
-Open hole: funding is known for only 28% of HL short exposure, and new-listing shorts can pay heavy funding (T2b a). DSR 0.42.
-**LS1 (2026-11-27 insilico, research/studies/is3_ls1.py): hole closed.** HL funding backfilled to 2023-05 → 95% of short exposure covered (was 56%): HL 1d SR 1.36 (1.44 without it), the shorts PAY
-funding 10.3/−2.3/8.4/7.4 %/yr (2023–26) vs price +27/+32/+68/+41%; not fragile (SR w/o best 10 days 0.82, before 2024-07 0.78). Per event the median listing pays the short (+2.2% by d90), a squeezed
-minority costs the mean (−2.0%); 2026 cohort −15% by d90 (n 8): watch.
-**T2b(b) event study (2026-11-12, descriptive, research/studies/t2b_listing_event.py):** log abnormal return vs BTC from the day-1
-close, median: HL (129 events) −17% d14, −49% d60, −82% d120; bnall (794) −12% / −34% / −51%; 76–84% of events negative at d60,
-every cohort year negative on both venues (weakest bnall 2021 −7% mean). The decay is ~linear to day 120, not front-loaded, so the
-60-day hold is not a tuned peak (longer holds untested). Funding to a short over 60 d: median +1.3–1.8%, mean −1–2%, worst −162%:
-small on average, fat-tailed (squeezes). Mechanism holds; the risk is a few squeezes, not the average.
+- v2 WF: HL 1d OOS 0.89 / 2.95 y (grid med 1.34, 9/9 > 0), bnall 0.86 / 6.1 y (corr BTC 0.00); DSR 0.42. One/two days late 1.47 → 1.27 → 1.01.
+- Funding (LS1, HL backfilled to 2023-05, 95 % covered): shorts PAY 10.3 / −2.3 / 8.4 / 7.4 %/yr vs price +27 / +32 / +68 / +41 %; HL SR 1.36; not fragile (w/o best 10 d .82).
+- Event study (T2b b): median abnormal return vs BTC HL −17 / −49 / −82 % at d14 / d60 / d120, bnall −12 / −34 / −51 %; 76–84 % negative at d60, every cohort year; ~linear decay.
+- The risk is a squeezed minority (funding worst −162 %), not the average; 2026 HL cohort −15 % by d90 (n 8) and an HL listing drought (LDR).
+- Full detail: research/is3/listing_short_summary.md.
+
 ### blend: equal-risk tsmom(top12) + xsmom_k + listing_short, 1 pre-registered rule (T4, 2026-11-09) → ALIVE (candidate, shadow; best so far)
 **v2: HL 1d OOS 1.61 / 2.95y (worst 1.15 = 2× costs; one day late 1.32), bnall 1.30 / 6.1y (DSR 0.81, worst 0.99, corr BTC 0.07).**
 Fails only DSR > 0.9. Caveats that v2 does NOT remove: components were chosen with hindsight (nested selection at return level:
@@ -600,18 +595,12 @@ First run was wrong (ffill across days-long collection gaps when a coin leaves t
 Re-run `--confirm` at ≥ 60 days (≈ 2027-01-15); kill if HL-only fills stay < ⅓ of fills or confirm median ≤ 0.
 
 ### T5b Binance positioning metrics as daily cross-sectional signals (2026-11-27, research/studies/t5b_positioning.py + t5b_diag.py, descriptive) → F3 DEAD 2026-11-28 (three forms failed: stand-alone, long filter, short filter T5D; noise)
-Explore 2023-03-05..12-31 (point-in-time top 60; confirm 2024-01+ untouched). Retail crowding z (F1) and top-trader-minus-retail (F2): |IC| < 0.02 or t < 2, fail. **F3 OI built against the 3-day
-move: 1d IC 0.034 (t 3.9 net of funding + ret3, both halves +)**, not plain reversal (sign-only 0.014): rising OI in losers → bounce (IC +0.032), in winners → fade (−0.048, t −3.4).
-But Q5−Q1 gross −1 bp/day mean (median +10), turnover 59%/day: dead as a stand-alone daily taker book (fat tails). Within winners, top-OI-tercile next-day mean 14 vs 24 bp (median −50 vs −25),
-day spread −26 bp t −1.5 → frozen LONG-side filter for the Binance books pre-registered (backlog T5c), confirm 2024+.
-**T5c confirm (2024-01..2026-11, one shot, research/is3/T5c__confirm24_summary.json): FAIL.** flow@bn SR 0.64 → 0.60 (43rd pct vs random), xsmom@bn 1.42 → 1.21 (1.5th pct: harmful);
-dropped-vs-kept next-day mean flips sign after 2024 (xsmom 2025: +11 vs −34 bp; 2026: +14 vs −24): OI-building winners faded in 2023's range market and CONTINUED in 2025–26. Two forms failed
-(stand-alone at taker costs; long filter), diagnosis = regime-dependent sign. Untried: losers' side (no shorts where OI builds on a fall), HL positioning (T6b), 2021–22 explore once downloaded.
+- Explore 2023 (top 60): retail crowding (F1) and top-minus-retail (F2) |IC| < .02: fail. F3 (OI built against the 3-d move) 1d IC .034, t 3.9: rising OI in losers bounces, in winners fades.
+- Stand-alone F3 book: Q5−Q1 −1 bp/day mean at 59 %/day turnover: dead at taker costs.
+- T5c long filter confirm 2024–26 (one shot): FAIL (xsmom@bn 1.42 → 1.21, 1.5th pct vs random); the winners' sign flipped after 2024. T5E regime story not supported.
+- T5D short filter: inside a shuffle null every year, no dose. F3 DEAD after 3 forms: the 2023 IC was one draw of sign-alternating noise. 2021–22 kept unseen; HL positioning (T6b) separate.
+- Full detail: research/is3/t5b_summary.md.
 
-T5E (insilico 11-28, is3_t5e.py): T5c's 'regime-dependent sign' story tested with a split frozen in advance (|BTC 60-d| >= 20 % = trend): winners' fade IC is on TREND days (+.021, t 1.7) not range (−.002):
-story not supported; the 2023→2026 sign flip stays unexplained. 2021–22 metrics (100 % coverage since 11-28) kept UNSEEN for a better-motivated hypothesis.
-T5D short-side filter (insilico 11-28, is3_t5x.py): losers' short P&L, top-minus-bottom 3-d OI-change tercile 2022–26 +12/−18/+22/−35/−25 bp/day, |t| ≤ 1.34, inside a within-day shuffle null every
-year, no dose (metrics start 2021-12); the books' own shorts (flow, xsmom) mixed sign, |t| < 1.9, only 2026 favours a filter: **F3 DEAD after 3 forms** (stand-alone, long filter, short filter): the 2023 IC was one draw of a sign-alternating noise. HL positioning (T6b) is a separate idea.
 ### InSilico S1: sources re-read against the rules as coded (2026-11-22) → no verdict, but several older DEADs were verdicts on my translation
 Read: 374 chat records (image descriptions; 8 images opened by eye), 2 guides, 46 templates, rule pages of 3 PDFs. 11 rules had been flattened: R3 (thin fast bar, not the sign of 7 groups), R4 (two tests),
 R14 (valley between two humps), R19 (second target), R1 (magnitude), R7 (location), R18, R23, R24, Hull, R30. 33 new queue forms, 11 forms reworded; those rules are not settled until they run.
