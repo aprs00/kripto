@@ -87,3 +87,14 @@ def test_real_queue_ids_are_unique():
     ids = [it["id"] for it in items]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     assert not dup, f"duplicate InSilico item ids: {dup} (pick a new id; commands act on the first match)"
+
+
+def test_add_refill_item_is_due_now_and_needs_three_forms(env):
+    with pytest.raises(SystemExit):
+        q.add("B1", "2.5", "t", "s", "only", "two")
+    q.add("B1", "0.5", "title", "src", "fa", "fb", "fc")
+    it = q.get(q.load(), "B1")
+    assert [f["id"] for f in it["forms"]] == ["a", "b", "c"] and it["status"] == "todo"
+    assert q.next_item()["id"] == "B1"                                  # prio 0.5 and due now -> next
+    with pytest.raises(SystemExit):
+        q.add("B1", "1", "t", "s", "a", "b", "c")                       # no duplicate ids

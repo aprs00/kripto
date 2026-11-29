@@ -7,6 +7,7 @@
   python -m scripts.insilico_queue form L1 a done "result in one line" <evidence>     # evidence = file stem in research/is3/
   python -m scripts.insilico_queue form L1 b skipped "why it cannot be tested"
   python -m scripts.insilico_queue add-form L1 d "what"         # a NEW formulation you thought of (say so before you run it)
+  python -m scripts.insilico_queue add XLS 2.3 "title" "source" "form a" "form b" "form c"   # refill: a NEW item, due now, >= 3 forms
   python -m scripts.insilico_queue defer L1 2026-12-01 "why"    # waits for data (or 2026-11-24T05:00: waits for a transient unit)
   python -m scripts.insilico_queue close L1 DEAD|OPEN|FEATURE|CONFIRMED|UNTESTABLE "diagnosed reason"
 
@@ -96,6 +97,18 @@ def add_form(i: str, f: str, what: str) -> None:
     save(d)
 
 
+def add(i: str, prio: str, title: str, src: str, *forms: str) -> None:
+    """Refill (11-29: four hand edits of the JSON in one session): a new item due now with >= 3 planned forms a, b, c, ..."""
+    d = load()
+    if any(x["id"] == i for x in d["items"]):
+        raise SystemExit(f"{i} exists")
+    if len(forms) < 3:
+        raise SystemExit("a refill item needs >= 3 forms (prompts/review.md 3b)")
+    d["items"].append({"id": i, "prio": float(prio), "group": "T", "title": title, "src": src, "status": "todo", "due": now_iso(), "sessions": 0,
+                       "forms": [{"id": chr(97 + k), "what": w, "status": "planned"} for k, w in enumerate(forms)], "added": today()})
+    save(d)
+
+
 def defer(i: str, day: str, why: str) -> None:
     d = load()
     get(d, i).update(due=day, defer_why=why, status="todo")
@@ -140,4 +153,4 @@ if __name__ == "__main__":
     elif cmd == "show":
         print(json.dumps(get(load(), a[0]), indent=1, ensure_ascii=False))
     else:
-        {"status": status, "start": start, "form": form, "add-form": add_form, "defer": defer, "close": close}[cmd](*a)
+        {"status": status, "start": start, "form": form, "add": add, "add-form": add_form, "defer": defer, "close": close}[cmd](*a)
