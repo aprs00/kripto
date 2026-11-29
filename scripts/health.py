@@ -267,12 +267,14 @@ def line(level: str, reasons: list[str]) -> str:
 
 
 def should_trigger(level: str, reasons: list[str], prev: dict, now: datetime) -> bool:
-    """Start a Claude review for a problem Claude can fix: a new set of reasons, or the same one still there 12h later."""
+    """Start a Claude review for a problem Claude can fix: a reason not already handed to a review, or the same ones
+    still there 12h later. A shrinking set (one known problem cleared, another known one left) is not new (11-29: the
+    GRAM orphan re-triggered a review when the T5b warning cleared)."""
     fixable = [r for r in reasons if not r.startswith("agent:")]
     if level == "OK" or not fixable:
         return False
     last = parse_ts(prev.get("triggered"))
-    return sorted(fixable) != sorted(prev.get("triggered_for") or []) or last is None or (now - last) > timedelta(hours=12)
+    return not set(fixable) <= set(prev.get("triggered_for") or []) or last is None or (now - last) > timedelta(hours=12)
 
 
 def stamp_status(text: str, alert_line: str) -> str:

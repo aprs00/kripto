@@ -1,6 +1,6 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops; twin check: one leftover $200-book leg (orphan GRAM, fixed in code, closes or gets hedged at the 11-30 00:14 step).
 
-_Updated 2026-11-29 11:55 UTC (watchdog-triggered review: the new trigger, T5b positioning metrics 7.5 d stale, was already fixed and backfilled by the 10:47 InSilico session, now 1.5 d; the watchdog now warns on stale data per source. InSilico queue had nothing due, refilled with BNY + XSW. Trader hourly, collectors errors=0). Detail: journal/2026-11-29.md._
+_Updated 2026-11-29 12:45 UTC (watchdog-triggered review: a repeat trigger for the known GRAM orphan, fired because the T5b warning cleared and the remaining set counted as new; the watchdog now triggers only on a reason not yet handed to a review. Trader hourly, collectors errors=0, no failed units, disk 39 G free). Detail: journal/2026-11-29.md._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |

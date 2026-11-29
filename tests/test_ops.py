@@ -83,6 +83,7 @@ def test_review_is_triggered_once_per_problem_and_again_after_12h():
     assert health.should_trigger("ALERT", why + ["disk 3.0G free"], prev, NOW)
     assert health.should_trigger("ALERT", why, {"triggered": iso(hours=13), "triggered_for": why}, NOW)
     assert not health.should_trigger("OK", [], prev, NOW)
+    assert not health.should_trigger("ALERT", why[:1], {**prev, "triggered_for": why + ["disk 3.0G free"]}, NOW)  # subset: known
 
 
 def test_guard_restores_an_edited_or_deleted_hard_rules_section():
