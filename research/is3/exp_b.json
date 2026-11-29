@@ -1,0 +1,162 @@
+{
+ "n_fills": 2212,
+ "check_slip_col_corr": 1.0,
+ "bn": {
+  "n": 1489,
+  "live_mean_bps": 1.33,
+  "live_median_bps": 0.79,
+  "model_mean_bps": 2.06,
+  "model_median_bps": 1.55,
+  "notional_weighted_live_bps": 1.16,
+  "notional_weighted_model_bps": 2.0,
+  "by_bucket": {
+   "<20": {
+    "n": 1138,
+    "live": 1.37,
+    "model": 2.06
+   },
+   "20-50": {
+    "n": 271,
+    "live": 1.34,
+    "model": 2.06
+   },
+   "50-200": {
+    "n": 76,
+    "live": 0.77,
+    "model": 2.05
+   },
+   ">200": {
+    "n": 4,
+    "live": 0.25,
+    "model": 1.5
+   }
+  },
+  "worst_live": [
+   {
+    "ts": "2026-11-29T04:10:43Z",
+    "book": "shadow:xsmom@bn",
+    "coin": "TRUMP",
+    "notional": 9.64,
+    "cost_bps": 6.6,
+    "model_bps": 2.26
+   },
+   {
+    "ts": "2026-11-29T04:10:37Z",
+    "book": "shadow:flow@bn",
+    "coin": "TRUMP",
+    "notional": 7.64,
+    "cost_bps": 6.6,
+    "model_bps": 2.26
+   },
+   {
+    "ts": "2026-11-29T04:10:47Z",
+    "book": "shadow:carry@bn",
+    "coin": "TRUMP",
+    "notional": 5.35,
+    "cost_bps": 6.6,
+    "model_bps": 2.26
+   },
+   {
+    "ts": "2026-11-29T04:10:47Z",
+    "book": "small:carry@bn",
+    "coin": "TRUMP",
+    "notional": 5.0,
+    "cost_bps": 6.6,
+    "model_bps": 2.26
+   },
+   {
+    "ts": "2026-11-25T04:13:15Z",
+    "book": "shadow:xsmom_k@bn",
+    "coin": "TRUMP",
+    "notional": 8.05,
+    "cost_bps": 5.97,
+    "model_bps": 2.65
+   }
+  ]
+ },
+ "hl": {
+  "n": 723,
+  "live_mean_bps": 1.76,
+  "live_median_bps": 0.56,
+  "model_mean_bps": 5.92,
+  "model_median_bps": 4.98,
+  "notional_weighted_live_bps": 4.69,
+  "notional_weighted_model_bps": 6.86,
+  "by_bucket": {
+   "<20": {
+    "n": 379,
+    "live": 0.95,
+    "model": 5.46
+   },
+   "20-50": {
+    "n": 213,
+    "live": 2.25,
+    "model": 6.35
+   },
+   "50-200": {
+    "n": 113,
+    "live": 1.6,
+    "model": 6.02
+   },
+   ">200": {
+    "n": 18,
+    "live": 13.84,
+    "model": 9.59
+   }
+  },
+  "worst_live": [
+   {
+    "ts": "2026-11-16T04:10:49Z",
+    "book": "shadow:listing_short",
+    "coin": "XTEN",
+    "notional": 394.37,
+    "cost_bps": 60.54,
+    "model_bps": 20.49
+   },
+   {
+    "ts": "2026-11-16T04:11:22Z",
+    "book": "shadow:blend",
+    "coin": "XTEN",
+    "notional": 350.58,
+    "cost_bps": 59.72,
+    "model_bps": 20.49
+   },
+   {
+    "ts": "2026-11-16T04:11:28Z",
+    "book": "shadow:blend_nested",
+    "coin": "XTEN",
+    "notional": 267.32,
+    "cost_bps": 57.4,
+    "model_bps": 20.49
+   },
+   {
+    "ts": "2026-11-16T04:11:28Z",
+    "book": "main",
+    "coin": "XTEN",
+    "notional": 132.66,
+    "cost_bps": 47.8,
+    "model_bps": 20.49
+   },
+   {
+    "ts": "2026-11-16T04:10:49Z",
+    "book": "small:listing_short",
+    "coin": "XTEN",
+    "notional": 39.56,
+    "cost_bps": 43.62,
+    "model_bps": 20.49
+   }
+  ]
+ },
+ "mix_fee_0.00045": {
+  "SR": 1.805,
+  "ann%": 37.08,
+  "SR_25_26": 0.988,
+  "ann%_25_26": 22.06
+ },
+ "mix_fee_0.0005": {
+  "SR": 1.785,
+  "ann%": 36.66,
+  "SR_25_26": 0.973,
+  "ann%_25_26": 21.74
+ }
+}
