@@ -1,9 +1,9 @@
 {
- "coins": 101,
- "minutes": 22629,
+ "coins": 103,
+ "minutes": 24069,
  "window": [
   "2026-11-12 06:51:00+00:00",
-  "2026-11-27 23:59:00+00:00"
+  "2026-11-28 23:59:00+00:00"
  ],
  "z8": {
   "trades": 2,
@@ -27,13 +27,15 @@
   ]
  },
  "z6": {
-  "trades": 3,
-  "net_bp_per_trade_mean": 118.6,
-  "median": -1.2,
-  "gross_bp_mean": 145.2,
-  "cost_bp_mean": 26.6,
-  "days_with_trades": 2,
-  "win_share": 0.33,
+  "trades": 4,
+  "net_bp_per_trade_mean": 168.6,
+  "median": 158.8,
+  "gross_bp_mean": 198.0,
+  "cost_bp_mean": 29.3,
+  "days_with_trades": 3,
+  "win_share": 0.5,
+  "day_t": 1.82,
+  "top3_day_share": 1.0,
   "trade_list": [
    {
     "coin": "PAXG",
@@ -49,6 +51,11 @@
     "coin": "FIL",
     "time": "2026-11-16 20:39:00+00:00",
     "net_bp": -1.2
+   },
+   {
+    "coin": "WLFI",
+    "time": "2026-11-28 05:46:00+00:00",
+    "net_bp": 318.8
    }
   ]
  }

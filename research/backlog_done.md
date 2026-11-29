@@ -167,3 +167,14 @@ Evidence that accrues with time (forward ledger, tracking, T6b data) outranks an
   (00 .52). Left: FPT (queue) re-measures it on the true hourly taker split; only if avg6 - mean single >= .2 there is anything to build.
 - [x] LVB → DONE 2026-11-28 insilico (live_vs_backtest --main; main books corr .95 since 11-18; small:main_bn = min-order limited -> SMB). LVB (insilico MBL 2026-11-28, review/retro, prior MEDIUM, small) **scripts.live_vs_backtest for the main books** (main, main_bn, main@pair: replay the book's own mix incl. sleeves): today it
   covers shadow books only, so a main-book drawdown (main_bn -9.1 % / 19 d, 1.8th pct of its backtest windows) can only be checked leg by leg.
+
+## Superseded priority lines (moved by the 2026-11-29 retro)
+**Older priorities (2026-11-27):** 0. KS1 (insilico 11-27 KSW/KSA/PAC: main@pair needs a per-account transfer rule + per-account equity in venue_pair before it counts as fundable; kill switch scaled to vol) → 1. X1f (below) at ≥ 30 live days of main@pair / the pair shadow → 2. T5d (11-28: coverage 100 %; T5E: regime story fails on seen years, 2021-22 kept unseen; needs a new hypothesis first)
+→ 3. E1 + LQ1 (≈ 12-01) → 4. ladder sleeve check: first main_bn sleeve fills vs the shadow's (same minute, size = 2.9% × main_bn equity) → 5. fill-delay re-measure ≈ 12-09 → 6. T6b HL positioning (≈ 12-07)
+→ 7. W2 re-check ≈ 12-23 → 8. (FPD low after PDX) → 9. low prior: W3b, FC1(c), LV1 short leg, FF1 market-relative.
+**Older priorities (2026-11-26 research, superseded above):** 1. DONE 11-27: `scripts.main_scale --write` (AL2b, design.md 2026-11-26; first application,
+monthly after that via `main_scale_due`) and check main_bn's first days on flow@bn + blend_nested@bn (switched 11-26 08:03) → 2. T5b positioning: backfill is newest-first per coin,
+so 2022–23 currently holds only coins with SHORT top-60 spells (BTC starts 2024-07): explore only once 2021–23 is complete (≈ 11-29; check per-year coverage of BTC/ETH first)
+→ 3. E1 + LQ1 (≈ 12-01) → 4. fill-delay re-measure ≈ 12-09 → 5. T6b HL positioning (≈ 12-07) → 6. W2 re-check ≈ 12-23
+→ 8. (FPD low after PDX) → 9. low prior: W3b, FC1(c) pre-2024-07 HL funding, LV1 funding-filtered short leg, FF1 market-relative.
+**2026-11-26 PC session (journal):** LD1, LV1, LO1, FC1(a)(b), E2 done descriptively, 0 walk-forwards spent; carry/carry_trend HL audited (DEAD holds). C1 monthly (≈ 12-25). Weekly: T0a in the retro. T2b(f) listing-day costs DONE 11-26 (robust; findings).

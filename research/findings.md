@@ -12,16 +12,16 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - tsmom: multi-horizon time-series trend, L/S, vol-targeted (2026-11-08, re-run 11-09) → ALIVE (weak; blend leg + shadow)
 - tsmom long-only (2026-11-08) → OPEN, weaker (LO1 2026-11-26: adds nothing over BTC since 2024; audited 2026-11-22, was DEAD)
 - tsmom signal smoothing (EMA 3/7d) and $20M liquidity floor (T1c, 2026-11-09) → OPEN (smoothing: relabelled 2026-11-28, did not replicate) / weak (floor)
-- xsmom: cross-sectional momentum, beta-hedged (2026-11-08, re-run 11-09) → DEAD on HL, ALIVE on Binance (shadow xsmom@bn)
+- xsmom: cross-sectional momentum, beta-hedged (2026-11-08, re-run 11-09) → OPEN on HL (one form failed; audited 2026-11-29, was DEAD), ALIVE on Binance (shadow xsmom@bn)
 - carry: short high funding / long low funding, dollar+beta neutral (2026-11-08, re-run 11-09) → DEAD on HL (re-check ~2027-05); ALIVE on Binance (candidate@bn 2026-11-26)
-- carry_trend: carry only where trend agrees (T1d, 2026-11-09) → DEAD on HL; ALIVE on Binance (candidate@bn 2026-11-26)
+- carry_trend: carry only where trend agrees (T1d, 2026-11-09) → DEAD on HL (audited 2026-11-29: holds); ALIVE on Binance (candidate@bn 2026-11-26)
 - listing_short: short new perps 1–14d after listing for 30–90d, BTC-beta hedged (T2, 2026-11-09) → ALIVE (candidate, shadow)
 - blend: equal-risk tsmom(top12) + xsmom_k + listing_short, 1 pre-registered rule (T4, 2026-11-09) → ALIVE (candidate, shadow; best so far)
 - xsmom_k: top/bottom-k x-sec momentum, k = 3–5, beta-hedged (T11, 2026-11-09) → ALIVE on Binance (weak on HL)
 - xsrev: short-term cross-sectional reversal (2026-11-08, re-run 11-09) → DEAD (audited 2026-11-15: holds)
 - lowvol: betting against volatility, beta-hedged (2026-11-08, re-run 11-09) → OPEN, 4 forms failed on Binance with a diagnosis (LV1 2026-11-26); HL blend leg
 - funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3)
-- resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD
+- resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD (audited 2026-11-29: holds)
 - flow: cross-sectional taker-flow imbalance (library N1/N2, 2026-11-09, interactive) → ALIVE (candidate, shadow flow@bn)
 - flow on HL prices: Binance taker flow → trade the same coins on HL (L2b a, dataset hlx, 2026-11-09) → DEAD at taker costs (signal transfers)
 - fspread: HL-vs-Binance funding capture, same coin long on one venue and short on the other (X1, dataset pair, 2026-11-09) → DEAD at taker costs (funding leg real)
@@ -287,20 +287,22 @@ the L/S form is the one with value. Untried, prior low: BTC-only timing. Caveat:
 Smoothing halves turnover (63→28/yr) but Sharpe falls more (HL 1.11→0.34, BN 1.00→0.99 at best; lag kills the signal).
 $20M/day floor: +0.1–0.5 SR on HL in 3/4 pairs, ≈0 on BN. WF OOS HL 0.57, BN 1.08. Not worth a separate book.
 
-### xsmom: cross-sectional momentum, beta-hedged (2026-11-08, re-run 11-09) → DEAD on HL, ALIVE on Binance (shadow xsmom@bn)
+### xsmom: cross-sectional momentum, beta-hedged (2026-11-08, re-run 11-09) → OPEN on HL (one form failed; audited 2026-11-29, was DEAD), ALIVE on Binance (shadow xsmom@bn)
 **v2: bnall 1d OOS 1.34 / 6.1y (DSR 0.85, med 1.15, 12/12 >0, worst 1.03, corr BTC 0.04); HL 1d OOS −0.09 (med 0.06).**
 It needs ~30 names: impossible at $200 (band 0.05 halved it), executable at $1,000. Start days agree (0.60–0.79 for lb28/3d), so
 this is not schedule luck. Fails the gate: DSR < 0.9 and negative on HL. Why HL differs is open (thinner alts, costs ×2–3).
+Audited 2026-11-29: on HL only the broad form failed; top-k (xsmom_k) was +0.73 on HL and the reason HL differs was never diagnosed -> OPEN. Untried: slow partial rebalance (PRB2's HL cost lesson), weekly horizon, as an HL blend leg only (backlog XSH).
 
 ### carry: short high funding / long low funding, dollar+beta neutral (2026-11-08, re-run 11-09) → DEAD on HL (re-check ~2027-05); ALIVE on Binance (candidate@bn 2026-11-26)
 2026-11-26 clean bnall 1d (survivorship-free, grid unchanged): pick 1.30 / avg 1.31 / worst 1.34, $200 1.06; funding +17%/yr broad (top-10 30%); 2025 −0.10, 2026 −0.75 (squeezes > funding).
 HL OOS −0.89, grid med −0.34 (2/12 >0); BN 1.06 (med 0.72). On HL high-funding names are squeezes that keep rising.
 Concentrated: HL −1.05, BN 0.50. Carry needs breadth and doesn't transfer to HL. Audited 2026-11-26: HL DEAD holds (3 forms: broad, concentrated, trend-conditioned; diagnosed).
 
-### carry_trend: carry only where trend agrees (T1d, 2026-11-09) → DEAD on HL; ALIVE on Binance (candidate@bn 2026-11-26)
+### carry_trend: carry only where trend agrees (T1d, 2026-11-09) → DEAD on HL (audited 2026-11-29: holds); ALIVE on Binance (candidate@bn 2026-11-26)
 2026-11-26 clean bnall 1d: pick 1.44 / avg 1.46 / worst 1.29, $200 0.78; price-only SR 1.09 (a trend book with a funding tilt); 2021 = 141% of return, 2024 0.29, 2026 0.00.
 HL OOS −0.88, grid med −0.52 (0/6 >0); BN 0.65 (med 0.88, 6/6). Conditioning on trend doesn't rescue HL carry.
 Funding +2–3%/yr on HL can't pay ~5–8%/yr costs.
+Audited 2026-11-29: HL DEAD holds; it was one of the three forms in carry's 11-26 audit (broad, concentrated, trend-conditioned) and the cost diagnosis is numeric.
 
 ### listing_short: short new perps 1–14d after listing for 30–90d, BTC-beta hedged (T2, 2026-11-09) → ALIVE (candidate, shadow)
 **v2: HL 1d OOS 0.89 / 2.95y (med 1.34, 9/9 >0; cfg (1,60) worst 1.33), bnall 0.86 / 6.1y (med 0.42, 9/9; corr BTC 0.00).** At band
@@ -346,10 +348,11 @@ WF HL −0.81, BN −0.42. FC1 (PC, research/studies/fc1_funding_contra.py, bnal
 (TRB/AXS/BLZ), corr carry 0.46 = carry's long tail. (b) short funding > 0.1%/d after a 1–7 d stall: −35..−60 bp/d whatever the stall; loss = worst 1% (squeezes); the working filter is
 carry_trend's 14–56 d trend. (c) short top-10% HL−BN gap +122..148 bp/7 d, t 1.1–1.5, only 12 mo (local HL funding from 2024-07), corr listing_short 0.49 → re-explore pre-2024-07 on the server.
 
-### resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD
+### resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD (audited 2026-11-29: holds)
 New angle vs xsrev (threshold, residuals, low turnover). Still 0/9 >0 on HL 1d (OOS −0.59), bnall 1d (−0.85), BN 4h (−1.13);
 HL 4h −0.18 (1/9). Price-only SR −0.72 (BN 4h lb7 thr1.5), negative 5/7 years: extreme residual moves CONTINUE over days
 (that is xsmom's effect), so it isn't the costs. Reversion in crypto residuals, if it exists, is intraday/HFT, out of reach.
+Audited 2026-11-29: DEAD holds. Reversion family has >= 3 materially different forms (plain xsrev, thresholded residual on 1d/4h on two venues, 1h L1, minute-bar fades) and a diagnosis (price-only SR negative: daily residuals continue).
 
 ### flow: cross-sectional taker-flow imbalance (library N1/N2, 2026-11-09, interactive) → ALIVE (candidate, shadow flow@bn)
 **v2: bnall 1d OOS 1.42 / 6.1y (DSR 0.88, the closest to 0.9 so far); chosen lb3: base 1.31, one day late 1.07, 2× costs 0.75 (= worst).**

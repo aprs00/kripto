@@ -20,3 +20,15 @@ def test_blend_keeps_the_last_saved_row_of_an_entry_that_produced_none_and_scale
     m = main_targets([(.5, a), (.5, b)], 2.0)
     assert np.allclose(m["A"].to_numpy(), [.2, .4, .4, .4])             # 2 x .5 x last saved .4
     assert np.allclose(m["B"].to_numpy(), [0, -.2, -.4, -.6])
+
+
+def test_round_rows_matches_live_smx_rule_from_smxb_date():
+    """Retro 11-29: the small-twin replay must round like paper.rebalance(round_min=True) after SMXB, not before."""
+    import pandas as pd
+    from scripts import live_vs_backtest as L
+    idx = pd.to_datetime(["2026-11-27", "2026-11-29"]).tz_localize("UTC")
+    w = pd.DataFrame({"A": [0.03, 0.03], "B": [-0.02, -0.02], "C": [0.2, 0.2]}, index=idx)   # $6 / -$4 / $40 at eq $200
+    close = pd.DataFrame(1.0, index=idx, columns=w.columns)
+    out = L.round_rows(w, close, "hl", 200.0)
+    assert list(out.iloc[0]) == [0.03, -0.02, 0.2]            # before SMXB: untouched
+    assert list(out.iloc[1]) == [0.05, 0.0, 0.2]              # $6 >= $5 -> $10; $4 < $5 -> 0; above minimum unchanged

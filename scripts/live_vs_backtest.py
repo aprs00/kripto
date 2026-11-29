@@ -122,8 +122,34 @@ def main_targets(parts: list[tuple[float, pd.DataFrame]], scale: float) -> pd.Da
     return (tot * scale).where(any_row, np.nan, axis=0)
 
 
-def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float):
+# SMXB (2026-11-28 15:02 UTC): the live small: twins ROUND a target >= half the effective minimum up to it (paper.round_targets_to_min).
+# Before this the replay only zeroed sub-minimum targets, so from 11-29 small:main_bn's replay held a different book than live
+# (retro 11-29: corr .69, turnover .15 vs .63). Pair books are not rounded here (both legs to the larger minimum; see venue_pair).
+ROUND_FROM = pd.Timestamp("2026-11-28 15:02", tz="UTC")
+
+
+def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, since: pd.Timestamp = ROUND_FROM) -> pd.DataFrame:
+    """Apply the live SMX round-to-minimum rule to target rows at or after `since` (HL $10; Binance each symbol's effective minimum)."""
+    filt = venue_bn.symbol_filters(None, max_age_h=1e9) if venue == "bn" else {}
+    w = w.copy()
+    for t in w.index[w.index >= since]:
+        row = w.loc[t]
+        if not row.notna().any():
+            continue
+        px = close.reindex(columns=w.columns).loc[:t].ffill().iloc[-1] if t >= close.index[0] else pd.Series(dtype=float)
+        if venue == "bn":
+            mins = {c: P.effective_min(filt.get(c, {}).get("min_notional", 5.0), filt.get(c, {}).get("step", 0.0), float(px.get(c, np.nan)))
+                    for c in row.index if np.isfinite(px.get(c, np.nan))}
+        else:
+            mins = {c: MIN_ORDER[venue] for c in row.index}
+        w.loc[t] = P.round_targets_to_min(row.fillna(0.0), eq0, mins).where(row.notna())
+    return w
+
+
+def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False):
     w = w.apply(lambda row: P.apply_risk(row, risk) if row.notna().any() else row, axis=1)
+    if small and venue in ("hl", "bn"):
+        w = round_rows(w, panel["close"], venue, eq0)
     if venue == "bn":   # each symbol's own MIN_NOTIONAL (BTC $50, ETH $20): a target below it is never opened live (LVB 11-28:
         # without this small:main_bn's replay held BTC at $36 and tracked live at corr -.02; with it .79). Zeroing approximates live,
         # which can keep an older, bigger position; disk cache only, no request.
@@ -185,7 +211,7 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
         coins = live_universe(c, venue)
         try:
             panel = _panel(venue, coins)
-            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0)
+            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0, small=book.startswith("small:"))
         except Exception as e:
             print(f"{book}: replay failed: {e!r}")
             continue

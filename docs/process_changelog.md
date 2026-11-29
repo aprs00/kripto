@@ -293,3 +293,12 @@ An unfinished InSilico change (DSR b) hard-coded START_MS as 2025-11-28 instead 
 flagged as "missed". Fixed, with a test that decodes the constant to its stated date. Rule: any hand-typed epoch-ms constant gets a test that asserts the
 human-readable date in its comment (the "verify the plumbing" lesson). Work-in-progress in scripts/ that the trader imports runs live even before it is
 committed: a review checks `git status` first.
+
+## 2026-11-29 retro: a tracking tool must change with the live rule it tracks
+SMXB (11-28 15:02) made the live small: twins round sub-minimum targets UP; scripts/live_vs_backtest kept zeroing them, so the $200 Binance twin's replay held
+a different book (holdings corr .12, return corr .69 = a 'fault' that was the tool's). Fixed (round_rows from ROUND_FROM, known-answer test): holdings corr 1.00 BN,
+.97 HL. Rule: a change to how paper books execute (paper.rebalance, venue_pair, round/min rules) updates the replay in the same commit, or the next tracking
+verdict is about the tool. Standing lesson added.
+Also: research/studies/dsr_trials.py (assumption row 21): DSR of each candidate at N = WF count vs + InSilico forms vs + every registry line, N read from the
+queue/registry. One of the two all-clause passers (ladder@bn) passes only under the WF-only convention: backlog DSRC decides the convention with a general rationale.
+Backlog: superseded priority lines moved to backlog_done.md.

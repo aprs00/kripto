@@ -231,6 +231,8 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   When input data are rebuilt (backfills), re-run the main books' own configs on the new data before quoting them (11-28: HL main headline 1.87 was 1.45).
   Books on different clocks (decision anchors, bar offsets) are compared and averaged only on ONE common clock (hourly P&L, then common days): averaging shifted
   daily windows smooths returns and inflates SR by construction (11-28 PDX: a fake x1.25 'phase diversification' on every leg).
+* **A tracker changes with the rule it tracks** (11-29): any change to live execution (paper.rebalance, venue_pair, min/round rules) updates scripts/live_vs_backtest's
+  replay in the same commit; otherwise the next 'fault' it reports is the tool's (SMXB round-up vs a replay that still truncated).
 * **An archive's last bar is not a delisting** (11-28 DLS/DSQ): monthly archives end at the last downloaded month for live coins too. Call a coin delisted by
   exchangeInfo status (`is3_lib.bn_delisted()`); the engine and the live books now settle delisted positions at the last price (bt.run settle_delisted, paper.settle_unmarked).
 * **A connection is not data; a heartbeat is not health.** Check that data arrives and that each source's last bar is recent (`scripts.data_status`);

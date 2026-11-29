@@ -53,3 +53,10 @@ persistence (Bouchaud et al. / Tóth et al.) → flow, the strongest Binance can
 and the next test (N10, W2); the practitioner/course books (Valtos, Tradingriot, Dalton) produced only rules that fail at taker costs (N9).
 Priority when reading: academic microstructure first; course books only as concept sources. Pole (N5 dead) demoted to reference.
 
+
+**Retro 2026-11-29:** tested since 11-15: N7 profile/value-area levels (Dalton; DEAD as mechanical rules), N11 σ-term in spreads (Bouchaud; not fittable yet, too
+few volatile days), N13 Guéant limit placement (T9: resting below the touch = adverse selection ~1:1, at-the-touch +4 bp/unit -> frozen maker forward ledgers),
+N15 envelope execution (Dama; ≈ +1 %/yr, LOW), L6 Bencik range vol (OPEN, helps main_bn, hurts HL main). Survivors still 1 (N1 flow, whose 2025–26 return is now
+mostly funding: FLX2 on Monday). The execution sources (Guéant, Dama §7) earn their place by shaping the maker ledgers, not by a signal. Tier B course books:
+three mined, nothing survived; leave them `skimmed`, do not mine further. Next reading, if any: Alexander–Heck (lead-lag at minutes is dead at taker costs, so
+only if a maker engine exists).
