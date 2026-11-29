@@ -259,3 +259,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DSK protecting the delisting short with a long position in the wider market would have made it worse, not safer: its big losses are single-coin squeezes that no market hedge touches, and a $200 account could not place the hedge anyway.
 * DSN guessing which coins Binance will delist next, from their low trading volume, picks the right coin only one time in 25, and shorting the guesses loses money because most small coins do fine; the edge exists only after the announcement.
 * DSN2 open interest and long/short positioning data do not pick the next delisted coins any better than trading volume does; the delisting trade starts only when Binance announces it.
+* DSL when Binance announces delistings, the other small coins do not fall in fear of being next; if anything they rise a little over three days, too little to pay for trading them.

@@ -2051,3 +2051,5 @@ No chat records (from DSQ/DSN). A batch notice tells holders of every OTHER smal
  two; or relief/rotation (the batch removes supply of attention; small caps outperformed in DSN). Unstated: who sells is spot-and-perp holders of coins with similar profile (small $vol,
  old, falling), so the peer group matters; the move, if any, is fast (hours), so the honest entry is A+1h from the live notice (ledger timing). Change my mind: bottom-tercile peers'
  market-relative 24-h or 72-h return beyond the random-hour placebo by > 2x round trip (~30 bp) with the same sign in >= 2 explore years -> prereg; else no spillover.
+DSL a/b (is3_dsl.py [--lookalike], dsl_a/b.json): after a batch notice the other small coins rise +44-60 bp market-relative over 72 h (t 1.1-2.3), look-alikes no worse; placebo ~0-17 bp.
+ Relief, not fear; below a small-basket round trip (~60 bp). CLOSED OPEN. (RSS 1.3 GB in the data window: daily $vol at load kept it under 1.5.)

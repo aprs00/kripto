@@ -2,8 +2,11 @@
 Announcement hours A = DSQ detector hits (is3_dsq2 detector, copied) on every delisted perp, clustered within 6 h into batches (A = the batch's first hit).
 Peers at A = live coins (volume in the last 7 d, >= 60 d old, ex BTC/ETH, not settling within 30 d of A) in the bottom tercile of trailing-30-d $vol; benchmark = top-100 by $vol
 (equal weight). Market-relative peer return over A+1h..A+1h+24h and +72h (entry at the close of A+1h). Placebo: 300 random hours in the same sample, same construction.
-Explore = A <= 2025-06-30. PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_dsl -> research/is3/dsl_a.json"""
+Explore = A <= 2025-06-30. PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_dsl -> research/is3/dsl_a.json
+b (--lookalike): peers = for each batch coin the 10 live coins nearest in (log 30-d $vol, trailing 30-d return) at A (union), vs the rest of the bottom tercile; placebo = random hours with a random
+  delisted-at-some-point coin profile? No: placebo uses the same look-alike rule around the SAME coins at a random hour 30-180 d earlier (same-coin placebo). -> dsl_b.json"""
 import json, glob, os, sys, resource
+LOOK = "--lookalike" in sys.argv
 import numpy as np, pandas as pd
 
 CUT = pd.Timestamp("2025-06-30 23:59", tz="UTC")
@@ -57,7 +60,7 @@ for s, a in ah:
         batches.append({"A": a, "syms": [s]})
 
 
-def peer_ret(A, excl):
+def peer_ret(A, excl, like=None):
     day = A.floor("D")
     if day not in V30.index:
         return None
@@ -71,6 +74,33 @@ def peer_ret(A, excl):
     if len(v) < 60:
         return None
     lo = v[v.rank(pct=True) <= 1 / 3].index; top = v.nlargest(100).index
+    if like is not None:
+        r30 = (WC.loc[a] / WC.loc[a - 30 * D] - 1) if (a - 30 * D) in WC.index else None
+        if r30 is None:
+            return None
+        lv = np.log(v.astype(float)); rr = r30.reindex(v.index).astype(float)
+        f = pd.DataFrame({"lv": lv, "r": rr}).replace([np.inf, -np.inf], np.nan).dropna()
+        sel = set()
+        for s0 in like:
+            if s0 not in V30.columns or not V30.at[day, s0] > 0 or (a - 30 * D) not in WC.index:
+                continue
+            x0, r0 = np.log(float(V30.at[day, s0])), float(WC.at[a, s0] / WC.at[a - 30 * D, s0] - 1) if WC.at[a - 30 * D, s0] > 0 else np.nan
+            if not np.isfinite(r0):
+                continue
+            dd = ((f.lv - x0) / f.lv.std()) ** 2 + ((f.r - r0) / f.r.std()) ** 2
+            sel |= set(dd.nsmallest(10).index)
+        if not sel:
+            return None
+        rest = [x for x in lo if x not in sel]
+        out = {}
+        for hz in (24, 72):
+            b = a + hz * H
+            if b not in WC.index:
+                return None
+            rt = (WC.loc[b, top] / WC.loc[a, top] - 1).dropna().mean()
+            out[hz] = float((WC.loc[b, list(sel)] / WC.loc[a, list(sel)] - 1).dropna().mean() - rt)
+            out[f"rest{hz}"] = float((WC.loc[b, rest] / WC.loc[a, rest] - 1).dropna().mean() - rt)
+        return out
     for hz in (24, 72):
         b = a + hz * H
         if b not in WC.index:
@@ -80,6 +110,26 @@ def peer_ret(A, excl):
     return out
 
 
+if LOOK:
+    rng2 = np.random.default_rng(31); ev, pl = [], []
+    for bt in batches:
+        if bt["A"] > CUT:
+            continue
+        r = peer_ret(bt["A"], set(bt["syms"]), like=bt["syms"])
+        if r:
+            ev.append({"A": bt["A"], **{str(k): v for k, v in r.items()}})
+        for k in range(4):
+            A2 = bt["A"] - pd.Timedelta(hours=int(rng2.integers(30 * 24, 180 * 24)))
+            r2 = peer_ret(A2, set(bt["syms"]), like=bt["syms"])
+            if r2:
+                pl.append({"A": A2, **{str(k): v for k, v in r2.items()}})
+    E, P = pd.DataFrame(ev), pd.DataFrame(pl)
+    def st2(v):
+        v = pd.Series(v).dropna(); return {"n": int(len(v)), "mean_bp": round(v.mean() * 1e4, 1), "median_bp": round(v.median() * 1e4, 1), "t": round(float(v.mean() / (v.std() / np.sqrt(len(v)))), 2)}
+    res = {"lookalike": {k: st2(E[k]) for k in ("24", "72", "rest24", "rest72")}, "same_coin_placebo": {k: st2(P[k]) for k in ("24", "72", "rest24", "rest72")},
+           "by_year_72": {int(y): round(g["72"].mean() * 1e4, 1) for y, g in E.groupby(E.A.dt.year)},
+           "rss_gb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)}
+    print(json.dumps(res, indent=1)); json.dump(res, open("research/is3/dsl_b.json", "w"), indent=1); sys.exit(0)
 ev = []
 for bt in batches:
     if bt["A"] > CUT:

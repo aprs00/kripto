@@ -9262,7 +9262,7 @@
    "group": "T",
    "title": "Delisting-announcement spillover: when Binance announces a batch, do the OTHER small coins (not in the batch) fall (fear of the next batch) or rise (relief), and is it tradeable from the announcement hour",
    "src": "DSQ detector (announcement hour A), DSN (small coins generally outperform), backlog DSQ ledger (live announcement timing exists)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T02:00",
    "sessions": 2,
    "forms": [
@@ -9277,14 +9277,22 @@
     {
      "id": "b",
      "what": "split the peers: same sector / similar age / similar \\$vol to the batch coins vs the rest (who is 'next' in the holders' eyes); and HL prices of the same peers (if a short works it must work where it can be held)",
-     "status": "planned"
+     "status": "done",
+     "result": "look-alikes (10 nearest by $vol and 30-d return per batch coin): 72 h rel +43 bp (t 1.09), the rest of the bottom tercile +59 bp (t 2.14); same-coin placebo (same look-alike rule, random hour 30-180 d earlier) -1 / -3 bp. No 'am I next' fear: look-alikes rise like the rest; years 2021 -157 / 2023 +159 (n 1 / 3). HL part not run (few of these small coins trade on HL; nothing to carry over).",
+     "date": "2026-11-29",
+     "evidence": "dsl_b"
     },
     {
      "id": "c",
      "what": "if a is beyond placebo by > 2x round-trip cost with the same sign in 2 explore years: prereg and confirm once on A > 2025-06-30; else diagnose",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no prereg: the effect (+40-60 bp over 72 h vs placebo, t 1-2) is below 2x the round trip of a small-coin basket (~60 bp) and its sign is relief, the opposite of the written fear mechanism; mixed by year.",
+     "date": "2026-11-29"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "spillover is mild relief, not fear: other small coins +44-60 bp market-relative over 72 h after a batch notice (t 1.1-2.1), look-alikes no worse than the rest; below a small-basket round trip. Too small to trade; consistent with DSN (small coins outperform).",
+   "closed": "2026-11-29"
   }
  ]
 }
