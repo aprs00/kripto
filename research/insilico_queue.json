@@ -10585,27 +10585,39 @@
    "group": "T",
    "title": "Power of the live evidence: how many live days before main_bn / HL main / main@pair can distinguish their backtest mean from 0, and when a disaster check could fire",
    "src": "standing lesson 'a forward clause needs its power first' (11-28 PRBF/FJP); retro 11-29 'too few days to judge'; RQX/HLQ 11-29 expectations",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:27",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: from each main book's live-rule replica daily returns (RQX, HLQ, fspread pair): daily sd, mean; days needed for 80 % power to reject mean 0 at the 2025-26 mean (one-sided 5 %), and MDE at 30/90/180 days",
-     "status": "planned"
+     "status": "done",
+     "result": "live-rule replicas 2025-26: main_bn mean 4.9 bp/d, sd 126 (SR .74): power vs 0 (20-d block) 9 %/13 %/18 % at 90/180/365 d, iid 80 % needs 4,142 days; MDE 121 %/yr at 90 d. HL main 16.0/133 bp (SR 2.29): 34/55/81 % at 90/180/365 d (iid 429 d). fspread_hold x.5: .76/3.5 bp (SR 4.1): 59/87/99 %. Live days can confirm HL main in ~1 year and the pair leg in ~6 months; main_bn never on a usable horizon: only a disaster check is meaningful for it",
+     "date": "2026-11-29",
+     "evidence": "pwr_ab"
     },
     {
      "id": "b",
      "what": "b: disaster check: the live cumulative return below which the 2025-26 distribution puts < 2.5 % (block bootstrap) at 30/60/90 days; today's live position vs it (main_bn -9 % at 17 d)",
-     "status": "planned"
+     "status": "done",
+     "result": "disaster bound (2.5 % quantile of d-day cumulative return, 20-d blocks, 2025-26): main_bn -8.2/-10.3/-12.9/-15.4 % at 17/30/60/90 d; HL main -6.2/-7.4/-7.5/-7.4; pair ~0. Live main_bn -9.0 % at 17 d BREACHED its bound (LDD a: 1-4 %); cause found and fixed 11-29 (band). Decision: the main_bn disaster clock restarts 11-30 under the fixed rules (bound -10.3 % at 30 d = 12-29); a second breach under the same rules = review main_bn's alloc vs HL main / main@pair",
+     "date": "2026-11-29",
+     "evidence": "pwr_ab"
     },
     {
      "id": "c",
      "what": "c: one line per book for STATUS / scoreboard: 'live evidence can first say X on date Y'",
-     "status": "planned"
+     "status": "done",
+     "result": "STATUS/scoreboard lines: main (HL) - live can first reject 'no edge' at ~1 year (81 % power at 365 d), disaster bound -7.4 % at 30-90 d; main_bn - live cannot confirm its edge on any usable horizon (18 % power at 1 y); disaster check only: -10.3 % by 12-29 (restarted 11-30 after the band fix; first 17 d breached at -9.0 % vs -8.2 %); main@pair's fspread leg - 87 % power at 180 d (~2027-05)",
+     "date": "2026-11-29",
+     "evidence": "pwr_ab"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "power of live evidence: HL main ~1 year to confirm (81 % at 365 d), fspread pair leg ~6 months, main_bn never on a usable horizon (18 % at 1 y) -> main_bn is judged by its backtest + a disaster check; its first 17 live days breached the 2.5 % bound (-9.0 vs -8.2 %), cause found and fixed (LDD band); disaster clock restarted 11-30, bound -10.3 % at 30 d",
+   "closed": "2026-11-29"
   }
  ]
 }
