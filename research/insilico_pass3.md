@@ -270,3 +270,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DSP2 how many tests count when judging luck matters for one strategy only: the Binance resting-order ladder passes if only its own family of tests is counted and misses by a hair if every exploratory test counts; the arguments are written down for a research session to decide.
 * XLP a separate 'short the losers' book would be easy to size even at $200, but the main books already hold most of those same short positions, so it would add little.
 * LBY the Hyperliquid books already hold about half of those post-listing drops, at very small size; the rest are too few to build on yet.
+* XLC the 'losers keep falling' pattern is spread across many periods rather than a few crashes, and it is not just riskier coins falling with the market; on Hyperliquid it shows up mainly when the market is falling.

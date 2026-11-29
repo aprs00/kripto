@@ -2108,3 +2108,7 @@ XLP a/b/c (is3_xlp.py, xlp_abc.json): bottom-3 short sizes fine at $200 (.95-.99
 ## LBY LBH fade vs what the HL books hold (11-1x UTC 11-29): no chat records; overlap question like XLP. listing_short shorts HL coins from day skip+1 after their HL listing for 60 d,
  so coins listed on HL < 60 d before their BN launch are probably already short; the young-coin fade (1/9 up) may be listing_short's own effect seen from a new angle.
 LBY a/b/c (is3_lby.py, lby_abc.json): HL books short 5/9 young-coin post-launch fades at tiny weight; 4 unheld median -4.75 %. CLOSED OPEN (forward ledger).
+
+## XLC XLS robustness (11-1x UTC 11-29): no chat records. Losers are high-vol coins; even vol-normalised, their beta to the alt universe may exceed 1, so 'rel = r - mean' is negative
+ whenever the market falls; 2025-26 alts fell. And the bnall 2026 -296 bp/3d smells of a few crash windows. Change my mind: beta-adjusted drift < half the raw, or median window >= 0 -> XLS downgraded.
+XLC a/b/c (is3_xlc.py, xlc_ab.json): losers drift broad (top-3 windows 12 % bnall / 23 % HL, median windows negative), beta ~1, beta-adj keeps 89 / 82 %; HL = down markets. XLS stands. CLOSED OPEN.

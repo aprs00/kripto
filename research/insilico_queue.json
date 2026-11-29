@@ -9666,6 +9666,46 @@
    "verdict": "OPEN",
    "reason": "the HL books hold about half of the young-coin post-launch fades at tiny weight; too few events (4 unheld) to act; forward ledger decides",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "XLC",
+   "prio": 2.2,
+   "group": "T",
+   "title": "XLS robustness: is the losers drift a few windows, or beta (losers fall more in down markets)?",
+   "src": "XLS a/b (bottom decile -75 / -50 bp per 3 d)",
+   "status": "closed",
+   "due": "2026-11-29T11:14",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "concentration: share of the bottom-decile sum from the top-3 / top-10 windows; median vs mean per venue and year",
+     "status": "done",
+     "result": "bnall n 814: mean -75 bp/3d, median -104, top-3 windows 12 % of the sum (top-10 34 %), mean ex top-3 -66; HL n 420: mean -52, median -65, top-3 23 % (top-10 61 %), ex top-3 -41; median window negative every year on both venues",
+     "date": "2026-11-29",
+     "evidence": "xlc_ab"
+    },
+    {
+     "id": "b",
+     "what": "beta: bottom decile return minus beta x universe return (60-d beta to the equal-weight universe at t); and split by universe 3-d return sign (up / down markets)",
+     "status": "done",
+     "result": "losers' 60-d beta to the universe ~1.0 (bnall 1.01 vs 0.96 all; HL 0.98 vs 1.01): beta-adjusted bottom drift bnall -67 bp (t -2.7, median -93), HL -43 (t -1.8, median -54) = 89 % / 82 % of raw. bnall drift in up AND down markets (-96 / -38 badj); HL mostly in down markets (-76 vs -10)",
+     "date": "2026-11-29",
+     "evidence": "xlc_ab"
+    },
+    {
+     "id": "c",
+     "what": "verdict for XLS: if beta-adjusted bottom drift keeps >= half its size and the median window is negative on both venues -> XLS stands; else XLS is downgraded in findings",
+     "status": "done",
+     "result": "XLS stands: beta-adjusted >= 1/2 of raw and median window negative on both venues; HL's part is a down-market effect (weaker claim there)",
+     "date": "2026-11-29",
+     "evidence": "xlc_ab"
+    }
+   ],
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "XLS's losers drift is broad (top-3 windows 12-23 %), not beta (losers' beta ~1, 82-89 % survives adjustment); HL's part is a down-market effect",
+   "closed": "2026-11-29"
   }
  ]
 }
