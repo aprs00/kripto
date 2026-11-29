@@ -1,0 +1,48 @@
+{
+ "call_paths": {
+  "kripto/research.py:139 evaluate (every registered result, walk_forward, research_run, inspect_strategy)": {
+   "fee": "bt default TAKER_FEE 4.5 bp (HL) on every dataset",
+   "band": "default_band() .01",
+   "slippage": "slippage_model(volume) both venues",
+   "min_order": "none (small_acct paths only)",
+   "delay": "close of decision bar (lag=0)"
+  },
+  "scripts/main_scale.py:40 (AL2b multiplier)": {
+   "fee": "4.5 bp default on bnall too",
+   "band": ".01",
+   "slippage": "model",
+   "min_order": "none",
+   "delay": "0"
+  },
+  "kripto/strategies.py:568 nested_selection (blend_nested ranking)": {
+   "fee": "4.5 bp default",
+   "band": ".01 hard-coded",
+   "note": "ranking only"
+  },
+  "scripts/live_vs_backtest.py:162 (tracker)": {
+   "fee": "bn .0005, pair mean, hl 4.5 bp",
+   "band": "max(min/eq0, no_trade_frac) since LDD",
+   "min_order": "BN per-symbol zeroing"
+  }
+ },
+ "live": {
+  "hl": {
+   "fee": "4.5 bp",
+   "min": "$10",
+   "band": "max($10, .01 x eq) since LDD",
+   "fill": "L2 walk at ~decision+12 min"
+  },
+  "bn": {
+   "fee": "5 bp",
+   "min": "$5 (BTC $50, ETH $20; step x price)",
+   "band": "max(min, .01 x eq) since LDD",
+   "fill": "top-20 depth walk"
+  }
+ },
+ "mismatches": [
+  "fee on Binance data 4.5 vs 5 bp (research optimistic by .5 bp x turnover)",
+  "per-symbol BN minimums (BTC $50) ignored in research at $1,000 (tracker zeroes them)",
+  "fill delay: research fills at the decision close; live ~12 min later (assumption row 20: HL drift +5..+17 bp, BN +0.4 bp)",
+  "slippage model calibrated, not measured per venue -> form b"
+ ]
+}

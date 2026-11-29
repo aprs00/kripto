@@ -10317,14 +10317,17 @@
    "group": "T",
    "title": "Audit every execution parameter research takes from HL defaults against each venue's live rule (after LDD's band): taker fee (research bt.run default 4.5 bp on BN data vs live 5 bp), slippage model vs live fills' slip_bps, per-symbol minimums, fill time",
    "src": "insilico LDD 11-29 (band .01 = HL $10 applied to Binance data; fixed); research.evaluate and scripts.main_scale call bt.run without fee= (TAKER_FEE = HL 4.5 bp)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:14",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: inventory (code read, no returns): every bt.run call path used for registered results and main_scale (research.evaluate, research_run, main_scale, inspect_strategy, walk_forward) and which venue parameters each takes (fee, band, slippage, min order, delay); table research value vs live value per venue",
-     "status": "planned"
+     "status": "done",
+     "result": "inventory (exp_a.json): research.evaluate (every registered result/WF/inspect), main_scale and nested_selection call bt.run with the DEFAULT fee = HL 4.5 bp on every dataset incl. bnall/bn100; live BN pays 5 bp (tracker already uses 5). Band: fixed by LDD. BN per-symbol minimums (BTC $50, ETH $20) ignored by research at $1,000 (tracker zeroes them). Fill delay: research = decision close, live ~12 min later (assumption 20). Slippage: one volume model for both venues, never checked against live slip_bps -> b",
+     "date": "2026-11-29",
+     "evidence": "exp_a"
     },
     {
      "id": "b",
