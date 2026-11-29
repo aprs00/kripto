@@ -1,0 +1,40 @@
+{
+ "main_bn": {
+  "prints_held": 2229,
+  "ledger_rows": 2229,
+  "missing": 0,
+  "extra_rows_no_position": 0,
+  "sign_agreement": 1.0,
+  "ledger_sum": 5.208,
+  "extra_sum": 0.0,
+  "missing_examples": [],
+  "extra_examples": []
+ },
+ "shadow:flow@bn": {
+  "prints_held": 2564,
+  "ledger_rows": 2567,
+  "missing": 0,
+  "extra_rows_no_position": 3,
+  "sign_agreement": 1.0,
+  "ledger_sum": 2.828,
+  "extra_sum": 0.0,
+  "missing_examples": [],
+  "extra_examples": [
+   {
+    "coin": "AAVE",
+    "t": "2026-11-24 08:00:00.000+00:00",
+    "ledger": "-1.0707942033061356e-19"
+   },
+   {
+    "coin": "AAVE",
+    "t": "2026-11-24 16:00:00.000+00:00",
+    "ledger": "2.4800119942698375e-19"
+   },
+   {
+    "coin": "AAVE",
+    "t": "2026-11-25 00:00:00.003+00:00",
+    "ledger": "3.916717450369589e-19"
+   }
+  ]
+ }
+}

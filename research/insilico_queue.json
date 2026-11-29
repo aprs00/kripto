@@ -10357,19 +10357,25 @@
    "group": "T",
    "title": "Funding accounting live vs research: does live pay/receive the same funding as the backtest for the same holdings (print timing, 1h/4h intervals on squeezed coins, positions opened between prints)",
    "src": "insilico SQZ/CTF 11-29 (squeezed longs earn +6..+19 %/half funding in research; live main_bn funding +4.7 $ in 17 d); paper funding accrual vs research loaders (print at tau pays the period ending tau)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:14",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: code read: how kripto.paper/venue_bn accrue funding (which prints, which size, at which time) vs data.load_bn_all_panel / funding_panel (daily sums); write the exact rule of each",
-     "status": "planned"
+     "status": "done",
+     "result": "code read: live BN accrue_funding runs each hourly step BEFORE trading: every print since the last step is charged -size x print markPrice x rate on the position held now (= held since the last step's trades, i.e. at the print). Research: prints summed per day (time-1 ms floored), charged on the weights held during that bar (bt.run held[t]); the 00:00 print falls on the old position in both (live trades ~04:13). Equivalent rules; only exception: ladder-sleeve fills between hourly steps (main_bn) can be charged a print they did not hold, or miss one",
+     "date": "2026-11-29",
+     "evidence": "ftm_b"
     },
     {
      "id": "b",
      "what": "b: main_bn and shadow:flow@bn since 11-12: live funding ledger per coin-day vs held size x the prints in data/bn/live_funding_bn for that day; ratio and the largest gaps",
-     "status": "planned"
+     "status": "done",
+     "result": "rebuild from fills (position strictly before each print, data/bn/live_funding_bn prints) vs the funding ledger since 11-12: main_bn 2,229 held prints = 2,229 ledger rows, 0 missing, sign agreement 1.000, sum $5.21; shadow:flow@bn 2,564 held / 2,567 rows (3 extra = float-dust AAVE positions, 1e-19 $), 0 missing. Live funding is booked completely and on the right side",
+     "date": "2026-11-29",
+     "evidence": "ftm_b"
     },
     {
      "id": "c",
