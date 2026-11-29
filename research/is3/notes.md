@@ -2187,3 +2187,4 @@ CRY a (is3_cry.py, cry_a.json): carry (lb7 default and WF lb1/ed3) SR .66/-1.85/
 RLG c (is3_rlg_c.py, is3_rlg_c2.py, rlg_c.json): long-run 4h/1d realised vol 1.03 (bn100 blend 2020-26), HL .96; live 220-d panel mix 1.20; live main_bn 27 % / 17 d. State, not bias. CLOSED OPEN (backlog RLGW).
 CRY b (is3_cry_b.py, cry_b.json): D1-D10 bp/wk +671/+61/+145/+297/-498 (med -27)/+607 (2021-26). 2025 = tails both sides: D10 +607 excess (short squeezes), squeezed longs -938 px vs +606 fund; D1 ex-squeezed fine.
  Squeezed bucket net sign flips by year: a cap rule would be fitted to 2025. Next: c (does carry's loss reach main_bn after carry_trend/xsmom netting).
+CRY c (is3_cry_c.py, cry_c.json): inside blend_nested@bn 2025-26 carry +4.9 % vs carry_trend +14.0, xsmom +23.3 (book +42.2, gross of costs); one bad half (2025H2 -9.4). CLOSED OPEN.

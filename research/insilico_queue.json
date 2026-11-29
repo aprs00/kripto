@@ -10138,7 +10138,7 @@
    "group": "T",
    "title": "carry on bnall collapsed in 2025-26 (OOS SR 1.97 -> -.40, the only significant book in BNY a): which leg, which coins, and does it reach main_bn",
    "src": "insilico BNY a 11-29 (bny_a.json); CTD/CTF/CTP (carry_trend income moved to extreme-negative-funding longs)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T13:07",
    "sessions": 1,
    "forms": [
@@ -10161,10 +10161,16 @@
     {
      "id": "c",
      "what": "c: overlap: how much of main_bn's carry exposure is cancelled by carry_trend in the same coins (net vs gross per coin, 2025-26); i.e. does carry's collapse reach the main book at all",
-     "status": "planned"
+     "status": "done",
+     "result": "blend_nested@bn rebuilt exactly (err 6e-16), target-weight P&L gross of costs attributed per component: 2025-26 carry +4.9 %, carry_trend +14.0, xsmom +23.3, book +42.2. Carry by half 2025H1-26H2 +3.7/-9.4/+9.5/+1.1 (2025H2 = the squeeze half; price -16 vs funding +6.6); 25-30 % of carry's gross offset by the other legs every half (no change), daily corr with them .25-.67. 2026H2 book -9.3 is carry_trend's (-7.1), not carry. The WF carry book's collapse (lb1/ed3 SR -.40) reaches main_bn as one bad half of the default-lb7 leg (~-4.7 % of main_bn), not a dead leg",
+     "date": "2026-11-29",
+     "evidence": "cry_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "carry's 2025-26 drop is two-sided squeeze tails (2025: carry shorts +607 bp/wk excess, squeezed longs -938 px vs +606 funding; D1 ex-squeezed fine; spread median -27 vs mean -498) and price giving back funding on squeezed longs; the funding ranking still pays in 2026 (+607 bp/wk, t 1.35). Inside main_bn the default carry leg earned +4.9 % in 2025-26 (one bad half). Squeezed-bucket net flips sign by year, so no cap rule (it would be fitted to 2025). Next nested refit (2027-01-02) decides carry's place",
+   "closed": "2026-11-29"
   }
  ]
 }
