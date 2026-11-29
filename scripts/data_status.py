@@ -28,7 +28,7 @@ SOURCES = [
     ("bn100 1h klines", "data/bn/klines_1h_all", ["BTCUSDT.parquet"]),
     ("bn 1m klines", "data/bn/klines_1m", ["BTCUSDT.parquet"]),
     ("bn funding (82)", "data/bn/funding", ["BTCUSDT.parquet"]),
-    ("bn metrics (T5b)", "data/bn/metrics", ["BTCUSDT.parquet"]),
+    ("bn metrics (T5b)", "data/bn/metrics_full", ["BTCUSDT.parquet"]),   # 11-29: was data/bn/metrics (old 10-coin sample, showed 1063 d)
     ("bn liquidations", "data/bn/liq", None),
     ("bn mbars", "data/bn/mbars", None),
     ("hl 1d candles", "data/hl/candles_1d", ["BTC.parquet"]),
@@ -58,12 +58,16 @@ def _parquet_last_ms(p: Path) -> int | None:
 
 
 def _dated_last(d: Path) -> datetime | None:
+    """Newest date in the file names; a MONTHLY file (YYYY-MM, appended hourly: hl ctx/meta) counts at its last write, not the 1st
+    of the month (11-29: ctx written that hour showed 28.5 d old)."""
     best = None
     for f in d.rglob("*"):
         m = _DATE.search(f.name)
         if m:
             s = m.group(1)
             dt = datetime.strptime(s, "%Y-%m-%d" if len(s) == 10 else "%Y-%m").replace(tzinfo=timezone.utc)
+            if len(s) == 7 and f.is_file():
+                dt = max(dt, datetime.fromtimestamp(f.stat().st_mtime, timezone.utc))
             best = dt if best is None or dt > best else best
     return best
 

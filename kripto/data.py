@@ -660,6 +660,11 @@ def bn_metrics_targets(top: int = 60, since: str = "2021-01-01", panel: dict | N
     inn = (dv.rank(axis=1, ascending=False) <= top) & (dv.index >= pd.Timestamp(since, tz="UTC"))[:, None]
     last = pd.Timestamp.now(tz="UTC").floor("D") - pd.Timedelta(days=2)      # the archive lags ~1 day
     inn = inn.loc[inn.index <= last]
+    if len(inn) and inn.index[-1] < last:
+        # 11-29: the nightly job does not refresh bnall, so targets stopped at its last manual refresh and metrics went 7.5 d stale
+        # silently; carry the last known top-`top` membership forward to `last` (membership changes slowly; the next bnall refresh corrects it)
+        ext = pd.date_range(inn.index[-1] + pd.Timedelta(days=1), last, freq="1D", tz="UTC")
+        inn = pd.concat([inn, pd.DataFrame(np.repeat(inn.iloc[[-1]].to_numpy(), len(ext), axis=0), index=ext, columns=inn.columns)])
     return {c + "USDT": [d.strftime("%Y-%m-%d") for d in inn.index[inn[c].to_numpy()][::-1]] for c in inn.columns if inn[c].any()}
 
 

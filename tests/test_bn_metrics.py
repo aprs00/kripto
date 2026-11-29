@@ -62,3 +62,13 @@ def test_metrics_coverage_counts_fetched_and_known_missing(tmp_path, monkeypatch
     (tmp_path / "_missing.json").write_text(json.dumps(["AUSDT/2022-01-02"]))
     cov = coverage({"AUSDT": ["2022-01-03", "2022-01-02", "2022-01-01"], "BUSDT": ["2023-05-01"]})
     assert cov == {2022: (2, 3), 2023: (0, 1)}
+
+
+def test_metrics_targets_reach_yesterday_when_the_panel_is_stale():
+    """11-29: targets stopped at the panel's last day (bnall is not refreshed nightly) -> carry the last membership forward to now - 2 d."""
+    idx = pd.date_range("2026-10-01", periods=40, freq="1D", tz="UTC")            # panel ends 2026-11-09
+    v = pd.DataFrame({"AAA": 3.0, "BBB": 2.0, "CCC": 1.0}, index=idx)
+    t = data.bn_metrics_targets(top=2, since="2021-01-01", panel={"volume": v})
+    last = (pd.Timestamp.now(tz="UTC").floor("D") - pd.Timedelta(days=2)).strftime("%Y-%m-%d")
+    assert t["AAAUSDT"][0] == last and t["BBBUSDT"][0] == last and "CCCUSDT" not in t
+    assert "2026-11-10" in t["AAAUSDT"]                                         # the gap days are targets too
