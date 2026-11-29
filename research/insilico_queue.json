@@ -10888,9 +10888,9 @@
      "id": "a",
      "what": "a: data and power: HL flow minute panel 11-12..now (coins, minutes, gaps); expected events/week from the explore rate scaled to 60 coins; weeks to an MDE of ~30 bp",
      "status": "done",
-     "result": "HL flow minute panel 2026-11-12 06:51..11-28 23:59: 24,069 minutes, 103 coins (collector universe drifts), 55 % of coin-minutes traded (median coin 65 %). Universe fixed before scoring = coins traded in >= 80 % of minutes (forward-filled empty minutes would deflate sigma). Power: per-event sd ~560 bp (from confirmT: MDE 59 at n 559) -> n ~2,000 for MDE 30 bp, ~500 for MDE 60; explore rate .09 events/coin-day -> a ~30-coin liquid set gives ~2.7/day: n 500 in ~6 months. A slow forward ledger, judged at n >= 500",
+     "result": "HL flow minute panel 2026-11-12 06:51..11-28 23:59: 24,069 minutes, 103 coins (collector universe drifts), 55 % of coin-minutes traded (median coin 65 %). Universe fixed before scoring = coins traded in >= 80 % of minutes (forward-filled empty minutes would deflate sigma). Power: per-event sd ~560 bp (confirmT: MDE 59 at n 559) -> n ~2,000 for MDE 30 bp, ~500 for MDE 60; ~2.7 events/day on ~30 liquid coins: n 500 in ~6 months. A slow forward ledger, judged at n >= 500",
      "date": "2026-11-29",
-     "evidence": "fdri_abc"
+     "evidence": "ft5e_a"
     },
     {
      "id": "b",

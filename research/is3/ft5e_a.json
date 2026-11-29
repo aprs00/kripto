@@ -1,0 +1,17 @@
+{
+ "panel": {
+  "from": "2026-11-12T06:51",
+  "to": "2026-11-28T23:59",
+  "minutes": 24069,
+  "coins": 103,
+  "traded_share": 0.554,
+  "median_coin_traded_share": 0.653
+ },
+ "universe_rule": "coins traded in >= 80 % of minutes (fixed before scoring)",
+ "power": {
+  "sd_per_event_bp": 560,
+  "n_for_MDE30": 2000,
+  "n_for_MDE60": 500,
+  "events_per_day_30_coins": 2.7
+ }
+}
