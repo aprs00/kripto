@@ -1,0 +1,134 @@
+{
+ "mix|0.01|2021_26": {
+  "SR": 1.81,
+  "ann%": 37.1,
+  "vol": 0.205,
+  "held_gross": 0.673,
+  "target_gross": 0.677,
+  "names_held": 30.5,
+  "names_target": 31.1,
+  "turnover_yr": 85.9,
+  "cost%_yr": 5.32
+ },
+ "mix|0.01|2025_26": {
+  "SR": 0.99,
+  "ann%": 22.1,
+  "vol": 0.223,
+  "held_gross": 0.469,
+  "target_gross": 0.473,
+  "names_held": 30.0,
+  "names_target": 31.3,
+  "turnover_yr": 64.3,
+  "cost%_yr": 4.03
+ },
+ "mix|0.005|2021_26": {
+  "SR": 1.64,
+  "ann%": 32.8,
+  "vol": 0.2,
+  "held_gross": 0.677,
+  "target_gross": 0.677,
+  "names_held": 31.0,
+  "names_target": 31.1,
+  "turnover_yr": 99.3,
+  "cost%_yr": 6.15
+ },
+ "mix|0.005|2025_26": {
+  "SR": 0.56,
+  "ann%": 11.8,
+  "vol": 0.211,
+  "held_gross": 0.474,
+  "target_gross": 0.473,
+  "names_held": 31.0,
+  "names_target": 31.3,
+  "turnover_yr": 77.8,
+  "cost%_yr": 4.88
+ },
+ "flow@bn|0.01|2021_26": {
+  "SR": 1.08,
+  "ann%": 25.0,
+  "vol": 0.232,
+  "held_gross": 0.823,
+  "target_gross": 0.827,
+  "names_held": 29.8,
+  "names_target": 30.0,
+  "turnover_yr": 148.7,
+  "cost%_yr": 9.2
+ },
+ "flow@bn|0.01|2025_26": {
+  "SR": 0.42,
+  "ann%": 10.8,
+  "vol": 0.257,
+  "held_gross": 0.598,
+  "target_gross": 0.601,
+  "names_held": 29.7,
+  "names_target": 30.0,
+  "turnover_yr": 122.5,
+  "cost%_yr": 7.68
+ },
+ "flow@bn|0.005|2021_26": {
+  "SR": 1.06,
+  "ann%": 24.4,
+  "vol": 0.23,
+  "held_gross": 0.827,
+  "target_gross": 0.827,
+  "names_held": 29.9,
+  "names_target": 30.0,
+  "turnover_yr": 160.8,
+  "cost%_yr": 9.95
+ },
+ "flow@bn|0.005|2025_26": {
+  "SR": 0.21,
+  "ann%": 5.3,
+  "vol": 0.249,
+  "held_gross": 0.601,
+  "target_gross": 0.601,
+  "names_held": 29.9,
+  "names_target": 30.0,
+  "turnover_yr": 136.2,
+  "cost%_yr": 8.56
+ },
+ "blend_nested@bn|0.01|2021_26": {
+  "SR": 1.57,
+  "ann%": 39.6,
+  "vol": 0.252,
+  "held_gross": 0.916,
+  "target_gross": 0.917,
+  "names_held": 30.4,
+  "names_target": 31.1,
+  "turnover_yr": 89.5,
+  "cost%_yr": 5.54
+ },
+ "blend_nested@bn|0.01|2025_26": {
+  "SR": 0.64,
+  "ann%": 16.0,
+  "vol": 0.249,
+  "held_gross": 0.639,
+  "target_gross": 0.644,
+  "names_held": 29.6,
+  "names_target": 31.3,
+  "turnover_yr": 60.6,
+  "cost%_yr": 3.81
+ },
+ "blend_nested@bn|0.005|2021_26": {
+  "SR": 1.56,
+  "ann%": 39.8,
+  "vol": 0.256,
+  "held_gross": 0.918,
+  "target_gross": 0.917,
+  "names_held": 30.9,
+  "names_target": 31.1,
+  "turnover_yr": 99.8,
+  "cost%_yr": 6.18
+ },
+ "blend_nested@bn|0.005|2025_26": {
+  "SR": 0.6,
+  "ann%": 15.4,
+  "vol": 0.259,
+  "held_gross": 0.645,
+  "target_gross": 0.644,
+  "names_held": 30.8,
+  "names_target": 31.3,
+  "turnover_yr": 70.5,
+  "cost%_yr": 4.44
+ }
+}

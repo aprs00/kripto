@@ -10281,7 +10281,19 @@
     {
      "id": "c",
      "what": "c: replay of the same days by the research replica (bnall 1d, same composition by date) vs live: return corr and gap; a gap beyond the replica's own day-to-day noise is a fault to find",
-     "status": "planned"
+     "status": "done",
+     "result": "replica (bnall 1d to 11-28, composition by date, x1.156 from 11-26) vs live 17 d: cum -7.0 vs -9.0 %, corr .73, gap sd 108 bp/d; 11-22 -3.05 vs -4.19, 11-27 -2.51 vs -2.35, but 11-13 +.07 vs -3.68: the replica's AKE target was -.64 % and it HELD 0 (no-trade band .01 blocks opening a position below 1 % from flat), live held -1 % -> form d",
+     "date": "2026-11-29",
+     "evidence": "ldd_c"
+    },
+    {
+     "id": "d",
+     "what": "d: the replica's no-trade band: research.default_band() = HL $10/$1,000 = .01 on EVERY dataset, live BN skips only trades < $5 (.005): the bnall replica never opens alt targets of .5-1 % (AKE 11-13: target -.64 %, held 0; live held -1 %). Impact on the frozen main_bn mix and legs, band .01 vs .005: SR, held gross, names, turnover, costs, 2021-26 and 2025-26",
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "band .01 (research, HL $10/$1,000) vs .005 (live BN $5): main_bn mix SR 1.81 vs 1.64 (2021-26, ann 37.1 vs 32.8 %), .99 vs .56 (2025-26, 22.1 vs 11.8 %/yr); costs only 5.3 vs 6.2 %/yr; legs alone barely move (flow 1.08/1.06, blend_nested 1.57/1.56): in the mix each leg's alt weight is halved, so more targets fall in [.005, .01) and the .01 band never opens them. Research overstates live main_bn by ~4 %/yr (full) / ~10 %/yr (2025-26)",
+     "date": "2026-11-29",
+     "evidence": "ldd_d"
     }
    ],
    "added": "2026-11-29"
