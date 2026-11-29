@@ -1197,7 +1197,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - DSP (is3_dsp.py): the placebo-clause miss was alt beta: confirm market-relative median +15.5 % vs placebo +0.66 %, 5 matched live coins +0.55 % (explore 2024 weaker: matched +7.6 %). Ledger look adds a veto: raw pass with market-relative median ≤ 0 = NOT CONFIRMED.
 - DSK (is3_dsk.py): hedging the short (alt-100, top-10, BTC×β) lowers book SR 1.75 → 1.50–1.65 in both samples and does not cut DD; the $200 twin cannot place one. Event book stays single-leg.
 - DSN (is3_dsn.py): predicting delistings 14–104 d ahead from low $vol: AUC .62, bottom-decile precision 3.8 % (2.3× base); shorting it loses −3.9 %/month rel (illiquid coins outperform); + volume decay nothing. Oracle bound ~+5 %/month rel → DEAD with price/volume selectors (OI untested).
-- DSN2 (is3_dsn2.py): OI / long-short ratios as delisting selectors (metrics cover 17 % of labels): best lift 3.1× (top-trader account L/S), OI 1.9×; need ~10× more precision → DEAD for every market-data selector.
+- DSN2 (is3_dsn2.py): OI / long-short ratios as delisting selectors (metrics cover 17 % of labels): best lift 3.1× (top-trader account L/S), OI 1.9×; need ~10× more precision → OPEN (coverage-limited), not worth a backfill; with DSN the trade starts only at the announcement.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.

@@ -9224,7 +9224,7 @@
    "group": "T",
    "title": "Who gets delisted next, second angle: open interest and positioning (T5b metrics) as selectors, since price/volume gave only 2.3x the base rate (DSN)",
    "src": "DSN (DEAD with price/volume selectors; OI untested), Binance delisting notices cite liquidity and open interest",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T02:00",
    "sessions": 1,
    "forms": [
@@ -9251,7 +9251,10 @@
      "result": "no selector reached 4x. Diagnosis vs the DSN oracle bound: to beat the false picks (-1.9 %/month rel) with the +4-6 %/month true-pick drift, precision must be ~30 %+; the best here is 3.6 % on a 1.2 % base. Backfilling metrics for small delisted coins could add labels but cannot plausibly close a 10x precision gap: not worth the download.",
      "date": "2026-11-29"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "coverage-limited (OI covers 17 % of labels, 28 events): best OI/positioning lift 3.1x vs ~30 % precision needed by the oracle bound; not worth a backfill. With DSN (DEAD for price/volume) the delisting trade starts only at the announcement (DSQ).",
+   "closed": "2026-11-29"
   },
   {
    "id": "DSL",
@@ -9259,9 +9262,9 @@
    "group": "T",
    "title": "Delisting-announcement spillover: when Binance announces a batch, do the OTHER small coins (not in the batch) fall (fear of the next batch) or rise (relief), and is it tradeable from the announcement hour",
    "src": "DSQ detector (announcement hour A), DSN (small coins generally outperform), backlog DSQ ledger (live announcement timing exists)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T02:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
