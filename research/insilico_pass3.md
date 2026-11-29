@@ -272,3 +272,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LBY the Hyperliquid books already hold about half of those post-listing drops, at very small size; the rest are too few to build on yet.
 * XLC the 'losers keep falling' pattern is spread across many periods rather than a few crashes, and it is not just riskier coins falling with the market; on Hyperliquid it shows up mainly when the market is falling.
 * Z0 the 167 pass-3 ideas left 'open' were sorted by what they are waiting for; the two worth building next are a simpler way to pick the Binance main book's legs and a delisting-short book.
+* DQB a delisting-short book could not trade most events as the live system stands, because 96 % of the announced coins are too small to be in the 60 coins it follows; the changes needed are listed for the session that builds it.

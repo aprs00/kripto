@@ -1,0 +1,11 @@
+{
+ "a": {
+  "events_py": "intents {coin,t,side,limit,ttl,targets,stop,hold bars}, simulate fills, to_result daily BTResult; Binance fees; FUNDING IGNORED (module docstring: holds minutes-hours); exit only by hold bars / stop / target; max_open",
+  "gaps_for_delist_short": [
+   "funding over a ~7-d hold (bucket [-10,5) bp/d: up to ~0.7 %/event) must be added",
+   "exit at a timestamp (S-24h), not a bar count",
+   "event list = dsq2 detect() in history vs ledger first_seen live",
+   "panel = data/bn/klines_1h_all (bn100 point-in-time top-100 lacks most of these coins)"
+  ]
+ }
+}
