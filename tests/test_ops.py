@@ -169,3 +169,9 @@ def test_health_warns_on_missed_delisting():
     lvl, why = health.assess(f, NOW)
     assert lvl == "WARN" and any("delist ledger MISSED 1" in w for w in why)
     assert health.assess({**_ok(), "delist_missed": []}, NOW) == ("OK", [])
+
+
+def test_findings_too_long_flags_entries_over_five_lines():
+    from scripts import findings_index as fi
+    txt = "### A ok → OPEN\n- 1\n- 2\n\n### B long → DEAD\n" + "".join(f"- {i}\n" for i in range(7)) + "\n### C → OPEN\n- x\n"
+    assert fi.too_long(txt) == [("B long → DEAD", 7)]

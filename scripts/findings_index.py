@@ -28,6 +28,20 @@ def apply(text: str) -> str:
     return text[:i] + block + "\n\n" + text[i:]
 
 
+def too_long(text: str, limit: int = 5) -> list[tuple[str, int]]:
+    """Entries whose body exceeds `limit` lines (CLAUDE.md: findings entries <= 5 lines; 11-29: 18 entries were over it, DSQ 19 lines)."""
+    out = []
+    for part in re.split(r"\n(?=### )", text):
+        if part.startswith("### "):
+            body = [l for l in part.strip().splitlines()[1:] if l.strip()]
+            if len(body) > limit:
+                out.append((part.splitlines()[0][4:60], len(body)))
+    return sorted(out, key=lambda x: -x[1])
+
+
 if __name__ == "__main__":
     F.write_text(apply(F.read_text()))
     print(f"index: {F.read_text().count(chr(10) + '- ', 0, F.read_text().index(B))} lines")
+    tl = too_long(F.read_text())
+    if tl:   # move the detail to research/is3/<name>_summary.md (or a study note) and keep <= 5 lines here
+        print(f"{len(tl)} entries over 5 lines (compress them): " + "; ".join(f"{h} ({n})" for h, n in tl[:5]))

@@ -389,23 +389,11 @@ Model: limit at the decision close, filled on a 5 bp trade-through within 4 h (h
 which is why HL's 7-month window looks good (tsmom 1.76→1.93, flow-on-HL 1.59→1.72). Fails the pre-registered rule. Revisit only
 for non-directional books (fspread) or once HL 1h history (kept nightly; HL serves only 5000 bars) covers ≥ 18 months.
 ### fspread_hold: funding capture with hysteresis (X1b, 2026-11-10) → ALIVE (incubation 2026-11-27, main@pair; edge decaying)
-**X1e 2026-11-27 (same 6-config grid, pair 1d --since 2023-05-12): WF OOS 5.66 / 2.85 y, grid avg 5.66, DSR 1.00, worst 5.08, 2× cost 5.61, $200 7.09 → passes every clause.** But net by year
-21% / 19% / 6% / 1.9% (2023–26 YTD, gross ~1.9; funding 22 / 20 / 9.5 / 6.6%): the HL−BN gap is closing. Live 15 d: price-P&L vol 3.2%/yr at gross ~1.2 vs backtest 1.4% at 1.9, and the 11-10 WF had vol 6.5%
-on overlapping dates (cause unknown, X1f): the DSR pass rests on the backtest's low vol; at live-like vol SR ≈ 1.5–2. Trades in the new two-account book main@pair at alloc 0.5 (gross 1.0, X1c): ≈ 1–4%/yr.
-New angle vs X1: fixed 10% legs, open at |14d mean HL−BN spread| > enter, HOLD until it flips. **pair 1d WF OOS 1.26 / 1.66y (cagr 8.4%,
-mdd −1.7%), grid med 2.22, 6/6 >0, worst 1.43 (2× costs), corr BTC −0.03.** Turnover 10–50× (X1: 70–410×): funding +3–10%/yr vs costs
-1–4%/yr. 40–52 pairs, top coin ≈ 20% of P&L, every year +; short the HL leg 95% of pair-days (HL longs pay). ~⅓ of P&L is premium
-convergence (price legs), not funding. Fails DSR (0.006: 1.66 y, fat tails). Not modelled: margin split across two venues (≈2× per venue). Daily basis risk small (worst pair-day −0.41%, max basis 95 bp).
-**X1c margin (2026-11-12, descriptive, research/studies/x1c_pair_margin.py): the −1.7% mdd assumes ONE margin account; real money
-sits in two.** At gross 2.0 each venue account is 2× one-directional (HL ≈ all short alts): worst account P&L without transfers
-HL −37% (1 d) / −68% (3 d) / −86% (7 d), BN −50% / −68% / −73%; worst single held HL leg +384% in 7 d (TNSR). Basis itself is calm
-(worst daily change 351 bp, p99 29 bp). Verdict for deployment: total gross ≤ 1.0 (≈1× per venue) + daily collateral re-split, ≈ 4%/yr.
-Paper book stays at 2.0 (signal measurement). Live since 2026-11-12 (8 pairs, all short HL / long BN).
-**Unseen-history replication (2026-11-27, FC1C c, frozen config lb14/enter 0.1, HL funding backfilled): 2023-05-15..2024-06 SR 14.2, 26.6%/yr net at gross 2.0, mdd −0.6%** (9.7/10 slots, 66 trips ~70 d).
-**X1d two-account sim (2026-11-12, pre-registered rule, descriptive, research/studies/x1d_pair_accounts.py):** both legs at their
-adverse intraday extreme, maintenance 5/10%. Gross 2.0 is liquidated 1–2× (2025-10-10 cascade: BN long legs −45…−81% intraday,
-account −133%); gross 1.0 and 0.5: 0 liquidations, min buffer 5.6× / 14× (weekly re-split, 10% mm), but a −67…−72% intraday account
-day. **Deployable size = gross 1.0 ≈ +4.8%/yr before costs (~$40/yr on $1,000).** Not modelled: ADL closing the winning leg mid-crash.
+- Rule: fixed 10 % legs, open at |14-d mean HL−BN funding spread| > enter, hold until it flips; short the HL leg 95 % of pair-days. X1e 11-27 WF OOS 5.66 / 2.85 y, DSR 1.00, 2× cost 5.61, $200 7.09: passes every clause.
+- Decaying: net 21 / 19 / 6 / 1.9 % by year 2023–26 (funding 22 / 20 / 9.5 / 6.6 %); ~⅓ of P&L is premium convergence. Unseen 2023-05..2024-06 replication SR 14.2 (FC1C c).
+- Live price-P&L vol ~3× the backtest (X1V: the backtest's own vol on those days); at live-like vol SR ≈ 1.5–2.
+- Two accounts, not one (X1c/X1d): gross 2.0 gets liquidated in cascades; deployable gross 1.0 ≈ +4–5 %/yr before costs (~$40/yr on $1,000); trades in main@pair at alloc 0.5.
+- Full detail: research/is3/fspread_summary.md.
 
 ### L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs
 45 coins on both venues, 4,821 hours (2026-04-14 → 10-31), HL names > $5M/day. Rank IC with HL's next-hour return: Binance return
@@ -1215,24 +1203,11 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
   a long nets +4 % mean, median < 0 = CTF's extreme sleeve. The cap forces the switch, so it carries no information beyond the level. 2025-07+ unseen.
 
 ### DSQ scheduled-delisting endgame on Binance (2026-11-28 insilico, research/studies/is3_dsq.py, is3_dsq2.py, prereg DSQ_post_announcement_short) → OPEN (big on both samples, one written clause failed; forward ledger)
-- Long into settlement = lottery (crowded-short bucket median −1.9 %, ALPACA 155 % of the sum). T-7d short = look-ahead (holds the announcement crash).
-- Post-announcement short (first hour > 5x median $vol in the final 10 d, enter +1 h, cover S−24 h, funding [−10, 5) bp/d): explore n 38 median +14 %, t 3.25; CONFIRM n 54 mean +17.4 / median +20.0 %, t 3.05,
-  both halves +; placebo median 2.31 % > the written 2 % → not CONFIRMED. History cannot time the announcement: scripts/delist_ledger.py (live deliveryDate) decides at ≥ 20 traded.
-- DSV (is3_dsv.py): HL's OWN delistings (independent events), uncrowded n 13 median +14.6 %, hit .85, settle-day clustered t 5.9; HL-only n 11 t 4.5; placebo −0.7 %. Mechanism supported; HL not actionable (no announcement data).
-- DSY (is3_dsq2.py --young, unseen coins listed < 200 d): uncrowded n 13 median +21 % vs placebo +4 %, but MEMEFI −131 % → clustered t .72: direction holds, tail fatter.
-- DSC (is3_dsc.py): the squeeze tail (9/145 < −30 %) is not predictable at entry (funding, run-up flat; spike size helps on BN, reverses on HL): only sizing protects. DSO (OI fetched for the events): OI rising into entry holds 5/9 tails, 0/48 with OI falling; misses the written 2/3 bar: an observation, not a guard.
-- DSS (is3_dss.py): a ×1.5 stop doubles the tail share on BN (6/8 stop-outs retraced), never triggers on HL → DEAD as a squeeze control.
-- DSB (is3_dsb.py, descriptive): as a book (10 %/event, ≤ 4 open) SR 1.83, +33 %/yr, max DD −15 %, 2024 +3 %, corr with main_bn ≈ 0, capacity ~$10–30k.
-- DSF (is3_dsf.py): as a filter on the main books nothing (they hold almost none of the announced coins; the SR gain is LUNA 2022 alone).
-- DSH (is3_dsh.py): frozen rule on unseen HL prices, uncrowded n 7 median +14.5 %, t 1.79; HL moves 1:1 with BN over the hold (coin-level drift).
-- DSP (is3_dsp.py): the placebo-clause miss was alt beta: confirm market-relative median +15.5 % vs placebo +0.66 %, 5 matched live coins +0.55 % (explore 2024 weaker: matched +7.6 %). Ledger look adds a veto: raw pass with market-relative median ≤ 0 = NOT CONFIRMED.
-- DSK (is3_dsk.py): hedging the short (alt-100, top-10, BTC×β) lowers book SR 1.75 → 1.50–1.65 in both samples and does not cut DD; the $200 twin cannot place one. Event book stays single-leg.
-- DSN (is3_dsn.py): predicting delistings 14–104 d ahead from low $vol: AUC .62, bottom-decile precision 3.8 % (2.3× base); shorting it loses −3.9 %/month rel (illiquid coins outperform); + volume decay nothing. Oracle bound ~+5 %/month rel → DEAD with price/volume selectors (OI untested).
-- DSN2 (is3_dsn2.py): OI / long-short ratios as delisting selectors (metrics cover 17 % of labels): best lift 3.1× (top-trader account L/S), OI 1.9×; need ~10× more precision → OPEN (coverage-limited), not worth a backfill; with DSN the trade starts only at the announcement.
-- DSL (is3_dsl.py): spillover of a delisting notice to OTHER small coins: mild relief (+44–60 bp rel over 72 h, t 1.1–2.3; look-alikes no worse), not fear; below a small-basket round trip → OPEN, not tradeable.
-- DSW (is3_dsw.py, seen events): drift front-loaded (≥ .9 of the S−24h drift in by S−48h, median); the last day adds a small median, mean −3 %, min −348 %; tails start at entry (4/8) or mid-hold (4/8). S−24h exit stays; no alternative-exit prereg.
-- DQH (dqh_abc.json): delist_ledger scores each event on HL prices too (report only, same hours, HL costs/funding); IP 06-28 HL +7.8 % vs BN +7.2 %; ~13 % of past delisted coins had an HL perp.
-- DQB (dqb_b.json): only 4/92 seen events were inside the live Binance top-60 at entry (median rank 320, $3M/day): an engine must add scheduled coins to the refresh; checklist in backlog DSQ.
+- Short after Binance's delisting notice (first hour > 5x median $vol in the final 10 d, enter +1 h, cover S−24 h, funding [−10, 5) bp/d): explore n 38 median +14 %, CONFIRM n 54 median +20 % (t 3.05); failed only the placebo clause = alt beta (market-relative +15.5 % vs placebo +0.7 %, DSP).
+- Replicates on HL's own delistings (DSV n 13, clustered t 5.9) and on HL prices (DSH). Squeeze tail (~6 % of events < −30 %) unpredictable at entry; no stop, hedge or exit hour removes it (DSC/DSO/DSS/DSK/DSW): sizing only.
+- As a book (DSB, 10 %/event): SR 1.83, max DD −15 %, corr main_bn ≈ 0; not predictable before the notice (DSN/DSN2); no filter value for the main books (DSF); spillover none (DSL).
+- Forward judge: scripts/delist_ledger.py (≥ 20 traded: mean AND median > +5 %, t > 2; MISSED guard, HL report-only column). Build checklist (DQB): 96 % of events are outside the live top-60.
+- Full detail of every sub-study: research/is3/dsq_summary.md.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.
