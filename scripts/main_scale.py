@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from kripto import backtest as bt, data, paper as P
-from kripto.research import bars_per_day, default_band
+from kripto.research import bars_per_day, default_band, venue_fee
 from kripto.strategies import _ffill_targets
 
 TARGET, LO, HI, DAYS, MIN_DAYS = 0.25, 0.5, 2.0, 365, 120
@@ -31,13 +31,14 @@ def scale_from_returns(r: pd.Series) -> tuple[float, float]:
     return float(np.clip(TARGET / vol, LO, HI)) if vol > 0 else 1.0, vol
 
 
-def mix_returns(cfg: dict, venue: str, panel: dict) -> pd.Series:
+def mix_returns(cfg: dict, venue: str, panel: dict, dataset: str | None = None) -> pd.Series:
     live = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == venue and sc.get("status") in ("incubation", "active")
             and sc.get("alloc", 0) > 0}
     w = sum(sc["alloc"] * _ffill_targets(P.strategy_fn(n, sc)(panel, **sc.get("params", {})))
             .reindex(columns=panel["close"].columns).fillna(0.0) for n, sc in live.items())
     slip = bt.slippage_model(panel["volume"], bars_per_day(panel["close"].index))
-    r = bt.run(w, panel["close"], panel.get("funding"), slip, band=default_band()).returns
+    fee = venue_fee(dataset) if dataset else (0.0005 if venue == "bn" else bt.TAKER_FEE)   # EXP 11-29: the venue's own taker fee
+    r = bt.run(w, panel["close"], panel.get("funding"), slip, band=default_band(), fee=fee).returns
     on = (w.abs().sum(axis=1) > 0).cummax()
     return r[on.reindex(r.index).fillna(False)]
 
@@ -46,7 +47,7 @@ def main():
     cfg, risk = P.load_cfg()
     out = {}
     for book, (venue, ds) in BOOKS.items():
-        r = mix_returns(cfg, venue, data.load_panel(ds, "1d"))
+        r = mix_returns(cfg, venue, data.load_panel(ds, "1d"), ds)
         s, vol = scale_from_returns(r)
         out[book] = round(s, 3)
         print(f"{book}: mix realised vol {vol:.1%} over the last {min(len(r), DAYS)} days (data to {r.index[-1]:%Y-%m-%d}) -> scale {s:.2f}")

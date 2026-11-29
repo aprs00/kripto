@@ -78,6 +78,16 @@ def small_band() -> float | None:
 BN_DATASETS = ("bn", "bnall", "bn100", "bnts", "bnm")
 
 
+def venue_fee(dataset: str) -> float:
+    """Taker fee of the venue a dataset's prices come from (EXP 11-29: evaluate used HL's 4.5 bp on Binance data too; live BN pays 5 bp).
+    Binance datasets 5 bp, `pair` (one leg per venue) the mean, everything else (hl, hlx = HL prices) HL's TAKER_FEE."""
+    if dataset in BN_DATASETS:
+        return 0.0005
+    if dataset == "pair":
+        return (0.0005 + bt.TAKER_FEE) / 2
+    return bt.TAKER_FEE
+
+
 def small_equity() -> float | None:
     try:
         eq = json.loads(RISK.read_text()).get("small_equity")
@@ -136,7 +146,7 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
             w = w.shift(lag)
         bpd = bars_per_day(panel["close"].index)
         slip = bt.slippage_model(panel["volume"], bpd)
-        res = bt.run(w, panel["close"], panel.get("funding"), slip, band=band, cost_mult=cost_mult, maker=maker)
+        res = bt.run(w, panel["close"], panel.get("funding"), slip, band=band, cost_mult=cost_mult, maker=maker, fee=venue_fee(dataset))
     r = res.returns
     if start:
         r = r[r.index >= start]
@@ -147,7 +157,7 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
     s = mx.summary(r, res.gross.reindex(r.index), res.turnover.reindex(r.index), res.costs.reindex(r.index),
                    res.funding.reindex(r.index), n_trials=n_trials() + 1)
     if log:
-        log_trial({"strategy": name, "params": params, "dataset": dataset, "cost_mult": cost_mult, "band": band,
+        log_trial({"strategy": name, "params": params, "dataset": dataset, "cost_mult": cost_mult, "band": band, "fee": venue_fee(dataset),
                    **({"lag": lag} if lag else {}), **({"tag": tag} if tag else {}),
                    **({"exec": exec_desc or "maker"} if maker is not None else {}),
                    **({"min_w": "symbol"} if min_weight is not None else {}),

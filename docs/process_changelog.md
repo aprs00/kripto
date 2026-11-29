@@ -319,3 +319,8 @@ The bnall replica therefore never opened the smallest (= most volatile, vol-scal
 2025-26 .99 vs .56. Fix: kripto.paper.no_trade_frac() — live skips a trade below max(venue minimum, .01 x book equity) on every venue and book (closing trades always go), and
 scripts/live_vs_backtest replays with the same band in the same commit. Direction chosen = make live execute the configuration every BN result, gate and main_scale were evaluated at
 (not a new parameter). Lesson: an execution parameter that research takes from one venue must be checked against every venue's live rule.
+
+## 2026-11-29 insilico EXP: research charges each venue's own taker fee
+research.evaluate (every registered result) and scripts.main_scale called bt.run with the default fee = HL's 4.5 bp on Binance data too; live Binance pays 5 bp.
+New research.venue_fee(dataset): Binance datasets 5 bp, pair the mean, HL/hlx 4.5 bp; evaluate logs `fee` in the registry line. Impact on the main_bn mix: SR 1.805 -> 1.785
+(-.4 %/yr). Registry lines before 2026-11-29 17:2x UTC on Binance datasets are at 4.5 bp (no `fee` field). nested_selection's internal ranking keeps the default (ranking only).
