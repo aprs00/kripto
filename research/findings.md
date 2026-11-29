@@ -1208,6 +1208,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - DSN (is3_dsn.py): predicting delistings 14–104 d ahead from low $vol: AUC .62, bottom-decile precision 3.8 % (2.3× base); shorting it loses −3.9 %/month rel (illiquid coins outperform); + volume decay nothing. Oracle bound ~+5 %/month rel → DEAD with price/volume selectors (OI untested).
 - DSN2 (is3_dsn2.py): OI / long-short ratios as delisting selectors (metrics cover 17 % of labels): best lift 3.1× (top-trader account L/S), OI 1.9×; need ~10× more precision → OPEN (coverage-limited), not worth a backfill; with DSN the trade starts only at the announcement.
 - DSL (is3_dsl.py): spillover of a delisting notice to OTHER small coins: mild relief (+44–60 bp rel over 72 h, t 1.1–2.3; look-alikes no worse), not fear; below a small-basket round trip → OPEN, not tradeable.
+- DSW (is3_dsw.py, seen events): drift front-loaded (≥ .9 of the S−24h drift in by S−48h, median); the last day adds a small median, mean −3 %, min −348 %; tails start at entry (4/8) or mid-hold (4/8). S−24h exit stays; no alternative-exit prereg.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.

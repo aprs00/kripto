@@ -9351,26 +9351,38 @@
    "group": "T",
    "title": "DSQ hold anatomy: where between entry and settlement the drift and the squeeze losses happen (engine design; the frozen ledger rule is not changed by this)",
    "src": "DSQ/DSC/DSS (tail unpredictable at entry; stops hurt), DSB/DSK (book design)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T02:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "seen uncrowded events (92): median and mean cumulative short P&L by hours since entry and by hours to S (S-216h..S-1h), explore and confirm separately; share of the final drift earned by S-48h / S-24h",
-     "status": "planned"
+     "status": "done",
+     "result": "uncrowded n 38/54 (explore/confirm), pre-cost short path matches frozen trade to 1e-4: drift front-loaded, share of S-24h drift by S-72h median .90/.84, by S-48h .96/.91 (mean .89/1.00); S-48h->S-24h adds median +1.3/+3.6 pp, mean +2.1/+0.1, p10 -5.6/-16.9; last day S-24h->S-1h median +0.4/+2.8 but mean -2.6/-3.8, min -74/-348 %: holding to S buys a small median with a fat left tail",
+     "date": "2026-11-29",
+     "evidence": "dsw_ab"
     },
     {
      "id": "b",
      "what": "the 9 < -30 % tails: hour of the squeeze start relative to S and to entry; did they happen inside the frozen window or after S-24h (i.e. does the S-24h exit already dodge them)",
-     "status": "planned"
+     "status": "done",
+     "result": "8 tails < -30 % (all buckets): squeeze already running at entry in 4 (start 0-4 h after entry: FRONT, XEM, BSW, OM), mid-hold in 4 (54-108 h: ALPACA, DAM, HFT, ZKJ); max adverse excursion inside the frozen window 5/8; S-48h exit would have saved DAM (+23 vs -74) and ZKJ (+34 vs -50, same 04-29 batch), worsened BSW (-81 vs -49), others within ~30 pp: no exit hour dodges the tails",
+     "date": "2026-11-29",
+     "evidence": "dsw_ab"
     },
     {
      "id": "c",
      "what": "written decision for the engine (backlog DSQ): keep the frozen S-24h exit for the ledger; any alternative exit (S-48h / S-6h) is a NEW preregistered rule scored only on ledger events after it is written; record the seen-sample numbers as context, not evidence",
-     "status": "planned"
+     "status": "done",
+     "result": "decision written in backlog DSQ: frozen S-24h exit stays; no alternative-exit prereg (splits a 20-event ledger, seen-sample gain at S-48h is median -1..-4 pp for a p10 gain only); report-only S-48h/S-1h marks allowed with DSQ-HL, never a clause",
+     "date": "2026-11-29",
+     "evidence": "dsw_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "drift is front-loaded and the tails start at entry or mid-hold: the S-24h exit is a reasonable compromise; no exit hour removes squeeze risk, only sizing does (as DSC/DSS)",
+   "closed": "2026-11-29"
   }
  ]
 }

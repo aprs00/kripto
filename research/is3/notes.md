@@ -2056,3 +2056,13 @@ DSL a/b (is3_dsl.py [--lookalike], dsl_a/b.json): after a batch notice the other
 DSR b/c: guard (cdeda19) recorded; decision rule for the first live batch written in backlog DSQ. CLOSED OPEN (answerable only by a live batch).
 SMXB c (smxb_c.json): after the 11-29 rebalances all trading $200 twins deploy .64-1.06 of their sibling (small:main .24->.71, small:main_bn .22->1.05, carry@bn 0->.84). CLOSED FEATURE.
 TWV a/b (twv_ab.json): only the GRAM@bn orphan left (fix acts 11-30 00:14); fills/fees right; deferred to 11-30 00:40 for c.
+
+## DSW DSQ hold anatomy (think-through 10:5x UTC 11-29, before any run)
+No chat records (from DSQ/DSC/DSS). The frozen rule shorts from A+1h to S-24h. If the drift is front-loaded (forced sellers act on the notice: spot delisting, copy funds, MMs pulling quotes),
+ most of it is in by S-48h and the last days only carry squeeze risk; if back-loaded (holders wait for the last day, liquidity vanishes into settlement) the S-24h exit leaves money and
+ the final-day squeeze (ALPACA-style: settlement price = thin last trades) sits just after the exit. Unstated: who is trapped late is shorts who stayed into the last hours, as float shrinks
+ and MMs leave; a rational exit is before the book thins, i.e. the S-24h choice is a guess at that. DSS: stops hurt (6/8 stop-outs retraced) -> squeezes are mostly round-trips inside the hold.
+ Change my mind: share of the final (S-24h) drift earned by S-48h >= .8 in both samples AND tails' adverse peaks after S-48h -> an S-48h exit is a candidate NEW prereg rule (ledger only, forward);
+ if the drift keeps accruing to S-1h with no extra tail mass -> S-6h candidate. Either way the frozen S-24h ledger rule is unchanged (form c). Descriptive, seen samples: context, not evidence.
+DSW a/b/c (is3_dsw.py, dsw_ab.json): drift >= .9 in by S-48h (median), last day = small median, fat left tail (min -348 %); tails start at entry (4/8) or mid-hold (4/8);
+ S-48h exit saves DAM/ZKJ (one batch), worsens BSW. Frozen S-24h exit stays, no new exit prereg. CLOSED OPEN.
