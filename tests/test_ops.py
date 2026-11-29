@@ -175,3 +175,9 @@ def test_findings_too_long_flags_entries_over_five_lines():
     from scripts import findings_index as fi
     txt = "### A ok → OPEN\n- 1\n- 2\n\n### B long → DEAD\n" + "".join(f"- {i}\n" for i in range(7)) + "\n### C → OPEN\n- x\n"
     assert fi.too_long(txt) == [("B long → DEAD", 7)]
+
+
+def test_health_warns_on_stale_accruing_source():
+    f = {**_ok(), "source_ages": {"bn metrics (T5b)": 7.5, "bn 1h klines (82)": 28.5, "hl l2": 0.5}}
+    lvl, why = health.assess(f, NOW)
+    assert lvl == "WARN" and any("bn metrics (T5b) 7.5 d" in w for w in why) and not any("bn 1h" in w for w in why)

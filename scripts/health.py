@@ -117,6 +117,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         f["twins"] = twin_check.check(db) if db.exists() else []
     except Exception:
         pass
+    # 11-29: accruing / non-backfillable sources by age (T5b metrics went 7.5 d stale with no WARN: only the trading bar was checked)
+    try:
+        from scripts import data_status
+        f["source_ages"] = {r["source"]: r["age_d"] for r in data_status.status(root) if r["age_d"] is not None}
+    except Exception:
+        pass
     # DSR c (insilico 11-29): a delisting the forward ledger never saw while TRADING means the deliveryDate path is blind; say so at once, not at the retro
     try:
         led = root / "research" / "delist_ledger.json"
@@ -136,6 +142,11 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         except Exception:
             pass
     return f
+
+
+# days a source may lag (daily-dated files read as 00:00 of their day, so >= 2 for those); monthly archives (bn 1h/1m, bn100) are not here: they lag a month by design
+MAX_AGE_D = {"hl ctx": 0.5, "hl meta flags": 0.5, "hl positions": 2, "hl l2": 2, "hl flow (ws)": 2, "bn liquidations": 2, "hl funding": 1,
+             "bnall funding": 3, "bn metrics (T5b)": 4, "hl 4h candles": 1, "paper ledger": 0.2}
 
 
 def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
@@ -219,6 +230,9 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     tw = f.get("twins") or []
     if tw:
         warn.append(f"twin/hedge integrity: {len(tw)} problem(s), e.g. {tw[0]} (scripts.twin_check)")
+    stale = [f"{k} {a:.1f} d" for k, a in (f.get("source_ages") or {}).items() if k in MAX_AGE_D and a > MAX_AGE_D[k]]
+    if stale:
+        warn.append("data source stale: " + ", ".join(stale) + " (scripts.data_status)")
     dm = f.get("delist_missed") or []
     if dm:
         warn.append(f"delist ledger MISSED {len(dm)} delisting(s) ({', '.join(dm[:3])}): deliveryDate not visible ahead; apply the DSR rule in backlog DSQ")
