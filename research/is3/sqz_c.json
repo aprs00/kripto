@@ -1,0 +1,82 @@
+{
+ "asof": "2026-11-29 16:00:00+00:00",
+ "equity": {
+  "main_bn": 927.8643605920689,
+  "small:main_bn": 200.07133094171797
+ },
+ "tails_hist": {
+  "<-50": {
+   "n": 1780,
+   "q01_long_adverse%": -89.4,
+   "q99_short_adverse%": 117.7
+  },
+  "-50..-10": {
+   "n": 2885,
+   "q01_long_adverse%": -50.5,
+   "q99_short_adverse%": 104.1
+  },
+  "mid": {
+   "n": 53267,
+   "q01_long_adverse%": -35.9,
+   "q99_short_adverse%": 55.1
+  },
+  ">+10": {
+   "n": 6183,
+   "q01_long_adverse%": -50.2,
+   "q99_short_adverse%": 112.2
+  }
+ },
+ "books": {
+  "main_bn": {
+   "n_pos": 29,
+   "gross": 0.538,
+   "extreme_gross": 0.091,
+   "extreme_names": [
+    {
+     "coin": "EVAA",
+     "w": 0.0316,
+     "f7_bp_d": 12.2718,
+     "bucket": ">+10",
+     "tail7d_pct_of_eq": -1.5883
+    },
+    {
+     "coin": "INIT",
+     "w": 0.0274,
+     "f7_bp_d": -90.6456,
+     "bucket": "<-50",
+     "tail7d_pct_of_eq": -2.4464
+    },
+    {
+     "coin": "MMT",
+     "w": 0.0318,
+     "f7_bp_d": -77.7611,
+     "bucket": "<-50",
+     "tail7d_pct_of_eq": -2.8462
+    }
+   ],
+   "tail7d_extreme_pct": -6.88
+  },
+  "small:main_bn": {
+   "n_pos": 11,
+   "gross": 0.552,
+   "extreme_gross": 0.054,
+   "extreme_names": [
+    {
+     "coin": "INIT",
+     "w": 0.0276,
+     "f7_bp_d": -90.6456,
+     "bucket": "<-50",
+     "tail7d_pct_of_eq": -2.4717
+    },
+    {
+     "coin": "MMT",
+     "w": 0.0266,
+     "f7_bp_d": -77.7611,
+     "bucket": "<-50",
+     "tail7d_pct_of_eq": -2.3772
+    }
+   ],
+   "tail7d_extreme_pct": -4.85
+  }
+ }
+}

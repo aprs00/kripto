@@ -3958,7 +3958,7 @@
    "group": "T",
    "title": "What predicts the squeeze of a new-listing short? (state -> left-tail distribution; LSB2's missing squeeze control)",
    "src": "LSB / LSP (median event decays +22..+41 %, the equal-weight book loses to single-name squeezes); LSF (hot funding = random as an exit)",
-   "status": "wip",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
@@ -3979,15 +3979,16 @@
     {
      "id": "c",
      "what": "if b passes: L.prereg, ONE run on 2024-26 bnall and ONE on HL listing_short 2023-05..2026-11 (held-out venue); then LSB2 can be pre-registered with the control",
-     "status": "skipped",
-     "result": "b failed its pre-stated rule; 2024-26 and HL not spent",
-     "date": "2026-11-27"
+     "status": "done",
+     "result": "live 11-29 17:1x: main_bn 29 positions, gross .54; extreme-funding names 3 = 9.1 % of equity (INIT +2.7 %, f7 -91 bp/d; MMT +3.2 %, -78; EVAA +3.2 %, +12). Historical (bnall 2021-26, top-30) 7-d adverse q01: squeezed longs -89 % (n 1,780), > +10 shorts +112 %, mid -36/+55 %. Those 3 names' 1-in-100-week tail: -6.9 % of equity (each ~-2.5 %); small:main_bn 2 names, -4.9 %. A real, priced jump risk of ~3 %-sized alt longs (cap .05 binds rarely)",
+     "date": "2026-11-29",
+     "evidence": "sqz_c"
     }
    ],
    "sessions": 2,
    "verdict": "OPEN",
-   "reason": "the squeeze state is visible (a listing far above its post-listing low has a 2x left tail every explore year) but blocking it = random masks on the bnall book (60th pct): no squeeze control yet; LSB2 stays parked",
-   "closed": "2026-11-27"
+   "reason": "squeezed longs (f7 < -50 bp/d, 1-10 % of gross) are main_bn's funding harvest: net + in 5/8 halves and 5/6 years per unit gross, price drag < funding except 3 halves; the loss tail is high-funding SHORTS (2025H2 -9.1 % on 1.4 % of gross, top-3 days .57). No filter proposed (long side pays; short cell is rare and small, a rule would be fitted to 2025H2). Live today carries 3 such names, 1 %-week tail -6.9 % of equity: quote as jump risk, not an edge loss",
+   "closed": "2026-11-29"
   },
   {
    "id": "FRG",

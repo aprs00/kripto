@@ -2222,3 +2222,4 @@ No chat records (from CRY: carry's 2025 loss = two-sided squeeze tails; LDD: liv
  is the size the book really carries. Change my mind: extreme-bucket gross share < 10 % and its net P&L share within +-20 % of its gross share every half -> not a special risk, nothing to do;
  extreme-bucket net negative in >= 3 of 4 halves 2025-26 with price loss > funding -> a live risk to price into the expectation (and a filter idea for a research session).
 SQZ a/b (is3_sqz.py, sqz_ab.json): squeezed longs = funding harvest net + in 5/8 halves (26H1 +15.5 %), per unit gross +94..+372 bp/d 5/6 years; the tail is high-funding SHORTS (2025H2 -9.1 % on 1.4 % gross, top-3 .57).
+SQZ c (is3_sqz_c.py, sqz_c.json): live main_bn holds INIT/MMT/EVAA (9.1 % of eq) in extreme-funding buckets; hist q01 7-d squeezed long -89 % -> tail -6.9 % of eq. CLOSED OPEN.
