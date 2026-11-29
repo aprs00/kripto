@@ -10953,6 +10953,34 @@
    "verdict": "OPEN",
    "reason": "the positive sign-flip null (simple-return convexity) is rule-specific: +67 bp for FT5E's thin-coin up-spikes, -78 for E1H, -34 for T1 (so the CONFIRMED ladder's judge vs 0 is conservative); no verdict is inflated; minute-level forward ledgers now quote the null next to the mean",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "NRP",
+   "prio": 1.5,
+   "group": "T",
+   "title": "Nested-refit precheck: what the H4 rule (scripts.nested_choice) picks on today's data for bnall and hl vs the configured blend_nested components, ahead of the 2027-01-02 refit (CRY left carry's place to it)",
+   "src": "insilico CRY 11-29; config blend_nested@bn due 2027-01-02 (refit 11-03: carry_trend 1.46, carry 1.33, xsmom 1.24)",
+   "status": "todo",
+   "due": "2026-11-29T17:43",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: python -m scripts.nested_choice bnall and hl now: the last refits' choices and their expanding SRs vs config",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if the next refit's ranking is within .1 SR between the 3rd and 4th pool member, say so (a coin flip at the refit); name carry's rank",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: note in config due_what / backlog (no change before the rule's own date: the H4 rule is pre-registered)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
