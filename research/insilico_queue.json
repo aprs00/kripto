@@ -6868,6 +6868,12 @@
      "id": "c",
      "what": "verdict: zero unexplained violations -> TWC closed for good; else fix with a test",
      "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "d (from LDX 11-29): fills since 2026-11-29T17:10 in non-small books: none below max(venue min, .01 x book equity) unless it is a close (study snippet in research/is3/ldx_a.json b_fills; 0 fills existed at 17:30)",
+     "status": "planned",
+     "added": "2026-11-29"
     }
    ],
    "defer_why": "GRAM orphan fix acts at the 11-30 00:14 pair step; verdict form c after it"

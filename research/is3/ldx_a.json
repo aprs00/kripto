@@ -342,5 +342,11 @@
    "names_below_new": 15,
    "new_thr": 10.0
   }
+ },
+ "b_fills": {
+  "n": 0,
+  "below_thr_not_close": 0,
+  "non_small_below": 0,
+  "examples": []
  }
 }
