@@ -2122,3 +2122,12 @@ DQB a/b/c (dqb_a.json, dqb_b.json): events.py ignores funding + bar-count holds 
 LDF a/b/c (is3_ldf.py, ldf_abc.json): live 5 trips mean +462 / median +62 bp, fees right; backtest sd 1177 bp/fill -> no powered pass test in 100 fills; disaster bar n 40 -142 bp (backlog LDF-CLAUSE). CLOSED OPEN. Caught a pandas row.size bug via the fee check.
 FDP a/b/c (is3_fdp.py, fdp_abc.json): HL drift before 11-25 +9.5 bp (t 2.6, 11 min), after -2.4 (4 runs, 6.6 min); judge FDJ at 16 runs (12-10, MDE 10 bp). CLOSED OPEN.
 FLA a/b/c (fla_abc.json): ledgers' inputs audited; added exchangeInfo cache + BN live_4h to data_status/health ages; T5b was the only silent failure. CLOSED FEATURE.
+
+## XSW xsmom on HL, weekly + slow + blend-leg (think-through 12:5x UTC 11-29, before any run)
+No chat records (backlog XSH; follows XSD/XLS/XLP). XSD: HL xsmom price-only SR .53 but net .02 (turnover 74x, cost 10 %/yr); lam .33 cut cost only 36 %. A 28-d score changes slowly, so
+ a 7-d tranche schedule should keep most of the price P&L if the edge lives at the 1-4 week horizon (decile curve: losers keep losing over weeks, not days). Unstated: cost on HL is paid by
+ the thin tail names whose ranks flip around the middle; weekly cuts flip-count but each trade is the same size, so the saving is ~ (1 - 3/7) of the rank-churn part only, not the
+ vol-target rescale part. Change my mind: weekly keeps >= .8 of price P&L AND cuts cost >= 50 % (XSD's bar) -> a weekly WF config is worth one research-session trial; weekly + lam .33
+ combined must do the same; as a blend leg (c) marginal SR < +.05 every year -> DEAD as an HL leg. XLP already says the books hold the losers short 73 % of pick-days, so c is the real test.
+XSW a/b (is3_xsw.py, xsw_ab.json): ed3/7/14 tranches keep price P&L (.98-.96 broad, .90-.83 k) but cut cost only 30-50 %; ed7+lam .33 no better than ed14. Cost floor = rank churn of the
+ 28-d score itself (30x/yr per unit gross at 14 d, vol target +10 %, hedge ~0): signal decay, not execution. Best net: xsmom_k ed14 SR .44 (2026 -3.6 %, 2025 carries).

@@ -9946,19 +9946,25 @@
    "group": "T",
    "title": "xsmom on HL: the untried horizon and leg forms (XSH a/b), descriptive before any WF",
    "src": "backlog XSH, findings XSD (HL price-only SR .53 vs net .02, turnover 74x) and XLS/XLP (losers short mostly already in the books)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T11:48",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: weekly rebalance (7-d tranches) of broad xsmom and xsmom_k on HL 1d 2023-26: price-only vs net SR, turnover, cost share; by year",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 1d 2023-26 full sample, ed3/7/14 tranches: xsmom price-only SR .56/.55/.56, net -.04/.12/.19, cost 12.3/8.6/6.6 %/yr (cut 30/46 %), keep price .98/.96; xsmom_k net .31/.40/.44, keep .90/.83, cut 32/50 %. Weekly misses the 50 % bar; 14-d just meets it for k only. Yearly price P&L swings with the schedule (xsmom 2023 -9.6 -> +14.4), net carried by 2025, 2026 negative at ed14. Cause of the cost floor: the rank weights' own churn (30x/yr per unit gross even at 14 d; vol target adds only ~10 %, beta hedge ~0) = signal decay, not execution noise",
+     "date": "2026-11-29",
+     "evidence": "xsw_ab"
     },
     {
      "id": "b",
      "what": "b: weekly + slow partial rebalance (lam .33) combined: does cost fall >= 50 % while keeping >= .8 of price P&L (XSD's bar)?",
-     "status": "planned"
+     "status": "done",
+     "result": "ed7 + partial_path lam .33 (with/without re-vol-target): xsmom keep .98/.94 cut .41/.45, net SR .18; xsmom_k keep .83/.79 cut .44/.47, net .41/.40. Fails the >= 50 % cost-cut bar; the combination is no better than plain 14-d tranches (ed14 k: .83/.50, SR .44). Slow execution cannot remove a churn that is the signal's own decay",
+     "date": "2026-11-29",
+     "evidence": "xsw_ab"
     },
     {
      "id": "c",
