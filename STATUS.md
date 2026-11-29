@@ -29,6 +29,8 @@ Paper vs backtest per main book (since 11-26): main −0.10 % vs −0.09 % (corr
 **My mistakes this week:** the checking tool still modelled the $200 books' old order rule after I changed it (found and fixed today); the HL main book's headline Sharpe was 17 days stale (1.87 → 1.45);
 a delisting ledger date typed one year early (fixed 11-29); ladder@bn held back 4 days by a rule I invented; 52 fake ladder fills in one study run (caught); InSilico idle 40 h reported as healthy; a research day lost to the usage limit (11-24).
 
+InSilico pass 3: 734 of 801 forms done (48 skipped), 218 of 227 items closed. Best finding so far: the Binance delisting short (short a coin after Binance announces its removal, cover a day before; +20 % median on held-out events, independently seen on Hyperliquid's own delistings), now tracked on live announcements. 11-29: the $200 books' round-up is verified live (they hold 64–106 % of their $1,000 siblings); 'losers keep falling' holds on both venues but the main books already hold it.
+
 ## This week in plain words
 1. **The $200 option is now real on paper.** Until 11-28 the $200 books skipped every position below the exchange minimum, so they held 1–3 coins. They now round those up to the minimum and hold 72–106 % of what the $1,000 books hold. Their backtests keep 77–85 % of the $1,000 Sharpe.
 2. **Binance strategies have been weaker in 2025–26.** Across the nine Binance strategies, out-of-sample results in 2025–26 are about half of 2023–24 (funding carry negative in 2026; the order-flow strategy now earns mostly funding, not price moves). Each strategy alone is within noise, but they all point the same way, and the Binance main book trades them. So read the expectations below at their low end.
