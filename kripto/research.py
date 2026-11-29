@@ -78,9 +78,16 @@ def small_band() -> float | None:
 BN_DATASETS = ("bn", "bnall", "bn100", "bnts", "bnm")
 
 
+def base_dataset(dataset: str) -> str:
+    """'bnall_1d' -> 'bnall' (research_run appends the interval to the dataset name it logs and passes on)."""
+    return str(dataset).split("_")[0]
+
+
 def venue_fee(dataset: str) -> float:
     """Taker fee of the venue a dataset's prices come from (EXP 11-29: evaluate used HL's 4.5 bp on Binance data too; live BN pays 5 bp).
-    Binance datasets 5 bp, `pair` (one leg per venue) the mean, everything else (hl, hlx = HL prices) HL's TAKER_FEE."""
+    Binance datasets 5 bp, `pair` (one leg per venue) the mean, everything else (hl, hlx = HL prices) HL's TAKER_FEE.
+    `dataset` may carry the interval (scripts.research_run passes e.g. "bnall_1d"): the base name decides."""
+    dataset = base_dataset(dataset)
     if dataset in BN_DATASETS:
         return 0.0005
     if dataset == "pair":
@@ -109,7 +116,7 @@ def small_minima(columns, dataset: str) -> pd.Series:
 
     def one(c: str) -> float:
         base, _, ven = str(c).partition("@")
-        ven = ven or ("bn" if dataset in BN_DATASETS else "hl")
+        ven = ven or ("bn" if base_dataset(dataset) in BN_DATASETS else "hl")   # 11-29: "bnall_1d" was treated as HL ($10)
         return bn.get(base, 5.0) if ven == "bn" else MIN_ORDER
     return pd.Series({c: one(c) for c in columns}, dtype=float)
 

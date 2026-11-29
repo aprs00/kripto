@@ -26,3 +26,13 @@ def test_evaluate_passes_the_venue_fee(monkeypatch):
     for ds, fee in (("bnall", 0.0005), ("hl", bt.TAKER_FEE)):
         R.evaluate("tsmom", panel, {}, ds, log=False)
         assert seen[-1] == fee
+
+
+def test_interval_suffixed_dataset_names_keep_their_venue():
+    """research_run passes 'bnall_1d': fee and $200 minimums must still be Binance's (EXP 11-29 end-to-end check)."""
+    assert R.venue_fee("bnall_1d") == 0.0005 and R.venue_fee("bn100_1h") == 0.0005 and R.venue_fee("hl_1d") == bt.TAKER_FEE
+    assert abs(R.venue_fee("pair_1d") - (0.0005 + bt.TAKER_FEE) / 2) < 1e-15
+    a = R.small_minima(["SOL", "BTC"], "bnall_1d")
+    b = R.small_minima(["SOL", "BTC"], "bnall")
+    assert (a == b).all() and a["SOL"] <= 5.0 + 1e-9
+    assert (R.small_minima(["SOL"], "hl_1d") == 10.0).all()

@@ -324,3 +324,9 @@ scripts/live_vs_backtest replays with the same band in the same commit. Directio
 research.evaluate (every registered result) and scripts.main_scale called bt.run with the default fee = HL's 4.5 bp on Binance data too; live Binance pays 5 bp.
 New research.venue_fee(dataset): Binance datasets 5 bp, pair the mean, HL/hlx 4.5 bp; evaluate logs `fee` in the registry line. Impact on the main_bn mix: SR 1.805 -> 1.785
 (-.4 %/yr). Registry lines before 2026-11-29 17:2x UTC on Binance datasets are at 4.5 bp (no `fee` field). nested_selection's internal ranking keeps the default (ranking only).
+
+## 2026-11-29 insilico EXP follow-up: interval-suffixed dataset names ("bnall_1d")
+Found by running research_run --probe end-to-end after the venue_fee change: research_run passes and logs the dataset as "<ds>_<interval>", so venue_fee (new today) and
+small_minima (SMR 11-28) treated "bnall_1d" as HL: the fee fix would not have reached any walk-forward, and every Binance WF's $200 robustness block since 11-28 used HL's $10 minimum
+instead of the per-symbol Binance minimums ($5; BTC $50, ETH $20). Fix: research.base_dataset() in both; test. Lesson (already a standing one, applied): run a changed tool through the
+path that will really call it, not only its unit test.
