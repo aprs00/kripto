@@ -2075,7 +2075,7 @@ No chat records (backlog XSH, dead-list audit). Broad xsmom on HL failed WF (-0.
 XSD a (inspect_strategy, xsd_a.txt; full sample HL 1d 2023-26): xsmom price-only SR .53, net .02: costs 10.4 %/yr (turnover 74x), funding -2.1 %/yr, BTC hedge leg -6.2 %/yr, alt legs +19 %/yr (SR .78).
  2023 cost 17 % (thin HL). xsmom_k price-only .90, net .32. => execution + hedge drag, not a dead signal.
 XSD b/c (is3_xsd.py, xsd_bc.json): decile curve: edge in the bottom deciles (-52/-32 bp/3d rel), middle ~0, top-bottom t 1.97. lam .33 keeps .93 of price P&L, cuts cost only 36 %
- (bar 50 %): turnover = daily vol-target rescale. CLOSED OPEN: losers-only short + rescale band is the untried research-session form (backlog XSH).
+ (bar 50 %); [corrected 11:2x: 'turnover = vol-target rescale' was my unverified guess, VTS 11-28 says the targets churn]. CLOSED OPEN: losers-only short is the untried research-session form (backlog XSH).
 
 ## LBH BN perp listing seen on HL prices (think-through 10:5x UTC 11-29, before any run)
 No chat records (backlog LBX). When Binance lists a perp for a coin that already trades on HL, new leverage and a bigger audience arrive: late buyers chase (pump into launch, then fade as
@@ -2112,3 +2112,4 @@ LBY a/b/c (is3_lby.py, lby_abc.json): HL books short 5/9 young-coin post-launch 
 ## XLC XLS robustness (11-1x UTC 11-29): no chat records. Losers are high-vol coins; even vol-normalised, their beta to the alt universe may exceed 1, so 'rel = r - mean' is negative
  whenever the market falls; 2025-26 alts fell. And the bnall 2026 -296 bp/3d smells of a few crash windows. Change my mind: beta-adjusted drift < half the raw, or median window >= 0 -> XLS downgraded.
 XLC a/b/c (is3_xlc.py, xlc_ab.json): losers drift broad (top-3 windows 12 % bnall / 23 % HL, median windows negative), beta ~1, beta-adj keeps 89 / 82 %; HL = down markets. XLS stands. CLOSED OPEN.
+Z0 a/b/c (z0_triage.json): 167 OPEN closes: forward 32, WF 19(+6 relabelled), underpowered 18, costs 17; Z1-INPUT ranked in backlog (NPC3, DSQ book, BN listing shorts, XSH LOW). Caught + fixed my XSD 'vol-target' claim (VTS). CLOSED FEATURE.

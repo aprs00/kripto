@@ -64,7 +64,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-24"
+  "closed": "2026-11-24",
+  "hand_label": "tool"
  },
  {
   "id": "M2",
@@ -91,7 +92,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-24"
+  "closed": "2026-11-24",
+  "hand_label": "tool"
  },
  {
   "id": "F1",
@@ -195,7 +197,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-26"
+  "closed": "2026-11-26",
+  "hand_label": "dead"
  },
  {
   "id": "W3B",
@@ -213,7 +216,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-26"
+  "closed": "2026-11-26",
+  "hand_label": "dead"
  },
  {
   "id": "LD3",
@@ -268,7 +272,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "explained"
  },
  {
   "id": "X1V",
@@ -277,7 +282,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "explained"
  },
  {
   "id": "BNH",
@@ -286,7 +292,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "kept"
  },
  {
   "id": "L3S",
@@ -350,7 +357,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "kept"
  },
  {
   "id": "F0C",
@@ -359,7 +367,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "dead"
  },
  {
   "id": "BNB",
@@ -431,7 +440,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "filter-dead"
  },
  {
   "id": "FRG",
@@ -458,7 +468,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "filter-dead"
  },
  {
   "id": "TFF",
@@ -494,7 +505,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "explained"
  },
  {
   "id": "XST",
@@ -503,7 +515,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "wf"
  },
  {
   "id": "FLB",
@@ -512,7 +525,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-27"
+  "closed": "2026-11-27",
+  "hand_label": "tool"
  },
  {
   "id": "LSW",
@@ -521,7 +535,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "dead"
  },
  {
   "id": "PRB",
@@ -711,7 +726,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "filter-dead"
  },
  {
   "id": "TLQ",
@@ -811,7 +827,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "wf"
  },
  {
   "id": "NPS",
@@ -820,7 +837,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "dead"
  },
  {
   "id": "T9D",
@@ -838,7 +856,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "wf"
  },
  {
   "id": "E2C",
@@ -856,7 +875,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "tool"
  },
  {
   "id": "T9F",
@@ -883,7 +903,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "wf"
  },
  {
   "id": "T9L",
@@ -1011,7 +1032,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "tool"
  },
  {
   "id": "LVP",
@@ -1020,7 +1042,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "tool"
  },
  {
   "id": "T6P",
@@ -1074,7 +1097,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "tool"
  },
  {
   "id": "TLQP",
@@ -1113,7 +1137,8 @@
   "buckets": [
    "wf"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "wf"
  },
  {
   "id": "TLQB",
@@ -1187,7 +1212,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "wf"
  },
  {
   "id": "X1P",
@@ -1398,7 +1424,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-28"
+  "closed": "2026-11-28",
+  "hand_label": "forward"
  },
  {
   "id": "DSP",
@@ -1453,7 +1480,8 @@
   "buckets": [
    "other"
   ],
-  "closed": "2026-11-29"
+  "closed": "2026-11-29",
+  "hand_label": "forward"
  },
  {
   "id": "DSW",

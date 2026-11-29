@@ -9414,13 +9414,13 @@
      "id": "c",
      "what": "precheck of a slow rebalance (lam .33) without a WF: from the backtest's daily target weights, turnover and cost saved vs the gross lost to lag (descriptive), so a research session knows if the XSH WF is worth one trial",
      "status": "done",
-     "result": "descriptive bt.run on smoothed own weights: lam 1 / .5 / .33 / .2 net SR -.04/.07/.13/.17, price P&L 13.5/12.9/12.6/11.6 %/yr (kept .93 at .33), cost 12.3/9.4/7.9/6.3 %/yr (cut 36 % at .33 < written 50 % bar), turnover 89->57x: daily vol-targeting, not the schedule, drives turnover; still 2023 -16 %. Bar failed: slow rebalance not worth a WF trial",
+     "result": "descriptive bt.run on smoothed own weights: lam 1 / .5 / .33 / .2 net SR -.04/.07/.13/.17, price P&L 13.5/12.9/12.6/11.6 %/yr (kept .93 at .33), cost 12.3/9.4/7.9/6.3 %/yr (cut 36 % at .33 < written 50 % bar), turnover 89->57x (cause: position-target churn per VTS 11-28; my 'vol-targeting' guess was unverified); still 2023 -16 %. Bar failed: slow rebalance not worth a WF trial",
      "date": "2026-11-29",
      "evidence": "xsd_bc"
     }
    ],
    "verdict": "OPEN",
-   "reason": "signal alive before costs on HL (price-only SR .53, top-bottom decile t 1.97) but carried by the losers' side; costs from daily vol-target churn and the BTC hedge leg (-6 %/yr) kill it; slow rebalance alone cuts too little. Untried angle: losers-only short with a vol-target band (no daily rescale), as a research-session WF",
+   "reason": "signal alive before costs on HL (price-only SR .53, top-bottom decile t 1.97) but carried by the losers' side; costs (position-target churn; VTS: not the vol-target rescale) and the BTC hedge leg (-6 %/yr) kill it; slow rebalance alone cuts too little. Untried angle: losers-only short with a vol-target band (no daily rescale), as a research-session WF",
    "closed": "2026-11-29"
   },
   {
@@ -9713,27 +9713,39 @@
    "group": "T",
    "title": "Z1 groundwork: triage the 167 OPEN closes by what they wait for (forward data / a WF / more events / dead at costs) and rank the WF candidates",
    "src": "queue close reasons, pass3 §6, Z1",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T11:17",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "machine triage of every OPEN close reason by keywords into buckets (forward/ledger, WF/prereg/research session, underpowered n/MDE, costs/no tradeable edge, other), saved with ids",
-     "status": "planned"
+     "status": "done",
+     "result": "167 OPEN closes triaged by reason keywords: other 81, forward/ledger 32, WF/prereg/research-session 19, underpowered 18, costs/no tradeable edge 17 (first matching bucket); ids + reasons in z0_triage.json",
+     "date": "2026-11-29",
+     "evidence": "z0_triage"
     },
     {
      "id": "b",
      "what": "hand-read the WF bucket and the 'other' bucket (titles + reasons); correct the machine labels; one line each",
-     "status": "planned"
+     "status": "done",
+     "result": "read all 81 'other' + 19 WF reasons: relabelled 28 (6 more WF-worthy: NPC3, XST, FTB, LSH3, LSX, LSH; 10 dead/filter-dead; 7 tools; 2 forward; 3 explained). Caught my own unverified claim in XSD c (turnover = vol-target rescale; VTS 11-28 says no): corrected in findings/backlog/notes/queue",
+     "date": "2026-11-29",
+     "evidence": "z0_triage"
     },
     {
      "id": "c",
      "what": "ranked top WF candidates (expected value: effect size after costs, independence from the main books, small-size advantage) written as the Z1 input list in the backlog; no WF run here",
-     "status": "planned"
+     "status": "done",
+     "result": "Z1-INPUT line in backlog: 1 NPC3 WF on bnall, 2 DSQ event book build, 3 Binance listing-short WF (LSX+LSH frozen rule), 4 XSH LOW; rest waits for forward data / underpowered / dead at costs",
+     "date": "2026-11-29",
+     "evidence": "z0_triage"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "FEATURE",
+   "reason": "triage + ranked WF list written for Z1 and the research sessions; one of my own claims corrected on the way",
+   "closed": "2026-11-29"
   }
  ]
 }

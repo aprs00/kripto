@@ -1113,7 +1113,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### XSD xsmom on HL: signal or execution? (2026-11-29 insilico, research/studies/is3_xsd.py, inspect_strategy) → OPEN (alive pre-cost, killed by execution)
 - HL 1d 2023–26 broad xsmom price-only SR .53 vs net .02: costs 10.4 %/yr at 74× turnover, funding −2.1 %/yr, BTC hedge leg −6.2 %/yr; xsmom_k price-only .90, net .32.
 - Decile curve (3-d rel): bottom deciles −52/−32 bp, middle ≈ 0, top +22 (noisy): the HL edge is losers continuing. Top−bottom t 1.97.
-- Slow rebalance (λ .33, descriptive) keeps .93 of price P&L, cuts cost 36 % (bar 50 %), net SR .13: turnover is daily vol-target rescaling. Next: losers-only short + rescale band (backlog XSH).
+- Slow rebalance (λ .33, descriptive) keeps .93 of price P&L, cuts cost 36 % (bar 50 %), net SR .13. (My first note blamed vol-target rescaling: unverified and contradicted by VTS 11-28; turnover is in the position targets.)
 
 ### XLS losers side of xsmom, cross-venue (2026-11-29 insilico, research/studies/is3_xls.py) → OPEN (one losers-short WF written in backlog XSH)
 - 3-d rel return of the bottom score decile (28-d vol-normalised, top-30): bnall −75 bp (t −3.2, < −20 bp in 5/7 years; 2022/23 +22), HL −50 (t −2.2); top deciles +19/+24 (t < 1.1).
