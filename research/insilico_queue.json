@@ -10171,6 +10171,62 @@
    "verdict": "OPEN",
    "reason": "carry's 2025-26 drop is two-sided squeeze tails (2025: carry shorts +607 bp/wk excess, squeezed longs -938 px vs +606 funding; D1 ex-squeezed fine; spread median -27 vs mean -498) and price giving back funding on squeezed longs; the funding ranking still pays in 2026 (+607 bp/wk, t 1.35). Inside main_bn the default carry leg earned +4.9 % in 2025-26 (one bad half). Squeezed-bucket net flips sign by year, so no cap rule (it would be fitted to 2025). Next nested refit (2027-01-02) decides carry's place",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "VTH",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Vol-target horizon: live books trade 4h bars and estimate covariance on 4h returns; does a daily-return covariance (the holding horizon: rebalanced daily) track the 25 % target better and change SR/DD",
+   "src": "insilico RLG 11-29 (rlg_b/c: live weights .25 ex-ante on 4h cov vs .30-.39 on daily cov in late Nov; 2020-26 ratio 1.03; 4h SR 1.50 vs 1d 1.68 on bn100 blend)",
+   "status": "todo",
+   "due": "2026-11-29T16:57",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: bn100 4h blend_nested@bn leg and hl 4h HL main: rolling 60-d realised daily vol vs 25 % under 4h-cov (live) and daily-cov (patched vol_target: covariance of daily-summed returns over the same 60 d) targeting: mean |log(vol/target)|, share of 60-d windows outside 20-35 %, by year",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: same runs: SR, maxDD, worst 30-d, gross, turnover by year (descriptive, gross and net); a difference within 1 se is no reason to change the engine",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if a/b favour daily cov: the general rule text (risk measured at the holding horizon), a known-answer test for the patched function, and the FLXB-style one-config batch for the research session; else write why 4h stays",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
+   "id": "FSCP",
+   "prio": 1.4,
+   "group": "T",
+   "title": "fspread_hold@pair retire-review trigger precheck: when would FSCR's rule (eligible top-5 |spread| < entry .10 for 3 straight months) have fired, and does it separate the book's good months from bad ones",
+   "src": "backlog FSCR (insilico FSC 11-29, research/is3/fsc_ab.json)",
+   "status": "todo",
+   "due": "2026-11-29T16:57",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: monthly series 2023-26 of eligible top-5 |14-d spread| (is3_fsc), the first month the 3-month rule fires, and the book's net return in the 6 months after vs before each fire",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: alternative trigger: trailing 90-d net income per open pair-day vs its cost per pair-day (income below costs for 3 months): fire dates and the same after/before table; placebo: random 3-month windows",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the chosen trigger text for FSCR (general rationale: a carry book whose entry signal no longer appears holds only hysteresis positions), its false-alarm count 2023-25 and the scoreboard number to print",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
