@@ -2185,3 +2185,5 @@ No chat records (from BNY a: carry WF OOS SR 1.97 -> -.40, the one book whose dr
 CRY a (is3_cry.py, cry_a.json): carry (lb7 default and WF lb1/ed3) SR .66/-1.85/1.82/-.19 by half since 2025, gross 1.0 -> .3; long funding +9..+19 %/half vs long price -7..-25 %. 2025H2's -15.5 % = worst-5
  -26.9 % (MYX/AIA/LIGHT squeezes, both sides). Tail on squeezed coins + funding given back in price; form b tests the dose by funding bucket.
 RLG c (is3_rlg_c.py, is3_rlg_c2.py, rlg_c.json): long-run 4h/1d realised vol 1.03 (bn100 blend 2020-26), HL .96; live 220-d panel mix 1.20; live main_bn 27 % / 17 d. State, not bias. CLOSED OPEN (backlog RLGW).
+CRY b (is3_cry_b.py, cry_b.json): D1-D10 bp/wk +671/+61/+145/+297/-498 (med -27)/+607 (2021-26). 2025 = tails both sides: D10 +607 excess (short squeezes), squeezed longs -938 px vs +606 fund; D1 ex-squeezed fine.
+ Squeezed bucket net sign flips by year: a cap rule would be fitted to 2025. Next: c (does carry's loss reach main_bn after carry_trend/xsmom netting).

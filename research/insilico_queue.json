@@ -10153,7 +10153,10 @@
     {
      "id": "b",
      "what": "b: state -> distribution: carry's next-7-d per-coin return (price and funding separately) by funding-rank bucket (deciles of trailing funding) per year; is the 2025-26 loss in the extreme buckets (squeezes) or everywhere",
-     "status": "planned"
+     "status": "done",
+     "result": "f7 deciles, top-30 PIT, next-7-d excess price + funding, weekly non-overlapping (~52 dates/yr), placebo spreads ~0 (one 2023 t 1.98). D1-D10 total bp/wk: 2021 +671, 22 +61, 23 +145, 24 +297, 25 -498 (median -27), 26 +607 (t 1.35, funding 717). 2025: D10 (carry short) +607 bp excess price (squeezes up) and squeezed longs (f7<-50 bp/d, n 72) price -938 vs funding +606; D1 ex-squeezed +264 px +187 fund. Squeezed bucket net by year -284/+496/+198/-332/+345 (count 14->123): no monotone dose. Loss = two-sided tails in 2025, not the ranking failing; 2026 carry spread works (funding-led)",
+     "date": "2026-11-29",
+     "evidence": "cry_b"
     },
     {
      "id": "c",
