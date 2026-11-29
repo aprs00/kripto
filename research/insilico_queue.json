@@ -10437,24 +10437,35 @@
    "group": "T",
    "title": "High-vol name exclusion as a filter for the Binance books: the .01 band's benefit came from never opening the most volatile (smallest vol-scaled) targets; does an explicit vol rule do the same out of sample",
    "src": "insilico LDD e 11-29 (kept-out coin-days vol60 186 % vs 120 %, own P&L -1 %/yr; band .01 - .005 +.6..+2.3 %/yr every year 2021-25, +19.6 in 2026)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T17:20",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: state -> distribution on explore 2021-01..2023-12: main_bn mix held positions' next-day P&L per unit gross by vol60 decile (cross-sectional, per day) and side; dose-response? placebo: same with vol60 shuffled across coins per day",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 2021-23, mix at live rules, held positions by daily vol60 decile: per unit gross bp/d 1..10 = -7.5/-10.4/22/4.5/29/43.5/26/8.1/36.6/57.0; top decile 57 vs placebo 25 [8, 45] (long 76, short 27). No loss in the top vol deciles: the opposite (decile 1 = BTC hedge, 19 % of gross, earns least). Rule's condition not met",
+     "date": "2026-11-29",
+     "evidence": "volx_a"
     },
     {
      "id": "b",
      "what": "b: if a shows a monotone loss in the top deciles: pre-register ONE rule on explore (drop names whose vol60 > the cross-sectional 90th percentile, before the vol target), then confirm 2024-01..2026-11 once: mix SR / ann / maxDD vs plain at band .01",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a's written condition (monotone loss in the top vol deciles, flat placebo) failed on explore: no rule pre-registered, confirm 2024-26 not opened",
+     "date": "2026-11-29"
     },
     {
      "id": "c",
      "what": "c: diagnose: overlap with the band (how many dropped names the band already keeps out), and with R1's per-name cap; if b fails, which unstated condition (listing age, funding state) would make it work",
      "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "d: the unstated condition = signal strength, not vol: tiny |w| = middle ranks of xs_demean_rank (weak signal) x vol scaling. Explore 2021-23: P&L per unit gross by |w| bucket among held positions (< .005, .005-.01, .01-.02, > .02) and by side; and the band .01-.005 difference's explore part decomposed by those buckets",
+     "status": "planned",
+     "added": "2026-11-29"
     }
    ],
    "added": "2026-11-29"

@@ -2227,3 +2227,10 @@ EXP a/b/c (exp_a/b/c.json): research fee on BN data was HL's 4.5 bp -> research.
 FTM a/b/c (is3_ftm_b/c.py, ftm_b/c.json): live funding rule = research's; ledger complete (2,229/2,229, sign 100 %); replica 41.7 vs live 44.6 bp / 16 d (corr .91). CLOSED OPEN.
 RQX a/b/c (is3_rqx.py, rqx_ab/c.json): live rules (band .01, fee 5 bp, x1.156): $1,000 2021-26 SR 1.77, 2025-26 .74 [-.29, 1.92]; $200 2025-26 .20 (deployed .81). x1 -> x1.156 moves 2025-26 .99 -> .74:
  more tiny high-vol names cross the band. main_scale unchanged (1.15). CLOSED OPEN. Next VOLX.
+
+## VOLX high-vol exclusion for the Binance books (think-through 17:2x UTC 11-29, before any run)
+No chat records (from LDD e / RQX: the .01 band helps by never opening the smallest = most volatile vol-scaled targets; RQX: a 16 % scale change moves 2025-26 SR .99 -> .74). Mechanism candidates: the
+ highest-vol names are where the signals (flow, momentum, carry) meet jump risk (listings, squeezes, delist pumps); their expected P&L per unit gross may be <= 0 after costs while vol-targeting gives them
+ small but non-zero weight. Unstated: the band is an accidental, size-dependent filter (changes with equity and scale); an explicit rule would be size-independent. But dropping names changes the hedge
+ and concentration (R1: removing alt shorts collapsed the books). Change my mind: explore 2021-23 per-unit-gross P&L falls monotonically in the top vol deciles on both sides and the placebo is flat ->
+ pre-register ONE rule (drop names above the daily cross-sectional 90th pct of vol60, before vol targeting) and confirm 2024-26 once; flat or non-monotone -> the band effect is name luck, DEAD-ish (OPEN).
