@@ -10993,6 +10993,34 @@
    "verdict": "OPEN",
    "reason": "H4 refit rule on today's data keeps both configs (bnall carry_trend/carry/xsmom, carry 2nd; hl listing_short/lowvol/tsmom); HL's 3rd/4th gap (tsmom .39 vs xsmom_k .29) is narrowing and may flip at its next refit; no action before the pre-registered dates",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "FWDF",
+   "prio": 2.0,
+   "group": "T",
+   "title": "Forward-ledger discontinuity from the 11-29 fee fix: Binance entries in research/forward.json were scored at 4.5 bp; the next retro scores them at 5 bp. Size the step so it is not read as decay",
+   "src": "insilico EXP 11-29 + base_dataset fix; scripts.forward_score (retro weekly)",
+   "status": "todo",
+   "due": "2026-11-29T17:49",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: forward_score on the Binance datasets now (new fee) vs the stored research/forward.json rows: per entry the change in forward SR / mean",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: write the per-entry step into forward.json's notes or the journal so the 12-06 retro subtracts it",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if any entry's step > .05 SR, flag it in backlog for the retro",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
