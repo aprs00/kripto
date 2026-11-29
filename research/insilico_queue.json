@@ -9786,6 +9786,46 @@
    "verdict": "FEATURE",
    "reason": "build checklist ready for the research session; the live universe gap (96 % of events outside the top-60) quantified",
    "closed": "2026-11-29"
+  },
+  {
+   "id": "LDF",
+   "prio": 1.8,
+   "group": "T",
+   "title": "ladder@bn forward clause with its power: live fills vs the backtest per-fill distribution (it trades in main_bn; its DSR verdict hangs on the trial convention)",
+   "src": "E2b (live book), DSP2, standing lesson 'a forward clause needs its power first'",
+   "status": "closed",
+   "due": "2026-11-29T11:28",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "live record: every ladder round trip since 11-23 (shadow:ladder@bn), gross and net bp per fill, fills/week vs the backtest rate; fees checked",
+     "status": "done",
+     "result": "shadow:ladder@bn 11-23..11-29: 5 round trips (AKE x2, ENA/ETH/SOL one batch), 5.8/week vs backtest 3.4; net +1295/+901/+62/+11/+39 bp, mean +462, median +62; fees exactly 2 bp maker in / 5 bp taker out. First script version had a pandas bug (row.size = row length) giving absurd fees: caught by the fee check",
+     "date": "2026-11-29",
+     "evidence": "ldf_abc"
+    },
+    {
+     "id": "b",
+     "what": "backtest per-fill distribution 2024-26 (data/is3/ladtop_c + ladtop_v, h60, causal top-20, k30) with day-clustered bootstrap: P(live mean <= 0 | backtest true) and P(live mean > 0 | true mean 0 or haircut to one-bar-late) at n 20/40/60 fills; MDE",
+     "status": "done",
+     "result": "backtest 2024-26 per fill (n 498, 188 fill-days, 2.65 fills/day): mean +234 bp, median +170, sd 1177. Day-bootstrap: P(live mean > 0 | zero edge) .41-.44 at n 20-100 (skew), threshold at null p90 fails a true one-bar-late edge .72-.79: NO powered pass test within 100 fills (~30 weeks). Disaster bar (5 % false-fail if one-bar-late true): n 40 -142 bp (catches a zero edge 19 %), n 60 -102 (23 %)",
+     "date": "2026-11-29",
+     "evidence": "ldf_abc"
+    },
+    {
+     "id": "c",
+     "what": "write the clause (n, threshold, false-fail and false-pass rates) in the backlog E2/ladder line; a disaster check if power is low",
+     "status": "done",
+     "result": "clause in backlog LDF-CLAUSE: at 40 live trips mean net <= -142 bp -> demote (5 % false-fail); else no verdict from fills; the real gate stays WF + DSRC convention",
+     "date": "2026-11-29",
+     "evidence": "ldf_abc"
+    }
+   ],
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "live fills cannot test the ladder within months (per-fill sd ~1,180 bp); a written disaster check at 40 trips is all they can do; live 5 trips +462 bp mean",
+   "closed": "2026-11-29"
   }
  ]
 }

@@ -565,6 +565,7 @@ low-volume exit is also a squeeze filter (thin dying coins, volume returning on 
 - WF E2a (18 configs): OOS SR 1.94, +14.7 %/yr, booked mdd −6 %, DSR .98, every year +; trade the FROZEN k30 h60 (2.14; 2× cost 2.04; $200 2.16). Any-coin version refuted.
 - The edge is the resting fill (market entry +84..150 bp, 2026 p .18); stops/calm filters hurt (the cascade pays). Minute-mark worst −17 % at 5 %/order (2025-10-10): live size 2.9 %.
 - Live: kripto/ladder.py since 11-23; incubation 11-27 as an overlay sleeve of main_bn (held back 4 days by my unwritten clause). DSR depends on trial counting (DSP2: .895–.975).
+- LDF (is3_ldf.py): per-fill sd ~1,180 bp → live fills cannot pass/fail it within 100 trips; disaster check at 40 trips (mean ≤ −142 bp → demote). Live 11-29: 5 trips +462 bp mean.
 - Full detail: research/is3/t1_ladder_summary.md.
 
 ### HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (too few: 7 fills)

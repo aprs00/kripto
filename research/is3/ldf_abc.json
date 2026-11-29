@@ -1,0 +1,106 @@
+{
+ "backtest": {
+  "n": 498,
+  "fills_per_week": 3.38,
+  "mean_bp": 234.0,
+  "median_bp": 170.2,
+  "sd_bp": 1177.2,
+  "fill_days": 188,
+  "fills_per_fill_day": 2.65
+ },
+ "live": {
+  "trips": [
+   {
+    "coin": "AKE",
+    "in": "2026-11-24T13:51:31Z",
+    "out": "2026-11-24T14:51:03Z",
+    "gross_bp": 1303.0,
+    "net_bp": 1295.4,
+    "fee_in_bp": 2.0,
+    "fee_out_bp": 5.0
+   },
+   {
+    "coin": "AKE",
+    "in": "2026-11-28T05:46:33Z",
+    "out": "2026-11-28T06:46:03Z",
+    "gross_bp": 908.7,
+    "net_bp": 901.3,
+    "fee_in_bp": 2.0,
+    "fee_out_bp": 5.0
+   },
+   {
+    "coin": "ENA",
+    "in": "2026-11-29T08:23:33Z",
+    "out": "2026-11-29T09:23:03Z",
+    "gross_bp": 69.1,
+    "net_bp": 62.0,
+    "fee_in_bp": 2.0,
+    "fee_out_bp": 5.0
+   },
+   {
+    "coin": "ETH",
+    "in": "2026-11-29T08:23:33Z",
+    "out": "2026-11-29T09:23:04Z",
+    "gross_bp": 17.6,
+    "net_bp": 10.6,
+    "fee_in_bp": 2.0,
+    "fee_out_bp": 5.0
+   },
+   {
+    "coin": "SOL",
+    "in": "2026-11-29T08:23:33Z",
+    "out": "2026-11-29T09:23:06Z",
+    "gross_bp": 45.9,
+    "net_bp": 38.9,
+    "fee_in_bp": 2.0,
+    "fee_out_bp": 5.0
+   }
+  ],
+  "n": 5,
+  "fills_per_week": 5.83,
+  "mean_net_bp": 461.6,
+  "median_net_bp": 62.0
+ },
+ "power": {
+  "20": {
+   "P_fail_if_backtest_true(mean<=0)": 0.151,
+   "P_fail_if_one_bar_late_true": 0.322,
+   "P_pass_if_zero_edge(mean>0)": 0.438,
+   "null_p90_bp": 185.1,
+   "null_p95_bp": 312.4,
+   "P_fail_if_one_bar_late_true_at_null_p90": 0.739,
+   "disaster_bar_bp(5 % false-fail under one-bar-late)": -286.0,
+   "P_below_disaster_bar_if_zero_edge": 0.115
+  },
+  "40": {
+   "P_fail_if_backtest_true(mean<=0)": 0.072,
+   "P_fail_if_one_bar_late_true": 0.254,
+   "P_pass_if_zero_edge(mean>0)": 0.416,
+   "null_p90_bp": 165.1,
+   "null_p95_bp": 388.2,
+   "P_fail_if_one_bar_late_true_at_null_p90": 0.737,
+   "disaster_bar_bp(5 % false-fail under one-bar-late)": -141.8,
+   "P_below_disaster_bar_if_zero_edge": 0.191
+  },
+  "60": {
+   "P_fail_if_backtest_true(mean<=0)": 0.031,
+   "P_fail_if_one_bar_late_true": 0.22,
+   "P_pass_if_zero_edge(mean>0)": 0.414,
+   "null_p90_bp": 184.4,
+   "null_p95_bp": 278.0,
+   "P_fail_if_one_bar_late_true_at_null_p90": 0.791,
+   "disaster_bar_bp(5 % false-fail under one-bar-late)": -102.1,
+   "P_below_disaster_bar_if_zero_edge": 0.228
+  },
+  "100": {
+   "P_fail_if_backtest_true(mean<=0)": 0.008,
+   "P_fail_if_one_bar_late_true": 0.137,
+   "P_pass_if_zero_edge(mean>0)": 0.436,
+   "null_p90_bp": 144.2,
+   "null_p95_bp": 196.1,
+   "P_fail_if_one_bar_late_true_at_null_p90": 0.716,
+   "disaster_bar_bp(5 % false-fail under one-bar-late)": -45.7,
+   "P_below_disaster_bar_if_zero_edge": 0.356
+  }
+ }
+}

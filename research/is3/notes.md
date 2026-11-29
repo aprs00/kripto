@@ -2114,3 +2114,9 @@ LBY a/b/c (is3_lby.py, lby_abc.json): HL books short 5/9 young-coin post-launch 
 XLC a/b/c (is3_xlc.py, xlc_ab.json): losers drift broad (top-3 windows 12 % bnall / 23 % HL, median windows negative), beta ~1, beta-adj keeps 89 / 82 %; HL = down markets. XLS stands. CLOSED OPEN.
 Z0 a/b/c (z0_triage.json): 167 OPEN closes: forward 32, WF 19(+6 relabelled), underpowered 18, costs 17; Z1-INPUT ranked in backlog (NPC3, DSQ book, XSH LOW; BN listing shorts removed: LSX NO-GO, I had ranked it from a truncated reason). Caught + fixed my XSD 'vol-target' claim (VTS). CLOSED FEATURE.
 DQB a/b/c (dqb_a.json, dqb_b.json): events.py ignores funding + bar-count holds -> reuse is3_dsq2.trade for replay; 4.3 % of past events in the live top-60 (median rank 320): refresh must add scheduled coins. Checklist in backlog DSQ. CLOSED FEATURE.
+
+## LDF ladder forward clause (11-3x UTC 11-29): no chat records. The ladder trades in main_bn; its gate rests on a backtest whose DSR depends on how trials are counted (DSP2),
+ so the live fills are the independent evidence. Fills come in batches (cascade minutes), so a per-fill t overstates n: bootstrap whole days. Live quotes one bar late and needs 30 bp
+ through on later minutes, so the live mean should sit below the backtest's (E2b: ~116 bp gross). Change my mind: if even 60 fills cannot fail a true-zero edge with >= 80 % chance,
+ the clause is a disaster check only and the real decision stays with the DSR convention.
+LDF a/b/c (is3_ldf.py, ldf_abc.json): live 5 trips mean +462 / median +62 bp, fees right; backtest sd 1177 bp/fill -> no powered pass test in 100 fills; disaster bar n 40 -142 bp (backlog LDF-CLAUSE). CLOSED OPEN. Caught a pandas row.size bug via the fee check.
