@@ -10357,7 +10357,7 @@
    "group": "T",
    "title": "Funding accounting live vs research: does live pay/receive the same funding as the backtest for the same holdings (print timing, 1h/4h intervals on squeezed coins, positions opened between prints)",
    "src": "insilico SQZ/CTF 11-29 (squeezed longs earn +6..+19 %/half funding in research; live main_bn funding +4.7 $ in 17 d); paper funding accrual vs research loaders (print at tau pays the period ending tau)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:14",
    "sessions": 1,
    "forms": [
@@ -10380,10 +10380,16 @@
     {
      "id": "c",
      "what": "c: replica funding (bt.run res.funding on bnall for the live days, LDD c composition) vs live funding per day; if the gap > 20 % of live funding, find which coins/prints",
-     "status": "planned"
+     "status": "done",
+     "result": "replica (bnall 1d, LDD c composition, fee 5 bp) vs live main_bn funding 11-12..11-27 (prints assigned by the research convention): 41.7 vs 44.6 bp of equity (live +7 %), daily corr .91; largest coin gaps = holdings differences (live held more INIT +3.9, MMT +2.6, AKE +1.6 bp; replica more CT -2.6, BTW -1.3). Gap < 20 % -> no fault to find",
+     "date": "2026-11-29",
+     "evidence": "ftm_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "funding accounting live = research: live charges each print on the position held at it (hourly, before trades), the ledger is complete (2,229/2,229 prints, signs 100 %), and replica vs live funding over 16 days 41.7 vs 44.6 bp (corr .91), gaps = which coins were held. Only theoretical slack: ladder-sleeve fills between hourly steps; no money in it at today's sleeve size",
+   "closed": "2026-11-29"
   }
  ]
 }
