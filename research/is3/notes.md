@@ -2017,3 +2017,12 @@ DSP a/b (is3_dsp.py, dsp_ab.json; counts reproduce DSQ exactly): CONFIRM uncrowd
  5 matched live coins/event (same $vol, same trailing 30-d ret) median +0.55 % raw, event minus matched median +17.6 pp. EXPLORE weaker: rel +5.7 vs placebo rel +0.9, matched live
  +7.6 % raw (2024 small caps bled too), event minus matched +7.4 pp: my written bar (5 pp / half) missed by a hair in explore, passed widely in confirm. The failed placebo clause = alt downtrend.
  Process slip: the run peaked at 2.34 GB RSS (698 wide float32 frames + per-coin copies) inside the 01:15-03:30 window (limit 1.5 GB); next time probe, or drop the wide frames to the top-150 coins.
+
+## DSK DSQ book hedge design (think-through 02:5x UTC 11-29, before any run)
+No chat records (from DSP). DSP: ~1/4 of the confirm drift (+20.1 raw vs +15.5 market-relative) is alt beta; in 2024 the market went up and the raw short was weak. A hedge (long alts or
+ BTC against the short) removes beta and its variance but costs fees/funding (alt longs pay positive funding most of the time) and gives back the beta part of the return in down years.
+ Unstated: the event book runs ~1 event/week at 10 %/event, so beta of the BOOK is small (<= 4 open x 10 % x beta ~1-1.5) next to the coin-specific variance (sd 30 %/event): a hedge
+ probably changes little in SR and costs a second leg that a $200 account cannot place (BTC min $50 vs a $20 short). Hedges: equal-weight top-100 alts (ideal, not placeable), top-10
+ alts (placeable at $1,000), BTC x trailing-30-d beta. Change my mind: a hedge raises book SR by >= .2 in BOTH samples' years and cuts max DD -> the engine carries it; else no hedge leg.
+DSK a/b/c (is3_dsk.py, dsk_ab.json): hedges (alt-100, top-10, BTC x beta) lower the book SR 1.75 -> 1.50-1.65 in both samples, DD not cut (-14.8 -> -16..-17 %), worst event -120 % in all:
+ the risk is coin-specific squeezes. $200 twin can't place a hedge (BTC $19 < half the $50 min). CLOSED OPEN: the DSQ engine stays single-leg. RSS 2.19 GB again at load (698 parquets): lean loader needed.

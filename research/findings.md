@@ -1195,6 +1195,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - DSF (is3_dsf.py): as a filter on the main books nothing (they hold almost none of the announced coins; the SR gain is LUNA 2022 alone).
 - DSH (is3_dsh.py): frozen rule on unseen HL prices, uncrowded n 7 median +14.5 %, t 1.79; HL moves 1:1 with BN over the hold (coin-level drift).
 - DSP (is3_dsp.py): the placebo-clause miss was alt beta: confirm market-relative median +15.5 % vs placebo +0.66 %, 5 matched live coins +0.55 % (explore 2024 weaker: matched +7.6 %). Ledger look adds a veto: raw pass with market-relative median ≤ 0 = NOT CONFIRMED.
+- DSK (is3_dsk.py): hedging the short (alt-100, top-10, BTC×β) lowers book SR 1.75 → 1.50–1.65 in both samples and does not cut DD; the $200 twin cannot place one. Event book stays single-leg.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.

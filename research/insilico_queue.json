@@ -9137,26 +9137,38 @@
    "group": "T",
    "title": "DSQ event book hedge design: unhedged vs alt-index hedge vs BTC-only hedge, per event and as a book, and whether a hedge is even placeable at \\$200",
    "src": "DSP (market-relative +15.5 vs raw +20.1 %: ~1/4 of the drift is alt beta), DSB (book SR 1.83), backlog DSQ engine design",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T02:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "per event (DSQ uncrowded, explore and confirm separately): raw vs short-minus-equal-weight-alt-index vs short-minus-beta*BTC (beta from the coin's trailing 30-d hourly returns, capped [0,2]): mean, median, sd, worst, share < -30 %, day-clustered t",
-     "status": "planned"
+     "status": "done",
+     "result": "92 uncrowded events (38 explore / 54 confirm): confirm raw mean/median +17.4/+20.1 %, t 3.05; alt-100 hedge +15.7/+16.2 (t 3.04), top-10 +14.9/+13.7, BTC x beta(.94) +16.9/+17.3; sd 30 -> 29-30 %, tail share unchanged (.037), worst -120 % in all. Explore hedges cut median 14.2 -> 5.5-8.8 (2024 up-market). Verdict: hedges remove return, not risk: the risk is coin-specific (squeezes).",
+     "date": "2026-11-29",
+     "evidence": "dsk_ab"
     },
     {
      "id": "b",
      "what": "as a book (DSB sizing: 10 %/event, max 4 open, hourly marks on one clock): daily SR, max DD, worst 7 d, per-year return, unhedged vs both hedges",
-     "status": "planned"
+     "status": "done",
+     "result": "book 10 %/event, max 4 open, 86 taken, hourly clock: raw SR 1.75, +32 %/yr, DD -14.8 %, worst 7 d -12.5; alt-100 1.57 / DD -15.9; top-10 1.50 / -17.0; BTC 1.65 / -16.0. Raw best in both samples (explore 1.33 vs 1.08-1.16, confirm 2.59 vs 2.27-2.58). Bar (hedge SR +.2 both samples and lower DD) not met in any variant. Hand check 1000XUSDT idx -6.3 % = DSP.",
+     "date": "2026-11-29",
+     "evidence": "dsk_ab"
     },
     {
      "id": "c",
      "what": "operability: hedge leg size per event at \\$1,000 and \\$200 vs Binance minimums (BTC \\$50, alt basket \\$5 per name), extra fees/funding of the hedge; verdict whether the engine design (backlog DSQ) should carry a hedge leg",
-     "status": "planned"
+     "status": "done",
+     "result": "operability: $1,000 book: $100 short, BTC hedge .94 x $100 >= $50 min placeable, top-10 basket $10/name placeable; $200 twin: $20 short, BTC hedge $19 < $25 (half the $50 min) -> rounds to 0, basket $2/name < $2.5 -> 0: not placeable. With a/b (hedges lower SR, DD not cut) -> the engine design carries NO hedge leg; single short leg on both sizes.",
+     "date": "2026-11-29",
+     "evidence": "dsk_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "no hedge: book SR raw 1.75 vs 1.50-1.65 hedged, DD not lower, the losses are coin-specific squeezes no market hedge touches; the $200 twin could not place one anyway. The event book (backlog DSQ) stays single-leg.",
+   "closed": "2026-11-29"
   },
   {
    "id": "DSN",
