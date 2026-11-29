@@ -117,6 +117,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         f["twins"] = twin_check.check(db) if db.exists() else []
     except Exception:
         pass
+    # DSR c (insilico 11-29): a delisting the forward ledger never saw while TRADING means the deliveryDate path is blind; say so at once, not at the retro
+    try:
+        led = root / "research" / "delist_ledger.json"
+        f["delist_missed"] = sorted(m["symbol"] for m in json.loads(led.read_text()).get("missed", {}).values()) if led.exists() else []
+    except Exception:
+        pass
     # Always-on services restart themselves in 30 s, faster than any heartbeat check notices: count real crashes instead
     # (kripto-flow was OOM-killed at every 00:00 compaction 11-14..11-16 and the watchdog never said so).
     f["crashes"] = {}
@@ -213,6 +219,9 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     tw = f.get("twins") or []
     if tw:
         warn.append(f"twin/hedge integrity: {len(tw)} problem(s), e.g. {tw[0]} (scripts.twin_check)")
+    dm = f.get("delist_missed") or []
+    if dm:
+        warn.append(f"delist ledger MISSED {len(dm)} delisting(s) ({', '.join(dm[:3])}): deliveryDate not visible ahead; apply the DSR rule in backlog DSQ")
     d = f.get("disk_free_gb")
     if d is not None and d < 5:
         alert.append(f"disk {d:.1f}G free")

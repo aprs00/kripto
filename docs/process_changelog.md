@@ -304,3 +304,4 @@ queue/registry. One of the two all-clause passers (ladder@bn) passes only under 
 Backlog: superseded priority lines moved to backlog_done.md.
 - 2026-11-29 insilico: listing first-sight logger (scripts/delist_ledger.record_listings, called by the BN step) so a listing ledger's lead time is measured forward instead of assumed; a stale PENDING_TRADING symbol (onboardDate past) goes to the baseline.
 - 2026-11-29 insilico: `scripts.insilico_queue add <id> <prio> <title> <src> <form a> <form b> <form c>...` refills the queue in one command (due now, >= 3 forms enforced, test); the session had hand-edited the JSON four times.
+- 2026-11-29 insilico: health.py WARNs when research/delist_ledger.json has MISSED entries (deliveryDate path blind), so the DSR decision rule acts the hour it happens, not at the next retro.

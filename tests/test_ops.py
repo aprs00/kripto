@@ -161,3 +161,11 @@ def test_idle_insilico_queue_warns():
     assert level == "WARN" and "InSilico queue has nothing due" in why[0] and "refill" in why[0]
     f = _ok(); f["insilico_idle"] = {"last_session": iso(hours=3), "next_due": "2026-12-05"}
     assert health.assess(f, NOW)[0] == "OK"                    # a session finished recently: no noise yet
+
+
+def test_health_warns_on_missed_delisting():
+    """DSR c (insilico 11-29): a delisting the ledger never saw while TRADING warns at once."""
+    f = {**_ok(), "delist_missed": ["FOOUSDT"]}
+    lvl, why = health.assess(f, NOW)
+    assert lvl == "WARN" and any("delist ledger MISSED 1" in w for w in why)
+    assert health.assess({**_ok(), "delist_missed": []}, NOW) == ("OK", [])
