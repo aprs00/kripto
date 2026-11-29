@@ -2045,3 +2045,9 @@ No chat records (from DSN). Binance's notices name "liquidity and open interest"
  abandonment) that no market feature sees; those set a ceiling on any selector's recall. Who is trapped: nobody until the notice; so even a good selector needs the DSN oracle drift
  (+4-6 %/month rel) to be concentrated in its picks. Change my mind: any OI feature with lift >= 4x at the bottom decile -> its short (form c); else the selection is not predictable from
  market data and DSN stays DEAD for all market-data selectors.
+
+## DSL delisting-announcement spillover (think-through 03:0x UTC 11-29, before any run)
+No chat records (from DSQ/DSN). A batch notice tells holders of every OTHER small coin that Binance is pruning: "am I next?" -> pre-emptive selling of look-alikes (fear) for a day or
+ two; or relief/rotation (the batch removes supply of attention; small caps outperformed in DSN). Unstated: who sells is spot-and-perp holders of coins with similar profile (small $vol,
+ old, falling), so the peer group matters; the move, if any, is fast (hours), so the honest entry is A+1h from the live notice (ledger timing). Change my mind: bottom-tercile peers'
+ market-relative 24-h or 72-h return beyond the random-hour placebo by > 2x round trip (~30 bp) with the same sign in >= 2 explore years -> prereg; else no spillover.

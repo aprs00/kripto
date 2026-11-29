@@ -9264,12 +9264,15 @@
    "src": "DSQ detector (announcement hour A), DSN (small coins generally outperform), backlog DSQ ledger (live announcement timing exists)",
    "status": "wip",
    "due": "2026-11-29T02:00",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
      "what": "event study on explore (A <= 2025-06-30, announcement hours = DSQ detector hits clustered within 6 h into one batch): bottom-tercile-\\$vol non-delisted coins' market-relative return (vs top-100 equal weight) over A+1..A+24h and A+1..A+72h vs 200 random placebo hours; day-clustered t; dose by batch size",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 46 batches (median size 1): bottom-tercile peers market-relative 24 h +25.5 bp (placebo +12.6), 72 h +60.6 bp, t 2.26 (placebo +16.9): diff +44 bp, t ~1.6; years 2022 +66 / 2024 +119 / 2025 -6 vs placebo +20 / +46 / -46; batches of 2+ (n 7) +133 bp. Sign = relief (peers UP), not fear; below the bar (2x round trip ~60 bp) and not significant.",
+     "date": "2026-11-29",
+     "evidence": "dsl_a"
     },
     {
      "id": "b",
