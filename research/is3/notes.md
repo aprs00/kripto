@@ -2038,3 +2038,10 @@ No chat records (from DSQ/DSP). Binance reviews listed perps periodically and re
 DSN a/b/c/d (is3_dsn.py, dsn_ab.json): delisting 14-104 d ahead from low $vol: AUC .62, bottom-decile precision 3.8 % (2.3x the 1.7 % base); its short loses rel -3.9 %/month
  (illiquid coins outperform, decile curve monotone the wrong way); volume decay adds nothing (AUC .48). Oracle: true delistings lag the market ~+4-6 %/month before the announcement,
  too little at 4 % precision. CLOSED DEAD (price/volume selectors); OI/positioning selectors untested.
+
+## DSN2 delisting selectors from OI / positioning (think-through 03:0x UTC 11-29, before any run)
+No chat records (from DSN). Binance's notices name "liquidity and open interest" among review criteria; $vol alone gave AUC .62. OI in $ is a closer proxy for what Binance (and its MMs)
+ earn on a contract; OI/$vol separates a coin that is traded but not held (wash-like volume) from one held. Unstated: Binance also delists for project events (migrations, hacks, team
+ abandonment) that no market feature sees; those set a ceiling on any selector's recall. Who is trapped: nobody until the notice; so even a good selector needs the DSN oracle drift
+ (+4-6 %/month rel) to be concentrated in its picks. Change my mind: any OI feature with lift >= 4x at the bottom decile -> its short (form c); else the selection is not predictable from
+ market data and DSN stays DEAD for all market-data selectors.

@@ -9224,24 +9224,32 @@
    "group": "T",
    "title": "Who gets delisted next, second angle: open interest and positioning (T5b metrics) as selectors, since price/volume gave only 2.3x the base rate (DSN)",
    "src": "DSN (DEAD with price/volume selectors; OI untested), Binance delisting notices cite liquidity and open interest",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-29T02:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "coverage first: share of delisted perps with metrics_full rows 14-104 d before S, by year; explore = months <= 2025-06 restricted to covered coin-months",
-     "status": "planned"
+     "status": "done",
+     "result": "metrics_full covers 24.8 % of explore coin-months and only 17 % of delisting labels (28 of 162; 2021 0 %, 2023 83 %, 2025 7 %): the T5b download follows the point-in-time top coins, the delisted ones are small. Base rate on the covered subset 1.16 %.",
+     "date": "2026-11-29",
+     "evidence": "dsn2_ab"
     },
     {
      "id": "b",
      "what": "features at m: 30-d mean OI in \\$ (oiv) percentile, OI trend (30-d vs 90-d earlier), OI/\\$vol, top-trader and all-account long/short ratios: AUC each, bottom-decile OI precision and lift vs the 1.7 % base, OI + \\$vol combined",
-     "status": "planned"
+     "status": "done",
+     "result": "covered subset (2,414 coin-months, 28 labels): AUC low OI .57, OI trend .52, OI/$vol .54, top-trader account L/S .62 (bottom decile lift 3.1x, ~9 hits), all-account L/S .63 (2.3x), taker .45; $vol on the same subset 2.7x; $vol+OI bottom-20 % lift 2.1x. No feature reaches the 4x bar; 28 labels -> wide CI.",
+     "date": "2026-11-29",
+     "evidence": "dsn2_ab"
     },
     {
      "id": "c",
      "what": "only if a selector reaches lift >= 4x: its 30-d market-relative short (as DSN b) on explore; else diagnose against the DSN oracle bound (+4-6 %/month rel): the precision any selector would need",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no selector reached 4x. Diagnosis vs the DSN oracle bound: to beat the false picks (-1.9 %/month rel) with the +4-6 %/month true-pick drift, precision must be ~30 %+; the best here is 3.6 % on a 1.2 % base. Backfilling metrics for small delisted coins could add labels but cannot plausibly close a 10x precision gap: not worth the download.",
+     "date": "2026-11-29"
     }
    ]
   },
