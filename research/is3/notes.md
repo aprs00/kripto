@@ -2225,3 +2225,5 @@ SQZ a/b (is3_sqz.py, sqz_ab.json): squeezed longs = funding harvest net + in 5/8
 SQZ c (is3_sqz_c.py, sqz_c.json): live main_bn holds INIT/MMT/EVAA (9.1 % of eq) in extreme-funding buckets; hist q01 7-d squeezed long -89 % -> tail -6.9 % of eq. CLOSED OPEN.
 EXP a/b/c (exp_a/b/c.json): research fee on BN data was HL's 4.5 bp -> research.venue_fee (BN 5 bp; -.4 %/yr main_bn). Slippage model conservative vs 2,212 live fills except HL > $200 (n 18). CLOSED OPEN.
 FTM a/b/c (is3_ftm_b/c.py, ftm_b/c.json): live funding rule = research's; ledger complete (2,229/2,229, sign 100 %); replica 41.7 vs live 44.6 bp / 16 d (corr .91). CLOSED OPEN.
+RQX a/b/c (is3_rqx.py, rqx_ab/c.json): live rules (band .01, fee 5 bp, x1.156): $1,000 2021-26 SR 1.77, 2025-26 .74 [-.29, 1.92]; $200 2025-26 .20 (deployed .81). x1 -> x1.156 moves 2025-26 .99 -> .74:
+ more tiny high-vol names cross the band. main_scale unchanged (1.15). CLOSED OPEN. Next VOLX.

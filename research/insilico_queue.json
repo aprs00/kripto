@@ -10397,7 +10397,7 @@
    "group": "T",
    "title": "Re-quote main_bn's expectation under the corrected live rules (LDD band .01 live, EXP fee 5 bp): $1,000 and $200 SR/ann/vol/DD full and 2025-26, and main_scale at the new fee",
    "src": "insilico LDD + EXP 11-29 (live band and research fee changed the same day); STATUS quotes main_bn 2025-26 SR .97 (BNY d, fee 4.5 bp)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T17:20",
    "sessions": 1,
    "forms": [
@@ -10420,10 +10420,16 @@
     {
      "id": "c",
      "what": "c: main_scale recomputed with fee 5 bp (scripts.main_scale print) vs the written 1.156; write it only if it moves > .02 (else the 12-01 run picks it up)",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts.main_scale with the venue fee: main_bn 1.15 vs written 1.156 (< .02: not rewritten, the 12-01 AL2b run picks it up); main .83 vs written .871 is HL data drift (fee unchanged), also due 12-01 by rule (monthly, not mid-month)",
+     "date": "2026-11-29",
+     "evidence": "rqx_c"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "under the live rules of 11-29 (band .01, fee 5 bp, x1.156) main_bn's replica: 2021-26 SR 1.77, 2025-26 .74 [-.29, 1.92] (~18 %/yr at 24 % vol), $200 2025-26 .20 (deployed .81). The 2025-26 SR moves .99 -> .74 with the 1.156 scale because more tiny high-vol targets cross the band: the expectation is fragile to those names (VOLX tests a rule). main_scale unchanged by the fee",
+   "closed": "2026-11-29"
   },
   {
    "id": "VOLX",

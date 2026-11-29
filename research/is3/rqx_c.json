@@ -1,0 +1,7 @@
+{
+ "main_bn_scale_fee5bp": 1.15,
+ "written": 1.156,
+ "main_scale_now": 0.83,
+ "main_written": 0.871,
+ "note": "main change is data drift (HL fee unchanged); AL2b monthly run 12-01 writes it"
+}
