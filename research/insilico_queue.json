@@ -10034,8 +10034,11 @@
     {
      "id": "e",
      "what": "e: dose-response of the $200 twin (R2 rule) to the book's gross multiplier 1.0/1.3/1.7/2.0 (live runs ~1.7x the bnall replica in 11-2026): deployed share, names, SR 2023-24 / 2025-26; is there a cliff, and where is live on it",
-     "status": "planned",
-     "added": "2026-11-29"
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "gross multiplier m 1.0/1.3/1.7/2.0 on the frozen mix (R2 rule): 2025-26 $200 deployed .25/.43/.60/.69, names 1.3/3.4/6.5/9.0, SR .05/1.32/.67/.70 ($1,000 .73/.75/.61/.55: the asset cap bites at high m); 2023-24 deployed .60-.90, SR 1.54-2.20. A cliff: deployment is a steep function of book gross, and the $200 SR jumps by > 1 between adjacent doses = noise of which 1-9 names clear the half-minimum. Live 11-2026 gross .53 vs replica .44 -> live ~ m 1.2. Verdict: any $200 Sharpe of main_bn carries little information beyond its deployed share; quote deployed share + names, never the SR alone",
+     "date": "2026-11-29",
+     "evidence": "smb_e"
     }
    ],
    "added": "2026-11-29"
