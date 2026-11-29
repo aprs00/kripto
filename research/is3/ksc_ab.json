@@ -1,0 +1,31 @@
+{
+ "kill_drawdown": 0.25,
+ "main_bn": {
+  "peak": 1000.68,
+  "equity": 928.33,
+  "drawdown%": -7.23,
+  "distance_to_kill%": -19.2,
+  "P_kill_90d_2025_26": 0.015,
+  "P_kill_90d_2025_26_zero_edge": 0.042,
+  "P_kill_365d_2025_26": 0.186,
+  "P_kill_365d_2025_26_zero_edge": 0.434,
+  "P_kill_90d_full": 0.009,
+  "P_kill_90d_full_zero_edge": 0.065,
+  "P_kill_365d_full": 0.068,
+  "P_kill_365d_full_zero_edge": 0.478
+ },
+ "main": {
+  "peak": 1028.08,
+  "equity": 996.55,
+  "drawdown%": -3.07,
+  "distance_to_kill%": -22.6,
+  "P_kill_90d_2025_26": 0.001,
+  "P_kill_90d_2025_26_zero_edge": 0.023,
+  "P_kill_365d_2025_26": 0.009,
+  "P_kill_365d_2025_26_zero_edge": 0.457,
+  "P_kill_90d_full": 0.001,
+  "P_kill_90d_full_zero_edge": 0.017,
+  "P_kill_365d_full": 0.034,
+  "P_kill_365d_full_zero_edge": 0.398
+ }
+}

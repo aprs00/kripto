@@ -2242,3 +2242,4 @@ SCL a/b/c (is3_scl.py, scl_ab.json): main_bn 2025-26 SR .55-.97 across scales at
 LDX a/b/c (ldx_a.json, ldx_lvb.txt): band change consistent: main_bn 12 % untraded (= research), no book > 20 %, lvb exit 0. CLOSED OPEN. Fill check -> TWV d.
 ALT a/b/c (is3_alt.py, alt_abc.json): HL main 1.46 (25-26 2.29), main_bn 1.57 (25-26 .74), main@pair 3-6 %/yr near-cash; $200: HL 1.91 vs BN .20 (25-26); corr ~0. CLOSED OPEN.
 DSR3 a/b/c (dsr3_abc.json): ladder@bn DSR .975 (WF 91) / .97 (family 25) / .889 (all 806 forms); no ladder-family form today; DSRC line refreshed. CLOSED OPEN.
+KSC a/b (is3_ksc.py, ksc_ab.json): from -7.2 % main_bn P(kill 1 y) 18.6 % (25-26) / 6.8 % (full), zero edge ~45 %; HL main ~1-3 %. KS1b unchanged. CLOSED OPEN.

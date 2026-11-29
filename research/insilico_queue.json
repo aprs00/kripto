@@ -10800,27 +10800,39 @@
    "group": "T",
    "title": "Kill switch from where main_bn is now: P(-25 % from peak) within 90 d / 1 y starting at today's drawdown, under the 11-29 live-rule replica (2025-26 and 2021-26 distributions); KSW 11-27 measured it from a fresh peak at the old rules",
    "src": "insilico KSW 11-27 (P(kill in 2 y) main_bn 11 % on the backtest edge); RQX/PWR 11-29 (live-rule replica 2025-26 SR .74; live drawdown ~7 % from the $1,000 peak)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T17:36",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: today's live drawdown from peak for main, main_bn (equity table: peak vs latest) and the remaining distance to -25 %",
-     "status": "planned"
+     "status": "done",
+     "result": "live 17:36: main_bn equity $928.3 vs peak $1,000.7 = -7.2 %, kill at $750.5 = a further -19.2 %; main $996.6 vs peak $1,028.1 = -3.1 %, a further -22.6 % to the kill",
+     "date": "2026-11-29",
+     "evidence": "ksc_ab"
     },
     {
      "id": "b",
      "what": "b: 20-d block bootstrap of the live-rule replica daily returns (RQX config main_bn, HLQ main), starting at today's drawdown: P(kill) within 90 / 365 d under 2025-26 and 2021-26, and under zero edge (demeaned)",
-     "status": "planned"
+     "status": "done",
+     "result": "20-d block paths from today's drawdown, live-rule replicas: main_bn P(kill) 90 d 1.5 % (2025-26) / .9 % (2021-26), 365 d 18.6 % / 6.8 %; zero edge 4-7 % / 43-48 %. main (HL) 90 d .1 %, 365 d .9 % (2025-26) / 3.4 % (2023-26); zero edge 40-46 % at 1 y",
+     "date": "2026-11-29",
+     "evidence": "ksc_ab"
     },
     {
      "id": "c",
      "what": "c: write the numbers into backlog KS1b; decision rule unchanged unless P(kill within 1 y | backtest edge) > 25 % (then the research session takes KS1 up first)",
-     "status": "planned"
+     "status": "done",
+     "result": "written into backlog KS1b: P(kill within 1 y | backtest edge) main_bn 18.6 % (2025-26) < the 25 % trigger -> no change now; re-check if main_bn's drawdown passes -15 %. A zero-edge main_bn is killed within a year ~45 % of the time: the kill switch is also its only live judge besides MBD",
+     "date": "2026-11-29",
+     "evidence": "ksc_ab"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "from today's drawdown the kill switch fires within a year with 18.6 % (main_bn, 2025-26 edge) / 6.8 % (full) and ~1-3 % for HL main; zero edge ~45 %. Below the 25 % trigger: KS1b unchanged, re-check at main_bn drawdown -15 %",
+   "closed": "2026-11-29"
   }
  ]
 }
