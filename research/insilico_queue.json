@@ -9176,26 +9176,47 @@
    "group": "T",
    "title": "Who gets delisted next: can the delisted coins be picked from public data BEFORE any announcement (trailing \\$vol rank, OI, age, drawdown), and does a short of the predicted candidates pay market-relative",
    "src": "DSQ/DSP (the drift is post-announcement; history cannot time the announcement), Binance's periodic delisting reviews (low liquidity / volume)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-29T02:00",
    "sessions": 0,
    "forms": [
     {
      "id": "a",
      "what": "descriptive (explore = settlements <= 2025-06-30): for each delisted perp, its percentile among all live Binance perps 30-60 d before S in trailing-30-d \\$vol, 90-d return, age; ROC/precision of a bottom-k \\$vol rule vs base rate (how many live coins per month look like this and are NOT delisted)",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 54 months, 9,673 coin-months, base rate 1.7 % delisted 14-104 d later: AUC low 30-d $vol .62, 90-d return .47, age .47; bottom decile precision 3.8 % (lift 2.3x, recall .22), bottom 5 % 4.1 % (2.5x), + weak r90 3.3 % (2.0x). Bar lift >= 3x missed: selection weakly predictable.",
+     "date": "2026-11-29",
+     "evidence": "dsn_ab"
     },
     {
      "id": "b",
      "what": "a pre-announcement short of the predicted candidates (bottom-decile 30-d \\$vol, monthly rebalance, hold until S-240h or 30 d, whichever first: no look-ahead), market-relative vs the other 90 %, explore only; dose-response across \\$vol deciles",
-     "status": "planned"
+     "status": "done",
+     "result": "bottom-decile 30-d short (to S-14 d if earlier): mean rel -3.9 %/month, median -0.35, t -1.34 (2021 -13 %); decile curve rises from -3.7 (illiquid) to +3.8 (most liquid): illiquid coins OUTperform. Labelled coins in the selection +2.5 % rel, the other 96 % -1.9 %. Fails: no drift beyond the size effect, wrong sign.",
+     "date": "2026-11-29",
+     "evidence": "dsn_ab"
     },
     {
      "id": "c",
      "what": "if b is positive after costs and funding: prereg and confirm once on settlements after 2025-06-30; else diagnose (selection works but no drift before the announcement / drift = small-cap factor already dead in PL1/LV1)",
-     "status": "planned"
+     "status": "done",
+     "result": "no prereg (a/b/d fail). Diagnosis with an ORACLE (perfect foresight of who is delisted): 30-d short windows ending S-74 / S-44 / S-14 d earn rel mean +5.9 / +6.4 / +1.3 %, median +3.8 / +4.6 / +7.0 %; at 4 % precision that is +0.2 %/month against the -1.9 % of the 96 % false picks. Would need precision ~30 %+; price/volume features give 4 %.",
+     "date": "2026-11-29",
+     "evidence": "dsn_ab"
+    },
+    {
+     "id": "d",
+     "what": "unstated condition: Binance removes coins whose activity is DYING, not just small: volume decay (30-d $vol / the 30-d $vol 90 d earlier) as a second feature; AUC, precision of bottom-decile $vol AND bottom-tercile decay, and its market-relative 30-d short vs the rest (explore only)",
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "volume decay adds nothing: AUC .48 alone, .56 with $vol; bottom-decile + decaying tercile precision 2.5 % (1.5x), short rel mean -0.15 / median -0.83 %, t -0.11; decay quintiles flat (-0.2..+1.8). Delisted coins are small, not dying-in-volume.",
+     "date": "2026-11-29",
+     "evidence": "dsn_ab"
     }
-   ]
+   ],
+   "verdict": "DEAD",
+   "reason": "with price/volume features (3 forms: bottom $vol decile, + weak 90-d return, + volume decay): selection only 2-2.5x the 1.7 % base rate and the false picks (illiquid coins) outperform; even an oracle earns only ~+5 %/month rel before the announcement. Untested angle: OI/positioning (T5b) or announcement-review calendars as selectors.",
+   "closed": "2026-11-29"
   }
  ]
 }

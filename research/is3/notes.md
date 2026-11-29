@@ -2026,3 +2026,15 @@ No chat records (from DSP). DSP: ~1/4 of the confirm drift (+20.1 raw vs +15.5 m
  alts (placeable at $1,000), BTC x trailing-30-d beta. Change my mind: a hedge raises book SR by >= .2 in BOTH samples' years and cuts max DD -> the engine carries it; else no hedge leg.
 DSK a/b/c (is3_dsk.py, dsk_ab.json): hedges (alt-100, top-10, BTC x beta) lower the book SR 1.75 -> 1.50-1.65 in both samples, DD not cut (-14.8 -> -16..-17 %), worst event -120 % in all:
  the risk is coin-specific squeezes. $200 twin can't place a hedge (BTC $19 < half the $50 min). CLOSED OPEN: the DSQ engine stays single-leg. RSS 2.19 GB again at load (698 parquets): lean loader needed.
+
+## DSN who gets delisted next (think-through 02:5x UTC 11-29, before any run)
+No chat records (from DSQ/DSP). Binance reviews listed perps periodically and removes those with low liquidity/volume/OI (its own words in announcements: "low trading volume and liquidity").
+ If that selection is predictable from public data weeks ahead, the coins that WILL be announced can be held short before the announcement, catching part of the -18 % drift and the
+ announcement-hour gap DSQ could not time. Who is trapped: holders who do not watch volume ranks; MMs keep quoting until the announcement. Unstated: (1) the base rate is low (a few
+ delistings per month among ~300-500 perps), so precision of 'bottom $vol decile' may be ~5-10 % and the rest of the decile is just illiquid coins (PL1/LV1: thin coins are where
+ momentum lives; shorting them blind loses in alt rallies); (2) migrations/renames sit in the delisted set too (noise); (3) an honest entry is >= 14 d before S. Change my mind: bottom-decile
+ precision >= 3x the base rate AND a market-relative 30-d short of the bottom decile > +2 % after costs and funding with a monotone decile curve on explore -> prereg; else selection
+ is predictable but not tradeable (or not predictable at all).
+DSN a/b/c/d (is3_dsn.py, dsn_ab.json): delisting 14-104 d ahead from low $vol: AUC .62, bottom-decile precision 3.8 % (2.3x the 1.7 % base); its short loses rel -3.9 %/month
+ (illiquid coins outperform, decile curve monotone the wrong way); volume decay adds nothing (AUC .48). Oracle: true delistings lag the market ~+4-6 %/month before the announcement,
+ too little at 4 % precision. CLOSED DEAD (price/volume selectors); OI/positioning selectors untested.
