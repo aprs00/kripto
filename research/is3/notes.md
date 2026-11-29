@@ -2244,3 +2244,8 @@ ALT a/b/c (is3_alt.py, alt_abc.json): HL main 1.46 (25-26 2.29), main_bn 1.57 (2
 DSR3 a/b/c (dsr3_abc.json): ladder@bn DSR .975 (WF 91) / .97 (family 25) / .889 (all 806 forms); no ladder-family form today; DSRC line refreshed. CLOSED OPEN.
 KSC a/b (is3_ksc.py, ksc_ab.json): from -7.2 % main_bn P(kill 1 y) 18.6 % (25-26) / 6.8 % (full), zero edge ~45 %; HL main ~1-3 %. KS1b unchanged. CLOSED OPEN.
 FDRI a/b/c (fdri_abc.json): BH q .10 over 33 confirm cards: 5 keep (T1 x4, T5e confirmC); only CONFIRMED close (T1) intact. CLOSED OPEN.
+
+## FT5E T5e upspike forward ledger on HL minute bars (think-through 17:4x UTC 11-29, before any score)
+Frozen rule (prereg T5e_upspike_z8_b2_h60, 11-24) applied unchanged to HL's flow minute bars 11-12..: one decision made BEFORE any score: HL minutes without trades carry a forward-filled close
+ (45 % of coin-minutes), which deflates the 24-h sigma and inflates '8 sigma' in thin coins; so the universe = coins with trades in >= 80 % of minutes (closest to the liquid Binance sets the rule was
+ built on), breadth counted among those coins. Power is weak: per-event sd ~560 bp (confirmT MDE 59 at n 559) -> ~2,000 events for a 30 bp MDE; weekly accrual, judged at n >= 500 (MDE ~60).
