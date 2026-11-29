@@ -271,4 +271,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * XLP a separate 'short the losers' book would be easy to size even at $200, but the main books already hold most of those same short positions, so it would add little.
 * LBY the Hyperliquid books already hold about half of those post-listing drops, at very small size; the rest are too few to build on yet.
 * XLC the 'losers keep falling' pattern is spread across many periods rather than a few crashes, and it is not just riskier coins falling with the market; on Hyperliquid it shows up mainly when the market is falling.
-* Z0 the 167 pass-3 ideas left 'open' were sorted by what they are waiting for; the three worth a full test next are a simpler way to pick the Binance main book's legs, a delisting-short book, and a Binance new-listing short with hourly stops.
+* Z0 the 167 pass-3 ideas left 'open' were sorted by what they are waiting for; the two worth building next are a simpler way to pick the Binance main book's legs and a delisting-short book.
