@@ -1,0 +1,500 @@
+{
+ "monthly": {
+  "2023-05": {
+   "top5": 0.498,
+   "median": 0.25,
+   "n_above": 16.429,
+   "n_elig": 17.286,
+   "open_pairs": 10.0,
+   "fund_bp": 35.099,
+   "fund_bp_per_pair_day": 0.113
+  },
+  "2023-06": {
+   "top5": 0.903,
+   "median": 0.416,
+   "n_above": 17.533,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 502.452,
+   "fund_bp_per_pair_day": 1.675
+  },
+  "2023-07": {
+   "top5": 0.665,
+   "median": 0.277,
+   "n_above": 15.645,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 243.689,
+   "fund_bp_per_pair_day": 0.786
+  },
+  "2023-08": {
+   "top5": 0.461,
+   "median": 0.195,
+   "n_above": 15.935,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 270.24,
+   "fund_bp_per_pair_day": 0.872
+  },
+  "2023-09": {
+   "top5": 0.665,
+   "median": 0.399,
+   "n_above": 16.967,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 247.11,
+   "fund_bp_per_pair_day": 0.824
+  },
+  "2023-10": {
+   "top5": 0.376,
+   "median": 0.144,
+   "n_above": 12.387,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 91.178,
+   "fund_bp_per_pair_day": 0.294
+  },
+  "2023-11": {
+   "top5": 0.595,
+   "median": 0.375,
+   "n_above": 17.133,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 291.711,
+   "fund_bp_per_pair_day": 0.972
+  },
+  "2023-12": {
+   "top5": 0.868,
+   "median": 0.473,
+   "n_above": 18.129,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 478.001,
+   "fund_bp_per_pair_day": 1.542
+  },
+  "2024-01": {
+   "top5": 0.594,
+   "median": 0.317,
+   "n_above": 16.806,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 192.633,
+   "fund_bp_per_pair_day": 0.621
+  },
+  "2024-02": {
+   "top5": 0.552,
+   "median": 0.276,
+   "n_above": 15.552,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 322.848,
+   "fund_bp_per_pair_day": 1.113
+  },
+  "2024-03": {
+   "top5": 0.748,
+   "median": 0.356,
+   "n_above": 17.355,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 422.159,
+   "fund_bp_per_pair_day": 1.362
+  },
+  "2024-04": {
+   "top5": 0.321,
+   "median": 0.139,
+   "n_above": 11.7,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 104.06,
+   "fund_bp_per_pair_day": 0.347
+  },
+  "2024-05": {
+   "top5": 0.221,
+   "median": 0.103,
+   "n_above": 8.452,
+   "n_elig": 20.0,
+   "open_pairs": 9.871,
+   "fund_bp": 125.96,
+   "fund_bp_per_pair_day": 0.412
+  },
+  "2024-06": {
+   "top5": 0.247,
+   "median": 0.097,
+   "n_above": 9.167,
+   "n_elig": 20.0,
+   "open_pairs": 9.767,
+   "fund_bp": 90.919,
+   "fund_bp_per_pair_day": 0.31
+  },
+  "2024-07": {
+   "top5": 0.223,
+   "median": 0.074,
+   "n_above": 8.065,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 98.832,
+   "fund_bp_per_pair_day": 0.319
+  },
+  "2024-08": {
+   "top5": 0.14,
+   "median": 0.064,
+   "n_above": 4.548,
+   "n_elig": 20.0,
+   "open_pairs": 9.806,
+   "fund_bp": 42.222,
+   "fund_bp_per_pair_day": 0.139
+  },
+  "2024-09": {
+   "top5": 0.19,
+   "median": 0.068,
+   "n_above": 6.067,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 86.652,
+   "fund_bp_per_pair_day": 0.289
+  },
+  "2024-10": {
+   "top5": 0.25,
+   "median": 0.102,
+   "n_above": 10.355,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 103.632,
+   "fund_bp_per_pair_day": 0.334
+  },
+  "2024-11": {
+   "top5": 0.347,
+   "median": 0.214,
+   "n_above": 14.9,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 264.093,
+   "fund_bp_per_pair_day": 0.88
+  },
+  "2024-12": {
+   "top5": 0.394,
+   "median": 0.255,
+   "n_above": 17.903,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 183.374,
+   "fund_bp_per_pair_day": 0.592
+  },
+  "2025-01": {
+   "top5": 0.288,
+   "median": 0.115,
+   "n_above": 11.742,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 88.439,
+   "fund_bp_per_pair_day": 0.285
+  },
+  "2025-02": {
+   "top5": 0.229,
+   "median": 0.064,
+   "n_above": 4.143,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 62.981,
+   "fund_bp_per_pair_day": 0.225
+  },
+  "2025-03": {
+   "top5": 0.204,
+   "median": 0.049,
+   "n_above": 3.29,
+   "n_elig": 20.0,
+   "open_pairs": 9.935,
+   "fund_bp": 43.162,
+   "fund_bp_per_pair_day": 0.14
+  },
+  "2025-04": {
+   "top5": 0.2,
+   "median": 0.063,
+   "n_above": 5.2,
+   "n_elig": 20.0,
+   "open_pairs": 9.9,
+   "fund_bp": 58.902,
+   "fund_bp_per_pair_day": 0.198
+  },
+  "2025-05": {
+   "top5": 0.369,
+   "median": 0.119,
+   "n_above": 12.806,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 168.515,
+   "fund_bp_per_pair_day": 0.544
+  },
+  "2025-06": {
+   "top5": 0.133,
+   "median": 0.066,
+   "n_above": 4.933,
+   "n_elig": 20.0,
+   "open_pairs": 9.533,
+   "fund_bp": 57.026,
+   "fund_bp_per_pair_day": 0.199
+  },
+  "2025-07": {
+   "top5": 0.372,
+   "median": 0.148,
+   "n_above": 11.871,
+   "n_elig": 20.0,
+   "open_pairs": 9.29,
+   "fund_bp": 181.388,
+   "fund_bp_per_pair_day": 0.63
+  },
+  "2025-08": {
+   "top5": 0.16,
+   "median": 0.076,
+   "n_above": 6.258,
+   "n_elig": 20.0,
+   "open_pairs": 10.0,
+   "fund_bp": 55.938,
+   "fund_bp_per_pair_day": 0.18
+  },
+  "2025-09": {
+   "top5": 0.16,
+   "median": 0.062,
+   "n_above": 4.233,
+   "n_elig": 20.0,
+   "open_pairs": 9.767,
+   "fund_bp": 48.34,
+   "fund_bp_per_pair_day": 0.165
+  },
+  "2025-10": {
+   "top5": 0.198,
+   "median": 0.068,
+   "n_above": 6.129,
+   "n_elig": 20.0,
+   "open_pairs": 9.871,
+   "fund_bp": 88.147,
+   "fund_bp_per_pair_day": 0.288
+  },
+  "2025-11": {
+   "top5": 0.211,
+   "median": 0.051,
+   "n_above": 4.967,
+   "n_elig": 20.0,
+   "open_pairs": 9.167,
+   "fund_bp": 57.409,
+   "fund_bp_per_pair_day": 0.209
+  },
+  "2025-12": {
+   "top5": 0.124,
+   "median": 0.046,
+   "n_above": 2.581,
+   "n_elig": 20.0,
+   "open_pairs": 8.516,
+   "fund_bp": 41.397,
+   "fund_bp_per_pair_day": 0.157
+  },
+  "2026-01": {
+   "top5": 0.11,
+   "median": 0.04,
+   "n_above": 2.032,
+   "n_elig": 20.0,
+   "open_pairs": 9.226,
+   "fund_bp": 35.385,
+   "fund_bp_per_pair_day": 0.124
+  },
+  "2026-02": {
+   "top5": 0.14,
+   "median": 0.037,
+   "n_above": 2.964,
+   "n_elig": 20.0,
+   "open_pairs": 7.321,
+   "fund_bp": 27.561,
+   "fund_bp_per_pair_day": 0.134
+  },
+  "2026-03": {
+   "top5": 0.112,
+   "median": 0.037,
+   "n_above": 2.323,
+   "n_elig": 20.0,
+   "open_pairs": 8.839,
+   "fund_bp": 48.15,
+   "fund_bp_per_pair_day": 0.176
+  },
+  "2026-04": {
+   "top5": 0.103,
+   "median": 0.035,
+   "n_above": 2.0,
+   "n_elig": 20.0,
+   "open_pairs": 8.4,
+   "fund_bp": 52.48,
+   "fund_bp_per_pair_day": 0.208
+  },
+  "2026-05": {
+   "top5": 0.162,
+   "median": 0.068,
+   "n_above": 4.71,
+   "n_elig": 20.0,
+   "open_pairs": 9.839,
+   "fund_bp": 100.701,
+   "fund_bp_per_pair_day": 0.33
+  },
+  "2026-06": {
+   "top5": 0.158,
+   "median": 0.048,
+   "n_above": 4.2,
+   "n_elig": 20.0,
+   "open_pairs": 9.767,
+   "fund_bp": 98.186,
+   "fund_bp_per_pair_day": 0.335
+  },
+  "2026-07": {
+   "top5": 0.12,
+   "median": 0.054,
+   "n_above": 2.258,
+   "n_elig": 20.0,
+   "open_pairs": 9.71,
+   "fund_bp": 60.247,
+   "fund_bp_per_pair_day": 0.2
+  },
+  "2026-08": {
+   "top5": 0.124,
+   "median": 0.057,
+   "n_above": 4.452,
+   "n_elig": 20.0,
+   "open_pairs": 8.839,
+   "fund_bp": 46.425,
+   "fund_bp_per_pair_day": 0.169
+  },
+  "2026-09": {
+   "top5": 0.131,
+   "median": 0.078,
+   "n_above": 5.233,
+   "n_elig": 20.0,
+   "open_pairs": 9.9,
+   "fund_bp": 68.282,
+   "fund_bp_per_pair_day": 0.23
+  },
+  "2026-10": {
+   "top5": 0.112,
+   "median": 0.051,
+   "n_above": 2.065,
+   "n_elig": 20.0,
+   "open_pairs": 9.323,
+   "fund_bp": 32.866,
+   "fund_bp_per_pair_day": 0.114
+  },
+  "2026-11": {
+   "top5": 0.15,
+   "median": 0.026,
+   "n_above": 1.393,
+   "n_elig": 20.0,
+   "open_pairs": 6.536,
+   "fund_bp": 90.22,
+   "fund_bp_per_pair_day": 0.46
+  }
+ },
+ "hac_top5": {
+  "slope_per_yr": -0.154,
+  "t": -5.36
+ },
+ "hac_median": {
+  "slope_per_yr": -0.084,
+  "t": -4.53
+ },
+ "hac_n_above": {
+  "slope_per_yr": -4.558,
+  "t": -8.98
+ },
+ "hac_fund_bp_per_pair_day": {
+  "slope_per_yr": -0.217,
+  "t": -4.18
+ },
+ "half": {
+  "2020H2": {
+   "top5": NaN,
+   "n_above": 0.0,
+   "open_pairs": 0.0,
+   "fund_bp": -0.0,
+   "fund_bp_per_pair_day": NaN
+  },
+  "2021H1": {
+   "top5": NaN,
+   "n_above": 0.0,
+   "open_pairs": 0.0,
+   "fund_bp": -0.0,
+   "fund_bp_per_pair_day": NaN
+  },
+  "2021H2": {
+   "top5": NaN,
+   "n_above": 0.0,
+   "open_pairs": 0.0,
+   "fund_bp": -0.0,
+   "fund_bp_per_pair_day": NaN
+  },
+  "2022H1": {
+   "top5": NaN,
+   "n_above": 0.0,
+   "open_pairs": 0.0,
+   "fund_bp": -0.0,
+   "fund_bp_per_pair_day": NaN
+  },
+  "2022H2": {
+   "top5": NaN,
+   "n_above": 0.0,
+   "open_pairs": 0.0,
+   "fund_bp": -0.0,
+   "fund_bp_per_pair_day": NaN
+  },
+  "2023H1": {
+   "top5": 0.826,
+   "n_above": 3.541,
+   "open_pairs": 2.044,
+   "fund_bp": 537.551,
+   "fund_bp_per_pair_day": 1.453
+  },
+  "2023H2": {
+   "top5": 0.605,
+   "n_above": 16.022,
+   "open_pairs": 10.0,
+   "fund_bp": 1621.929,
+   "fund_bp_per_pair_day": 0.881
+  },
+  "2024H1": {
+   "top5": 0.447,
+   "n_above": 13.176,
+   "open_pairs": 9.94,
+   "fund_bp": 1258.579,
+   "fund_bp_per_pair_day": 0.696
+  },
+  "2024H2": {
+   "top5": 0.257,
+   "n_above": 10.304,
+   "open_pairs": 9.967,
+   "fund_bp": 778.804,
+   "fund_bp_per_pair_day": 0.425
+  },
+  "2025H1": {
+   "top5": 0.238,
+   "n_above": 7.088,
+   "open_pairs": 9.895,
+   "fund_bp": 479.025,
+   "fund_bp_per_pair_day": 0.267
+  },
+  "2025H2": {
+   "top5": 0.204,
+   "n_above": 6.022,
+   "open_pairs": 9.435,
+   "fund_bp": 472.619,
+   "fund_bp_per_pair_day": 0.272
+  },
+  "2026H1": {
+   "top5": 0.131,
+   "n_above": 3.039,
+   "open_pairs": 8.923,
+   "fund_bp": 362.463,
+   "fund_bp_per_pair_day": 0.224
+  },
+  "2026H2": {
+   "top5": 0.127,
+   "n_above": 3.099,
+   "open_pairs": 8.901,
+   "fund_bp": 298.04,
+   "fund_bp_per_pair_day": 0.222
+  }
+ }
+}

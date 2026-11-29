@@ -2156,3 +2156,11 @@ SMB b (is3_smb_b.py, smb_b.json): $200 replica 2025-26 holds ~1 name (R2 SR .05,
 SMB e (is3_smb_e.py, smb_e.json): $200 deployed .25->.69 as book gross x1->x2; SR .05/1.32/.67/.70 = name-count noise. Live ~ x1.2.
 SMB c (is3_smb_c.py, smb_c.json): nohedge / scaled hedge / top-8 concentrate vs SMX at m 1, 1.3: none wins both samples at both doses (top-8 explore +.6-.9, confirm +.65 / -1.03). No $200 rule.
 SMB d (is3_smb_d.py, smb_d.json): HL $200 twin deployed .64-.88, 6-10 names, BTC .35-.61 of gross, corr .6-.9, SR 1.27 vs 1.65: a usable proxy. CLOSED OPEN.
+
+## FSC fspread_hold@pair income compression (think-through 13:0x UTC 11-29, before any run)
+No chat records (from BNY c). The pair book's funding income fell from 16 %/half (2023H2) to ~3 % (2026) at constant gross ~1.8-2.0. Candidates: (1) HL and Binance funding converge
+ (arbitrageurs: more capital doing exactly this trade, HL's own funding formula/caps); (2) fewer coins with a durable spread (breadth); (3) spreads still appear but flip sign faster so
+ hysteresis exits earn less per pair-day. Unstated: who pays = the crowded leveraged longs on one venue; if HL's retail long bias fell (or HL's market makers now arb it), the
+ payer is gone and the edge ends for structural reasons, not luck. Change my mind: |spread| of the top-5 eligible pairs flat (HAC slope n.s.) and only breadth fell -> the book is
+ waiting for its events (keep, expect lumpy); top-5 |spread| falling with HAC t < -2 -> structural convergence, expect ~today's 3 %/half or less and write that into STATUS's expectation.
+FSC a/b/c (is3_fsc.py, fsc_ab.json): spreads converge broad (top-5 .61 -> .13/yr, t -5.4; above-.10 pairs 16 -> 3); per pair-day income 4x lower; 2026 ~2 %/yr net. CLOSED OPEN, backlog FSCR.
