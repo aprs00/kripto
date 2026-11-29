@@ -36,6 +36,7 @@ SOURCES = [
     ("hl 1h candles", "data/hl/candles_1h", ["BTC.parquet"]),
     ("hl funding", "data/hl/funding", ["BTC.parquet"]),
     ("hl ctx", "data/hl/ctx", None),
+    ("hl meta flags", "data/hl/meta", None),
     ("hl positions", "data/hl/positions", None),
     ("hl l2", "data/hl/l2", None),
     ("hl flow (ws)", "data/hl/flow", None),

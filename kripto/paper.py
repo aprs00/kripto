@@ -156,8 +156,26 @@ def held_coins(store: Store, venue: str) -> set[str]:
 
 
 # --------------------------------------------------------------------------- market data
+META_FLAGS = ["name", "isDelisted", "onlyIsolated", "marginMode", "marginTableId", "maxLeverage", "szDecimals"]
+
+
+def save_meta_flags(uni: pd.DataFrame, d: Path, now: pd.Timestamp) -> Path:
+    """Insilico 11-29 (HL delisting precursor): every HL asset's flags INCLUDING delisted ones, hourly, in data/hl/meta/<YYYY-MM>.parquet.
+    HL's own delistings replicate the Binance delisting short (DSV, t 5.9) but have no announcement feed; a flag that changes before
+    isDelisted (onlyIsolated, marginMode, maxLeverage) would be one. Kept apart from ctx/: live_vs_backtest reads ctx's row order as the live universe."""
+    snap = uni.reindex(columns=META_FLAGS).assign(ts=now.floor("min")).astype({k: str for k in META_FLAGS})
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{now:%Y-%m}.parquet"
+    (pd.concat([pd.read_parquet(p), snap]) if p.exists() else snap).to_parquet(p)
+    return p
+
+
 def refresh_data(hl: HL, store: Store) -> list[str]:
     uni = data.hl_universe(hl)
+    try:
+        save_meta_flags(uni, data.DATA / "hl" / "meta", pd.Timestamp.now("UTC"))
+    except Exception as e:                       # research data only: never blocks trading
+        store.event("WARN", f"hl meta flags snapshot failed: {e!r}")
     uni = uni[~uni["isDelisted"]]
     coins = list(uni["name"][:LIVE_UNIVERSE])
     held = held_coins(store, "hl")
