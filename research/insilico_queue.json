@@ -9913,7 +9913,7 @@
    "group": "T",
    "title": "Binance books 2025-26 weakness: one common cause or nine noises? (attribution, then the honest expectation for main_bn)",
    "src": "retro 11-29 Direction (journal): fold OOS SR ~.5 in 2025-26 vs ~1.2 in 2023-24 across the 9 BN factor books; each alone within noise (FLX, CTD, FLD); T8R regime filters DEAD (so attribution only, no filter)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-29T11:48",
    "sessions": 1,
    "forms": [
@@ -9950,7 +9950,10 @@
      "evidence": "bny_d"
     }
    ],
-   "added": "2026-11-29"
+   "added": "2026-11-29",
+   "verdict": "OPEN",
+   "reason": "Pooled 9-book drop 2023-24 -> 2025-26 is real-looking but unproven (mix SR 2.10 -> .98, p .15, n_eff 4.5), led by carry (p .02 alone); it sits in BN's carry/xsmom families' price side while funding carries the income (HL books show no drop). $1,000 expectation from 2025-26: SR ~1.0 [-.06, 2.03], ~24 %/yr at 25 % vol; the $200 twin is a rounded-up BTC hedge (deployed .25, SR -.18): backlog SMBH.",
+   "closed": "2026-11-29"
   },
   {
    "id": "XSW",
