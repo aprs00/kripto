@@ -9059,7 +9059,7 @@
    "group": "T",
    "title": "DSQ placebo robustness: is the failed placebo clause (2.31 vs 2 %) just the 2025-26 alt downtrend? market-relative P&L and a matched non-delisted placebo",
    "src": "DSQ c (placebo clause failed by .31 pp)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-28T23:45",
    "sessions": 1,
    "forms": [
@@ -9082,9 +9082,15 @@
     {
      "id": "c",
      "what": "write into the ledger clause whether to report market-relative P&L next to raw at the 20-event look (decided now, before any ledger event)",
-     "status": "planned"
+     "status": "done",
+     "result": "decided before any ledger event: verdict stays on raw P&L (clause unchanged); market-relative and event-minus-matched-live reported beside it; one veto: raw pass with market-relative median <= 0 = NOT CONFIRMED (alt beta). Written to research/delist_ledger.json look_clause + backlog DSQ.",
+     "date": "2026-11-29",
+     "evidence": "dsp_ab"
     }
-   ]
+   ],
+   "verdict": "OPEN",
+   "reason": "placebo-clause miss (2.31 vs 2 %) = 2025-26 alt downtrend: market-relative the placebo is +0.66 % and the event +15.5 % (confirm), matched live coins +0.55 %; explore 2024 weaker (matched +7.6 %). Mechanism strengthened; verdict still waits on the forward ledger (veto clause added).",
+   "closed": "2026-11-29"
   },
   {
    "id": "DSE",

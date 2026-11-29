@@ -1,0 +1,5 @@
+{
+ "rule": "DSQ_post_announcement_short",
+ "events": {},
+ "look_clause": "DSP c (2026-11-29, written before any ledger event was scored): at the one 20-traded-event look the verdict stays the prereg/backlog clause on RAW P&L (mean AND median > +5 %, settlement-day t > 2). Reported beside it, not judged: market-relative P&L (short minus short of the equal-weight top-100 Binance alts by trailing-30-d $vol, ex BTC/ETH/the coin, same hours; research/studies/is3_dsp.py idx_ret) and event minus 5 matched live coins (same $vol, same trailing-30-d return, same hours). One added VETO (a disaster check, no power claimed): if the raw clause passes but the market-relative median is <= 0, the verdict is NOT CONFIRMED (the pass was alt beta). Seen-sample reference: confirm rel median +15.5 %, matched live +0.55 %."
+}
