@@ -185,6 +185,13 @@ def whole_pair_trades(tgt: pd.Series, eq: float, min_notional, pos: dict[str, fl
         if len(cols) != 2 or any(abs(float(tgt.get(x, 0.0))) < 1e-12 for x in cols) or any(marks.get(x, 0) <= 0 for x in cols):
             continue
         small = [abs(float(tgt.get(x, 0.0)) * eq - pos.get(x, 0.0) * marks[x]) < min_notional(x) for x in cols]
+        held = [abs(pos.get(x, 0.0)) > 1e-12 for x in cols]
+        if any(held) and not all(held):
+            # an orphan (one leg held, the other not; review 11-29: small:main@pair GRAM@bn -10.2 stayed unhedged because its own
+            # resize was below minimum, which froze both legs): open the missing hedge if it clears its minimum, else close the orphan
+            if any(s for s, h in zip(small, held) if not h):
+                out[cols] = 0.0
+            continue
         if any(small) and not all(small):
             for x in cols:
                 out[x] = pos.get(x, 0.0) * marks[x] / eq

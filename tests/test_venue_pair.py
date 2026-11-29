@@ -220,6 +220,18 @@ def test_pair_legs_resize_together_or_not_at_all():
     assert VP.whole_pair_trades(t0, 200.0, mins, pos, marks).equals(t0)
 
 
+def test_orphan_leg_gets_its_hedge_or_is_closed():
+    """review 11-29: small:main@pair held GRAM@bn -10.2 with no HL leg; the BN resize was below minimum, which froze both legs."""
+    mins = lambda col: 10.0 if col.endswith("@hl") else 5.0
+    marks = {"AAA@hl": 0.98, "AAA@bn": 0.98}
+    pos = {"AAA@bn": -10.2}
+    t = pd.Series({"AAA@hl": 0.054, "AAA@bn": -0.054})          # $10.8 per leg: HL can open, BN resize ~$0.8 (< $5)
+    assert VP.whole_pair_trades(t, 200.0, mins, pos, marks).equals(t)   # targets pass: the hedge opens
+    t_small = pd.Series({"AAA@hl": 0.03, "AAA@bn": -0.03})      # $6 HL leg cannot open -> close the orphan
+    out = VP.whole_pair_trades(t_small, 200.0, mins, pos, marks)
+    assert (out == 0).all()
+
+
 def test_unbalanced_held_pair_is_repaired():
     """review 11-28: a held pair already out of balance (hl -143 / bn +227 INIT) must be brought back even when both resizes
     toward the target are below minimum: the larger leg shrinks to the smaller leg's notional."""

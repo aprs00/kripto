@@ -283,3 +283,7 @@ Found because a reach check compared research holdings with the live universe di
 ## 2026-11-28 23:3x insilico DSQ: archive end != delisting
 DSQ's first confirm run counted 451 live coins as 'settlements' because the 1h monthly archive ends at the last downloaded month. Added is3_lib.bn_delisted() /
 bn_settlement() (exchangeInfo status) with a test, and a standing lesson in CLAUDE.md. The contaminated run is kept (research/is3/dsq_confirm_buggy_sample.json) and disclosed.
+
+## 2026-11-29 00:4x review: orphan pair legs
+venue_pair.whole_pair_trades froze a one-legged pair (small:main@pair GRAM@bn) when the held leg's resize was below minimum while the hedge could open. Orphans now get
+their hedge or are closed (test added). Lesson already standing ("verify the plumbing"): yesterday's fix was checked only on a both-legs-held case; the twin check caught the gap one step later.
