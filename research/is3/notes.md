@@ -2516,3 +2516,4 @@ Slate (backlog item 1): NO WF 12-01; close CSQX; build the DSQ shadow event book
 No chat records (build prep for the 12-01 research session). Unstated by DQB: the live path only works if Binance sets deliveryDate while status is TRADING; a daily cache gives first_seen up to 24 h late (DQB: costs ~2 pp of -17.7).
 Change my mind: a cached TRADING perp with deliveryDate now -> pipeline proven early; none -> unverified, guard stands. The fixture must reproduce is3_dsq2.trade() exactly.
 DQP a (dqp_a.json): 0 TRADING perps with deliveryDate, 137 SETTLING keep S; last settlement 10-28 < ledger start. 2026: 68 delistings in 10 months (~1.6/week).
+DQP b (is3_dqp.py, dqp_fixture.json): 3-event known-answer fixture (SWELL +12.2 %, HFT -120.3 %, DAM untraded >5 bucket) reproduces dsq_confirm; study S = deliveryDate + 1 h in 50/76 events -> live replay uses deliveryDate.

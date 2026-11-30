@@ -12605,7 +12605,10 @@
     {
      "id": "b",
      "what": "known-answer fixture for the build's test: 3 real past events (one uncrowded winner, one squeeze loser, one funding-bucket skip) run through is3_dsq2.trade(); write entry/exit timestamps, prices, funding, net % to research/is3/dqp_fixture.json",
-     "status": "planned"
+     "status": "done",
+     "result": "fixture dqp_fixture.json: SWELL +12.2 %, HFT -120.3 % (squeeze), DAM bucket >5 untraded; reproduces dsq_confirm to 1e-4; study S = deliveryDate +1h in 50/76 (0 h in 24): live exits <= 1 h earlier, replay must use deliveryDate",
+     "date": "2026-11-30",
+     "evidence": "dqp_fixture"
     },
     {
      "id": "c",

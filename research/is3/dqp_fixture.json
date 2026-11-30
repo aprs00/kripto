@@ -1,0 +1,66 @@
+{
+ "S_study_minus_deliveryDate_h": {
+  "1.0": 50,
+  "0.0": 24,
+  "0.5": 2
+ },
+ "events": [
+  {
+   "sym": "SWELLUSDT",
+   "role": "uncrowded winner",
+   "S_study": "2025-11-28 09:00:00+00:00",
+   "deliveryDate": "2025-11-28 09:00:00+00:00",
+   "A_detect": "2025-11-19 01:00:00+00:00",
+   "entry_close": "2025-11-19 02:00:00+00:00",
+   "exit_close": "2025-11-27 09:00:00+00:00",
+   "px_entry": 0.00309,
+   "px_exit": 0.002701,
+   "funding_sum": -0.00067333,
+   "pre_bp_per_day": 3.0,
+   "bucket": "-10..5",
+   "traded": true,
+   "cost_one_way": 0.001705,
+   "ret": -0.12589,
+   "pnl": 0.121808,
+   "hold_h": 199.0
+  },
+  {
+   "sym": "HFTUSDT",
+   "role": "uncrowded squeeze loser",
+   "S_study": "2026-08-07 10:00:00+00:00",
+   "deliveryDate": "2026-08-07 09:00:00+00:00",
+   "A_detect": "2026-08-01 05:00:00+00:00",
+   "entry_close": "2026-08-01 06:00:00+00:00",
+   "exit_close": "2026-08-06 10:00:00+00:00",
+   "px_entry": 0.00885,
+   "px_exit": 0.01957,
+   "funding_sum": 0.01329029,
+   "pre_bp_per_day": 3.0,
+   "bucket": "-10..5",
+   "traded": true,
+   "cost_one_way": 0.002294,
+   "ret": 1.211299,
+   "pnl": -1.202597,
+   "hold_h": 124.0
+  },
+  {
+   "sym": "DAMUSDT",
+   "role": "funding bucket >5: not traded",
+   "S_study": "2026-04-29 10:00:00+00:00",
+   "deliveryDate": "2026-04-29 09:00:00+00:00",
+   "A_detect": "2026-04-23 16:00:00+00:00",
+   "entry_close": "2026-04-23 17:00:00+00:00",
+   "exit_close": "2026-04-28 10:00:00+00:00",
+   "px_entry": 0.02642,
+   "px_exit": 0.0473,
+   "funding_sum": 0.05145375,
+   "pre_bp_per_day": 21.3373,
+   "bucket": ">5",
+   "traded": false,
+   "cost_one_way": 0.002386,
+   "ret": 0.79031,
+   "pnl": -0.743628,
+   "hold_h": 113.0
+  }
+ ]
+}
