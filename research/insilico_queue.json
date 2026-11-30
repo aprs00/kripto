@@ -11756,7 +11756,7 @@
    "group": "T",
    "title": "Squeeze stop on carry's short legs (Binance): does covering a short after a k-sigma rise cut the tail without paying for it (precheck for a research-session WF)",
    "src": "CBD 11-30 (EVAA), backlog CBS, CRY, LSH",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T05:06",
    "sessions": 1,
    "forms": [
@@ -11771,15 +11771,24 @@
     {
      "id": "b",
      "what": "stop at 3 sigma (pre-stated; 2 and 4 as the dose curve): per-episode change (return after stop + 10 bp cover cost + forgone funding) vs a placebo cover at a random hour of the same episode; explore 2021-23, held-out 2024-26; day-clustered t",
-     "status": "planned"
+     "status": "done",
+     "result": "stop X 2/3/4 sigma (hourly close, +10 bp, forgone funding): stopped 24-43 % of episodes; all-episode |w|-weighted delta explore +.035..+.041, held-out -.076..+.001 (month t +.5 / -.4..0); first placebo (same episode, random hour) was hindsight-biased (it knows the episode rose) and is NOT used; outcome-blind placebo (same count, random episodes and hours) in c",
+     "date": "2026-11-30",
+     "evidence": "cbs"
     },
     {
      "id": "c",
      "what": "book level: |w|-weighted episode changes summed by day -> carry SR and worst 4-d window with vs without the stop, both samples; decide whether ONE WF config is worth a research session (write it in backlog CBS) or the stop is a placebo",
-     "status": "planned"
+     "status": "done",
+     "result": "book: explore plain SR 1.79 / worst 4-d -11.4 %: stops 1.83-1.86 (blind placebo p .00-.04) but worst 4-d -12.9..-13.5 % (worse than 95 % of placebos); held-out plain 1.06 / -13.5 %: stops .89-1.04 (placebo p .42-.87), worst 4-d -9.0..-9.5 % (better than 70-85 % of placebos, p .15-.30). Signs flip between samples on both metrics: no consistent benefit, no WF",
+     "date": "2026-11-30",
+     "evidence": "cbs"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "a k-sigma stop on carry's shorts helps SR in 2021-23 and hurts the tail, the reverse in 2024-26: mixed sign, not a rule; tail cut in held-out only p .15-.30 vs random covers; carry keeps paying for its squeeze risk (CRY)",
+   "closed": "2026-11-30"
   }
  ]
 }

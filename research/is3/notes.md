@@ -2371,3 +2371,5 @@ No chat records (live EVAA squeeze, CBD). Mechanism: carry shorts coins whose lo
  episodes (by construction) -> judge on ALL episodes vs a random-time cover placebo, include forgone funding, explore <= 2023, held-out 2024-26. Change my mind: 3-sigma stop improves
  the mean episode change vs placebo in both samples AND cuts the worst 4-d window -> prereg ONE WF config; else stops cost more than they save here too (LSH-type selection).
 CBS a (is3_cbs.py, cbs.json): 1,609 short episodes; median +4-5 %/episode with funding; MAE p99 22-29 sigma; worst 1 % = 18 % / 39 % of losses (explore / held-out): the tail grew in 2024-26.
+CBS b/c (cbs.json, data/is3/cbs_run.txt): stops 2/3/4 sigma: explore SR up (blind placebo p <= .04) but worst 4-d worse (95th pct of placebos); held-out SR down, worst 4-d -13.5 -> -9 % (p .15-.30). Signs flip: no WF.
+ Bug caught: the same-episode random-hour placebo used hindsight (stopped episodes are the ones that rose); replaced by an outcome-blind one. CLOSED OPEN.
