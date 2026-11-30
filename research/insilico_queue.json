@@ -12879,6 +12879,72 @@
    "verdict": "OPEN",
    "reason": "blockers solved (lookahead bounded, data complete, daily = hourly); WF design in dqx.json waits for a research session (events_file param + 1 WF); found and fixed delist_short holding past S-24h",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQM",
+   "prio": 1.04,
+   "group": "T",
+   "title": "DSQ delisting book inside main_bn's money: overlay-sleeve qualification, alloc, mix effect and the $200 twin (what a passed WF would actually deploy)",
+   "src": "backlog DQW/Z1-INPUT 1, design.md 2026-11-27 overlay sleeves, research/is3/dqx.json, dsb_abc.json, dsz.json",
+   "status": "todo",
+   "due": "2026-11-30T20:55",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "overlay qualification (design.md 11-27): flat-day share, peak concurrent gross, per-event risk rule (DSZ), risk at the cap vs main_bn's equal-risk share -> the alloc fraction the rule gives; write the rule's inputs before computing",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "main_bn mix (the frozen bnall 1d mix the book trades now) + DSQ sleeve at that alloc on ONE common daily clock: SR, DD, worst day, by year, explore vs confirm split (S <= 2025-06-30); vs the mix alone",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "$200 twin at that alloc: per-event $ vs the $5 minimum with SMXB rounding (>= half rounds up), placeable share and the twin's SR; and the margin check: sleeve gross + main_bn gross vs risk.json max gross on the worst day",
+     "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "write research/is3/dqm.json + a line in backlog DQW: the alloc/overlay row held_back would apply after a passed WF, so no session has to derive it then",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "DQHV",
+   "prio": 1.03,
+   "group": "T",
+   "title": "HL other-venue clause of the delist_short WF gate: HL's own delistings as a frozen event file, coverage, daily replay at the spec size, power",
+   "src": "backlog DQW (c), research/studies/is3_dsv.py, dsv_abc.json, design.md §4 'positive on the other venue where testable', research/is3/dqx.json",
+   "status": "todo",
+   "due": "2026-11-30T20:55",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "HL event file research/is3/dqhv_events.json from DSV's detector (data/is3/hl_delisted_2026-11-28.json), first_seen = A's close; coverage in load_panel('hl','1d') (are delisted HL coins in the panel?) and HL funding; name the loader change if missing",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "delist_short weights on the HL daily panel with that file (plumbing only, no P&L engine): entries, exits never past S-24h, funding bucket at entry vs DSV's",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "daily replay at the DQR spec (7.5 %/3.75 %, max 8, HL costs 4.5 bp + slippage_model, HL funding): SR, n, median, by year; and the clause's power: with n ~13 uncrowded, chance a true +15 % median edge shows SR > 0 / mean > 0",
+     "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "decide in writing how the WF's 'positive on the other venue' clause is met: an HL WF of delist_short (dataset, events_file) or 'not testable on HL' (too few events), with the general rule, not this result",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
