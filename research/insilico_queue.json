@@ -12087,6 +12087,34 @@
    "verdict": "OPEN",
    "reason": "Binance books' hedges hold (realised |beta| <= .03, caps/schedule/band do not leak, extreme betas harmless); the one leak found is a post-hedge mask (CSQ exit, CSQH) and HL lowvol's 60-d beta estimate (2024/26 SR mostly beta); live books ~neutral (main_bn flag = AKE squeeze beta); assumption row 23",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "LHS",
+   "prio": 1.45,
+   "group": "T",
+   "title": "Live hedge sanity: the 60-d betas the live Binance books hedge with (4h panel) vs daily betas; squeeze coins (AKE -7 on 1d) and what they do to the live BTC hedge",
+   "src": "insilico BLK c 11-30 (main_bn ex-ante +.31 on 1d betas = AKE)",
+   "status": "todo",
+   "due": "2026-11-30T11:13",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "betas of every held BN coin from data/bn/live_4h (strategies.beta_to on the 4h close panel, 60 d) vs the bnall 1d betas: list |diff| > 1 and negative betas; AKE on both",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "ex-ante beta of every live BN book with the 4h betas (what the live hedge sees): ~0 = the hedge is internally consistent; then the gap to 1d betas = estimation noise the hedge carries",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "time series since 11-10: share of held coin-bars with 4h beta < 0 or > 4 and the BTC-leg change those coins cause (w x beta), max per book; decision: clip/shrink in live only if a coin moved a book's BTC leg by > .05 of equity (written before the run)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
