@@ -2362,3 +2362,12 @@ Duplicate: FF2 (11-26) already ran it (excess -3 bp t .6, shorts-only -5..-10, u
 ## CBD shadow:carry@bn -13 % in 4 days (think-through 05:1x UTC 11-30, before any run)
 No chat records (live anomaly in paper status). Suspect order: plumbing (marks, sizes) -> one coin -> regime. Change my mind: replay does not lose -> fault; replay loses and one coin drives it -> known squeeze tail (CRY).
 CBD a/b/c (is3_cbd.py, is3_cbd_c.py, cbd_a_carry_bn.json, cbd_c.json, data/is3/cbd_b_lvb.txt): EVAA short +555 % in 24 h = 93 % of the loss; replay -9.9 vs live -8.8 (corr 1.0); = the backtest's worst 4-d window (MYX 2025-09); P(kill 30 d) 1.4-3.7 %. CLOSED OPEN. Untested idea -> backlog CBS (stop on carry short legs).
+
+## CBS squeeze stop on carry short legs (think-through 05:2x UTC 11-30, before any run)
+No chat records (live EVAA squeeze, CBD). Mechanism: carry shorts coins whose longs pay high funding; those are crowded, often low-float pumps, and a squeeze is a positive-feedback cascade
+ (short liquidations buy). A stop sells the convexity back at the worst moment; it helps only if squeezes, once started, keep going more often than they retrace (LSH found the opposite
+ for listing shorts: stops hit retracing squeezes; result = selection, not the gap). Unstated: what an operator does is not a price stop but a size cap per name or exiting when funding
+ flips (the crowd leaves); also the weekly rebalance already exits most squeezed names at the next rebalance. Pitfall: a stop on a fat-tailed short always looks good on the worst
+ episodes (by construction) -> judge on ALL episodes vs a random-time cover placebo, include forgone funding, explore <= 2023, held-out 2024-26. Change my mind: 3-sigma stop improves
+ the mean episode change vs placebo in both samples AND cuts the worst 4-d window -> prereg ONE WF config; else stops cost more than they save here too (LSH-type selection).
+CBS a (is3_cbs.py, cbs.json): 1,609 short episodes; median +4-5 %/episode with funding; MAE p99 22-29 sigma; worst 1 % = 18 % / 39 % of losses (explore / held-out): the tail grew in 2024-26.

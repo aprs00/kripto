@@ -11756,14 +11756,17 @@
    "group": "T",
    "title": "Squeeze stop on carry's short legs (Binance): does covering a short after a k-sigma rise cut the tail without paying for it (precheck for a research-session WF)",
    "src": "CBD 11-30 (EVAA), backlog CBS, CRY, LSH",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T05:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "episode table: every carry short leg-episode (shipped lb 1 / every 7, bnall 1d weights) 2021-01..2026-10 with its hourly path (data/bn/klines_1h_all): max adverse excursion in entry-sigma units, episode return incl. funding; share of the short leg's losses from the worst 1 % of episodes",
-     "status": "planned"
+     "status": "done",
+     "result": "1,609 carry short episodes 2021-01..2026-10 (shipped lb 1/every 7; 99.6 % of short |w| has hourly data): explore n 880 mean +105 bp median +475 (funding incl.), held-out n 729 +254 / +405; max adverse excursion median 1.3-1.5 sigma, p90 6-7, p99 22-29 sigma; worst 1 % of episodes = 18 % (explore) / 39 % (held-out) of all short-episode losses",
+     "date": "2026-11-30",
+     "evidence": "cbs"
     },
     {
      "id": "b",

@@ -1,0 +1,110 @@
+{
+ "params": {
+  "lookback": 1,
+  "every_days": 7
+ },
+ "episodes": 1609,
+ "coverage_w": 0.996,
+ "explore": {
+  "n": 880,
+  "r_hold_mean_bp": 105.2,
+  "r_hold_median_bp": 474.7,
+  "worst1pct_share_of_losses": 0.183,
+  "mae_sig_q": {
+   "0.5": 1.53,
+   "0.9": 7.48,
+   "0.99": 28.84
+  },
+  "book_plain": {
+   "sr": 1.789,
+   "worst4d": -0.1137
+  },
+  "X2": {
+   "stopped": 378,
+   "stop_rate": 0.43,
+   "delta_stopped_mean_bp": 64.8,
+   "placebo_same_eps_mean_bp": 283.3,
+   "timing_edge_bp": -218.5,
+   "timing_edge_t_month": -1.73,
+   "all_eps_w_delta_sum": 0.0393,
+   "month_t": 0.46,
+   "book_sr": 1.83,
+   "book_worst4d": -0.1346
+  },
+  "X3": {
+   "stopped": 279,
+   "stop_rate": 0.317,
+   "delta_stopped_mean_bp": 80.6,
+   "placebo_same_eps_mean_bp": 658.7,
+   "timing_edge_bp": -578.0,
+   "timing_edge_t_month": -2.85,
+   "all_eps_w_delta_sum": 0.0407,
+   "month_t": 0.54,
+   "book_sr": 1.851,
+   "book_worst4d": -0.1321
+  },
+  "X4": {
+   "stopped": 214,
+   "stop_rate": 0.243,
+   "delta_stopped_mean_bp": 211.6,
+   "placebo_same_eps_mean_bp": 985.1,
+   "timing_edge_bp": -773.5,
+   "timing_edge_t_month": -3.33,
+   "all_eps_w_delta_sum": 0.0354,
+   "month_t": 0.55,
+   "book_sr": 1.863,
+   "book_worst4d": -0.1287
+  }
+ },
+ "heldout": {
+  "n": 729,
+  "r_hold_mean_bp": 253.5,
+  "r_hold_median_bp": 405.2,
+  "worst1pct_share_of_losses": 0.388,
+  "mae_sig_q": {
+   "0.5": 1.31,
+   "0.9": 6.23,
+   "0.99": 21.56
+  },
+  "book_plain": {
+   "sr": 1.058,
+   "worst4d": -0.1345
+  },
+  "X2": {
+   "stopped": 286,
+   "stop_rate": 0.392,
+   "delta_stopped_mean_bp": -341.7,
+   "placebo_same_eps_mean_bp": 396.6,
+   "timing_edge_bp": -738.4,
+   "timing_edge_t_month": -3.02,
+   "all_eps_w_delta_sum": -0.0759,
+   "month_t": -0.44,
+   "book_sr": 0.894,
+   "book_worst4d": -0.0899
+  },
+  "X3": {
+   "stopped": 192,
+   "stop_rate": 0.263,
+   "delta_stopped_mean_bp": -283.5,
+   "placebo_same_eps_mean_bp": 1145.5,
+   "timing_edge_bp": -1429.0,
+   "timing_edge_t_month": -4.34,
+   "all_eps_w_delta_sum": -0.027,
+   "month_t": -0.17,
+   "book_sr": 0.999,
+   "book_worst4d": -0.0928
+  },
+  "X4": {
+   "stopped": 128,
+   "stop_rate": 0.176,
+   "delta_stopped_mean_bp": -68.9,
+   "placebo_same_eps_mean_bp": 344.5,
+   "timing_edge_bp": -413.3,
+   "timing_edge_t_month": -0.84,
+   "all_eps_w_delta_sum": 0.0006,
+   "month_t": 0.0,
+   "book_sr": 1.039,
+   "book_worst4d": -0.095
+  }
+ }
+}
