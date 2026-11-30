@@ -1209,7 +1209,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Size (DSZ 11-30): 7.5 %/event, max 8 open; explore's pick 12.5 % failed on confirm (HFT −120 % = −14.9 % of book): explore had no >100 % squeeze.
 - Forward judge: scripts/delist_ledger.py (≥ 30 traded SEASONED (≥ 200 d listed; young reported only, DQY) since DQP 11-30, day-clustered power .75 (.61 at 20): mean AND median > +5 %, t > 2; MISSED guard, HL report-only column). Build checklist (DQB): 96 % of events are outside the live top-60.
 - **BUILT 2026-11-30 (research):** `delist_short@bn` shadow $2,000 + $200 twin (candidate, alloc 0): frozen spec card on live 4h bars (entry 0-4 h after the ledger's hour, est. −0.25 pp/event), exchangeInfo now ~hourly, scheduled coins join klines + funding. Not in main_bn: no kripto.research WF exists (gate clause), see backlog DQW.
-- Full detail of every sub-study: research/is3/dsq_summary.md.
+- DQX 11-30: WF blockers solved (lookahead bounded: A usually after the market knew; data complete; daily = hourly SR 1.75), design research/is3/dqx.json, DSR est .94 at risk. delist_short fixed to never hold past S−24h (a late daily exit: SR .99, DD −40 %). Detail: research/is3/dsq_summary.md.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.

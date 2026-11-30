@@ -12838,7 +12838,7 @@
    "group": "T",
    "title": "DQW blockers before the delist_short walk-forward (the only route of the DSQ edge into main_bn's money): lookahead of the announcement proxy, data coverage, daily-entry cost",
    "src": "backlog DQW (11-30 research), DSQ/DQL/DQR (research/is3/dqr_spec.json), research/studies/is3_dsq2.py, scripts/delist_ledger.py",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T20:30",
    "sessions": 1,
    "forms": [
@@ -12875,7 +12875,10 @@
      "evidence": "dqx"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "blockers solved (lookahead bounded, data complete, daily = hourly); WF design in dqx.json waits for a research session (events_file param + 1 WF); found and fixed delist_short holding past S-24h",
+   "closed": "2026-11-30"
   }
  ]
 }
