@@ -343,3 +343,4 @@ path that will really call it, not only its unit test.
   row's numbers come from the config the entry trades (tests/test_held_back.py::test_components_must_match).
 - 2026-11-30 (research): **DSRC: DSR trial count includes the strategy's idea-family InSilico forms** (research/dsr_family.json, held_back recounts; design.md changelog).
 - 2026-11-30 insilico SQF: scripts/squeeze_ledger.py (+ tests) logs live short-squeeze episodes per BN book and prices a 2x drift trim; added to the retro checklist (prompts/research.md) and CLAUDE.md commands. Why: SQT's only clean judge is events after the rule was written; without a tool that evidence would never be collected.
+- 2026-11-30 insilico BLK: assumptions row 23 (beta neutrality) added with evidence; rule: any post-hedge transform must re-hedge (CSQH).

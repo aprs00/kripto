@@ -12045,7 +12045,7 @@
    "group": "T",
    "title": "Beta-leak audit of the shipped 'neutral' books: do post-hedge steps (caps, masks, vol target, band, beta-1 fill) leave BTC beta that the SR is partly made of?",
    "src": "insilico CSQP/CSQH 11-30 (the funding exit's gain was masked-short beta), HBL 11-28 (beta-1 fill under-hedges young coins)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:07",
    "sessions": 1,
    "forms": [
@@ -12076,11 +12076,17 @@
     {
      "id": "d",
      "what": "extreme 60-d betas in the hedge (AKE -6.96 live): share of held coin-days with beta < 0 or > 4 on bnall, their weight x beta share of the BTC hedge leg, and hedging with beta clipped to [0, 3] vs raw on flow/xsmom/carry (realised beta, SR, worst 4-d, both samples). Fix only if realised |beta| or the tail improves in both samples",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "extreme betas (<0 or >4): 0.5 % of held coin-days 2021-23, 4.4 % 2024-26 (4-6 % of |w x beta|); hedge with beta clipped [0,3]: realised beta unchanged (|beta| <= .03), SR -.03..+.08 mixed (carry ho 1.049->1.019, xsmom ho 1.465->1.542), worst 4-d same. Pre-stated fix rule (beta or tail better in both samples) not met: no change.",
+     "date": "2026-11-30",
+     "evidence": "blk_d"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "Binance books' hedges hold (realised |beta| <= .03, caps/schedule/band do not leak, extreme betas harmless); the one leak found is a post-hedge mask (CSQ exit, CSQH) and HL lowvol's 60-d beta estimate (2024/26 SR mostly beta); live books ~neutral (main_bn flag = AKE squeeze beta); assumption row 23",
+   "closed": "2026-11-30"
   }
  ]
 }
