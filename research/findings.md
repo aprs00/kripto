@@ -1422,6 +1422,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - carry@bn alt short coin-days 2021–23: retail account L/S (all_acct_ls) low → next-day squeeze 2.7 % vs .8 % (pooled, ex-BTC), P&L −27 → +75 bp/d: mostly a coin trait; within-day only the rate (1.97 vs 1.14 %, t 2.3).
 - OI change, top-trader L/S, funding, age, vol: no dose. Exclude ratio < 1.625 (re-hedged): 1.774 → 1.863, random masks 1.49 (p 0), 2022 worse. Half-size: 1.865, every year ≥ plain.
 - Prereg held-out 2024–26-10: 1.049 → 1.274, placebo .887 (p 0), worst 4-d −13.5 → −7.7 %, 2/3 years: PASS. But mean gain .2 bp/d (alpha t .2), gain = AKE + MYX; lag-1 state (live can only see next-day archives) explore 1.69 < 1.77.
+- Forward (SQLG): live 11-10..29 flagged 2.1 % vs .5 % squeezes (n 442); verdict at 2,458 coin-days from 12-01 (~2027-03-15), z > 2 (backlog SQF).
 - SQR (is3_sqr.py, frozen lag-1 on unused books): beats random halving 6/6 cells but plain only 3/6 (xsmom@bn +.08/+.13; main_bn mix 2024–26 1.22 → 1.06): FEATURE (ranks bad shorts), not a rule.
 - SQPL (is3_sqpl.py): a slow coin trait, not a same-day state: lag 1 keeps 64 % / 110 % of the squeeze-rate gap (2021–23 / 2024–26), within-day t 4–5 at lags 0–3 in 2024–26. Lag-1 (live-usable) is a forward-ledger candidate; no WF on seen data.
 

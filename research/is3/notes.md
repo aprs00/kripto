@@ -2487,3 +2487,4 @@ No chat records. The trait (retail-shorted coins squeeze ~2x more) should matter
 SQR a/b/c (is3_sqr.py, sqr.json): lag-1 rule beats random masks 6/6 but plain only 3/6 (xsmom +.08/+.13, main_bn mix ho -.16). CLOSED FEATURE.
 SQLG a (scripts/squeeze_ledger.py retail flag, tests, sqlg_a.json): live EVAA flagged, AKE not. b/c (non-squeeze controls, power) due for the next session.
 SQLG a fix: the ledger's lag 1 (day before the trim day) = SQP lag 0 (not live-usable); flag now uses lag 2 (= SQP lag 1). EVAA 1.48 flagged, AKE 2.05 not: unchanged.
+SQLG b/c (is3_sqlg.py, sqlg_bc.json): live 442 short coin-days: flagged 2.1 % vs .5 % squeezes; power 2,458 coin-days ~2027-03-15; forward clause in backlog SQF. CLOSED OPEN.

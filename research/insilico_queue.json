@@ -12392,7 +12392,7 @@
    "group": "T",
    "title": "Squeeze ledger gains the lag-1 retail-ratio flag (SQP/SQR feature) so live episodes score it forward",
    "src": "insilico SQF/SQP/SQR 11-30, backlog SQF",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T11:40",
    "sessions": 0,
    "forms": [
@@ -12407,15 +12407,24 @@
     {
      "id": "b",
      "what": "also log NON-squeeze controls: every live BN short coin-day's lag-1 ratio and next-day max move, so the forward squeeze rate by flag (2.0 vs 1.1 % in history) accrues; output research/squeeze_forward.json",
-     "status": "planned"
+     "status": "done",
+     "result": "live 11-10..11-29 ($1,000/shadow BN books, unique alt short coin-days 442, all with a ratio): flagged (lag-1 retail < 1.6253) 5/240 squeezes = 2.1 %, unflagged 1/202 = .5 % (squeezes: BTW, EVAA x2, IDOL, INIT flagged; AKE not). Out-of-sample for SQP (data after 10-31) but before registration; same direction as history.",
+     "date": "2026-11-30",
+     "evidence": "sqlg_bc"
     },
     {
      "id": "c",
      "what": "power: from the 2024-26 rates (3.8 vs 1.7 % within-day) and live short coin-days per month, months until a forward rate difference has t > 2; write it in backlog SQF",
-     "status": "planned"
+     "status": "done",
+     "result": "power: history 2024-26 lag-1 flag 3.5 % vs 1.7 % (flag share .33, n 15,977) -> 2,458 coin-days for z > 2 at 80 % power; live ~707 coin-days/month -> ~3.5 months (~2027-03-15). Forward clause written in backlog SQF.",
+     "date": "2026-11-30",
+     "evidence": "sqlg_bc"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "squeeze ledger flags live squeezes by the live-usable retail ratio; first 19 live days agree with history (2.1 vs .5 %); forward verdict ~2027-03-15 at 2,458 coin-days (z > 2)",
+   "closed": "2026-11-30"
   }
  ]
 }

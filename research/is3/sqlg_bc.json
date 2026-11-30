@@ -1,0 +1,72 @@
+{
+ "live_coin_days": 442,
+ "days": 19,
+ "with_ratio": 442,
+ "live_by_flag": {
+  "False": {
+   "rate": 0.005,
+   "n": 202,
+   "squeezes": 1
+  },
+  "True": {
+   "rate": 0.0208,
+   "n": 240,
+   "squeezes": 5
+  }
+ },
+ "live_squeezes": [
+  {
+   "coin": "AKE",
+   "day": "2026-11-13",
+   "retail_lag": 2.04718218,
+   "flag": false,
+   "sq": true
+  },
+  {
+   "coin": "BTW",
+   "day": "2026-11-19",
+   "retail_lag": 1.04755043,
+   "flag": true,
+   "sq": true
+  },
+  {
+   "coin": "EVAA",
+   "day": "2026-11-28",
+   "retail_lag": 0.96413455,
+   "flag": true,
+   "sq": true
+  },
+  {
+   "coin": "EVAA",
+   "day": "2026-11-29",
+   "retail_lag": 1.48119144,
+   "flag": true,
+   "sq": true
+  },
+  {
+   "coin": "IDOL",
+   "day": "2026-11-21",
+   "retail_lag": 1.53464567,
+   "flag": true,
+   "sq": true
+  },
+  {
+   "coin": "INIT",
+   "day": "2026-11-26",
+   "retail_lag": 0.57427732,
+   "flag": true,
+   "sq": true
+  }
+ ],
+ "history_2024_26": {
+  "rate_flagged": 0.0351,
+  "rate_unflagged": 0.0168,
+  "flag_share": 0.327,
+  "n": 15977
+ },
+ "power": {
+  "coin_days_needed": 2458,
+  "live_coin_days_per_month": 707.2,
+  "months": 3.5
+ }
+}
