@@ -12590,7 +12590,7 @@
    "group": "T",
    "title": "DSQ shadow event book pre-build checks for the 12-01 research build (DQB checklist): can live see an announcement, known-answer fixture, when the forward clause can be judged",
    "src": "insilico TUE 11-30 slate (backlog item 1), DSQ/DQB/DSR in backlog, research/studies/is3_dsq2.py",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T12:50",
    "sessions": 1,
    "forms": [
@@ -12613,10 +12613,16 @@
     {
      "id": "c",
      "what": "power/timing: 2024-26 event rate and uncrowded-bucket share -> expected date of 20 traded ledger events; with a $2,000 shadow + $200 twin, how many fills per month and the 00 min-order share",
-     "status": "planned"
+     "status": "done",
+     "result": "rate 4.9 traded/mo (12 m) .. 2.9 (6 m), 20 traded ~2027-04..06; day-clustered power .61 at 20 (not .76), .75 at 30, false pass .03: look moved to 30 (written before any event); $200 twin $20/event > $5 min",
+     "date": "2026-11-30",
+     "evidence": "dqp_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "pre-build checks done: live cache has 0 scheduled perps (pipeline unverified until the first batch, MISSED guard stands); 3-event known-answer fixture reproduces the confirm run; the forward look was underpowered under day clustering (.61) -> moved to 30 events",
+   "closed": "2026-11-30"
   }
  ]
 }

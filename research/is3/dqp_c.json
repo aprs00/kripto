@@ -1,0 +1,36 @@
+{
+ "uncrowded_events": 92,
+ "settle_days": 60,
+ "events_per_day_mean": 1.53,
+ "events_per_day_max": 6,
+ "power": {
+  "20": 0.605,
+  "30": 0.746,
+  "40": 0.851
+ },
+ "days_at_20": 13.0,
+ "false_pass_median_1pct": {
+  "20": 0.026,
+  "30": 0.022
+ },
+ "traded_share": 0.68,
+ "rates": {
+  "2025-11-01..2026-11-01": {
+   "delistings_per_month": 7.17,
+   "traded_per_month": 4.9,
+   "date_20_traded": "2027-04-04"
+  },
+  "2026-05-01..2026-11-01": {
+   "delistings_per_month": 4.3,
+   "traded_per_month": 2.94,
+   "date_20_traded": "2027-06-26"
+  }
+ },
+ "sizing": {
+  "shadow_2000_per_event_usd": 200,
+  "twin_200_per_event_usd": 20,
+  "bn_min_usd": 5,
+  "max_open": 8,
+  "twin_fits": true
+ }
+}

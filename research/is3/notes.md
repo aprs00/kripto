@@ -2517,3 +2517,4 @@ No chat records (build prep for the 12-01 research session). Unstated by DQB: th
 Change my mind: a cached TRADING perp with deliveryDate now -> pipeline proven early; none -> unverified, guard stands. The fixture must reproduce is3_dsq2.trade() exactly.
 DQP a (dqp_a.json): 0 TRADING perps with deliveryDate, 137 SETTLING keep S; last settlement 10-28 < ledger start. 2026: 68 delistings in 10 months (~1.6/week).
 DQP b (is3_dqp.py, dqp_fixture.json): 3-event known-answer fixture (SWELL +12.2 %, HFT -120.3 %, DAM untraded >5 bucket) reproduces dsq_confirm; study S = deliveryDate + 1 h in 50/76 events -> live replay uses deliveryDate.
+DQP c (is3_dqp_c.py, dqp_c.json): 4.9 -> 2.9 traded/month; clustered power .61 at 20 events (not .76), .75 at 30, false pass .03 -> look moved to 30 (ledger look_clause + backlog, before any event). CLOSED OPEN.
