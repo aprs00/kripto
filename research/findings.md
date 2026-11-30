@@ -1307,6 +1307,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Cause: vol_target on 4h covariance. Late-Nov 2026 the live weights are .25 ex-ante on 4h cov but .30–.39 on daily cov (hedged book's 4h returns positively autocorrelated; per-coin 1d/4h vol .93).
 - Long run it washes out: bn100 2020–26 blend leg 4h vs 1d realised vol .275 vs .267 (1.03), SR 1.50 vs 1.68 (~1 se); HL main .96. Live 220-d panel mix 1.20 (hot now). Live main_bn 27 % vol / 17 d.
 - BN backtest vol/DD expectations stand (±5 % long-run); watch live 60-d vol > 30 % → main_scale on the 4h book (backlog RLGW).
+- RLV 11-30 (rlv_a/b.json): live main_bn 32 % [26, 44] (21 d) vs the current mix replayed on live 4h bars 23 % (x1.49 on 18 d, corr .84): live holdings (pre-LDD micro-caps, old mix), not the bar size; RLGW now compares with the replica first (main_scale prints it).
 
 ### FSC fspread_hold@pair income compression (2026-11-29 insilico, research/studies/is3_fsc.py, not registered) → OPEN (structural convergence; expect 0–2 %/yr, falling)
 - Pair 1d, eligible top-20: top-5 |14-d HL−BN funding spread| .83/.61/.45/.26/.24/.20/.13/.13 per half 2023H1–2026H2 (HAC slope −.15/yr, t −5.4); median .30 → .03–.05 (t −4.5).

@@ -275,3 +275,14 @@ def test_live_no_trade_band_matches_research_band(tmp_path):
     band = P.no_trade_frac() * P.book_equity(s, "main_bn", marks)[0]
     assert "AKE" not in got and abs(0.007 * 1000) < band
     assert got["SOL"] > 0 and got["EVAA"] == -3.0
+
+
+def test_main_scale_live_vol_and_rlgw_known_answer():
+    """RLV 11-30: alternating +-1 % daily returns -> vol = .01*sqrt(365)*sqrt(n/(n-1)); the interval contains it; RLGW fires only above 30 % with lo > 25 %."""
+    import numpy as np, pandas as pd
+    from scripts.main_scale import live_vol, rlgw_flag
+    r = pd.Series([0.01, -0.01] * 30)
+    v, lo, hi, n = live_vol(r)
+    assert n == 60 and abs(v - 0.01 * np.sqrt(365) * np.sqrt(60 / 59)) < 1e-9 and lo < v < hi
+    assert rlgw_flag(0.35, 0.27) and not rlgw_flag(0.35, 0.24) and not rlgw_flag(0.29, 0.26)
+    assert np.isnan(live_vol(pd.Series([0.01, 0.02]))[0])

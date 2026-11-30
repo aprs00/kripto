@@ -43,6 +43,31 @@ def mix_returns(cfg: dict, venue: str, panel: dict, dataset: str | None = None) 
     return r[on.reindex(r.index).fillna(False)]
 
 
+def live_vol(r: pd.Series, q: float = 0.90) -> tuple[float, float, float, int]:
+    """RLV 11-30: (vol, lo, hi, n) of a live daily return series, chi-square interval at level q (normal returns; jumps make it optimistic)."""
+    from scipy import stats
+    r = r.dropna()
+    n = len(r)
+    if n < 3:
+        return float("nan"), float("nan"), float("nan"), n
+    s = float(r.std() * np.sqrt(365))
+    a = (1 - q) / 2
+    return s, s * float(np.sqrt((n - 1) / stats.chi2.ppf(1 - a, n - 1))), s * float(np.sqrt((n - 1) / stats.chi2.ppf(a, n - 1))), n
+
+
+def rlgw_flag(vol: float, lo: float) -> bool:
+    """backlog RLGW as rewritten by RLV 11-30: live ledger vol > 30 % with its 90 % interval above the 25 % target. When it fires, compare live with
+    its replica on live's own bars (scripts.live_vs_backtest --main --daily) BEFORE changing the scale source: replica at target = the excess is
+    live holdings/execution (fix that), replica hot too = measure the scale on the bar size live trades."""
+    return bool(vol > 0.30 and lo > TARGET)
+
+
+def ledger_returns(book: str) -> pd.Series:
+    from scripts.ledger_decomp import decompose
+    d = decompose(P.Store(), book)
+    return (d["d_eq"] / d["equity"]) if not d.empty else pd.Series(dtype=float)
+
+
 def main():
     cfg, risk = P.load_cfg()
     out = {}
@@ -51,6 +76,12 @@ def main():
         s, vol = scale_from_returns(r)
         out[book] = round(s, 3)
         print(f"{book}: mix realised vol {vol:.1%} over the last {min(len(r), DAYS)} days (data to {r.index[-1]:%Y-%m-%d}) -> scale {s:.2f}")
+        try:
+            lv, lo, hi, n = live_vol(ledger_returns(book).iloc[-60:])
+            print(f"  live ledger vol {lv:.1%} [{lo:.1%}, {hi:.1%}] over {n} days"
+                  + ("  RLGW FIRES: run live_vs_backtest --main --daily first (backlog RLGW)" if rlgw_flag(lv, lo) else ""))
+        except Exception as e:
+            print(f"  live ledger vol unavailable: {e!r}")
     if "--write" in sys.argv:
         risk["main_scale"] = out
         nxt = (pd.Timestamp.now("UTC").normalize() + pd.offsets.MonthBegin(1)).strftime("%Y-%m-%d")

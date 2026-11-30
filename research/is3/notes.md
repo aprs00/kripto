@@ -2269,3 +2269,4 @@ No chat records (backlog RLGW). RLG: main_bn live ran ~1.2x hot vs its 1d replic
  band 11-29 (LDD), so the pre-11-26 days measure a different book; daily-UTC first-mark returns are the common clock for all three books. Change my mind: live vol interval entirely above 25 % in
  main_bn after the changes -> the RLGW rule (scale from the 4h book) applies on 12-01; interval covering 25 % -> main_scale as written, quote the interval.
 RLV a/b (is3_rlv.py, rlv_a/b.json, data/is3/rlv_b_lvb.txt): main_bn live 32-35 % vs its current-mix replica on live 4h bars 23 % (x1.49); HL main 18.6 vs 15.1. The 4h book is at target: RLGW's 'scale from 4h' would not fix it; the excess = pre-LDD holdings. Re-measure post-fix at 30 d.
+RLV c: main_scale prints live ledger vol + RLGW flag (test). CLOSED OPEN.

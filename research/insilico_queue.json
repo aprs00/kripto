@@ -11117,7 +11117,7 @@
    "group": "T",
    "title": "main_bn / HL main live realised vol vs the vol target before the 12-01 main_scale run (backlog RLGW clause: > 30 % -> scale from the 4h book)",
    "src": "backlog RLGW (insilico RLG 11-29, research/is3/rlg_c.json)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T00:51",
    "sessions": 1,
    "forms": [
@@ -11140,10 +11140,16 @@
     {
      "id": "c",
      "what": "c: scripts.main_scale prints each book's live ledger vol (n days, interval) next to the backtest vol and flags the RLGW clause (live > 30 % with interval low end > 25 %) mechanically; known-answer test",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts.main_scale prints live ledger vol (60 d, chi2 90 %) + RLGW flag; known-answer test; today main 17.2 % [13.7, 23.4] no, main_bn 32.2 % [25.7, 43.6] FIRES -> per the rewritten clause compare with the replica first (b: 23 %, holdings not bars); backlog RLGW rewritten",
+     "date": "2026-11-30",
+     "evidence": "rlv_b"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "main_bn live vol 32-35 % vs its replica on live 4h bars 23 %: excess = pre-LDD holdings, not bar size; RLGW rewritten (replica first) and printed by main_scale; re-measure post-fix at 30 d",
+   "closed": "2026-11-30"
   },
   {
    "id": "EXP2",
