@@ -2440,3 +2440,10 @@ No chat records (CSQH: a post-hedge mask turned a 'carry quality' rule into long
 BLK a/b (is3_blk.py, blk_ab.json): BN books' hedges hold (|beta| <= .03, caps do not leak). HL lowvol: realised beta .06-.12 in 2024/26 with ex-ante 0 = 60-d beta estimation error (net weight +.16-.25 dollars long by construction); 2024/26 lowvol SR is mostly beta.
 BLK c (is3_blk_c.py, blk_c.json): live books ~neutral; the main_bn +.31 flag = AKE's squeeze beta -6.96 (one coin). Added form d: extreme betas inside hedge_beta.
 BLK d (is3_blk_d.py, blk_d.json): extreme betas rising but harmless; clip changes nothing. CLOSED OPEN; assumptions row 23.
+
+## LHS live hedge sanity (think-through 11:1x UTC 11-30, before any run)
+No chat records. Live BN books compute their BTC hedge on the live 4h panel (venue_bn, data/bn/live_4h, 60 d). A coin in a squeeze gets an absurd trailing beta (AKE -6.96 on 1d); if the hedge
+ uses it, the BTC leg absorbs -w x beta of one coin (a -4 % AKE short with beta -7 -> the hedge shorts .28 of equity less BTC, i.e. makes the book .28 LONG beta in true terms). Unstated: the
+ squeezed coin is also the one whose true beta is least known; shrinkage toward 1 is the textbook fix. Change my mind (written before the run): any coin moving a book's BTC leg by > .05 of equity
+ through a beta < 0 or > 4 -> clip/shrink live (a code change for a research session, general rationale: a hedge must not depend on one coin's squeeze); none -> no change.
+LHS a/b/c (is3_lhs.py, lhs_abc.json): live hedge sees AKE -.48 (4h), not -7 (1d); books ~0 on 4h betas, max extreme-beta effect .015 < .05 trigger. 1d vs 4h betas corr .68: neutrality is estimator-dependent at +-.2. CLOSED OPEN, no change.

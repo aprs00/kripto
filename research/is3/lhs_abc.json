@@ -1,0 +1,258 @@
+{
+ "a_flagged": [
+  {
+   "coin": "AIN",
+   "beta_4h": 0.5,
+   "beta_1d": 2.09
+  },
+  {
+   "coin": "AKE",
+   "beta_4h": -0.48,
+   "beta_1d": -6.96
+  },
+  {
+   "coin": "BLESS",
+   "beta_4h": 0.85,
+   "beta_1d": -0.78
+  },
+  {
+   "coin": "IDOL",
+   "beta_4h": 0.33,
+   "beta_1d": 1.6
+  },
+  {
+   "coin": "INIT",
+   "beta_4h": 0.52,
+   "beta_1d": 1.79
+  },
+  {
+   "coin": "JCT",
+   "beta_4h": 1.94,
+   "beta_1d": 3.01
+  }
+ ],
+ "a_n_held": 31,
+ "a_corr_4h_1d": 0.68,
+ "b": [
+  {
+   "book": "main_bn",
+   "exante_4h": 0.066,
+   "exante_1d": 0.263,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:blend_nested@bn",
+   "exante_4h": -0.041,
+   "exante_1d": 0.162,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:carry@bn",
+   "exante_4h": 0.002,
+   "exante_1d": -0.018,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:carry_trend@bn",
+   "exante_4h": -0.014,
+   "exante_1d": -0.036,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:flow@bn",
+   "exante_4h": -0.006,
+   "exante_1d": 0.128,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:xsmom@bn",
+   "exante_4h": -0.023,
+   "exante_1d": 0.024,
+   "missing_4h_px": []
+  },
+  {
+   "book": "shadow:xsmom_k@bn",
+   "exante_4h": -0.006,
+   "exante_1d": -0.02,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:blend_nested@bn",
+   "exante_4h": 0.128,
+   "exante_1d": 0.338,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:carry@bn",
+   "exante_4h": 0.026,
+   "exante_1d": 0.021,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:carry_trend@bn",
+   "exante_4h": 0.093,
+   "exante_1d": 0.092,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:flow@bn",
+   "exante_4h": 0.154,
+   "exante_1d": 0.25,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:main_bn",
+   "exante_4h": -0.017,
+   "exante_1d": 0.146,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:xsmom@bn",
+   "exante_4h": 0.002,
+   "exante_1d": 0.037,
+   "missing_4h_px": []
+  },
+  {
+   "book": "small:xsmom_k@bn",
+   "exante_4h": -0.023,
+   "exante_1d": -0.051,
+   "missing_4h_px": []
+  }
+ ],
+ "c": {
+  "main_bn": {
+   "extreme_share_held_bars": 0.048,
+   "max_abs_btc_leg_from_extreme": 0.015,
+   "at": "2026-11-30 08:00:00+00:00",
+   "coins_then": {
+    "AKE": 0.015
+   }
+  },
+  "shadow:blend@bn": {
+   "extreme_share_held_bars": 0.02,
+   "max_abs_btc_leg_from_extreme": 0.001,
+   "at": "2026-11-18 12:00:00+00:00",
+   "coins_then": {}
+  },
+  "shadow:blend_nested@bn": {
+   "extreme_share_held_bars": 0.037,
+   "max_abs_btc_leg_from_extreme": 0.014,
+   "at": "2026-11-30 08:00:00+00:00",
+   "coins_then": {
+    "AKE": 0.014
+   }
+  },
+  "shadow:carry@bn": {
+   "extreme_share_held_bars": 0.075,
+   "max_abs_btc_leg_from_extreme": 0.004,
+   "at": "2026-11-26 16:00:00+00:00",
+   "coins_then": {}
+  },
+  "shadow:carry_trend@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "shadow:flow@bn": {
+   "extreme_share_held_bars": 0.039,
+   "max_abs_btc_leg_from_extreme": 0.015,
+   "at": "2026-11-21 04:00:00+00:00",
+   "coins_then": {
+    "AKE": -0.014
+   }
+  },
+  "shadow:ladder@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "shadow:tsmom@bn": {
+   "extreme_share_held_bars": 0.01,
+   "max_abs_btc_leg_from_extreme": 0.003,
+   "at": "2026-11-26 16:00:00+00:00",
+   "coins_then": {}
+  },
+  "shadow:xsmom@bn": {
+   "extreme_share_held_bars": 0.04,
+   "max_abs_btc_leg_from_extreme": 0.012,
+   "at": "2026-11-21 04:00:00+00:00",
+   "coins_then": {
+    "AKE": -0.011
+   }
+  },
+  "shadow:xsmom_k@bn": {
+   "extreme_share_held_bars": 0.024,
+   "max_abs_btc_leg_from_extreme": 0.002,
+   "at": "2026-11-18 12:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:blend@bn": {
+   "extreme_share_held_bars": 0.011,
+   "max_abs_btc_leg_from_extreme": 0.003,
+   "at": "2026-11-20 12:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:blend_nested@bn": {
+   "extreme_share_held_bars": 0.01,
+   "max_abs_btc_leg_from_extreme": 0.014,
+   "at": "2026-11-30 08:00:00+00:00",
+   "coins_then": {
+    "AKE": 0.014
+   }
+  },
+  "small:carry@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:carry_trend@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:flow@bn": {
+   "extreme_share_held_bars": 0.064,
+   "max_abs_btc_leg_from_extreme": 0.012,
+   "at": "2026-11-26 16:00:00+00:00",
+   "coins_then": {
+    "AKE": 0.012
+   }
+  },
+  "small:ladder@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:main_bn": {
+   "extreme_share_held_bars": 0.025,
+   "max_abs_btc_leg_from_extreme": 0.013,
+   "at": "2026-11-29 04:00:00+00:00",
+   "coins_then": {
+    "AKE": 0.013
+   }
+  },
+  "small:tsmom@bn": {
+   "extreme_share_held_bars": 0.0,
+   "max_abs_btc_leg_from_extreme": 0.0,
+   "at": "2026-11-10 00:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:xsmom@bn": {
+   "extreme_share_held_bars": 0.188,
+   "max_abs_btc_leg_from_extreme": 0.003,
+   "at": "2026-11-20 20:00:00+00:00",
+   "coins_then": {}
+  },
+  "small:xsmom_k@bn": {
+   "extreme_share_held_bars": 0.031,
+   "max_abs_btc_leg_from_extreme": 0.002,
+   "at": "2026-11-20 12:00:00+00:00",
+   "coins_then": {}
+  }
+ }
+}

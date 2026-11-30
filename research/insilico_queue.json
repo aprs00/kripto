@@ -12094,27 +12094,39 @@
    "group": "T",
    "title": "Live hedge sanity: the 60-d betas the live Binance books hedge with (4h panel) vs daily betas; squeeze coins (AKE -7 on 1d) and what they do to the live BTC hedge",
    "src": "insilico BLK c 11-30 (main_bn ex-ante +.31 on 1d betas = AKE)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:13",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "betas of every held BN coin from data/bn/live_4h (strategies.beta_to on the 4h close panel, 60 d) vs the bnall 1d betas: list |diff| > 1 and negative betas; AKE on both",
-     "status": "planned"
+     "status": "done",
+     "result": "held BN coins (n from positions): 4h vs 1d 60-d betas corr .68; flagged 6: AKE 4h -.48 vs 1d -6.96, BLESS .85 vs -.78, JCT 1.94 vs 3.01, AIN/IDOL/INIT ~.4-.5 vs 1.6-2.1. The live hedge never saw -7.",
+     "date": "2026-11-30",
+     "evidence": "lhs_abc"
     },
     {
      "id": "b",
      "what": "ex-ante beta of every live BN book with the 4h betas (what the live hedge sees): ~0 = the hedge is internally consistent; then the gap to 1d betas = estimation noise the hedge carries",
-     "status": "planned"
+     "status": "done",
+     "result": "ex-ante beta with the 4h betas the hedge uses: $1,000/shadow BN books -.04..+.07 (main_bn +.066); with 1d betas +.26 (main_bn), +.16 (blend_nested): the 1d view's 'leak' is beta-estimator disagreement, not a hedge fault. small twins +.09..+.15 (rounding to min orders).",
+     "date": "2026-11-30",
+     "evidence": "lhs_abc"
     },
     {
      "id": "c",
      "what": "time series since 11-10: share of held coin-bars with 4h beta < 0 or > 4 and the BTC-leg change those coins cause (w x beta), max per book; decision: clip/shrink in live only if a coin moved a book's BTC leg by > .05 of equity (written before the run)",
-     "status": "planned"
+     "status": "done",
+     "result": "since 11-10 at every 4h bar: coins with 4h beta < 0 or > 4 = 0-19 % of held coin-bars, max BTC-leg effect .002-.015 of equity (AKE) per book; pre-written trigger .05 never reached -> no clip/shrink.",
+     "date": "2026-11-30",
+     "evidence": "lhs_abc"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "live BN hedges are internally consistent (ex-ante ~0 on the 4h betas they use; extreme-beta coins move the BTC leg <= .015); 1d and 4h 60-d betas disagree (corr .68), so 'neutral' is estimator-dependent at the +-.2 level; no change",
+   "closed": "2026-11-30"
   },
   {
    "id": "LVBT",
