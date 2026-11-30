@@ -1,0 +1,9 @@
+{"a": {"prereg_total": 47, "unresolved": {"CSQ_short_exit_negative_funding": "CSQX batches 2026-12-01_csqx(_base).json ready, 4 WF; CSQH: re-hedged gain -.03 carry / +.06 carry_trend, main_bn mix -.01", "V1E_thin_fade_h180": "study, confirm sample 12-01..12-14, due 12-14, no WF"},
+  "resolved_by_queue_close": 45,
+  "backlog_wf_ready": {"CSQX": "batch ready, recommend drop", "XSH": "one config written, no batch; XLP: books already short the picks 73/89 % of pick-days -> LOW", "BRD": "batch 2027-01-02_brd.json, HL refit session, keep date", "DSQ": "BUILD not WF (DQB checklist); forward ledger 0 events since 11-28 (pipeline unproven, DSR clause)"},
+  "dsr_cost": {"CSQX": 4, "XSH": 2, "BRD": 1, "DSQ": 0}},
+ "b": {"csqx_probe_gb": {"carry": 0.46, "carry_trend": 0.52},
+  "csqx_beta": "CSQP: ~40 % of the as-shipped gain is BTC beta (book net long +.03-.04 after masking shorts post-hedge); re-hedged arm -.03/+.06 < .1 bar; as-shipped arm would clear on beta alone -> fails the sr_diff --btc test by construction; no WF",
+  "dsq_beta": "DSK: hedged book SR 1.50-1.65 vs 1.75 (beta share ~.1-.25 SR); DSP market-relative confirm median +15.5 % vs placebo +.66 %: mostly idiosyncratic; corr main_bn mix -.003 (DSB c)",
+  "xsh": "no batch; books already hold the losers short (XLP) -> a WF would measure overlap"},
+ "slate": ["NO WF on 12-01: close CSQX OPEN/no change (re-hedged gain below the bar, the shipped-arm gain = beta)", "BUILD the DSQ shadow event book per DQB checklist (0 DSR; real depth-walk fills next to the ledger's modelled ones)", "E1+LQ1+main_scale (12-01) unchanged", "XSH stays LOW (no WF)", "BRD stays 2027-01-02"]}

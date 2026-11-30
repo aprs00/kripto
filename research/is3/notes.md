@@ -2507,3 +2507,7 @@ No chat records. If being squeeze-prone is a slow coin trait (SQPL), a coin's ow
  Unstated: after a squeeze the shorts are flushed, so the NEXT squeeze needs new fuel: recidivism may be weak right after (30 d) and stronger at 90-180 d. Change my mind: rate with >= 1 squeeze in 90 d
  >= 1.5x base, monotone in count, within-day too -> filter test; flat -> squeezes are one-off events and the retail ratio's information is not just squeeze history.
 SQRC a/c (is3_sqrc.py, sqrc_a.json): no coin-level recidivism (within-day t ~0); retail flag independent of history. CLOSED OPEN.
+
+## TUE 12-01 slate (12:5x UTC 11-30)
+No chat records (triage). 47 preregs: 45 closed via their items; open = CSQ (CSQX WF) + V1E (study, 12-14). CSQX probe .46/.52 GB but fails the beta test (shipped arm ~40 % beta; re-hedged < bar).
+Slate (backlog item 1): NO WF 12-01; close CSQX; build the DSQ shadow event book (0 DSR). XSH LOW (books hold it), BRD 01-02. CLOSED OPEN.

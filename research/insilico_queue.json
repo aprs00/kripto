@@ -12550,27 +12550,39 @@
    "group": "T",
    "title": "Tuesday 12-01 research slate after the CSQX drop recommendation: what deserves the freed walk-forward budget (precheck/triage, no WF here)",
    "src": "insilico CSQH 11-30 (recommend dropping CSQX's 4 WFs), backlog Z1-INPUT, research/is3/prereg.json (47 entries)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T12:03",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "list every pre-registration in research/is3/prereg.json and every backlog item marked WF-ready that has no WF result yet: name, prior, blocker (data/date/engine), DSR cost; read each one's finding in full (not its index line)",
-     "status": "planned"
+     "status": "done",
+     "result": "47 preregs: 45 resolved by queue closes, open = CSQ (CSQX 4 WF, recommend drop) + V1E (study, due 12-14); backlog WF-ready: CSQX, XSH (no batch, LOW), BRD (01-02), DSQ = build (0 DSR)",
+     "date": "2026-11-30",
+     "evidence": "tue_ab"
     },
     {
      "id": "b",
      "what": "for the top 2 by expected value: does a batch file exist, probe RAM (research_run --probe), and does its rule pass sr_diff --btc thinking (would a beta-only gain pass it?)",
-     "status": "planned"
+     "status": "done",
+     "result": "CSQX probe .46/.52 GB; its shipped-arm gain is ~40 % BTC beta, re-hedged -.03/+.06 < .1 -> fails the beta test, no WF; DSQ book corr -.003, mkt-rel median +15.5 % vs placebo .66 % (mostly idiosyncratic) -> build; XSH overlaps books",
+     "date": "2026-11-30",
+     "evidence": "tue_ab"
     },
     {
      "id": "c",
      "what": "write the ranked slate into backlog 'Next priorities (2026-11-30 research)' item 1 (replacing CSQX if the research session agrees), including 'no WF' if nothing qualifies (Z1-INPUT: DSQ event book build is a build, not a WF)",
-     "status": "planned"
+     "status": "done",
+     "result": "backlog 'Next priorities (2026-11-30 research)' item 1 = NO WF 12-01: close CSQX, build DSQ shadow event book; XSH LOW, BRD 01-02 unchanged",
+     "date": "2026-11-30",
+     "evidence": "tue_ab"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "triage: no WF qualifies for 12-01 (CSQX re-hedged gain below bar, shipped-arm gain = beta); freed budget -> DSQ shadow event book build (0 DSR)",
+   "closed": "2026-11-30"
   }
  ]
 }
