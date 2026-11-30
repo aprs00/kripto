@@ -11956,14 +11956,17 @@
    "group": "T",
    "title": "CSQX precheck: the frozen negative-funding short exit inside main_bn's mix, its power, and its interaction with the SQT drift trim",
    "src": "backlog CSQX (WF Tue 12-01), insilico CSQ/CSR/SQT 11-30",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T10:55",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "main_bn mix (.5 flow + .5 blend_nested top3, x main_scale) with the exit applied to the carry and carry_trend legs only (CSR: never book-wide), bnall 1d explore 2021-23 / held-out 2024-26: SR, worst 4-d, per year vs the plain mix; descriptive only (no WF)",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn mix with the exit inside blend_nested's carry/carry_trend legs: explore SR 2.023->2.284, worst 4-d -10.2 -> -11.0; held-out 1.223->1.245, -10.2 -> -10.3; full diff +.14 se .08 p_le0 .03, 5/7 yrs (2025 .47->.31). Nested choice unchanged (carry, carry_trend, xsmom).",
+     "date": "2026-11-30",
+     "evidence": "csqp_a"
     },
     {
      "id": "b",
@@ -11976,16 +11979,25 @@
     {
      "id": "c",
      "what": "interaction: exit + SQT K2 trim together vs each alone on carry@bn (both samples): additive, redundant or conflicting (the exit removes shorts paying carry; the trim cuts squeezed ones whose funding stayed positive)",
-     "status": "planned"
+     "status": "done",
+     "result": "carry@bn (5 bp): plain 1.774/1.049, trim 1.815/1.159, exit 1.832/1.340, exit+trim 1.851/1.487 (explore/held-out SR); worst 4-d held-out -13.5/-10.6/-12.3/-9.4: additive. Exit worsens explore worst 4-d -11.4 -> -13.5 (LUNA 2022-05-12; carry_trend -7.4 -> -9.0, 2022-06-16): crash-time negative funding covers profitable shorts.",
+     "date": "2026-11-30",
+     "evidence": "csqp_c"
     },
     {
      "id": "d",
      "what": "diagnosed fix (CSQP c: exit worsens the LUNA 2022-05 worst 4-d, carry -11.4 -> -13.5 %, carry_trend -7.4 -> -9.0: market-wide negative funding in a crash covers the shorts that are paying): exit only when the coin's funding <= 0 AND the cross-sectional median funding that day > 0 (idiosyncratic flip). Descriptive, both samples already seen: report SR, worst 4-d, years; a CSQX arm only if worst 4-d is no worse than plain in both samples",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "idio flip (own funding <= 0 AND median > 0; median <= 0 on 5 % of days): carry explore 1.774 -> 1.622 (worst 4-d -14.1 %), carry_trend 2.272 -> 2.220: WORSE than the plain exit, so 'market-wide flip' is not the tail's cause. Diagnosis (csqp_beta.json): the mask is applied AFTER the BTC hedge -> net weight +.03-.04, diff beta .03-.05, beta = ~40 % of the gain, residual alpha t .3-1.3; on BTC < -5 % days the exit loses 35-39 bp. Fix for CSQX: re-hedge after the mask.",
+     "date": "2026-11-30",
+     "evidence": "csqp_d"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "the negative-funding exit's gain is ~40 % BTC beta (mask after the hedge leaves the book net long), residual alpha t .3-1.3, crash tail worse (LUNA); idio-flip fix worse; main_bn mix +.14 SR; additive with the trim; CSQX must re-hedge after the mask",
+   "closed": "2026-11-30"
   }
  ]
 }

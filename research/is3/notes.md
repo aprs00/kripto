@@ -2420,3 +2420,6 @@ No chat records. Tomorrow's research session runs CSQX: one WF each of carry@bn 
  the funding crowd has flipped; a squeezed short usually has rising positive funding, so the two rules act on different coin-days. Change my mind: main_bn mix gains nothing or loses in a sample ->
  note in CSQX that adoption must be judged at the mix too; p_clear_if_equal > .3 -> the WF rule is mostly luck, say so before the WF runs.
 CSQP b (csqp_b.json): exit vs plain +.16/+.17 SR, se .12-.15, the +.1 bar clears by luck 20-28 %. CSQP c (csqp_c.json): exit and SQT trim are additive (held-out 1.05 -> 1.34 exit, 1.16 trim, 1.49 both); BUT exit's explore worst 4-d is WORSE by 2.2 pp (LUNA 2022-05-12: market-wide negative funding covers the profitable shorts) = right at CSQX's 2 pp clause. Form d added.
+CSQP a (csqp_a.json): main_bn mix +.26 / +.02 SR explore / held-out with the exit inside blend_nested; tail -0.8 / -0.1 pp; 2025 worse.
+CSQP d (is3_csqp_d.py, is3_csqp_beta.py, csqp_d.json, csqp_beta.json): idio-flip version is worse; the real reason for the worse crash tail: the exit masks shorts AFTER the beta hedge, leaving
+ the book net long (+.03-.04); ~40 % of the exit's gain is BTC beta, residual alpha t .3-1.3. CSQX must re-hedge after the mask (or judge the beta-adjusted diff). CLOSED OPEN.
