@@ -12861,7 +12861,10 @@
     {
      "id": "c",
      "what": "daily-entry replay of the frozen spec card on bnall 1d (entry at the first daily close after A, exit at the daily close before S-24h) vs the hourly spec: SR, ann, DD, per-event cost gap vs DQL's -1.8 pp prediction; this is what a bnall 1d WF would see",
-     "status": "planned"
+     "status": "done",
+     "result": "daily-entry replay (first 00:00 close >= A+2h, last 00:00 close <= S-24h; median entry +11 h, exit -10 h) vs hourly spec, 92 seasoned matched: per-event 17.7 vs 18.8 %, gap -1.1 pp mean / -1.4 median (day-t -0.3; DQL predicted -1.8 for entry only, the earlier exit offsets part). Book (7.5/3.75 %, max 8, 105 events): daily SR 1.75 ann 25.6 % DD -8.8 vs hourly 1.76 / 27.6 / -12.1; explore 1.44 vs 1.48, confirm 2.53 vs 2.49. A bnall 1d WF would see the same edge; bar size is not a blocker",
+     "date": "2026-11-30",
+     "evidence": "dqx_c"
     },
     {
      "id": "d",

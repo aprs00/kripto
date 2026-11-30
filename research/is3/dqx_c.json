@@ -1,0 +1,112 @@
+{
+ "n_events": 105,
+ "n_seasoned": 92,
+ "n_young": 13,
+ "c": {
+  "per_event_seasoned": {
+   "n_hourly": 92,
+   "n_daily": 92,
+   "matched": 92,
+   "hourly_mean%": 18.78,
+   "daily_mean%": 17.67,
+   "gap_mean_pp": -1.1,
+   "gap_median_pp": -1.43,
+   "gap_t_day": -0.34,
+   "DQL_daily_cache_prediction_pp": -1.79,
+   "entry_delay_h_median": 11.0,
+   "exit_early_h_median": 10.0
+  },
+  "hourly_spec": {
+   "events": 105,
+   "sr": 1.76,
+   "ann%": 27.6,
+   "vol%": 15.7,
+   "max_dd%": -12.1,
+   "worst_event%": -8.8,
+   "by_year": {
+    "2021": {
+     "ret%": 1.6,
+     "sr": 3.42
+    },
+    "2022": {
+     "ret%": 32.1,
+     "sr": 2.54
+    },
+    "2023": {
+     "ret%": 3.0,
+     "sr": 1.6
+    },
+    "2024": {
+     "ret%": 1.5,
+     "sr": 0.15
+    },
+    "2025": {
+     "ret%": 38.2,
+     "sr": 1.98
+    },
+    "2026": {
+     "ret%": 58.9,
+     "sr": 2.72
+    }
+   },
+   "explore": {
+    "events": 42,
+    "sr": 1.48,
+    "ann%": 18.1,
+    "max_dd%": -12.1
+   },
+   "confirm": {
+    "events": 63,
+    "sr": 2.49,
+    "ann%": 58.2,
+    "max_dd%": -11.3
+   }
+  },
+  "daily_entry": {
+   "events": 105,
+   "sr": 1.75,
+   "ann%": 25.6,
+   "vol%": 14.6,
+   "max_dd%": -8.8,
+   "worst_event%": -8.2,
+   "by_year": {
+    "2021": {
+     "ret%": 1.1,
+     "sr": 2.34
+    },
+    "2022": {
+     "ret%": 26.7,
+     "sr": 2.14
+    },
+    "2023": {
+     "ret%": 2.6,
+     "sr": 1.47
+    },
+    "2024": {
+     "ret%": 1.4,
+     "sr": 0.22
+    },
+    "2025": {
+     "ret%": 35.7,
+     "sr": 1.93
+    },
+    "2026": {
+     "ret%": 57.9,
+     "sr": 2.83
+    }
+   },
+   "explore": {
+    "events": 42,
+    "sr": 1.44,
+    "ann%": 16.2,
+    "max_dd%": -6.6
+   },
+   "confirm": {
+    "events": 63,
+    "sr": 2.53,
+    "ann%": 55.7,
+    "max_dd%": -8.8
+   }
+  }
+ }
+}
