@@ -11117,19 +11117,25 @@
    "group": "T",
    "title": "main_bn / HL main live realised vol vs the vol target before the 12-01 main_scale run (backlog RLGW clause: > 30 % -> scale from the 4h book)",
    "src": "backlog RLGW (insilico RLG 11-29, research/is3/rlg_c.json)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T00:51",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: ledger_decomp main_bn, main, main@pair: live daily vol (all live days and since the 11-26 composition), with a chi-square 90 % interval at that n, vs 25 % target and the RLGW 30 % trigger",
-     "status": "planned"
+     "status": "done",
+     "result": "ledger daily UTC first marks 11-09..11-29 n 21: main_bn 32.2 % [25.7, 43.7] (trigger 30 % met, CI low > 25 %); main 17.2 % [13.7, 23.4] (cold); main@pair .6 % (3 d); small:main_bn 5.1 %, small:main 10.3 %; since 11-26 n 4 (useless)",
+     "date": "2026-11-30",
+     "evidence": "rlv_a"
     },
     {
      "id": "b",
      "what": "b: same live days replayed from the research replica vol (rlg_c.json / cached returns in data/is3): live/replica vol ratio per book; is live > 1.2x hot still true after the LDD band fix (11-29 17:10)",
-     "status": "planned"
+     "status": "done",
+     "result": "live_vs_backtest --main replay of the CURRENT mix on live 4h panels, 11-13..11-30 n 18: main_bn live 34.8 % vs replica 23.4 % (ratio 1.49, ex top day 1.54, corr .84); main 18.6 vs 15.1 (1.24, ex top 1.09, corr .97). The replica on live's own 4h bars is AT target: main_bn's excess is live holdings (pre-LDD micro-caps, old mix to 11-26), not the bar size; a 4h-based scale would not change it",
+     "date": "2026-11-30",
+     "evidence": "rlv_b"
     },
     {
      "id": "c",

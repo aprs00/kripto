@@ -2262,3 +2262,10 @@ No chat records (backlog EXPS). EXP 11-29: HL live fills > $200 cost 13.8 bp vs 
  thin books). Unstated: the > $200 fills are almost all HL main / shadow rebalances on a few coins; per-coin luck (one name with a wide spread) can make the mean. Change my mind: day-clustered
  90 % interval of live/model ratio above 1.3 at n >= 38 AND slip rising with size/touch-depth -> recalibrate (at n 60 per EXPS); interval spanning 1 or excess from 1-2 coins -> noise, wait.
 EXP2 a/b/c (is3_exp2.py, exp2_ab.json): HL >$200 live/model 1.02 [.25, 1.68] n 29; excess = XTEN day-1 listing short (spread 44-60 bp vs model 23); cost = half-spread, walk ~0, never past 10 levels. CLOSED OPEN; backlog LSC.
+
+## RLV live realised vol vs the vol target before 12-01 main_scale (think-through 00:5x UTC 11-30, before any run)
+No chat records (backlog RLGW). RLG: main_bn live ran ~1.2x hot vs its 1d replica; the 12-01 main_scale run uses bnall 1d returns, i.e. a bar size live does not trade. 18 live days give a wide
+ vol interval (chi2 90 %: roughly x.75..x1.4), so 'live > 30 %' alone is weak; the clause should need the interval's low end above the 25 % target. Unstated: main_bn changed composition 11-26 and
+ band 11-29 (LDD), so the pre-11-26 days measure a different book; daily-UTC first-mark returns are the common clock for all three books. Change my mind: live vol interval entirely above 25 % in
+ main_bn after the changes -> the RLGW rule (scale from the 4h book) applies on 12-01; interval covering 25 % -> main_scale as written, quote the interval.
+RLV a/b (is3_rlv.py, rlv_a/b.json, data/is3/rlv_b_lvb.txt): main_bn live 32-35 % vs its current-mix replica on live 4h bars 23 % (x1.49); HL main 18.6 vs 15.1. The 4h book is at target: RLGW's 'scale from 4h' would not fix it; the excess = pre-LDD holdings. Re-measure post-fix at 30 d.
