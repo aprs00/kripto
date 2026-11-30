@@ -11678,9 +11678,9 @@
    "group": "T",
    "title": "friday_follow market-relative form (FF1 remaining): is the survivors' long leg just the weekend market move?",
    "src": "backlog FF1, findings friday_follow",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T04:56",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -11695,7 +11695,10 @@
     {
      "id": "c",
      "what": "decide: relative form beats 0 net in both samples -> prereg ONE WF config for a research session; else FF1 closes DEAD for the relative form with the reason",
-     "status": "planned"
+     "status": "done",
+     "result": "duplicate of FF2: no WF; backlog FF1 line corrected so it is not refilled again",
+     "date": "2026-11-30",
+     "evidence": "ffr"
     }
    ],
    "added": "2026-11-30"

@@ -1,0 +1,5 @@
+{"item": "FFR", "date": "2026-11-30", "duplicate_of": "FF2 (insilico 11-26, research/studies/is3_ff2.py; research/is3/friday_follow_summary.md lines 11-14)",
+ "ff2": {"relative_form_excess_over_top30": "-3 bp t 0.6", "shorts_only_hedged": "-5..-10 bp", "universe_move": "explore +65 bp t 3.1, prereg confirm 2024-26 +32 bp t 1.2 (fail)"},
+ "ff1_decomposition": "P&L = long leg of the hand-picked 82 (+1.11 of +1.55); outside them +0.8 bp 2024-26",
+ "cause": "backlog FF1 line still listed the relative form as untried after FF2 ran it; refill read the one-line backlog entry, not the finding (standing lesson)",
+ "fix": "backlog FF1 line marked DONE by FF2"}
