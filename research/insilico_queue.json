@@ -11638,7 +11638,7 @@
    "group": "T",
    "title": "Liquidation-cluster proximity from our HL top-account positions (liq px per position): magnet, squeeze direction, risk filter for trend positions",
    "src": "backlog T7, R12, data/hl/positions",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T04:56",
    "sessions": 1,
    "forms": [
@@ -11661,10 +11661,16 @@
     {
      "id": "c",
      "what": "as a filter: HL 1d tsmom sign (shipped params) on coin-days with an opposing near cluster vs without: next-day signed return difference, MDE; prereg a forward confirm 12-08..01-31 only if a and b agree",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 1d tsmom held coin-days 11-10..11-30: 419, with an opposing near cluster 30; signed next-24h +178 vs +117 bp (diff +61, opposite of a risk), MDE80 265 bp; ~3,400 days needed for a 20 bp MDE: no power as a filter",
+     "date": "2026-11-30",
+     "evidence": "t7l_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "top-50 HL accounts are rich and low-levered: near liquidation clusters on 3 % of coin-days; no magnet (touch = mirror placebo, MDE 15 pp), no squeeze dose, filter MDE 265 bp; re-check only with a broader account set",
+   "closed": "2026-11-30"
   },
   {
    "id": "FFR",

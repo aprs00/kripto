@@ -1,0 +1,10 @@
+{
+ "held_coin_days": 419,
+ "with_opposing_cluster": 30,
+ "signed_r_bp_opp": 178.3,
+ "signed_r_bp_rest": 117.0,
+ "diff_bp": 61.4,
+ "sd_bp": 498.5,
+ "mde80_bp": 264.5,
+ "days_needed_for_mde_20bp": 3410.0
+}

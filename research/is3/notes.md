@@ -2354,3 +2354,4 @@ What he does not say but must be doing: he sees where forced orders sit (liq lev
  Change my mind: touch prob of near cluster levels > placebo by > 10 pp with n >= 100 cluster-hours, and the excess grows with cluster notional -> magnet/cascade real here (prereg forward);
  equal -> clusters of top accounts carry no information (the retail 'liquidation map' claim fails on the only accounts we can see).
 T7L a (is3_t7l.py, t7l_a.json, t7l_a2.json): near clusters rare (49 events at 1 sigma/$100k in 20 d; 102 at 2 sigma/$50k); touch = mirror placebo (.38 vs .39, MDE 15 pp), sides = Nov drift, no dose. No magnet.
+T7L b/c (t7l_b.json, t7l_c.json, is3_t7l_c.py): imbalance nonzero 3 % of coin-days, slope t .66 (placebo p .66); tsmom filter n 30 opposing, +61 bp the wrong way, MDE 265. CLOSED OPEN (no power; whales low-levered).

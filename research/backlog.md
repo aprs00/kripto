@@ -186,7 +186,7 @@ Format: `- [ ] <id> <hypothesis> — why it could pay / data needed` ; when done
   is liquidated fully, we spring back to origination points; tracking individual liqs is ok". Event = one coin's liquidation prints in 1 min ≥ 99th pct of its own
   liq size; entry after the prints stop; target = price before the first print; placebo = same-size taker bursts without liq prints. L1 (closed OPEN) had no print data.
 - [ ] T3 HL-vs-Binance funding spread as a crowding signal (HL retail flow is distinct; HL hourly vs BN 8h funding). **T3S 11-28 (research/is3/t3s_*.json): explore 2023-05..2025-03 IC +.021 at 7 d (t 1.43; after funding-level + momentum controls t 1.71), sign FOLLOW not fade; main-book longs on high spread +16.5 vs +0.8 bp/unit/day (t 1.58). Below bar. Overlaps FC1C (follow sign already failed a frozen confirm on 2025-07+ as a listing_short filter): prior LOW; only as one input to T6b, not its own confirm.**
-- [ ] T7 Liquidation-cluster proximity as risk filter for trend positions (positions data now collected, T6b).
+- [ ] T7 (T7L 11-30, research/is3/t7l_*.json: top-account clusters rare (3 % of coin-days), touch = mirror placebo (n 102, MDE 15 pp), filter MDE 265 bp: needs a broader account set, prior LOW) Liquidation-cluster proximity as risk filter for trend positions (positions data now collected, T6b).
 
 ## Done
 Completed and superseded items (with their original text) are in `research/backlog_done.md` (moved 2026-11-26). Move an item there when it is done; keep this file to open work.
