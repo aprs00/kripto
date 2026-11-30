@@ -231,6 +231,16 @@ def robustness(name: str, panel: dict, params: dict, dataset: str) -> dict:
     return out
 
 
+def daily_returns(r: pd.Series) -> dict:
+    """{'start': 'YYYY-MM-DD', 'r': [...]}: compounded UTC-day returns of a bar return series, every calendar day from the first
+    to the last (0.0 where no bar), rounded to 1e-7. Small enough for a result JSON at any bar size."""
+    if r is None or len(r) == 0:
+        return {}
+    d = (1 + r.astype(float)).groupby(r.index.floor("D")).prod() - 1
+    d = d.reindex(pd.date_range(d.index[0], d.index[-1], freq="D", tz=d.index.tz), fill_value=0.0)
+    return {"start": str(d.index[0].date()), "r": [round(float(x), 7) for x in d.to_numpy()]}
+
+
 def walk_forward(name: str, panel: dict, spec: dict, dataset: str, train_days: int = 240,
                  test_days: int = 60, criterion: str = "sharpe") -> dict:
     """Full grid backtests once (signals are causal), then at each fold pick the params with best
@@ -274,6 +284,9 @@ def walk_forward(name: str, panel: dict, spec: dict, dataset: str, train_days: i
         "grid": grid_df.sort_values("sharpe", ascending=False).head(10).to_dict("records"),
         # stress block for the config the walk-forward would trade today (latest fold's choice)
         "robust": robustness(name, panel, chosen[-1]["params"], dataset) if chosen else {},
+        # 2026-11-30 (insilico WFP): the stitched OOS series as DAILY compounded returns, so two results can be compared with a
+        # paired test (scripts.sr_diff): '+.1 SR' decision rules were read without knowing the noise of the difference.
+        "oos_daily": daily_returns(oos_r),
     }
-    log_trial({"kind": "walk_forward", **{k: v for k, v in out.items() if k not in ("grid", "folds")}})
+    log_trial({"kind": "walk_forward", **{k: v for k, v in out.items() if k not in ("grid", "folds", "oos_daily")}})
     return out

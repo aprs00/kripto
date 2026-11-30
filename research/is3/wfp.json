@@ -1,0 +1,5 @@
+{"item": "WFP", "date": "2026-11-30",
+ "problem": "Monday batches FLX2/NPC2/TLQ2 adopt on 'WF OOS SR >= baseline + .1'; result JSONs held no daily OOS returns, so the noise of the difference was unknowable",
+ "fix": "kripto/research.py walk_forward writes oos_daily (daily compounded, gap-filled) into every result (excluded from registry lines); scripts/sr_diff.py paired block-bootstrap; tests/test_sr_diff.py known answers; prompts/research.md step 3",
+ "table": "research/is3/wfp_table.json: P(clear +.1 | equal) 6 y: .35/.29/.21/.11 at rho .8/.9/.95/.98; 2.2 y: .40/.36/.34/.24",
+ "for_monday": "the baselines must be re-run in the same session anyway (each batch note says so), so both sides get oos_daily today"}

@@ -1,0 +1,23 @@
+import numpy as np
+import pandas as pd
+
+from kripto.research import daily_returns
+from scripts.sr_diff import compare
+
+
+def test_daily_returns_compounds_bars_and_fills_gaps():
+    idx = pd.to_datetime(["2026-01-01 00:00", "2026-01-01 04:00", "2026-01-03 00:00"], utc=True)
+    d = daily_returns(pd.Series([0.01, 0.02, -0.01], index=idx))
+    assert d["start"] == "2026-01-01" and len(d["r"]) == 3
+    assert abs(d["r"][0] - (1.01 * 1.02 - 1)) < 1e-7 and d["r"][1] == 0.0 and abs(d["r"][2] + 0.01) < 1e-7
+    assert daily_returns(pd.Series(dtype=float)) == {}
+
+
+def test_compare_known_answers():
+    rng = np.random.default_rng(1)
+    idx = pd.date_range("2020-01-01", periods=2000, freq="D")
+    a = pd.Series(rng.normal(0.001, 0.01, 2000), idx)
+    same = compare(a, a, reps=300)
+    assert same["diff"] == 0 and same["corr"] == 1.0 and same["se"] < 1e-9
+    noisy = compare(a + pd.Series(rng.normal(0, 0.004, 2000), idx), a, reps=500)
+    assert 0.9 < noisy["corr"] < 0.95 and 0.05 < noisy["se"] < 0.4 and 0 < noisy["p_clear_thr_if_equal"] < 0.5

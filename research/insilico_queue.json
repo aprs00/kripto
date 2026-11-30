@@ -11421,6 +11421,46 @@
    "verdict": "OPEN",
    "reason": "forward scorer built and in the retro; accrues from 12-01",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "WFP",
+   "prio": 1.7,
+   "group": "T",
+   "title": "Power of the Monday '+.1 OOS SR' decision rules (FLX2, NPC2, TLQ2): store each WF's daily OOS returns and give the research session a paired SR-difference test",
+   "src": "Monday batches 2026-11-29_*.json; standing lesson 'a forward clause needs its power first' applied to WF decision rules",
+   "status": "closed",
+   "due": "2026-11-30T01:19",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: walk_forward stores oos_daily in every result (registry lines unchanged); known-answer test",
+     "status": "done",
+     "result": "kripto/research.py daily_returns + oos_daily in walk_forward output, excluded from log_trial; test_daily_returns_compounds_bars_and_fills_gaps; pytest 262 passed",
+     "date": "2026-11-30",
+     "evidence": "wfp"
+    },
+    {
+     "id": "b",
+     "what": "b: scripts/sr_diff.py: paired 20-day block bootstrap, diff/se/ci and P(clear thr | equal); known-answer tests",
+     "status": "done",
+     "result": "scripts/sr_diff.py compare(): identical series -> diff 0, se 0; corr .93 noisy copy -> se in (.05,.4), p_clear in (0,.5); CLI on two result JSONs",
+     "date": "2026-11-30",
+     "evidence": "wfp"
+    },
+    {
+     "id": "c",
+     "what": "c: luck table for +.1 at rho .8-.98, 6 y and 2.2 y; research prompt step 3 quotes it next to every comparison",
+     "status": "done",
+     "result": "P(clear +.1 | equal): 6 y .35/.29/.21/.11 at rho .8/.9/.95/.98; 2.2 y .40/.36/.34/.24 -> prompts/research.md step 3: quote sr_diff; pass with p_clear >= .2 = 'adopted, indistinguishable'; new rules diff >= max(.1, 1.3 se)",
+     "date": "2026-11-30",
+     "evidence": "wfp_table"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "WF comparisons now carry a paired test (oos_daily + scripts.sr_diff); +.1 rules are cleared by luck 11-40 %: Monday's verdicts get p_clear next to them",
+   "closed": "2026-11-30"
   }
  ]
 }
