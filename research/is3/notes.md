@@ -2447,3 +2447,10 @@ No chat records. Live BN books compute their BTC hedge on the live 4h panel (ven
  squeezed coin is also the one whose true beta is least known; shrinkage toward 1 is the textbook fix. Change my mind (written before the run): any coin moving a book's BTC leg by > .05 of equity
  through a beta < 0 or > 4 -> clip/shrink live (a code change for a research session, general rationale: a hedge must not depend on one coin's squeeze); none -> no change.
 LHS a/b/c (is3_lhs.py, lhs_abc.json): live hedge sees AKE -.48 (4h), not -7 (1d); books ~0 on 4h betas, max extreme-beta effect .015 < .05 trigger. 1d vs 4h betas corr .68: neutrality is estimator-dependent at +-.2. CLOSED OPEN, no change.
+
+## LVBT HL lowvol beta leak (think-through 11:1x UTC 11-30, before any run)
+No chat records (BLK). lowvol = long low-vol alts, short high-vol alts, BTC-hedged on 60-d betas. Realised beta .06/.12 in 2024/26 with ex-ante ~0. Likely cause: betas are asymmetric: high-vol
+ alts have higher DOWN-beta than up-beta (HBL: young coins down-beta 1.5-1.6) and low-vol alts the reverse; a 60-d OLS beta averages them, so in rally years the short side rises less than its beta
+ (book long beta) and in crashes the short side falls more (book short beta). If so, no symmetric re-estimate removes it; a longer window or shrinkage only changes the noise. Change my mind:
+ a hedge variant that brings realised |beta| < .03 in BOTH 2023-24 and 2025-26 without lowering SR ex-beta -> refit note; else lowvol's beta is a regime feature and the leg should be quoted ex-beta.
+LVBT a/b/c (is3_lvbt.py, lvbt_abc.json): short side's beta over-estimated ~10-15 %, asymmetry flips by year; no variant zeroes beta in both halves; HL main beta = tsmom. CLOSED OPEN, refit note only.
