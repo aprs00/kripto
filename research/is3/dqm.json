@@ -1,0 +1,133 @@
+{
+ "a": {
+  "events_taken": 105,
+  "flat_day_share": 0.81,
+  "peak_gross_at_cap": 0.564,
+  "median_gross_when_open": 0.079,
+  "sleeve_vol_at_cap%": 13.2,
+  "leg_vols_in_main_bn%": {
+   "flow": 13.0,
+   "blend": 14.2
+  },
+  "mix_vol%": 22.1,
+  "alloc_rule": 1.0,
+  "corr_sleeve_mix": -0.026
+ },
+ "b": {
+  "all_2021+": {
+   "mix": {
+    "sr": 1.54,
+    "ann%": 33.9,
+    "vol%": 22.1,
+    "max_dd%": -27.3,
+    "worst_day%": -8.44
+   },
+   "mix+sleeve": {
+    "sr": 2.17,
+    "ann%": 55.1,
+    "vol%": 25.4,
+    "max_dd%": -18.5,
+    "worst_day%": -8.66
+   },
+   "sleeve_alone_at_alloc": {
+    "sr": 1.6,
+    "ann%": 21.2,
+    "vol%": 13.2,
+    "max_dd%": -8.7,
+    "worst_day%": -6.28
+   }
+  },
+  "explore": {
+   "mix": {
+    "sr": 1.8,
+    "ann%": 40.1,
+    "vol%": 22.3,
+    "max_dd%": -27.3,
+    "worst_day%": -4.7
+   },
+   "mix+sleeve": {
+    "sr": 2.22,
+    "ann%": 52.5,
+    "vol%": 23.6,
+    "max_dd%": -18.5,
+    "worst_day%": -5.5
+   },
+   "sleeve_alone_at_alloc": {
+    "sr": 1.27,
+    "ann%": 12.4,
+    "vol%": 9.8,
+    "max_dd%": -6.3,
+    "worst_day%": -6.28
+   }
+  },
+  "confirm": {
+   "mix": {
+    "sr": 0.66,
+    "ann%": 14.2,
+    "vol%": 21.4,
+    "max_dd%": -18.3,
+    "worst_day%": -8.44
+   },
+   "mix+sleeve": {
+    "sr": 2.08,
+    "ann%": 63.5,
+    "vol%": 30.6,
+    "max_dd%": -18.3,
+    "worst_day%": -8.66
+   },
+   "sleeve_alone_at_alloc": {
+    "sr": 2.39,
+    "ann%": 49.3,
+    "vol%": 20.6,
+    "max_dd%": -8.7,
+    "worst_day%": -6.02
+   }
+  },
+  "by_year_sr": {
+   "2021": [
+    4.11,
+    4.11
+   ],
+   "2022": [
+    -0.06,
+    1.05
+   ],
+   "2023": [
+    2.41,
+    2.53
+   ],
+   "2024": [
+    1.65,
+    1.65
+   ],
+   "2025": [
+    0.38,
+    1.6
+   ],
+   "2026": [
+    0.61,
+    2.33
+   ]
+  }
+ },
+ "c": {
+  "twin_usd_per_event": {
+   "seasoned": 15.0,
+   "young": 7.5
+  },
+  "twin_usd_after_SMXB": {
+   "seasoned": 15.0,
+   "young": 7.5
+  },
+  "twin_size_ratio_vs_1000": {
+   "seasoned": 1.0,
+   "young": 1.0
+  },
+  "gross_worst_day": {
+   "mix_max": 2.12,
+   "sleeve_max_at_alloc": 0.56,
+   "sum_max_same_day": 2.12,
+   "risk_max_gross": 3.0
+  }
+ }
+}

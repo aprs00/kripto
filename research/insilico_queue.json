@@ -12886,24 +12886,33 @@
    "group": "T",
    "title": "DSQ delisting book inside main_bn's money: overlay-sleeve qualification, alloc, mix effect and the $200 twin (what a passed WF would actually deploy)",
    "src": "backlog DQW/Z1-INPUT 1, design.md 2026-11-27 overlay sleeves, research/is3/dqx.json, dsb_abc.json, dsz.json",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T20:55",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "overlay qualification (design.md 11-27): flat-day share, peak concurrent gross, per-event risk rule (DSZ), risk at the cap vs main_bn's equal-risk share -> the alloc fraction the rule gives; write the rule's inputs before computing",
-     "status": "planned"
+     "status": "done",
+     "result": "overlay qualifies: flat 81 % of days, peak gross at cap .56 (8 x 7.5 % + drift), median open gross .08; sleeve vol at cap 13.2 % vs main_bn legs 13.0 (flow) / 14.2 (blend) -> rule alloc = min(1, 13.6/13.2) = 1.0 (the cap); corr with the mix -.03",
+     "date": "2026-11-30",
+     "evidence": "dqm"
     },
     {
      "id": "b",
      "what": "main_bn mix (the frozen bnall 1d mix the book trades now) + DSQ sleeve at that alloc on ONE common daily clock: SR, DD, worst day, by year, explore vs confirm split (S <= 2025-06-30); vs the mix alone",
-     "status": "planned"
+     "status": "done",
+     "result": "one clock (hour-open UTC day = bnall label), 2021+: mix SR 1.54 ann 33.9 % DD -27.3 -> mix+sleeve 2.17 / 55.1 % / -18.5; explore 1.80 -> 2.22 (DD -27.3 -> -18.5), confirm .66 -> 2.08; by year 2022 -.06 -> 1.05, 2025 .38 -> 1.60, 2026 .61 -> 2.33, never lower. Caveat: same 105 events that built the spec (descriptive, not a WF)",
+     "date": "2026-11-30",
+     "evidence": "dqm"
     },
     {
      "id": "c",
      "what": "$200 twin at that alloc: per-event $ vs the $5 minimum with SMXB rounding (>= half rounds up), placeable share and the twin's SR; and the margin check: sleeve gross + main_bn gross vs risk.json max gross on the worst day",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 twin: $15/seasoned, $7.5/young event >= $5 min -> placed at full size (ratio 1.0, no SMXB round-up); gross: mix max 2.12, sleeve max .56, worst same-day sum 2.12 < risk max_gross 3.0",
+     "date": "2026-11-30",
+     "evidence": "dqm"
     },
     {
      "id": "d",

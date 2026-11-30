@@ -2561,3 +2561,13 @@ DQX b (dqx_b.json): data are not the blocker: 105/105 event coins have hourly (9
 DQX c (dqx_c.json): daily entry/exit costs -1.1 pp/event (t -0.3); book SR 1.75 vs 1.76 hourly. Bar size is no blocker.
 DQX d (dqx.json, dqx_events.json): WF design = bnall 1d + frozen 145-event file, DQR config, an events_file param still to add; DSR est .94 = the at-risk clause.
  Found a live fault on the way: delist_short held the bar crossing S-24h (4h live: 0-4 h into the final day, -0.86 pp/event, worst -25; 1d: SR .99, DD -40 %). Fixed: never short past S-24h, tests 4h + 1d.
+
+## DQM DSQ book inside main_bn's money (think-through 21:0x UTC 11-30, before any run)
+No chat records (source: backlog DQW, Z1-INPUT 1). If the delist_short WF passes, held_back puts it into main_bn; the book is flat most days with a written per-event risk cap (DSZ 7.5 %), so the
+ design.md 11-27 overlay rule applies (like ladder): orders = frozen size x alloc x WHOLE main_bn equity, outside sum(alloc). RULE written now: alloc = min(1, sigma_leg / sigma_dsq_at_cap), sigma_leg = the
+ mean full-sample daily vol of the two daily legs as held in main_bn (.5 x main_scale x leg), sigma_dsq_at_cap = the book's vol on all days at 7.5 %/event (= equal risk per leg). Clock: hourly P&L grouped by
+ the UTC day of the hour's OPEN = bnall bar label (bt.run: ret at label d = move during UTC day d). Unstated: in the same margin account the sleeve's shorts sit on top of the daily mix; a squeeze day
+ (-10 % of book) coincides with nothing in the mix (corr ~0), so the mix's DD barely moves; the $200 twin is the binding constraint ($15 x alloc per event vs a $5 minimum).
+ Change my mind: alloc < .33 (twin orders < $2.5 -> dropped) -> the $200 twin cannot hold this book as a sleeve; mix+sleeve worse than mix in either sample -> do not add it even after a WF pass.
+DQM a-c (is3_dqm.py, dqm.json): overlay alloc 1.0 by the written rule (sleeve vol 13.2 % = a leg's); mix 1.54 -> 2.17 SR, DD -27 -> -18.5, explore 1.80 -> 2.22, no year lower; $200 twin $15/event placeable; gross <= 2.12.
+ Same events that built the spec: descriptive. It says what a passed WF would deploy, not that it will pass.
