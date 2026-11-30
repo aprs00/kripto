@@ -1,0 +1,182 @@
+{
+ "main_bn_mix": {
+  "scale": 1.156,
+  "short_coin_bars_with_path": 36673,
+  "check_vs_bt_max_gap": 2.220446049250313e-16,
+  "K2": {
+   "explore": {
+    "n_trims": 57,
+    "trims_per_year": 19.0,
+    "turnover_added_per_year": 0.201,
+    "sum_adj_pct": 0.5,
+    "share_continued_up": 0.474,
+    "median_trigger_move": 0.069,
+    "base": {
+     "sr": 2.023,
+     "worst4d": -0.1021,
+     "ann_ret": 0.4519,
+     "by_year": {
+      "2021": 3.86,
+      "2022": -0.1,
+      "2023": 2.41
+     }
+    },
+    "trim": {
+     "sr": 2.031,
+     "worst4d": -0.1021,
+     "ann_ret": 0.454,
+     "by_year": {
+      "2021": 3.91,
+      "2022": -0.09,
+      "2023": 2.38
+     }
+    },
+    "d_sr": 0.008,
+    "d_worst4d_pp": 0.0,
+    "top": [
+     {
+      "coin": "DOGE",
+      "day": "2021-01-28",
+      "hour": 17,
+      "move": 1.56,
+      "x": 0.0102,
+      "adj_bp": 93.3
+     },
+     {
+      "coin": "UNI",
+      "day": "2021-05-12",
+      "hour": 6,
+      "move": 0.13,
+      "x": 0.0118,
+      "adj_bp": -17.5
+     },
+     {
+      "coin": "XTZ",
+      "day": "2021-02-12",
+      "hour": 0,
+      "move": 0.05,
+      "x": 0.0106,
+      "adj_bp": 16.7
+     },
+     {
+      "coin": "GALA",
+      "day": "2021-12-11",
+      "hour": 4,
+      "move": 0.02,
+      "x": 0.0101,
+      "adj_bp": 16.5
+     },
+     {
+      "coin": "DOGE",
+      "day": "2021-12-14",
+      "hour": 11,
+      "move": 0.34,
+      "x": 0.0112,
+      "adj_bp": -10.8
+     },
+     {
+      "coin": "THETA",
+      "day": "2021-04-17",
+      "hour": 1,
+      "move": 0.04,
+      "x": 0.01,
+      "adj_bp": -10.6
+     }
+    ],
+    "placebo": {
+     "sr_median": 2.023,
+     "p_sr_ge_trim": 0.1,
+     "worst4d_median": -0.1021,
+     "p_worst4d_ge_trim": 0.88
+    }
+   },
+   "heldout": {
+    "n_trims": 75,
+    "trims_per_year": 26.4,
+    "turnover_added_per_year": 0.3,
+    "sum_adj_pct": 2.66,
+    "share_continued_up": 0.493,
+    "median_trigger_move": 0.056,
+    "base": {
+     "sr": 1.223,
+     "worst4d": -0.1015,
+     "ann_ret": 0.2707,
+     "by_year": {
+      "2024": 1.93,
+      "2025": 0.47,
+      "2026": 1.39
+     }
+    },
+    "trim": {
+     "sr": 1.26,
+     "worst4d": -0.0808,
+     "ann_ret": 0.2753,
+     "by_year": {
+      "2024": 1.95,
+      "2025": 0.56,
+      "2026": 1.35
+     }
+    },
+    "d_sr": 0.037,
+    "d_worst4d_pp": 2.07,
+    "top": [
+     {
+      "coin": "LIGHT",
+      "day": "2025-12-31",
+      "hour": 9,
+      "move": 1.17,
+      "x": 0.0367,
+      "adj_bp": 219.2
+     },
+     {
+      "coin": "BSB",
+      "day": "2026-06-07",
+      "hour": 15,
+      "move": 0.67,
+      "x": 0.0367,
+      "adj_bp": -47.9
+     },
+     {
+      "coin": "ESPORTS",
+      "day": "2026-06-17",
+      "hour": 22,
+      "move": 1.21,
+      "x": 0.0192,
+      "adj_bp": 42.3
+     },
+     {
+      "coin": "MYX",
+      "day": "2025-09-07",
+      "hour": 14,
+      "move": 1.08,
+      "x": 0.0147,
+      "adj_bp": 40.8
+     },
+     {
+      "coin": "H",
+      "day": "2026-06-09",
+      "hour": 10,
+      "move": 1.01,
+      "x": 0.0107,
+      "adj_bp": -31.8
+     },
+     {
+      "coin": "\u9f99\u867e",
+      "day": "2026-10-01",
+      "hour": 13,
+      "move": 1.59,
+      "x": 0.0169,
+      "adj_bp": 30.9
+     }
+    ],
+    "placebo": {
+     "sr_median": 1.219,
+     "p_sr_ge_trim": 0.0,
+     "worst4d_median": -0.1015,
+     "p_worst4d_ge_trim": 0.0
+    }
+   }
+  },
+  "pass": false
+ }
+}

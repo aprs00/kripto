@@ -11891,7 +11891,10 @@
     {
      "id": "b",
      "what": "same rule frozen (no new threshold) on main_bn's live mix (flow@bn + blend_nested@bn, main_scale weights, bnall 1d + hourly paths): same report; this is the book that holds money",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn mix (.5 flow + .5 blend_nested top3) x1.156, K=2 frozen: ex 19 trims/yr SR 2.023->2.031 worst4d 0; ho 26 trims/yr SR 1.223->1.260, worst4d -10.2->-8.1 (LIGHT 2025-12-31 +2.2 pp), placebo p 0. Fails the written rule (explore tail untouched); never worse anywhere. 1 variant.",
+     "date": "2026-11-30",
+     "evidence": "sqt_b"
     },
     {
      "id": "c",

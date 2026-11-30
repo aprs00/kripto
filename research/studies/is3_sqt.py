@@ -235,6 +235,8 @@ def main(form: str):
         ws = []
         for name in ("flow@bn", "blend_nested@bn"):
             prm = cfg[name].get("params") or {}
+            if name == "blend_nested@bn":
+                prm = {"top": 3}   # live trades `blend` with the latest nested choice; the backtest of that choice is blend_nested(top=3)
             ws.append(REGISTRY[name.split("@")[0]](p, **prm).reindex(index=c.index, columns=c.columns).ffill().fillna(0.0))
         W = (ws[0] * cfg["flow@bn"]["alloc"] + ws[1] * cfg["blend_nested@bn"]["alloc"]) * scale
         out["main_bn_mix"] = {"scale": scale, **study(p, c, fund, W, (2.0,), rng, True)}
