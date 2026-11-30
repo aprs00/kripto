@@ -6904,7 +6904,7 @@
    "title": "Verify the 00:xx rebalances cleared the twin/hedge violations (GRAM/ZEC orphans, INIT imbalance, DOGE flip) with the new engine rules",
    "src": "TWC, SMP",
    "status": "todo",
-   "due": "2026-11-30T05:00",
+   "due": "2026-11-30T04:45",
    "sessions": 2,
    "forms": [
     {
@@ -6938,7 +6938,7 @@
      "added": "2026-11-29"
     }
    ],
-   "defer_why": "form d needs the 11-30 04:xx Binance daily step (BN books trade bar D at D 04:xx; no BN fill since the band change yet)"
+   "defer_why": "form d needs the 11-30 04:xx Binance daily step (fills ~04:10-04:30); due 04:45 so the 04:47 slot takes it"
   },
   {
    "id": "SXR",
