@@ -877,9 +877,11 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
     delisting is announced (deliveryDate first seen in exchangeInfo), cover 24 h before settlement.
     Decision at each bar CLOSE T (= index + bar length): an event is entered at the first closed bar with T >= the close of the
     first full hour after first sight, if its trailing `fund_days` mean funding (bp/day, prints up to T) is in [lo, hi) and fewer
-    than `max_open` events are open; it is then held (no re-check of funding) while T < S - 24 h. Weight -size per event
-    (young = listed < 200 d before S: -young_size). On 4h live bars entry is 0-4 h after the frozen ledger rule's hourly entry and the exit
-    0-4 h after S-24 h (cost estimate in journal 2026-11-30). `events` = list of {coin, first_seen, S, young}; None = the live ledger."""
+    than `max_open` events are open; it is then held (no re-check of funding) while the NEXT bar also ends by S - 24 h (T + bar <= S - 24 h),
+    so the book is never short past S-24 h. Weight -size per event (young = listed < 200 d before S: -young_size). On 4h live bars entry
+    is 0-4 h after the frozen ledger rule's hourly entry and the exit 0-4 h BEFORE S-24 h (DQX 11-30: holding into the final day cost
+    -0.86 pp/event on 4h bars, worst -25 pp, no median gain; on 1d bars a late exit took the 2021-26 book from SR 1.75 to 0.99, DD -40 %).
+    On 1h bars the exit is exactly the hour ending S-24 h. `events` = list of {coin, first_seen, S, young}; None = the live ledger."""
     c = panel["close"]
     w = pd.DataFrame(0.0, c.index, c.columns)
     evs = delist_events() if events is None else events
@@ -898,7 +900,7 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
             continue
         entry_close = e["first_seen"].ceil("h") + H
         stop = e["S"] - pd.Timedelta(hours=24)
-        ok = (close_t >= entry_close) & (close_t < stop) & c[e["coin"]].notna().to_numpy()
+        ok = (close_t >= entry_close) & (close_t + step <= stop) & c[e["coin"]].notna().to_numpy()
         if fund is not None:
             ok &= fund[e["coin"]].notna().to_numpy()
         if not ok.any():
@@ -906,7 +908,7 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
         i = int(np.argmax(ok))
         if fund is None or not (lo <= float(fund[e["coin"]].iloc[i]) < hi):
             continue
-        j = int(np.argmax(close_t >= stop)) if (close_t >= stop).any() else len(c)
+        j = int(np.argmax(close_t + step > stop)) if (close_t + step > stop).any() else len(c)
         plan.append((i, j, e))
     open_until: list[int] = []
     for i, j, e in sorted(plan, key=lambda x: x[0]):

@@ -1,0 +1,21 @@
+{
+ "item": "DQX (insilico 2026-11-30): blockers before the delist_short walk-forward (backlog DQW). No WF run here.",
+ "lookahead_a": "No notice timestamps on disk. 60 % of the 92 seasoned events had a >5x $vol spike in the 72 h BEFORE the detection window, so A is usually AFTER the market knew; if the notice were 24/48/72 h after A the matched edge is 16.9/14.4/11.3 % mean (day-t 3.6/3.2/1.9) vs 18.8. Bounded: the WF may use A (first_seen = A+1h), quoting a +24 h sensitivity (lag 1 on 1d already does ~that).",
+ "coverage_b": "105/105 event coins have hourly (99 % full) and daily bars; load_panel('bn100', '1h') and bnall 1d both contain all of them incl. delisted. No loader change.",
+ "daily_c": "daily entry/exit (exit at the last 00:00 close <= S-24h) = hourly spec: SR 1.75 vs 1.76, -1.1 pp/event. A LATE daily exit (held past S-24h) = SR 0.99, DD -40 % (PUMPBTC -298 pp final-day squeeze).",
+ "code_fix": "kripto/strategies.delist_short now holds only while the next bar also ends by S-24h (never short past S-24h): 1h unchanged, 4h live exits 0-4 h early instead of late (late cost -0.86 pp/event, worst -25 pp), 1d = study c. Tests: tests/test_delist_short.py (4h + 1d cases). Checked on bnall 1d with the frozen events: 100 entered, 0 exits after S-24h, median 10 h early.",
+ "events_file": "research/is3/dqx_events.json: 145 historical events (all funding buckets; the strategy filters [-10,5) itself), first_seen = A+1h, S = study S, young flag (DSY). On bnall 1d delist_short enters 98/105 uncrowded + 2 '>5' (daily funding window differs slightly from the hourly study's).",
+ "wf_design": {
+  "dataset": "bnall --interval 1d (the gate's Binance venue; 0.2 GB RSS on the 145 coins, full panel to probe); sensitivity bn100 1h (exact hourly spec, 1.98 GB, workers 1, transient unit)",
+  "how_events_enter": "delist_short(events=...) takes a list; a WF needs a JSON-able param: add `events_file` (path) -> load research/is3/dqx_events.json with pd.Timestamp parsing; live keeps events=None (the ledger). No grid: params {events_file, size .075, young_size .0375, lo -10, hi 5, max_open 8}",
+  "frozen_config": "the DQR spec card, nothing chosen on the WF",
+  "gate_clauses": {
+   "WF OOS SR > 0.8 (min pick, grid avg)": "likely: daily book SR 1.75 (2021-26), 1.67 from 2023; single config so pick = grid avg",
+   "DSR > 0.9 on bnall": "AT RISK: estimate .94 (OOS 2022+, N 98 WFs), .81 if OOS starts 2023; heavy positive skew 5",
+   "robust.worst > 0": "likely: 2x costs (+100 bp/leg keeps median 15 %), 1-bar delay on 1d ~ +24 h entry (-2 pp/event), first 6/12 months dropped (2021 is a small year)",
+   "grid median > 0": "single config: = the config",
+   "positive on the other venue (HL)": "needs an HL event list (data/is3/hl_delisted_2026-11-28.json, DSV n 13 uncrowded, median +14.6 %): a second WF or cite DSV; small n",
+   "honesty caveat": "the event list exists only because the coins were delisted (S-anchored detection); every event is public at its notice (a), so it is not lookahead, but the WF's OOS is not independent of the study's explore/confirm samples it was built on"
+  }
+ }
+}

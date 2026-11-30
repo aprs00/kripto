@@ -12869,7 +12869,10 @@
     {
      "id": "d",
      "what": "write research/is3/dqx.json + a WF design note in the DQW backlog line: dataset, how events enter kripto.research (events= arg or a registered EVENTS strategy), one frozen config, the gate clauses it can and cannot meet; no WF run here",
-     "status": "planned"
+     "status": "done",
+     "result": "research/is3/dqx.json + DQW backlog note: WF on bnall 1d with research/is3/dqx_events.json (145 events, first_seen=A+1h), frozen DQR config, needs an events_file param (TODO). Gate walk: OOS SR ~1.75 ok, DSR est .94 (OOS 2022+, N 98) AT RISK, robust likely, HL clause needs DSV events. Found+fixed: delist_short held past S-24h on coarse bars (1d late exit SR .99 DD -40 %; 4h live -0.86 pp/event, worst -25): now exits at the last close <= S-24h, tests added",
+     "date": "2026-11-30",
+     "evidence": "dqx"
     }
    ],
    "added": "2026-11-30"

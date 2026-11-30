@@ -2559,3 +2559,5 @@ DQX a (is3_dqx.py a, dqx_a.json, dqx_a2.json): no notice timestamps on disk. 60 
  Edge survives a hypothetical notice 24/48 h after A (median 14.3/10.4 %, day-t 3.6/3.2). Ramp events (28 %) earn MORE (+30 % median), mostly with a pre-window spike = earlier public news. Lookahead bounded; WF uses A + a +24 h line.
 DQX b (dqx_b.json): data are not the blocker: 105/105 event coins have hourly (99 % full) and daily bars; load_panel('bn100') reads every klines_1h_all file (698) incl. delisted -> WF on bn100 1h, no loader change.
 DQX c (dqx_c.json): daily entry/exit costs -1.1 pp/event (t -0.3); book SR 1.75 vs 1.76 hourly. Bar size is no blocker.
+DQX d (dqx.json, dqx_events.json): WF design = bnall 1d + frozen 145-event file, DQR config, an events_file param still to add; DSR est .94 = the at-risk clause.
+ Found a live fault on the way: delist_short held the bar crossing S-24h (4h live: 0-4 h into the final day, -0.86 pp/event, worst -25; 1d: SR .99, DD -40 %). Fixed: never short past S-24h, tests 4h + 1d.

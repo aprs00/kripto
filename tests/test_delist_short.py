@@ -57,7 +57,7 @@ def test_young_half_size_max_open_and_causality():
     pd.testing.assert_frame_equal(st.delist_short(p, events=_events()).iloc[:cut], trunc)
 
 
-def test_on_4h_bars_entry_is_within_4h_and_exit_at_or_after_s_minus_24h():
+def test_on_4h_bars_entry_is_within_4h_and_exit_at_or_before_s_minus_24h():
     p = _panel("4h")
     w = st.delist_short(p, events=_events())
     close_t = w.index + pd.Timedelta(hours=4)
@@ -67,7 +67,19 @@ def test_on_4h_bars_entry_is_within_4h_and_exit_at_or_after_s_minus_24h():
     assert ent <= held.min() < ent + pd.Timedelta(hours=4)
     stop = pd.Timestamp(e["deliveryDate"]) - pd.Timedelta(hours=24)
     exit_close = close_t[close_t > held.max()][0]
-    assert stop <= exit_close < stop + pd.Timedelta(hours=4)
+    assert stop - pd.Timedelta(hours=4) < exit_close <= stop     # DQX 11-30: never short past S-24h (final-day squeeze tail)
+
+
+def test_on_daily_bars_the_book_is_never_short_past_s_minus_24h():
+    p = _panel("1D")
+    w = st.delist_short(p, events=_events())
+    step = pd.Timedelta(days=1)
+    for e in FIX:
+        c = e["sym"].removesuffix("USDT")
+        held = (w.index + step)[w[c] < 0]           # closes at which a short is decided: held until close + step
+        if e["traded"]:
+            assert not held.empty, c
+            assert (held + step <= pd.Timestamp(e["deliveryDate"]) - pd.Timedelta(hours=24)).all(), c
 
 
 def test_no_funding_history_no_trade_and_empty_ledger_is_flat():
