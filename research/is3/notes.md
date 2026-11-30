@@ -2296,3 +2296,10 @@ What he does not say but must be doing: he sees the prints (a tape), so his trig
  no difference -> prints add nothing beyond the price move (lshock on price alone stands).
 L2 a-d (is3_l2liq.py, l2liq_explore.json, l2liq_d.json): 1,071 HL dumps 11-17..29 with BN liq prints: dumps continue (-14 bp/60 min); prints, print-decay entry and size cohorts add nothing; tail z<=-5 heavy 5-min fade +21 bp n 40 p .09 -> prereg L2_tail_heavy_fade_5m forward. CLOSED OPEN.
 E1 a (e1_decision.json): no live 1-min liquidation-fade engine; build trigger = E1H z=8 n>=30 mean>60 bp 1-min late, or L2 tail forward pass. CLOSED OPEN.
+
+## ADS persistent skill of HL taker addresses (think-through 01:1x UTC 11-30, before any run)
+No chat records (HL-only angle; Toth: persistent flow = one investor splitting an order). W2 (11-25) found address metaorder WINDOWS carry no information beyond the move; that pooled all
+ addresses. The untested question is heterogeneity: a few informed addresses inside a crowd of noise. Unstated: the informed take liquidity only when urgent (news, liquidations elsewhere, listings),
+ trade few coins, and their edge decays in hours; market makers/HLP-like accounts also appear as takers when flattening inventory (they would look anti-skilled). Pitfall: with 800 addresses some
+ will look skilled by luck, so only out-of-sample persistence counts (first half -> second half), against a shuffled-address placebo, market-adjusted (HL fell in Nov: raw sign x return rewards sellers).
+ Change my mind: explore-top-decile addresses earn > 13 bp per followed event at 1h/4h in the second half AND rank corr of skill > .1 (placebo ~0) -> prereg forward; corr ~0 -> skill is luck here (OPEN, too few days?).
