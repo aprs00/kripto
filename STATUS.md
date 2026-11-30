@@ -1,6 +1,8 @@
-HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops. Everything else OK (twin check OK: GRAM orphan cleared at the 11-30 step).
+HEALTH: WARN — Claude hit its WEEKLY usage limit (11-30 13:13; resets 2026-12-03 08:00 UTC): InSilico and probably the 12-01/12-02 research and review sessions will not run until then; trader, live watcher and collectors are unaffected (no Claude). Claude login also expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then.
 
-_Updated 2026-11-30 08:40 UTC (review; research content from 07:1x). Detail: journal/2026-11-30.md._
+_Updated 2026-11-30 19:45 UTC (watchdog review; earlier content from 08:40). Detail: journal/2026-11-30.md._
+
+**Review 19:40 (watchdog: InSilico queue empty):** cause is the weekly usage limit, not a lack of work, so I did not refill the queue (it would only burn the week's last tokens). The watchdog now reads the limit from the session logs and stops calling for a refill until the reset. Trader ran 19:07, collector errors 0, nothing held back, 276 tests pass.
 
 **Review 08:25:** trader 31 runs/25 h, no ERROR/ALERT events, collectors fresh (errors 0), data job and research session OK, nothing held back. Binance coin EVAA went up about 7x in a day (11-29/30, 1.7 → 12, heavy real volume): the carry@bn test book (candidate, no money) lost 12.6 % because it was short; the main Binance book was slightly LONG it. Known squeeze risk (findings CBD/CBS/CSQ), not a bug. The InSilico queue had nothing due until 12-01 04:00. I added SQT: trim short positions that grow far past their target between daily rebalances, a squeeze control not tried before.
 

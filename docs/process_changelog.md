@@ -346,3 +346,6 @@ path that will really call it, not only its unit test.
 - 2026-11-30 insilico BLK: assumptions row 23 (beta neutrality) added with evidence; rule: any post-hedge transform must re-hedge (CSQH).
 - 2026-11-30 insilico ADB: scripts.sr_diff --btc prints the beta-adjusted difference (test); research.md decision step and CLAUDE.md lesson cite it. Why: CSQ's 'carry quality' rule was 40 % BTC beta and passed every SR-based check.
 - 2026-11-30 (insilico 12:47): `insilico_queue add`'s similar-findings check ranked by raw shared-word count, so lines sharing common words (funding, costs, blend) and a common identifier (blend_nested) hid the true duplicate (XWK = XSW, caught only by a manual grep). Now rarity-weighted (IDF over the findings index, identifiers too); regression test tests/test_insilico_queue.py.
+
+- 2026-11-30 (review 19:40): health.py recognises a weekly usage limit from the session logs and stops the "refill InSilico" WARN/review trigger until
+  the reset. Why: the watchdog woke a review to refill a queue that no session could work on, spending the last of the week's budget.

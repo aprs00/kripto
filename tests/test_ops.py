@@ -182,3 +182,17 @@ def test_health_warns_on_stale_accruing_source():
     f = {**_ok(), "source_ages": {"bn metrics (T5b)": 7.5, "bn 1h klines (82)": 28.5, "hl l2": 0.5}}
     lvl, why = health.assess(f, NOW)
     assert lvl == "WARN" and any("bn metrics (T5b) 7.5 d" in w for w in why) and not any("bn 1h" in w for w in why)
+
+
+def test_weekly_limit_quiets_idle_insilico():
+    """11-30: on a weekly usage limit the idle-queue WARN (a fixable reason -> a review) becomes a non-triggering agent: note."""
+    w = health.weekly_reset("You've hit your weekly limit · resets Dec 3, 8am (UTC)", datetime(2026, 11, 30, 13, 13, tzinfo=timezone.utc))
+    assert w == datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc)
+    assert health.weekly_reset("You've hit your 5-hour limit · resets 5:30am (UTC)", NOW) is None
+    f = _ok(); f["insilico_idle"] = {"last_session": iso(hours=40), "next_due": "2026-12-05"}
+    f["weekly_limit_until"] = (NOW + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    level, why = health.assess(f, NOW)
+    assert level == "WARN" and not any("refill" in r for r in why) and all(r.startswith("agent:") for r in why)
+    assert not health.should_trigger(level, why, {}, NOW)
+    f["weekly_limit_until"] = (NOW - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert any("refill" in r for r in health.assess(f, NOW)[1])

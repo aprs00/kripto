@@ -27,6 +27,17 @@ OUT = ROOT / "state" / "health.json"
 MARK = "(written by scripts/health.py, not by Claude)"
 
 
+def weekly_reset(why: str, when):
+    """'You've hit your weekly limit · resets Dec 3, 8am (UTC)' seen at `when` -> the reset as an aware UTC datetime, else None."""
+    m = re.search(r"weekly limit.*resets\s+([A-Z][a-z]{2})\s+(\d{1,2}),?\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)", why or "")
+    if not m or when is None:
+        return None
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].index(m.group(1)) + 1
+    h = int(m.group(3)) % 12 + (12 if m.group(5) == "pm" else 0)
+    t = when.replace(month=mon, day=int(m.group(2)), hour=h, minute=int(m.group(4) or 0), second=0, microsecond=0)
+    return t if t >= when else t.replace(year=t.year + 1)
+
+
 def parse_ts(s) -> datetime | None:
     m = re.search(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)", str(s or ""))
     if not m:
@@ -92,6 +103,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
             if m:   # the CLI prints this a week ahead; only the owner can renew (2026-11-27: it sat in the logs unseen)
                 f["login_ends"] = m.group(1)
     f["sessions"].sort()
+    # 11-30: a weekly usage limit ("resets Dec 3, 8am (UTC)") stops every Claude session for days; an idle InSilico queue is then
+    # not work to do, and refilling it from a watchdog-triggered review only burns what is left of the week.
+    for t, why in sorted((f.get("session_why") or {}).items()):
+        wl = weekly_reset(why, parse_ts(t))
+        if wl is not None:
+            f["weekly_limit_until"] = wl.strftime("%Y-%m-%dT%H:%M:%SZ")
     try:   # a strategy that passes every written gate clause but does not trade (2026-11-26: ladder@bn sat 3 days like that)
         from scripts import held_back
         f["held_back"] = [r["name"] for r in held_back.table(root) if r["held_back_unwritten"]]
@@ -260,6 +277,10 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     if f.get("held_back"):
         warn.append("passes every gate clause but not trading: " + ", ".join(f["held_back"]) + " (scripts.held_back; trade it or cite the clause)")
     ii = f.get("insilico_idle")
+    wl = parse_ts(f.get("weekly_limit_until")) if f.get("weekly_limit_until") else None
+    if wl is not None and wl > now:
+        warn.append(f"agent: weekly usage limit until {f['weekly_limit_until'][:16]}; InSilico idle by design until then")
+        ii = None
     if ii is not None:
         ih = age(parse_ts(ii.get("last_session"))) if ii.get("last_session") else None
         if ih is None or ih > 6:
