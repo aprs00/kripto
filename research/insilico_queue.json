@@ -11511,6 +11511,90 @@
    "verdict": "OPEN",
    "reason": "live main_bn's 35 % vol = the pre-11-26 mix (replica 34.6 %, corr .95); current mix 23 %; band irrelevant to vol; RLV attribution corrected",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "MBP",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Precheck of Monday's three pre-registered research batches (FLX2, NPC2, TLQ2): data fresh, configs load, RAM, decision rules located",
+   "src": "backlog Next priorities 11-29 item 1",
+   "status": "todo",
+   "due": "2026-11-30T04:48",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "data ends of every dataset the three batch files use (scripts.data_status) after the 11-30 nightly job; each batch parses and its strategy/params resolve (research_run --probe on one config each: peak RAM, runtime)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "each batch's written decision rule located and quoted verbatim (backlog/findings/prereg); flag any batch whose rule is missing, ambiguous or would need a number the result JSON does not record",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "worker count and run order for the 06:40 research session under the 2 GB cap, written into research/is3/notes.md and the backlog Next-priorities line",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "HLM",
+   "prio": 2.2,
+   "group": "T",
+   "title": "HL meta flags as a delisting precursor (DSVP): every field change per asset in data/hl/meta since 11-29, and which coins Binance has announced to delist",
+   "src": "backlog DSVP, delist_ledger",
+   "status": "todo",
+   "due": "2026-11-30T04:48",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "diff all hourly snapshots: list every (asset, field, old->new, ts) change since collection start; count by field",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "cross-check: coins in the delist ledger (Binance announcements) that also trade on HL: did any HL flag change before/after the BN announcement?",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write the forward rule as code: a function that prints HL flag changes in the last 7 d (for the retro / delist_ledger), known-answer test on a synthetic snapshot pair",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "LBL",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Listing first-sight ledger status (LBX): how many BN PENDING_TRADING perps were seen with lead > 24 h, are they on HL, and is the HL-price scoring condition (>= 5) met",
+   "src": "backlog LBX, research/listing_ledger.json",
+   "status": "todo",
+   "due": "2026-11-30T04:48",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "read research/listing_ledger.json: count entries, lead_h distribution, launched vs pending, HL listed or not",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "for launched entries also on HL: HL price from first sight to launch and launch to +72 h vs BTC (descriptive, no verdict below n 5); placebo = same coin 7 d earlier",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "decide: scoring condition met -> wire HL scoring into delist_ledger printout (test); not met -> write the expected date from the observed listing rate",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
