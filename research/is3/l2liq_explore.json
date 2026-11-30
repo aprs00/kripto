@@ -1,0 +1,212 @@
+{
+ "coins": 101,
+ "dumps": 1071,
+ "with_prints": 884,
+ "liq_share_q": [
+  0.3408,
+  1.6934,
+  7.3595,
+  NaN
+ ],
+ "all_g30": {
+  "n": 1071,
+  "days": 13,
+  "coins": 83,
+  "mean_bp": -16.03,
+  "median_bp": 2.31,
+  "p": 0.32983508245877063,
+  "mde80_bp": 45.66,
+  "mean_ex_top3_bp": -33.34,
+  "top3_share": null,
+  "net_bp": {
+   "free": -16.03,
+   "maker_taker": -24.03,
+   "taker": -29.03,
+   "taker_x2": -42.03,
+   "crash": -96.03
+  },
+  "base_n": null,
+  "base_bp": null,
+  "vs_base_bp": null,
+  "p_vs_base": null
+ },
+ "all_g60": {
+  "n": 1071,
+  "days": 13,
+  "coins": 83,
+  "mean_bp": -13.98,
+  "median_bp": -5.76,
+  "p": 0.3708145927036482,
+  "mde80_bp": 43.47,
+  "mean_ex_top3_bp": -33.47,
+  "top3_share": null,
+  "net_bp": {
+   "free": -13.98,
+   "maker_taker": -21.98,
+   "taker": -26.98,
+   "taker_x2": -39.98,
+   "crash": -93.98
+  },
+  "base_n": null,
+  "base_bp": null,
+  "vs_base_bp": null,
+  "p_vs_base": null
+ },
+ "heavy_vs_rest_g30": {
+  "n": 339,
+  "days": 12,
+  "coins": 67,
+  "mean_bp": -12.5,
+  "median_bp": 4.14,
+  "p": 0.5497251374312844,
+  "mde80_bp": 59.07,
+  "mean_ex_top3_bp": -41.94,
+  "top3_share": null,
+  "net_bp": {
+   "free": -12.5,
+   "maker_taker": -20.5,
+   "taker": -25.5,
+   "taker_x2": -38.5,
+   "crash": -92.5
+  },
+  "base_n": 732,
+  "base_bp": -17.67,
+  "vs_base_bp": 5.17,
+  "p_vs_base": 0.735632183908046
+ },
+ "heavy_vs_rest_g60": {
+  "n": 339,
+  "days": 12,
+  "coins": 67,
+  "mean_bp": -17.28,
+  "median_bp": -5.35,
+  "p": 0.4522738630684658,
+  "mde80_bp": 67.21,
+  "mean_ex_top3_bp": -48.85,
+  "top3_share": null,
+  "net_bp": {
+   "free": -17.28,
+   "maker_taker": -25.28,
+   "taker": -30.28,
+   "taker_x2": -43.28,
+   "crash": -97.28
+  },
+  "base_n": 732,
+  "base_bp": -12.45,
+  "vs_base_bp": -4.84,
+  "p_vs_base": 0.815592203898051
+ },
+ "by_zbin": {
+  "0": {
+   "heavy": [
+    25,
+    17.0
+   ],
+   "rest": [
+    17,
+    -66.7
+   ]
+  },
+  "1": {
+   "heavy": [
+    24,
+    -8.4
+   ],
+   "rest": [
+    23,
+    35.8
+   ]
+  },
+  "2": {
+   "heavy": [
+    98,
+    -28.6
+   ],
+   "rest": [
+    160,
+    -1.7
+   ]
+  },
+  "3": {
+   "heavy": [
+    189,
+    -15.8
+   ],
+   "rest": [
+    518,
+    -14.8
+   ]
+  }
+ },
+ "dose_liq_share_q_g60_bp": {
+  "0": [
+   0.0,
+   255,
+   -15.3,
+   -6.0
+  ],
+  "1": [
+   0.1253,
+   254,
+   -15.6,
+   -7.1
+  ],
+  "2": [
+   0.7735,
+   254,
+   -0.2,
+   -0.2
+  ],
+  "3": [
+   4.9565,
+   254,
+   -28.1,
+   -12.3
+  ]
+ },
+ "b_decay": {
+  "n": 339,
+  "dec_k_med": 3.0,
+  "g60_at_trigger_bp": -17.3,
+  "g60_at_decay_bp": -7.7,
+  "stats_decay": {
+   "n": 339,
+   "days": 12,
+   "coins": 67,
+   "mean_bp": -7.67,
+   "median_bp": -13.89,
+   "p": 0.6861569215392304,
+   "mde80_bp": 55.03,
+   "mean_ex_top3_bp": -33.41,
+   "top3_share": null,
+   "net_bp": {
+    "free": -7.67,
+    "maker_taker": -15.67,
+    "taker": -20.67,
+    "taker_x2": -33.67,
+    "crash": -87.67
+   },
+   "base_n": null,
+   "base_bp": null,
+   "vs_base_bp": null,
+   "p_vs_base": null
+  }
+ },
+ "c_cohorts": {
+  "lt1k": {
+   "corr_g60": 0.004,
+   "top_tercile_g60_bp": -13.9,
+   "rest_g60_bp": -14.8
+  },
+  "1k_10k": {
+   "corr_g60": 0.025,
+   "top_tercile_g60_bp": -14.7,
+   "rest_g60_bp": -14.3
+  },
+  "gt10k": {
+   "corr_g60": -0.007,
+   "top_tercile_g60_bp": -28.3,
+   "rest_g60_bp": -7.5
+  }
+ }
+}

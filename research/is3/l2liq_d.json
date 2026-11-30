@@ -1,0 +1,68 @@
+{
+ "tail_n": 80,
+ "heavy": 40,
+ "g5": {
+  "n": 40,
+  "days": 8,
+  "mean_bp": 21.29,
+  "median_bp": 22.92,
+  "p": 0.09490509490509491,
+  "mde80_bp": 33.33,
+  "mean_ex_top3_bp": -8.37,
+  "base_n": 40,
+  "base_bp": 1.62,
+  "vs_base_bp": 19.67,
+  "p_vs_base": 0.4835164835164835,
+  "all_tail_mean_bp": 11.45,
+  "all_tail_p": 0.4095904095904096
+ },
+ "g15": {
+  "n": 40,
+  "days": 8,
+  "mean_bp": 24.67,
+  "median_bp": 15.09,
+  "p": 0.18181818181818182,
+  "mde80_bp": 60.01,
+  "mean_ex_top3_bp": -17.52,
+  "base_n": 40,
+  "base_bp": -1.96,
+  "vs_base_bp": 26.63,
+  "p_vs_base": 0.26073926073926074,
+  "all_tail_mean_bp": 11.36,
+  "all_tail_p": 0.35564435564435565
+ },
+ "g30": {
+  "n": 40,
+  "days": 8,
+  "mean_bp": 31.45,
+  "median_bp": 14.04,
+  "p": 0.2967032967032967,
+  "mde80_bp": 115.67,
+  "mean_ex_top3_bp": -22.05,
+  "base_n": 40,
+  "base_bp": 21.25,
+  "vs_base_bp": 10.2,
+  "p_vs_base": 0.7862137862137862,
+  "all_tail_mean_bp": 26.35,
+  "all_tail_p": 0.16183816183816183
+ },
+ "g60": {
+  "n": 40,
+  "days": 8,
+  "mean_bp": 10.12,
+  "median_bp": -1.24,
+  "p": 0.7792207792207793,
+  "mde80_bp": 125.8,
+  "mean_ex_top3_bp": -16.56,
+  "base_n": 40,
+  "base_bp": -30.44,
+  "vs_base_bp": 40.57,
+  "p_vs_base": 0.40559440559440557,
+  "all_tail_mean_bp": -10.16,
+  "all_tail_p": 0.6623376623376623
+ },
+ "all_dumps_g5_g15_bp": [
+  -6.1,
+  -9.0
+ ]
+}

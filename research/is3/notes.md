@@ -2284,3 +2284,14 @@ What he does not say but must be doing: he reads depth as a STATE that scales ho
 V1E a (is3_v1e.py, v1e_a.json): 3,877 coin-hours, plumbing ok (causal, hand row); rel depth ~uncorrelated with trailing vol (-.03): depth is not a vol proxy here. Next b.
 V1E b (v1e_b.json, v1e_bv.json): depth level and change add nothing to next-hour vol beyond trailing vol (coef -.03 [-.09,.02], placebo p .29); Nanex interaction absent; only volume matters. Snapshot = top ~3 bp: a minute-scale pull/lift tape would be the real test (R11 caveat).
 V1E c (is3_v1e_c.py, v1e_c.json): imbalance nothing; 2-sigma hour fade only in thin books (n 85 +38 bp, terciles +28/-12/-24, p .24, MDE 90, ex-top3 -10); light-volume moves continue (n 10). Prereg V1E_thin_fade_h180, forward from 12-01; deferred to 12-14 (verdict at n >= 400).
+
+## L2 liquidation prints: real cascades vs ordinary dumps (think-through 01:1x UTC 11-30, before any run)
+Records: tg:167 'liquidation fade is mechanical... do a round quickly unless it is an impressive liq cascade, in which case we sit... at the end of liquidations... consolidate, price spikes
+ against the previous impulse'; tg:168 market orders becoming smaller & less frequent = exhaustion; R12 (wa 18.10.38 (3)) size clusters at ~20x get liquidated before profit.
+What he does not say but must be doing: he sees the prints (a tape), so his trigger is the END of forced selling (print rate decays), not the price low; ordinary dumps (no prints) are not
+ his trade; he enters at market or with resting bids (T1 = the resting version, CONFIRMED on Binance) and exits fast (half at an intermediate level). Trapped: late shorts who sell the cascade.
+ Data: Binance forceOrder stream 11-17.. (throttled to the latest liquidation per symbol per second = a lower bound of counts), prices = HL minute closes of the same coins (no BN minute bars for Nov),
+ so the trade is 'BN prints -> HL fill'. side SELL = a long liquidated. Explore = 11-17..11-30 (13 days), frozen rule forward from 12-01. Change my mind: dumps with heavy long-liq prints
+ revert more over 30-60 min than same-size dumps without prints (matched by coin and move size), and entering at the print-rate decay beats entering at the price low -> prereg forward;
+ no difference -> prints add nothing beyond the price move (lshock on price alone stands).
+L2 a-d (is3_l2liq.py, l2liq_explore.json, l2liq_d.json): 1,071 HL dumps 11-17..29 with BN liq prints: dumps continue (-14 bp/60 min); prints, print-decay entry and size cohorts add nothing; tail z<=-5 heavy 5-min fade +21 bp n 40 p .09 -> prereg L2_tail_heavy_fade_5m forward. CLOSED OPEN.

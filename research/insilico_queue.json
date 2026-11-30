@@ -1775,27 +1775,48 @@
    "group": "D",
    "title": "Liquidation prints: real cascades vs ordinary dumps",
    "src": "R5, R12; backlog LQ1",
-   "status": "wip",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
      "what": "lshock triggers split by liquidation notional in the dump (data/bn/liq)",
-     "status": "planned"
+     "status": "done",
+     "result": "1,071 HL 15-min dumps (z <= -3, 101 coins, 13 d), 884 with BN long-liq prints: fade g60 -14.0 bp (continuation, p .37); heavy prints (liq15/HL med 15-min vol >= 1.0, top third) -17.3 vs rest -12.5 (diff -4.8, p .82); g30 +5 (p .74); dose by liq share -15/-16/0/-28 (non-monotone); z-bins mixed. Prints add nothing beyond the price move for ordinary dumps. Event hand-checked (SOL 11-18 14:45)",
+     "date": "2026-11-30",
+     "evidence": "l2liq_explore"
     },
     {
      "id": "b",
      "what": "cascade defined by prints alone: fade after the print rate falls",
-     "status": "planned"
+     "status": "done",
+     "result": "heavy dumps n 339: entry at print decay (3-min long-liq < 20 % of peak, median 3 min after trigger) g60 -7.7 bp vs -17.3 at the trigger (p .69 vs 0, MDE 55): waiting for the end of prints helps ~10 bp but still negative; no edge",
+     "date": "2026-11-30",
+     "evidence": "l2liq_explore"
     },
     {
      "id": "c",
      "what": "size cohorts of liquidations vs R12's 1k-10k claim",
-     "status": "planned"
+     "status": "done",
+     "result": "R12 cohorts by per-print notional (<1k / 1k-10k / >10k USD): spearman with g60 .004 / .025 / -.007; top tercile of >10k clips -28 vs -7.5 bp (bigger clips = more continuation, not reversal); 1k-10k flat",
+     "date": "2026-11-30",
+     "evidence": "l2liq_explore"
+    },
+    {
+     "id": "d",
+     "what": "d (unstated condition, tg:167 'do a round quickly'): only the tail (z <= -5) and a fast exit (5/15 min), heavy prints vs none/light, same events and entry",
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "tail z <= -5 n 80 (8 d): heavy-print fade g5 +21.3 bp (n 40, p .09, MDE 33, ex-top3 -8) vs light +1.6 (diff p .48); g15 +24.7 (p .18); g60 +10 vs light -30. Direction agrees with lshock (fast round after an impressive cascade) but n 40 is noise-level; prereg forward L2_tail_heavy_fade_5m",
+     "date": "2026-11-30",
+     "evidence": "l2liq_d"
     }
    ],
    "due": "2026-11-30T01:00",
    "defer_why": "pulled forward 11-30 (refill): explore on 11-17..11-30 liquidation prints with HL minute closes as the price, frozen rule scored forward from 12-01 (no BN minute bars for Nov)",
-   "sessions": 1
+   "sessions": 1,
+   "verdict": "OPEN",
+   "reason": "BN liquidation prints add nothing beyond the HL price move for ordinary dumps (3-sigma 15-min dumps continue -14 bp/60 min, heavy vs light p .8, cohorts flat); only the z <= -5 tail with a 5-min fade points the lshock way (+21 bp, n 40, p .09): too few events, frozen forward L2_tail_heavy_fade_5m",
+   "closed": "2026-11-30"
   },
   {
    "id": "V1",

@@ -430,5 +430,15 @@
    "power": "explore per-event sd ~300 bp: MDE80 at n 70 ~95 bp, n 400 ~40 bp; ~5 thin events/day on 10 coins -> n 400 ~ 2027-02"
   },
   "at": "2026-11-30T01:03:50+00:00"
+ },
+ "L2_tail_heavy_fade_5m": {
+  "claim": "tg:167: after an impressive liquidation cascade the fade is a quick round: a <= -5 sigma 15-min HL dump with heavy Binance long-liquidation prints reverts over the next 5 min",
+  "rule": "research/studies/is3_l2liq.py events() unchanged: HL flow minute closes ffilled, z = 15-min return / trailing-24h sigma of 15-min returns (shift 1), first trigger of an episode (gap 60 min), z <= -5; heavy = BN USDT-M SELL-side forceOrder notional in the 15-min window / the coin's trailing-24h median HL 15-min volume >= 1.0; long at the close of minute t+1, exit 5 min later (g5); simple returns",
+  "params": {
+   "explore": "2026-11-17..11-29: n 40 heavy tail, +21.3 bp (p .09, ex-top3 -8), light +1.6",
+   "forward_from": "2026-12-01",
+   "judge": "score monthly with --start 2026-12-01 --tag fwd; verdict at n >= 300 heavy-tail events (MDE ~12 bp): mean > 13 bp taker round trip, p < .05, ex-top3 > 0; else DEAD at taker costs"
+  },
+  "at": "2026-11-30T01:07:06+00:00"
  }
 }
