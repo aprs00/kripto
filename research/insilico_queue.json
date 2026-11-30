@@ -11916,19 +11916,25 @@
    "group": "T",
    "title": "Forward squeeze ledger for the drift trim (SQT): tool + live backfill + is the 2024-26 single-name squeeze regime structural?",
    "src": "insilico SQT 11-30, backlog SQF",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T10:55",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "tool scripts/squeeze_ledger.py: every live BN book holding shorts (shadow/small carry@bn, carry_trend@bn, main_bn): from fills/positions + data/bn/live_4h, flag 4h checks where a short's notional/equity > 2x its weight at the last rebalance, and what a trim would have saved by the next rebalance; known-answer = is3_sqt_evaa (EVAA 11-29 K2 +103 USD); test file",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts/squeeze_ledger.py + tests/test_squeeze_ledger.py (2 hand-computed answers); EVAA shadow:carry@bn +100.8 USD vs replay +103 (gap = replay's extra 04:00 trim before the cover). Descriptive, no live trimming.",
+     "date": "2026-11-30",
+     "evidence": "sqf_ab"
     },
     {
      "id": "b",
      "what": "backfill since each book's start: events, saved USD / % equity per book, top events; is EVAA the only one?",
-     "status": "planned"
+     "status": "done",
+     "result": "live backfill (BN books since 11-10..11-29, K=2, 4h checks): 2 squeeze episodes in 20 d: AKE 11-13 (short in xsmom/xsmom_k/blend/main_bn: saved +1.4 % main_bn, +3.0..3.6 % shadows) and EVAA 11-29 (carry: +5.0 %, small +6.3 %). 13 trim events, all books' net saved > 0; n 2 episodes = no verdict.",
+     "date": "2026-11-30",
+     "evidence": "sqf_ab"
     },
     {
      "id": "c",

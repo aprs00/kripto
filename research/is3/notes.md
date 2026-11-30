@@ -2400,3 +2400,13 @@ SQT a (is3_sqt.py, sqt_a.json): first run was a bug (treated weekly-rebalanced c
  carry@bn: 25-35 trims/yr, +.04 / +.11 SR (explore / held-out), worst 4-d +0.01 / +2.9 pp (held-out gain = MYX 2025-09). carry_trend: ~8 trims/yr, nothing. Pre-written rule fails (explore tail untouched).
 SQT b (sqt_b.json): main_bn mix, K=2: explore +.008 SR / 0 pp, held-out +.037 SR / +2.1 pp (LIGHT 12-2025). Same shape as a: helps only where the tail IS a squeeze (2024-26 new-listing pumps).
 SQT c (sqt_c.json, sqt_c_evaa.json, is3_sqt_evaa.py): monotone dose in held-out only; explore flat (its worst windows were market-wide, not squeezes). EVAA replay: trim at 4h checks saves ~5 % of equity. CLOSED OPEN: pre-written rule fails on explore; never harmful; a forward squeeze ledger is the honest next test.
+
+## SQF forward squeeze ledger (think-through 11:0x UTC 11-30, before any run)
+No chat records (follow-up of SQT). SQT's rule could not be judged on 2021-23 because that sample's tail was market-wide; the honest judge is events that come after the rule was written.
+A ledger needs: (1) a tool that, from live fills/equity + 4h bars, finds every 4h check where a short's weight > 2x its weight at the book's last rebalance and prices the trim to the next rebalance
+ (known answer: EVAA 11-29 = +103 USD in is3_sqt_evaa); (2) its backfill (n is tiny: books are 2-4 weeks old; say so); (3) whether squeezes are structural (new low-float listings, rising share
+ of the short book) or one 2025 cluster. Unstated: a squeeze needs a crowded short + thin float + a catalyst; carry picks the crowded shorts by construction (high positive funding = longs pay,
+ so shorts are the CONTRARIAN side there, not the crowd... the crowd being squeezed is the other shorts). Change my mind: squeeze count/yr and new-listing share both rise 2021->2026 -> structural,
+ the re-prereg criterion can require improvement only in years with >= N squeeze events; one cluster -> SQT stays a 2025 story.
+SQF a/b (scripts/squeeze_ledger.py, tests/test_squeeze_ledger.py, sqf_ab.json): EVAA +100.8 USD (replay +103). Live since 11-10: 2 squeeze episodes (AKE 11-13 in 4 momentum books + main_bn, EVAA 11-29 carry),
+ trim would have saved 1.4 % (main_bn) to 5-6 % (carry) of equity. Rate ~1 episode / 10 days across BN books = far above what SQT's 25-35 trims/yr on one book suggests? check in c (per-book vs all books).
