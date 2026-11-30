@@ -2319,3 +2319,4 @@ Z1 a/b (z1_ab.json): FDR unchanged (T1 family + T5e confirmC keep); no new WF (D
 WFP a/b/c (wfp.json, wfp_table.json): oos_daily in every WF result, scripts.sr_diff paired test; '+.1 SR' clears by luck 11-35 % (6 y) / 24-40 % (2.2 y). Research prompt step 3 updated. CLOSED OPEN.
 FSCM c (fscm_c.json): scripts.fspread_review + scoreboard line + test; a/b deferred to 12-01 04:00 (after the data window).
 RLM a/b/c (is3_rlm.py, rlm.json): CORRECTION of RLV: old mix replica 34.6 % = live 34.8 % (corr .95, TE 58); band .005 vs .01 same 23 %. Excess vol = pre-11-26 composition. CLOSED OPEN.
+TWV d (twv_d.json, rerun 04:5x 11-30): 70 non-small fills since LDD incl. the 11-30 04:xx daily steps, 0 below band except 6 full closes (hand-checked). CLOSED OPEN.

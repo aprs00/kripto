@@ -6903,9 +6903,9 @@
    "group": "T",
    "title": "Verify the 00:xx rebalances cleared the twin/hedge violations (GRAM/ZEC orphans, INIT imbalance, DOGE flip) with the new engine rules",
    "src": "TWC, SMP",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T04:45",
-   "sessions": 2,
+   "sessions": 3,
    "forms": [
     {
      "id": "a",
@@ -6934,11 +6934,17 @@
     {
      "id": "d",
      "what": "d (from LDX 11-29): fills since 2026-11-29T17:10 in non-small books: none below max(venue min, .01 x book equity) unless it is a close (study snippet in research/is3/ldx_a.json b_fills; 0 fills existed at 17:30)",
-     "status": "planned",
-     "added": "2026-11-29"
+     "status": "done",
+     "added": "2026-11-29",
+     "result": "70 non-small fills 11-29 17:10..11-30 04:10 (incl. 11-30 04:06-04:10 HL+BN daily steps): 0 below max(venue min, .01 x equity) unless a close; 6 sub-band fills all full closes (hand-checked main_bn AIN 4.92, SUI 7.24 -> pos 0). LDD band holds live",
+     "date": "2026-11-30",
+     "evidence": "twv_d"
     }
    ],
-   "defer_why": "form d needs the 11-30 04:xx Binance daily step (fills ~04:10-04:30); due 04:45 so the 04:47 slot takes it"
+   "defer_why": "form d needs the 11-30 04:xx Binance daily step (fills ~04:10-04:30); due 04:45 so the 04:47 slot takes it",
+   "verdict": "OPEN",
+   "reason": "twin/hedge violations cleared (0 since 11-30 00:14) and LDD band respected in 70 live fills; nothing left to fix",
+   "closed": "2026-11-30"
   },
   {
    "id": "SXR",
