@@ -11631,6 +11631,62 @@
    "verdict": "OPEN",
    "reason": "Binance's 2026 listing drought: 1 HL-first event in 7 months, too rare to score; logger free, revisit only if the listing rate returns",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "T7L",
+   "prio": 2.0,
+   "group": "T",
+   "title": "Liquidation-cluster proximity from our HL top-account positions (liq px per position): magnet, squeeze direction, risk filter for trend positions",
+   "src": "backlog T7, R12, data/hl/positions",
+   "status": "todo",
+   "due": "2026-11-30T04:56",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "state->distribution: per coin-hour, notional of top-account positions with liq px within k daily-vols above (shorts) / below (longs); next-24h touch probability of the nearest cluster level vs a placebo level at the same distance on the other side (magnet claim); null_check + check_causal; data <= 12-07 only (T6b explore window)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "dose-response: near-liq imbalance (short-liq above minus long-liq below, / coin top-account notional) -> next 24 h simple return, day-clustered t, by tercile; placebo = shuffled days",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "as a filter: HL 1d tsmom sign (shipped params) on coin-days with an opposing near cluster vs without: next-day signed return difference, MDE; prereg a forward confirm 12-08..01-31 only if a and b agree",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "FFR",
+   "prio": 3.5,
+   "group": "T",
+   "title": "friday_follow market-relative form (FF1 remaining): is the survivors' long leg just the weekend market move?",
+   "src": "backlog FF1, findings friday_follow",
+   "status": "todo",
+   "due": "2026-11-30T04:56",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "decompose the frozen friday_follow (cuts 12/15/17/20) bn100 1h events: coin move vs equal-weight top-30 move over the hold, long vs short legs, by year",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "market-relative form: Friday move minus universe move >= thr, held relative (coin minus universe) 24 h: explore <= 2023, held-out 2024-26, simple returns, costs 10 bp round trip",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "decide: relative form beats 0 net in both samples -> prereg ONE WF config for a research session; else FF1 closes DEAD for the relative form with the reason",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
