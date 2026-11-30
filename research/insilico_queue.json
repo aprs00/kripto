@@ -12221,7 +12221,10 @@
     {
      "id": "a",
      "what": "explore 2021-23: carry@bn held short coin-days, state at the decision close (3-d OI change, all_acct_ls level and 3-d change, top_pos_ls, funding 1-d, coin age, 7-d return): next-day squeeze (close-to-high > +30 % or close > +3 sigma) rate by feature quintile vs the 2 % base; dose-response; held-out untouched",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 2021-23, carry@bn held short coin-days n 18,444 (metrics 71 %), squeeze base 1.55 % (285). retail all_acct_ls quintiles low->high: squeeze 2.59/1.45/1.06/1.06/.86 %, monotone, month-clustered t -4.22; short P&L -31/-8/0/+35/+72 bp/d. retail 3-d change similar (-2.36). r7 top quintile 2.8 % (t 2.8, not monotone); OI change, top_pos_ls, funding, age, vol: no dose. 8 features tried.",
+     "date": "2026-11-30",
+     "evidence": "sqp_a"
     },
     {
      "id": "b",

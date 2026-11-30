@@ -2455,3 +2455,12 @@ No chat records (BLK). lowvol = long low-vol alts, short high-vol alts, BTC-hedg
  a hedge variant that brings realised |beta| < .03 in BOTH 2023-24 and 2025-26 without lowering SR ex-beta -> refit note; else lowvol's beta is a regime feature and the leg should be quoted ex-beta.
 LVBT a/b/c (is3_lvbt.py, lvbt_abc.json): short side's beta over-estimated ~10-15 %, asymmetry flips by year; no variant zeroes beta in both halves; HL main beta = tsmom. CLOSED OPEN, refit note only.
 ADB a/b/c (is3_adb.py, adb_ab.json, scripts/sr_diff.py --btc): NPC2 / PRB2 / R1 clean of beta; sr_diff gains the beta line (test). Note: my studies' betas use ndarray.var (ddof 0) vs np.cov (ddof 1): x1.0007, no conclusion changes. CLOSED OPEN.
+
+## SQP squeeze predictor from positioning (think-through 11:2x UTC 11-30, before any run)
+No chat records (R12 'size clusters at 20x get liquidated' is the nearest claim). A short squeeze needs fuel: shorts that must buy. Visible fuel on Binance: open interest built while price fell or
+ stayed flat (new shorts), retail account long/short ratio low (retail short), funding near zero or negative while carry still shorts it (carry shorts HIGH funding, so the fuel there is the opposite:
+ crowded longs paying; a squeeze in a high-funding coin is a pump that feeds itself through more longs, not short covering). So for carry shorts the trapped side is US and other shorts fading the pump;
+ the visible state may be 'OI rising fast with price' (leveraged longs piling in) and young age. Unstated by anyone: the operator avoids shorting a coin whose OI doubled in 3 days. Pitfalls: T5D found
+ no mean effect; tails need many events (squeeze rate ~1-2 % of short coin-days -> ~150-300 events in explore); masks must re-hedge. Change my mind: a feature's top quintile squeezes >= 2x the base
+ rate with monotone dose in explore -> filter test; flat -> squeezes are not positioning-visible on the daily close.
+SQP a (is3_sqp.py, sqp_a.json): retail long/short ratio of carry's shorts: low (retail short) -> 2.6 % squeezes and -31 bp/d; high -> .9 % and +72 bp/d; monotone, t -4.2. Others flat. Suspect bug/coin-identity first: by-year and within-day ranks next.
