@@ -12207,6 +12207,34 @@
    "verdict": "OPEN",
    "reason": "no adopted change of the last 2 weeks is beta (NPC2 0.3 %, PRB2 -7.5 %, R1 cap neutral); the CSQ exit was the only one; sr_diff now prints the beta-adjusted difference for every research comparison",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQP",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Squeeze predictor for carry's short legs from Binance positioning (OI build-up, retail long/short, funding, age): tail-specific, not T5D's mean filter",
+   "src": "insilico SQT/SQF/CSQ 11-30 (squeezes every year, payoff clustered), T5b data (metrics_full 100 % 2021-26), T5D (mean short filter dead)",
+   "status": "wip",
+   "due": "2026-11-30T11:21",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "explore 2021-23: carry@bn held short coin-days, state at the decision close (3-d OI change, all_acct_ls level and 3-d change, top_pos_ls, funding 1-d, coin age, 7-d return): next-day squeeze (close-to-high > +30 % or close > +3 sigma) rate by feature quintile vs the 2 % base; dose-response; held-out untouched",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "if one feature has a monotone dose in explore: exclude (then RE-HEDGE, CSQH) the top-decile coin-days from carry@bn: SR, worst 4-d vs 50 random equal-count masks (F0), explore; then held-out 2024-26 once",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "half-size instead of exclude (re-hedged) and the same on carry_trend@bn frozen; or, if (a) shows no dose: diagnose (squeezes are news/listing driven, not positioning-visible) with the top-20 squeezes' states printed",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
