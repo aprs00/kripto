@@ -1,0 +1,191 @@
+{
+ "a": {
+  "delisted": 56,
+  "with_candles": 56,
+  "with_funding": 56,
+  "events": 22,
+  "young": 2,
+  "event_coins_in_panel": 22,
+  "event_coins_with_funding_in_panel": "22"
+ },
+ "b": {
+  "entered": 11,
+  "of": 22,
+  "exits_after_S-24h": 0,
+  "hold_d_median": 6.0,
+  "not_entered": [
+   {
+    "coin": "BADGER",
+    "bucket_bp_at_entry": -80.7
+   },
+   {
+    "coin": "MATIC",
+    "bucket_bp_at_entry": 12.5
+   },
+   {
+    "coin": "MAV",
+    "bucket_bp_at_entry": 0.2
+   },
+   {
+    "coin": "MAVIA",
+    "bucket_bp_at_entry": 157.9
+   },
+   {
+    "coin": "NEIROETH",
+    "bucket_bp_at_entry": 45.3
+   },
+   {
+    "coin": "OM",
+    "bucket_bp_at_entry": -342.2
+   },
+   {
+    "coin": "OMNI",
+    "bucket_bp_at_entry": -68.1
+   },
+   {
+    "coin": "SCR",
+    "bucket_bp_at_entry": -0.7
+   },
+   {
+    "coin": "SHIA",
+    "bucket_bp_at_entry": -79.9
+   },
+   {
+    "coin": "TST",
+    "bucket_bp_at_entry": 19.0
+   },
+   {
+    "coin": "YZY",
+    "bucket_bp_at_entry": -82.6
+   }
+  ],
+  "dsv_uncrowded_entered": "10/13"
+ },
+ "c": {
+  "strategy_timing": {
+   "n": 11,
+   "mean%": 12.99,
+   "median%": 9.75,
+   "hit": 0.82,
+   "t": 3.65
+  },
+  "dsv_timing_same_events": {
+   "n": 11,
+   "mean%": 14.04,
+   "median%": 14.63,
+   "hit": 0.91,
+   "t": 5.84
+  },
+  "events": [
+   {
+    "coin": "AI16Z",
+    "entry": "2025-11-02 00:00:00+00:00",
+    "exit": "2025-11-06 00:00:00+00:00",
+    "ret": -0.302,
+    "pnl": 0.3119,
+    "young": false
+   },
+   {
+    "coin": "BLZ",
+    "entry": "2024-12-20 00:00:00+00:00",
+    "exit": "2024-12-22 00:00:00+00:00",
+    "ret": -0.0405,
+    "pnl": 0.0358,
+    "young": false
+   },
+   {
+    "coin": "CATI",
+    "entry": "2025-04-05 00:00:00+00:00",
+    "exit": "2025-04-11 00:00:00+00:00",
+    "ret": -0.1891,
+    "pnl": 0.1837,
+    "young": true
+   },
+   {
+    "coin": "CHILLGUY",
+    "entry": "2026-05-23 00:00:00+00:00",
+    "exit": "2026-05-25 00:00:00+00:00",
+    "ret": 0.0108,
+    "pnl": -0.0161,
+    "young": false
+   },
+   {
+    "coin": "HPOS",
+    "entry": "2025-03-28 00:00:00+00:00",
+    "exit": "2025-04-04 00:00:00+00:00",
+    "ret": -0.2949,
+    "pnl": 0.2933,
+    "young": false
+   },
+   {
+    "coin": "IP",
+    "entry": "2026-06-27 00:00:00+00:00",
+    "exit": "2026-06-29 00:00:00+00:00",
+    "ret": -0.0329,
+    "pnl": 0.0432,
+    "young": false
+   },
+   {
+    "coin": "ORBS",
+    "entry": "2025-03-29 00:00:00+00:00",
+    "exit": "2025-04-04 00:00:00+00:00",
+    "ret": 0.0184,
+    "pnl": -0.024,
+    "young": false
+   },
+   {
+    "coin": "OX",
+    "entry": "2024-06-20 00:00:00+00:00",
+    "exit": "2024-06-27 00:00:00+00:00",
+    "ret": -0.1751,
+    "pnl": 0.1713,
+    "young": false
+   },
+   {
+    "coin": "PANDORA",
+    "entry": "2024-06-20 00:00:00+00:00",
+    "exit": "2024-06-27 00:00:00+00:00",
+    "ret": -0.1013,
+    "pnl": 0.0975,
+    "young": true
+   },
+   {
+    "coin": "RLB",
+    "entry": "2025-03-28 00:00:00+00:00",
+    "exit": "2025-04-02 00:00:00+00:00",
+    "ret": -0.1011,
+    "pnl": 0.0957,
+    "young": false
+   },
+   {
+    "coin": "UNIBOT",
+    "entry": "2024-06-20 00:00:00+00:00",
+    "exit": "2024-06-27 00:00:00+00:00",
+    "ret": -0.2405,
+    "pnl": 0.2367,
+    "young": false
+   }
+  ],
+  "book_ret_by_year%": {
+   "2024": 3.69,
+   "2025": 5.77,
+   "2026": 0.2
+  },
+  "power_n11": {
+   "P_mean_gt0": 0.971,
+   "P_median_gt5%": 0.928
+  },
+  "power_n13": {
+   "P_mean_gt0": 0.981,
+   "P_median_gt5%": 0.943
+  },
+  "power_n20": {
+   "P_mean_gt0": 0.994,
+   "P_median_gt5%": 0.974
+  },
+  "power_n30": {
+   "P_mean_gt0": 0.999,
+   "P_median_gt5%": 0.991
+  }
+ }
+}

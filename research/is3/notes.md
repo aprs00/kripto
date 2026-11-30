@@ -2571,3 +2571,13 @@ No chat records (source: backlog DQW, Z1-INPUT 1). If the delist_short WF passes
  Change my mind: alloc < .33 (twin orders < $2.5 -> dropped) -> the $200 twin cannot hold this book as a sleeve; mix+sleeve worse than mix in either sample -> do not add it even after a WF pass.
 DQM a-c (is3_dqm.py, dqm.json): overlay alloc 1.0 by the written rule (sleeve vol 13.2 % = a leg's); mix 1.54 -> 2.17 SR, DD -27 -> -18.5, explore 1.80 -> 2.22, no year lower; $200 twin $15/event placeable; gross <= 2.12.
  Same events that built the spec: descriptive. It says what a passed WF would deploy, not that it will pass.
+
+## DQHV HL clause of the delist_short WF (think-through 21:0x UTC 11-30, before any run)
+No chat records. Gate §4: 'positive on the other venue where the signal is testable there'. DSV found HL's own delistings (n 22, uncrowded 13 median +14.6 %, t 4.9; the 7 shared with BN ~0).
+ HL delisting notices are not in HL's /info meta ahead of time (isDelisted flips at delisting), so the signal is TESTABLE on HL history (volume proxy) but not TRADABLE live there; the clause asks only for testable.
+ Unstated: HL delists illiquid coins after a vote/announcement on Discord/Twitter; HL perps are thinner, so the post-notice drift may be the same mechanism (holders exit, MMs withdraw) on a different venue = an
+ independent replication. Power is the issue: 13 events. General rule written first: a venue counts as 'testable' for a clause when it has >= 20 events of the signal (DQP: day-clustered power .61 at 20);
+ below that the clause is reported, not judged ('not testable on that venue'). Change my mind: >= 20 HL events in delist_short's own form -> an HL WF is owed; < 20 -> clause reads 'not testable on HL', DSV cited.
+DQHV a-c (is3_dqhv.py, dqhv.json, dqhv_events.json): 22 HL events, delist_short enters 11 on hl 1d (0 exits past S-24h): mean +13.0 % median +9.8 % t 3.65; power for 'mean > 0' .97 at n 11.
+DQHV d: my pre-written '>= 20 events' borrowed DQP's power for a DIFFERENT clause (mean AND median > 5 %, t > 2). Corrected by the standing power lesson, general: a venue is testable for 'positive on the other
+ venue' when that clause has >= .8 power at the main venue's seen edge. HL: .97 -> testable, so the WF batch owes an HL WF (hl 1d, events_file dqhv_events.json). This makes the gate harder, not easier.
