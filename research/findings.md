@@ -1206,7 +1206,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Short after Binance's delisting notice (first hour > 5x median $vol in the final 10 d, enter +1 h, cover S−24 h, funding [−10, 5) bp/d): explore n 38 median +14 %, CONFIRM n 54 median +20 % (t 3.05); failed only the placebo clause = alt beta (market-relative +15.5 % vs placebo +0.7 %, DSP).
 - Replicates on HL's own delistings (DSV n 13, clustered t 5.9) and on HL prices (DSH). Squeeze tail (~6 % of events < −30 %) unpredictable at entry; no stop, hedge or exit hour removes it (DSC/DSO/DSS/DSK/DSW): sizing only.
 - As a book (DSB, 10 %/event): SR 1.83, max DD −15 %, corr main_bn ≈ 0; not predictable before the notice (DSN/DSN2); no filter value for the main books (DSF); spillover none (DSL).
-- Forward judge: scripts/delist_ledger.py (≥ 20 traded: mean AND median > +5 %, t > 2; MISSED guard, HL report-only column). Build checklist (DQB): 96 % of events are outside the live top-60.
+- Forward judge: scripts/delist_ledger.py (≥ 30 traded since DQP 11-30, day-clustered power .75 (.61 at 20): mean AND median > +5 %, t > 2; MISSED guard, HL report-only column). Build checklist (DQB): 96 % of events are outside the live top-60.
 - Full detail of every sub-study: research/is3/dsq_summary.md.
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
