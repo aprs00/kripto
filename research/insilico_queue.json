@@ -11796,27 +11796,39 @@
    "group": "T",
    "title": "Carry squeeze controls CBS left untried: per-name cap, funding-flip exit, don't-short-a-pump entry filter (Binance carry, daily)",
    "src": "CBS 11-30, CRY, R1 (cap .05 on xsmom/flow), EVAA",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T05:13",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "per-name cap after vol targeting (strategies.alt_cap) .02 / .03 / .05 on shipped carry@bn, bnall 1d: SR, worst 4-d, CVaR(1 %) explore 2021-23 vs held-out 2024-26-11; dose curve",
-     "status": "planned"
+     "status": "done",
+     "result": "alt_cap on carry@bn: .02 SR ex 1.79->1.94 / ho .83->.96, worst 4-d -11.4->-4.5 / -13.5->-10.9 %, ann 35->24 %; but .05 ho .69 and .03 .80 < plain .83 (U-shaped dose), .02 binds on 16k coin-days (structural, not a tail trim) and loses 2023 (1.02 vs 1.73): no clean dose, not proposed",
+     "date": "2026-11-30",
+     "evidence": "csq"
     },
     {
      "id": "b",
      "what": "funding-flip exit: zero a held short the day its last daily funding is <= 0 (the crowd that paid left); vs a random-mask placebo zeroing the same number of short coin-days; both samples",
-     "status": "planned"
+     "status": "done",
+     "result": "funding-flip exit (zero shorts with daily funding <= 0, 10 % of short coin-days): SR ex 1.79->1.85 (random-mask placebo p .02), ho .83->1.09 (p .08), 6/6 years >=; worst 4-d ex worse (-13.5 vs -11.4), ho better (-12.3 vs -13.5); frozen replication on carry_trend: ex 2.29->2.44 (p .06), ho .47->.61 (p .12), 5/6 years; tail not improved. It removes shorts that PAY carry: a return rule, not a squeeze control (EVAA's funding stayed positive). Prereg CSQ_short_exit_negative_funding -> one WF per strategy (research session)",
+     "date": "2026-11-30",
+     "evidence": "csq_ct"
     },
     {
      "id": "c",
      "what": "don't-short-a-pump: no new short in a coin whose trailing 7-d return is in the universe's top decile at decision time; vs random-mask placebo of the same count; both samples; any form that improves SR AND worst 4-d in both samples beyond its placebo -> ONE WF config written in backlog CBS",
-     "status": "planned"
+     "status": "done",
+     "result": "pump filter (no short in the universe's top-decile 7-d gainers, 9 % of short coin-days): ex SR 2.15 (placebo p .00) but ho .53 vs plain .83 (worse than 90 % of random masks): sign flips, DEAD as a form",
+     "date": "2026-11-30",
+     "evidence": "csq"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "carry's squeeze tail has no clean control (cap: U-shaped dose; pump filter flips sign); a separate return rule surfaced: exit shorts whose funding turns <= 0 (+.06..+.26 SR, 6/6 and 5/6 years, placebo p .02-.12), pre-registered for one WF per strategy",
+   "closed": "2026-11-30"
   }
  ]
 }

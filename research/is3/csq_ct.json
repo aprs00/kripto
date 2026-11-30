@@ -1,0 +1,73 @@
+{
+ "params": {
+  "lookback": 7,
+  "every_days": 3
+ },
+ "zeroed_share": 0.162,
+ "plain": {
+  "explore": {
+   "sr": 2.285,
+   "worst4d": -0.0741,
+   "cvar1": -0.031,
+   "ann": 0.4783
+  },
+  "heldout": {
+   "sr": 0.469,
+   "worst4d": -0.0792,
+   "cvar1": -0.0368,
+   "ann": 0.0871
+  }
+ },
+ "fundflip": {
+  "explore": {
+   "sr": 2.442,
+   "worst4d": -0.0898,
+   "cvar1": -0.0349,
+   "ann": 0.5276
+  },
+  "heldout": {
+   "sr": 0.613,
+   "worst4d": -0.0793,
+   "cvar1": -0.034,
+   "ann": 0.1118
+  }
+ },
+ "years": {
+  "2021": {
+   "plain": 4.1,
+   "fundflip": 4.23
+  },
+  "2022": {
+   "plain": 1.04,
+   "fundflip": 1.29
+  },
+  "2023": {
+   "plain": 1.63,
+   "fundflip": 1.77
+  },
+  "2024": {
+   "plain": 0.28,
+   "fundflip": 0.38
+  },
+  "2025": {
+   "plain": 1.19,
+   "fundflip": 1.18
+  },
+  "2026": {
+   "plain": -0.07,
+   "fundflip": 0.26
+  }
+ },
+ "placebo": {
+  "explore": {
+   "k": 1867,
+   "sr_median": 2.147,
+   "p_sr_ge": 0.06
+  },
+  "heldout": {
+   "k": 1536,
+   "sr_median": 0.339,
+   "p_sr_ge": 0.12
+  }
+ }
+}

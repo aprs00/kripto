@@ -2373,3 +2373,12 @@ No chat records (live EVAA squeeze, CBD). Mechanism: carry shorts coins whose lo
 CBS a (is3_cbs.py, cbs.json): 1,609 short episodes; median +4-5 %/episode with funding; MAE p99 22-29 sigma; worst 1 % = 18 % / 39 % of losses (explore / held-out): the tail grew in 2024-26.
 CBS b/c (cbs.json, data/is3/cbs_run.txt): stops 2/3/4 sigma: explore SR up (blind placebo p <= .04) but worst 4-d worse (95th pct of placebos); held-out SR down, worst 4-d -13.5 -> -9 % (p .15-.30). Signs flip: no WF.
  Bug caught: the same-episode random-hour placebo used hindsight (stopped episodes are the ones that rose); replaced by an outcome-blind one. CLOSED OPEN.
+
+## CSQ carry squeeze controls (think-through 05:2x UTC 11-30, before any run)
+No chat records (follow-up of CBS). Unstated operator behaviour around a squeeze: (1) never let one name matter (size cap; R1 found .05 a free risk limit on the momentum books, never tried on
+ carry); (2) leave when the reason for the trade is gone: carry shorts because longs pay; when funding flips the crowd has capitulated or the shorts are now the crowd (EVAA funding turned
+ negative into its squeeze? check); (3) don't stand in front of a pump: high funding plus a big recent rise = the squeeze is already under way. Pitfalls: CRY showed dropping the top funding
+ decile kills the income (carry is paid for the tail), so a filter must remove FEW coin-days; masks are judged against random masks of the same size (F0 convention); cap has no placebo,
+ judge its dose curve. Change my mind: a form improves SR and worst 4-d in BOTH samples beyond its placebo -> one WF config; else carry's tail is the price of its income.
+CSQ a/b/c (is3_csq.py, is3_csq_chk.py, is3_csq_ct.py, csq.json, csq_years.json, csq_ct.json): cap U-shaped dose (no); pump filter flips sign (dead); funding-flip exit +SR in 6/6 (carry) and 5/6 (carry_trend)
+ years, mask placebo p .02-.12, tail unchanged = removes shorts that pay carry. Prereg CSQ_short_exit_negative_funding: one WF per strategy (research session), rule in prereg.json. CLOSED OPEN.

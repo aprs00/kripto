@@ -1,0 +1,131 @@
+{
+ "params": {
+  "lookback": 1,
+  "every_days": 7
+ },
+ "plain": {
+  "explore": {
+   "sr": 1.789,
+   "worst4d": -0.1137,
+   "cvar1": -0.0351,
+   "ann": 0.3497
+  },
+  "heldout": {
+   "sr": 0.829,
+   "worst4d": -0.1345,
+   "cvar1": -0.0381,
+   "ann": 0.1374
+  }
+ },
+ "a_cap": {
+  "0.02": {
+   "explore": {
+    "sr": 1.935,
+    "worst4d": -0.0447,
+    "cvar1": -0.0202,
+    "ann": 0.2367
+   },
+   "heldout": {
+    "sr": 0.962,
+    "worst4d": -0.1092,
+    "cvar1": -0.0314,
+    "ann": 0.1234
+   }
+  },
+  "0.03": {
+   "explore": {
+    "sr": 2.016,
+    "worst4d": -0.0741,
+    "cvar1": -0.0253,
+    "ann": 0.3195
+   },
+   "heldout": {
+    "sr": 0.8,
+    "worst4d": -0.1354,
+    "cvar1": -0.0363,
+    "ann": 0.1191
+   }
+  },
+  "0.05": {
+   "explore": {
+    "sr": 1.999,
+    "worst4d": -0.1074,
+    "cvar1": -0.0331,
+    "ann": 0.3736
+   },
+   "heldout": {
+    "sr": 0.688,
+    "worst4d": -0.1345,
+    "cvar1": -0.0375,
+    "ann": 0.1101
+   }
+  }
+ },
+ "a_cap_max_abs_w_q99": 0.0312,
+ "b_fund_flip": {
+  "zeroed_share_of_short_coin_days": 0.1009,
+  "stats": {
+   "explore": {
+    "sr": 1.846,
+    "worst4d": -0.1352,
+    "cvar1": -0.0416,
+    "ann": 0.3903
+   },
+   "heldout": {
+    "sr": 1.088,
+    "worst4d": -0.1231,
+    "cvar1": -0.0381,
+    "ann": 0.179
+   }
+  },
+  "placebo": {
+   "explore": {
+    "k": 2129,
+    "sr_median": 1.607,
+    "p_sr_ge": 0.02,
+    "worst4d_median": -0.1304,
+    "p_w4_ge": 0.68
+   },
+   "heldout": {
+    "k": 1983,
+    "sr_median": 0.822,
+    "p_sr_ge": 0.08,
+    "worst4d_median": -0.1302,
+    "p_w4_ge": 0.28
+   }
+  }
+ },
+ "c_pump": {
+  "zeroed_share_of_short_coin_days": 0.0889,
+  "stats": {
+   "explore": {
+    "sr": 2.148,
+    "worst4d": -0.116,
+    "cvar1": -0.0319,
+    "ann": 0.4063
+   },
+   "heldout": {
+    "sr": 0.53,
+    "worst4d": -0.1056,
+    "cvar1": -0.0359,
+    "ann": 0.0812
+   }
+  },
+  "placebo": {
+   "explore": {
+    "k": 1626,
+    "sr_median": 1.629,
+    "p_sr_ge": 0.0,
+    "worst4d_median": -0.122,
+    "p_w4_ge": 0.3
+   },
+   "heldout": {
+    "k": 1778,
+    "sr_median": 0.773,
+    "p_sr_ge": 0.9,
+    "worst4d_median": -0.1328,
+    "p_w4_ge": 0.12
+   }
+  }
+ }
+}
