@@ -1,0 +1,87 @@
+{
+ "book": "tsmom_hl",
+ "strategy": "tsmom",
+ "params": {},
+ "dataset": "hl",
+ "samples": {
+  "explore": [
+   "2023-06-01",
+   "2025-01-01"
+  ],
+  "heldout": [
+   "2025-01-01",
+   "2026-12-01"
+  ]
+ },
+ "zeroed_share": 0.2986,
+ "plain": {
+  "explore": {
+   "sr": 0.518,
+   "worst4d": -0.0878,
+   "cvar1": -0.0575,
+   "ann": 0.1716
+  },
+  "heldout": {
+   "sr": 0.535,
+   "worst4d": -0.0684,
+   "cvar1": -0.0453,
+   "ann": 0.1617
+  }
+ },
+ "fundflip": {
+  "explore": {
+   "sr": 0.722,
+   "worst4d": -0.0819,
+   "cvar1": -0.0503,
+   "ann": 0.2121
+  },
+  "heldout": {
+   "sr": 0.55,
+   "worst4d": -0.0703,
+   "cvar1": -0.0403,
+   "ann": 0.1501
+  }
+ },
+ "years": {
+  "2020": {
+   "plain": null,
+   "fundflip": null
+  },
+  "2021": {
+   "plain": null,
+   "fundflip": null
+  },
+  "2022": {
+   "plain": null,
+   "fundflip": null
+  },
+  "2023": {
+   "plain": 1.04,
+   "fundflip": 1.36
+  },
+  "2024": {
+   "plain": -0.07,
+   "fundflip": -0.01
+  },
+  "2025": {
+   "plain": -0.11,
+   "fundflip": -0.15
+  },
+  "2026": {
+   "plain": 1.12,
+   "fundflip": 1.16
+  }
+ },
+ "placebo": {
+  "explore": {
+   "k": 1829,
+   "sr_median": 0.396,
+   "p_sr_ge": 0.02
+  },
+  "heldout": {
+   "k": 1744,
+   "sr_median": 0.395,
+   "p_sr_ge": 0.18
+  }
+ }
+}

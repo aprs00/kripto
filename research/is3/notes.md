@@ -2382,3 +2382,7 @@ No chat records (follow-up of CBS). Unstated operator behaviour around a squeeze
  judge its dose curve. Change my mind: a form improves SR and worst 4-d in BOTH samples beyond its placebo -> one WF config; else carry's tail is the price of its income.
 CSQ a/b/c (is3_csq.py, is3_csq_chk.py, is3_csq_ct.py, csq.json, csq_years.json, csq_ct.json): cap U-shaped dose (no); pump filter flips sign (dead); funding-flip exit +SR in 6/6 (carry) and 5/6 (carry_trend)
  years, mask placebo p .02-.12, tail unchanged = removes shorts that pay carry. Prereg CSQ_short_exit_negative_funding: one WF per strategy (research session), rule in prereg.json. CLOSED OPEN.
+
+## CSR frozen replication of the negative-funding short exit (05:3x UTC 11-30; criterion written in the item before running: >= 4/5 books improve SR in both samples)
+CSR a/b/c (is3_csr.py, csr_*.json): xsmom@bn ex 1.16->1.11 (tail x2), ho +.22; flow@bn flat/worse, tail -13.8 -> -22.9 %; HL tsmom +.20/+.015. 3/5 < 4/5: no general rule; carry family only (shorts chosen BY funding).
+ Caveat: CSQ ran at the default 4.5 bp fee on Binance data (CSR used 5 bp, venue_fee); both arms equal, the 0.5 bp does not change a comparison. CLOSED OPEN.
