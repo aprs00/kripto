@@ -12235,6 +12235,15 @@
      "id": "c",
      "what": "half-size instead of exclude (re-hedged) and the same on carry_trend@bn frozen; or, if (a) shows no dose: diagnose (squeezes are news/listing driven, not positioning-visible) with the top-20 squeezes' states printed",
      "status": "planned"
+    },
+    {
+     "id": "a2",
+     "what": "bug check of a: BTC hedge leg excluded and within-day ranks (coin identity)",
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "ex-BTC (n 12,144): pooled quintiles squeeze 2.68/1.44/1.07/1.03/.82 %, P&L -27/-9/0/+38/+75 bp/d (all 3 years same sign) = mostly BETWEEN coins (coin-level Spearman .41; majors ETH/LTC/LINK sit low); within-day ranks: squeeze 1.97 vs 1.14 % (day-clustered t 2.34, not monotone 2023), P&L mean 8/-11/30/18/28, medians +53 .. -1 (reversed). Rate signal real but small; P&L dose is a coin trait.",
+     "date": "2026-11-30",
+     "evidence": "sqp_a2"
     }
    ],
    "added": "2026-11-30"

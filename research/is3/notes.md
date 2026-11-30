@@ -2464,3 +2464,4 @@ No chat records (R12 'size clusters at 20x get liquidated' is the nearest claim)
  no mean effect; tails need many events (squeeze rate ~1-2 % of short coin-days -> ~150-300 events in explore); masks must re-hedge. Change my mind: a feature's top quintile squeezes >= 2x the base
  rate with monotone dose in explore -> filter test; flat -> squeezes are not positioning-visible on the daily close.
 SQP a (is3_sqp.py, sqp_a.json): retail long/short ratio of carry's shorts: low (retail short) -> 2.6 % squeezes and -31 bp/d; high -> .9 % and +72 bp/d; monotone, t -4.2. Others flat. Suspect bug/coin-identity first: by-year and within-day ranks next.
+SQP a2 (is3_sqp_a2.py, sqp_a2.json): a's dose was partly the BTC hedge leg + coin identity; within-day only the squeeze rate (t 2.3) survives, medians reversed. b = coin-level filter test (re-hedged, F0), explore only.
