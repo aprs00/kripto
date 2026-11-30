@@ -40,7 +40,7 @@ Time budget: ~90–120 minutes of wall clock. Heavy compute with `nice -n 19`.
    months dropped, each single start day of the schedule, corr to BTC, and `small_acct` (the same config in the $200
    account; the owner may fund $200 or $1,000, so STATUS.md shows both). Quote `worst` and the start-day spread next to
    the OOS Sharpe, never the OOS Sharpe alone. Schedules slower than daily trade as staggered tranches automatically.
-   Comparing two results ('adopt if OOS SR >= baseline + .1'): also run `.venv/bin/python -m scripts.sr_diff <new.json> <baseline.json>`
+   Comparing two results ('adopt if OOS SR >= baseline + .1'): also run `.venv/bin/python -m scripts.sr_diff <new.json> <baseline.json> --btc <dataset>` (the --btc line, ADB 2026-11-30: a difference that is > 30 % BTC beta, or whose alpha t is far below the SR diff, is not the improvement it claims; CSQ was)
    (paired 20-day block bootstrap on the stored `oos_daily`) and quote diff, se and `p_clear_thr_if_equal` next to the verdict (WFP 2026-11-30:
    on 6 y a +.1 bar is cleared by luck 11-35 % of the time at daily corr .98-.8, on HL's 2.2 OOS years 24-40 %). A pre-registered rule still
    decides; a pass with p_clear >= .2 is reported as 'adopted, indistinguishable from the baseline' and the forward days carry the judgment.

@@ -2454,3 +2454,4 @@ No chat records (BLK). lowvol = long low-vol alts, short high-vol alts, BTC-hedg
  (book long beta) and in crashes the short side falls more (book short beta). If so, no symmetric re-estimate removes it; a longer window or shrinkage only changes the noise. Change my mind:
  a hedge variant that brings realised |beta| < .03 in BOTH 2023-24 and 2025-26 without lowering SR ex-beta -> refit note; else lowvol's beta is a regime feature and the leg should be quoted ex-beta.
 LVBT a/b/c (is3_lvbt.py, lvbt_abc.json): short side's beta over-estimated ~10-15 %, asymmetry flips by year; no variant zeroes beta in both halves; HL main beta = tsmom. CLOSED OPEN, refit note only.
+ADB a/b/c (is3_adb.py, adb_ab.json, scripts/sr_diff.py --btc): NPC2 / PRB2 / R1 clean of beta; sr_diff gains the beta line (test). Note: my studies' betas use ndarray.var (ddof 0) vs np.cov (ddof 1): x1.0007, no conclusion changes. CLOSED OPEN.

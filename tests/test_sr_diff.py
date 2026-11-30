@@ -29,3 +29,18 @@ def test_mix_is_the_common_day_average():
     c = pd.Series([0.00, 0.02], pd.date_range("2026-01-02", periods=2, freq="D"))
     m = mix(a, c)
     assert list(m.index) == list(c.index) and np.allclose(m.to_numpy(), [0.02, 0.04])
+
+
+def test_beta_adjusted_known_answer():
+    import numpy as np
+    import pandas as pd
+    from scripts.sr_diff import beta_adjusted
+    rng = np.random.default_rng(0)
+    idx = pd.date_range("2022-01-01", periods=1500, freq="D")
+    btc = pd.Series(rng.normal(0.001, 0.03, len(idx)), idx)
+    base = pd.Series(rng.normal(0.0005, 0.01, len(idx)), idx)
+    new = base + 0.5 * btc                      # the 'improvement' is pure beta
+    r = beta_adjusted(new, base, btc)
+    assert abs(r["diff_beta"] - 0.5) < 1e-9
+    assert abs(r["alpha_bp"]) < 1e-6 and abs(r["beta_part_of_diff"] - 1.0) < 1e-6
+    assert abs(r["sr_diff_ex_beta"]) < 0.05

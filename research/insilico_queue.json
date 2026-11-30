@@ -12174,27 +12174,39 @@
    "group": "T",
    "title": "Beta audit of ADOPTED changes (CSQH lesson): is any recent 'improvement' partly BTC beta? + beta-adjusted diff in scripts.sr_diff",
    "src": "insilico CSQP/CSQH/BLK 11-30",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:16",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "NPC2 (select='combo' vs H4 for blend_nested@bn, bnall 1d) and R1 cap .05 (flow@bn, xsmom@bn vs no cap): daily difference new - base: beta to BTC, beta part of the mean difference, alpha t, by year",
-     "status": "planned"
+     "status": "done",
+     "result": "NPC2 combo vs H4 (11-30 WF oos_daily, bnall, 2006 d): diff +2.28 bp/d, beta of the difference .0012 = 0.3 % of it, alpha t 1.61, SR diff ex-beta +.308 (= raw +.309). R1 cap .05 vs none (full backtests): flow +.012 / xsmom -.015 SR, diff beta .005/.001, it is a risk limit, no gain to explain. Clean.",
+     "date": "2026-11-30",
+     "evidence": "adb_ab"
     },
     {
      "id": "b",
      "what": "PRB2 (HL main slow_lam .33 vs lam 1, hl 1d) and SMXB-free items: same table; flag any adopted change whose difference is > 30 % beta",
-     "status": "planned"
+     "status": "done",
+     "result": "PRB2 slow_lam .33 vs 1 (hl 1d 2023-04..): SR 1.623 vs 1.342, diff beta -.021 (beta part -7.5 %), alpha 2.58 bp/d t 2.45, SR diff ex-beta +.306: clean. NPC2-HL combo (not adopted): -.026, 41 % of a tiny diff is beta. No adopted change is > 30 % beta.",
+     "date": "2026-11-30",
+     "evidence": "adb_ab"
     },
     {
      "id": "c",
      "what": "tooling: scripts.sr_diff gains a beta-adjusted line (diff beta to BTC, alpha bp/d, alpha t, SR diff of beta-removed series) when given --btc <dataset>; known-answer test (a series = base + .5 x BTC must show beta .5 and alpha ~0); research.md decision step cites it",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts.sr_diff --btc <dataset>: beta_adjusted() (diff beta, beta part, alpha bp/t, SR diff ex-beta); known-answer test (new = base + .5 BTC -> beta .5, alpha 0, beta part 1); caught a ddof mismatch (np.cov ddof 1 vs ndarray.var ddof 0) in the first draft; prompts/research.md step + CLAUDE.md lesson updated. NPC2 WF run through it.",
+     "date": "2026-11-30",
+     "evidence": "adb_ab"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "no adopted change of the last 2 weeks is beta (NPC2 0.3 %, PRB2 -7.5 %, R1 cap neutral); the CSQ exit was the only one; sr_diff now prints the beta-adjusted difference for every research comparison",
+   "closed": "2026-11-30"
   }
  ]
 }

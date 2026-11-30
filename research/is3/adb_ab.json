@@ -1,0 +1,62 @@
+{
+ "PRB2 slow_lam .33 vs 1": {
+  "sr_new": 1.623,
+  "sr_base": 1.342,
+  "diff": 0.281,
+  "years": "4/4",
+  "days": 1340,
+  "diff_beta": -0.0213,
+  "diff_mean_bp": 2.399,
+  "beta_part_of_diff": -0.075,
+  "alpha_bp": 2.578,
+  "alpha_t": 2.45,
+  "beta_new": -0.034,
+  "beta_base": -0.012,
+  "sr_diff_ex_beta": 0.306
+ },
+ "NPC2-HL combo vs h4 (not adopted)": {
+  "sr_new": 1.073,
+  "sr_base": 1.099,
+  "diff": -0.026,
+  "years": "3/4",
+  "days": 1340,
+  "diff_beta": 0.0188,
+  "diff_mean_bp": 0.381,
+  "beta_part_of_diff": 0.414,
+  "alpha_bp": 0.223,
+  "alpha_t": 0.1,
+  "beta_new": -0.007,
+  "beta_base": -0.026,
+  "sr_diff_ex_beta": -0.05
+ },
+ "R1 cap flow": {
+  "sr_new": 1.048,
+  "sr_base": 1.037,
+  "diff": 0.012,
+  "years": "5/6",
+  "days": 2158,
+  "diff_beta": 0.005,
+  "diff_mean_bp": -0.526,
+  "beta_part_of_diff": -0.074,
+  "alpha_bp": -0.565,
+  "alpha_t": -1.06,
+  "beta_new": -0.002,
+  "beta_base": -0.007,
+  "sr_diff_ex_beta": 0.006
+ },
+ "R1 cap xsmom": {
+  "sr_new": 1.239,
+  "sr_base": 1.254,
+  "diff": -0.015,
+  "years": "3/6",
+  "days": 2158,
+  "diff_beta": 0.0014,
+  "diff_mean_bp": -0.623,
+  "beta_part_of_diff": -0.018,
+  "alpha_bp": -0.634,
+  "alpha_t": -1.49,
+  "beta_new": -0.0,
+  "beta_base": -0.002,
+  "sr_diff_ex_beta": -0.017
+ }
+}

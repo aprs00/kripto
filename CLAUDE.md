@@ -247,7 +247,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   top-3-day share for events; worst stress and the $200 account next to every Sharpe. Distinguish "dead" from "dead at taker costs".
 * **A forward clause needs its power first** (11-28 PRBF/FJP): before writing 'keep if live X', compute X's chance of failing by luck and its MDE from the backtest's
   daily difference series (research/studies/is3_fjp.py); a clause with no power is a veto (disaster check), not a test.
-  Same for WF comparisons: '+.1 OOS SR' clears by luck 11–40 % between near-identical configs; quote `scripts.sr_diff` (uses each result's oos_daily).
+  Same for WF comparisons: '+.1 OOS SR' clears by luck 11–40 % between near-identical configs; quote `scripts.sr_diff ... --btc <dataset>` (uses each result's oos_daily; the beta line caught CSQ's exit as 40 % BTC beta, 11-30).
 * **No verdict on one formulation; split by year before spending a confirm;** placebo levels for "levels"; judge tail rules against a size-matched base;
   a mixed-sign grid is two hypotheses. A failed-then-promising result gets a frozen replication on unseen instruments.
 * **Before a refill, a cause or a ranking: read the earlier finding in full, not its one-line reason** (11-29: LBH repeated BLH; an XSD 'cause' contradicted VTS; a Z1 rank came from a truncated LSX line). `insilico_queue add` prints similar findings; a mechanism stated in a result needs its own test or a citation.
