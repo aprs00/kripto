@@ -1,0 +1,18 @@
+{
+ "n": 145,
+ "entry_late_h_mean": 2.32,
+ "exit_early_h_mean": 1.66,
+ "gap_mean_pp": 0.03,
+ "gap_median_pp": -0.2,
+ "gap_t_day": 0.62,
+ "gap_p10_p90_pp": [
+  -7.36,
+  6.65
+ ],
+ "gap_min_max_pp": [
+  -51.7,
+  50.1
+ ],
+ "hourly_mean%": 5.01,
+ "h4_mean%": 5.05
+}

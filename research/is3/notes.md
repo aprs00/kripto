@@ -2595,3 +2595,8 @@ No chat records. Live enters at deliveryDate first sight = the notice; the study
 DQE a-d (is3_dqe.py, is3_dqe_b.py, is3_dqe_c.py, dqe*.json): LOOKAHEAD. A fires on 76 % of ordinary same-coin windows; on 25 events with independent Binance notice times A came first in 76 % (median 51 h).
  At the notice: uncrowded n 12 mean +5.8 / median +9.1 %. Fixed-lead edge 168 h 16 %, 120 h 8.6, 96 h 3.9 (t 1.0); 2026 notice leads 45-118 h. Look clause power .09 at 96 h. DQX a withdrawn;
  WF batch re-pointed to dqe_events_notice.json, HL batch DO NOT RUN; DQR/DQM/DSB numbers inflated. My error: I bounded lookahead with the very detector under suspicion instead of checking it against a placebo first.
+
+## DQ4 live 4h timing of delist_short (21:1x UTC 11-30, before any run)
+No chat records. Live BN panel = UTC-anchored 4h bars; after the DQX fix entry is 0-4 h after the ledger's hourly entry and exit 0-4 h before S-24h. Events at the NOTICE (dqe_events_notice.json), since that is what live sees.
+ Expect a small mean gap (DQL: +6 h delay -0.4 pp) and a symmetric spread; change my mind: |mean gap| > 1 pp -> run delist_short on 1h bars for its coins.
+DQ4 a-c (is3_dq4.py, dq4.json): 4h vs hourly gap +.03 pp mean, band -7.4/+6.7 pp per event; no 1h change. CLOSED OPEN.

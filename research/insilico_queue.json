@@ -13071,27 +13071,39 @@
    "group": "T",
    "title": "delist_short live timing after the exit fix: 4h bars vs the hourly ledger rule (entry 0-4 h late, exit 0-4 h early): expected per-event gap for DQV and live_vs_backtest",
    "src": "kripto/strategies.delist_short, research/is3/dqx_c.json, journal 2026-11-30 (-0.25 pp estimate)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T21:03",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "per event (92 seasoned + young, hourly data): P&L at the 4h-bar entry/exit vs the hourly rule, with the live BN bar anchor (which UTC hours the 4h bars close at in venue_bn), mean/median gap, worst",
-     "status": "planned"
+     "status": "done",
+     "result": "145 events at the public notice: 4h live (entry +2.3 h, exit 1.7 h early on average) vs hourly ledger rule: gap mean +.03 pp, median -.2, day-t .6, p10/p90 -7.4/+6.7 pp, extremes +-50 pp (squeeze hours). Notice-entry mean +5.0 % both ways (all buckets)",
+     "date": "2026-11-30",
+     "evidence": "dq4"
     },
     {
      "id": "b",
      "what": "same with 1h bars: is running delist_short on 1h bars in the hourly BN step possible (venue_bn bar size per strategy?) and what it saves; write the change or why not",
-     "status": "planned"
+     "status": "done",
+     "result": "1h bars for delist_short not worth a venue_bn change: the mean gap is .03 pp (would need a separate 1h panel for event coins); no change",
+     "date": "2026-11-30",
+     "evidence": "dq4"
     },
     {
      "id": "c",
      "what": "write the expected live-vs-ledger gap band (p10/p90 per event) into backlog DQV so the first live event is judged against it",
-     "status": "planned"
+     "status": "done",
+     "result": "band written into backlog DQV: per-event live-vs-ledger gap p10/p90 -7.4/+6.7 pp = timing; outside = a fault to diagnose",
+     "date": "2026-11-30",
+     "evidence": "dq4"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "4h timing costs ~0 on average (band -7.4/+6.7 pp per event) after the exit fix; no 1h change",
+   "closed": "2026-11-30"
   }
  ]
 }
