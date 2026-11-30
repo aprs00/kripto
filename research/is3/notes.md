@@ -2518,3 +2518,9 @@ Change my mind: a cached TRADING perp with deliveryDate now -> pipeline proven e
 DQP a (dqp_a.json): 0 TRADING perps with deliveryDate, 137 SETTLING keep S; last settlement 10-28 < ledger start. 2026: 68 delistings in 10 months (~1.6/week).
 DQP b (is3_dqp.py, dqp_fixture.json): 3-event known-answer fixture (SWELL +12.2 %, HFT -120.3 %, DAM untraded >5 bucket) reproduces dsq_confirm; study S = deliveryDate + 1 h in 50/76 events -> live replay uses deliveryDate.
 DQP c (is3_dqp_c.py, dqp_c.json): 4.9 -> 2.9 traded/month; clustered power .61 at 20 events (not .76), .75 at 30, false pass .03 -> look moved to 30 (ledger look_clause + backlog, before any event). CLOSED OPEN.
+
+## DSZ per-event size of the DSQ event book (think-through 13:0x UTC 11-30, before any run)
+No chat records. DSB sized 10 %/event a priori; a short in a delisting coin can lose > 100 % of its notional (HFT -120 %, MEMEFI -131 %), so the per-event size IS the risk control (DSC: nothing else is).
+Batches (1.5 events/settlement day, max 6) may squeeze together (one market-maker exit), so the batch, not the event, may be the risk unit. Unstated: whoever trades this sizes so one squeeze is survivable.
+RULE (written before the table): f* = the largest f in {2.5..20 %} with, on EXPLORE: worst single-event loss <= 10 % of book (at -130 % a squeeze -> f <= 7.7 %), max DD <= 20 %, ann vol <= 25 % (steady mode).
+ Confirm checks the frozen f*; never re-chosen on confirm. Change my mind: a f* < 10 % -> the build uses f*, not DSB's 10 %.
