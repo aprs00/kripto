@@ -11709,6 +11709,34 @@
    "verdict": "OPEN",
    "reason": "duplicate of FF2 (11-26: relative form -3 bp t .6, shorts-only -5..-10, universe confirm failed); no new evidence here, FF2's verdict stands",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "CBD",
+   "prio": 1.1,
+   "group": "T",
+   "title": "shadow:carry@bn -13.2 % in 4 live days (small twin -14.6 %): which legs, plumbing or strategy, and is it inside the backtest's distribution",
+   "src": "paper status 11-30 05:02, CRY (squeeze tails), main_bn = blend(carry_trend, carry, xsmom)",
+   "status": "todo",
+   "due": "2026-11-30T05:03",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "decompose the live loss: scripts.ledger_decomp shadow:carry@bn (funding / fees / price) and per-coin price P&L since 11-26; top-3 coins' share; long vs short leg; hand-check the biggest coin's marks against BN klines",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "same days in a replay: live_vs_backtest for shadow:carry@bn (or a bnall 1d replay of the shipped config on 11-26..11-29): does the strategy itself lose the same, i.e. strategy vs execution/plumbing",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "distribution: carry bnall 1d shipped config 4-day returns 2021-26 (and 2025-26): quantile of -13 %, conditional on the squeeze regime (CRY); distance to the -25 % kill switch, P(kill within 30 d) from the backtest's daily paths; effect on main_bn (carry's share of its loss)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
