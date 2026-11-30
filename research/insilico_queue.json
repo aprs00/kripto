@@ -11876,14 +11876,17 @@
    "group": "T",
    "title": "Intraday weight-drift trim of short legs (EVAA 11-29: a 2.3 % short became ~15 % of equity inside one daily bar): untried squeeze form after CBS full covers and CSQ static caps",
    "src": "review 11-30, findings CBD/CBS/CSQ (untried: drift trim between rebalances)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T08:26",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "carry@bn and carry_trend@bn shipped params, bnall 1d targets + hourly paths (as is3_cbs): at the first hourly close where a short's |weight| > 2x its target, trim it back to 1x target (+10 bp cost, forgone funding counted); explore 2021-23 / held-out 2024-26-11: SR, worst 4-d, per-year, vs 50 outcome-blind random trims of equal count. Written before the data: worth a WF only if SR not worse by > .05 AND worst 4-d better by >= 2 pp in BOTH samples AND held-out placebo p <= .10",
-     "status": "planned"
+     "status": "done",
+     "result": "K=2 trim (own loop, K=inf == bt.run to 2e-16): carry@bn ex 74 trims SR 1.774->1.815 worst4d +.01pp, ho 99 trims SR 1.049->1.159 worst4d -13.5->-10.6 (MYX 09-2025 = +3 pp), bar-level placebo p 0; carry_trend@bn 6-11 trims/yr, dSR +.003, worst4d 0. Written rule (worst4d >= +2 pp in BOTH samples) FAILS: explore's worst window is not a squeeze. 1 variant.",
+     "date": "2026-11-30",
+     "evidence": "sqt_a"
     },
     {
      "id": "b",

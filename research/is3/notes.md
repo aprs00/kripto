@@ -2386,3 +2386,15 @@ CSQ a/b/c (is3_csq.py, is3_csq_chk.py, is3_csq_ct.py, csq.json, csq_years.json, 
 ## CSR frozen replication of the negative-funding short exit (05:3x UTC 11-30; criterion written in the item before running: >= 4/5 books improve SR in both samples)
 CSR a/b/c (is3_csr.py, csr_*.json): xsmom@bn ex 1.16->1.11 (tail x2), ho +.22; flow@bn flat/worse, tail -13.8 -> -22.9 %; HL tsmom +.20/+.015. 3/5 < 4/5: no general rule; carry family only (shorts chosen BY funding).
  Caveat: CSQ ran at the default 4.5 bp fee on Binance data (CSR used 5 bp, venue_fee); both arms equal, the 0.5 bp does not change a comparison. CLOSED OPEN.
+
+## SQT intraday weight-drift trim of short legs (think-through 10:5x UTC 11-30, before any run)
+No chat records (live EVAA squeeze, CBD/CBS/CSQ). The backtest rebalances every close to target (band .01), so between closes a short's weight drifts with price:
+ |w_h| = |w0| x P_h/P0 / (1 + book_h). A 2x trigger = the coin up ~100 % inside one UTC day (less once the book itself loses): rare, so n will be small; 1.5x (+50 %) is the dose.
+Unstated operator behaviour: a desk does not hold a fixed price stop on a crowded short, it holds a RISK budget per name and cuts what exceeds it, whatever the cause (vol-targeting
+ intraday). Unlike CBS (full cover, sells the whole convexity) a trim keeps the target exposure and only removes the excess that the squeeze itself created, so it should cost less on
+ retracing squeezes. Who is trapped: the short crowd whose liquidations push the move; if squeezes mean-revert within the day (LSH, CBS held-out), the trim buys the top and loses.
+Placebo: the same notional trimmed at random (coin-day, hour) of held shorts, 50 draws. Pitfalls: book_h ignored (trigger slightly late, conservative); trim cost 10 bp on the excess while
+ the close rebalance would pay it anyway (conservative); forgone funding on the trimmed part for the rest of the day counted.
+Change my mind (written in the item): SR not worse by > .05 AND worst 4-d better by >= 2 pp in BOTH samples AND held-out placebo p <= .10 -> one WF; else drift trim is not worth a rule.
+SQT a (is3_sqt.py, sqt_a.json): first run was a bug (treated weekly-rebalanced carry as daily-restored; trims fired at hour 0 from band/drift, median move .2 %); rewritten as a bt.run clone with the trim inside (K=inf matches bt.run to 2e-16).
+ carry@bn: 25-35 trims/yr, +.04 / +.11 SR (explore / held-out), worst 4-d +0.01 / +2.9 pp (held-out gain = MYX 2025-09). carry_trend: ~8 trims/yr, nothing. Pre-written rule fails (explore tail untouched).
