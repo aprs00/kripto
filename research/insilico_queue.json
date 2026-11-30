@@ -12385,6 +12385,34 @@
    "verdict": "FEATURE",
    "reason": "retail-ratio half-size beats random equal-count halving in 6/6 book x sample cells (it ranks the worse shorts) but beats plain in only 3/6 (main_bn mix held-out -.16): real ranking information, not a profitable standalone rule; xsmom@bn is the one book where it adds (+.08/+.13)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQLG",
+   "prio": 1.25,
+   "group": "T",
+   "title": "Squeeze ledger gains the lag-1 retail-ratio flag (SQP/SQR feature) so live episodes score it forward",
+   "src": "insilico SQF/SQP/SQR 11-30, backlog SQF",
+   "status": "todo",
+   "due": "2026-11-30T11:40",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "scripts/squeeze_ledger.py: per episode (coin, first trim ts) add retail all_acct_ls of the 1 and 2 days before (data/bn/metrics_full) and flag < 1.6253; test with a synthetic metrics file; run on live books (expect EVAA flagged, AKE not)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "also log NON-squeeze controls: every live BN short coin-day's lag-1 ratio and next-day max move, so the forward squeeze rate by flag (2.0 vs 1.1 % in history) accrues; output research/squeeze_forward.json",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "power: from the 2024-26 rates (3.8 vs 1.7 % within-day) and live short coin-days per month, months until a forward rate difference has t > 2; write it in backlog SQF",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
