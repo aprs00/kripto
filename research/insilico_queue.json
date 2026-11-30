@@ -11110,6 +11110,62 @@
     }
    ],
    "added": "2026-11-30"
+  },
+  {
+   "id": "RLV",
+   "prio": 2.0,
+   "group": "T",
+   "title": "main_bn / HL main live realised vol vs the vol target before the 12-01 main_scale run (backlog RLGW clause: > 30 % -> scale from the 4h book)",
+   "src": "backlog RLGW (insilico RLG 11-29, research/is3/rlg_c.json)",
+   "status": "todo",
+   "due": "2026-11-30T00:51",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: ledger_decomp main_bn, main, main@pair: live daily vol (all live days and since the 11-26 composition), with a chi-square 90 % interval at that n, vs 25 % target and the RLGW 30 % trigger",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: same live days replayed from the research replica vol (rlg_c.json / cached returns in data/is3): live/replica vol ratio per book; is live > 1.2x hot still true after the LDD band fix (11-29 17:10)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: scripts.main_scale prints each book's live ledger vol (n days, interval) next to the backtest vol and flags the RLGW clause (live > 30 % with interval low end > 25 %) mechanically; known-answer test",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "EXP2",
+   "prio": 2.2,
+   "group": "T",
+   "title": "HL large-order slippage at n 38 (EXP: live HL fills > $200 13.8 bp vs model 9.6 at n 18): is the excess real, where is it, and does the L2 depth explain it",
+   "src": "backlog EXPS (insilico EXP 11-29, research/is3/exp_b.json)",
+   "status": "todo",
+   "due": "2026-11-30T00:51",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: is3_exp_b HL part only (hl 1d panel, no bnall): live/model ratio for fills > $200, n, bootstrap 90 % interval, per-coin; vs <= $200 cells",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: what he does not say: impact is a function of size relative to the book at the touch, not of notional: match each HL fill to the nearest data/hl/l2 snapshot (same hour) and plot slip vs size / touch depth (dose-response, deciles); thin names vs BTC/ETH/SOL",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict per the EXPS rule (>= 60 fills, > 1.3x model -> recalibrate the HL impact term); if n < 60, the MDE of the ratio at n 38 and the date n 60 is reached at the current fill rate",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
