@@ -1,0 +1,12 @@
+{"item": "MBP", "date": "2026-11-30",
+ "data": {"bnall_1d_last": "2026-11-28", "hl_1d_last": "2026-11-30"},
+ "probe_peak_rss_gb": {"flow_bnall_1d": 0.53, "blend_nested_bnall_1d": 0.79, "blend_hl_1d": 0.33},
+ "probe_wall_s": {"flx2": 18.6, "npc2": 39.9, "tlq2": 9.0},
+ "old_baselines_have_oos_daily": false,
+ "baseline_batches": ["research/batches/2026-11-30_mbp_base_bnall.json", "research/batches/2026-11-30_mbp_base_hl.json"],
+ "sr_diff_added": ["--mix-new", "--mix-base", "by_year_new_base", "years_new_ge_base"],
+ "flx2_mix_partner": "blend(carry_trend, carry, xsmom) fixed = live blend_nested@bn, not H4",
+ "decisions": {
+  "FLX2": "sr_diff <flx2 flow> <base flow> --mix-new <base blend> --mix-base <base blend>: adopt (iii) if diff >= .1 (quote p_clear_thr_if_equal); blend alone: sr_diff <base blend> <base flow> --mix-base <base blend>",
+  "NPC2": "sr_diff <npc2 blend_nested> <base blend_nested>: diff >= .1 AND years_new_ge_base >= 4/6",
+  "TLQ2": "sr_diff <tlq2 blend> <base hl blend>: diff >= .1 AND robust.worst > 0"}}

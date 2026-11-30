@@ -11518,27 +11518,39 @@
    "group": "T",
    "title": "Precheck of Monday's three pre-registered research batches (FLX2, NPC2, TLQ2): data fresh, configs load, RAM, decision rules located",
    "src": "backlog Next priorities 11-29 item 1",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T04:48",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "data ends of every dataset the three batch files use (scripts.data_status) after the 11-30 nightly job; each batch parses and its strategy/params resolve (research_run --probe on one config each: peak RAM, runtime)",
-     "status": "planned"
+     "status": "done",
+     "result": "data fine (bnall 1d to 11-28 weekly, hl 1d 11-30); probe peak RSS flow .53, blend_nested .79, blend hl .33 GB; 9-40 s per evaluate; workers 2 safe",
+     "date": "2026-11-30",
+     "evidence": "mbp"
     },
     {
      "id": "b",
      "what": "each batch's written decision rule located and quoted verbatim (backlog/findings/prereg); flag any batch whose rule is missing, ambiguous or would need a number the result JSON does not record",
-     "status": "planned"
+     "status": "done",
+     "result": "rules located (batch _notes); FLX2 mix + NPC2 4-of-6-years needed tooling: sr_diff --mix-new/--mix-base + by_year/years_new_ge_base (tests); old baselines lack oos_daily -> same-session re-runs required; FLX2 mix partner = fixed blend@bn, not H4",
+     "date": "2026-11-30",
+     "evidence": "mbp"
     },
     {
      "id": "c",
      "what": "worker count and run order for the 06:40 research session under the 2 GB cap, written into research/is3/notes.md and the backlog Next-priorities line",
-     "status": "planned"
+     "status": "done",
+     "result": "baseline batches research/batches/2026-11-30_mbp_base_{bnall,hl}.json + run sheet in backlog Next-priorities line: 7 WF at workers 2, then sr_diff commands per rule",
+     "date": "2026-11-30",
+     "evidence": "mbp"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "FEATURE",
+   "reason": "Monday batches runnable as written; missing pieces (oos_daily baselines, mix/by-year comparison) built and tested before the session",
+   "closed": "2026-11-30"
   },
   {
    "id": "HLM",
