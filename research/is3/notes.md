@@ -2500,3 +2500,4 @@ No chat records. SQR: book-wide the rule costs main_bn .16 SR in 2024-26 (it hal
  carry-family legs only; inside blend_nested those legs are ~2/3 of the blend and are chosen by expanding Sharpe, so the effect on the money book is diluted (~1/3 of main_bn). Expect +.0x at most.
  Change my mind: main_bn mix worse than plain in either sample -> the forward clause should say 'carry@bn shadow only', not main_bn.
 SQB a (is3_sqb.py, sqb_a.json): carry-legs-only rule inside main_bn +.08 / -.01 SR (explore / held-out): diluted to ~0. Forward clause now says carry@bn book only. b/c due next session.
+SQB b/c (sqb_bc.json): rule beats random inside main_bn's carry legs (p 0) but ~0 vs plain held-out; with the trim, the trim does the work. CLOSED OPEN.
