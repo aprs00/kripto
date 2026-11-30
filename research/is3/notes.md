@@ -2343,3 +2343,14 @@ No chat records (LBX/LBH; claim: late buyers chase a big-venue listing, HL side 
  those are the minority (LBH found 17 in history). So the question is a date, not a verdict: rate of BN perp launches x share already on HL x share seen > 24 h ahead. Change my mind:
  >= 1 qualifying event per week -> scoring wired now; << 1/week -> write the expected date and leave the logger running.
 LBL a/b/c (lbl.json): ledger 0 new perps since 11-29; 2026 BN launches 2-7/month, only PONS was on HL first (+129 % pre, -14 % post vs BTC, n 1). n 5 ~2029: LBX dormant, logger stays. CLOSED OPEN.
+
+## T7L liquidation-cluster proximity from HL top-account positions (think-through 05:2x UTC 11-30, before any run)
+Records (claims): R12 wa 18.10.38 (3) 'size clusters at ~20x get liquidated before profit'; tg:167 liquidation cascades end in a spike against the impulse; the common retail claim (not his)
+ that price is 'drawn' to liquidation clusters. Data: hourly snapshots 11-09.. of ~50 top HL accounts, each position with liq px (null = cross margin too rich to be liquidated).
+What he does not say but must be doing: he sees where forced orders sit (liq levels of crowded, levered size), and trades the CASCADE when price reaches them (stop-like market orders extend
+ the move), not a magnet before; he stays out when the levered size is small vs the book. Who is trapped: the levered side whose liq px is near. Limit: top accounts are rich and low-levered,
+ so near clusters will be rare and small vs the market (a $31M account at 20x on BTC has liq px far away); expect few coin-hours with a cluster within 1 daily vol -> quote n and MDE.
+ Placebo: same distance on the opposite side (touch prob is symmetric for a random walk with no drift). Use only hours <= 12-07 (T6b explore window; its confirm data stays unseen).
+ Change my mind: touch prob of near cluster levels > placebo by > 10 pp with n >= 100 cluster-hours, and the excess grows with cluster notional -> magnet/cascade real here (prereg forward);
+ equal -> clusters of top accounts carry no information (the retail 'liquidation map' claim fails on the only accounts we can see).
+T7L a (is3_t7l.py, t7l_a.json, t7l_a2.json): near clusters rare (49 events at 1 sigma/$100k in 20 d; 102 at 2 sigma/$50k); touch = mirror placebo (.38 vs .39, MDE 15 pp), sides = Nov drift, no dose. No magnet.
