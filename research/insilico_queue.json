@@ -13022,27 +13022,48 @@
    "group": "T",
    "title": "DSQ earlier-notice entry: live enters at deliveryDate first sight, which DQX a says often precedes the study's A (60 % had a spike before the 240-h window): is the edge from an EARLIER entry the same?",
    "src": "research/is3/dqx_a.json, dqx_a2.json, is3_dsq2.py, delist_ledger look clause",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T21:03",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "earliest-spike detector: first hour > 5x base  in [S-480h, S-24h] (base = 30 d before S-480h), same coins; share earlier than A, lead distribution, same-coin placebo trigger rate (S' 30-180 d earlier) for the longer window",
-     "status": "planned"
+     "status": "done",
+     "result": "the A proxy is NOT a notice detector: same-coin placebo trigger rate 76 % (A window) / 87 % (480-h window); A fires early in its window (lead median 206 of 240 h), E 91 % earlier than A (median +240 h). DQX a's 'A usually after the market knew' rested on this detector and is withdrawn",
+     "date": "2026-11-30",
+     "evidence": "dqe"
     },
     {
      "id": "b",
      "what": "P&L from the earliest spike +1h vs from A +1h to S-24h (frozen trade(), matched events, uncrowded bucket at each entry), mean/median, day-clustered t of the difference, squeeze tail (share < -30 %)",
-     "status": "planned"
+     "status": "done",
+     "result": "E (earliest spike) vs A entry, 78 matched uncrowded: mean 23.1 vs 19.7 %, median 24.9 vs 18.1, diff t 1.5, squeeze share .064 vs .038. Fixed-lead curve (dqe_b.json, no detector, uncrowded at entry): lead 240 h median 21 %, 168 h 16 %, 144 h 10 %, 120 h 8.6 % (t 2.6), 96 h 3.9 % (t 1.0), 72 h 2.9 %, 48 h 1.7 %; placebo 0.0-4 %. The edge lives > 4 days before S",
+     "date": "2026-11-30",
+     "evidence": "dqe_b"
     },
     {
      "id": "c",
      "what": "what the forward ledger should expect: if live entries are early, its mean/median vs the study's; write whether the look clause (+5 % mean AND median) still has the power DQP computed (bootstrap from the early-entry distribution)",
-     "status": "planned"
+     "status": "done",
+     "result": "if live entries sit at the notice: by notice lead 168/120/96/72 h the uncrowded events are 72/57/48/45 % of events, mean 17.5/9.5/2.5/3.0 %, and the frozen look clause (>= 30 seasoned, mean AND median > 5 %, t > 2, iid = optimistic) passes with P .82/.48/.09/.05. At 2026's ~96-h notices the clause has no power: it is a veto, not a test",
+     "date": "2026-11-30",
+     "evidence": "dqe_power"
+    },
+    {
+     "id": "d",
+     "what": "independent notice timestamps: 12 Binance notices (6 exact from binance.com, 6 from news reposts) covering 25 study symbols: entry at the first full hour after the notice vs at A",
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "12 notices / 25 study symbols: A BEFORE the public notice in 76 % (median 51 h; DEFI 105 h, EOS 49, MATIC 18, 2026 batches 106-190 h) = lookahead. Notice leads: 2024 168-246 h, 2025 54-170, 2026 45-118 h. Entered at the notice, uncrowded n 12: mean +5.8 %, median +9.1 %, hit .67 (same symbols at A: median +14.7 %). Verdict: the study's 17-20 %/event is inflated by pre-notice entries; tradable edge at 2026 notice leads ~3-9 %/event (fixed-lead curve), t ~1-2.6",
+     "date": "2026-11-30",
+     "evidence": "dqe_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "lookahead found: the DSQ proxy preceded the public notice in 76 % of known cases; at the notice the edge is ~3-9 %/event (n 12 median +9 %), weak at 2026's 2-5-day leads; WF re-pointed to notice-based events",
+   "closed": "2026-11-30"
   },
   {
    "id": "DQ4",

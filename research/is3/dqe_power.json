@@ -1,0 +1,33 @@
+{
+ "look_clause": ">= 30 traded seasoned: mean AND median > 5 %, t > 2 (iid, not day-clustered: optimistic)",
+ "by_notice_lead_h": {
+  "168": {
+   "n": 91,
+   "mean%": 17.54,
+   "median%": 16.0,
+   "share_traded_of_events": 0.72,
+   "P_look_pass_at_30": 0.824
+  },
+  "120": {
+   "n": 73,
+   "mean%": 9.48,
+   "median%": 8.62,
+   "share_traded_of_events": 0.57,
+   "P_look_pass_at_30": 0.476
+  },
+  "96": {
+   "n": 61,
+   "mean%": 2.47,
+   "median%": 3.85,
+   "share_traded_of_events": 0.48,
+   "P_look_pass_at_30": 0.091
+  },
+  "72": {
+   "n": 57,
+   "mean%": 3.01,
+   "median%": 2.92,
+   "share_traded_of_events": 0.45,
+   "P_look_pass_at_30": 0.053
+  }
+ }
+}

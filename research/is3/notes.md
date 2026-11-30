@@ -2586,3 +2586,12 @@ DQHV d: my pre-written '>= 20 events' borrowed DQP's power for a DIFFERENT claus
 No chat records. Pure plumbing so the 12-01 research session spends its budget on the two WFs, not on code. A JSON-able events_file param is the only way a registry line can name the event set.
  The WF reads one frozen config; the probe returns RAM only (log=False). Risk: a param that is a path makes the registry line depend on a file that can change -> the file is committed and frozen (sha in the _note).
 DQWP a-c (dqwp.json): events_file param + test; batches 2026-12-01_dqw_{bnall,hl}.json probed (.42/.29 GB); overlay wiring after a pass = summed target after main_scale, no sleeve table. CLOSED OPEN.
+
+## DQE earlier-notice entry (think-through 21:1x UTC 11-30, before any run)
+No chat records. Live enters at deliveryDate first sight = the notice; the study enters at A, which DQX a showed is often days AFTER an earlier spike (60 % had one in the 72 h before S-240h). If that earlier spike is the
+ notice, live trades a different distribution: a longer hold (more drift, more funding, more squeeze exposure) from an entry right in the announcement's selling. Unstated: the first notice day is when holders dump
+ and spot/perp liquidity is worst; shorts entered then are crowded fast (funding flips negative -> the bucket filter may drop more events). A longer window raises false triggers: check the placebo rate.
+ Change my mind: early-entry median < A-entry median by >= 3 pp with day-t < -2 -> the look clause's expectation is too high for live (rewrite before the first event); squeeze share up >= 2x -> size note.
+DQE a-d (is3_dqe.py, is3_dqe_b.py, is3_dqe_c.py, dqe*.json): LOOKAHEAD. A fires on 76 % of ordinary same-coin windows; on 25 events with independent Binance notice times A came first in 76 % (median 51 h).
+ At the notice: uncrowded n 12 mean +5.8 / median +9.1 %. Fixed-lead edge 168 h 16 %, 120 h 8.6, 96 h 3.9 (t 1.0); 2026 notice leads 45-118 h. Look clause power .09 at 96 h. DQX a withdrawn;
+ WF batch re-pointed to dqe_events_notice.json, HL batch DO NOT RUN; DQR/DQM/DSB numbers inflated. My error: I bounded lookahead with the very detector under suspicion instead of checking it against a placebo first.

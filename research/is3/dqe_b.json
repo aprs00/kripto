@@ -1,0 +1,228 @@
+{
+ "by_lead_h": {
+  "240": {
+   "all": {
+    "n": 94,
+    "mean%": 20.24,
+    "median%": 21.05,
+    "hit": 0.82,
+    "t_day": 4.01
+   },
+   "explore": {
+    "n": 39,
+    "mean%": 20.11,
+    "median%": 15.92,
+    "hit": 0.77
+   },
+   "confirm": {
+    "n": 55,
+    "mean%": 20.33,
+    "median%": 22.34,
+    "hit": 0.85
+   },
+   "placebo": {
+    "n": 291,
+    "mean%": 1.59,
+    "median%": 4.28,
+    "hit": 0.62
+   },
+   "event_minus_placebo_median_pp": 16.78
+  },
+  "192": {
+   "all": {
+    "n": 92,
+    "mean%": 19.94,
+    "median%": 17.86,
+    "hit": 0.82,
+    "t_day": 4.68
+   },
+   "explore": {
+    "n": 38,
+    "mean%": 20.85,
+    "median%": 15.3,
+    "hit": 0.79
+   },
+   "confirm": {
+    "n": 54,
+    "mean%": 19.3,
+    "median%": 17.86,
+    "hit": 0.83
+   },
+   "placebo": {
+    "n": 298,
+    "mean%": 0.9,
+    "median%": 3.22,
+    "hit": 0.6
+   },
+   "event_minus_placebo_median_pp": 14.64
+  },
+  "168": {
+   "all": {
+    "n": 91,
+    "mean%": 17.54,
+    "median%": 16.0,
+    "hit": 0.77,
+    "t_day": 3.9
+   },
+   "explore": {
+    "n": 37,
+    "mean%": 17.19,
+    "median%": 9.67,
+    "hit": 0.7
+   },
+   "confirm": {
+    "n": 54,
+    "mean%": 17.77,
+    "median%": 17.89,
+    "hit": 0.81
+   },
+   "placebo": {
+    "n": 304,
+    "mean%": 0.73,
+    "median%": 1.78,
+    "hit": 0.59
+   },
+   "event_minus_placebo_median_pp": 14.22
+  },
+  "144": {
+   "all": {
+    "n": 84,
+    "mean%": 12.19,
+    "median%": 10.24,
+    "hit": 0.74,
+    "t_day": 3.45
+   },
+   "explore": {
+    "n": 31,
+    "mean%": 13.23,
+    "median%": 6.95,
+    "hit": 0.74
+   },
+   "confirm": {
+    "n": 53,
+    "mean%": 11.58,
+    "median%": 17.08,
+    "hit": 0.74
+   },
+   "placebo": {
+    "n": 305,
+    "mean%": 0.29,
+    "median%": 1.84,
+    "hit": 0.57
+   },
+   "event_minus_placebo_median_pp": 8.41
+  },
+  "120": {
+   "all": {
+    "n": 73,
+    "mean%": 9.48,
+    "median%": 8.62,
+    "hit": 0.71,
+    "t_day": 2.55
+   },
+   "explore": {
+    "n": 24,
+    "mean%": 9.0,
+    "median%": 7.89,
+    "hit": 0.67
+   },
+   "confirm": {
+    "n": 49,
+    "mean%": 9.71,
+    "median%": 11.15,
+    "hit": 0.73
+   },
+   "placebo": {
+    "n": 310,
+    "mean%": -0.51,
+    "median%": 1.59,
+    "hit": 0.58
+   },
+   "event_minus_placebo_median_pp": 7.03
+  },
+  "96": {
+   "all": {
+    "n": 61,
+    "mean%": 2.47,
+    "median%": 3.85,
+    "hit": 0.66,
+    "t_day": 1.0
+   },
+   "explore": {
+    "n": 22,
+    "mean%": 6.25,
+    "median%": 4.79,
+    "hit": 0.68
+   },
+   "confirm": {
+    "n": 39,
+    "mean%": 0.34,
+    "median%": 3.67,
+    "hit": 0.64
+   },
+   "placebo": {
+    "n": 311,
+    "mean%": 0.18,
+    "median%": 0.81,
+    "hit": 0.54
+   },
+   "event_minus_placebo_median_pp": 3.04
+  },
+  "72": {
+   "all": {
+    "n": 57,
+    "mean%": 3.01,
+    "median%": 2.92,
+    "hit": 0.67,
+    "t_day": 0.91
+   },
+   "explore": {
+    "n": 23,
+    "mean%": 7.13,
+    "median%": 4.45,
+    "hit": 0.83
+   },
+   "confirm": {
+    "n": 34,
+    "mean%": 0.22,
+    "median%": 1.99,
+    "hit": 0.56
+   },
+   "placebo": {
+    "n": 307,
+    "mean%": 0.16,
+    "median%": 0.82,
+    "hit": 0.53
+   },
+   "event_minus_placebo_median_pp": 2.1
+  },
+  "48": {
+   "all": {
+    "n": 49,
+    "mean%": 0.92,
+    "median%": 1.7,
+    "hit": 0.59,
+    "t_day": 0.23
+   },
+   "explore": {
+    "n": 21,
+    "mean%": 3.65,
+    "median%": 1.7,
+    "hit": 0.62
+   },
+   "confirm": {
+    "n": 28,
+    "mean%": -1.13,
+    "median%": 2.07,
+    "hit": 0.57
+   },
+   "placebo": {
+    "n": 304,
+    "mean%": 0.03,
+    "median%": -0.14,
+    "hit": 0.48
+   },
+   "event_minus_placebo_median_pp": 1.84
+  }
+ }
+}
