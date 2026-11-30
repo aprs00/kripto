@@ -1,5 +1,5 @@
 {
-"note": "DQE 11-30: honest WF events. first_seen = the public Binance notice where known (research/is3/dqe_c.json, 25 symbols), else S - 97 h (entry close S - 96 h = 2025-26 median notice lead ~98 h; earlier years had longer leads, so this is conservative). Replaces dqx_events.json, whose first_seen = A+1h was BEFORE the notice in 76 % of the events with a known notice (lookahead).",
+"note": "DQE/DQN 11-30: honest WF events. first_seen = Binance's public notice where known (91 of 145, research/is3/dqn.json: 77 exact from binance.com publishDate, 14 approx), else S - 97 h (entry close S - 96 h; 2025-26 median notice lead 103-109 h, earlier years longer, so conservative). Replaces dqx_events.json (A+1h preceded the notice in 74 % of known cases).",
 "events": [
 {
 "coin": "BZRX",
@@ -138,8 +138,8 @@
 "coin": "RAD",
 "S": "2024-05-14 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-05-10 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-05-06 05:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "SNT",
@@ -152,57 +152,57 @@
 "coin": "IDEX",
 "S": "2024-05-15 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-05-11 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-05-08 05:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "AUDIO",
 "S": "2024-05-16 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-05-12 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-05-08 05:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "GLMR",
 "S": "2024-05-15 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-05-11 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-05-08 05:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "WAVES",
 "S": "2024-06-11 09:00:00+00:00",
 "young": false,
-"first_seen": "2024-06-07 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-06-03 03:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "OCEAN",
 "S": "2024-06-25 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-06-21 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-06-14 10:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "AGIX",
 "S": "2024-06-25 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-06-21 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-06-14 10:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "GAL",
 "S": "2024-07-11 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-07-07 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-07-05 02:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FRONT",
 "S": "2024-08-23 09:00:00+00:00",
 "young": false,
-"first_seen": "2024-08-19 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-08-19 11:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "MATIC",
@@ -215,29 +215,29 @@
 "coin": "KLAY",
 "S": "2024-10-22 09:00:00+00:00",
 "young": false,
-"first_seen": "2024-10-18 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-10-16 08:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "UNFI",
 "S": "2024-10-30 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-10-26 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-10-23 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "KEY",
 "S": "2024-12-03 09:00:00+00:00",
 "young": false,
-"first_seen": "2024-11-29 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-11-26 08:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "REN",
 "S": "2024-12-03 10:00:00+00:00",
 "young": false,
-"first_seen": "2024-11-29 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-11-26 08:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "LOOM",
@@ -278,8 +278,8 @@
 "coin": "BLZ",
 "S": "2024-12-23 09:00:00+00:00",
 "young": false,
-"first_seen": "2024-12-19 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2024-12-18 08:01:00+00:00",
+"notice_known": true
 },
 {
 "coin": "REEF",
@@ -292,64 +292,64 @@
 "coin": "AMB",
 "S": "2025-02-21 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-02-17 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-02-17 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "STMX",
 "S": "2025-02-21 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-02-17 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-02-17 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "BNX",
 "S": "2025-03-17 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-03-13 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-02-26 02:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "LINA",
 "S": "2025-03-27 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-03-23 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-03-21 05:50:00+00:00",
+"notice_known": true
 },
 {
 "coin": "COMBO",
 "S": "2025-03-27 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-03-23 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-03-21 05:50:00+00:00",
+"notice_known": true
 },
 {
 "coin": "VIDT",
 "S": "2025-04-14 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-04-10 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-04-08 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "BAL",
 "S": "2025-04-14 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-04-10 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-04-08 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "NULS",
 "S": "2025-04-14 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-04-10 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-04-08 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "BADGER",
 "S": "2025-04-14 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-04-10 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-04-08 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "TROY",
@@ -397,8 +397,8 @@
 "coin": "MKR",
 "S": "2025-09-08 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-09-04 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-07-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "BSW",
@@ -460,71 +460,71 @@
 "coin": "KDA",
 "S": "2025-11-06 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-02 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-03 02:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "AI16Z",
 "S": "2025-11-06 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-02 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-10-31 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "MYRO",
 "S": "2025-11-14 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-10 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-10 13:45:00+00:00",
+"notice_known": true
 },
 {
 "coin": "1000X",
 "S": "2025-11-14 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-10 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-10 13:45:00+00:00",
+"notice_known": true
 },
 {
 "coin": "PERP",
 "S": "2025-11-21 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-17 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-18 04:01:00+00:00",
+"notice_known": true
 },
 {
 "coin": "XCN",
 "S": "2025-11-21 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-17 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-18 04:01:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FLM",
 "S": "2025-11-21 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-17 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-18 04:01:00+00:00",
+"notice_known": true
 },
 {
 "coin": "SWELL",
 "S": "2025-11-28 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-24 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-24 13:45:00+00:00",
+"notice_known": true
 },
 {
 "coin": "QUICK",
 "S": "2025-11-28 10:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-24 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-24 13:45:00+00:00",
+"notice_known": true
 },
 {
 "coin": "PONKE",
 "S": "2025-11-28 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-11-24 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-11-24 13:45:00+00:00",
+"notice_known": true
 },
 {
 "coin": "SXP",
@@ -544,8 +544,8 @@
 "coin": "FIS",
 "S": "2025-12-10 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-12-06 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-12-05 10:32:00+00:00",
+"notice_known": true
 },
 {
 "coin": "OBOL",
@@ -565,36 +565,36 @@
 "coin": "VOXEL",
 "S": "2025-12-10 09:00:00+00:00",
 "young": false,
-"first_seen": "2025-12-06 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-12-05 10:32:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FXS",
 "S": "2026-01-06 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-01-02 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2025-12-26 03:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "BID",
 "S": "2026-01-21 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-01-17 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-01-17 07:56:00+00:00",
+"notice_known": true
 },
 {
 "coin": "TANSSI",
 "S": "2026-01-21 10:00:00+00:00",
 "young": true,
-"first_seen": "2026-01-17 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-01-17 07:56:00+00:00",
+"notice_known": true
 },
 {
 "coin": "DMC",
 "S": "2026-01-21 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-01-17 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-01-17 07:56:00+00:00",
+"notice_known": true
 },
 {
 "coin": "EPT",
@@ -628,15 +628,15 @@
 "coin": "NKN",
 "S": "2026-02-06 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-02-02 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-02-02 08:59:00+00:00",
+"notice_known": true
 },
 {
 "coin": "CHESS",
 "S": "2026-02-06 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-02-02 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-02-02 08:59:00+00:00",
+"notice_known": true
 },
 {
 "coin": "RVV",
@@ -677,43 +677,43 @@
 "coin": "NTRN",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FORTH",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "HOOK",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "A2Z",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "LRC",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "RDNT",
 "S": "2026-03-24 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-03-20 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-03-18 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "HIPPO",
@@ -733,43 +733,43 @@
 "coin": "OXT",
 "S": "2026-04-15 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-04-11 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-04-09 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FUN",
 "S": "2026-04-15 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-04-11 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-04-09 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "FIO",
 "S": "2026-04-15 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-04-11 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-04-09 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "TRU",
 "S": "2026-04-21 10:00:00+00:00",
 "young": false,
 "first_seen": "2026-04-17 09:00:00+00:00",
-"notice_known": false
+"notice_known": true
 },
 {
 "coin": "DENT",
 "S": "2026-04-21 10:00:00+00:00",
 "young": false,
 "first_seen": "2026-04-17 09:00:00+00:00",
-"notice_known": false
+"notice_known": true
 },
 {
 "coin": "DEGO",
 "S": "2026-04-21 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-04-17 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-04-17 09:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "B3",
@@ -831,22 +831,22 @@
 "coin": "PHB",
 "S": "2026-05-19 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-05-15 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-05-13 08:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "MLN",
 "S": "2026-05-19 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-05-15 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-05-13 08:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "SYS",
 "S": "2026-05-19 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-05-15 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-05-13 08:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "ATA",
@@ -873,15 +873,15 @@
 "coin": "HIGH",
 "S": "2026-06-11 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-06-07 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-06-05 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "D",
 "S": "2026-06-11 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-06-07 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-06-05 07:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "IP",
@@ -915,50 +915,50 @@
 "coin": "ACX",
 "S": "2026-08-07 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-03 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-03 03:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "VIC",
 "S": "2026-08-07 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-03 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-03 03:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "HFT",
 "S": "2026-08-07 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-03 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-03 03:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "SCRT",
 "S": "2026-08-26 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-22 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-20 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "ICX",
 "S": "2026-08-26 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-22 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-20 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "STORJ",
 "S": "2026-08-26 10:00:00+00:00",
 "young": false,
-"first_seen": "2026-08-22 09:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-08-20 06:00:00+00:00",
+"notice_known": true
 },
 {
 "coin": "STG",
 "S": "2026-09-24 09:00:00+00:00",
 "young": false,
-"first_seen": "2026-09-20 08:00:00+00:00",
-"notice_known": false
+"first_seen": "2026-09-18 08:30:00+00:00",
+"notice_known": true
 },
 {
 "coin": "1000000BOB",

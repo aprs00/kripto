@@ -13111,27 +13111,39 @@
    "group": "T",
    "title": "DSQ at the public notice with more notices: collect >= 20 more independent Binance delisting-notice times so the honest at-notice edge (n 12: median +9 %) has power before the WF decision",
    "src": "research/is3/dqe_c.json, research/studies/is3_dqe_c.py, backlog DQW",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T21:09",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "collect notice publish times for more study events (binance.com announcement pages first, news reposts flagged approx), 2023-2026, aiming at >= 20 more symbols; record URLs",
-     "status": "planned"
+     "status": "done",
+     "result": "33 more batches with exact binance.com publishDate (announcement API) -> 45 notices, 91 study events with a notice (77 exact); spot-notice-only batches common since 2024-06; KDA and FIS/VOXEL use the later futures notice",
+     "date": "2026-11-30",
+     "evidence": "dqn"
     },
     {
      "id": "b",
      "what": "re-run the at-notice replay on all known notices: uncrowded mean/median, day-clustered t, by year, A-before-notice share; explore vs confirm split",
-     "status": "planned"
+     "status": "done",
+     "result": "at the notice: seasoned uncrowded n 62 mean +7.3 % median +8.1 % hit .66 day-t 2.2 (explore 9.2/7.0 t 1.5, confirm 6.2/9.4 t 1.6; 2024/25/26 medians 7.0/8.0/10.3); same symbols at A: 14.8/17.6. A before the notice in 74 % (median 52 h). Book at the notice (7.5 %, max 8): SR .70, +8.4 %/yr, DD -18.5, worst event -11.5 % (HFT); known-notice events only SR .96; explore .75 / confirm .73",
+     "date": "2026-11-30",
+     "evidence": "dqn_book"
     },
     {
      "id": "c",
      "what": "notice lead by year (fit for the live expectation), and the look clause's power at the observed at-notice distribution; write the expectation into backlog DQW/DSQ",
-     "status": "planned"
+     "status": "done",
+     "result": "notice lead median 173 h (2024) -> 109 (2025) -> 103 (2026), p10 51 h in 2026. Look clause (>= 30, mean AND median > 5 %, t > 2) power .45 (iid). Expectation for the live book: ~+8 %/event median, SR ~.7-1.0 as a book: below the .8 WF gate in expectation and far below the DSR bar -> recommend NOT spending a WF on 12-01; keep shadow + ledger as the honest forward test",
+     "date": "2026-11-30",
+     "evidence": "dqn"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "real but halved: at the public notice +7-8 %/event (n 62, t 2.2), book SR ~.7; below the gate in expectation; forward ledger is the honest test",
+   "closed": "2026-11-30"
   }
  ]
 }
