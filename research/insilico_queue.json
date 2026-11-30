@@ -12012,7 +12012,10 @@
     {
      "id": "a",
      "what": "carry@bn + carry_trend@bn shipped, bnall 1d 5 bp: plain / exit (as shipped in CSQX) / exit + hedge_beta re-applied after the mask; both samples: SR, worst 4-d (date), net weight, diff beta to BTC, alpha t, sr_diff vs plain; share of the leak that is the BTC hedge leg itself being masked (BTC funding <= 0)",
-     "status": "planned"
+     "status": "done",
+     "result": "carry@bn: exit +.19 vs plain (beta .05/.03), exit_alts (BTC hedge kept) +.15, REHEDGED -.03 (ex 1.774->1.652, ho 1.049->1.208; alpha t -.5/.8; 3/7 yrs). carry_trend: exit +.17, rehedged +.06 (ex 2.272->2.462 tail -7.4->-5.1, ho .653->.718; alpha t .26/.23; 5/7). The masked BTC leg is a small part (exit_alts ~ exit); the leak is the masked alt shorts' beta. Rule: >= half the gain in both samples: FAIL both.",
+     "date": "2026-11-30",
+     "evidence": "csqh_a"
     },
     {
      "id": "b",

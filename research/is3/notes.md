@@ -2423,3 +2423,9 @@ CSQP b (csqp_b.json): exit vs plain +.16/+.17 SR, se .12-.15, the +.1 bar clears
 CSQP a (csqp_a.json): main_bn mix +.26 / +.02 SR explore / held-out with the exit inside blend_nested; tail -0.8 / -0.1 pp; 2025 worse.
 CSQP d (is3_csqp_d.py, is3_csqp_beta.py, csqp_d.json, csqp_beta.json): idio-flip version is worse; the real reason for the worse crash tail: the exit masks shorts AFTER the beta hedge, leaving
  the book net long (+.03-.04); ~40 % of the exit's gain is BTC beta, residual alpha t .3-1.3. CSQX must re-hedge after the mask (or judge the beta-adjusted diff). CLOSED OPEN.
+
+## CSQH re-hedged negative-funding exit (think-through 11:0x UTC 11-30, before any run)
+No chat records (CSQP follow-up). Mechanism claim of CSQ: a short whose funding flipped <= 0 no longer earns carry, so drop it. CSQP showed the drop leaves the book net long; also the BTC hedge leg
+ is itself a short and is masked whenever BTC's funding <= 0 (crash days), which un-hedges the whole book exactly when it hurts. A fair test of the IDEA re-hedges after the mask.
+Change my mind: re-hedged exit keeps >= half the plain-vs-exit gain in both samples, tail within 2 pp -> it is a carry-quality rule, implement it for CSQX; < half -> the CSQ result was beta, drop CSQX.
+CSQH a (is3_csqh.py, csqh_a.json): re-hedged after the mask, carry's exit gain vanishes (-.03 SR), carry_trend keeps +.06 (tail better in 2021-23, held-out < half). CSQ's +SR was mostly the beta of the masked alt shorts. The BTC leg itself is not the leak.
