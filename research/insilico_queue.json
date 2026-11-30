@@ -12265,6 +12265,34 @@
    "verdict": "OPEN",
    "reason": "retail account long/short ratio flags squeeze-prone carry shorts (rate 2.7 vs .8 %, mostly a coin trait); half-sizing them passed its pre-registered held-out card (SR +.23, tail -13.5 -> -7.7 %) but the gain is two squeezes (AKE, MYX) with ~0 mean alpha, and the live-implementable lag-1 form fails explore; forward evidence via the squeeze ledger, no WF",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQH",
+   "prio": 1.35,
+   "group": "T",
+   "title": "Drift trim (SQT rule, frozen K=2) on HL listing_short and the HL main book: listing shorts are the squeeze-exposed edge of HL main",
+   "src": "insilico SQT/SQF 11-30, findings LSH2 (worst 1 % event-days -22..-40 %), LSH (stops hurt)",
+   "status": "wip",
+   "due": "2026-11-30T11:30",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "listing_short (registered params of the config entry), hl 1d + data/hl/candles_1h paths, run_trim K=2 (K=inf == bt.run check): trims/yr, SR, worst 4-d per half 2023-24 / 2025-26-10 and per year, vs 50 random equal-size trims",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "HL main (blend listing_short + lowvol + tsmom, slow_lam .33) with the trim on its short legs (book-level W): same report; written before the run: worth a WF only if SR not worse by > .05 AND worst 4-d better by >= 2 pp in BOTH halves",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "dose K 1.5 / 3 (report only) and venue replication on bnall listing_short 2020-23 / 2024-26 with Binance 1h paths",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
