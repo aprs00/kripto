@@ -2253,3 +2253,4 @@ FT5E a/b/c (is3_ft5e.py, ft5e_a/c.json): frozen T5e forward ledger on HL minute 
 CVX a/b/c (is3_cvx.py, cvx_a.json): sign-flip nulls rule-specific (FT5E +67, E1H -78, T1 -34 bp); T1 judge vs 0 conservative; retro lines quote the null. CLOSED OPEN.
 NRP a/b/c (nrp_ab.json): H4 keeps both configs at 11-03; bnall gap .13 (carry 2nd), HL tsmom vs xsmom_k gap .10 and shrinking. CLOSED OPEN.
 FWDF a/b/c (fwdf_a.json): fee step on BN forward ledger <= 2 bp; forward_score one-dataset mode clobbers forward.json (backlog FWDS). CLOSED OPEN.
+MBDA a/b/c (mbda_a/bc.json): main_bn disaster clock base 949.78 @ 11-30 00:21Z in risk.json; health.disaster_check WARNs on breach (sticky until ack), known-answer test; today +0.25 % vs -10.3 %. CLOSED OPEN.

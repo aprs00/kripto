@@ -11040,7 +11040,7 @@
    "group": "T",
    "title": "Automate the main_bn disaster clock (backlog MBD): baseline = main_bn equity after the 11-30 00:14 step; bounds -10.3 % to 12-29, -12.9 % to 01-28, -15.4 % to 02-27; the watchdog must WARN on a breach instead of relying on a session remembering",
    "src": "backlog MBD (insilico PWR 11-29, research/is3/pwr_ab.json)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T00:40",
    "sessions": 2,
    "forms": [
@@ -11056,17 +11056,26 @@
     {
      "id": "b",
      "what": "b: scripts/health.py check: cumulative return of main_bn from the baseline vs the bound in force today -> WARN 'main_bn disaster bound breached: review alloc (backlog MBD)'; test with a known answer (toy equity series breaching on day 31 under -12.9 % but not -10.3 % after 12-29)",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "health.disaster_check: return from base vs bound in force per mark date, sticky breach until ack -> WARN; known-answer test (breach day 20 at -11 % under -10.3 %, none day 31 under -12.9 %, ack clears) passes",
+     "date": "2026-11-30",
+     "evidence": "mbda_bc"
     },
     {
      "id": "c",
      "what": "c: run scripts.health once end-to-end and quote today's distance to the bound in the journal; pytest -q passes",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "scripts.health end-to-end: main_bn +0.25 % from base, bound -10.3 %, distance 10.6 pp, no breach; pytest 259 passed",
+     "date": "2026-11-30",
+     "evidence": "mbda_bc"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "main_bn disaster clock automated: risk.json main_bn_disaster + health WARN on breach (sticky until ack); today +0.25 % vs -10.3 %",
+   "closed": "2026-11-30"
   },
   {
    "id": "FSCM",

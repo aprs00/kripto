@@ -1255,6 +1255,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### PWR power of the live evidence per main book (2026-11-29 insilico, research/studies/is3_pwr.py, not registered) → OPEN (main_bn: disaster check only)
 - Live-rule replicas 2025–26, 20-d block power vs mean 0 at 90/180/365 d: main_bn 9/13/18 % (SR .74, iid 80 % needs 4,142 d); HL main 34/55/81 % (SR 2.29); fspread_hold ×.5 59/87/99 %.
 - Disaster bound (2.5 % of d-day cum return): main_bn −8.2/−10.3/−12.9/−15.4 % at 17/30/60/90 d; HL main −6.2/−7.4/−7.5/−7.4. Live main_bn −9.0 % at 17 d breached; cause fixed (LDD); clock restarted 11-30 (backlog MBD).
+- MBDA 11-30: clock automated (risk.json main_bn_disaster, base 949.78 @ 11-30 00:21Z; scripts.health WARNs on a breach, sticky until ack).
 
 ### HLQ HL main under its live rules (2026-11-29 insilico, research/studies/is3_hlq.py, not registered) → OPEN (research numbers; band sensitivity moderate)
 - blend(listing_short, lowvol, tsmom) slow .33, hl 1d, fee 4.5 bp, band .01, ×.871: 2023–26 SR 1.63 (maxDD −18.8 %); 2025–26 2.31 [1.22, 3.32]; 2026 1.92. In-sample choice: judge on live days.

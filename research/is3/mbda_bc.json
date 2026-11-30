@@ -1,0 +1,4 @@
+{"item": "MBDA", "forms": ["b", "c"], "code": "scripts/health.py disaster_check + gather/assess; tests/test_health_sessions.py::test_disaster_check_known_answer",
+ "known_answer": "base 1000: -11 % on 12-31 (bound -12.9 %) no breach; -11 % on 12-19 (bound -10.3 %) breach, sticky; ack after it clears; before start ignored; after 02-27 clock over",
+ "run_2026_11_30T01": {"ret": 0.00248, "bound": -0.103, "breach": null, "distance_pp": 10.55},
+ "pytest": "259 passed"}

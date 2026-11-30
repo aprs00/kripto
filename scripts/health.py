@@ -129,6 +129,15 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         f["delist_missed"] = sorted(m["symbol"] for m in json.loads(led.read_text()).get("missed", {}).values()) if led.exists() else []
     except Exception:
         pass
+    # MBDA 11-30: main_bn's disaster clock (backlog MBD) is a written review trigger; a session must not have to remember it
+    try:
+        dc = json.loads((root / "config" / "risk.json").read_text()).get("main_bn_disaster")
+        if dc and db.exists():
+            con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+            rows = con.execute("select ts, equity from equity where book=? and ts>=? order by ts", (dc["book"], dc["start"])).fetchall()
+            f["disaster"] = disaster_check(rows, dc)
+    except Exception:
+        pass
     # Always-on services restart themselves in 30 s, faster than any heartbeat check notices: count real crashes instead
     # (kripto-flow was OOM-killed at every 00:00 compaction 11-14..11-16 and the watchdog never said so).
     f["crashes"] = {}
@@ -142,6 +151,34 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         except Exception:
             pass
     return f
+
+
+def disaster_check(rows, cfg: dict) -> dict | None:
+    """MBDA (backlog MBD): cumulative return of a book from its baseline vs the bound in force on each mark's date.
+    rows = [(ts, equity)] ordered. A breach is sticky until cfg['ack'] (a timestamp written after the review).
+    Returns {'ret': latest return, 'bound': today's bound, 'breach': (ts, ret, bound) of the first breach or None}, or None when the clock is over."""
+    base, start, ack = float(cfg["base"]), cfg["start"], cfg.get("ack") or ""
+    bounds = sorted((str(d), float(b)) for d, b in cfg["bounds"])
+    def bound_on(ts: str):
+        day = ts[:10]
+        for d, b in bounds:
+            if day <= d:
+                return b
+        return None
+    rows = [(t, e) for t, e in rows if t >= start]
+    if not rows:
+        return None
+    breach = None
+    for t, e in rows:
+        b = bound_on(t)
+        if b is not None and t > ack and e / base - 1 < b:
+            breach = (t, e / base - 1, b)
+            break
+    t, e = rows[-1]
+    b = bound_on(t)
+    if b is None and breach is None:
+        return None
+    return {"ret": e / base - 1, "bound": b, "breach": breach}
 
 
 # days a source may lag (daily-dated files read as 00:00 of their day, so >= 2 for those); monthly archives (bn 1h/1m, bn100) are not here: they lag a month by design
@@ -237,6 +274,10 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     dm = f.get("delist_missed") or []
     if dm:
         warn.append(f"delist ledger MISSED {len(dm)} delisting(s) ({', '.join(dm[:3])}): deliveryDate not visible ahead; apply the DSR rule in backlog DSQ")
+    dz = f.get("disaster")
+    if dz and dz.get("breach"):
+        t, r, b = dz["breach"]
+        warn.append(f"main_bn disaster bound breached {t[:10]}: {r:+.1%} < {b:+.1%}: review alloc (backlog MBD), then set risk.json main_bn_disaster.ack")
     d = f.get("disk_free_gb")
     if d is not None and d < 5:
         alert.append(f"disk {d:.1f}G free")
