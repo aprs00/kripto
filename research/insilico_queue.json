@@ -1876,18 +1876,25 @@
    "group": "D",
    "title": "Live 1-minute paper book for the liquidation fade",
    "src": "backlog E1",
-   "status": "todo",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
      "what": "decide from L1/L2 whether it is worth building; if yes build it in the watcher with tests, frozen config, $1,000 and $200",
-     "status": "planned"
+     "status": "done",
+     "result": "NO BUILD now: taker lshock net -8 bp at +30 bp/side (L1h), resting version already live (T1/ladder@bn), prints add nothing (L2), E1H z=8 2 trades/16 d. Build trigger written: E1H n >= 30 with mean > 60 bp 1-min late, or L2_tail_heavy_fade_5m forward pass",
+     "date": "2026-11-30",
+     "evidence": "e1_decision"
     }
    ],
    "after": [
     "L1",
     "L2"
-   ]
+   ],
+   "sessions": 1,
+   "verdict": "OPEN",
+   "reason": "no engine until a forward replay passes (trigger in e1_decision.json); resting version already trades",
+   "closed": "2026-11-30"
   },
   {
    "id": "M8",

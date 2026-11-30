@@ -1,0 +1,8 @@
+{"item": "E1", "form": "a", "decision": "do not build the live 1-minute taker book now",
+ "evidence": {"L1h": "1 min late taker entry: confirmC +69 bp (n 1089, p .04) but net -8 at +30 bp/side; confirmT +29 (p .30): not confirmed after realistic taker fills",
+              "L1c": "waiting for volume to halve +2.5/+7.7 vs +105/+194 for the reversal bar: the pattern is the edge, a slower live loop loses it",
+              "T1": "the resting-bid version is CONFIRMED and already trades (ladder@bn overlay sleeve of main_bn, kripto/ladder.py)",
+              "L2": "BN liquidation prints add nothing beyond the HL price move (heavy vs light p .8); tail z<=-5 heavy 5-min fade +21 bp n 40 p .09 -> forward prereg L2_tail_heavy_fade_5m",
+              "E1H": "frozen z=8 on HL 1-min replayed weekly: 2 trades in 16 days"},
+ "build_trigger": "build the engine (watcher-side, frozen config, $1,000 + $200) only when E1H z=8 replay reaches n >= 30 with mean > 60 bp at 1-min-late fills, or L2_tail_heavy_fade_5m passes its forward verdict (n >= 300); until then forward replays accrue the evidence without an engine",
+ "why_not_now": "a live engine tests fills; the fills question matters only for a rule that is positive after realistic taker fills, which no taker form is yet; the resting form already runs live"}

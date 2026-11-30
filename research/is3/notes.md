@@ -2295,3 +2295,4 @@ What he does not say but must be doing: he sees the prints (a tape), so his trig
  revert more over 30-60 min than same-size dumps without prints (matched by coin and move size), and entering at the print-rate decay beats entering at the price low -> prereg forward;
  no difference -> prints add nothing beyond the price move (lshock on price alone stands).
 L2 a-d (is3_l2liq.py, l2liq_explore.json, l2liq_d.json): 1,071 HL dumps 11-17..29 with BN liq prints: dumps continue (-14 bp/60 min); prints, print-decay entry and size cohorts add nothing; tail z<=-5 heavy 5-min fade +21 bp n 40 p .09 -> prereg L2_tail_heavy_fade_5m forward. CLOSED OPEN.
+E1 a (e1_decision.json): no live 1-min liquidation-fade engine; build trigger = E1H z=8 n>=30 mean>60 bp 1-min late, or L2 tail forward pass. CLOSED OPEN.
