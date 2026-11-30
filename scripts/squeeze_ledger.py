@@ -109,7 +109,9 @@ def book_ledger(fills: pd.DataFrame, eq: pd.DataFrame, book: str, K: float) -> d
         if r["trims"]:
             t0 = pd.Timestamp(r["trims"][0]["ts"])
             rl = {f"retail_ls_lag{k}": round(retail_ratio(coin, t0, k), 3) for k in (1, 2)}
-            rl["retail_flag"] = bool(rl["retail_ls_lag1"] < RETAIL_THR) if rl["retail_ls_lag1"] == rl["retail_ls_lag1"] else None
+            # lag k = k days before the held (trim) day. lag 1 = the decision day = SQP's lag 0 (its archive arrives a day late, live cannot
+            # use it); lag 2 = SQP's lag 1 = the live-usable state. The flag uses lag 2.
+            rl["retail_flag"] = bool(rl["retail_ls_lag2"] < RETAIL_THR) if rl["retail_ls_lag2"] == rl["retail_ls_lag2"] else None
             rows.append({"coin": coin, **rl, **r})
     eq0 = float(e.iloc[0]) if len(e) else np.nan
     tot = sum(x["saved_usd"] for x in rows)
@@ -129,7 +131,7 @@ def main(argv=None):
     books = [a.book] if a.book else sorted(fills.book.unique())
     out = [book_ledger(fills, eq, b, a.k) for b in books]
     for o in out:
-        top = ", ".join(f"{x['coin']} {x['saved_usd']:+.0f} (retail {x['retail_ls_lag1']}{' FLAG' if x['retail_flag'] else ''})" for x in o["by_coin"][:3])
+        top = ", ".join(f"{x['coin']} {x['saved_usd']:+.0f} (retail lag2 {x['retail_ls_lag2']}{' FLAG' if x['retail_flag'] else ''})" for x in o["by_coin"][:3])
         print(f"{o['book']:28s} events {o['events']:3d} coins {o['coins']:2d} saved {o['saved_usd']:+9.2f} USD ({o['saved_pct_start_equity']}%)  {top}"
               + (f"  [no 4h bars: {len(o['missing_bars'])}]" if o["missing_bars"] else ""))
     if a.json:
