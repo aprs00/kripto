@@ -11716,7 +11716,7 @@
    "group": "T",
    "title": "shadow:carry@bn -13.2 % in 4 live days (small twin -14.6 %): which legs, plumbing or strategy, and is it inside the backtest's distribution",
    "src": "paper status 11-30 05:02, CRY (squeeze tails), main_bn = blend(carry_trend, carry, xsmom)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T05:03",
    "sessions": 1,
    "forms": [
@@ -11739,10 +11739,16 @@
     {
      "id": "c",
      "what": "distribution: carry bnall 1d shipped config 4-day returns 2021-26 (and 2025-26): quantile of -13 %, conditional on the squeeze regime (CRY); distance to the -25 % kill switch, P(kill within 30 d) from the backtest's daily paths; effect on main_bn (carry's share of its loss)",
-     "status": "planned"
+     "status": "done",
+     "result": "shipped carry@bn (lb 1, every 7) bnall 1d 2020-26: live 4-d -13.2 % = the backtest's worst window (2025-09 MYX -13.45 %; q .04 % full, .14 % 2025-26; .15/yr); worst windows = single-coin squeezes (MYX, LUNA, JCT); P(kill -25 % | -14.5 % now) 30 d 1.4 % full / 3.7 % 2025-26, 90 d 5.6 / 14.4 %; SR by year 2025 -.13, 2026 -.73",
+     "date": "2026-11-30",
+     "evidence": "cbd_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "carry@bn's drawdown is its known squeeze tail (EVAA +555 % in 24 h = 93 % of the loss), reproduced by the replay and equal to the backtest's worst 4-d window; no fault; kill risk 1.4-3.7 % in 30 d",
+   "closed": "2026-11-30"
   }
  ]
 }

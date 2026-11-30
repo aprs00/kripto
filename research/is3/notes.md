@@ -2358,3 +2358,7 @@ T7L b/c (t7l_b.json, t7l_c.json, is3_t7l_c.py): imbalance nonzero 3 % of coin-da
 
 ## FFR friday_follow relative form (05:0x UTC 11-30)
 Duplicate: FF2 (11-26) already ran it (excess -3 bp t .6, shorts-only -5..-10, universe confirm fail). My refill trusted the stale FF1 backlog line instead of reading friday_follow_summary.md. Backlog line fixed. CLOSED OPEN as a duplicate (ffr.json).
+
+## CBD shadow:carry@bn -13 % in 4 days (think-through 05:1x UTC 11-30, before any run)
+No chat records (live anomaly in paper status). Suspect order: plumbing (marks, sizes) -> one coin -> regime. Change my mind: replay does not lose -> fault; replay loses and one coin drives it -> known squeeze tail (CRY).
+CBD a/b/c (is3_cbd.py, is3_cbd_c.py, cbd_a_carry_bn.json, cbd_c.json, data/is3/cbd_b_lvb.txt): EVAA short +555 % in 24 h = 93 % of the loss; replay -9.9 vs live -8.8 (corr 1.0); = the backtest's worst 4-d window (MYX 2025-09); P(kill 30 d) 1.4-3.7 %. CLOSED OPEN. Untested idea -> backlog CBS (stop on carry short legs).

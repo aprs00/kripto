@@ -1,0 +1,99 @@
+{
+ "params": {
+  "lookback": 1,
+  "every_days": 7
+ },
+ "days": 2495,
+ "ann_vol": 0.188,
+ "sr": 1.51,
+ "q_live4_full": 0.0004,
+ "q_live4_2025_26": 0.0014,
+ "n_windows_le_live4_per_year": 0.15,
+ "worst_4d": [
+  {
+   "end": "2025-09-10",
+   "ret4": -0.1345,
+   "top_coin": "MYX",
+   "top_coin_pnl": -0.1203
+  },
+  {
+   "end": "2022-05-12",
+   "ret4": -0.1137,
+   "top_coin": "LUNA",
+   "top_coin_pnl": -0.1088
+  },
+  {
+   "end": "2026-11-11",
+   "ret4": -0.0948,
+   "top_coin": "JCT",
+   "top_coin_pnl": -0.0638
+  },
+  {
+   "end": "2021-01-05",
+   "ret4": -0.0898,
+   "top_coin": "ETH",
+   "top_coin_pnl": -0.0295
+  },
+  {
+   "end": "2020-11-24",
+   "ret4": -0.0551,
+   "top_coin": "XRP",
+   "top_coin_pnl": -0.0236
+  },
+  {
+   "end": "2023-06-23",
+   "ret4": -0.0531,
+   "top_coin": "1000PEPE",
+   "top_coin_pnl": -0.0238
+  },
+  {
+   "end": "2020-03-12",
+   "ret4": -0.0502,
+   "top_coin": "LINK",
+   "top_coin_pnl": -0.1018
+  },
+  {
+   "end": "2023-02-17",
+   "ret4": -0.0501,
+   "top_coin": "FIL",
+   "top_coin_pnl": -0.017
+  },
+  {
+   "end": "2022-02-26",
+   "ret4": -0.0483,
+   "top_coin": "PEOPLE",
+   "top_coin_pnl": -0.0215
+  },
+  {
+   "end": "2023-11-10",
+   "ret4": -0.0478,
+   "top_coin": "TRB",
+   "top_coin_pnl": -0.019
+  },
+  {
+   "end": "2022-10-29",
+   "ret4": -0.0477,
+   "top_coin": "DOGE",
+   "top_coin_pnl": -0.0417
+  },
+  {
+   "end": "2020-09-30",
+   "ret4": -0.0472,
+   "top_coin": "SXP",
+   "top_coin_pnl": -0.0193
+  }
+ ],
+ "p_kill_30d_full": 0.01435,
+ "p_kill_90d_full": 0.05585,
+ "p_kill_30d_2025_26": 0.0372,
+ "p_kill_90d_2025_26": 0.1442,
+ "sr_by_year": {
+  "2020": 2.36,
+  "2021": 3.43,
+  "2022": -0.05,
+  "2023": 1.73,
+  "2024": 2.9,
+  "2025": -0.13,
+  "2026": -0.73
+ }
+}
