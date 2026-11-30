@@ -2511,3 +2511,8 @@ SQRC a/c (is3_sqrc.py, sqrc_a.json): no coin-level recidivism (within-day t ~0);
 ## TUE 12-01 slate (12:5x UTC 11-30)
 No chat records (triage). 47 preregs: 45 closed via their items; open = CSQ (CSQX WF) + V1E (study, 12-14). CSQX probe .46/.52 GB but fails the beta test (shipped arm ~40 % beta; re-hedged < bar).
 Slate (backlog item 1): NO WF 12-01; close CSQX; build the DSQ shadow event book (0 DSR). XSH LOW (books hold it), BRD 01-02. CLOSED OPEN.
+
+## DQP DSQ shadow-book pre-build checks (think-through 13:0x UTC 11-30, before any run)
+No chat records (build prep for the 12-01 research session). Unstated by DQB: the live path only works if Binance sets deliveryDate while status is TRADING; a daily cache gives first_seen up to 24 h late (DQB: costs ~2 pp of -17.7).
+Change my mind: a cached TRADING perp with deliveryDate now -> pipeline proven early; none -> unverified, guard stands. The fixture must reproduce is3_dsq2.trade() exactly.
+DQP a (dqp_a.json): 0 TRADING perps with deliveryDate, 137 SETTLING keep S; last settlement 10-28 < ledger start. 2026: 68 delistings in 10 months (~1.6/week).

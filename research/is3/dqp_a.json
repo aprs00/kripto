@@ -1,0 +1,7 @@
+{"cache": "data/bn/live_exchange_info.json only (overwritten daily by the trader, mtime 2026-11-30 01:17); no historical snapshots on disk",
+ "perp_usdt_status": {"TRADING": 567, "SETTLING": 137, "PENDING_TRADING": 1},
+ "trading_with_deliveryDate": 0,
+ "settling_retain_deliveryDate": 137,
+ "last_settlement": "VELODROMEUSDT 2026-10-28 09:00 (before ledger start 11-28 23:40)",
+ "settlements_per_year_in_cache": {"2024": 20, "2025": 45, "2026_to_oct": 68},
+ "verdict": "nothing to see live yet (0 scheduled); deliveryDate-while-TRADING stays unverified until the first batch; MISSED guard (DSR) covers it; SETTLING rows keep deliveryDate = S, so a missed event is still dated"}

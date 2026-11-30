@@ -12583,6 +12583,37 @@
    "verdict": "OPEN",
    "reason": "triage: no WF qualifies for 12-01 (CSQX re-hedged gain below bar, shipped-arm gain = beta); freed budget -> DSQ shadow event book build (0 DSR)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQP",
+   "prio": 1.3,
+   "group": "T",
+   "title": "DSQ shadow event book pre-build checks for the 12-01 research build (DQB checklist): can live see an announcement, known-answer fixture, when the forward clause can be judged",
+   "src": "insilico TUE 11-30 slate (backlog item 1), DSQ/DQB/DSR in backlog, research/studies/is3_dsq2.py",
+   "status": "wip",
+   "due": "2026-11-30T12:50",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "exchangeInfo cache inventory: which cached files/snapshots exist, how many TRADING perps carry a non-default deliveryDate now, any perp that changed status since the ledger start; does the live path (delist_ledger first_seen) have anything to see",
+     "status": "done",
+     "result": "cache = 1 daily-overwritten snapshot; 567 TRADING perps, 0 with deliveryDate; 137 SETTLING keep S; last settlement 10-28 (pre-ledger): live has nothing to see yet; 2026 rate 68 in 10 mo; MISSED guard stands",
+     "date": "2026-11-30",
+     "evidence": "dqp_a"
+    },
+    {
+     "id": "b",
+     "what": "known-answer fixture for the build's test: 3 real past events (one uncrowded winner, one squeeze loser, one funding-bucket skip) run through is3_dsq2.trade(); write entry/exit timestamps, prices, funding, net % to research/is3/dqp_fixture.json",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "power/timing: 2024-26 event rate and uncrowded-bucket share -> expected date of 20 traded ledger events; with a $2,000 shadow + $200 twin, how many fills per month and the 00 min-order share",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
