@@ -1,0 +1,32 @@
+{
+ "thr_retail_ls": 1.6253,
+ "masked_cells": 2538,
+ "cand_cells": 12625,
+ "masked_share_of_short_gross": 0.21,
+ "plain": {
+  "sr": 1.774,
+  "worst4d": -0.1137,
+  "ann": 0.3468,
+  "by_year": {
+   "2021": 3.43,
+   "2022": -0.07,
+   "2023": 1.72
+  }
+ },
+ "filter": {
+  "sr": 1.865,
+  "worst4d": -0.1164,
+  "ann": 0.3517,
+  "by_year": {
+   "2021": 3.48,
+   "2022": -0.03,
+   "2023": 1.83
+  }
+ },
+ "placebo": {
+  "sr_median": 1.688,
+  "p_sr_ge": 0.0,
+  "worst4d_median": -0.1237,
+  "p_w4_ge": 0.1
+ }
+}

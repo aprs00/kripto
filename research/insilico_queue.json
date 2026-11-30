@@ -12237,7 +12237,10 @@
     {
      "id": "c",
      "what": "half-size instead of exclude (re-hedged) and the same on carry_trend@bn frozen; or, if (a) shows no dose: diagnose (squeezes are news/listing driven, not positioning-visible) with the top-20 squeezes' states printed",
-     "status": "planned"
+     "status": "done",
+     "result": "explore: carry half-size (x .5, re-hedged) SR 1.865, every year >= plain (3.48/-.03/1.83 vs 3.43/-.07/1.72), placebo (random half-size, equal count) median 1.688 p 0.00, worst 4-d -11.6 vs -11.4. carry_trend exclude (frozen thr): 2.272 -> 2.338, 2023 worse, placebo p .06, tail better -7.4 -> -6.4. 3 variants in total (carry exclude, carry half, carry_trend exclude). carry half -> prereg + one held-out confirm.",
+     "date": "2026-11-30",
+     "evidence": "sqp_b_explore_carry_f0.5"
     },
     {
      "id": "a2",

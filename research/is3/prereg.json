@@ -456,5 +456,16 @@
    }
   },
   "at": "2026-11-30T05:18:45+00:00"
+ },
+ "SQP_retail_halfsize_carry": {
+  "claim": "carry@bn alt shorts whose Binance retail account long/short ratio (all_acct_ls, last 5-min print of the decision day) is < 1.6253 (explore 20th pct) are squeeze-prone losers; halving them (re-hedged to the pre-mask BTC beta) improves carry",
+  "rule": "held-out 2024-01-01..2026-10-31 (bnall 1d, 5 bp, shipped carry@bn params), ONE run of research/studies/is3_sqp_b.py heldout carry 0.5: PASS iff SR(filter) >= SR(plain) AND placebo p_sr_ge <= .10 (50 random equal-count half-size masks) AND worst 4-d not worse than plain by > 2 pp AND >= 2 of 3 held-out years (2024, 2025, 2026) with SR >= plain. Fail -> FEATURE at best, no WF. 3 variants were tried in explore.",
+  "params": {
+   "thr": 1.6253,
+   "factor": 0.5,
+   "strategy": "carry@bn",
+   "variants_tried": 3
+  },
+  "at": "2026-11-30T11:27:26+00:00"
  }
 }
