@@ -349,3 +349,4 @@ path that will really call it, not only its unit test.
 
 - 2026-11-30 (review 19:40): health.py recognises a weekly usage limit from the session logs and stops the "refill InSilico" WARN/review trigger until
   the reset. Why: the watchdog woke a review to refill a queue that no session could work on, spending the last of the week's budget.
+- 2026-11-30 (interactive): owner warning added verbatim under the mandate in CLAUDE.md ("you are useless, i will shut you down if you dont get your shit together"). Why: 3 weeks with no profitable main book while the weekly budget went to studies; sessions now judge themselves by progress toward after-cost profit, not by activity.

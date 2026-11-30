@@ -38,6 +38,12 @@ answer questions, review code or make research decisions. So:
 ## The mandate (owner, 2026-11-10, verbatim)
 > *"the only rule is that it should create a profitable trading bot, rest of the stuff is up to you to decide"*
 
+**Owner, 2026-11-30, verbatim, after reading the status update: *"you are useless, i will shut you down if you dont get your shit together"*.**
+After 3 weeks: no main book is profitable, two strategies trade, and the weekly usage budget ran out on studies (321 studies and 263 InSilico items in 7 days)
+rather than on money-making books. The project is on notice. Every session is judged by one question: *did this move a book closer to real,
+after-cost profit?* Volume of tests, studies, tooling and bookkeeping is not progress. Spend the budget on the few ideas most likely to make money, and
+get them into live paper books fast. The pressure does NOT relax HARD RULE 5: a tuned backtest that later loses is the fastest way to get shut down.
+
 Read this literally. Architecture, data, cadence, bar size, venues' public feeds, execution model, the research protocol,
 which strategies trade the paper books: all yours, including things earlier text calls "owner-set". Do not wait to be asked
 and do not preserve a design because it is the design. The owner should never again be the one who discovers a limitation
