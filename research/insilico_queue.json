@@ -12005,7 +12005,7 @@
    "group": "T",
    "title": "CSQX arm check: the negative-funding short exit re-hedged to zero BTC beta after the mask: does any gain survive without the beta leak?",
    "src": "insilico CSQP 11-30 (exit gain ~40 % BTC beta), backlog CSQX (WF Tue 12-01)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:04",
    "sessions": 1,
    "forms": [
@@ -12020,15 +12020,24 @@
     {
      "id": "b",
      "what": "main_bn mix (flow + blend_nested top3 x main_scale) with the re-hedged exit inside the carry legs vs plain: both samples, years, sr_diff",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn mix, re-hedged exit inside blend_nested's carry legs: ex 2.023->2.008 (worst 4-d -10.2 -> -11.9), ho 1.223->1.219; diff -.01 se .055, 3/7 yrs. No value where the money is.",
+     "date": "2026-11-30",
+     "evidence": "csqh_b"
     },
     {
      "id": "c",
      "what": "decision for CSQX written before the WF: if the re-hedged exit keeps >= half the gain in both samples with the tail not worse by > 2 pp -> implement short_exit_fund='rehedge' in strategies (+ known-answer test) and name it the WF arm; else recommend dropping CSQX (saves 4 WFs of the DSR budget)",
-     "status": "planned"
+     "status": "done",
+     "result": "decision written: criterion (>= half the gain in both samples, tail within 2 pp) fails on both books and on the mix -> recommend DROPPING the CSQX WFs (4 WFs of DSR budget); the as-shipped exit would likely clear +.1 on beta (net weight +.03-.05) and must not be adopted without a beta-neutral arm. No strategies code change.",
+     "date": "2026-11-30",
+     "evidence": "csqh_a"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "the negative-funding short exit's gain is the beta of the masked alt shorts: re-hedged, carry -.03, carry_trend +.06 (held-out < half), main_bn mix -.01; CSQX recommended dropped",
+   "closed": "2026-11-30"
   }
  ]
 }

@@ -217,7 +217,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - HLM / LBL HL delisting flags and the Binance-listing ledger (2026-11-30 insilico, scripts/hl_meta_changes.py, not registered) → OPEN (forward, waiting for events)
 - CBD carry@bn live drawdown 11-26..30 (2026-11-30 insilico, research/studies/is3_cbd*.py, not registered) → OPEN (known squeeze tail, no fault)
 - CBS squeeze stop on carry's short legs (2026-11-30 insilico, research/studies/is3_cbs.py, not registered) → OPEN (mixed sign, no rule)
-- CSQ carry squeeze controls + the negative-funding short exit (2026-11-30 insilico, research/studies/is3_csq*.py, not registered) → OPEN (one rule pre-registered for WF)
+- CSQ carry squeeze controls + the negative-funding short exit (2026-11-30 insilico, research/studies/is3_csq*.py, not registered) → OPEN (the pre-registered exit was most…
 - FLX2 funding-residualised flow (arm iii) vs shipped flow inside the main_bn mix (2026-11-30 research, WF bnall 1d, batch 2026-11-29_flx2.json) → OPEN (no change: (i) sta…
 - NPC2 nested component choice by combined expanding Sharpe (select='combo') on Binance (2026-11-30 research, WF bnall 1d, batch 2026-11-29_npc2.json) → ALIVE (adopted for…
 - TLQ2 HL main blend with tsmom top_n 10 (2026-11-30 research, WF hl 1d, batch 2026-11-29_tlq2.json) → OPEN (no change; no shadow)
@@ -1355,7 +1355,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Cover at the first hourly close > entry + X daily sigma (X 2/3/4, +10 bp, forgone funding): 2021–23 SR 1.79 → 1.83–1.86 (beats outcome-blind random covers, p ≤ .04) but worst 4-d −11.4 → −13 %;
   2024–26 SR 1.06 → .89–1.04, worst 4-d −13.5 → −9 % (p .15–.30 vs random covers). Signs flip: not a rule. Untried: size cap per name, exit on funding flip.
 
-### CSQ carry squeeze controls + the negative-funding short exit (2026-11-30 insilico, research/studies/is3_csq*.py, not registered) → OPEN (one rule pre-registered for WF)
+### CSQ carry squeeze controls + the negative-funding short exit (2026-11-30 insilico, research/studies/is3_csq*.py, not registered) → OPEN (the pre-registered exit was mostly beta: CSQP/CSQH)
 - bnall 1d, shipped carry@bn, explore 2021–23 / held-out 2024–26-11. Per-name cap: .02 better on both samples but .03/.05 worse than none in 2024–26 (U-shaped dose), loses 2023: no.
 - No short in top-decile 7-d gainers: 2021–23 SR 1.79 → 2.15, 2024–26 .83 → .53 (worse than 90 % of random masks): sign flips, dead.
 - Zero a short when its daily funding <= 0: carry SR 1.79 → 1.85 / .83 → 1.09 (random-mask p .02 / .08), 6/6 years; frozen on carry_trend 2.29 → 2.44 / .47 → .61, 5/6 years.

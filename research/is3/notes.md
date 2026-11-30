@@ -2429,3 +2429,4 @@ No chat records (CSQP follow-up). Mechanism claim of CSQ: a short whose funding 
  is itself a short and is masked whenever BTC's funding <= 0 (crash days), which un-hedges the whole book exactly when it hurts. A fair test of the IDEA re-hedges after the mask.
 Change my mind: re-hedged exit keeps >= half the plain-vs-exit gain in both samples, tail within 2 pp -> it is a carry-quality rule, implement it for CSQX; < half -> the CSQ result was beta, drop CSQX.
 CSQH a (is3_csqh.py, csqh_a.json): re-hedged after the mask, carry's exit gain vanishes (-.03 SR), carry_trend keeps +.06 (tail better in 2021-23, held-out < half). CSQ's +SR was mostly the beta of the masked alt shorts. The BTC leg itself is not the leak.
+CSQH b/c (csqh_b.json): main_bn mix -.01 with the re-hedged exit. Decision: recommend dropping CSQX (backlog + Next priorities). CLOSED OPEN.
