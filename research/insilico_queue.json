@@ -12831,6 +12831,39 @@
    "verdict": "OPEN",
    "reason": "spec card for the build: SR 1.79, +27 %/yr, DD -12 %, worst event -9 % of book over 2021-26 (2024 flat), identical at $200; forward look on seasoned events",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQX",
+   "prio": 1.05,
+   "group": "T",
+   "title": "DQW blockers before the delist_short walk-forward (the only route of the DSQ edge into main_bn's money): lookahead of the announcement proxy, data coverage, daily-entry cost",
+   "src": "backlog DQW (11-30 research), DSQ/DQL/DQR (research/is3/dqr_spec.json), research/studies/is3_dsq2.py, scripts/delist_ledger.py",
+   "status": "todo",
+   "due": "2026-11-30T20:30",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "lookahead: for every historical event with an independent announcement timestamp available on disk (cached exchangeInfo snapshots' first sight of deliveryDate, delist_ledger, live fixture events), hours between the volume-spike proxy A and that first sight; count events where A precedes the public notice; if no independent timestamp exists, say so and bound the risk by the P&L of the A..A+24h window (DQL)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "data coverage: share of the 92 seasoned + 13 young events with hourly bars (data/bn/klines_1h_all) and daily bars (bnall) over A-30d..S, and whether each loader includes delisted coins point-in-time; name the dataset the WF must use and the loader change if any",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "daily-entry replay of the frozen spec card on bnall 1d (entry at the first daily close after A, exit at the daily close before S-24h) vs the hourly spec: SR, ann, DD, per-event cost gap vs DQL's -1.8 pp prediction; this is what a bnall 1d WF would see",
+     "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "write research/is3/dqx.json + a WF design note in the DQW backlog line: dataset, how events enter kripto.research (events= arg or a registered EVENTS strategy), one frozen config, the gate clauses it can and cannot meet; no WF run here",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }

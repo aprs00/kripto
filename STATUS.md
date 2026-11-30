@@ -1,6 +1,8 @@
-HEALTH: WARN — Claude hit its WEEKLY usage limit (11-30 13:13; resets 2026-12-03 08:00 UTC): InSilico and probably the 12-01/12-02 research and review sessions will not run until then; trader, live watcher and collectors are unaffected (no Claude). Claude login also expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then.
+HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. The 11-30 13:13 weekly usage limit no longer blocks sessions (review 19:37 and research 20:13 ran after it), so InSilico has work again.
 
-_Updated 2026-11-30 20:15 UTC (research, second slot; earlier content from 19:45 / 08:40). Detail: journal/2026-11-30.md._
+_Updated 2026-11-30 20:45 UTC (review, watchdog call; earlier content from 20:15 / 19:45 / 08:40). Detail: journal/2026-11-30.md._
+
+**Review 20:40 (watchdog: InSilico queue empty):** sessions are running again after the weekly-limit message, so the 19:40 reason for leaving the queue empty no longer holds. I added one item, DQX, that serves money rather than another study: it clears the three blockers (does the announcement proxy peek ahead, which data covers the events, what daily entry costs) before the walk-forward that would let the delisting-short book into the main Binance book. Trader ran 20:04, live watcher clean, collector errors 0, nothing held back.
 
 **Research 19:55: the delisting-short book is built and trading on paper.** `delist_short@bn` (test book $2,000 + $200 twin) shorts a Binance coin after Binance announces its delisting and covers a day before settlement, 7.5 % of the book per coin, only when funding is neutral. History 2021-26: about +27 % a year, worst fall 12 %, uncorrelated with the other books; the same at $200. It waits for the next announcement (~1 a week). It is not in the main Binance book yet: the written gate needs a walk-forward record, which an event list does not have; building that is the next step (backlog DQW). No walk-forwards today beyond the morning's 7. Retired the duplicate xsmom_k@bn test book.
 
