@@ -11716,19 +11716,25 @@
    "group": "T",
    "title": "shadow:carry@bn -13.2 % in 4 live days (small twin -14.6 %): which legs, plumbing or strategy, and is it inside the backtest's distribution",
    "src": "paper status 11-30 05:02, CRY (squeeze tails), main_bn = blend(carry_trend, carry, xsmom)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T05:03",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "decompose the live loss: scripts.ledger_decomp shadow:carry@bn (funding / fees / price) and per-coin price P&L since 11-26; top-3 coins' share; long vs short leg; hand-check the biggest coin's marks against BN klines",
-     "status": "planned"
+     "status": "done",
+     "result": "live price loss -$265 since 11-26, EVAA short = -$246 (93 %): EVAA 1.75 -> 11.5 in 24 h (+555 %, $0.5-0.8B/4h) on 11-29/30, book short 27 units (high funding), covered 24 at 11.33; funding +$1.8, fees $0.4; marks hand-checked vs live 4h; main_bn net EVAA +1.3 (barely hit; its AKE loss = a 11-12..14 squeeze, real)",
+     "date": "2026-11-30",
+     "evidence": "cbd_a_carry_bn"
     },
     {
      "id": "b",
      "what": "same days in a replay: live_vs_backtest for shadow:carry@bn (or a bnall 1d replay of the shipped config on 11-26..11-29): does the strategy itself lose the same, i.e. strategy vs execution/plumbing",
-     "status": "planned"
+     "status": "done",
+     "result": "live_vs_backtest replay 11-27..11-30: live -8.8 % vs replay -9.9 %, corr 1.0, TE 21 bp/d, wcorr .95, costs equal: the strategy lost it, not the plumbing",
+     "date": "2026-11-30",
+     "evidence": "cbd_a_carry_bn"
     },
     {
      "id": "c",

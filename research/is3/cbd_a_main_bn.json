@@ -1,0 +1,169 @@
+{
+ "book": "main_bn",
+ "equity_first_last": [
+  {
+   "ts": "2026-11-09T22:41:46Z",
+   "equity": 1000.0,
+   "gross": 0.0
+  },
+  {
+   "ts": "2026-11-30T05:01:11Z",
+   "equity": 958.8960713051779,
+   "gross": 435.51626768131996
+  }
+ ],
+ "sum_price_pnl": -43.8,
+ "worst": [
+  {
+   "coin": "AKE",
+   "pos": -33394.0,
+   "mark": 0.000906,
+   "notional": -30.25,
+   "price_pnl": -41.65,
+   "fees": 0.08,
+   "funding": 0.22,
+   "n_fills": 9,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-30T04:10"
+  },
+  {
+   "coin": "IDOL",
+   "pos": 260.0,
+   "mark": 0.023459,
+   "notional": 6.1,
+   "price_pnl": -15.63,
+   "fees": 0.07,
+   "funding": -0.14,
+   "n_fills": 10,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-30T04:10"
+  },
+  {
+   "coin": "MMT",
+   "pos": 211.0,
+   "mark": 0.13,
+   "notional": 27.43,
+   "price_pnl": -14.33,
+   "fees": 0.03,
+   "funding": 1.94,
+   "n_fills": 5,
+   "first": "2026-11-25T04:13",
+   "last": "2026-11-29T04:10"
+  },
+  {
+   "coin": "AGT",
+   "pos": 0.0,
+   "mark": 0.02387,
+   "notional": 0.0,
+   "price_pnl": -14.23,
+   "fees": 0.02,
+   "funding": -0.04,
+   "n_fills": 6,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-20T04:13"
+  },
+  {
+   "coin": "JCT",
+   "pos": -16752.0,
+   "mark": 0.001564,
+   "notional": -26.2,
+   "price_pnl": -10.31,
+   "fees": 0.03,
+   "funding": -0.03,
+   "n_fills": 5,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-26T08:09"
+  },
+  {
+   "coin": "BTW",
+   "pos": 0.0,
+   "mark": 1.6824,
+   "notional": 0.0,
+   "price_pnl": -8.99,
+   "fees": 0.02,
+   "funding": 0.46,
+   "n_fills": 7,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-22T04:13"
+  },
+  {
+   "coin": "INIT",
+   "pos": 280.0,
+   "mark": 0.09203,
+   "notional": 25.77,
+   "price_pnl": -7.01,
+   "fees": 0.03,
+   "funding": 2.6,
+   "n_fills": 6,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-28T04:10"
+  },
+  {
+   "coin": "IRYS",
+   "pos": 0.0,
+   "mark": 0.01592,
+   "notional": 0.0,
+   "price_pnl": -2.26,
+   "fees": 0.02,
+   "funding": 1.19,
+   "n_fills": 5,
+   "first": "2026-11-19T04:13",
+   "last": "2026-11-24T04:13"
+  }
+ ],
+ "best": [
+  {
+   "coin": "BTC",
+   "pos": 0.002,
+   "mark": 60456.5,
+   "notional": 120.91,
+   "price_pnl": 3.86,
+   "fees": 0.12,
+   "funding": -0.09,
+   "n_fills": 3,
+   "first": "2026-11-21T04:13",
+   "last": "2026-11-26T08:09"
+  },
+  {
+   "coin": "PIEVERSE",
+   "pos": 5.0,
+   "mark": 3.7574,
+   "notional": 18.79,
+   "price_pnl": 4.04,
+   "fees": 0.01,
+   "funding": -0.12,
+   "n_fills": 3,
+   "first": "2026-11-24T04:13",
+   "last": "2026-11-26T08:09"
+  },
+  {
+   "coin": "WLD",
+   "pos": 0.0,
+   "mark": 0.2434,
+   "notional": 0.0,
+   "price_pnl": 4.25,
+   "fees": 0.04,
+   "funding": -0.19,
+   "n_fills": 8,
+   "first": "2026-11-12T06:55",
+   "last": "2026-11-30T04:10"
+  },
+  {
+   "coin": "EVAA",
+   "pos": 1.2999999999999998,
+   "mark": 11.494,
+   "notional": 14.94,
+   "price_pnl": 46.35,
+   "fees": 0.05,
+   "funding": -0.57,
+   "n_fills": 5,
+   "first": "2026-11-17T04:13",
+   "last": "2026-11-30T04:10"
+  }
+ ],
+ "long_short_price_pnl": {
+  "long_now": 14.86,
+  "short_now": -39.97,
+  "closed": -18.69
+ }
+}
