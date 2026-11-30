@@ -11836,14 +11836,17 @@
    "group": "T",
    "title": "Frozen replication of CSQ's negative-funding short exit on books it was not designed on: xsmom@bn, flow@bn, HL tsmom",
    "src": "CSQ 11-30, prereg CSQ_short_exit_negative_funding",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T05:19",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "xsmom@bn shipped params (cap .05) on bnall 1d: rule unchanged (zero a held short on a day with daily funding <= 0, final weights before bt.run): SR / worst 4-d both samples, per-year, random-mask placebo (50)",
-     "status": "planned"
+     "status": "done",
+     "result": "xsmom@bn (lb 28, cap .05), 24 % of short coin-days zeroed: SR ex 1.16->1.11 (placebo p .28), worst 4-d -5.2->-10.1 %; ho 1.32->1.53 (p .02); years 5/7 better (2022 .20->-.18, 2025 -.03): explore FAILS",
+     "date": "2026-11-30",
+     "evidence": "csr_xsmom_bn"
     },
     {
      "id": "b",
