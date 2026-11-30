@@ -70,3 +70,8 @@ if __name__ == "__main__":
             print("$200 deployed share of the $1,000 book (scripts.twin_deployed): " + ", ".join(f"{r['twin']} {r['deployed']} ({r['names']} vs {r['sibling_names']} names)" for r in t))
     except Exception as e:
         print(f"(twin_deployed unavailable: {e!r})")
+    try:   # FSCM c 2026-11-30: fspread_hold@pair's month-end review clause, read weekly instead of remembered
+        from scripts import fspread_review
+        print(fspread_review.line())
+    except Exception as e:
+        print(f"(fspread_review unavailable: {e!r})")

@@ -1,0 +1,1 @@
+{"item":"FSCM","form":"c","code":"scripts/fspread_review.py review()/line(); scripts/scoreboard.py prints it; tests/test_fspread_review.py","today":"2026-11-30 (partial month, from fscp_c.json of 11-29): ratio 2.79, streak 0, 6-m net +1.03 % -> ok","note":"form a refreshes the monthly table after the month-end; the 11-30 row is partial until then"}

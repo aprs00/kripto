@@ -2317,3 +2317,4 @@ V1 a (is3_v1a.py, v1a.json): weekends depth -8 % (t -1.8); after BN-liq-heavy ho
 N5 d via V1E c; N5 CLOSED OPEN.
 Z1 a/b (z1_ab.json): FDR unchanged (T1 family + T5e confirmC keep); no new WF (DSQ = research build, XSH low, rest forward). c (final report) deferred to 12-14.
 WFP a/b/c (wfp.json, wfp_table.json): oos_daily in every WF result, scripts.sr_diff paired test; '+.1 SR' clears by luck 11-35 % (6 y) / 24-40 % (2.2 y). Research prompt step 3 updated. CLOSED OPEN.
+FSCM c (fscm_c.json): scripts.fspread_review + scoreboard line + test; a/b deferred to 12-01 04:00 (after the data window).

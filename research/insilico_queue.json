@@ -11146,8 +11146,8 @@
    "title": "fspread_hold@pair month-end review ratio for 2026-11 (FSCP rule: REVIEW when trailing-90-d funding income per open pair-day < 2x modelled cost per pair-day at 3 consecutive month-ends, or trailing 6-month net <= 0)",
    "src": "backlog FSCR / FSCP 11-29 (research/is3/fscp_ab.json, fscp_c.json)",
    "status": "todo",
-   "due": "2026-12-01T01:00",
-   "sessions": 1,
+   "due": "2026-12-01T04:00",
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -11164,11 +11164,15 @@
     {
      "id": "c",
      "what": "c: add the monthly ratio (and the consecutive count) to scripts.scoreboard output with a test, so the review clause is read every week instead of remembered",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "scripts/fspread_review.py (streak of month-ends with income/cost per pair-day < 2, 6-m net) printed by scripts.scoreboard every week; known-answer test (streak 2 no review, 3 fires, 6-m loss fires); today (partial Nov table) ratio 2.79, streak 0, 6-m net +1.0 % -> ok",
+     "date": "2026-11-30",
+     "evidence": "fscm_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "defer_why": "forms a/b need November complete (month-end 11-30 24:00) and the nightly pair refresh done (window 01:15-03:30)"
   },
   {
    "id": "RLV",
