@@ -11678,19 +11678,23 @@
    "group": "T",
    "title": "friday_follow market-relative form (FF1 remaining): is the survivors' long leg just the weekend market move?",
    "src": "backlog FF1, findings friday_follow",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T04:56",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "decompose the frozen friday_follow (cuts 12/15/17/20) bn100 1h events: coin move vs equal-weight top-30 move over the hold, long vs short legs, by year",
-     "status": "planned"
+     "status": "skipped",
+     "result": "done by FF1/FF2: P&L = long leg of the survivors (+1.11 of +1.55), outside them +0.8 bp 2024-26 (friday_follow_summary.md)",
+     "date": "2026-11-30"
     },
     {
      "id": "b",
      "what": "market-relative form: Friday move minus universe move >= thr, held relative (coin minus universe) 24 h: explore <= 2023, held-out 2024-26, simple returns, costs 10 bp round trip",
-     "status": "planned"
+     "status": "skipped",
+     "result": "done by FF2 11-26 (is3_ff2.py): excess over top-30 universe -3 bp t .6; shorts-only hedged -5..-10; the universe move's prereg confirm failed (+32 bp t 1.2)",
+     "date": "2026-11-30"
     },
     {
      "id": "c",
@@ -11701,7 +11705,10 @@
      "evidence": "ffr"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "duplicate of FF2 (11-26: relative form -3 bp t .6, shorts-only -5..-10, universe confirm failed); no new evidence here, FF2's verdict stands",
+   "closed": "2026-11-30"
   }
  ]
 }

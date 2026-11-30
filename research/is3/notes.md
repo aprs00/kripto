@@ -2357,4 +2357,4 @@ T7L a (is3_t7l.py, t7l_a.json, t7l_a2.json): near clusters rare (49 events at 1 
 T7L b/c (t7l_b.json, t7l_c.json, is3_t7l_c.py): imbalance nonzero 3 % of coin-days, slope t .66 (placebo p .66); tsmom filter n 30 opposing, +61 bp the wrong way, MDE 265. CLOSED OPEN (no power; whales low-levered).
 
 ## FFR friday_follow relative form (05:0x UTC 11-30)
-Duplicate: FF2 (11-26) already ran it (excess -3 bp t .6, shorts-only -5..-10, universe confirm fail). My refill trusted the stale FF1 backlog line instead of reading friday_follow_summary.md. Backlog line fixed. CLOSED DEAD (ffr.json).
+Duplicate: FF2 (11-26) already ran it (excess -3 bp t .6, shorts-only -5..-10, universe confirm fail). My refill trusted the stale FF1 backlog line instead of reading friday_follow_summary.md. Backlog line fixed. CLOSED OPEN as a duplicate (ffr.json).
