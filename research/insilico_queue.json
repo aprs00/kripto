@@ -13015,6 +13015,62 @@
    "verdict": "OPEN",
    "reason": "prep done: WF runnable by one command per venue; overlay wiring specified for after a pass",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQE",
+   "prio": 1.02,
+   "group": "T",
+   "title": "DSQ earlier-notice entry: live enters at deliveryDate first sight, which DQX a says often precedes the study's A (60 % had a spike before the 240-h window): is the edge from an EARLIER entry the same?",
+   "src": "research/is3/dqx_a.json, dqx_a2.json, is3_dsq2.py, delist_ledger look clause",
+   "status": "todo",
+   "due": "2026-11-30T21:03",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "earliest-spike detector: first hour > 5x base  in [S-480h, S-24h] (base = 30 d before S-480h), same coins; share earlier than A, lead distribution, same-coin placebo trigger rate (S' 30-180 d earlier) for the longer window",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "P&L from the earliest spike +1h vs from A +1h to S-24h (frozen trade(), matched events, uncrowded bucket at each entry), mean/median, day-clustered t of the difference, squeeze tail (share < -30 %)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "what the forward ledger should expect: if live entries are early, its mean/median vs the study's; write whether the look clause (+5 % mean AND median) still has the power DQP computed (bootstrap from the early-entry distribution)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "DQ4",
+   "prio": 1.01,
+   "group": "T",
+   "title": "delist_short live timing after the exit fix: 4h bars vs the hourly ledger rule (entry 0-4 h late, exit 0-4 h early): expected per-event gap for DQV and live_vs_backtest",
+   "src": "kripto/strategies.delist_short, research/is3/dqx_c.json, journal 2026-11-30 (-0.25 pp estimate)",
+   "status": "todo",
+   "due": "2026-11-30T21:03",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "per event (92 seasoned + young, hourly data): P&L at the 4h-bar entry/exit vs the hourly rule, with the live BN bar anchor (which UTC hours the 4h bars close at in venue_bn), mean/median gap, worst",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "same with 1h bars: is running delist_short on 1h bars in the hourly BN step possible (venue_bn bar size per strategy?) and what it saves; write the change or why not",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write the expected live-vs-ledger gap band (p10/p90 per event) into backlog DQV so the first live event is judged against it",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
