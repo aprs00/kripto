@@ -2581,3 +2581,7 @@ No chat records. Gate §4: 'positive on the other venue where the signal is test
 DQHV a-c (is3_dqhv.py, dqhv.json, dqhv_events.json): 22 HL events, delist_short enters 11 on hl 1d (0 exits past S-24h): mean +13.0 % median +9.8 % t 3.65; power for 'mean > 0' .97 at n 11.
 DQHV d: my pre-written '>= 20 events' borrowed DQP's power for a DIFFERENT clause (mean AND median > 5 %, t > 2). Corrected by the standing power lesson, general: a venue is testable for 'positive on the other
  venue' when that clause has >= .8 power at the main venue's seen edge. HL: .97 -> testable, so the WF batch owes an HL WF (hl 1d, events_file dqhv_events.json). This makes the gate harder, not easier.
+
+## DQWP delist_short WF prep (21:0x UTC 11-30, before any run)
+No chat records. Pure plumbing so the 12-01 research session spends its budget on the two WFs, not on code. A JSON-able events_file param is the only way a registry line can name the event set.
+ The WF reads one frozen config; the probe returns RAM only (log=False). Risk: a param that is a path makes the registry line depend on a file that can change -> the file is committed and frozen (sha in the _note).

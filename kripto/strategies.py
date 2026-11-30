@@ -872,7 +872,7 @@ def delist_events(path=None) -> list[dict]:
 
 
 @register
-def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi=5.0, max_open=8, fund_days=3):
+def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi=5.0, max_open=8, fund_days=3, events_file=None):
     """DSQ book (insilico DSQ/DQB/DQR spec card research/is3/dqr_spec.json, built 2026-11-30): short a Binance perp after its
     delisting is announced (deliveryDate first seen in exchangeInfo), cover 24 h before settlement.
     Decision at each bar CLOSE T (= index + bar length): an event is entered at the first closed bar with T >= the close of the
@@ -881,9 +881,18 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
     so the book is never short past S-24 h. Weight -size per event (young = listed < 200 d before S: -young_size). On 4h live bars entry
     is 0-4 h after the frozen ledger rule's hourly entry and the exit 0-4 h BEFORE S-24 h (DQX 11-30: holding into the final day cost
     -0.86 pp/event on 4h bars, worst -25 pp, no median gain; on 1d bars a late exit took the 2021-26 book from SR 1.75 to 0.99, DD -40 %).
-    On 1h bars the exit is exactly the hour ending S-24 h. `events` = list of {coin, first_seen, S, young}; None = the live ledger."""
+    On 1h bars the exit is exactly the hour ending S-24 h. `events` = list of {coin, first_seen, S, young}; None = the live ledger.
+    events_file (DQWP 11-30, research walk-forwards): a committed JSON {"events": [{coin, first_seen, S, young}, ...]} (timestamps as strings);
+    a path is JSON-able, so the registry line names the frozen event set. Ignored when `events` is given."""
     c = panel["close"]
     w = pd.DataFrame(0.0, c.index, c.columns)
+    if events is None and events_file:
+        import json
+        from pathlib import Path
+        fp = Path(events_file)
+        fp = fp if fp.is_absolute() else Path(__file__).resolve().parents[1] / fp
+        events = [{"coin": e["coin"], "first_seen": pd.Timestamp(e["first_seen"]), "S": pd.Timestamp(e["S"]), "young": bool(e.get("young"))}
+                  for e in json.loads(fp.read_text())["events"]]
     evs = delist_events() if events is None else events
     if not evs or len(c) < 2:
         return w

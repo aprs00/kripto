@@ -12975,6 +12975,37 @@
    "verdict": "OPEN",
    "reason": "HL clause testable and descriptively positive (n 11, t 3.65); judged by the HL WF in the DQW batch",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQWP",
+   "prio": 1.06,
+   "group": "T",
+   "title": "Make the delist_short WF runnable for the 12-01 research session: events_file param, frozen batch files (bnall + hl), RAM probe, sleeve-path check",
+   "src": "backlog DQW, research/is3/dqx.json, dqm.json, dqhv.json",
+   "status": "wip",
+   "due": "2026-11-30T21:00",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "events_file param on kripto.strategies.delist_short (JSON {events:[{coin, first_seen, S, young}]}, live default unchanged) + a known-answer test on the DQP fixture events written to a temp file (same weights as events=list)",
+     "status": "done",
+     "result": "delist_short(events_file=<committed JSON>) added (relative paths from the repo root; live default unchanged); test: file == list weights on the DQP fixture, both WF event files load; full pytest 285 green; event-file sha1 frozen in dqwp.json",
+     "date": "2026-11-30",
+     "evidence": "dqwp"
+    },
+    {
+     "id": "b",
+     "what": "frozen batch files research/batches/2026-12-01_dqw_bnall.json / _dqw_hl.json (one config each, _note with the pre-registered reading: gate clauses + what held_back does), then research_run --probe on each (log=False: RAM only, no result seen)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "overlay sleeve path: can an hourly-step strategy (delist_short@bn) run as a sleeve of main_bn the way kripto.ladder does (sleeve table rows, rebalance netting, kill/retire)? read paper.py/ladder.py, write the change needed (or that none is) into backlog DQW",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }

@@ -111,3 +111,14 @@ def test_scheduled_coin_outside_the_top_joins_the_universe(tmp_path, monkeypatch
     monkeypatch.setattr(venue_bn, "LIVE_DIR", tmp_path / "k")
     assert venue_bn.refresh(FakeBN(), filt, set(), extra=["ZZZ"]) == ["BTC", "ZZZ"]
     assert venue_bn.refresh(FakeBN(), filt, set()) == ["BTC"]
+
+
+def test_events_file_gives_the_same_weights_as_the_list(tmp_path):
+    p = _panel()
+    ev = _events()
+    f = tmp_path / "ev.json"
+    f.write_text(json.dumps({"events": [{**e, "first_seen": str(e["first_seen"]), "S": str(e["S"])} for e in ev]}))
+    pd.testing.assert_frame_equal(st.delist_short(p, events_file=str(f)), st.delist_short(p, events=ev))
+    # the committed WF event sets load and parse (research/is3/dqx_events.json, dqhv_events.json)
+    for rel in ("research/is3/dqx_events.json", "research/is3/dqhv_events.json"):
+        assert st.delist_short(p, events_file=rel).shape == p["close"].shape
