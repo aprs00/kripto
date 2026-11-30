@@ -11789,6 +11789,34 @@
    "verdict": "OPEN",
    "reason": "a k-sigma stop on carry's shorts helps SR in 2021-23 and hurts the tail, the reverse in 2024-26: mixed sign, not a rule; tail cut in held-out only p .15-.30 vs random covers; carry keeps paying for its squeeze risk (CRY)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "CSQ",
+   "prio": 1.7,
+   "group": "T",
+   "title": "Carry squeeze controls CBS left untried: per-name cap, funding-flip exit, don't-short-a-pump entry filter (Binance carry, daily)",
+   "src": "CBS 11-30, CRY, R1 (cap .05 on xsmom/flow), EVAA",
+   "status": "todo",
+   "due": "2026-11-30T05:13",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "per-name cap after vol targeting (strategies.alt_cap) .02 / .03 / .05 on shipped carry@bn, bnall 1d: SR, worst 4-d, CVaR(1 %) explore 2021-23 vs held-out 2024-26-11; dose curve",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "funding-flip exit: zero a held short the day its last daily funding is <= 0 (the crowd that paid left); vs a random-mask placebo zeroing the same number of short coin-days; both samples",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "don't-short-a-pump: no new short in a coin whose trailing 7-d return is in the universe's top decile at decision time; vs random-mask placebo of the same count; both samples; any form that improves SR AND worst 4-d in both samples beyond its placebo -> ONE WF config written in backlog CBS",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
