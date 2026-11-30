@@ -1,0 +1,8 @@
+{"item": "Z1", "forms": ["a", "b"], "date": "2026-11-30",
+ "a_fdr": {"confirm_cards": 26, "last_card": "2026-11-27T10:56Z", "bh_q": 0.10,
+           "keep": ["T1f_k30__confirmC", "T1i__confirmT", "T1f_k20__confirmC", "T1k30__confirmC", "T1i__vault", "T5e_upspike_z8_b2_h60__confirmC"],
+           "note": "same as FDRI 11-29 (+ T1i vault counted); T5e keeps only confirmC (confirmT p .075) -> forward ledger FT5E; no card since 11-27 because later rules are scored forward (prereg.json: V1E_thin_fade_h180, L2_tail_heavy_fade_5m)"},
+ "b_walkforwards": {"done_in_pass3": ["E2a ladder (T1): 18 configs, OOS SR 1.94, DSR .98 -> ladder@bn live, incubation 11-27 as main_bn sleeve"],
+                    "new_now": [],
+                    "why_none": "Z0 triage (z0_triage.json) + Z1-INPUT: the only strong independent edge left (DSQ delisting short) is an event book judged by its forward ledger, built by a research session from the DQB checklist, not a walk-forward of the bar engine; XSH losers-short is LOW (books already short the picks 73-89 % of days, XLP); every other OPEN close waits for forward data (FT5E, E1H, V1E, L2 tail, T6E, maker ledgers) or is underpowered/dead at costs. A WF slot is spent only when a forward rule passes its written verdict.",
+                    "slots_left": 7}}
