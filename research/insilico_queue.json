@@ -11220,7 +11220,10 @@
     {
      "id": "c",
      "what": "c: direction and empty moves: book imbalance -> next-hour signed return (taker 13 bp round-trip ladder); hours with |ret| > 2 sigma made in thin vs thick books -> next 3 h reversal (R9 empty move); both vs matched baseline",
-     "status": "planned"
+     "status": "done",
+     "result": "imbalance (25 bp) -> next-hour: day IC .017 t 1.0, quintiles non-monotone, extremes +2.3 bp (taker -10.7): nothing. Empty-move fade (|prev hour| > 2 sigma, hold 3 h) n 189: -2.7 bp; thin book (rel depth < 0) n 85 +37.7 vs thick -35.7 (diff +73, p .043) but vs 0 p .24, MDE 90, ex-top3 -10; depth terciles +28/-12/-24 (monotone), 8/12 coins +, losses LIT/VVV; light-volume moves (R9's empty move) n 10 -206 = continuation, opposite of the claim. Weak explore with dose-response -> forward prereg (d)",
+     "date": "2026-11-30",
+     "evidence": "v1e_c"
     },
     {
      "id": "d",

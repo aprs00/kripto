@@ -419,5 +419,16 @@
    "cost_bp": 30
   },
   "at": "2026-11-28T23:31:43+00:00"
+ },
+ "V1E_thin_fade_h180": {
+  "claim": "R11/R9: a > 2-sigma hourly move made while HL's top-10 book is thinner than its own 72-h median reverses over the next 3 h (thick-book moves do not)",
+  "rule": "HL hourly L2 snapshot (collector, first per coin-hour) on the coins in data/hl/l2; z = last-hour return (minute closes t-60..t) / trailing-24h 5-min vol scaled to 1 h; rel depth = log(depth10 / trailing-72h median of the coin's earlier snapshots, >= 24); event if |z| > 2 and rel depth < 0; side = -sign(last-hour return); entry = close of the first full minute after the snapshot, exit 180 min later; simple returns; frozen code research/studies/is3_v1e.py build() + is3_v1e_c.py",
+  "params": {
+   "explore": "2026-11-13..2026-11-29: n 85, +37.7 bp (p .24 vs 0), thick-book base -35.7 (diff p .043), terciles +28/-12/-24",
+   "forward_from": "2026-12-01",
+   "judge": "first score 2026-12-14 (descriptive only, n ~70, MDE ~95 bp); verdict at n >= 400 thin events (MDE ~40 bp): mean > 13 bp taker round trip and p < .05 vs 0 and ex-top3 > 0, and thin-vs-thick diff > 0",
+   "power": "explore per-event sd ~300 bp: MDE80 at n 70 ~95 bp, n 400 ~40 bp; ~5 thin events/day on 10 coins -> n 400 ~ 2027-02"
+  },
+  "at": "2026-11-30T01:03:50+00:00"
  }
 }
