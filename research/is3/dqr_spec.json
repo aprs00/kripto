@@ -18,7 +18,8 @@
   "A = first hour > 5x median $vol in [S-240h, S-24h] is the study's proxy for the announcement; live uses deliveryDate first sight (unverified until the first batch, MISSED guard)",
   "young: 13 seen events (DSY), tail p5 -58 %",
   "explore n 38 had no squeeze > 100 %; confirm had HFT -120 %",
-  "returns equity-relative, no compounding inside a hold"
+  "returns equity-relative, no compounding inside a hold",
+  "cost stress: +100 bp per leg (delisting spreads) keeps median 15.2 %, +300 bp 11.2 %"
  ],
  "explore": {
   "events": 38,
@@ -176,5 +177,23 @@
   "min_usd": 5,
   "placeable_share": 1.0,
   "note": "same events, same weights as $1,000: the $200 twin's numbers equal the $1,000 ones up to rounding (DSZ d: every event coin min $5)"
+ },
+ "cost_stress": {
+  "model": {
+   "mean%": 18.1,
+   "median%": 17.2,
+   "hit": 0.76
+  },
+  "+100bp_per_leg": {
+   "mean%": 16.1,
+   "median%": 15.2,
+   "hit": 0.74
+  },
+  "+300bp_per_leg": {
+   "mean%": 12.1,
+   "median%": 11.2,
+   "hit": 0.7
+  },
+  "model_cost_median_bp_per_leg": 16.0
  }
 }
