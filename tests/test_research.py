@@ -101,6 +101,11 @@ def test_walk_forward_grid_average_known_answer(tmp_path, monkeypatch):
     p = _panel()
     one = research.walk_forward("tsmom", p, {"top_n": [5]}, "synthetic")
     assert one["oos_grid_avg"] is not None and abs(one["oos_grid_avg"] - one["oos"]["sharpe"]) < 0.01
+    # WFP 2026-11-30: the stored daily OOS series reproduces the reported OOS Sharpe (daily synthetic bars) and stays out of the registry
+    od = one["oos_daily"]
+    r = np.array(od["r"])
+    assert abs(r.mean() / r.std(ddof=1) * np.sqrt(365) - one["oos"]["sharpe"]) < 0.05
+    assert "oos_daily" not in (tmp_path / "registry.jsonl").read_text()
     two = research.walk_forward("tsmom", p, {"top_n": [5], "every_days": [1, 3]}, "synthetic")
     assert two["oos_grid_avg"] is not None
 
