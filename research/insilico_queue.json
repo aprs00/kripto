@@ -12425,6 +12425,62 @@
    "verdict": "OPEN",
    "reason": "squeeze ledger flags live squeezes by the live-usable retail ratio; first 19 live days agree with history (2.1 vs .5 %); forward verdict ~2027-03-15 at 2,458 coin-days (z > 2)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DPL",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Mirror of SQP on LONG legs: does a retail long-heavy ratio (all_acct_ls high) flag dump-prone longs in flow@bn / carry@bn / main_bn mix?",
+   "src": "insilico SQP/SQR 11-30 (ratio ranks bad shorts 6/6 vs random)",
+   "status": "todo",
+   "due": "2026-11-30T11:47",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "explore 2021-23: alt long coin-days of flow@bn and carry@bn (bnall 1d): next-day dump rate (low / prev close < -30 % or close < -3 sigma) and long P&L by pooled and within-day retail-ratio quintile at lag 1 (SQP lag convention), ex-BTC; dose, day-clustered t",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "if a monotone dose: frozen half-size of the top-ratio quintile longs (thr = explore 80th pct), re-hedged, vs 50 random equal-count masks, explore; written: every explore year >= plain AND placebo p <= .1 -> prereg + held-out once",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if no dose: diagnose (retail long-heaviness is the normal state, longs' dumps are market-wide) and write whether the ratio is a short-side-only trait",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "SQB",
+   "prio": 1.25,
+   "group": "T",
+   "title": "Carry-legs-only retail-ratio rule inside main_bn (the only form SQLG's forward clause would allow): its effect on the money book, precheck for ~2027-03",
+   "src": "insilico SQR/SQLG 11-30",
+   "status": "todo",
+   "due": "2026-11-30T11:47",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "main_bn mix with the lag-1 half-size rule applied ONLY to blend_nested's carry and carry_trend legs (patched REGISTRY, re-hedged per leg), both samples: SR, worst 4-d, years vs plain mix",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "placebo: same count of random half-sized short cells in those legs (50 draws), both samples",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "with the SQT K=2 trim on top (is3_sqt.run_trim on the mix W): additive or redundant? write the expected main_bn effect into backlog SQF for the 2027-03 decision",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
