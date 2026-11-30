@@ -1,0 +1,11 @@
+{
+ "since": "2026-11-29T17:10:00Z",
+ "n": 8,
+ "by_reason": {
+  "bar": 8
+ },
+ "below_not_close": [],
+ "below_close": 0,
+ "twin_check_0100": "OK (0 violations); GRAM small:main@pair now two-legged -10.2 bn / +11.0 hl (HL 1-unit step residue)",
+ "note": "no BN daily-book fill since 17:10: BN books trade bar D at D 04:xx (11-29 04:xx = 187 fills, bar 11-29); the check that matters is the 11-30 04:xx BN step -> rerun after 05:00"
+}

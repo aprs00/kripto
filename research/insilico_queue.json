@@ -6844,9 +6844,9 @@
    "group": "T",
    "title": "Verify the 00:xx rebalances cleared the twin/hedge violations (GRAM/ZEC orphans, INIT imbalance, DOGE flip) with the new engine rules",
    "src": "TWC, SMP",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T00:40",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -6867,7 +6867,10 @@
     {
      "id": "c",
      "what": "verdict: zero unexplained violations -> TWC closed for good; else fix with a test",
-     "status": "planned"
+     "status": "done",
+     "result": "twin_check 01:00 UTC: OK, 0 violations; GRAM small:main@pair two-legged after the 00:14 pair step (-10.2 bn / +11.0 hl, HL unit step); ZEC/INIT/DOGE stayed cleared. TWC closed for good",
+     "date": "2026-11-30",
+     "evidence": "twv_d"
     },
     {
      "id": "d",
