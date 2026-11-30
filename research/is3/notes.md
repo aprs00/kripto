@@ -2314,3 +2314,4 @@ Testable now: weekends (3 in 11-13..29) and liquidation-heavy hours (BN prints, 
  depth after heavy-liquidation hours below the coin's same-hour norm by > 20 % and recovered within 1-2 snapshots -> R11 holds on HL (a sizing/timing note for the ladder and execution);
  no dip -> HL makers (HLP vault, quoting bots) do not withdraw at the hourly scale.
 V1 a (is3_v1a.py, v1a.json): weekends depth -8 % (t -1.8); after BN-liq-heavy hours depth +8 % [+2,+15], spreads wider: no pull at hourly scale. b/c = V1E. CLOSED OPEN.
+N5 d via V1E c; N5 CLOSED OPEN.

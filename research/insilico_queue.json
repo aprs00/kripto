@@ -949,7 +949,7 @@
    "group": "A",
    "title": "Empty moves and volume on rallies, remaining forms",
    "src": "R6, R8, R9; wa 18.10.58, 18.11.00(1), 18.10.35(1); tg:231, 286-287",
-   "status": "todo",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
@@ -978,7 +978,10 @@
     {
      "id": "d",
      "what": "HL thin-book version with L2 depth (data too short before 2026-12-10: mark and move on) (11-30: V1E c already ran the HL thin-book move fade on 11-13..29 and pre-registered V1E_thin_fade_h180 forward from 12-01; at 12-10 cite/score that, re-explore only with a new angle)",
-     "status": "planned"
+     "status": "done",
+     "result": "done by V1E c (11-30, same HL hourly L2): > 2-sigma hour moves made in thin books (rel depth < 0) fade +37.7 bp/3 h (n 85) vs thick -35.7 (diff p .043; vs 0 p .24, MDE 90, ex-top3 -10), depth terciles +28/-12/-24; light-VOLUME moves (R9's empty move) n 10 -206 = continuation. Frozen V1E_thin_fade_h180 forward from 12-01 (is3_fwd_events)",
+     "date": "2026-11-30",
+     "evidence": "v1e_c"
     },
     {
      "id": "e",
@@ -992,7 +995,10 @@
    ],
    "sessions": 1,
    "due": "2026-12-10T06:00",
-   "defer_why": "form d needs HL L2 history (collector since 2026-11-09; usable from 12-10)"
+   "defer_why": "form d needs HL L2 history (collector since 2026-11-09; usable from 12-10)",
+   "verdict": "OPEN",
+   "reason": "empty moves by participation/volume do not refill (a, b), thin lows are undercut but end higher (c) and the long failed confirm (e); only the HL thin-BOOK move fade shows a dose-response, frozen forward V1E_thin_fade_h180 (n 85 explore, verdict at 400)",
+   "closed": "2026-11-30"
   },
   {
    "id": "S1",
