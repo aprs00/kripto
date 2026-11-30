@@ -977,7 +977,7 @@
     },
     {
      "id": "d",
-     "what": "HL thin-book version with L2 depth (data too short before 2026-12-10: mark and move on)",
+     "what": "HL thin-book version with L2 depth (data too short before 2026-12-10: mark and move on) (11-30: V1E c already ran the HL thin-book move fade on 11-13..29 and pre-registered V1E_thin_fade_h180 forward from 12-01; at 12-10 cite/score that, re-explore only with a new angle)",
      "status": "planned"
     },
     {
@@ -1775,7 +1775,7 @@
    "group": "D",
    "title": "Liquidation prints: real cascades vs ordinary dumps",
    "src": "R5, R12; backlog LQ1",
-   "status": "todo",
+   "status": "wip",
    "forms": [
     {
      "id": "a",
@@ -1793,7 +1793,9 @@
      "status": "planned"
     }
    ],
-   "due": "2026-12-05"
+   "due": "2026-11-30T01:00",
+   "defer_why": "pulled forward 11-30 (refill): explore on 11-17..11-30 liquidation prints with HL minute closes as the price, frozen rule scored forward from 12-01 (no BN minute bars for Nov)",
+   "sessions": 1
   },
   {
    "id": "V1",
