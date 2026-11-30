@@ -1,6 +1,8 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops. Everything else OK (twin check OK: GRAM orphan cleared at the 11-30 step).
 
-_Updated 2026-11-30 07:1x UTC (research session). Detail: journal/2026-11-30.md._
+_Updated 2026-11-30 08:40 UTC (review; research content from 07:1x). Detail: journal/2026-11-30.md._
+
+**Review 08:25:** trader 31 runs/25 h, no ERROR/ALERT events, collectors fresh (errors 0), data job and research session OK, nothing held back. Binance coin EVAA went up about 7x in a day (11-29/30, 1.7 → 12, heavy real volume): the carry@bn test book (candidate, no money) lost 12.6 % because it was short; the main Binance book was slightly LONG it. Known squeeze risk (findings CBD/CBS/CSQ), not a bug. The InSilico queue had nothing due until 12-01 04:00. I added SQT: trim short positions that grow far past their target between daily rebalances, a squeeze control not tried before.
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -49,7 +51,7 @@ Tomorrow: one more pre-registered test, closing carry shorts on days their fundi
 | funding pair shadow | $2,013 (+0.6 %; funding +$19.6, fees $5.8) | $201 (+0.3 %) |
 | ladder@bn shadow | +0.6 % (4 fills) | +0.6 % |
 | tsmom (HL) / blend / blend_nested / blend_nested_lam1 | +11.9 % / +7.6 % / +1.3 % / +0.5 % (1 d) | +7.7 % / +2.8 % / −4.7 % / −0.3 % |
-| blend_nested@bn / carry@bn / carry_trend@bn | −2.0 % / +0.5 % / −1.0 % | −1.7 % / +0.3 % / −0.1 % |
+| blend_nested@bn / carry@bn / carry_trend@bn | −1.9 % / **−12.6 %** (EVAA squeeze) / −1.3 % | −1.7 % / −13.5 % / −0.3 % |
 | flow@bn / xsmom@bn / xsmom_k@bn | −8.9 % / −17.2 % / −16.2 % | −1.3 % / −12.4 % / −6.4 % |
 | listing_short | −1.0 % (flat) | −1.0 % |
 

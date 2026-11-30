@@ -11869,6 +11869,34 @@
    "verdict": "OPEN",
    "reason": "negative-funding short exit is carry-family specific (2/2 funding-ranked books, 1/3 price-ranked, flow's tail -23 %): CSQX stays limited to carry/carry_trend, never a book-wide rule",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQT",
+   "prio": 1.8,
+   "group": "T",
+   "title": "Intraday weight-drift trim of short legs (EVAA 11-29: a 2.3 % short became ~15 % of equity inside one daily bar): untried squeeze form after CBS full covers and CSQ static caps",
+   "src": "review 11-30, findings CBD/CBS/CSQ (untried: drift trim between rebalances)",
+   "status": "todo",
+   "due": "2026-11-30T08:26",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "carry@bn and carry_trend@bn shipped params, bnall 1d targets + hourly paths (as is3_cbs): at the first hourly close where a short's |weight| > 2x its target, trim it back to 1x target (+10 bp cost, forgone funding counted); explore 2021-23 / held-out 2024-26-11: SR, worst 4-d, per-year, vs 50 outcome-blind random trims of equal count. Written before the data: worth a WF only if SR not worse by > .05 AND worst 4-d better by >= 2 pp in BOTH samples AND held-out placebo p <= .10",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "same rule frozen (no new threshold) on main_bn's live mix (flow@bn + blend_nested@bn, main_scale weights, bnall 1d + hourly paths): same report; this is the book that holds money",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "dose and cost honesty: trim trigger 1.5x / 3x (report only, the 2x verdict stays), added turnover %/yr and trims per year, and an EVAA 2026-11-29 replay from data/bn/live_4h (what shadow:carry@bn would have lost with the rule at 4h checks instead of hourly)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
