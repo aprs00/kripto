@@ -2328,3 +2328,11 @@ No chat records (operational). Risk being checked: the 06:40 research session ru
 MBP a: data ok for the batches (bnall 1d to 11-28 = weekly refresh, hl 1d to 11-30); probes flow bnall .53 GB 19 s, blend_nested bnall .79 GB 40 s, blend hl .33 GB 9 s; old WFs 20-56 s.
 MBP b: rules quoted from the batch _notes; all needed numbers exist (oos_daily since 11-30, robust.worst); added to sr_diff: --mix-new/--mix-base (FLX2 mix) and by-year SR + years_new_ge_base (NPC2 4/6), tests.
 MBP c: baseline batch files 2026-11-30_mbp_base_bnall.json (flow, blend fixed, blend_nested top 3) and _base_hl.json (HL shipped blend); run sheet in backlog Next priorities line: 7 WF, workers 2.
+
+## HLM HL meta flags as a delisting precursor (think-through 05:0x UTC 11-30, before any run)
+No chat records (backlog DSVP; HL delistings replicate DSQ at t 5.9 but HL publishes no announcement feed). Data: 22 hourly snapshots 11-29 11:12..11-30 04:03 of 235 assets
+ (isDelisted, onlyIsolated, marginMode, marginTableId, maxLeverage, szDecimals). Unstated: HL's team decides delistings by vote/low OI and usually first cuts leverage or moves an asset to
+ strict-isolated margin; a 17-h window will almost surely show no change, so the value is (i) a baseline that the snapshot is stable (no noise flips that would fire false alerts) and
+ (ii) a tested change-printer for the retro. Binance side: delist_ledger has 0 events; exchangeInfo statuses (SETTLING/deliveryDate set) of coins also on HL give the cross-venue check.
+ Change my mind: any flag change on a coin later delisted -> forward ledger; zero changes in 17 h -> say so, the printer accrues the evidence (no verdict before >= 2 HL delistings).
+HLM a/b/c (hlm.json, scripts/hl_meta_changes.py): 0 flag changes in 22 snapshots, 0 BN scheduled delistings, 0 BN-settled coins live on HL; 3x = low-cap class. Printer in delist_ledger. CLOSED OPEN.

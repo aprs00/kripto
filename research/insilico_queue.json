@@ -11558,27 +11558,39 @@
    "group": "T",
    "title": "HL meta flags as a delisting precursor (DSVP): every field change per asset in data/hl/meta since 11-29, and which coins Binance has announced to delist",
    "src": "backlog DSVP, delist_ledger",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T04:48",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "diff all hourly snapshots: list every (asset, field, old->new, ts) change since collection start; count by field",
-     "status": "planned"
+     "status": "done",
+     "result": "22 hourly snapshots x 235 assets (11-29 11:12..11-30 04:03): 0 field changes; 3x max leverage = 89/179 live and 42/56 delisted (a low-cap class, not a flag); strictIsolated = 8 old delisted + XTEN",
+     "date": "2026-11-30",
+     "evidence": "hlm"
     },
     {
      "id": "b",
      "what": "cross-check: coins in the delist ledger (Binance announcements) that also trade on HL: did any HL flag change before/after the BN announcement?",
-     "status": "planned"
+     "status": "done",
+     "result": "nothing to cross-check: delist_ledger 0 events, BN exchangeInfo 0 TRADING perps with a delivery date, 0 BN-SETTLING coins still live on HL",
+     "date": "2026-11-30",
+     "evidence": "hlm"
     },
     {
      "id": "c",
      "what": "write the forward rule as code: a function that prints HL flag changes in the last 7 d (for the retro / delist_ledger), known-answer test on a synthetic snapshot pair",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts/hl_meta_changes.py (every asset/field change + new assets, last 7 d), known-answer test, printed by scripts.delist_ledger (run end-to-end: 0 changes)",
+     "date": "2026-11-30",
+     "evidence": "hlm"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "no HL delisting or flag change in the 17-h window, so no precursor can be judged; printer accrues the evidence, verdict at >= 2 HL delistings (DSVP)",
+   "closed": "2026-11-30"
   },
   {
    "id": "LBL",

@@ -224,3 +224,5 @@ if __name__ == "__main__":
     record_listings()
     print(table())
     print(listings_table())
+    from scripts.hl_meta_changes import table as hl_meta_table   # HLM 11-30: HL delisting-precursor watch (flag changes, last 7 d)
+    print(hl_meta_table())
