@@ -11749,6 +11749,34 @@
    "verdict": "OPEN",
    "reason": "carry@bn's drawdown is its known squeeze tail (EVAA +555 % in 24 h = 93 % of the loss), reproduced by the replay and equal to the backtest's worst 4-d window; no fault; kill risk 1.4-3.7 % in 30 d",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "CBS",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Squeeze stop on carry's short legs (Binance): does covering a short after a k-sigma rise cut the tail without paying for it (precheck for a research-session WF)",
+   "src": "CBD 11-30 (EVAA), backlog CBS, CRY, LSH",
+   "status": "todo",
+   "due": "2026-11-30T05:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "episode table: every carry short leg-episode (shipped lb 1 / every 7, bnall 1d weights) 2021-01..2026-10 with its hourly path (data/bn/klines_1h_all): max adverse excursion in entry-sigma units, episode return incl. funding; share of the short leg's losses from the worst 1 % of episodes",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "stop at 3 sigma (pre-stated; 2 and 4 as the dose curve): per-episode change (return after stop + 10 bp cover cost + forgone funding) vs a placebo cover at a random hour of the same episode; explore 2021-23, held-out 2024-26; day-clustered t",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "book level: |w|-weighted episode changes summed by day -> carry SR and worst 4-d window with vs without the stop, both samples; decide whether ONE WF config is worth a research session (write it in backlog CBS) or the stop is a placebo",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
