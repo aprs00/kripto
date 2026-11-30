@@ -12272,27 +12272,39 @@
    "group": "T",
    "title": "Drift trim (SQT rule, frozen K=2) on HL listing_short and the HL main book: listing shorts are the squeeze-exposed edge of HL main",
    "src": "insilico SQT/SQF 11-30, findings LSH2 (worst 1 % event-days -22..-40 %), LSH (stops hurt)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:30",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "listing_short (registered params of the config entry), hl 1d + data/hl/candles_1h paths, run_trim K=2 (K=inf == bt.run check): trims/yr, SR, worst 4-d per half 2023-24 / 2025-26-10 and per year, vs 50 random equal-size trims",
-     "status": "planned"
+     "status": "done",
+     "result": "HL listing_short K=2 (Binance 1h paths, coverage 88 %): 1 trim in 2023-24, 3 in 2025-26-10; SR .866->.864 / 1.800->1.806, worst 4-d unchanged (-14.6 / -9.0 %). Inert: per-name weights small (excess must clear the .01 band) and its squeezes are multi-day, not intraday doublings; daily rebalance resets drift.",
+     "date": "2026-11-30",
+     "evidence": "sqh_a"
     },
     {
      "id": "b",
      "what": "HL main (blend listing_short + lowvol + tsmom, slow_lam .33) with the trim on its short legs (book-level W): same report; written before the run: worth a WF only if SR not worse by > .05 AND worst 4-d better by >= 2 pp in BOTH halves",
-     "status": "planned"
+     "status": "done",
+     "result": "HL main (slow_lam .33) K=2: 56 / 73 trims (2023-24 / 2025-26), SR .849->.867 / 2.200->2.168, worst 4-d -11.1->-11.7 / -8.95->-9.0; placebo p .26/.96. Written rule fails (tail worse in both). The trims hit tsmom/lowvol shorts, not squeezes.",
+     "date": "2026-11-30",
+     "evidence": "sqh_b"
     },
     {
      "id": "c",
      "what": "dose K 1.5 / 3 (report only) and venue replication on bnall listing_short 2020-23 / 2024-26 with Binance 1h paths",
-     "status": "planned"
+     "status": "done",
+     "result": "dose: HL listing_short K1.5 18 trims 2025-26 (1.800->1.784), K3 0 trims. bnall listing_short K2: 25/69 trims, SR .451->.434 / .141->.129, worst 4-d unchanged. Replication: inert or slightly negative on both venues.",
+     "date": "2026-11-30",
+     "evidence": "sqh_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "drift trim is inert on listing_short (small per-name weights, multi-day squeezes; 1-3 trims per half on HL) and slightly harmful on HL main (tail worse both halves); the rule only bites on concentrated carry shorts (SQT)",
+   "closed": "2026-11-30"
   }
  ]
 }

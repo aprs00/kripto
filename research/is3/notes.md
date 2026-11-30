@@ -2469,3 +2469,9 @@ SQP b (is3_sqp_b.py, sqp_b_explore.json): retail-ratio filter beats random masks
 SQP c/d (sqp_b_*_carry_f0.5.json, sqp_b_explore_carry_trend_f0.json, is3_sqp_chk.py, sqp_chk.json): half-size passes explore every year and the prereg held-out card (1.05 -> 1.27, tail -13.5 -> -7.7),
  but = AKE + MYX avoided, alpha t .2, and lag-1 (live-implementable) flips explore. CLOSED OPEN. A sceptic would say: I tested the idea (positioning-visible squeeze fuel) and found it real as a RATE but
  not as tradable P&L at the lag live can see.
+
+## SQH drift trim on HL listing_short (think-through 11:3x UTC 11-30, before any run)
+No chat records. listing_short shorts new HL listings for 60 d; its median decays but squeezes eat it (LSH2); stops hurt (LSH: they hit retracing squeezes). A trim keeps the target and only cuts what
+ the squeeze added, so it should lose less on retraces than a stop. HL hourly candles exist only from 2026-04 (API limit): intraday paths come from Binance 1h klines of the same coin (proxy;
+ HL-BN basis is small vs a +100 % move; coverage reported). Change my mind (written in the item): SR not worse by > .05 AND worst 4-d >= +2 pp in BOTH halves -> WF candidate; else no.
+SQH a/b/c (is3_sqh.py, sqh_*.json): trim inert on listing_short (HL 1-3 trims/half, bnall no effect), HL main tail worse. CLOSED OPEN. The SQT trim is a carry-only idea.

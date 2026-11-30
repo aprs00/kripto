@@ -1,0 +1,115 @@
+{
+ "hl:listing_short": {
+  "short_coin_bars_with_path": 7024,
+  "check_vs_bt_max_gap": 2.220446049250313e-16,
+  "K2": {
+   "2023-24": {
+    "n_trims": 1,
+    "trims_per_year": 0.5,
+    "turnover_added_per_year": 0.01,
+    "sum_adj_pct": -0.06,
+    "share_continued_up": 0.0,
+    "median_trigger_move": 0.402,
+    "base": {
+     "sr": 0.866,
+     "worst4d": -0.1456,
+     "ann_ret": 0.2074,
+     "by_year": {
+      "2023": 0.53,
+      "2024": 1.14
+     }
+    },
+    "trim": {
+     "sr": 0.864,
+     "worst4d": -0.1456,
+     "ann_ret": 0.2069,
+     "by_year": {
+      "2023": 0.53,
+      "2024": 1.13
+     }
+    },
+    "d_sr": -0.002,
+    "d_worst4d_pp": 0.0,
+    "top": [
+     {
+      "coin": "CATI",
+      "day": "2024-11-18",
+      "hour": 19,
+      "move": 0.4,
+      "x": 0.0203,
+      "adj_bp": -5.9
+     }
+    ],
+    "placebo": {
+     "sr_median": 0.866,
+     "p_sr_ge_trim": 0.86,
+     "worst4d_median": -0.1456,
+     "p_worst4d_ge_trim": 1.0
+    }
+   },
+   "2025-26": {
+    "n_trims": 3,
+    "trims_per_year": 1.6,
+    "turnover_added_per_year": 0.033,
+    "sum_adj_pct": 0.15,
+    "share_continued_up": 0.333,
+    "median_trigger_move": 1.154,
+    "base": {
+     "sr": 1.8,
+     "worst4d": -0.0901,
+     "ann_ret": 0.4953,
+     "by_year": {
+      "2025": 2.06,
+      "2026": 1.47
+     }
+    },
+    "trim": {
+     "sr": 1.806,
+     "worst4d": -0.0901,
+     "ann_ret": 0.4969,
+     "by_year": {
+      "2025": 2.07,
+      "2026": 1.47
+     }
+    },
+    "d_sr": 0.006,
+    "d_worst4d_pp": 0.0,
+    "top": [
+     {
+      "coin": "VINE",
+      "day": "2025-01-25",
+      "hour": 4,
+      "move": 1.71,
+      "x": 0.0254,
+      "adj_bp": 29.7
+     },
+     {
+      "coin": "IP",
+      "day": "2025-02-20",
+      "hour": 20,
+      "move": 1.15,
+      "x": 0.0225,
+      "adj_bp": -11.7
+     },
+     {
+      "coin": "KAITO",
+      "day": "2025-02-26",
+      "hour": 20,
+      "move": 0.45,
+      "x": 0.0119,
+      "adj_bp": -2.8
+     }
+    ],
+    "placebo": {
+     "sr_median": 1.799,
+     "p_sr_ge_trim": 0.14,
+     "worst4d_median": -0.0901,
+     "p_worst4d_ge_trim": 0.98
+    }
+   }
+  },
+  "short_coin_bars": 8018,
+  "coverage": 0.876,
+  "pass": false
+ }
+}
