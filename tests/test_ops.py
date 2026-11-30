@@ -196,3 +196,12 @@ def test_weekly_limit_quiets_idle_insilico():
     assert not health.should_trigger(level, why, {}, NOW)
     f["weekly_limit_until"] = (NOW - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     assert any("refill" in r for r in health.assess(f, NOW)[1])
+
+
+
+def test_weekly_limit_cleared_by_later_ok_session():
+    """11-30: extra usage bought -> a later rc=0 session lifts the weekly-limit note; a later failure does not."""
+    why = {"2026-11-30T13:13:00Z": "You've hit your weekly limit · resets Dec 3, 8am (UTC)"}
+    assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1)]) == "2026-12-03T08:00:00Z"
+    assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1), ("2026-11-30T21:00:00Z", "research", 1)]) == "2026-12-03T08:00:00Z"
+    assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1), ("2026-11-30T21:00:00Z", "research", 0)]) is None

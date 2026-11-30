@@ -38,6 +38,16 @@ def weekly_reset(why: str, when):
     return t if t >= when else t.replace(year=t.year + 1)
 
 
+def weekly_limit(session_why: dict, sessions: list) -> str | None:
+    """Latest weekly-limit reset seen in the session logs, unless a later session ended rc=0 (11-30: the owner bought extra usage)."""
+    out = None
+    for t, why in sorted(session_why.items()):
+        wl = weekly_reset(why, parse_ts(t))
+        if wl is not None:
+            out = None if any(st > t and rc == 0 for st, _m, rc in sessions) else wl.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return out
+
+
 def parse_ts(s) -> datetime | None:
     m = re.search(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)", str(s or ""))
     if not m:
@@ -105,10 +115,9 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
     f["sessions"].sort()
     # 11-30: a weekly usage limit ("resets Dec 3, 8am (UTC)") stops every Claude session for days; an idle InSilico queue is then
     # not work to do, and refilling it from a watchdog-triggered review only burns what is left of the week.
-    for t, why in sorted((f.get("session_why") or {}).items()):
-        wl = weekly_reset(why, parse_ts(t))
-        if wl is not None:
-            f["weekly_limit_until"] = wl.strftime("%Y-%m-%dT%H:%M:%SZ")
+    wl = weekly_limit(f.get("session_why") or {}, f["sessions"])
+    if wl:
+        f["weekly_limit_until"] = wl
     try:   # a strategy that passes every written gate clause but does not trade (2026-11-26: ladder@bn sat 3 days like that)
         from scripts import held_back
         f["held_back"] = [r["name"] for r in held_back.table(root) if r["held_back_unwritten"]]
