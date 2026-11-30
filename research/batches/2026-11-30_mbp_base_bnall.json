@@ -1,0 +1,6 @@
+{
+ "_note": "MBP (insilico 11-30 05:xx): same-session BASELINES for FLX2 and NPC2 (none of the existing bnall results has oos_daily, so scripts.sr_diff cannot run on them). Shipped configs only, no choice: flow = flow@bn live (lookback 3, cap .05); blend = blend_nested@bn live (fixed components carry_trend/carry/xsmom = FLX2's mix partner, as in FLXF's mix study); blend_nested top 3 = H4, NPC2's comparison. Run: --datasets bnall --interval 1d --workers 2 (probe: flow .53, blend_nested .79 GB). Each counts +1 in the DSR (re-runs).",
+ "flow": {"lookback": [3], "cap": [0.05]},
+ "blend": {"components": [{"carry_trend": {}, "carry": {}, "xsmom": {}}]},
+ "blend_nested": {"top": [3]}
+}

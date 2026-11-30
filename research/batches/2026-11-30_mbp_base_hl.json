@@ -1,0 +1,4 @@
+{
+ "_note": "MBP (insilico 11-30 05:xx): same-session BASELINE for TLQ2 (the 11-28 blend_nested hl results have no oos_daily). Shipped HL main = config blend_nested: blend with listing_short/lowvol/tsmom, slow_lam .33. Run: --datasets hl --interval 1d (probe .33 GB). +1 DSR.",
+ "blend": {"components": [{"listing_short": {}, "lowvol": {}, "tsmom": {}}], "slow_lam": [0.33]}
+}

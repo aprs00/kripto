@@ -2320,3 +2320,11 @@ WFP a/b/c (wfp.json, wfp_table.json): oos_daily in every WF result, scripts.sr_d
 FSCM c (fscm_c.json): scripts.fspread_review + scoreboard line + test; a/b deferred to 12-01 04:00 (after the data window).
 RLM a/b/c (is3_rlm.py, rlm.json): CORRECTION of RLV: old mix replica 34.6 % = live 34.8 % (corr .95, TE 58); band .005 vs .01 same 23 %. Excess vol = pre-11-26 composition. CLOSED OPEN.
 TWV d (twv_d.json, rerun 04:5x 11-30): 70 non-small fills since LDD incl. the 11-30 04:xx daily steps, 0 below band except 6 full closes (hand-checked). CLOSED OPEN.
+
+## MBP precheck of Monday's three pre-registered batches (05:0x UTC 11-30; no WF run here)
+No chat records (operational). Risk being checked: the 06:40 research session runs FLX2/NPC2/TLQ2 and decides by '+.1 OOS SR' rules; WFP (11-30) showed that bar clears by luck 11-40 %
+ and sr_diff needs oos_daily, which no existing baseline result has. Unstated in the batch notes: FLX2's mix partner is the LIVE blend_nested@bn = blend(carry_trend, carry, xsmom) fixed,
+ not the nested H4 (NPC2's comparison); a session could pair the wrong file.
+MBP a: data ok for the batches (bnall 1d to 11-28 = weekly refresh, hl 1d to 11-30); probes flow bnall .53 GB 19 s, blend_nested bnall .79 GB 40 s, blend hl .33 GB 9 s; old WFs 20-56 s.
+MBP b: rules quoted from the batch _notes; all needed numbers exist (oos_daily since 11-30, robust.worst); added to sr_diff: --mix-new/--mix-base (FLX2 mix) and by-year SR + years_new_ge_base (NPC2 4/6), tests.
+MBP c: baseline batch files 2026-11-30_mbp_base_bnall.json (flow, blend fixed, blend_nested top 3) and _base_hl.json (HL shipped blend); run sheet in backlog Next priorities line: 7 WF, workers 2.
