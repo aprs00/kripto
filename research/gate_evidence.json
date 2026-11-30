@@ -7,7 +7,9 @@
   "worst": 2.0,
   "grid_med": 1.88,
   "other": null,
-  "source": "registry.jsonl 2026-11-23T01:57:46Z walk_forward ladder/bntop20_1m (pick 1.939, oos_grid_avg 2.187, grid median 1.88, 18/18 > 0, dsr 0.9787); worst 2.00 = E2b robustness of the frozen k30 h60 (config note)"
+  "source": "registry.jsonl 2026-11-23T01:57:46Z walk_forward ladder/bntop20_1m (pick 1.939, oos_grid_avg 2.187, grid median 1.88, 18/18 > 0, dsr 0.9787); worst 2.00 = E2b robustness of the frozen k30 h60 (config note); years 5.18 / n_trials 77 = the same registry line (for the DSRC family recount)",
+  "years": 5.18,
+  "n_trials": 77
  },
  "flow@bn": {
   "grid_avg": 1.36,

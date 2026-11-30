@@ -281,3 +281,14 @@ See `CLAUDE.md`. Summary: paper only; public data only; respect API rate limits;
   venue_pair.round_pairs_to_min). General rationale: the $200 twin exists to show what a $200 trader would hold, and a person running a small account rounds a wanted position up to the
   smallest tradable size instead of silently dropping it; truncation measured the min-order filter, not the strategy. Evidence it matters (not used to promote anything): SMD history
   HL round 1.21 vs truncation 1.12 (deployed .61 vs .41), BN 1.50; SMY live replay corr with the big sibling .94/.87; SMP pair 7.33 vs 1.32. The $1,000 gate is unaffected.
+* 2026-11-30 (research session; DSRC, assumptions row 21; gate made STRICTER, effective from the next session). **DSR trial count = walk-forward experiments + the
+  strategy's own idea-family exploration forms.** General rationale, written without regard to which strategy passes: the DSR corrects the Sharpe of the result we
+  believe for the number of looks that could have produced it. (a) Since 11-15 most looks at the history are InSilico descriptive forms (~800 vs ~95 WFs), and a form that
+  shaped a strategy's rule, parameters or execution on the same history IS a selection among that strategy's possible paths: it must count, or exploration becomes a
+  free channel for curve fitting around the DSR. (b) A form from an unrelated idea (delisting events, positioning data) cannot be the source of THIS strategy's max-SR
+  bias; counting every form makes one strategy's bar a function of how busy the queue is (the 11-09 objection to counting registry lines) and would also penalise
+  honest exploration that never reached a WF. So N = the result's stored walk-forward n_trials + every InSilico form DONE in queue items that tested a variant, a rule,
+  or the execution of that strategy (research/dsr_family.json; recounted from the queue at every run, so later family forms raise the bar). A strategy whose DSR passes
+  at the WF count must have a family entry or it fails the clause ('DSR family (unwritten)'); held_back lists queue items that name the strategy but are not listed.
+  Effect today (not the reason): ladder@bn .980 -> .973 (33 forms), fspread_hold@pair 1.00 (54 forms); every other candidate already fails at the WF count; no verdict
+  changes. The stricter alternative (all ~800 forms: ladder .89) was rejected for (b), not for its effect.

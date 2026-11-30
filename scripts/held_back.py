@@ -39,24 +39,29 @@ def _fn(name: str, sc: dict) -> str:
     return "blend_nested" if base.startswith("blend_nested") else sc.get("strategy", base)
 
 
+def _mismatches(d: dict, fn: str, params: dict) -> int:
+    """Number of `fn` arguments on which the result's chosen config differs from the entry's params (missing = the default)."""
+    import inspect
+    from kripto.strategies import REGISTRY
+    if fn not in REGISTRY:
+        return 0
+    sig = inspect.signature(REGISTRY[fn]).parameters
+    rp = (d.get("robust") or {}).get("params") or {}
+    norm = lambda v: list(v) if isinstance(v, tuple) else v
+    n = 0
+    for k, par in sig.items():
+        if k in ("panel", "phase"):                       # components compared since 11-30 (a bnall blend of other legs was taken as HL blend's analogue)
+            continue
+        dflt = None if par.default is inspect.Parameter.empty else par.default
+        n += norm(rp.get(k, dflt)) != norm(params.get(k, dflt))
+    return n
+
+
 def _matches(d: dict, fn: str, params: dict) -> bool:
     """2026-11-28: a result counts for an entry only if the config it would trade agrees with the entry's params on every
     argument of `fn` (an argument missing on one side = the function default). Before, the newest file won, so a same-day
     re-run of another variant of the same function silently became an entry's gate evidence."""
-    import inspect
-    from kripto.strategies import REGISTRY
-    if fn not in REGISTRY:
-        return True
-    sig = inspect.signature(REGISTRY[fn]).parameters
-    rp = (d.get("robust") or {}).get("params") or {}
-    norm = lambda v: list(v) if isinstance(v, tuple) else v
-    for k, par in sig.items():
-        if k in ("panel", "components", "phase"):
-            continue
-        dflt = None if par.default is inspect.Parameter.empty else par.default
-        if norm(rp.get(k, dflt)) != norm(params.get(k, dflt)):
-            return False
-    return True
+    return _mismatches(d, fn, params) == 0
 
 
 def _latest(fn: str, ds: str, root: Path, params: dict | None = None) -> dict | None:
@@ -64,10 +69,8 @@ def _latest(fn: str, ds: str, root: Path, params: dict | None = None) -> dict | 
     if not files:
         return None
     docs = [json.loads(f.read_text()) for f in reversed(files)]
-    if params is not None:
-        for d in docs:
-            if _matches(d, fn, params):
-                return d
+    if params is not None:                                # exact match, else (11-30) the closest config, newest first on ties
+        return min(docs, key=lambda d: _mismatches(d, fn, params))
     return docs[0]
 
 
@@ -92,21 +95,64 @@ def evidence(name: str, sc: dict, root: Path = ROOT, overrides: dict | None = No
     d = _latest(fn, DS.get(venue, ""), root, sc.get("params", {})) if venue in DS else None
     if d:
         o = d.get("oos") or {}
+        e.update(dsr_src={k: o.get(k) for k in ("sharpe", "years", "dsr", "n_trials")})
         e.update(pick=o.get("sharpe"), dsr=o.get("dsr"), worst=(d.get("robust") or {}).get("worst"),
                  grid_med=_grid_median(d), source=f"results {fn}_{DS[venue]}")
         n = d.get("n_configs") or 0
         avg = d.get("oos_grid_avg")
         e["grid_avg"] = None if _mixed_sign(d) else (avg if avg is not None else (o.get("sharpe") if n == 1 else None))
     if venue == "hl":                                     # DSR on bnall where a Binance analogue exists; other venue = bnall
-        b = _latest(fn, "bnall_1d", root)
+        b = _latest(fn, "bnall_1d", root, sc.get("params", {}))
         if b:
             e["dsr"], e["other"] = (b.get("oos") or {}).get("dsr"), (b.get("oos") or {}).get("sharpe")
+            e["dsr_src"] = {k: (b.get("oos") or {}).get(k) for k in ("sharpe", "years", "dsr", "n_trials")}
     elif venue == "bn":
         h = _latest(fn, "hl_1d", root)
         if h:
             e["other"] = (h.get("oos") or {}).get("sharpe")
     ov = (overrides or {}).get(name) or {}
-    e.update({k: v for k, v in ov.items()})
+    e.update({k: v for k, v in ov.items() if k not in ("years", "n_trials")})
+    if "dsr" in ov:                                       # an overridden DSR carries its own sample for the family recount
+        e["dsr_src"] = {"sharpe": ov.get("pick"), "years": ov.get("years"), "dsr": ov["dsr"], "n_trials": ov.get("n_trials")}
+    return e
+
+
+def _forms_done(items: list[str], root: Path) -> int:
+    qf = root / "research" / "insilico_queue.json"
+    if not qf.exists():
+        return 0
+    want = set(items)
+    return sum(f.get("status") == "done" for it in json.loads(qf.read_text())["items"] if it["id"] in want for f in it.get("forms", []))
+
+
+def unlisted_family_items(name: str, fam: dict, root: Path = ROOT) -> list[str]:
+    """Queue items whose title names the strategy (base name, e.g. 'fspread_hold') but are neither listed nor excluded."""
+    qf = root / "research" / "insilico_queue.json"
+    if not qf.exists():
+        return []
+    base = name.split("@")[0]
+    known = set(fam.get("items", [])) | set(fam.get("excluded", {}))
+    return [it["id"] for it in json.loads(qf.read_text())["items"] if base in it.get("title", "") and it["id"] not in known]
+
+
+def apply_family(e: dict, name: str, families: dict, root: Path = ROOT) -> dict:
+    """DSRC (design.md 2026-11-30): N = stored walk-forward n_trials + InSilico forms done in the strategy's idea family.
+    Only a DSR that passes 0.9 at the stored N needs this (a larger N can only lower it). No family entry -> 'DSR family (unwritten)'."""
+    if e.get("dsr") is None or e["dsr"] <= 0.9:
+        return e
+    fam = families.get(name)
+    if fam is None:
+        e["dsr_family_missing"] = True
+        return e
+    src = e.get("dsr_src") or {}
+    if None in (src.get("sharpe"), src.get("years"), src.get("n_trials")):
+        e["dsr_family_missing"] = True
+        return e
+    from research.studies.dsr_trials import dsr_at
+    k = _forms_done(fam.get("items", []), root)
+    e["dsr_wf"], e["family_forms"] = e["dsr"], k
+    e["dsr"] = round(dsr_at(src["sharpe"], src["years"], src.get("dsr") or e["dsr"], int(src["n_trials"]), int(src["n_trials"]) + k)[0], 4)
+    e["family_unlisted"] = unlisted_family_items(name, fam, root)
     return e
 
 
@@ -114,6 +160,7 @@ CLAUSES = [
     ("pick>0.8", lambda e: e.get("pick") is not None and e["pick"] > 0.8),
     ("grid avg>0.8", lambda e: e.get("grid_avg") is not None and e["grid_avg"] > 0.8),
     ("DSR>0.9", lambda e: e.get("dsr") is not None and e["dsr"] > 0.9),
+    ("DSR family (unwritten)", lambda e: not e.get("dsr_family_missing")),
     ("worst>0", lambda e: e.get("worst") is not None and e["worst"] > 0),
     ("grid med>0", lambda e: e.get("grid_med") is not None and e["grid_med"] > 0),
     ("other venue>0", lambda e: e.get("other") is None or e["other"] > 0),   # only where testable
@@ -123,11 +170,13 @@ CLAUSES = [
 def table(root: Path = ROOT) -> list[dict]:
     cfg = json.loads((root / "config" / "strategies.json").read_text())
     ov = json.loads((root / "research" / "gate_evidence.json").read_text()) if (root / "research" / "gate_evidence.json").exists() else {}
+    ff = root / "research" / "dsr_family.json"
+    families = json.loads(ff.read_text()) if ff.exists() else {}
     rows = []
     for name, sc in cfg.items():
         if sc.get("status") == "retired":
             continue
-        e = evidence(name, sc, root, ov)
+        e = apply_family(evidence(name, sc, root, ov), name, families, root)
         key = {"pick>0.8": "pick", "grid avg>0.8": "grid_avg", "DSR>0.9": "dsr", "worst>0": "worst", "grid med>0": "grid_med"}
         fails = [(c + " (missing)") if c in key and e.get(key[c]) is None else c for c, ok in CLAUSES if not ok(e)]
         trading = sc.get("status") in ("incubation", "active") and (sc.get("alloc") or 0) > 0
@@ -143,11 +192,15 @@ def _f(x) -> str:
 def render(rows: list[dict]) -> str:
     out = ["| strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |",
            "|---|---|---|---|---|---|---|---|---|"]
+    notes = []
     for r in sorted(rows, key=lambda r: (len(r["fails"]), -(r.get("pick") or -9))):
+        if r.get("family_forms") is not None:
+            notes.append(f"{r['name']}: DSR {r['dsr_wf']:.3f} at the WF count -> {r['dsr']:.3f} with {r['family_forms']} family forms (DSRC)"
+                         + (f"; queue items naming it but not in research/dsr_family.json: {', '.join(r['family_unlisted'])}" if r.get("family_unlisted") else ""))
         why = ", ".join(r["fails"]) if r["fails"] else ("**none: HELD BACK WITHOUT A WRITTEN CLAUSE**" if r["held_back_unwritten"] else "none (trading)")
         out.append(f"| {r['name']} | {_f(r.get('pick'))} | {_f(r.get('grid_avg'))} | {_f(r.get('dsr'))} | {_f(r.get('worst'))} | "
                    f"{_f(r.get('grid_med'))} | {_f(r.get('other'))} | {r['status']} {r['alloc']} | {why} |")
-    return "\n".join(out)
+    return "\n".join(out + ([""] + notes if notes else []))
 
 
 def main(argv=None) -> int:

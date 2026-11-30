@@ -338,3 +338,23 @@ def test_breadth_scale_known_answer_and_blend_default_unchanged():
     pd.testing.assert_frame_equal(a, b)
     c = st.blend(p, components=comps, target_vol=0.2, unit_vol=0.2, breadth_n=5)
     assert c.shape == a.shape
+
+
+def test_short_exit_fund_known_answer():
+    """CSQX 2026-11-30: short_exit_fund=True equals the frozen study rule w.mask((w < 0) & (funding(t) <= 0), 0) on 1d bars;
+    the default is unchanged; longs are never touched."""
+    from kripto.strategies import carry, carry_trend
+    T, n = 400, 8
+    idx = pd.date_range("2024-01-01", periods=T, freq="1D", tz="UTC")
+    rng = np.random.default_rng(3)
+    cols = ["BTC"] + [f"C{i}" for i in range(n - 1)]
+    close = pd.DataFrame(100 * np.exp(np.cumsum(rng.normal(0, 0.03, (T, n)), 0)), idx, cols)
+    fund = pd.DataFrame(rng.normal(0.0002, 0.0006, (T, n)), idx, cols)
+    p = {"close": close, "volume": pd.DataFrame(1e8, idx, cols), "funding": fund, "high": close, "low": close}
+    for fn in (carry, carry_trend):
+        w0, w1 = fn(p, top_n=n), fn(p, top_n=n, short_exit_fund=True)
+        exp = w0.mask((w0 < 0) & (fund <= 0), 0.0)
+        pd.testing.assert_frame_equal(w1, exp)
+        hit = ((w0 < 0) & (fund <= 0)).to_numpy().sum()
+        assert hit > 20                                        # the rule binds in the toy
+        assert ((w1 > 0) == (w0 > 0)).all().all()              # longs untouched

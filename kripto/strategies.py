@@ -261,9 +261,10 @@ def xsrev(panel, lookback=3, top_n=30, target_vol=0.25, every_days=1, beta_neutr
 
 
 @register
-def carry(panel, lookback=7, top_n=30, target_vol=0.20, every_days=1, beta_neutral=True, phase=None):
+def carry(panel, lookback=7, top_n=30, target_vol=0.20, every_days=1, beta_neutral=True, phase=None, short_exit_fund=False):
     """Funding carry: short the assets whose longs pay the most funding, long those that receive.
-    Dollar (and optionally beta) neutral so the PnL is funding spread + residual returns."""
+    Dollar (and optionally beta) neutral so the PnL is funding spread + residual returns.
+    short_exit_fund (CSQX, prereg CSQ_short_exit_negative_funding 2026-11-30): see _short_exit_fund."""
     c = panel["close"]
     bpd = bars_per_day(c.index)
     f = panel["funding"].rolling(lookback * bpd, min_periods=bpd).mean()
@@ -271,7 +272,18 @@ def carry(panel, lookback=7, top_n=30, target_vol=0.20, every_days=1, beta_neutr
     w = xs_demean_rank(-f, mask)
     if beta_neutral:
         w = hedge_beta(w, beta_to(panel))
-    return scheduled(w, panel, every_days, target_vol, phase=phase)
+    w = scheduled(w, panel, every_days, target_vol, phase=phase)
+    return _short_exit_fund(w, panel) if short_exit_fund else w
+
+
+def _short_exit_fund(w: pd.DataFrame, panel) -> pd.DataFrame:
+    """CSQX (insilico CSQ 2026-11-30, frozen in research/is3/prereg.json): zero a held SHORT on any bar whose trailing one-day
+    funding sum is <= 0 (the short then pays carry, so its reason is gone). Applied to the FINAL weights (after the schedule and
+    the vol target), as in research/studies/is3_csq.py. On 1d bars the one-day sum is that day's funding (known at the decision close).
+    Only for books whose shorts are chosen BY funding (CSR 11-30: it does not generalise to xsmom/flow/tsmom)."""
+    bpd = bars_per_day(panel["close"].index)
+    fd = panel["funding"].rolling(bpd, min_periods=1).sum().reindex_like(w)
+    return w.mask((w < 0) & (fd <= 0), 0.0)
 
 
 @register
@@ -303,7 +315,7 @@ def funding_contra(panel, fast=1, slow=14, top_n=20, target_vol=0.20, every_days
 
 @register
 def carry_trend(panel, lookback=7, top_n=30, target_vol=0.20, every_days=1, lookbacks=(14, 28, 56),
-                beta_neutral=True, phase=None):
+                beta_neutral=True, phase=None, short_exit_fund=False):
     """Trend-conditioned carry (T1d): earn funding only where price trend agrees. Short names with
     above-median funding AND a negative trend; long names with below-median funding AND a positive trend.
     Rationale: on HL the highest-funding names are momentum squeezes; only fade crowding once trend turns."""
@@ -321,7 +333,8 @@ def carry_trend(panel, lookback=7, top_n=30, target_vol=0.20, every_days=1, look
     w = raw.fillna(0.0).where(mask.any(axis=1), np.nan)  # no agreeing names -> flat
     if beta_neutral:
         w = hedge_beta(w, beta_to(panel))
-    return scheduled(w, panel, every_days, target_vol, phase=phase)
+    w = scheduled(w, panel, every_days, target_vol, phase=phase)
+    return _short_exit_fund(w, panel) if short_exit_fund else w  # CSQX
 
 
 @register

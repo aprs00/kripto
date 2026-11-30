@@ -1,0 +1,41 @@
+{
+ "_note": "DSRC 2026-11-30 (design.md changelog 2026-11-30): the DSR clause counts N = walk-forward experiments (the result's stored n_trials) + every InSilico form DONE in the strategy's idea family: queue items whose forms tested a variant, a rule or the execution of THIS strategy on the history its walk-forward uses. scripts.held_back recounts the forms from research/insilico_queue.json each run, so later family forms raise the bar automatically. A strategy whose stored DSR passes 0.9 must have an entry here, or held_back fails it with 'DSR family (unwritten)'. held_back also lists queue items whose title names the strategy but are not in its entry: add them or say in `excluded` why not. Effective from the session after 2026-11-30 (HARD RULE 5).",
+ "ladder@bn": {
+  "items": [
+   "T1",
+   "E2",
+   "LD2",
+   "LD3",
+   "DLP",
+   "LDF",
+   "LDD"
+  ],
+  "excluded": {},
+  "source": "DSP2 11-29 research/is3/dsp2_ab.json family_all (25 forms); stored n_trials 77 + years 5.18 from registry 2026-11-23T01:57:46Z; + LDF, LDD (11-30, named the ladder; counted to stay conservative)"
+ },
+ "fspread_hold@pair": {
+  "items": [
+   "X1C",
+   "FSM",
+   "X1H",
+   "X1V",
+   "X1U",
+   "PBT",
+   "VRT",
+   "PAC",
+   "HFX",
+   "HFY",
+   "FSO",
+   "T9R",
+   "LVP",
+   "T3S",
+   "X1P",
+   "X1F",
+   "FSC",
+   "FSCP",
+   "FSCM"
+  ],
+  "excluded": {},
+  "source": "DSP2 11-29 family_all (47 forms) + FSC/FSCP (DSR3 11-29); + FSCM (11-30)"
+ }
+}

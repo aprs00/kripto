@@ -47,6 +47,22 @@ def job(args):
     return res
 
 
+WF_CAP = 6  # prompts/research.md: hard cap of new walk-forward experiments per session (strategy x dataset)
+
+
+def wf_today(registry: Path = OUT.parent / "registry.jsonl", day: str | None = None) -> int:
+    """Walk-forward experiments already logged today (UTC); 11-30: a run sheet of 7 passed the cap of 6 unnoticed."""
+    day = day or time.strftime("%Y-%m-%d", time.gmtime())
+    if not registry.exists():
+        return 0
+    n = 0
+    with registry.open() as f:
+        for line in f:
+            if line.startswith('{"ts": "' + day) and '"kind": "walk_forward"' in line:
+                n += 1
+    return n
+
+
 def probe(name, ds, grid, since, interval):
     import resource
     from kripto import research as R
@@ -76,6 +92,8 @@ if __name__ == "__main__":
     ap.add_argument("--probe", action="store_true",
                     help="measure the peak RAM of ONE evaluate (first config of each strategy x dataset, not logged) and exit; "
                          "do this before choosing --workers on a new or large dataset (2 GB per job, HARD RULE 4)")
+    ap.add_argument("--over-cap", metavar="REASON",
+                    help="run although today's walk-forwards would exceed the per-session cap (6, prompts/research.md); the reason is printed")
     a = ap.parse_args()
     if a.grids:
         spec = json.loads(Path(a.grids).read_text())
@@ -91,6 +109,12 @@ if __name__ == "__main__":
             print(f"probe {name} {ds} {interval}: peak RSS {gb:.2f} GB -> workers <= {max(0, int(2.0 // gb))} "
                   f"at 2 GB/job{'  OVER THE 2 GB LIMIT' if gb > 2.0 else ''}", flush=True)
         raise SystemExit(0)
+    done = wf_today()
+    if done + len(jobs) > WF_CAP:
+        msg = f"walk-forwards today (UTC): {done} done + {len(jobs)} planned > cap {WF_CAP} (each strategy x dataset counts, re-runs too)"
+        if not a.over_cap:
+            raise SystemExit(msg + ": refused. Drop jobs, or pass --over-cap '<reason>' and write the reason in the journal.")
+        print(f"WARNING {msg}; over cap because: {a.over_cap}", flush=True)
     with ProcessPoolExecutor(a.workers) as ex:
         for r in ex.map(job, jobs):
             print(brief(r), flush=True)

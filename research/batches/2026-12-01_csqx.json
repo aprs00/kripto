@@ -1,0 +1,5 @@
+{
+ "_note": "CSQX test arm: shipped params + short_exit_fund=True (kripto.strategies._short_exit_fund, known-answer test tests/test_strategies.py). Decision (prereg, verbatim): adopt into BOTH shipped configs only if, for BOTH carry and carry_trend, sr_diff(new, same-session base) diff >= +.1 with p_diff_le_0 <= .2 AND worst 4-d window not worse by > 2 pp; else no change. Since 11-30 also quote p_clear_thr_if_equal and require diff >= max(.1, 1.3 x se) (prompt rule for NEW decision rules; this prereg predates it, so report both and let the prereg decide). Seen at design: both samples (WF re-checks the harness). +2 DSR. Worst 4-d: compute from oos_daily (rolling 4-d sum min).",
+ "carry": {"lookback": [1], "every_days": [7], "short_exit_fund": [true]},
+ "carry_trend": {"lookback": [7], "every_days": [3], "short_exit_fund": [true]}
+}

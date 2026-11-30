@@ -152,3 +152,12 @@ def test_round_min_places_half_minimum_targets_at_the_minimum(tmp_path, monkeypa
     monkeypatch.setattr(research, "RISK", risk)
     rb = research.robustness("xsmom", _panel(), {"lookback": 14, "every_days": 1, "top_n": 6}, "t")
     assert "small_acct_round" in rb
+
+
+def test_wf_today_counts_only_todays_walk_forwards(tmp_path):
+    from scripts.research_run import wf_today
+    r = tmp_path / "registry.jsonl"
+    r.write_text('{"ts": "2026-11-30T06:41:00Z", "git": "x", "kind": "walk_forward", "strategy": "a"}\n'
+                 '{"ts": "2026-11-30T06:42:00Z", "git": "x", "kind": "evaluate", "strategy": "a"}\n'
+                 '{"ts": "2026-11-29T06:41:00Z", "git": "x", "kind": "walk_forward", "strategy": "b"}\n')
+    assert wf_today(r, "2026-11-30") == 1 and wf_today(r, "2026-11-29") == 1 and wf_today(r, "2026-12-01") == 0

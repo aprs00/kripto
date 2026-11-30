@@ -334,3 +334,11 @@ path that will really call it, not only its unit test.
 - 2026-11-30 (insilico): prompts/insilico.md's defer usage now includes the required "why" argument (the CLI rejected the documented form; one failed call this session).
 - 2026-11-30 (insilico WFP): walk_forward results store oos_daily; scripts/sr_diff.py gives the paired SR-difference test; prompts/research.md step 3 requires it next to every '+x SR' comparison. Why: the three Monday rules (+.1 SR) would clear by luck 11-40 % of the time when configs are equal; nobody could see that because daily OOS returns were not kept.
 - 2026-11-30 (insilico 05:0x): `insilico_queue add`'s similar-findings check now also searches the forms' text, matches on one identifier (snake_case strategy name or a code like FF1/T2b) and reads '->' index lines. Why: refill FFR repeated FF2 (friday_follow relative form) because the stale backlog line said 'untried' and the word-overlap check scored 2 < 3. Test added.
+- 2026-11-30 (research): **scripts.research_run refuses a run that would take today's walk-forwards (UTC) past the cap of 6** unless `--over-cap '<reason>'`
+  (wf_today counts registry lines; test). Why: the MBP run sheet (written by an InSilico session) planned 7 WFs, 4 of them same-session baselines, and this session ran
+  them without noticing the cap; baselines raise the DSR count like any WF. Next time the run sheet has to fit the cap or say why not.
+- 2026-11-30 (research): **scripts.held_back compares `components` and falls back to the closest config, not the newest file.** A same-day bnall `blend` run with
+  other legs (carry_trend/carry/xsmom) became the HL `blend` candidate's DSR evidence (.96, would have read as a held-back passer), and the NPC2 combo run became HL
+  blend_nested's other-venue number. Both were caught by reading the table after a batch; the general lesson: after any batch, re-run held_back and check that every
+  row's numbers come from the config the entry trades (tests/test_held_back.py::test_components_must_match).
+- 2026-11-30 (research): **DSRC: DSR trial count includes the strategy's idea-family InSilico forms** (research/dsr_family.json, held_back recounts; design.md changelog).
