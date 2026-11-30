@@ -12229,7 +12229,10 @@
     {
      "id": "b",
      "what": "if one feature has a monotone dose in explore: exclude (then RE-HEDGE, CSQH) the top-decile coin-days from carry@bn: SR, worst 4-d vs 50 random equal-count masks (F0), explore; then held-out 2024-26 once",
-     "status": "planned"
+     "status": "done",
+     "result": "explore, carry@bn alt shorts with retail ratio < 1.625 (explore 20th pct) masked + re-hedged: 2,538 cells = 21 % of short gross; SR 1.774 -> 1.863 (2021 3.43->3.52, 2022 -.07->-.21, 2023 1.72->1.94), worst 4-d -11.4 -> -11.7; 50 random equal-count re-hedged masks median 1.488 (p 0.00), worst4d median -12.8 (p .06). Selects losing shorts far better than chance, but vs keeping all: +.09 and 2022 worse -> fails every-year rule (pass3 11-24). No prereg.",
+     "date": "2026-11-30",
+     "evidence": "sqp_b_explore"
     },
     {
      "id": "c",
