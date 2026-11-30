@@ -1,0 +1,234 @@
+{
+ "n_fills_hl": 838,
+ "n_with_model": 838,
+ "corr_slip_col": 1.0,
+ "by_bucket": {
+  "<20": {
+   "n": 434,
+   "live": 1.03,
+   "live_med": 0.51,
+   "model": 5.62
+  },
+  "20-50": {
+   "n": 238,
+   "live": 2.17,
+   "live_med": 0.94,
+   "model": 6.41
+  },
+  "50-200": {
+   "n": 137,
+   "live": 1.75,
+   "live_med": 0.66,
+   "model": 6.21
+  },
+  ">200": {
+   "n": 29,
+   "live": 9.54,
+   "live_med": 0.88,
+   "model": 9.39
+  }
+ },
+ "big": {
+  "n": 29,
+  "days": 12,
+  "live": 9.54,
+  "model": 9.39,
+  "ratio": 1.015,
+  "ratio_ci90": [
+   0.245,
+   1.683
+  ],
+  "per_coin": {
+   "ARB": {
+    "n": 1,
+    "live": 0.9,
+    "model": 10.1,
+    "notional": 203
+   },
+   "BTC": {
+    "n": 8,
+    "live": 0.2,
+    "model": 1.5,
+    "notional": 367
+   },
+   "GRAM": {
+    "n": 1,
+    "live": 3.7,
+    "model": 6.9,
+    "notional": 202
+   },
+   "INIT": {
+    "n": 1,
+    "live": 12.2,
+    "model": 18.5,
+    "notional": 201
+   },
+   "LIT": {
+    "n": 2,
+    "live": 0.6,
+    "model": 4.9,
+    "notional": 203
+   },
+   "STRK": {
+    "n": 2,
+    "live": 3.1,
+    "model": 13.5,
+    "notional": 208
+   },
+   "TAO": {
+    "n": 1,
+    "live": 0.5,
+    "model": 10.1,
+    "notional": 207
+   },
+   "TRUMP": {
+    "n": 1,
+    "live": 0.9,
+    "model": 7.1,
+    "notional": 202
+   },
+   "UNI": {
+    "n": 1,
+    "live": 0.4,
+    "model": 4.8,
+    "notional": 216
+   },
+   "VVV": {
+    "n": 1,
+    "live": 2.0,
+    "model": 4.4,
+    "notional": 302
+   },
+   "WLD": {
+    "n": 1,
+    "live": 0.2,
+    "model": 9.1,
+    "notional": 204
+   },
+   "XMR": {
+    "n": 1,
+    "live": 0.1,
+    "model": 3.0,
+    "notional": 200
+   },
+   "XTEN": {
+    "n": 6,
+    "live": 40.6,
+    "model": 22.7,
+    "notional": 346
+   },
+   "kPEPE": {
+    "n": 2,
+    "live": 1.5,
+    "model": 6.4,
+    "notional": 222
+   }
+  },
+  "books": {
+   "shadow:fspread_hold@pair": 11,
+   "shadow:xsmom_k": 5,
+   "shadow:listing_short": 4,
+   "shadow:blend": 4,
+   "shadow:blend_nested": 4,
+   "shadow:blend_nested_lam1": 1
+  },
+  "max_cost": 60.5
+ },
+ "b_matched": 838,
+ "b_by_bucket": {
+  "<20": {
+   "n": 434,
+   "cost": 1.03,
+   "half_spread": 1.02,
+   "walk": 0.01,
+   "size_touch_med": 0.02,
+   "beyond10": 0
+  },
+  "20-50": {
+   "n": 238,
+   "cost": 2.17,
+   "half_spread": 2.02,
+   "walk": 0.15,
+   "size_touch_med": 0.04,
+   "beyond10": 0
+  },
+  "50-200": {
+   "n": 137,
+   "cost": 1.75,
+   "half_spread": 1.46,
+   "walk": 0.3,
+   "size_touch_med": 0.13,
+   "beyond10": 0
+  },
+  ">200": {
+   "n": 29,
+   "cost": 9.54,
+   "half_spread": 6.72,
+   "walk": 2.82,
+   "size_touch_med": 0.56,
+   "beyond10": 0
+  }
+ },
+ "b_dose_size_touch": {
+  "0": {
+   "n": 168,
+   "size_touch_med": 0.0,
+   "walk": -0.0,
+   "cost": 0.45,
+   "model": 3.01
+  },
+  "1": {
+   "n": 167,
+   "size_touch_med": 0.01,
+   "walk": 0.0,
+   "cost": 1.1,
+   "model": 5.75
+  },
+  "2": {
+   "n": 168,
+   "size_touch_med": 0.03,
+   "walk": 0.0,
+   "cost": 1.22,
+   "model": 6.78
+  },
+  "3": {
+   "n": 167,
+   "size_touch_med": 0.1,
+   "walk": -0.0,
+   "cost": 1.32,
+   "model": 6.68
+  },
+  "4": {
+   "n": 168,
+   "size_touch_med": 0.65,
+   "walk": 0.95,
+   "cost": 4.73,
+   "model": 8.14
+  }
+ },
+ "b_exact_snapshot_share": 0.582,
+ "b_mid_check_bp_med": 0.0,
+ "b_big": {
+  "n": 29,
+  "half_spread": 6.72,
+  "walk": 2.82,
+  "size_touch_med": 0.56,
+  "beyond10": 0,
+  "per_coin_walk": {
+   "ARB": -0.0,
+   "BTC": 0.1,
+   "GRAM": -0.0,
+   "INIT": 9.9,
+   "LIT": 0.0,
+   "STRK": 0.0,
+   "TAO": 0.0,
+   "TRUMP": 0.0,
+   "UNI": 0.2,
+   "VVV": 0.0,
+   "WLD": 0.0,
+   "XMR": 0.0,
+   "XTEN": 11.8,
+   "kPEPE": -0.0
+  }
+ }
+}

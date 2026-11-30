@@ -2255,3 +2255,10 @@ NRP a/b/c (nrp_ab.json): H4 keeps both configs at 11-03; bnall gap .13 (carry 2n
 FWDF a/b/c (fwdf_a.json): fee step on BN forward ledger <= 2 bp; forward_score one-dataset mode clobbers forward.json (backlog FWDS). CLOSED OPEN.
 MBDA a/b/c (mbda_a/bc.json): main_bn disaster clock base 949.78 @ 11-30 00:21Z in risk.json; health.disaster_check WARNs on breach (sticky until ack), known-answer test; today +0.25 % vs -10.3 %. CLOSED OPEN.
 TWV c (twv_d.json): twin_check OK 0 violations after the 11-30 00:14 pair step (GRAM two-legged). d partial: 8 non-small fills since 17:10 (all pair), 0 below band; BN books trade bar D at D 04:xx -> d rerun after 05:00 (study is3_twv_d.py).
+
+## EXP2 HL large-order slippage at n 38 (think-through 00:5x UTC 11-30, before any run)
+No chat records (backlog EXPS). EXP 11-29: HL live fills > $200 cost 13.8 bp vs model 9.6 (n 18); every other cell below model. The model is a function of notional / daily volume;
+ real impact on a taker sweep is set by size vs the resting depth at the touch at that minute, which the daily-volume proxy cannot see (thin alts at 00:00-00:15 UTC rebalance time may have
+ thin books). Unstated: the > $200 fills are almost all HL main / shadow rebalances on a few coins; per-coin luck (one name with a wide spread) can make the mean. Change my mind: day-clustered
+ 90 % interval of live/model ratio above 1.3 at n >= 38 AND slip rising with size/touch-depth -> recalibrate (at n 60 per EXPS); interval spanning 1 or excess from 1-2 coins -> noise, wait.
+EXP2 a/b/c (is3_exp2.py, exp2_ab.json): HL >$200 live/model 1.02 [.25, 1.68] n 29; excess = XTEN day-1 listing short (spread 44-60 bp vs model 23); cost = half-spread, walk ~0, never past 10 levels. CLOSED OPEN; backlog LSC.

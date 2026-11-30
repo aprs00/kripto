@@ -11145,27 +11145,39 @@
    "group": "T",
    "title": "HL large-order slippage at n 38 (EXP: live HL fills > $200 13.8 bp vs model 9.6 at n 18): is the excess real, where is it, and does the L2 depth explain it",
    "src": "backlog EXPS (insilico EXP 11-29, research/is3/exp_b.json)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T00:51",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: is3_exp_b HL part only (hl 1d panel, no bnall): live/model ratio for fills > $200, n, bootstrap 90 % interval, per-coin; vs <= $200 cells",
-     "status": "planned"
+     "status": "done",
+     "result": "HL fills 11-12..11-30 n 838 (incl pair HL legs): live/model <20 1.0/5.6, 20-50 2.2/6.4, 50-200 1.8/6.2, >200 9.5/9.4 bp (n 29, 12 days); ratio 1.02 [.25, 1.68] day-clustered; median .9 bp; excess = XTEN 6 fills 40.6 vs 22.7 (day-1 listing short 11-16, spread 44-60 bp), every other coin below model",
+     "date": "2026-11-30",
+     "evidence": "exp2_ab"
     },
     {
      "id": "b",
      "what": "b: what he does not say: impact is a function of size relative to the book at the touch, not of notional: match each HL fill to the nearest data/hl/l2 snapshot (same hour) and plot slip vs size / touch depth (dose-response, deciles); thin names vs BTC/ETH/SOL",
-     "status": "planned"
+     "status": "done",
+     "result": "L2 snapshots matched 838/838 (58 % exact): cost = half-spread (>200: 6.7 of 9.5 bp) + walk 2.8 (INIT 9.9, XTEN 11.8, rest ~0); never beyond the 10 stored levels; size/touch top quintile walk .95 bp, cost 4.7 vs model 8.1. Impact is not the issue; a new listing's day-1 spread is",
+     "date": "2026-11-30",
+     "evidence": "exp2_ab"
     },
     {
      "id": "c",
      "what": "c: verdict per the EXPS rule (>= 60 fills, > 1.3x model -> recalibrate the HL impact term); if n < 60, the MDE of the ratio at n 38 and the date n 60 is reached at the current fill rate",
-     "status": "planned"
+     "status": "done",
+     "result": "EXPS rule not met (ratio 1.02 < 1.3, n 29 < 60; n 60 at ~12-19 at 1.6/day); no recalibration; model conservative 3-6x on ordinary coins. Listing day-1 spread (live 48-60 bp entry vs model 23) is a listing_short cost question -> backlog LSC",
+     "date": "2026-11-30",
+     "evidence": "exp2_ab"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "HL large-fill excess is one day-1 listing (XTEN spread 44-60 bp); elsewhere model 3-6x conservative; impact walk ~0; EXPS re-check at n 60 (~12-19)",
+   "closed": "2026-11-30"
   }
  ]
 }
