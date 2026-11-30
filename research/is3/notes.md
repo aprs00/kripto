@@ -2485,3 +2485,4 @@ SQPL a/b/c (is3_sqpl.py, sqpl.json): ratio = slow trait (lag1 64 %/110 % of gap;
 No chat records. The trait (retail-shorted coins squeeze ~2x more) should matter for ANY short leg; flow/xsmom pick shorts by price/flow, so their shorts are losers, where retail may already be short
  (T5D: no mean effect on losers' shorts). Frozen: lag 1, thr 1.6253, x .5, re-hedge; no tuning. Criterion in the item. Expect weaker than carry (carry's shorts are pumps; xsmom's are dumps).
 SQR a/b/c (is3_sqr.py, sqr.json): lag-1 rule beats random masks 6/6 but plain only 3/6 (xsmom +.08/+.13, main_bn mix ho -.16). CLOSED FEATURE.
+SQLG a (scripts/squeeze_ledger.py retail flag, tests, sqlg_a.json): live EVAA flagged, AKE not. b/c (non-squeeze controls, power) due for the next session.

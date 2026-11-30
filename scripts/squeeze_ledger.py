@@ -59,6 +59,33 @@ def bars(coin: str):
     return pd.Series(d.c.astype(float).to_numpy(), index=pd.to_datetime(d.t, unit="ms", utc=True) + pd.Timedelta(hours=4)).sort_index()
 
 
+RETAIL_THR = 1.6253   # SQP prereg threshold (explore 20th pct of carry alt shorts' all_acct_ls)
+_RL: dict = {}
+
+
+def retail_ratio(coin: str, day, lag: int = 1, mdir: Path | None = None) -> float:
+    """Binance retail account long/short ratio (all_acct_ls, last 5-min print) of the UTC day `lag` days before `day` (SQP/SQR feature;
+    lag 1 = what live can know: metrics come from next-day archives). NaN when the coin has no metrics file or no print that day."""
+    mdir = mdir or ROOT / "data" / "bn" / "metrics_full"
+    key = (str(mdir), coin)
+    if key not in _RL:
+        f = mdir / f"{coin}USDT.parquet"
+        if not f.exists():
+            _RL[key] = None
+        else:
+            d = pd.read_parquet(f, columns=["t", "all_acct_ls"])
+            t = pd.to_datetime(d.t, utc=True)
+            _RL[key] = d.all_acct_ls.groupby(t.dt.floor("D").to_numpy()).last()
+    s = _RL[key]
+    if s is None:
+        return float("nan")
+    k = pd.Timestamp(day).tz_convert("UTC").floor("D") - pd.Timedelta(days=lag) if pd.Timestamp(day).tzinfo else pd.Timestamp(day).floor("D") - pd.Timedelta(days=lag)
+    k = k.tz_localize(None) if k.tzinfo else k
+    idx = s.index.tz_localize(None) if getattr(s.index, "tz", None) is not None else s.index
+    v = pd.Series(s.to_numpy(), idx).get(k)
+    return float(v) if v is not None else float("nan")
+
+
 def book_ledger(fills: pd.DataFrame, eq: pd.DataFrame, book: str, K: float) -> dict:
     f = fills[fills.book == book].sort_values("ts")
     e = eq[eq.book == book].set_index("ts").equity.sort_index()
@@ -80,7 +107,10 @@ def book_ledger(fills: pd.DataFrame, eq: pd.DataFrame, book: str, K: float) -> d
         ee = e.reindex(e.index.union(grid)).ffill().reindex(grid)
         r = simulate(qq, b.reindex(grid), ee, [t for t in reb_ts if t in set(grid)], K)
         if r["trims"]:
-            rows.append({"coin": coin, **r})
+            t0 = pd.Timestamp(r["trims"][0]["ts"])
+            rl = {f"retail_ls_lag{k}": round(retail_ratio(coin, t0, k), 3) for k in (1, 2)}
+            rl["retail_flag"] = bool(rl["retail_ls_lag1"] < RETAIL_THR) if rl["retail_ls_lag1"] == rl["retail_ls_lag1"] else None
+            rows.append({"coin": coin, **rl, **r})
     eq0 = float(e.iloc[0]) if len(e) else np.nan
     tot = sum(x["saved_usd"] for x in rows)
     return {"book": book, "events": sum(len(x["trims"]) for x in rows), "coins": len(rows), "saved_usd": round(tot, 2),
@@ -99,7 +129,7 @@ def main(argv=None):
     books = [a.book] if a.book else sorted(fills.book.unique())
     out = [book_ledger(fills, eq, b, a.k) for b in books]
     for o in out:
-        top = ", ".join(f"{x['coin']} {x['saved_usd']:+.0f}" for x in o["by_coin"][:3])
+        top = ", ".join(f"{x['coin']} {x['saved_usd']:+.0f} (retail {x['retail_ls_lag1']}{' FLAG' if x['retail_flag'] else ''})" for x in o["by_coin"][:3])
         print(f"{o['book']:28s} events {o['events']:3d} coins {o['coins']:2d} saved {o['saved_usd']:+9.2f} USD ({o['saved_pct_start_equity']}%)  {top}"
               + (f"  [no 4h bars: {len(o['missing_bars'])}]" if o["missing_bars"] else ""))
     if a.json:

@@ -12399,7 +12399,10 @@
     {
      "id": "a",
      "what": "scripts/squeeze_ledger.py: per episode (coin, first trim ts) add retail all_acct_ls of the 1 and 2 days before (data/bn/metrics_full) and flag < 1.6253; test with a synthetic metrics file; run on live books (expect EVAA flagged, AKE not)",
-     "status": "planned"
+     "status": "done",
+     "result": "squeeze_ledger: per episode retail_ls_lag1/lag2 + retail_flag (< 1.6253), retail_ratio() with a synthetic known-answer test; live: EVAA flagged (lag1 .566 = 11-28; 11-27 1.48 also < thr), AKE not (2.134). Lag is relative to the first trim's day; for a trim at 00:00 'lag 1' is the day that just closed (live sees it next day).",
+     "date": "2026-11-30",
+     "evidence": "sqlg_a"
     },
     {
      "id": "b",
