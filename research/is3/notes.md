@@ -2547,3 +2547,13 @@ DQY a-c (dqy.json): young 9-16 % of delistings, same median, p5 -58 vs -20 %: ha
 No chat records. Pure consolidation: today's sizing/latency/population choices change the book's numbers (DSB quoted 10 %, max 4, seasoned only). Expect lower ann and DD than DSB (7.5 % < 10 %),
  young adds ~14 % more events at half size. No choice is re-made here; the card only replays the frozen spec. A worse-than-DSB SR would be expected only from the A+2h entry (DQL: -0.02 pp, none).
 DQR a-c (is3_dqr.py, dqr_spec.json): frozen spec replay SR 1.79, +26.6 %/yr, DD -12.1, worst event -8.8 %; old DSB spec reproduced exactly; $200 identical. CLOSED OPEN (spec card).
+
+## DQX DSQ walk-forward blockers (think-through 20:5x UTC 11-30, before any run)
+No chat records (source = backlog DQW). The WF needs an event list; the study's A (first 5x $vol hour in [S-240h, S-24h]) is computed from S, which is only public after the notice.
+Lookahead exists iff A comes BEFORE the public notice (leak-driven volume). No announcement timestamps on disk (exchangeInfo keeps deliveryDate, not the notice time; the live ledger has 0 events),
+ so form a bounds it two ways: (i) shape: a notice is a STEP (volume at A-6..A-1 near base, A-hour return negative, A hour-of-day clustered on Binance's publishing hours); a leak is a RAMP (spread hours, elevated pre-A volume);
+ (ii) P&L if the true notice were 24/48/72 h after A (entry delayed, exit fixed): if the edge survives a 72-h delay, lookahead cannot explain it. Unstated: the volume spike may also be an EARLIER exchange's
+ delisting (Bybit/OKX) or a project announcement, which is public too -> earlier-than-Binance A is still public information, not lookahead.
+Change my mind: >= 25 % of events with a ramp (pre-A 6-h $vol > 2x base) AND the edge gone at +48 h -> WF must use a delayed entry or is not honest. b: coverage table; c: daily replay vs hourly (expect -1.8 pp/event).
+DQX a (is3_dqx.py a, dqx_a.json, dqx_a2.json): no notice timestamps on disk. 60 % of events had a >5x spike in the 72 h before the window -> A is usually after the market knew (late, not early).
+ Edge survives a hypothetical notice 24/48 h after A (median 14.3/10.4 %, day-t 3.6/3.2). Ramp events (28 %) earn MORE (+30 % median), mostly with a pre-window spike = earlier public news. Lookahead bounded; WF uses A + a +24 h line.

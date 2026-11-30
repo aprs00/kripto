@@ -12838,14 +12838,17 @@
    "group": "T",
    "title": "DQW blockers before the delist_short walk-forward (the only route of the DSQ edge into main_bn's money): lookahead of the announcement proxy, data coverage, daily-entry cost",
    "src": "backlog DQW (11-30 research), DSQ/DQL/DQR (research/is3/dqr_spec.json), research/studies/is3_dsq2.py, scripts/delist_ledger.py",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T20:30",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "lookahead: for every historical event with an independent announcement timestamp available on disk (cached exchangeInfo snapshots' first sight of deliveryDate, delist_ledger, live fixture events), hours between the volume-spike proxy A and that first sight; count events where A precedes the public notice; if no independent timestamp exists, say so and bound the risk by the P&L of the A..A+24h window (DQL)",
-     "status": "planned"
+     "status": "done",
+     "result": "0 independent notice timestamps on disk (exchangeInfo keeps deliveryDate only; ledger 0 events). Bound: 60 % of 92 seasoned events had a >5x $vol spike in the 72 h BEFORE the detection window (S-240h) -> the market knew earlier, A is usually LATE, not early; ramp events (pre-6h $vol >2x base, 28 %) are 73 % of that kind and earn more (median +30 vs +12 %). If the true notice were 24/48/72 h after A: matched n 84 mean 18.8/16.9/14.4/11.3 %, median 17.5/14.3/10.4/8.4, day-t 4.4/3.6/3.2/1.9. A hour-of-day weakly clustered (top-3 hours 28 %). Verdict: lookahead cannot explain the edge; WF may use A, with a +24 h sensitivity line",
+     "date": "2026-11-30",
+     "evidence": "dqx_a"
     },
     {
      "id": "b",

@@ -1,0 +1,36 @@
+{
+ "by_ramp": [
+  {
+   "ramp": false,
+   "n": 66,
+   "lead_med": 192.0,
+   "at_window_start": 0.121,
+   "pre_window_spike": 0.545,
+   "pnl_med": 0.119
+  },
+  {
+   "ramp": true,
+   "n": 26,
+   "lead_med": 226.0,
+   "at_window_start": 0.346,
+   "pre_window_spike": 0.731,
+   "pnl_med": 0.3
+  }
+ ],
+ "share_A_within_6h_of_window_start": 0.18,
+ "share_spike_before_window": 0.6,
+ "pnl_by_spike_before_window": [
+  {
+   "pre_window_hit": false,
+   "size": 37,
+   "median": 0.147,
+   "mean": 0.18
+  },
+  {
+   "pre_window_hit": true,
+   "size": 55,
+   "median": 0.188,
+   "mean": 0.183
+  }
+ ]
+}
