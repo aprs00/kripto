@@ -12432,27 +12432,38 @@
    "group": "T",
    "title": "Mirror of SQP on LONG legs: does a retail long-heavy ratio (all_acct_ls high) flag dump-prone longs in flow@bn / carry@bn / main_bn mix?",
    "src": "insilico SQP/SQR 11-30 (ratio ranks bad shorts 6/6 vs random)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T11:47",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "explore 2021-23: alt long coin-days of flow@bn and carry@bn (bnall 1d): next-day dump rate (low / prev close < -30 % or close < -3 sigma) and long P&L by pooled and within-day retail-ratio quintile at lag 1 (SQP lag convention), ex-BTC; dose, day-clustered t",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 2021-23 alt long coin-days, lag-1 ratio (median 1.84 flow / 2.25 carry): dump rate pooled quintiles flow 1.26/1.01/.58/.87/1.45 %, carry 1.03/.88/.98/.93/1.42 % (U-shaped, top +40 % in pooled only), within-day top-minus-bottom -.27/-.37 pp (t -.86/-1.24, reversed). Long P&L within-day 57/10/-10/-2/-14 (flow), 55/-12/-8/-6/-8 bp/d (carry): the BOTTOM (retail-short) quintile wins = SQP's squeeze-up trait. Means only (fat-tailed).",
+     "date": "2026-11-30",
+     "evidence": "dpl_a"
     },
     {
      "id": "b",
      "what": "if a monotone dose: frozen half-size of the top-ratio quintile longs (thr = explore 80th pct), re-hedged, vs 50 random equal-count masks, explore; written: every explore year >= plain AND placebo p <= .1 -> prereg + held-out once",
-     "status": "planned"
+     "status": "skipped",
+     "result": "precondition (monotone dump-rate dose) not met in explore; a top-quintile long filter would be tuning a U-shape",
+     "date": "2026-11-30"
     },
     {
      "id": "c",
      "what": "if no dose: diagnose (retail long-heaviness is the normal state, longs' dumps are market-wide) and write whether the ratio is a short-side-only trait",
-     "status": "planned"
+     "status": "done",
+     "result": "diagnosis: retail long-heaviness is the normal state (medians 1.8-2.3) and long-leg dumps are market-wide (no within-day dose); the ratio's information is one trait, squeeze-UP of retail-short coins, which hurts shorts (SQP) and pays longs (+55 bp/d bottom quintile). Short-side-only as a risk flag; the long-side gain is the same event seen from the other side, already inside the books.",
+     "date": "2026-11-30",
+     "evidence": "dpl_a"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "no dump-rate dose for long legs (within-day reversed); the retail ratio carries one trait, retail-short coins squeeze up, visible as short losses (SQP) and long gains here; nothing new to trade on the long side",
+   "closed": "2026-11-30"
   },
   {
    "id": "SQB",

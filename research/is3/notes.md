@@ -2488,3 +2488,9 @@ SQR a/b/c (is3_sqr.py, sqr.json): lag-1 rule beats random masks 6/6 but plain on
 SQLG a (scripts/squeeze_ledger.py retail flag, tests, sqlg_a.json): live EVAA flagged, AKE not. b/c (non-squeeze controls, power) due for the next session.
 SQLG a fix: the ledger's lag 1 (day before the trim day) = SQP lag 0 (not live-usable); flag now uses lag 2 (= SQP lag 1). EVAA 1.48 flagged, AKE 2.05 not: unchanged.
 SQLG b/c (is3_sqlg.py, sqlg_bc.json): live 442 short coin-days: flagged 2.1 % vs .5 % squeezes; power 2,458 coin-days ~2027-03-15; forward clause in backlog SQF. CLOSED OPEN.
+
+## DPL retail ratio on LONG legs (think-through 11:4x UTC 11-30, before any run)
+No chat records. SQP: retail-short coins squeeze our shorts ~2x more (slow trait). Mirror: retail-long-heavy coins should dump more (longs liquidated), hurting our longs. But retail is long-biased
+ almost everywhere (median ratio > 1.5), so the long-side tail may be market-wide (crashes hit all longs) and the ratio carry little extra. Lag 1 (live-usable). Change my mind: top-quintile dump
+ rate >= 1.5x base with a monotone dose, within-day too -> filter test (form b); flat -> short-side-only trait.
+DPL a/b/c (is3_dpl.py, dpl_a.json): no dump dose on longs; bottom-ratio longs +55 bp/d = the same squeeze-up trait. CLOSED OPEN.
