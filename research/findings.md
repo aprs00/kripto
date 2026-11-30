@@ -212,7 +212,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - RLG live main_bn gross ~1.45x the research replica (2026-11-29 insilico, research/studies/is3_rlg*.py, not registered) → OPEN (a state of 4h vol estimation, not a bias)
 - FSC fspread_hold@pair income compression (2026-11-29 insilico, research/studies/is3_fsc.py, not registered) → OPEN (structural convergence; expect 0–2 %/yr, falling)
 - L2 Binance liquidation prints vs HL dumps, cascades vs ordinary dumps (2026-11-30 insilico, research/studies/is3_l2liq.py, not registered) → OPEN (prints add nothing; ta…
-- ADS persistent skill of HL large-taker addresses (2026-11-30 insilico, research/studies/is3_ads.py, not registered) → DEAD (1–4 h horizon, 18 days)
+- ADS persistent skill of HL large-taker addresses (2026-11-30 insilico, research/studies/is3_ads.py, not registered) → DEAD (4 forms, 1 h–24 h, 18 days)
 <!-- /INDEX -->
 
 ## Cross-cutting lessons (apply to everything)
@@ -1320,7 +1320,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Tail z ≤ −5 with heavy prints, 5-min fade: +21 bp (n 40, 8 d, p .09, ex-top3 −8) vs light +2: the lshock direction, noise-level n. Frozen forward: prereg L2_tail_heavy_fade_5m (verdict at n ≥ 300).
 - V1E (same session, research/studies/is3_v1e*.py): HL top-10 depth does not predict next-hour vol beyond trailing vol; 2σ-hour fade only in thin books (+38 bp n 85, p .24) → prereg V1E_thin_fade_h180, scored 12-14.
 
-### ADS persistent skill of HL large-taker addresses (2026-11-30 insilico, research/studies/is3_ads.py, not registered) → DEAD (1–4 h horizon, 18 days)
+### ADS persistent skill of HL large-taker addresses (2026-11-30 insilico, research/studies/is3_ads.py, not registered) → DEAD (4 forms, 1 h–24 h, 18 days)
 - kripto/flow.py `big` (≥ $20k net per coin-minute, 15k addresses) → 157k address × coin × hour episodes, 11-12..29; score = side × (coin − equal-weight HL return), entry next minute close.
 - Dispersion of per-address t (470 addresses, 11-12..20) 1.12 vs shuffled-address placebo 1.17: no skill heterogeneity; between-halves rank corr −.02 (placebo ±.12).
-- Following the explore-top decile in 11-21..29: +1.1 bp (1 h) / +1.5 (4 h) vs 13 bp taker round trip; same coin-hour-side others +1.8/+2.8. Revisit only with a new angle (multi-week, listing-day accounts).
+- Following the explore-top decile in 11-21..29: +1.1 bp (1 h) / +1.5 (4 h) vs 13 bp taker round trip. Form d (≥ $250k, 24 h): rho .02, follow-top −2.8 bp (MDE 12). Revisit only multi-week or listing-day accounts.

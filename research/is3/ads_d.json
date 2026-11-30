@@ -1,0 +1,23 @@
+{
+ "episodes": 29150,
+ "addrs": 3081,
+ "addr_explore": 398,
+ "addr_both": 174,
+ "rho": 0.022,
+ "placebo_rho_q05_q95": [
+  -0.114,
+  0.121
+ ],
+ "t_sd": 1.178,
+ "follow_top_quintile_test": [
+  1557,
+  -2.8,
+  -0.64
+ ],
+ "all_test": [
+  12113,
+  -4.0,
+  -1.26
+ ],
+ "mde80_follow_bp": 12.4
+}

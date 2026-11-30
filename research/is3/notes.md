@@ -2304,3 +2304,4 @@ No chat records (HL-only angle; Toth: persistent flow = one investor splitting a
  will look skilled by luck, so only out-of-sample persistence counts (first half -> second half), against a shuffled-address placebo, market-adjusted (HL fell in Nov: raw sign x return rewards sellers).
  Change my mind: explore-top-decile addresses earn > 13 bp per followed event at 1h/4h in the second half AND rank corr of skill > .1 (placebo ~0) -> prereg forward; corr ~0 -> skill is luck here (OPEN, too few days?).
 ADS a/b/c (is3_ads.py, ads_abc.json): HL large-taker addresses: skill dispersion = placebo, between-halves rho -.02, top decile +1-2 bp vs 13 bp costs. CLOSED DEAD (18 d, 1-4 h horizon).
+ADS d (ads_d.json): >= $250k, 24 h: rho .02, follow-top -2.8 bp (MDE 12). DEAD stands (4 forms).
