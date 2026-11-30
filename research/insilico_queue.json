@@ -12671,6 +12671,74 @@
    "verdict": "OPEN",
    "reason": "sizing rule: explore picked 12.5 %/event but explore had no >100 % squeeze and the frozen f failed its worst-event bound on confirm (HFT -120 %); build at 7.5 %/event (worst seen -131 % -> -9.8 % of book), max 8 open; batches correlated (ICC .6)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQL",
+   "prio": 1.1,
+   "group": "T",
+   "title": "DSQ entry latency: the live ledger sees a delisting only at the daily exchangeInfo refresh (01:17 UTC); what does a 0-24 h late entry cost, and should the build refresh hourly",
+   "src": "DQB 11-28 (first 24 h = -2.1 of -17.7 % median drift), DQP 11-30, kripto/venue_bn.py exchangeInfo cache",
+   "status": "closed",
+   "due": "2026-11-30T12:55",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "P&L of the 92 uncrowded events by entry delay after the detected announcement: +1/+6/+12/+24/+25 h (exit unchanged S-24h): mean, median, day-clustered t of (delay - +1h)",
+     "status": "done",
+     "result": "92 events: +1h mean 18.1 / med 17.2 %; +6h -0.4 pp (t -1.4), +12h -1.2, +24h -2.1 (med -1.2, t -1.8), +25h -2.5 (t -2.2): slow monotone decay; written rule (>= 2 pp median AND t > 2 at +24h) NOT met",
+     "date": "2026-11-30",
+     "evidence": "dql"
+    },
+    {
+     "id": "b",
+     "what": "the daily cache's delay distribution: announcement hours (detected A) vs the next 01:17 refresh -> expected delay and expected cost per event; same for an hourly refresh",
+     "status": "done",
+     "result": "daily cache (01:17 refresh) delays entry 15 h median: -1.8 pp mean / -0.6 median per event (t -1.8, ~10 % of the edge); hourly refresh (A+2h) = +1h exactly (-0.02 pp)",
+     "date": "2026-11-30",
+     "evidence": "dql"
+    },
+    {
+     "id": "c",
+     "what": "request cost of an hourly exchangeInfo refresh (weight, bytes, shared IP) vs the measured gain; write the build recommendation (hourly or keep daily) with numbers",
+     "status": "done",
+     "result": "exchangeInfo = weight 1, 1.3 MB: hourly = 24 req / 31 MB a day (polite); worth ~1.8 pp x 7.5 % x ~59 events/yr ~ 8 % of book/yr if the edge holds. Build: refresh exchangeInfo hourly for the ledger (not significant alone, but near-free); daily stays acceptable",
+     "date": "2026-11-30",
+     "evidence": "dql"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "latency decays slowly (+24 h -2.1 pp mean, t -1.8; daily cache -1.8 pp, 10 % of the edge); written significance rule not met, but an hourly exchangeInfo refresh is near-free (weight 1) -> recommended in the build",
+   "closed": "2026-11-30"
+  },
+  {
+   "id": "DKS",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Kill switch vs the DSQ event book: would the -25 % book kill switch stop a 7.5 %/event delisting-short book by noise within a year",
+   "src": "KS1/KSW (vol-scaled kill proposal), DSZ 11-30 (7.5 %/event), research/is3/dsz.json",
+   "status": "todo",
+   "due": "2026-11-30T12:55",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "block bootstrap (settlement-day blocks, event arrival at the 2026 rate) of 1-year paths of the 7.5 % book from the 92 events: P(max DD <= -25 %), P(<= -15 %), median 1-y return",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "same with the zero-edge null (each event's P&L de-meaned to median 0): kill probability = the switch's power against a dead edge",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "verdict: keep -25 % for this book, or the KS1 1.25 x vol rule (book vol ~12 %) would fire by noise; write the number into the build checklist",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }

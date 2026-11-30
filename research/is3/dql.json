@@ -1,0 +1,65 @@
+{
+ "n": 92,
+ "by_delay": {
+  "+1h": {
+   "n": 92,
+   "mean%": 18.13,
+   "median%": 17.17,
+   "diff_vs_+1h_mean_pp": 0.0,
+   "diff_median_pp": 0.0,
+   "diff_t_day_clustered": NaN
+  },
+  "+6h": {
+   "n": 92,
+   "mean%": 17.74,
+   "median%": 14.67,
+   "diff_vs_+1h_mean_pp": -0.4,
+   "diff_median_pp": -0.41,
+   "diff_t_day_clustered": -1.44
+  },
+  "+12h": {
+   "n": 92,
+   "mean%": 16.94,
+   "median%": 12.67,
+   "diff_vs_+1h_mean_pp": -1.2,
+   "diff_median_pp": -0.63,
+   "diff_t_day_clustered": -1.1
+  },
+  "+24h": {
+   "n": 92,
+   "mean%": 16.02,
+   "median%": 12.02,
+   "diff_vs_+1h_mean_pp": -2.11,
+   "diff_median_pp": -1.2,
+   "diff_t_day_clustered": -1.82
+  },
+  "+25h": {
+   "n": 92,
+   "mean%": 15.68,
+   "median%": 12.5,
+   "diff_vs_+1h_mean_pp": -2.45,
+   "diff_median_pp": -1.36,
+   "diff_t_day_clustered": -2.15
+  },
+  "hourly_refresh": {
+   "n": 92,
+   "mean%": 18.15,
+   "median%": 16.72,
+   "diff_vs_+1h_mean_pp": 0.02,
+   "diff_median_pp": -0.1,
+   "diff_t_day_clustered": -0.1
+  },
+  "daily_cache": {
+   "n": 92,
+   "mean%": 16.35,
+   "median%": 12.66,
+   "diff_vs_+1h_mean_pp": -1.79,
+   "diff_median_pp": -0.6,
+   "diff_t_day_clustered": -1.8
+  }
+ },
+ "daily_cache_delay_h": {
+  "median": 15.0,
+  "mean": 14.9
+ }
+}

@@ -2525,3 +2525,9 @@ Batches (1.5 events/settlement day, max 6) may squeeze together (one market-make
 RULE (written before the table): f* = the largest f in {2.5..20 %} with, on EXPLORE: worst single-event loss <= 10 % of book (at -130 % a squeeze -> f <= 7.7 %), max DD <= 20 %, ann vol <= 25 % (steady mode).
  Confirm checks the frozen f*; never re-chosen on confirm. Change my mind: a f* < 10 % -> the build uses f*, not DSB's 10 %.
 DSZ a-d (is3_dsz.py, dsz.json): explore rule -> 12.5 %; confirm FAILS worst-event (HFT -14.9 % of book); 7.5 % from the worst seen squeeze; batches ICC .6; twin placeable. CLOSED OPEN (sizing for the build).
+
+## DQL DSQ entry latency (think-through 12:5x UTC 11-30, before any run)
+No chat records. The drift is front-loaded (DSW: >= .9 of it by S-48h) but the first 24 h after the announcement is only -2.1 of -17.7 % (DQB): the move starts slowly, so latency may be cheap.
+Unstated: the first hours are where informed sellers (the project, market makers withdrawing) act; a fast entry competes with them, a slow one gets the drift. Change my mind: +24 h costs >= 2 pp median
+ with day-clustered t > 2 vs +1 h -> the build refreshes exchangeInfo hourly; else daily is enough.
+DQL a-c (is3_dql.py, dql.json): entry delay decays slowly (+24 h -2.1 pp, t -1.8); daily cache -1.8 pp/event, hourly = free; rule (sig.) not met but hourly refresh recommended (weight 1). CLOSED OPEN.
