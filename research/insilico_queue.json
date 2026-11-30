@@ -12068,7 +12068,16 @@
     {
      "id": "c",
      "what": "live: ex-ante beta of every open BN/HL book now (positions x trailing 60-d beta to BTC from local data) and the beta of live daily returns since each book's start (n ~20 d, quote the CI); a live |ex-ante beta| > .15 on a neutral book = a fault to fix",
-     "status": "planned"
+     "status": "done",
+     "result": "live ex-ante beta (positions x last close x 60-d beta, 11-28 panel): BN neutral books carry/xsmom/xsmom_k/carry_trend |beta| <= .09; main_bn +.31 and shadow:blend_nested@bn +.22 are ONE coin: AKE short with a squeeze-made 60-d beta of -6.96 (+.28); without it +.03/-.035. Pair books -.13..-.24 = kPEPE@bn unpriced (BN symbol 1000PEPE, script naming), not a leak. Realised live beta (19 d): main -.22 [-.37,-.07] (directional tsmom leg, by design), main_bn -.06 [-.35,.23]. No live fault.",
+     "date": "2026-11-30",
+     "evidence": "blk_c"
+    },
+    {
+     "id": "d",
+     "what": "extreme 60-d betas in the hedge (AKE -6.96 live): share of held coin-days with beta < 0 or > 4 on bnall, their weight x beta share of the BTC hedge leg, and hedging with beta clipped to [0, 3] vs raw on flow/xsmom/carry (realised beta, SR, worst 4-d, both samples). Fix only if realised |beta| or the tail improves in both samples",
+     "status": "planned",
+     "added": "2026-11-30"
     }
    ],
    "added": "2026-11-30"

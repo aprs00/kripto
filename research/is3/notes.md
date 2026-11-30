@@ -2438,3 +2438,4 @@ No chat records (CSQH: a post-hedge mask turned a 'carry quality' rule into long
  we would call it alpha. Change my mind: |realised beta| < .05 and beta part < 10 % of the mean everywhere -> hedges work, note it in assumptions; larger -> find the step and propose a re-hedge
  (general rule: a neutral book is re-hedged after its LAST weight transform).
 BLK a/b (is3_blk.py, blk_ab.json): BN books' hedges hold (|beta| <= .03, caps do not leak). HL lowvol: realised beta .06-.12 in 2024/26 with ex-ante 0 = 60-d beta estimation error (net weight +.16-.25 dollars long by construction); 2024/26 lowvol SR is mostly beta.
+BLK c (is3_blk_c.py, blk_c.json): live books ~neutral; the main_bn +.31 flag = AKE's squeeze beta -6.96 (one coin). Added form d: extreme betas inside hedge_beta.
