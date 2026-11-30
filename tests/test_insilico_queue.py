@@ -107,3 +107,13 @@ def test_similar_findings_flags_an_earlier_test(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "ROOT", tmp_path)
     hits = q.similar_findings("Binance perp listing seen on HL prices around the launch")
     assert len(hits) == 1 and hits[0].startswith("- BLH")
+
+
+def test_similar_findings_matches_one_identifier(tmp_path, monkeypatch):
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "findings.md").write_text(
+        "- friday_follow: Friday's move continues (2026-11-15) → OPEN\n- T2b(f) listing-day costs -> ROBUST\n- XYZ funding carry on thin names → DEAD\n")
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    hits = q.similar_findings("friday_follow market-relative form")       # 11-30 FFR: 2 shared words only, the strategy name must suffice
+    assert len(hits) == 1 and hits[0].startswith("- friday_follow")
+    assert q.similar_findings("cost of T2b on day one")[0].startswith("- T2b")   # '->' lines are searched too
