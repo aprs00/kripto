@@ -13104,6 +13104,34 @@
    "verdict": "OPEN",
    "reason": "4h timing costs ~0 on average (band -7.4/+6.7 pp per event) after the exit fix; no 1h change",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQN",
+   "prio": 1.05,
+   "group": "T",
+   "title": "DSQ at the public notice with more notices: collect >= 20 more independent Binance delisting-notice times so the honest at-notice edge (n 12: median +9 %) has power before the WF decision",
+   "src": "research/is3/dqe_c.json, research/studies/is3_dqe_c.py, backlog DQW",
+   "status": "wip",
+   "due": "2026-11-30T21:09",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "collect notice publish times for more study events (binance.com announcement pages first, news reposts flagged approx), 2023-2026, aiming at >= 20 more symbols; record URLs",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "re-run the at-notice replay on all known notices: uncrowded mean/median, day-clustered t, by year, A-before-notice share; explore vs confirm split",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "notice lead by year (fit for the live expectation), and the look clause's power at the observed at-notice distribution; write the expectation into backlog DQW/DSQ",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
