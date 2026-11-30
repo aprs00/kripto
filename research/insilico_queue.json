@@ -11197,8 +11197,8 @@
    "group": "T",
    "title": "Liquidity withdrawal on HL's own book (R11): does thin top-10 depth vs its own trailing median predict next-hour volatility beyond trailing vol, direction (imbalance), and reversal of moves made in thin books; explore on 11-09..11-30 hourly L2, confirm frozen on 12-01..12-14",
    "src": "R11 (wa 18.10.35 (2)(3), 18.10.30 (2)); queue V1 forms a-c; data/hl/l2 + data/hl/flow",
-   "status": "wip",
-   "due": "2026-11-30T00:59",
+   "status": "todo",
+   "due": "2026-12-14T06:00",
    "sessions": 1,
    "forms": [
     {
@@ -11231,7 +11231,8 @@
      "status": "planned"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "defer_why": "form d: frozen V1E_thin_fade_h180 scored on 12-01..12-14 (build(end='2026-12-15'), events time >= 12-01, unchanged code); descriptive at n ~70, verdict only at n >= 400 (~2027-02) -> then a monthly forward line in the retro"
   },
   {
    "id": "FCMP",
