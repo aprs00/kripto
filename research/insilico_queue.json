@@ -11956,9 +11956,9 @@
    "group": "T",
    "title": "CSQX precheck: the frozen negative-funding short exit inside main_bn's mix, its power, and its interaction with the SQT drift trim",
    "src": "backlog CSQX (WF Tue 12-01), insilico CSQ/CSR/SQT 11-30",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T10:55",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -11968,12 +11968,21 @@
     {
      "id": "b",
      "what": "power for tomorrow's WF rule: daily difference series of carry +exit vs carry (and carry_trend) -> sr_diff-style se of an SR diff over the WF OOS span, p_clear_if_equal of the +.1 bar, MDE; write it into the CSQX backlog line",
-     "status": "planned"
+     "status": "done",
+     "result": "sr_diff exit vs plain (5 bp fee, in-sample, both samples seen by CSQ): carry@bn 1.45->1.61 diff +.16 se .15 p_clear_if_equal .25 p_diff_le_0 .14 6/6 yrs; carry_trend 1.53->1.70 +.17 se .12 p_clear .20 p_le0 .07 5/6; from 2022: p_clear .23-.28. The +.1 bar clears by luck 1 in 4-5.",
+     "date": "2026-11-30",
+     "evidence": "csqp_b"
     },
     {
      "id": "c",
      "what": "interaction: exit + SQT K2 trim together vs each alone on carry@bn (both samples): additive, redundant or conflicting (the exit removes shorts paying carry; the trim cuts squeezed ones whose funding stayed positive)",
      "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "diagnosed fix (CSQP c: exit worsens the LUNA 2022-05 worst 4-d, carry -11.4 -> -13.5 %, carry_trend -7.4 -> -9.0: market-wide negative funding in a crash covers the shorts that are paying): exit only when the coin's funding <= 0 AND the cross-sectional median funding that day > 0 (idiosyncratic flip). Descriptive, both samples already seen: report SR, worst 4-d, years; a CSQX arm only if worst 4-d is no worse than plain in both samples",
+     "status": "planned",
+     "added": "2026-11-30"
     }
    ],
    "added": "2026-11-30"

@@ -2411,3 +2411,12 @@ A ledger needs: (1) a tool that, from live fills/equity + 4h bars, finds every 4
 SQF a/b (scripts/squeeze_ledger.py, tests/test_squeeze_ledger.py, sqf_ab.json): EVAA +100.8 USD (replay +103). Live since 11-10: 2 squeeze episodes (AKE 11-13 in 4 momentum books + main_bn, EVAA 11-29 carry),
  trim would have saved 1.4 % (main_bn) to 5-6 % (carry) of equity. Rate ~1 episode / 10 days across BN books = far above what SQT's 25-35 trims/yr on one book suggests? check in c (per-book vs all books).
 SQF c (is3_sqf_c.py, sqf_c.json): squeezes every year (carry 44 trims 2021, 15 in 2022-23, ~33/yr 2024-26); trim-day effect sign flips by book/year, top-2 coins carry most. Not structural. CLOSED OPEN; forward criterion in backlog SQF.
+
+## CSQP CSQX precheck (think-through 11:0x UTC 11-30, before any run)
+No chat records. Tomorrow's research session runs CSQX: one WF each of carry@bn / carry_trend@bn with the negative-funding short exit (prereg: sr_diff diff >= .1, p_diff_le_0 <= .2,
+ worst 4-d not worse by > 2 pp, BOTH). What it does not answer: (1) the money is in main_bn, where carry and carry_trend are two of blend_nested's pool legs (chosen by expanding Sharpe), so the
+ exit also changes which legs get chosen; (2) whether a +.1 bar has power at all (CSQ: +.06 / +.26 SR explore/held-out on carry; corr of the two daily series is high, so se may be small);
+ (3) whether it and SQT's trim overlap (EVAA's funding stayed positive: CSQ found the tail unchanged, so expect additive, not redundant). Unstated: the exit drops shorts that PAY carry, i.e. where
+ the funding crowd has flipped; a squeezed short usually has rising positive funding, so the two rules act on different coin-days. Change my mind: main_bn mix gains nothing or loses in a sample ->
+ note in CSQX that adoption must be judged at the mix too; p_clear_if_equal > .3 -> the WF rule is mostly luck, say so before the WF runs.
+CSQP b (csqp_b.json): exit vs plain +.16/+.17 SR, se .12-.15, the +.1 bar clears by luck 20-28 %. CSQP c (csqp_c.json): exit and SQT trim are additive (held-out 1.05 -> 1.34 exit, 1.16 trim, 1.49 both); BUT exit's explore worst 4-d is WORSE by 2.2 pp (LUNA 2022-05-12: market-wide negative funding covers the profitable shorts) = right at CSQX's 2 pp clause. Form d added.
