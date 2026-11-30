@@ -11310,27 +11310,39 @@
    "group": "T",
    "title": "Persistent skill of individual HL taker addresses (flow 'big' records, >= $20k net per coin-minute): does an address's market-adjusted forward return in the first half predict its second half, and is following the skilled tradable after taker costs",
    "src": "HL-only data (kripto/flow.py big, since 11-12); library N9/N10 (Toth: metaorders = one investor); CLAUDE.md owner 11-09 (HL account data only we collect); W2 tested windows not addresses",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T01:08",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per-address skill on 11-12..11-20: sign x next 1h/4h coin return minus the HL equal-weight return, day-clustered t per address (>= 30 events, >= 4 days); dispersion of t vs a placebo that shuffles addresses within coin-day",
-     "status": "planned"
+     "status": "done",
+     "result": "157k episodes (addr x coin x hour, >= $20k), 470 addresses qualify on 11-12..11-20 (>= 30 ep, 4 d): t sd 1.12 (1h) / 1.09 (4h) vs shuffled-address placebo median 1.17 / 1.16: NO excess dispersion; |t| > 2 share 6 % (luck level). Hand check ETH episode exact",
+     "date": "2026-11-30",
+     "evidence": "ads_abc"
     },
     {
      "id": "b",
      "what": "b: persistence on 11-21..11-29: rank correlation of address t between halves; next-half mean of explore-top-decile vs bottom-decile vs all addresses (events matched by coin-hour); dose by explore t decile",
-     "status": "planned"
+     "status": "done",
+     "result": "231 addresses in both halves: rho of skill t -.02 (1h) / -.01 (4h), placebo [-.11, .13]; test half by explore decile flat (top decile +1.1 / +1.5 bp, all +1.0 / +1.7); vs same coin-hour-side episodes of others +1.8 / +2.8; only cell off: explore-WORST decile +13.7 bp at 4h (t 2.9) = luck reverting, 1 of 20 cells",
+     "date": "2026-11-30",
+     "evidence": "ads_abc"
     },
     {
      "id": "c",
      "what": "c: tradable form: follow (or fade) explore-skilled addresses at the next minute close, hold 1h/4h, taker 13 bp round trip, vs following random addresses with the same event count; if it survives b and c, prereg frozen address list + rule forward from 12-01",
-     "status": "planned"
+     "status": "done",
+     "result": "following explore-top addresses at the next minute: +1.1 bp 1h / +1.5 bp 4h market-adjusted (day t .3/.8) vs 13 bp taker round trip; following random addresses +1.0/+1.7: nothing to follow or fade; no prereg",
+     "date": "2026-11-30",
+     "evidence": "ads_abc"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "DEAD",
+   "reason": "no address-level skill in HL large taker flow over 18 days: dispersion = shuffled placebo, persistence rho ~0, top decile +1-2 bp vs 13 bp costs (the 3 forms: dispersion, persistence, follow/fade; reason: large takers' 1-4 h returns are noise at this horizon). Revisit only with a new angle (multi-week horizon, listing-day addresses)",
+   "closed": "2026-11-30"
   }
  ]
 }
