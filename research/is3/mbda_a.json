@@ -1,0 +1,5 @@
+{"item": "MBDA", "form": "a", "book": "main_bn", "base": 949.7824182155617, "start": "2026-11-30T00:21:11Z",
+ "source": "state/paper.db equity table: step ran 00:14-00:16:59 UTC; 00:16:11 mark 946.67 was mid-step, 00:21:11 is the first after it",
+ "bounds": {"2026-12-29": -0.103, "2027-01-28": -0.129, "2027-02-27": -0.154},
+ "bound_equity": {"2026-12-29": 851.95, "2027-01-28": 827.26, "2027-02-27": 803.52},
+ "written_to": "config/risk.json main_bn_disaster"}

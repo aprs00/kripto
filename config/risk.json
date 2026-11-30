@@ -9,5 +9,26 @@
     "main": 0.871,
     "main_bn": 1.156
   },
-  "main_scale_due": "2026-12-01"
+  "main_scale_due": "2026-12-01",
+  "main_bn_disaster": {
+    "book": "main_bn",
+    "base": 949.78,
+    "start": "2026-11-30T00:21:11Z",
+    "bounds": [
+      [
+        "2026-12-29",
+        -0.103
+      ],
+      [
+        "2027-01-28",
+        -0.129
+      ],
+      [
+        "2027-02-27",
+        -0.154
+      ]
+    ],
+    "ack": null,
+    "evidence": "insilico PWR 11-29 (research/is3/pwr_ab.json), backlog MBD: 2025-26 replica 2.5 % lower bounds at 30/60/90 d under the fixed band (LDD); base = first main_bn mark after the 11-30 00:14 step (equity table 00:21:11Z 949.78). Breach -> review alloc in the next research session, not an automatic retire. Set ack to a timestamp after a review to clear earlier breaches."
+  }
 }

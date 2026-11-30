@@ -11040,15 +11040,18 @@
    "group": "T",
    "title": "Automate the main_bn disaster clock (backlog MBD): baseline = main_bn equity after the 11-30 00:14 step; bounds -10.3 % to 12-29, -12.9 % to 01-28, -15.4 % to 02-27; the watchdog must WARN on a breach instead of relying on a session remembering",
    "src": "backlog MBD (insilico PWR 11-29, research/is3/pwr_ab.json)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T00:40",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
      "what": "a: record the baseline: main_bn equity at the first mark after the 11-30 00:14 trader step (scripts.sql on equity/marks), written into config/risk.json (key main_bn_disaster: base, start, bounds) with the evidence line",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "baseline main_bn 949.78 at 2026-11-30T00:21:11Z (first equity mark after the 00:14-00:17 step); bounds -10.3/-12.9/-15.4 % to 12-29/01-28/02-27 -> 851.95/827.26/803.52; risk.json main_bn_disaster with evidence + ack field",
+     "date": "2026-11-30",
+     "evidence": "mbda_a"
     },
     {
      "id": "b",
