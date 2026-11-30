@@ -2480,3 +2480,8 @@ SQH a/b/c (is3_sqh.py, sqh_*.json): trim inert on listing_short (HL 1-3 trims/ha
 No chat records. If the ratio is a slow coin trait (SQP a2: mostly between-coin), lag 1 should carry nearly the same information and the explore flip is P&L-path noise (2022, re-hedge cost);
  if it is a fast state (retail piles into shorts the day before a squeeze), the gap collapses at lag 1 and live cannot use it. Written in the item: lag-1 keeps >= 2/3 of the lag-0 gap in both samples -> path.
 SQPL a/b/c (is3_sqpl.py, sqpl.json): ratio = slow trait (lag1 64 %/110 % of gap; held-out within-day t ~4.7 at all lags). Criterion missed by a hair in explore. CLOSED OPEN; lag-1 forward ledger.
+
+## SQR frozen replication of the retail-ratio rule (think-through 11:3x UTC 11-30, before any run)
+No chat records. The trait (retail-shorted coins squeeze ~2x more) should matter for ANY short leg; flow/xsmom pick shorts by price/flow, so their shorts are losers, where retail may already be short
+ (T5D: no mean effect on losers' shorts). Frozen: lag 1, thr 1.6253, x .5, re-hedge; no tuning. Criterion in the item. Expect weaker than carry (carry's shorts are pumps; xsmom's are dumps).
+SQR a/b/c (is3_sqr.py, sqr.json): lag-1 rule beats random masks 6/6 but plain only 3/6 (xsmom +.08/+.13, main_bn mix ho -.16). CLOSED FEATURE.

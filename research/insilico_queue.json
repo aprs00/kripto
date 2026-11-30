@@ -12352,27 +12352,39 @@
    "group": "T",
    "title": "Frozen replication of the retail-ratio half-size rule (lag 1, thr 1.6253, re-hedged) on books SQP never used: main_bn mix, flow@bn, xsmom@bn",
    "src": "insilico SQP/SQPL 11-30",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:34",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "main_bn mix (.5 flow + .5 blend_nested top3, x main_scale): alt shorts with lag-1 retail ratio < 1.6253 halved, re-hedged; both samples: SR, worst 4-d, years vs plain; 50 random equal-count half-size masks",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn mix lag-1 half-size: explore 2.023->2.017 (worst 4-d -10.2->-9.9), held-out 1.223->1.063 (2024 1.93->1.53); random masks .97/.98 median, p .10/.16.",
+     "date": "2026-11-30",
+     "evidence": "sqr"
     },
     {
      "id": "b",
      "what": "flow@bn and xsmom@bn alone (shipped params), same frozen rule and placebo, both samples",
-     "status": "planned"
+     "status": "done",
+     "result": "flow@bn 1.557->1.573 / .683->.635 (placebo p .08/.12); xsmom@bn 1.161->1.243 / 1.465->1.590 (p .04/.00); tails within 1 pp everywhere.",
+     "date": "2026-11-30",
+     "evidence": "sqr"
     },
     {
      "id": "c",
      "what": "criterion written before the run: >= 5 of 6 book x sample cells with SR >= plain AND worst 4-d not worse by > 2 pp AND placebo p <= .2 in >= 4 cells -> research-session WF candidate (lag-1 rule as a carry/main_bn option); else the rule is carry-specific at best",
-     "status": "planned"
+     "status": "done",
+     "result": "criterion: cells SR >= plain and tail ok 3/6 (< 5), placebo p <= .2 6/6 -> FAIL. The ratio ranks the worse shorts in every book (beats random halving 6/6) but halving them costs more than it saves except on xsmom: a FEATURE, not a rule; no WF.",
+     "date": "2026-11-30",
+     "evidence": "sqr"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "FEATURE",
+   "reason": "retail-ratio half-size beats random equal-count halving in 6/6 book x sample cells (it ranks the worse shorts) but beats plain in only 3/6 (main_bn mix held-out -.16): real ranking information, not a profitable standalone rule; xsmom@bn is the one book where it adds (+.08/+.13)",
+   "closed": "2026-11-30"
   }
  ]
 }
