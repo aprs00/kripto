@@ -2271,3 +2271,14 @@ No chat records (backlog RLGW). RLG: main_bn live ran ~1.2x hot vs its 1d replic
 RLV a/b (is3_rlv.py, rlv_a/b.json, data/is3/rlv_b_lvb.txt): main_bn live 32-35 % vs its current-mix replica on live 4h bars 23 % (x1.49); HL main 18.6 vs 15.1. The 4h book is at target: RLGW's 'scale from 4h' would not fix it; the excess = pre-LDD holdings. Re-measure post-fix at 30 d.
 RLV c: main_scale prints live ledger vol + RLGW flag (test). CLOSED OPEN.
 FCMP a/b/c (fcmp.json): R1, T1, F0 findings entries compressed to 5 lines, verbatim copies in research/is3; 0 over 5. CLOSED OPEN.
+
+## V1E liquidity withdrawal on HL's own book (think-through 01:0x UTC 11-30, before any run)
+Records (claims): wa 18.10.35 (3) 'liquidations cause changes in book, orders are pulled and dont come back; algos price off volume posted on bid/ask; lower availability of dormant orders
+ create volatility aberrations'; 18.10.35 (2) Nanex heat map 'high volume + low liquidity = big move'; 18.10.30 (2) vol crush after FOMC as event uncertainty passes. R11 says limits return ~1 h after.
+What he does not say but must be doing: he reads depth as a STATE that scales how far a given flow moves price (impact per $), so a thin book is a sizing/stop input and a fade opportunity
+ only when the move happened on thin depth with little volume (empty move, R9); he stays out when the book is thick and flow is heavy (real move). Who is trapped: takers who chase a move made
+ through an empty book; the exit is the makers returning (~1 h). Data limit: hourly top-10 snapshots on ~10 HL coins (BTC ETH SOL HYPE XRP NEAR TRUMP ZEC XMR WLFI), 22 days, so this is a
+ state -> distribution study, not a pull/lift tape. Continuous features: log(depth10 / trailing-72h median), spread, imbalance, volume. Baseline that must be beaten: trailing realised vol
+ (thin books follow big moves, so depth may only proxy vol). Change my mind: depth adds a monotone effect on next-hour |ret| within vol terciles and beats a shuffled-day placebo -> it is real
+ (sizing input, forward confirm 12-01..12-14); flat within terciles -> depth is a vol proxy here. Direction/empty-move forms need ~13 bp round trip: expect too few hours for power (quote MDE).
+V1E a (is3_v1e.py, v1e_a.json): 3,877 coin-hours, plumbing ok (causal, hand row); rel depth ~uncorrelated with trailing vol (-.03): depth is not a vol proxy here. Next b.
