@@ -12543,6 +12543,34 @@
    "verdict": "OPEN",
    "reason": "no recidivism trait: own squeeze history's pooled dose is time clustering (within-day t ~0); the retail ratio is independent of it (corr .02)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "TUE",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Tuesday 12-01 research slate after the CSQX drop recommendation: what deserves the freed walk-forward budget (precheck/triage, no WF here)",
+   "src": "insilico CSQH 11-30 (recommend dropping CSQX's 4 WFs), backlog Z1-INPUT, research/is3/prereg.json (47 entries)",
+   "status": "todo",
+   "due": "2026-11-30T12:03",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "list every pre-registration in research/is3/prereg.json and every backlog item marked WF-ready that has no WF result yet: name, prior, blocker (data/date/engine), DSR cost; read each one's finding in full (not its index line)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "for the top 2 by expected value: does a batch file exist, probe RAM (research_run --probe), and does its rule pass sr_diff --btc thinking (would a beta-only gain pass it?)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "write the ranked slate into backlog 'Next priorities (2026-11-30 research)' item 1 (replacing CSQX if the research session agrees), including 'no WF' if nothing qualifies (Z1-INPUT: DSQ event book build is a build, not a WF)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
