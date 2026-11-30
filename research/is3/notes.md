@@ -2557,3 +2557,4 @@ Lookahead exists iff A comes BEFORE the public notice (leak-driven volume). No a
 Change my mind: >= 25 % of events with a ramp (pre-A 6-h $vol > 2x base) AND the edge gone at +48 h -> WF must use a delayed entry or is not honest. b: coverage table; c: daily replay vs hourly (expect -1.8 pp/event).
 DQX a (is3_dqx.py a, dqx_a.json, dqx_a2.json): no notice timestamps on disk. 60 % of events had a >5x spike in the 72 h before the window -> A is usually after the market knew (late, not early).
  Edge survives a hypothetical notice 24/48 h after A (median 14.3/10.4 %, day-t 3.6/3.2). Ramp events (28 %) earn MORE (+30 % median), mostly with a pre-window spike = earlier public news. Lookahead bounded; WF uses A + a +24 h line.
+DQX b (dqx_b.json): data are not the blocker: 105/105 event coins have hourly (99 % full) and daily bars; load_panel('bn100') reads every klines_1h_all file (698) incl. delisted -> WF on bn100 1h, no loader change.
