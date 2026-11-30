@@ -12791,6 +12791,46 @@
    "verdict": "OPEN",
    "reason": "young delistings (14 % of events) have the same median but a 3x fatter tail and only 13 seen events: build trades them at half size and the forward test judges the confirmed (seasoned) population only",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQR",
+   "prio": 1.1,
+   "group": "T",
+   "title": "DSQ event book: one frozen spec card for the 12-01 build combining DSZ/DQL/DQY (7.5 % seasoned, 3.75 % young, entry A+2h, max 8 open) with its replay numbers at $1,000 and $200",
+   "src": "DSZ, DQL, DQY, DKS 11-30; research/studies/is3_dsz.py legs model",
+   "status": "closed",
+   "due": "2026-11-30T13:03",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "replay of the full spec on explore / confirm / young (DSY) events: SR, ann, vol, max DD, worst event, by year; vs DSB's old spec (10 %, max 4, A+1h)",
+     "status": "done",
+     "result": "frozen spec 2021-26: seasoned 92 ev SR 1.79, +26.6 %/yr, vol 14.9, DD -12.1, worst event -8.8 % of book (explore 1.45 / confirm 2.61); + young 105 ev 1.76 / 27.6 %; old DSB spec reproduced exactly (1.83, 33.5, -14.8 = known answer); 2024 ~0 (+1.5 %)",
+     "date": "2026-11-30",
+     "evidence": "dqr_spec"
+    },
+    {
+     "id": "b",
+     "what": "$200 twin: same events with $15 / $7.5 per event vs Binance min $5: deployed share, SR and ann vs $1,000",
+     "status": "done",
+     "result": "$200 twin: $15 seasoned / $7.5 young per event vs $5 min on every event coin: 100 % placeable, numbers = $1,000's up to rounding (one of the few books a $200 account can actually run)",
+     "date": "2026-11-30",
+     "evidence": "dqr_spec"
+    },
+    {
+     "id": "c",
+     "what": "write research/is3/dqr_spec.json: every parameter, the numbers, the caveats (A = volume-spike proxy for the announcement; live uses deliveryDate first sight; young n 13) for config note + STATUS",
+     "status": "done",
+     "result": "research/is3/dqr_spec.json: every parameter (sizes, young def, entry/exit, bucket, max 8, kill, costs, forward look) + numbers + 4 caveats (A proxy vs deliveryDate, young n 13, explore had no >100 % squeeze, no compounding)",
+     "date": "2026-11-30",
+     "evidence": "dqr_spec"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "spec card for the build: SR 1.79, +27 %/yr, DD -12 %, worst event -9 % of book over 2021-26 (2024 flat), identical at $200; forward look on seasoned events",
+   "closed": "2026-11-30"
   }
  ]
 }

@@ -2542,3 +2542,8 @@ No chat records. The confirm sample (is3_dsq2) skipped coins with < 200 d of hou
 Young delistings are usually failed 2025-26 launches: thin floats, concentrated holders who can squeeze a crowded short (MEMEFI -131 %). Unstated: a trader would size by float, not by rule.
 General principle (written first): a forward test judges the population its evidence came from; an extension (young) is reported beside it at a size its own tail allows.
 DQY a-c (dqy.json): young 9-16 % of delistings, same median, p5 -58 vs -20 %: half size 3.75 %; forward look judges seasoned only (written before any event). CLOSED OPEN.
+
+## DQR DSQ spec card (13:0x UTC 11-30, before any run)
+No chat records. Pure consolidation: today's sizing/latency/population choices change the book's numbers (DSB quoted 10 %, max 4, seasoned only). Expect lower ann and DD than DSB (7.5 % < 10 %),
+ young adds ~14 % more events at half size. No choice is re-made here; the card only replays the frozen spec. A worse-than-DSB SR would be expected only from the A+2h entry (DQL: -0.02 pp, none).
+DQR a-c (is3_dqr.py, dqr_spec.json): frozen spec replay SR 1.79, +26.6 %/yr, DD -12.1, worst event -8.8 %; old DSB spec reproduced exactly; $200 identical. CLOSED OPEN (spec card).
