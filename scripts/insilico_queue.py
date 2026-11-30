@@ -109,13 +109,20 @@ def similar_findings(text: str, k: int = 5) -> list[str]:
     words = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", text)} - stop
     ident = re.compile(r"\b(?:[a-z]+(?:_[a-z0-9]+)+|[A-Z]{1,4}\d+[a-z]?)\b")
     ids = set(ident.findall(text))
-    scored = []
-    for line in f.read_text().splitlines():
-        if line.startswith("- ") and ("→" in line or "->" in line):
-            n = len(words & {w.lower() for w in re.findall(r"[A-Za-z]{5,}", line)})
-            hit = ids & set(ident.findall(line))
-            if n >= 3 or hit:
-                scored.append((n + 3 * len(hit), line[:160]))
+    import math
+    lines = [ln for ln in f.read_text().splitlines() if ln.startswith("- ") and ("→" in ln or "->" in ln)]
+    lw = [{w.lower() for w in re.findall(r"[A-Za-z]{5,}", ln)} | {"#" + x for x in ident.findall(ln)} for ln in lines]
+    df: dict[str, int] = {}
+    for ws in lw:
+        for w in ws:
+            df[w] = df.get(w, 0) + 1
+    idf = lambda w: math.log((1 + len(lines)) / (1 + df.get(w, 0)))   # 11-30 XWK: raw counts ranked lines sharing 'funding/costs/blend' above XSW
+    scored = []                                                         # (the true duplicate: 'xsmom ... weekly'); rare shared words now weigh more
+    for line, ws in zip(lines, lw):
+        common = words & {w for w in ws if not w.startswith("#")}
+        hit = ids & set(ident.findall(line))
+        if len(common) >= 3 or hit:
+            scored.append((sum(idf(w) for w in common) + sum(2 * idf("#" + x) for x in hit), line[:160]))   # a common id (blend_nested) weighs little
     return [x for _, x in sorted(scored, reverse=True)[:k]]
 
 

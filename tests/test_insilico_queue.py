@@ -117,3 +117,13 @@ def test_similar_findings_matches_one_identifier(tmp_path, monkeypatch):
     hits = q.similar_findings("friday_follow market-relative form")       # 11-30 FFR: 2 shared words only, the strategy name must suffice
     assert len(hits) == 1 and hits[0].startswith("- friday_follow")
     assert q.similar_findings("cost of T2b on day one")[0].startswith("- T2b")   # '->' lines are searched too
+
+
+def test_similar_findings_ranks_rare_shared_words_first(tmp_path, monkeypatch):
+    (tmp_path / "research").mkdir()
+    generic = "".join(f"- G{i} funding costs blend carry study of books number {i} → OPEN\n" for i in range(8))
+    (tmp_path / "research" / "findings.md").write_text(
+        generic + "- XSW xsmom on HL: weekly / slow rebalance and as a blend leg → OPEN\n")
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    hits = q.similar_findings("xsmom on HL at a weekly horizon: funding, costs, carry, blend overlap, rebalance", k=1)
+    assert hits[0].startswith("- XSW")      # 11-30 XWK: 4 generic shared words must not outrank 3 rare ones
