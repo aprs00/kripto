@@ -1,0 +1,122 @@
+{
+ "lag0": {
+  "explore": {
+   "plain": 1.774,
+   "filter": {
+    "sr": 1.865,
+    "worst4d": -0.1164,
+    "ann": 0.3517,
+    "by_year": {
+     "2021": 3.48,
+     "2022": -0.03,
+     "2023": 1.83
+    }
+   },
+   "beta_adj": {
+    "days": 1095,
+    "diff_beta": -0.0,
+    "diff_mean_bp": 0.134,
+    "beta_part_of_diff": -0.002,
+    "alpha_bp": 0.134,
+    "alpha_t": 0.24,
+    "beta_new": -0.001,
+    "beta_base": -0.001,
+    "sr_diff_ex_beta": 0.091
+   }
+  },
+  "heldout": {
+   "plain": 1.049,
+   "filter": {
+    "sr": 1.277,
+    "worst4d": -0.0769,
+    "ann": 0.1764,
+    "by_year": {
+     "2024": 2.46,
+     "2025": 0.23,
+     "2026": 0.72
+    }
+   },
+   "beta_adj": {
+    "days": 1035,
+    "diff_beta": 0.0013,
+    "diff_mean_bp": 0.223,
+    "beta_part_of_diff": 0.052,
+    "alpha_bp": 0.212,
+    "alpha_t": 0.2,
+    "beta_new": 0.023,
+    "beta_base": 0.021,
+    "sr_diff_ex_beta": 0.219
+   }
+  }
+ },
+ "heldout_top_coins_pnl_pct": {
+  "AKE": 6.33,
+  "MYX": 6.07,
+  "ALCH": 2.1,
+  "POPCAT": 1.86,
+  "WIF": 1.8,
+  "BNX": 1.46,
+  "SIREN": 1.39,
+  "BTW": 1.22,
+  "VELVET": 1.22,
+  "LAB": 1.2
+ },
+ "heldout_bottom_coins_pnl_pct": {
+  "FARTCOIN": -1.92,
+  "\u9f99\u867e": -1.66,
+  "XPL": -1.48,
+  "BIGTIME": -1.31,
+  "PLAY": -1.19
+ },
+ "heldout_btc_leg_pnl_pct": -6.87,
+ "lag1": {
+  "explore": {
+   "plain": 1.774,
+   "filter": {
+    "sr": 1.688,
+    "worst4d": -0.1137,
+    "ann": 0.3203,
+    "by_year": {
+     "2021": 3.46,
+     "2022": -0.38,
+     "2023": 1.65
+    }
+   },
+   "beta_adj": {
+    "days": 1095,
+    "diff_beta": 0.0007,
+    "diff_mean_bp": -0.726,
+    "beta_part_of_diff": -0.009,
+    "alpha_bp": -0.733,
+    "alpha_t": -1.3,
+    "beta_new": -0.001,
+    "beta_base": -0.001,
+    "sr_diff_ex_beta": -0.087
+   }
+  },
+  "heldout": {
+   "plain": 1.049,
+   "filter": {
+    "sr": 1.415,
+    "worst4d": -0.0753,
+    "ann": 0.1952,
+    "by_year": {
+     "2024": 2.59,
+     "2025": 0.26,
+     "2026": 1.06
+    }
+   },
+   "beta_adj": {
+    "days": 1035,
+    "diff_beta": -0.0041,
+    "diff_mean_bp": 0.737,
+    "beta_part_of_diff": -0.05,
+    "alpha_bp": 0.774,
+    "alpha_t": 0.72,
+    "beta_new": 0.017,
+    "beta_base": 0.021,
+    "sr_diff_ex_beta": 0.369
+   }
+  }
+ }
+}

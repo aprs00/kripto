@@ -12214,7 +12214,7 @@
    "group": "T",
    "title": "Squeeze predictor for carry's short legs from Binance positioning (OI build-up, retail long/short, funding, age): tail-specific, not T5D's mean filter",
    "src": "insilico SQT/SQF/CSQ 11-30 (squeezes every year, payoff clustered), T5b data (metrics_full 100 % 2021-26), T5D (mean short filter dead)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T11:21",
    "sessions": 1,
    "forms": [
@@ -12250,9 +12250,21 @@
      "result": "ex-BTC (n 12,144): pooled quintiles squeeze 2.68/1.44/1.07/1.03/.82 %, P&L -27/-9/0/+38/+75 bp/d (all 3 years same sign) = mostly BETWEEN coins (coin-level Spearman .41; majors ETH/LTC/LINK sit low); within-day ranks: squeeze 1.97 vs 1.14 % (day-clustered t 2.34, not monotone 2023), P&L mean 8/-11/30/18/28, medians +53 .. -1 (reversed). Rate signal real but small; P&L dose is a coin trait.",
      "date": "2026-11-30",
      "evidence": "sqp_a2"
+    },
+    {
+     "id": "d",
+     "what": "held-out confirm of prereg SQP_retail_halfsize_carry + bug checks (lag-1 state, beta, coin concentration)",
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "PREREG CARD PASSED as written: held-out SR 1.049 -> 1.274 (placebo median .887, p 0.00), worst 4-d -13.5 -> -7.7 %, years 2024 2.45<2.89, 2025 .23>-.13, 2026 .72>-.16 (2/3). BUT: mean gain .2 bp/d (alpha t .2, beta 5 %): a variance/tail effect; held-out gain = AKE +6.3 % + MYX +6.1 % (re-hedge BTC leg -6.9 %); lag-1 state (= what live could use: metrics come from next-day archives, the live endpoint is not whitelisted) explore 1.688 < 1.774 (fails), held-out 1.415. Vault 2026 was inside held-out (protocol deviation, as SQT/CSQ).",
+     "date": "2026-11-30",
+     "evidence": "sqp_chk"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "retail account long/short ratio flags squeeze-prone carry shorts (rate 2.7 vs .8 %, mostly a coin trait); half-sizing them passed its pre-registered held-out card (SR +.23, tail -13.5 -> -7.7 %) but the gain is two squeezes (AKE, MYX) with ~0 mean alpha, and the live-implementable lag-1 form fails explore; forward evidence via the squeeze ledger, no WF",
+   "closed": "2026-11-30"
   }
  ]
 }

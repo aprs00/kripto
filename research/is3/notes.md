@@ -2466,3 +2466,6 @@ No chat records (R12 'size clusters at 20x get liquidated' is the nearest claim)
 SQP a (is3_sqp.py, sqp_a.json): retail long/short ratio of carry's shorts: low (retail short) -> 2.6 % squeezes and -31 bp/d; high -> .9 % and +72 bp/d; monotone, t -4.2. Others flat. Suspect bug/coin-identity first: by-year and within-day ranks next.
 SQP a2 (is3_sqp_a2.py, sqp_a2.json): a's dose was partly the BTC hedge leg + coin identity; within-day only the squeeze rate (t 2.3) survives, medians reversed. b = coin-level filter test (re-hedged, F0), explore only.
 SQP b (is3_sqp_b.py, sqp_b_explore.json): retail-ratio filter beats random masks (1.86 vs 1.49, p 0) but beats plain only +.09 with 2022 worse; no prereg. c: half-size + carry_trend frozen.
+SQP c/d (sqp_b_*_carry_f0.5.json, sqp_b_explore_carry_trend_f0.json, is3_sqp_chk.py, sqp_chk.json): half-size passes explore every year and the prereg held-out card (1.05 -> 1.27, tail -13.5 -> -7.7),
+ but = AKE + MYX avoided, alpha t .2, and lag-1 (live-implementable) flips explore. CLOSED OPEN. A sceptic would say: I tested the idea (positioning-visible squeeze fuel) and found it real as a RATE but
+ not as tradable P&L at the lag live can see.
