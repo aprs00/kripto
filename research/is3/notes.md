@@ -2501,3 +2501,9 @@ No chat records. SQR: book-wide the rule costs main_bn .16 SR in 2024-26 (it hal
  Change my mind: main_bn mix worse than plain in either sample -> the forward clause should say 'carry@bn shadow only', not main_bn.
 SQB a (is3_sqb.py, sqb_a.json): carry-legs-only rule inside main_bn +.08 / -.01 SR (explore / held-out): diluted to ~0. Forward clause now says carry@bn book only. b/c due next session.
 SQB b/c (sqb_bc.json): rule beats random inside main_bn's carry legs (p 0) but ~0 vs plain held-out; with the trim, the trim does the work. CLOSED OPEN.
+
+## SQRC squeeze recidivism (think-through 12:0x UTC 11-30, before any run)
+No chat records. If being squeeze-prone is a slow coin trait (SQPL), a coin's own recent squeezes should predict the next (thin float, crowded shorts, same holders). Price-only = no data lag.
+ Unstated: after a squeeze the shorts are flushed, so the NEXT squeeze needs new fuel: recidivism may be weak right after (30 d) and stronger at 90-180 d. Change my mind: rate with >= 1 squeeze in 90 d
+ >= 1.5x base, monotone in count, within-day too -> filter test; flat -> squeezes are one-off events and the retail ratio's information is not just squeeze history.
+SQRC a/c (is3_sqrc.py, sqrc_a.json): no coin-level recidivism (within-day t ~0); retail flag independent of history. CLOSED OPEN.
