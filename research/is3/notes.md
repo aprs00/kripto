@@ -2494,3 +2494,9 @@ No chat records. SQP: retail-short coins squeeze our shorts ~2x more (slow trait
  almost everywhere (median ratio > 1.5), so the long-side tail may be market-wide (crashes hit all longs) and the ratio carry little extra. Lag 1 (live-usable). Change my mind: top-quintile dump
  rate >= 1.5x base with a monotone dose, within-day too -> filter test (form b); flat -> short-side-only trait.
 DPL a/b/c (is3_dpl.py, dpl_a.json): no dump dose on longs; bottom-ratio longs +55 bp/d = the same squeeze-up trait. CLOSED OPEN.
+
+## SQB carry-legs-only retail rule inside main_bn (think-through 11:5x UTC 11-30, before any run)
+No chat records. SQR: book-wide the rule costs main_bn .16 SR in 2024-26 (it halves flow/xsmom shorts that earn); SQP: on carry it helps (prereg card). The only form the forward clause allows is
+ carry-family legs only; inside blend_nested those legs are ~2/3 of the blend and are chosen by expanding Sharpe, so the effect on the money book is diluted (~1/3 of main_bn). Expect +.0x at most.
+ Change my mind: main_bn mix worse than plain in either sample -> the forward clause should say 'carry@bn shadow only', not main_bn.
+SQB a (is3_sqb.py, sqb_a.json): carry-legs-only rule inside main_bn +.08 / -.01 SR (explore / held-out): diluted to ~0. Forward clause now says carry@bn book only. b/c due next session.

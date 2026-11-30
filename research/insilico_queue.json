@@ -12471,14 +12471,17 @@
    "group": "T",
    "title": "Carry-legs-only retail-ratio rule inside main_bn (the only form SQLG's forward clause would allow): its effect on the money book, precheck for ~2027-03",
    "src": "insilico SQR/SQLG 11-30",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-11-30T11:47",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "main_bn mix with the lag-1 half-size rule applied ONLY to blend_nested's carry and carry_trend legs (patched REGISTRY, re-hedged per leg), both samples: SR, worst 4-d, years vs plain mix",
-     "status": "planned"
+     "status": "done",
+     "result": "main_bn mix with the lag-1 half-size rule only in blend_nested's carry/carry_trend legs: explore 2.023->2.103 (every year >=, alpha t 1.41), held-out 1.223->1.214 (2024 1.93->1.81, 2025 .47->.42, 2026 1.39->1.54), worst 4-d -10.2->-10.1 / -10.2->-10.4; beta ~0. Diluted to ~0 in the money book in 2024-26 although carry alone gained +.23 there.",
+     "date": "2026-11-30",
+     "evidence": "sqb_a"
     },
     {
      "id": "b",
