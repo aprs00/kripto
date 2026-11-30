@@ -11465,6 +11465,46 @@
    "verdict": "OPEN",
    "reason": "WF comparisons now carry a paired test (oos_daily + scripts.sr_diff); +.1 rules are cleared by luck 11-40 %: Monday's verdicts get p_clear next to them",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "RLM",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Mechanism check for RLV's attribution: does a replay of main_bn under live's OLD rules (band $5/.005, old mix flow+xsmom+blend 1/3 to 11-26, scale 1) reproduce live's ~35 % vol on the live days, where the current-rule replica gives 23 %",
+   "src": "RLV b 11-30 (rlv_b.json); standing lesson: a mechanism stated in a result needs its own test",
+   "status": "closed",
+   "due": "2026-11-30T01:23",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: current mix + scale, band .005 instead of .01 (live panels, live_vs_backtest replay functions): daily vol and corr/TE vs live, 11-13..11-30",
+     "status": "done",
+     "result": "current mix x1.156 on live 4h bars 11-13..30 (n 18): band .01 vol 23.4 % (corr .85, TE 102 bp), band .005 23.5 % (corr .82, TE 108): the band changes nothing at book level on these days",
+     "date": "2026-11-30",
+     "evidence": "rlm"
+    },
+    {
+     "id": "b",
+     "what": "b: old mix (git 64dee93^ config: flow@bn, xsmom@bn, blend@bn 1/3) scale 1 band .005 on 11-13..11-26 vs live on the same days",
+     "status": "done",
+     "result": "old mix (flow@bn, xsmom@bn, blend@bn 1/3, scale 1, band .005): vol 34.6 % vs live 34.8 % [27.3, 48.7], corr .95, TE 58 bp (half); pre-11-26 days: 29.7 vs live 31.8 %, corr .955, TE 50",
+     "date": "2026-11-30",
+     "evidence": "rlm"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict: attribution holds if the old-rule replica's vol is within live's chi2 interval and its TE to live is lower than the current-rule replica's; otherwise RLV's mechanism is withdrawn and LVF must look elsewhere",
+     "status": "done",
+     "result": "RLV's mechanism WITHDRAWN: the excess live vol is the old composition (traded to 11-26), not the band/pre-LDD holdings; the current mix replicates at ~23 % (near the 25 % target) -> no RLGW action; LVF judges the current mix from 11-30",
+     "date": "2026-11-30",
+     "evidence": "rlm"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "live main_bn's 35 % vol = the pre-11-26 mix (replica 34.6 %, corr .95); current mix 23 %; band irrelevant to vol; RLV attribution corrected",
+   "closed": "2026-11-30"
   }
  ]
 }
