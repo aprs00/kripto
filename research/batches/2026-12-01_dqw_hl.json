@@ -1,0 +1,23 @@
+{
+ "_note": "DQW delist_short WF, written by insilico DQWP 2026-11-30, NOT run (the research session runs it). ONE frozen config = the DQR spec card (research/is3/dqr_spec.json); events = a committed frozen file (sha1 in research/is3/dqwp.json): historical delistings detected by the volume proxy A (lookahead bounded in DQX a). Run: nice -n 19 .venv/bin/python -m scripts.research_run --grids research/batches/2026-12-01_dqw_bnall.json --datasets bnall --interval 1d, and _dqw_hl.json with --datasets hl --interval 1d. Pre-registered reading (design.md \u00a74, walked in research/is3/dqx.json): bnall = the gate venue (OOS SR > .8, DSR > .9 [estimate .94, at risk], robust.worst > 0, grid median = the config); hl = the 'positive on the other venue' clause (testable: power .97 at n 11, DQHV) -> OOS SR > 0. Pass all -> held_back: delist_short@bn incubation as an overlay sleeve of main_bn at alloc 1.0 (DQM). Fail -> stays a candidate shadow book, judged by research/delist_ledger.json. Counts +2 in the DSR. Descriptive expectation (same events, not a test): bnall daily book SR 1.75, HL event mean +13 %.",
+ "delist_short": {
+  "size": [
+   0.075
+  ],
+  "young_size": [
+   0.0375
+  ],
+  "lo": [
+   -10.0
+  ],
+  "hi": [
+   5.0
+  ],
+  "max_open": [
+   8
+  ],
+  "events_file": [
+   "research/is3/dqhv_events.json"
+  ]
+ }
+}

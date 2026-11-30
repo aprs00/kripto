@@ -1,3 +1,23 @@
-{"item": "DQWP (insilico 2026-11-30): delist_short WF prep",
- "a": {"param": "kripto.strategies.delist_short(events_file=...)", "test": "tests/test_delist_short.py::test_events_file_gives_the_same_weights_as_the_list", "pytest": "285 passed",
-       "event_files_sha1": {"research/is3/dqx_events.json": "0897cd9eb222c13e324fbaeb88b52521e340458b", "research/is3/dqhv_events.json": "f62ac546c7a42f0ab7ebc2ab7e7dc716334b2fc4"}}}
+{
+ "item": "DQWP (insilico 2026-11-30): delist_short WF prep",
+ "a": {
+  "param": "kripto.strategies.delist_short(events_file=...)",
+  "test": "tests/test_delist_short.py::test_events_file_gives_the_same_weights_as_the_list",
+  "pytest": "285 passed",
+  "event_files_sha1": {
+   "research/is3/dqx_events.json": "0897cd9eb222c13e324fbaeb88b52521e340458b",
+   "research/is3/dqhv_events.json": "f62ac546c7a42f0ab7ebc2ab7e7dc716334b2fc4"
+  }
+ },
+ "b": {
+  "batches": [
+   "research/batches/2026-12-01_dqw_bnall.json",
+   "research/batches/2026-12-01_dqw_hl.json"
+  ],
+  "probe_peak_rss_gb": {
+   "bnall_1d": 0.42,
+   "hl_1d": 0.29
+  },
+  "logged": false
+ }
+}
