@@ -12345,6 +12345,34 @@
    "verdict": "OPEN",
    "reason": "retail-ratio squeeze information is a persistent coin trait (lag 1 keeps 64 % / 110 % of the gap, within-day t 4-5 held-out at every lag), so live's lag-1 view is usable; the explore lag-1 SR failure is path noise; forward ledger, no WF on seen data",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQR",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Frozen replication of the retail-ratio half-size rule (lag 1, thr 1.6253, re-hedged) on books SQP never used: main_bn mix, flow@bn, xsmom@bn",
+   "src": "insilico SQP/SQPL 11-30",
+   "status": "wip",
+   "due": "2026-11-30T11:34",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "main_bn mix (.5 flow + .5 blend_nested top3, x main_scale): alt shorts with lag-1 retail ratio < 1.6253 halved, re-hedged; both samples: SR, worst 4-d, years vs plain; 50 random equal-count half-size masks",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "flow@bn and xsmom@bn alone (shipped params), same frozen rule and placebo, both samples",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "criterion written before the run: >= 5 of 6 book x sample cells with SR >= plain AND worst 4-d not worse by > 2 pp AND placebo p <= .2 in >= 4 cells -> research-session WF candidate (lag-1 rule as a carry/main_bn option); else the rule is carry-specific at best",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
