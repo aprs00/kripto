@@ -1,0 +1,83 @@
+{
+ "rows": 3877,
+ "weekend": {
+  "days": [
+   6,
+   11
+  ],
+  "dev_weekend": -0.022,
+  "dev_weekday": 0.062,
+  "diff": -0.083,
+  "t": -1.76
+ },
+ "weekend_by_coin": {
+  "BTC": -0.168,
+  "ETH": -0.07,
+  "HYPE": -0.033,
+  "LIT": -0.009,
+  "NEAR": 0.017,
+  "PUMP": -0.094,
+  "SOL": -0.101,
+  "TRUMP": NaN,
+  "VVV": -0.018,
+  "WLFI": NaN,
+  "XMR": -0.097,
+  "XRP": -0.165,
+  "ZEC": -0.128,
+  "kPEPE": 0.122
+ },
+ "heavy_n": 153,
+ "heavy_coins": {
+  "BTC": 16,
+  "ETH": 16,
+  "HYPE": 16,
+  "NEAR": 16,
+  "SOL": 16,
+  "XRP": 16,
+  "ZEC": 16,
+  "PUMP": 13,
+  "XMR": 11,
+  "LIT": 7,
+  "VVV": 7,
+  "TRUMP": 1,
+  "WLFI": 1,
+  "kPEPE": 1
+ },
+ "dev_at_heavy": 0.084,
+ "dev_normal": 0.0,
+ "diff_ci90": [
+  0.016,
+  0.154
+ ],
+ "recovery": {
+  "+1h": -0.012,
+  "+2h": 0.086,
+  "+3h": 0.065
+ },
+ "dose_liq_quintile_dev": {
+  "0": [
+   593,
+   -0.02
+  ],
+  "1": [
+   580,
+   -0.017
+  ],
+  "2": [
+   592,
+   -0.008
+  ],
+  "3": [
+   587,
+   -0.002
+  ],
+  "4": [
+   581,
+   0.073
+  ]
+ },
+ "spread_at_heavy_vs_normal_bp": [
+  0.564,
+  0.329
+ ]
+}

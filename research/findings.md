@@ -1318,7 +1318,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - 1,071 HL 15-min dumps (z ≤ −3, 101 coins, 11-17..29) with BN forceOrder long-liq prints (throttled stream, lower bound); price = HL minute closes. Fade g60 −14 bp (dumps continue).
 - Heavy prints (15-min liq / HL median 15-min volume ≥ 1.0) vs rest: −17 vs −12 bp (p .8); dose non-monotone; entry at print decay −8 bp; R12 size cohorts flat (>10k clips: more continuation).
 - Tail z ≤ −5 with heavy prints, 5-min fade: +21 bp (n 40, 8 d, p .09, ex-top3 −8) vs light +2: the lshock direction, noise-level n. Frozen forward: prereg L2_tail_heavy_fade_5m (verdict at n ≥ 300).
-- V1E (same session, research/studies/is3_v1e*.py): HL top-10 depth does not predict next-hour vol beyond trailing vol; 2σ-hour fade only in thin books (+38 bp n 85, p .24) → prereg V1E_thin_fade_h180, scored 12-14.
+- V1E (same session, research/studies/is3_v1e*.py): HL top-10 depth does not predict next-hour vol beyond trailing vol; 2σ-hour fade only in thin books (+38 bp n 85, p .24) → prereg V1E_thin_fade_h180, scored 12-14; V1 a: weekends depth −8 % (t −1.8), after liquidation-heavy hours depth +8 % with wider spreads (no pull at the hourly scale).
 
 ### ADS persistent skill of HL large-taker addresses (2026-11-30 insilico, research/studies/is3_ads.py, not registered) → DEAD (4 forms, 1 h–24 h, 18 days)
 - kripto/flow.py `big` (≥ $20k net per coin-minute, 15k addresses) → 157k address × coin × hour episodes, 11-12..29; score = side × (coin − equal-weight HL return), entry next minute close.

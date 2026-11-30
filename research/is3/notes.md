@@ -2306,3 +2306,11 @@ No chat records (HL-only angle; Toth: persistent flow = one investor splitting a
 ADS a/b/c (is3_ads.py, ads_abc.json): HL large-taker addresses: skill dispersion = placebo, between-halves rho -.02, top decile +1-2 bp vs 13 bp costs. CLOSED DEAD (18 d, 1-4 h horizon).
 ADS d (ads_d.json): >= $250k, 24 h: rho .02, follow-top -2.8 bp (MDE 12). DEAD stands (4 forms).
 FWE a/b/c (is3_fwd_events.py, fwe.json): one scorer for V1E_thin_fade_h180 + L2_tail_heavy_fade_5m, known answers exact, retro bullet. CLOSED OPEN.
+
+## V1 a liquidity withdrawal around weekends and cascades (think-through 01:1x UTC 11-30, before any run)
+R11 records as in V1E (wa 18.10.35 (3): orders pulled at liquidations 'dont come back'; R11 row: makers pull before FOMC/CPI, on weekends and after liquidations; limits return ~1 h after).
+Testable now: weekends (3 in 11-13..29) and liquidation-heavy hours (BN prints, data/bn/liq) on the 10 hourly-L2 HL coins; no FOMC/CPI in the window (FOMC 12-08/09 falls in V1E's forward period:
+ note it there). Unstated: 'don't come back' vs '~1 h' are two different claims; the hourly grid can see the snapshot after the cascade hour and 1-3 h later, not minutes. Change my mind:
+ depth after heavy-liquidation hours below the coin's same-hour norm by > 20 % and recovered within 1-2 snapshots -> R11 holds on HL (a sizing/timing note for the ladder and execution);
+ no dip -> HL makers (HLP vault, quoting bots) do not withdraw at the hourly scale.
+V1 a (is3_v1a.py, v1a.json): weekends depth -8 % (t -1.8); after BN-liq-heavy hours depth +8 % [+2,+15], spreads wider: no pull at hourly scale. b/c = V1E. CLOSED OPEN.
