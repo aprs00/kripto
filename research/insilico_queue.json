@@ -12982,7 +12982,7 @@
    "group": "T",
    "title": "Make the delist_short WF runnable for the 12-01 research session: events_file param, frozen batch files (bnall + hl), RAM probe, sleeve-path check",
    "src": "backlog DQW, research/is3/dqx.json, dqm.json, dqhv.json",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T21:00",
    "sessions": 1,
    "forms": [
@@ -13005,10 +13005,16 @@
     {
      "id": "c",
      "what": "overlay sleeve path: can an hourly-step strategy (delist_short@bn) run as a sleeve of main_bn the way kripto.ladder does (sleeve table rows, rebalance netting, kill/retire)? read paper.py/ladder.py, write the change needed (or that none is) into backlog DQW",
-     "status": "planned"
+     "status": "done",
+     "result": "no sleeve table needed: delist_short is decided in the hourly BN step, so after a WF pass its alloc x weights are summed into main_bn's target AFTER main_scale and outside sum(alloc) (config flag overlay:true in paper.py ~l.511) + held_back + live_vs_backtest --main in the same commit; limits fit (asset .35, gross 2.12 < 3). Spec in dqwp.json c + backlog DQW",
+     "date": "2026-11-30",
+     "evidence": "dqwp"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "prep done: WF runnable by one command per venue; overlay wiring specified for after a pass",
+   "closed": "2026-11-30"
   }
  ]
 }

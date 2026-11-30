@@ -19,5 +19,16 @@
    "hl_1d": 0.29
   },
   "logged": false
+ },
+ "c": {
+  "sleeve_table_needed": false,
+  "why": "the sleeve table exists because kripto.ladder fills between hourly steps; delist_short is decided IN the hourly BN step like the daily legs, so its target can be summed into main_bn's target directly",
+  "change": "kripto/paper.py main-book composition (~line 511): config entries with \"overlay\": true are added AFTER the main_scale multiplication (frozen per-event size x alloc x whole equity, unscaled) and stay outside the sum(alloc) <= 1 budget (design.md 2026-11-27); alloc_sig includes them",
+  "same_commit": [
+   "scripts/held_back.py: overlay entries' alloc outside the venue budget (as ladder)",
+   "scripts/live_vs_backtest --main: replay adds the overlay term (a tracker changes with its rule)",
+   "tests: main_bn target = scale x mix + overlay; small twin $15/event placeable"
+  ],
+  "risk_limits": "apply_risk max_asset_weight .35 > 7.5 %; max_gross 3.0 > worst same-day 2.12 (DQM c)"
  }
 }

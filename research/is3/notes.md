@@ -2585,3 +2585,4 @@ DQHV d: my pre-written '>= 20 events' borrowed DQP's power for a DIFFERENT claus
 ## DQWP delist_short WF prep (21:0x UTC 11-30, before any run)
 No chat records. Pure plumbing so the 12-01 research session spends its budget on the two WFs, not on code. A JSON-able events_file param is the only way a registry line can name the event set.
  The WF reads one frozen config; the probe returns RAM only (log=False). Risk: a param that is a path makes the registry line depend on a file that can change -> the file is committed and frozen (sha in the _note).
+DQWP a-c (dqwp.json): events_file param + test; batches 2026-12-01_dqw_{bnall,hl}.json probed (.42/.29 GB); overlay wiring after a pass = summed target after main_scale, no sleeve table. CLOSED OPEN.
