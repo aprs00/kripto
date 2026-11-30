@@ -2336,3 +2336,10 @@ No chat records (backlog DSVP; HL delistings replicate DSQ at t 5.9 but HL publi
  (ii) a tested change-printer for the retro. Binance side: delist_ledger has 0 events; exchangeInfo statuses (SETTLING/deliveryDate set) of coins also on HL give the cross-venue check.
  Change my mind: any flag change on a coin later delisted -> forward ledger; zero changes in 17 h -> say so, the printer accrues the evidence (no verdict before >= 2 HL delistings).
 HLM a/b/c (hlm.json, scripts/hl_meta_changes.py): 0 flag changes in 22 snapshots, 0 BN scheduled delistings, 0 BN-settled coins live on HL; 3x = low-cap class. Printer in delist_ledger. CLOSED OPEN.
+
+## LBL listing first-sight ledger status (think-through 05:1x UTC 11-30, before any run)
+No chat records (LBX/LBH; claim: late buyers chase a big-venue listing, HL side holdable by a small account). The ledger started 11-29 (baseline of all listed perps); the cache refreshes
+ daily (~01:17), so lead_h is known only to a day. Unstated: Binance announces most perps 0.5-1 day ahead and lists ~5x HL's rate, but only coins ALREADY on HL make the HL-price event, and
+ those are the minority (LBH found 17 in history). So the question is a date, not a verdict: rate of BN perp launches x share already on HL x share seen > 24 h ahead. Change my mind:
+ >= 1 qualifying event per week -> scoring wired now; << 1/week -> write the expected date and leave the logger running.
+LBL a/b/c (lbl.json): ledger 0 new perps since 11-29; 2026 BN launches 2-7/month, only PONS was on HL first (+129 % pre, -14 % post vs BTC, n 1). n 5 ~2029: LBX dormant, logger stays. CLOSED OPEN.

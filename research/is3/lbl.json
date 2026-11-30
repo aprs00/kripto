@@ -1,0 +1,8 @@
+{"item": "LBL", "date": "2026-11-30", "ledger_baseline": "2026-11-29 01:16", "ledger_new_perps": 0, "cache_refresh": "daily ~01:17 (lead resolution 1 d)",
+ "stale_pending": "GAIBUSDT (onboard 2025-11-20, baseline)",
+ "bn_perp_launches_2026": {"05": 4, "06": 7, "07": 3, "08": 2, "09": 3, "10": 2, "11": 0},
+ "launched_since_05_now_on_hl": ["GRAM", "PONS"],
+ "on_hl_before_bn_launch": {"GRAM": "same day (HL 07-02 00:00, BN 07-02 08:00): no pre-window", "PONS": "HL from 08-31, BN 09-06 06:45: 6 d"},
+ "pons_hl": {"first_close_to_L-1": "+128.9 % (BTC +1.6)", "L-1_to_L+2": "-14.1 % (BTC -1.7)", "note": "n 1, young coin, matches LBH's shape, no verdict"},
+ "rate": "~1 qualifying event (on HL >= 1 d before the BN launch) per 6-7 months in 2026; n >= 5 with lead > 24 h ~ 2029 at this rate",
+ "decision": "scoring condition not met and not near; no HL scoring wired; logger keeps running (free); LBX dormant unless Binance's listing rate returns to 2024-25 levels (>= 5 perps/month AND >= 1 already on HL per month)"}
