@@ -1,0 +1,138 @@
+{
+ "n_explore": 38,
+ "n_confirm": 54,
+ "rule": "largest f with explore worst_event >= -10, max_dd >= -20, vol <= 25",
+ "a_explore": [
+  {
+   "f%": 2.5,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 5.7,
+   "vol%": 3.9,
+   "max_dd%": -3.6,
+   "worst_event%": -1.2,
+   "log_growth_ann%": 5.6,
+   "worst_day%": -1.84
+  },
+  {
+   "f%": 5.0,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 11.4,
+   "vol%": 7.7,
+   "max_dd%": -7.1,
+   "worst_event%": -2.4,
+   "log_growth_ann%": 11.1,
+   "worst_day%": -3.69
+  },
+  {
+   "f%": 7.5,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 17.1,
+   "vol%": 11.6,
+   "max_dd%": -10.6,
+   "worst_event%": -3.5,
+   "log_growth_ann%": 16.4,
+   "worst_day%": -5.53
+  },
+  {
+   "f%": 10.0,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 22.8,
+   "vol%": 15.4,
+   "max_dd%": -13.9,
+   "worst_event%": -4.7,
+   "log_growth_ann%": 21.6,
+   "worst_day%": -7.38
+  },
+  {
+   "f%": 12.5,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 28.5,
+   "vol%": 19.3,
+   "max_dd%": -17.2,
+   "worst_event%": -5.9,
+   "log_growth_ann%": 26.7,
+   "worst_day%": -9.22
+  },
+  {
+   "f%": 15.0,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 34.1,
+   "vol%": 23.1,
+   "max_dd%": -20.4,
+   "worst_event%": -7.1,
+   "log_growth_ann%": 31.6,
+   "worst_day%": -11.06
+  },
+  {
+   "f%": 20.0,
+   "taken": 38,
+   "sr": 1.48,
+   "ann%": 45.5,
+   "vol%": 30.8,
+   "max_dd%": -26.6,
+   "worst_event%": -9.4,
+   "log_growth_ann%": 41.0,
+   "worst_day%": -14.75
+  }
+ ],
+ "f_star%": 12.5,
+ "b_confirm": {
+  "f%": 12.5,
+  "taken": 54,
+  "sr": 2.57,
+  "ann%": 96.0,
+  "vol%": 37.3,
+  "max_dd%": -18.3,
+  "worst_event%": -14.9,
+  "log_growth_ann%": 89.2,
+  "worst_day%": -10.69,
+  "pass": false
+ },
+ "b_confirm_at_10%": {
+  "f%": 10.0,
+  "taken": 54,
+  "sr": 2.57,
+  "ann%": 76.8,
+  "vol%": 29.9,
+  "max_dd%": -14.8,
+  "worst_event%": -11.9,
+  "log_growth_ann%": 72.4,
+  "worst_day%": -8.55
+ },
+ "c_batches": {
+  "days": 60,
+  "multi_event_days": 18,
+  "events_on_multi_days": 50,
+  "icc_approx": 0.61,
+  "worst_batch%": -15.4,
+  "worst_batch_day": "2026-08-07",
+  "worst_batch_events": [
+   {
+    "day": "2026-08-07",
+    "pnl": 0.0018
+   },
+   {
+    "day": "2026-08-07",
+    "pnl": -0.0067
+   },
+   {
+    "day": "2026-08-07",
+    "pnl": -0.1492
+   }
+  ],
+  "batches_below_-10%": 1
+ },
+ "d_twin200": {
+  "usd_per_event": 25.0,
+  "min_needed_median": 5.0,
+  "min_needed_max": 5.0,
+  "share_placeable": 1.0,
+  "share_rounded_up_half_rule": 0.0
+ }
+}

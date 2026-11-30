@@ -12630,32 +12630,47 @@
    "group": "T",
    "title": "Per-event size of the DSQ delisting-short event book before the 12-01 build (DSB assumed 10 %/event, max 4; DQB plans max 8): rule written before the numbers, explore -> frozen confirm",
    "src": "DSB/DSE/DQB (research/is3/dsq_summary.md), DQP 11-30; research/studies/is3_dsb.py",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T12:54",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "explore (S <= 2025-06-30, uncrowded events): book at f = 2.5/5/7.5/10/12.5/15/20 % per event, max 8 open: SR, ann, vol, max DD, worst single-event loss % of book, log growth; pick by the rule written in notes.md first",
-     "status": "planned"
+     "status": "done",
+     "result": "explore n 38, SR 1.48 at every f (equity-relative): rule picks f* 12.5 % (DD -17.2; 15 % breaks DD -20.4); explore worst event only -47 % of notional (no >100 % squeeze in 2021-25.06)",
+     "date": "2026-11-30",
+     "evidence": "dsz"
     },
     {
      "id": "b",
      "what": "frozen f on the confirm events (S > 2025-06-30): same table; pass = worst event loss and max DD within the rule's bounds",
-     "status": "planned"
+     "status": "done",
+     "result": "confirm n 54 at frozen 12.5 %: SR 2.57, vol 37 %, DD -18.3, worst event -14.9 % (HFT -120 %) -> FAIL the 10 % bound; DSB's 10 % also fails (-11.9). Explore under-states the tail; bound applied to the worst seen loss (-131 %, MEMEFI/HFT) -> f 7.5 % (worst ~-9.8 %)",
+     "date": "2026-11-30",
+     "evidence": "dsz"
     },
     {
      "id": "c",
      "what": "same-settlement-day batches: within-day correlation of event P&L (do squeezes come together?) and worst batch loss at the frozen f; does a per-day cap change the worst batch",
-     "status": "planned"
+     "status": "done",
+     "result": "60 settle days, 18 multi-event (50 events); within-day ICC ~.61 (batches move together); worst batch -15.4 % at 12.5 % = HFT alone (2026-08-07), 1 batch < -10 %: per-event f bounds it; per-day cap not needed at 7.5 % but batch exposure = up to 6 x f",
+     "date": "2026-11-30",
+     "evidence": "dsz"
     },
     {
      "id": "d",
      "what": "$200 twin at the frozen f: $ per event vs Binance min notional and step x price for the event coins (current filters; delisted coins = $5)",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 twin at 12.5 % = $25/event (7.5 % = $15): every event coin's min = $5 (step x price below it): 100 % placeable",
+     "date": "2026-11-30",
+     "evidence": "dsz"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "sizing rule: explore picked 12.5 %/event but explore had no >100 % squeeze and the frozen f failed its worst-event bound on confirm (HFT -120 %); build at 7.5 %/event (worst seen -131 % -> -9.8 % of book), max 8 open; batches correlated (ICC .6)",
+   "closed": "2026-11-30"
   }
  ]
 }

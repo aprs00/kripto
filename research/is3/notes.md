@@ -2524,3 +2524,4 @@ No chat records. DSB sized 10 %/event a priori; a short in a delisting coin can 
 Batches (1.5 events/settlement day, max 6) may squeeze together (one market-maker exit), so the batch, not the event, may be the risk unit. Unstated: whoever trades this sizes so one squeeze is survivable.
 RULE (written before the table): f* = the largest f in {2.5..20 %} with, on EXPLORE: worst single-event loss <= 10 % of book (at -130 % a squeeze -> f <= 7.7 %), max DD <= 20 %, ann vol <= 25 % (steady mode).
  Confirm checks the frozen f*; never re-chosen on confirm. Change my mind: a f* < 10 % -> the build uses f*, not DSB's 10 %.
+DSZ a-d (is3_dsz.py, dsz.json): explore rule -> 12.5 %; confirm FAILS worst-event (HFT -14.9 % of book); 7.5 % from the worst seen squeeze; batches ICC .6; twin placeable. CLOSED OPEN (sizing for the build).
