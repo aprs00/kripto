@@ -91,10 +91,20 @@ def main(only: str | None = None) -> list[dict]:
     return rows
 
 
+def merge(old: list[dict], new: list[dict], only: str | None) -> list[dict]:
+    """Rows to store. A one-dataset run replaces only that dataset's rows and keeps every other dataset's (FWDS 11-30:
+    it used to overwrite the whole ledger with one dataset's rows)."""
+    if not only:
+        return new
+    return [r for r in old if r.get("dataset") != only] + new
+
+
 if __name__ == "__main__":
-    rows = main(sys.argv[1] if len(sys.argv) > 1 else None)
-    DEST.write_text(json.dumps({"updated": pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%MZ"), "rows": rows},
-                               indent=1, default=str))
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    rows = main(only)
+    old = json.loads(DEST.read_text()).get("rows", []) if DEST.exists() else []
+    DEST.write_text(json.dumps({"updated": pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%MZ"),
+                                "rows": merge(old, rows, only)}, indent=1, default=str))
     print(f"{'strategy':15s}{'dataset':9s}{'registered':17s}{'days':>6s}{'fwd ret':>9s}{'fwd SR':>8s}{'bt OOS':>8s}")
     for r in sorted(rows, key=lambda r: (-(r.get("days") or 0), r["strategy"])):
         if "error" in r:

@@ -1,6 +1,6 @@
-HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops; twin check: one leftover $200-book leg (orphan GRAM, fixed in code, closes or gets hedged at the 11-30 00:14 step).
+HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then, or every Claude session stops. Everything else OK (twin check OK: GRAM orphan cleared at the 11-30 step).
 
-_Updated 2026-11-29 12:45 UTC (watchdog-triggered review: a repeat trigger for the known GRAM orphan, fired because the T5b warning cleared and the remaining set counted as new; the watchdog now triggers only on a reason not yet handed to a review. Trader hourly, collectors errors=0, no failed units, disk 39 G free). Detail: journal/2026-11-29.md._
+_Updated 2026-11-30 00:40 UTC (watchdog-triggered review: InSilico queue idle 7 h; next item TWV due 00:40, refilled with MBDA (automate the main_bn disaster clock) and FSCM (fspread month-end review ratio); FWDS fixed. Trader hourly, collectors errors=0, no failed units, disk 39 G free). Detail: journal/2026-11-30.md._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
