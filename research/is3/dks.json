@@ -1,0 +1,24 @@
+{
+ "n_events": 92,
+ "settle_days": 60,
+ "f": 0.075,
+ "days_per_year": 32.04,
+ "event_mae_median%": -5.8,
+ "event_mae_min%": -156.6,
+ "seen_edge": {
+  "P_dd<=-25%": 0.0079,
+  "P_dd<=-15%": 0.223,
+  "P_dd<=-10%": 0.4141,
+  "median_1y_ret%": 67.5,
+  "p5_1y_ret%": 29.9,
+  "median_dd%": -6.7
+ },
+ "zero_edge_null": {
+  "P_dd<=-25%": 0.3129,
+  "P_dd<=-15%": 0.7295,
+  "P_dd<=-10%": 0.9605,
+  "median_1y_ret%": 5.1,
+  "p5_1y_ret%": -26.5,
+  "median_dd%": -20.4
+ }
+}

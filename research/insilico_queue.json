@@ -12718,27 +12718,39 @@
    "group": "T",
    "title": "Kill switch vs the DSQ event book: would the -25 % book kill switch stop a 7.5 %/event delisting-short book by noise within a year",
    "src": "KS1/KSW (vol-scaled kill proposal), DSZ 11-30 (7.5 %/event), research/is3/dsz.json",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T12:55",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "block bootstrap (settlement-day blocks, event arrival at the 2026 rate) of 1-year paths of the 7.5 % book from the 92 events: P(max DD <= -25 %), P(<= -15 %), median 1-y return",
-     "status": "planned"
+     "status": "done",
+     "result": "20k 1-y paths (whole settlement-day batches, 32 days/yr, f 7.5 %, day MAEs summed): P(DD <= -25 %) .8 %, <= -15 % 22 %, <= -10 % 41 %; median 1-y +67.5 %, p5 +29.9 %. Worst intra-hold mark -157 % of notional (HFT) = -11.7 % of book transiently",
+     "date": "2026-11-30",
+     "evidence": "dks"
     },
     {
      "id": "b",
      "what": "same with the zero-edge null (each event's P&L de-meaned to median 0): kill probability = the switch's power against a dead edge",
-     "status": "planned"
+     "status": "done",
+     "result": "zero-median null: P(kill at -25 %) 31 %, <= -15 % 73 %, median DD -20 %: the -25 % switch has ~31 % power against a dead edge within a year, false kill <1 %",
+     "date": "2026-11-30",
+     "evidence": "dks"
     },
     {
      "id": "c",
      "what": "verdict: keep -25 % for this book, or the KS1 1.25 x vol rule (book vol ~12 %) would fire by noise; write the number into the build checklist",
-     "status": "planned"
+     "status": "done",
+     "result": "keep the standard -25 % kill for the event book (false .8 % / power 31 % at 1 y); a -15 % level would fire on 22 % of healthy years. Build checklist: no special kill level; expect -10 % drawdowns in ~40 % of years",
+     "date": "2026-11-30",
+     "evidence": "dks"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "the -25 % kill switch fits the 7.5 %/event delisting book: <1 % chance of killing a healthy book in a year, 31 % of killing a dead one; drawdowns of -10 % are normal (41 % of years)",
+   "closed": "2026-11-30"
   }
  ]
 }

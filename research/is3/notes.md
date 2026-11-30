@@ -2531,3 +2531,8 @@ No chat records. The drift is front-loaded (DSW: >= .9 of it by S-48h) but the f
 Unstated: the first hours are where informed sellers (the project, market makers withdrawing) act; a fast entry competes with them, a slow one gets the drift. Change my mind: +24 h costs >= 2 pp median
  with day-clustered t > 2 vs +1 h -> the build refreshes exchangeInfo hourly; else daily is enough.
 DQL a-c (is3_dql.py, dql.json): entry delay decays slowly (+24 h -2.1 pp, t -1.8); daily cache -1.8 pp/event, hourly = free; rule (sig.) not met but hourly refresh recommended (weight 1). CLOSED OPEN.
+
+## DKS kill switch vs the DSQ event book (think-through 12:5x UTC 11-30, before any run)
+No chat records. At 7.5 %/event the worst seen squeeze costs ~10 % of book, a batch day can hold up to 6 events (ICC .6): two bad batches in a year could reach -25 % without the edge being gone.
+Change my mind: P(DD <= -25 % in 1 y) > 10 % on the seen edge -> the event book needs its own kill level (KS1 rule) in the build; < 5 % -> keep -25 %. Zero-edge null gives the switch's power.
+DKS a-c (is3_dks.py, dks.json): 7.5 % book: P(-25 %) .8 %/y seen edge vs 31 % zero-median null; -10 % DDs 41 % of years; keep -25 %. CLOSED OPEN.
