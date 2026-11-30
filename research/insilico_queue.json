@@ -12751,6 +12751,46 @@
    "verdict": "OPEN",
    "reason": "the -25 % kill switch fits the 7.5 %/event delisting book: <1 % chance of killing a healthy book in a year, 31 % of killing a dead one; drawdowns of -10 % are normal (41 % of years)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQY",
+   "prio": 1.15,
+   "group": "T",
+   "title": "DSQ young coins: the confirmed rule only ever saw coins with >= 200 d of history, the ledger and the planned book trade young delistings too; which population should the build trade and the forward clause judge",
+   "src": "DSY 11-28 (young n 13 median +21 %, MEMEFI -131 %, clustered t .72), scripts/delist_ledger.py young flag, DSZ/DQP 11-30",
+   "status": "closed",
+   "due": "2026-11-30T12:59",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "share of delistings that are young (< 200 d from onboardDate to deliveryDate) by year from the exchangeInfo cache (2024-26), and in the 92-event sample's time span",
+     "status": "done",
+     "result": "young (< 200 d onboard->S) share of delistings: 2024 10 %, 2025 9 %, 2026 16 % (2025-07+ 14 %, last 6 m 0 %): above the 10 % line, so the population choice matters",
+     "date": "2026-11-30",
+     "evidence": "dqy"
+    },
+    {
+     "id": "b",
+     "what": "young vs seasoned P&L per unit notional (uncrowded): mean, median, 5th pct, worst, hit; the 7.5 % size bound for each; does a half size for young keep the worst young loss <= 5 % of book",
+     "status": "done",
+     "result": "uncrowded young n 13: mean 12.3 / med 21.2 %, p5 -57.6, worst -131 vs seasoned n 92: 18.1 / 17.2, p5 -19.9, worst -120: same median, 3x fatter 5 % tail; half size 3.75 % keeps young worst at -4.9 % of book",
+     "date": "2026-11-30",
+     "evidence": "dqy"
+    },
+    {
+     "id": "c",
+     "what": "decision written with numbers: build trades seasoned at 7.5 %, young at x (0 / half / full); the forward clause judges the confirmed population (seasoned) and reports young separately, or all together if young is < 10 % of events",
+     "status": "done",
+     "result": "decision: seasoned 7.5 %/event, young 3.75 %; forward look judges SEASONED traded events (>= 30), young reported (ledger look_clause, backlog, findings, delist_ledger comment), written before any event",
+     "date": "2026-11-30",
+     "evidence": "dqy"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "young delistings (14 % of events) have the same median but a 3x fatter tail and only 13 seen events: build trades them at half size and the forward test judges the confirmed (seasoned) population only",
+   "closed": "2026-11-30"
   }
  ]
 }

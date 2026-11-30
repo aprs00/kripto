@@ -65,7 +65,7 @@ def record(info_path: Path = INFO, path: Path = LEDGER) -> list[str]:
             ob = int(x.get("onboardDate") or 0)
             led["events"][key] = {"symbol": x["symbol"], "S_ms": dd, "S": str(pd.Timestamp(dd, unit="ms", tz="UTC")),
                                   "first_seen_ms": seen_ms, "first_seen": str(pd.Timestamp(seen_ms, unit="ms", tz="UTC")), "scored": False,
-                                  # DSY 11-28: report young (listed < 200 d before S) vs seasoned separately at the 20-event look
+                                  # DSY 11-28: report young (listed < 200 d before S) vs seasoned separately; DQY 11-30: the look judges SEASONED traded events only (>= 30, DQP c)
                                   "onboard_ms": ob, "young": bool(ob and dd - ob < 200 * 24 * H)}
             new.append(x["symbol"])
     if new or len(missed) != n_missed:

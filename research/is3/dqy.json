@@ -1,0 +1,38 @@
+{
+ "young_uncrowded": {
+  "n": 13,
+  "mean%": 12.3,
+  "median%": 21.2,
+  "p5%": -57.6,
+  "worst%": -131.1,
+  "hit": 0.85,
+  "f_for_10pct_bound%": 7.6
+ },
+ "seasoned_uncrowded": {
+  "n": 92,
+  "mean%": 18.1,
+  "median%": 17.2,
+  "p5%": -19.9,
+  "worst%": -120.3,
+  "hit": 0.76,
+  "f_for_10pct_bound%": 8.3
+ },
+ "young_all_buckets": {
+  "n": 18,
+  "mean%": 20.6,
+  "median%": 28.1,
+  "p5%": -26.9,
+  "worst%": -131.1,
+  "hit": 0.89
+ },
+ "young_worst_at_7.5%_of_book": -9.8,
+ "young_worst_at_3.75%_of_book": -4.9,
+ "young_share_of_delistings": {
+  "2024": 0.1,
+  "2025": 0.09,
+  "2026": 0.16,
+  "2025-07+": 0.14,
+  "2026-05..10": 0.0
+ },
+ "decision": "seasoned 7.5 %/event; young (< 200 d) 3.75 % (p5 -58 vs -20 %, n 13, clustered t .72); forward clause judges SEASONED traded events (>= 30), young reported beside"
+}

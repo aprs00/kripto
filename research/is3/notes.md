@@ -2536,3 +2536,9 @@ DQL a-c (is3_dql.py, dql.json): entry delay decays slowly (+24 h -2.1 pp, t -1.8
 No chat records. At 7.5 %/event the worst seen squeeze costs ~10 % of book, a batch day can hold up to 6 events (ICC .6): two bad batches in a year could reach -25 % without the edge being gone.
 Change my mind: P(DD <= -25 % in 1 y) > 10 % on the seen edge -> the event book needs its own kill level (KS1 rule) in the build; < 5 % -> keep -25 %. Zero-edge null gives the switch's power.
 DKS a-c (is3_dks.py, dks.json): 7.5 % book: P(-25 %) .8 %/y seen edge vs 31 % zero-median null; -10 % DDs 41 % of years; keep -25 %. CLOSED OPEN.
+
+## DQY young delistings in the DSQ book (think-through 13:0x UTC 11-30, before any run)
+No chat records. The confirm sample (is3_dsq2) skipped coins with < 200 d of hourly bars, so the frozen rule's evidence is for SEASONED coins; the ledger/book trade every delisting.
+Young delistings are usually failed 2025-26 launches: thin floats, concentrated holders who can squeeze a crowded short (MEMEFI -131 %). Unstated: a trader would size by float, not by rule.
+General principle (written first): a forward test judges the population its evidence came from; an extension (young) is reported beside it at a size its own tail allows.
+DQY a-c (dqy.json): young 9-16 % of delistings, same median, p5 -58 vs -20 %: half size 3.75 %; forward look judges seasoned only (written before any event). CLOSED OPEN.
