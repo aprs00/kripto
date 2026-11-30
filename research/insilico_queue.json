@@ -11998,6 +11998,34 @@
    "verdict": "OPEN",
    "reason": "the negative-funding exit's gain is ~40 % BTC beta (mask after the hedge leaves the book net long), residual alpha t .3-1.3, crash tail worse (LUNA); idio-flip fix worse; main_bn mix +.14 SR; additive with the trim; CSQX must re-hedge after the mask",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "CSQH",
+   "prio": 1.5,
+   "group": "T",
+   "title": "CSQX arm check: the negative-funding short exit re-hedged to zero BTC beta after the mask: does any gain survive without the beta leak?",
+   "src": "insilico CSQP 11-30 (exit gain ~40 % BTC beta), backlog CSQX (WF Tue 12-01)",
+   "status": "wip",
+   "due": "2026-11-30T11:04",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "carry@bn + carry_trend@bn shipped, bnall 1d 5 bp: plain / exit (as shipped in CSQX) / exit + hedge_beta re-applied after the mask; both samples: SR, worst 4-d (date), net weight, diff beta to BTC, alpha t, sr_diff vs plain; share of the leak that is the BTC hedge leg itself being masked (BTC funding <= 0)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "main_bn mix (flow + blend_nested top3 x main_scale) with the re-hedged exit inside the carry legs vs plain: both samples, years, sr_diff",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "decision for CSQX written before the WF: if the re-hedged exit keeps >= half the gain in both samples with the tail not worse by > 2 pp -> implement short_exit_fund='rehedge' in strategies (+ known-answer test) and name it the WF arm; else recommend dropping CSQX (saves 4 WFs of the DSR budget)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
