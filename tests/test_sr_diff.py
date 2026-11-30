@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from kripto.research import daily_returns
-from scripts.sr_diff import compare
+from scripts.sr_diff import compare, mix
 
 
 def test_daily_returns_compounds_bars_and_fills_gaps():
@@ -19,5 +19,13 @@ def test_compare_known_answers():
     a = pd.Series(rng.normal(0.001, 0.01, 2000), idx)
     same = compare(a, a, reps=300)
     assert same["diff"] == 0 and same["corr"] == 1.0 and same["se"] < 1e-9
+    assert same["years_new_ge_base"] == "6/6" and set(same["by_year_new_base"]) == {2020, 2021, 2022, 2023, 2024, 2025}
     noisy = compare(a + pd.Series(rng.normal(0, 0.004, 2000), idx), a, reps=500)
     assert 0.9 < noisy["corr"] < 0.95 and 0.05 < noisy["se"] < 0.4 and 0 < noisy["p_clear_thr_if_equal"] < 0.5
+
+
+def test_mix_is_the_common_day_average():
+    a = pd.Series([0.02, 0.04, 0.06], pd.date_range("2026-01-01", periods=3, freq="D"))
+    c = pd.Series([0.00, 0.02], pd.date_range("2026-01-02", periods=2, freq="D"))
+    m = mix(a, c)
+    assert list(m.index) == list(c.index) and np.allclose(m.to_numpy(), [0.02, 0.04])
