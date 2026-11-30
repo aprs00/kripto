@@ -330,3 +330,4 @@ Found by running research_run --probe end-to-end after the venue_fee change: res
 small_minima (SMR 11-28) treated "bnall_1d" as HL: the fee fix would not have reached any walk-forward, and every Binance WF's $200 robustness block since 11-28 used HL's $10 minimum
 instead of the per-symbol Binance minimums ($5; BTC $50, ETH $20). Fix: research.base_dataset() in both; test. Lesson (already a standing one, applied): run a changed tool through the
 path that will really call it, not only its unit test.
+- 2026-11-30 (insilico FWE): frozen HL event rules registered in an InSilico session get ONE scorer with a --known mode that reproduces the explore numbers, and a retro bullet in prompts/research.md in the same session (research/studies/is3_fwd_events.py). Why: forward clauses written only in prereg.json are forgotten.

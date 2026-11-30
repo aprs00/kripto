@@ -11352,6 +11352,46 @@
    "verdict": "DEAD",
    "reason": "no address-level skill in HL large taker flow over 18 days: dispersion = shuffled placebo, persistence rho ~0, top decile +1-2 bp vs 13 bp costs (the 3 forms: dispersion, persistence, follow/fade; reason: large takers' 1-4 h returns are noise at this horizon). Revisit only with a new angle (multi-week horizon, listing-day addresses)",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "FWE",
+   "prio": 1.8,
+   "group": "T",
+   "title": "One forward scorer for the two HL event rules frozen 11-30 (V1E_thin_fade_h180, L2_tail_heavy_fade_5m), with a known-answer mode, in the retro step",
+   "src": "V1E c / L2 d preregs 11-30; standing lesson: a recurring manual step should be a script",
+   "status": "closed",
+   "due": "2026-11-30T01:13",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: research/studies/is3_fwd_events.py reusing the explore code unchanged; --known reproduces the explore n and mean exactly",
+     "status": "done",
+     "result": "is3_fwd_events.py: --known reproduces V1E n 85 +37.66 bp and L2 n 40 +21.29 bp exactly (same code paths)",
+     "date": "2026-11-30",
+     "evidence": "fwe"
+    },
+    {
+     "id": "b",
+     "what": "b: retro bullet in prompts/research.md (report n/mean/p, verdict only at the prereg n, E1 trigger link)",
+     "status": "done",
+     "result": "retro bullet added to prompts/research.md next to E1H/FT5E",
+     "date": "2026-11-30",
+     "evidence": "fwe"
+    },
+    {
+     "id": "c",
+     "what": "c: forward run today: 0 events (from 12-01) handled cleanly",
+     "status": "done",
+     "result": "forward mode 11-30: 0 events each (from 12-01), prints 'too few events', no crash",
+     "date": "2026-11-30",
+     "evidence": "fwe"
+    }
+   ],
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "forward scorer built and in the retro; accrues from 12-01",
+   "closed": "2026-11-30"
   }
  ]
 }
