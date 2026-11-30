@@ -174,6 +174,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.scoreboard [days]              # facts of the week for STATUS.md (WF count, studies, lifecycle changes, InSilico closes)
 .venv/bin/python -m scripts.twin_deployed [--line]         # each $200 twin's deployed share of its $1,000 sibling (also printed by scoreboard)
 .venv/bin/python -m scripts.maker_ledger [--venue hl]      # frozen maker-at-the-touch forward ledgers (Binance flow / HL main), retro
+.venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 ```
 
 ## Venues

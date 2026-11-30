@@ -11916,7 +11916,7 @@
    "group": "T",
    "title": "Forward squeeze ledger for the drift trim (SQT): tool + live backfill + is the 2024-26 single-name squeeze regime structural?",
    "src": "insilico SQT 11-30, backlog SQF",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-11-30T10:55",
    "sessions": 1,
    "forms": [
@@ -11939,10 +11939,16 @@
     {
      "id": "c",
      "what": "regime: per-year count and P&L weight of single-name squeezes in carry@bn shorts (bnall 1d + 1h, drift > 2x in a day) and the share on coins listed < 1 year: does the 2024-26 rise track new-listing share (structural) or one cluster (MYX/LIGHT)? Writes the general criterion for a re-prereg (no verdict this session)",
-     "status": "planned"
+     "status": "done",
+     "result": "per year K=2 trims (carry/xsmom/flow@bn): 44/16/21 in 2021, 6-15 in 2022-23, 29-36/12-24/6-30 in 2024-26: squeezes are NOT new; 2021 young-coin share of short gross .46-.63 (highest). Trim-day effect sign by year: carry 5/6 +, xsmom 3/6, flow 4/6; top-2 coins = .24-.99 of |effect|. Not structural; a clustered, sign-flipping payoff. Criterion written for SQF forward.",
+     "date": "2026-11-30",
+     "evidence": "sqf_c"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "squeezes on BN short legs are frequent every year (2021 highest), the trim's payoff is concentrated in 1-2 coins/yr with sign flips by book and year; live ledger tool built (AKE 11-13, EVAA 11-29 both positive), forward criterion >= 10 episodes, net > 0, >= 60 % positive",
+   "closed": "2026-11-30"
   },
   {
    "id": "CSQP",

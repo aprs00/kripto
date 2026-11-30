@@ -1,0 +1,189 @@
+{
+ "carry@bn": {
+  "params": {
+   "lookback": 1,
+   "every_days": 7
+  },
+  "by_year": {
+   "2021": {
+    "trims": 44,
+    "episodes": 42,
+    "adj_sum_pct": -0.03,
+    "top2_coins_share_of_abs_adj": 0.24,
+    "young_share_of_trims": 0.68,
+    "young_share_short_gross": 0.534,
+    "short_gross_mean": 0.307
+   },
+   "2022": {
+    "trims": 15,
+    "episodes": 15,
+    "adj_sum_pct": 0.11,
+    "top2_coins_share_of_abs_adj": 0.45,
+    "young_share_of_trims": 0.27,
+    "young_share_short_gross": 0.143,
+    "short_gross_mean": 0.459
+   },
+   "2023": {
+    "trims": 15,
+    "episodes": 15,
+    "adj_sum_pct": 0.09,
+    "top2_coins_share_of_abs_adj": 0.57,
+    "young_share_of_trims": 0.33,
+    "young_share_short_gross": 0.259,
+    "short_gross_mean": 0.455
+   },
+   "2024": {
+    "trims": 29,
+    "episodes": 29,
+    "adj_sum_pct": 0.12,
+    "top2_coins_share_of_abs_adj": 0.27,
+    "young_share_of_trims": 0.45,
+    "young_share_short_gross": 0.562,
+    "short_gross_mean": 0.327
+   },
+   "2025": {
+    "trims": 36,
+    "episodes": 35,
+    "adj_sum_pct": 0.87,
+    "top2_coins_share_of_abs_adj": 0.7,
+    "young_share_of_trims": 0.56,
+    "young_share_short_gross": 0.445,
+    "short_gross_mean": 0.205
+   },
+   "2026": {
+    "trims": 34,
+    "episodes": 32,
+    "adj_sum_pct": 0.46,
+    "top2_coins_share_of_abs_adj": 0.31,
+    "young_share_of_trims": 0.62,
+    "young_share_short_gross": 0.383,
+    "short_gross_mean": 0.144
+   }
+  }
+ },
+ "xsmom@bn": {
+  "params": {
+   "lookback": 28,
+   "every_days": 1,
+   "cap": 0.05
+  },
+  "by_year": {
+   "2021": {
+    "trims": 16,
+    "episodes": 16,
+    "adj_sum_pct": -1.5,
+    "top2_coins_share_of_abs_adj": 0.7,
+    "young_share_of_trims": 0.31,
+    "young_share_short_gross": 0.463,
+    "short_gross_mean": 0.308
+   },
+   "2022": {
+    "trims": 12,
+    "episodes": 12,
+    "adj_sum_pct": -0.22,
+    "top2_coins_share_of_abs_adj": 0.4,
+    "young_share_of_trims": 0.33,
+    "young_share_short_gross": 0.157,
+    "short_gross_mean": 0.448
+   },
+   "2023": {
+    "trims": 6,
+    "episodes": 6,
+    "adj_sum_pct": 0.09,
+    "top2_coins_share_of_abs_adj": 0.85,
+    "young_share_of_trims": 0.17,
+    "young_share_short_gross": 0.259,
+    "short_gross_mean": 0.51
+   },
+   "2024": {
+    "trims": 12,
+    "episodes": 12,
+    "adj_sum_pct": -0.07,
+    "top2_coins_share_of_abs_adj": 0.42,
+    "young_share_of_trims": 0.33,
+    "young_share_short_gross": 0.328,
+    "short_gross_mean": 0.453
+   },
+   "2025": {
+    "trims": 16,
+    "episodes": 16,
+    "adj_sum_pct": 1.64,
+    "top2_coins_share_of_abs_adj": 0.73,
+    "young_share_of_trims": 0.31,
+    "young_share_short_gross": 0.327,
+    "short_gross_mean": 0.31
+   },
+   "2026": {
+    "trims": 24,
+    "episodes": 23,
+    "adj_sum_pct": 1.82,
+    "top2_coins_share_of_abs_adj": 0.57,
+    "young_share_of_trims": 0.33,
+    "young_share_short_gross": 0.153,
+    "short_gross_mean": 0.245
+   }
+  }
+ },
+ "flow@bn": {
+  "params": {
+   "lookback": 3,
+   "cap": 0.05
+  },
+  "by_year": {
+   "2021": {
+    "trims": 21,
+    "episodes": 21,
+    "adj_sum_pct": 3.45,
+    "top2_coins_share_of_abs_adj": 0.78,
+    "young_share_of_trims": 0.38,
+    "young_share_short_gross": 0.631,
+    "short_gross_mean": 0.36
+   },
+   "2022": {
+    "trims": 7,
+    "episodes": 7,
+    "adj_sum_pct": -0.12,
+    "top2_coins_share_of_abs_adj": 0.86,
+    "young_share_of_trims": 0.29,
+    "young_share_short_gross": 0.225,
+    "short_gross_mean": 0.458
+   },
+   "2023": {
+    "trims": 6,
+    "episodes": 6,
+    "adj_sum_pct": 0.05,
+    "top2_coins_share_of_abs_adj": 0.99,
+    "young_share_of_trims": 0.33,
+    "young_share_short_gross": 0.301,
+    "short_gross_mean": 0.539
+   },
+   "2024": {
+    "trims": 6,
+    "episodes": 6,
+    "adj_sum_pct": 0.14,
+    "top2_coins_share_of_abs_adj": 0.56,
+    "young_share_of_trims": 0.83,
+    "young_share_short_gross": 0.408,
+    "short_gross_mean": 0.473
+   },
+   "2025": {
+    "trims": 13,
+    "episodes": 13,
+    "adj_sum_pct": 2.58,
+    "top2_coins_share_of_abs_adj": 0.9,
+    "young_share_of_trims": 0.38,
+    "young_share_short_gross": 0.268,
+    "short_gross_mean": 0.363
+   },
+   "2026": {
+    "trims": 30,
+    "episodes": 28,
+    "adj_sum_pct": -0.7,
+    "top2_coins_share_of_abs_adj": 0.45,
+    "young_share_of_trims": 0.43,
+    "young_share_short_gross": 0.217,
+    "short_gross_mean": 0.245
+   }
+  }
+ }
+}

@@ -2410,3 +2410,4 @@ A ledger needs: (1) a tool that, from live fills/equity + 4h bars, finds every 4
  the re-prereg criterion can require improvement only in years with >= N squeeze events; one cluster -> SQT stays a 2025 story.
 SQF a/b (scripts/squeeze_ledger.py, tests/test_squeeze_ledger.py, sqf_ab.json): EVAA +100.8 USD (replay +103). Live since 11-10: 2 squeeze episodes (AKE 11-13 in 4 momentum books + main_bn, EVAA 11-29 carry),
  trim would have saved 1.4 % (main_bn) to 5-6 % (carry) of equity. Rate ~1 episode / 10 days across BN books = far above what SQT's 25-35 trims/yr on one book suggests? check in c (per-book vs all books).
+SQF c (is3_sqf_c.py, sqf_c.json): squeezes every year (carry 44 trims 2021, 15 in 2022-23, ~33/yr 2024-26); trim-day effect sign flips by book/year, top-2 coins carry most. Not structural. CLOSED OPEN; forward criterion in backlog SQF.
