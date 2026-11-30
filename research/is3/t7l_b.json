@@ -1,0 +1,31 @@
+{
+ "coin_days": 2263,
+ "nonzero": 66,
+ "share_nonzero": 0.029,
+ "k_sigma": 2.0,
+ "slope_mean_day": 20.8717,
+ "slope_day_t": 0.66,
+ "days": 19,
+ "placebo_t_p": 0.66,
+ "terciles_nonzero_rx_bp_t": {
+  "long-liq heavy": [
+   22,
+   -47.6,
+   -0.48
+  ],
+  "mid": [
+   22,
+   -13.7,
+   -0.17
+  ],
+  "short-liq heavy": [
+   22,
+   -177.3,
+   -1.72
+  ]
+ },
+ "sign_follow_bp": -28.1,
+ "sign_follow_day_t": -0.78,
+ "sign_follow_mde80_bp": 132.3,
+ "cost_rt_bp": 13
+}

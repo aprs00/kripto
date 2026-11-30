@@ -11653,7 +11653,10 @@
     {
      "id": "b",
      "what": "dose-response: near-liq imbalance (short-liq above minus long-liq below, / coin top-account notional) -> next 24 h simple return, day-clustered t, by tercile; placebo = shuffled days",
-     "status": "planned"
+     "status": "done",
+     "result": "near-liq imbalance (2 sigma) nonzero on 66/2263 coin-days (2.9 %); cross-sectional slope day-t .66, shuffled-day placebo p .66; terciles -48/-14/-177 bp (non-monotone, wrong sign for a squeeze); sign-follow -28 bp t -.78, MDE80 132 bp vs 13 bp costs: nothing, no power",
+     "date": "2026-11-30",
+     "evidence": "t7l_b"
     },
     {
      "id": "c",
