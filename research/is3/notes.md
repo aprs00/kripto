@@ -2430,3 +2430,11 @@ No chat records (CSQP follow-up). Mechanism claim of CSQ: a short whose funding 
 Change my mind: re-hedged exit keeps >= half the plain-vs-exit gain in both samples, tail within 2 pp -> it is a carry-quality rule, implement it for CSQX; < half -> the CSQ result was beta, drop CSQX.
 CSQH a (is3_csqh.py, csqh_a.json): re-hedged after the mask, carry's exit gain vanishes (-.03 SR), carry_trend keeps +.06 (tail better in 2021-23, held-out < half). CSQ's +SR was mostly the beta of the masked alt shorts. The BTC leg itself is not the leak.
 CSQH b/c (csqh_b.json): main_bn mix -.01 with the re-hedged exit. Decision: recommend dropping CSQX (backlog + Next priorities). CLOSED OPEN.
+
+## BLK beta-leak audit (think-through 11:1x UTC 11-30, before any run)
+No chat records (CSQH: a post-hedge mask turned a 'carry quality' rule into long beta). The shipped cross-sectional books hedge to BTC with trailing 60-d betas (NaN -> 1), THEN: tranche-average
+ old rows (scheduled), vol-target, clip alts at .05 (flow, xsmom), trade with a .01 band. Each step can leave residual beta; the young-coin beta is 1.3-1.5 (HBL), so the NaN->1 fill under-hedges shorts
+ of new listings (=> net long beta? shorts with true beta 1.4 hedged as 1 leave the book SHORT beta... sign depends on which side the young coins sit). Small books gain from beta in bull years and
+ we would call it alpha. Change my mind: |realised beta| < .05 and beta part < 10 % of the mean everywhere -> hedges work, note it in assumptions; larger -> find the step and propose a re-hedge
+ (general rule: a neutral book is re-hedged after its LAST weight transform).
+BLK a/b (is3_blk.py, blk_ab.json): BN books' hedges hold (|beta| <= .03, caps do not leak). HL lowvol: realised beta .06-.12 in 2024/26 with ex-ante 0 = 60-d beta estimation error (net weight +.16-.25 dollars long by construction); 2024/26 lowvol SR is mostly beta.

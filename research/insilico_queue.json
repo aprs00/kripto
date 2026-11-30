@@ -12038,6 +12038,40 @@
    "verdict": "OPEN",
    "reason": "the negative-funding short exit's gain is the beta of the masked alt shorts: re-hedged, carry -.03, carry_trend +.06 (held-out < half), main_bn mix -.01; CSQX recommended dropped",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "BLK",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Beta-leak audit of the shipped 'neutral' books: do post-hedge steps (caps, masks, vol target, band, beta-1 fill) leave BTC beta that the SR is partly made of?",
+   "src": "insilico CSQP/CSQH 11-30 (the funding exit's gain was masked-short beta), HBL 11-28 (beta-1 fill under-hedges young coins)",
+   "status": "wip",
+   "due": "2026-11-30T11:07",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "backtest: each shipped book on its dataset (bnall 1d: flow@bn, carry@bn, carry_trend@bn, xsmom@bn, blend_nested top3, main_bn mix; hl 1d: blend_nested top3 + HL main legs): daily-return beta to BTC per sample/year, net weight, beta part of the mean, SR after removing beta; flag any |beta| > .1 or beta part > 20 % of the mean",
+     "status": "done",
+     "result": "realised beta to BTC: every BN book |beta| <= .03, beta part <= 5 % of the mean, SR ex-beta within .04 (flow, xsmom, carry, carry_trend, blend, blend_nested, main_bn mix; caps change nothing). HL: listing_short -.05..+.01; lowvol .06/.12 in 2024/2026 = 63 %/122 % of its mean (SR .53->.20, -.14->.03), 2025 clean (2.36); HL main -.12..+.07 by year = tsmom (directional by design).",
+     "date": "2026-11-30",
+     "evidence": "blk_ab"
+    },
+    {
+     "id": "b",
+     "what": "source: ex-ante beta of the TARGET weights (sum w x beta_to) right after hedge_beta vs after scheduled/vol_target vs after alt_cap vs held (band): which step leaks, per book; flow's alt_cap after the hedge is the prime suspect",
+     "status": "done",
+     "result": "ex-ante beta of final targets and held weights |mean| <= .02 for every neutral book (cap, tranche schedule, vol target, band do not leak); the HL lowvol leak is realised-vs-estimated beta (ex-ante -.002, realised .06-.12): its high-vol shorts move less than their 60-d beta says in rallies? -> estimation, not a transform. CSQ's exit was the only post-hedge leak found.",
+     "date": "2026-11-30",
+     "evidence": "blk_ab"
+    },
+    {
+     "id": "c",
+     "what": "live: ex-ante beta of every open BN/HL book now (positions x trailing 60-d beta to BTC from local data) and the beta of live daily returns since each book's start (n ~20 d, quote the CI); a live |ex-ante beta| > .15 on a neutral book = a fault to fix",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }

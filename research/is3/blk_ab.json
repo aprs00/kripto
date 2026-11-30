@@ -1,0 +1,364 @@
+{
+ "bnall:flow@bn": {
+  "explore": {
+   "sr": 1.56,
+   "beta": 0.004,
+   "beta_part_of_mean": 0.0,
+   "sr_beta_removed": 1.55,
+   "net_w": 0.01,
+   "exante_beta_target_mean": 0.006,
+   "exante_beta_target_absmean": 0.015,
+   "exante_beta_held_mean": 0.012
+  },
+  "heldout": {
+   "sr": 0.68,
+   "beta": -0.014,
+   "beta_part_of_mean": -0.03,
+   "sr_beta_removed": 0.7,
+   "net_w": -0.001,
+   "exante_beta_target_mean": 0.003,
+   "exante_beta_target_absmean": 0.007,
+   "exante_beta_held_mean": 0.005
+  }
+ },
+ "bnall:flow@bn_nocap": {
+  "explore": {
+   "sr": 1.57,
+   "beta": 0.0,
+   "beta_part_of_mean": 0.0,
+   "sr_beta_removed": 1.57,
+   "net_w": 0.0,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.002
+  },
+  "heldout": {
+   "sr": 0.58,
+   "beta": -0.021,
+   "beta_part_of_mean": -0.05,
+   "sr_beta_removed": 0.61,
+   "net_w": -0.004,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.001
+  }
+ },
+ "bnall:xsmom@bn": {
+  "explore": {
+   "sr": 1.16,
+   "beta": 0.006,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 1.15,
+   "net_w": 0.003,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.009,
+   "exante_beta_held_mean": 0.004
+  },
+  "heldout": {
+   "sr": 1.47,
+   "beta": -0.018,
+   "beta_part_of_mean": -0.02,
+   "sr_beta_removed": 1.49,
+   "net_w": 0.016,
+   "exante_beta_target_mean": 0.001,
+   "exante_beta_target_absmean": 0.003,
+   "exante_beta_held_mean": 0.001
+  }
+ },
+ "bnall:xsmom@bn_nocap": {
+  "explore": {
+   "sr": 1.17,
+   "beta": 0.004,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 1.17,
+   "net_w": 0.0,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.003
+  },
+  "heldout": {
+   "sr": 1.49,
+   "beta": -0.019,
+   "beta_part_of_mean": -0.02,
+   "sr_beta_removed": 1.52,
+   "net_w": 0.014,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": -0.002
+  }
+ },
+ "bnall:carry@bn": {
+  "explore": {
+   "sr": 1.77,
+   "beta": -0.001,
+   "beta_part_of_mean": -0.0,
+   "sr_beta_removed": 1.78,
+   "net_w": -0.005,
+   "exante_beta_target_mean": -0.002,
+   "exante_beta_target_absmean": 0.012,
+   "exante_beta_held_mean": -0.001
+  },
+  "heldout": {
+   "sr": 1.05,
+   "beta": 0.021,
+   "beta_part_of_mean": 0.04,
+   "sr_beta_removed": 1.01,
+   "net_w": 0.053,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.012,
+   "exante_beta_held_mean": 0.0
+  }
+ },
+ "bnall:carry_trend@bn": {
+  "explore": {
+   "sr": 2.27,
+   "beta": 0.021,
+   "beta_part_of_mean": 0.02,
+   "sr_beta_removed": 2.24,
+   "net_w": 0.024,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.005,
+   "exante_beta_held_mean": 0.002
+  },
+  "heldout": {
+   "sr": 0.65,
+   "beta": 0.012,
+   "beta_part_of_mean": 0.03,
+   "sr_beta_removed": 0.63,
+   "net_w": 0.023,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.006,
+   "exante_beta_held_mean": 0.002
+  }
+ },
+ "bnall:blend@bn": {
+  "explore": {
+   "sr": 2.09,
+   "beta": 0.009,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 2.08,
+   "net_w": 0.005,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.003,
+   "exante_beta_held_mean": -0.0
+  },
+  "heldout": {
+   "sr": 1.19,
+   "beta": 0.027,
+   "beta_part_of_mean": 0.03,
+   "sr_beta_removed": 1.16,
+   "net_w": 0.053,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.003,
+   "exante_beta_held_mean": 0.008
+  }
+ },
+ "bnall:blend_nested_top3@bn": {
+  "explore": {
+   "sr": 1.92,
+   "beta": 0.014,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 1.9,
+   "net_w": 0.027,
+   "exante_beta_target_mean": 0.005,
+   "exante_beta_target_absmean": 0.144,
+   "exante_beta_held_mean": 0.006
+  },
+  "heldout": {
+   "sr": 1.04,
+   "beta": 0.027,
+   "beta_part_of_mean": 0.03,
+   "sr_beta_removed": 1.0,
+   "net_w": 0.069,
+   "exante_beta_target_mean": 0.016,
+   "exante_beta_target_absmean": 0.073,
+   "exante_beta_held_mean": 0.022
+  }
+ },
+ "bnall:main_bn_mix": {
+  "explore": {
+   "sr": 2.02,
+   "beta": 0.017,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 2.0,
+   "net_w": 0.022,
+   "exante_beta_held_mean": 0.011
+  },
+  "heldout": {
+   "sr": 1.22,
+   "beta": 0.01,
+   "beta_part_of_mean": 0.01,
+   "sr_beta_removed": 1.21,
+   "net_w": 0.038,
+   "exante_beta_held_mean": 0.015
+  }
+ },
+ "hl:blend_nested(HL main)": {
+  "2023": {
+   "sr": 0.91,
+   "beta": -0.042,
+   "beta_part_of_mean": -0.13,
+   "sr_beta_removed": 1.03,
+   "net_w": 0.115,
+   "exante_beta_target_mean": -0.042,
+   "exante_beta_target_absmean": 0.15,
+   "exante_beta_held_mean": -0.041
+  },
+  "2024": {
+   "sr": 0.8,
+   "beta": 0.065,
+   "beta_part_of_mean": 0.26,
+   "sr_beta_removed": 0.6,
+   "net_w": 0.266,
+   "exante_beta_target_mean": 0.067,
+   "exante_beta_target_absmean": 0.185,
+   "exante_beta_held_mean": 0.071
+  },
+  "2025": {
+   "sr": 2.65,
+   "beta": -0.121,
+   "beta_part_of_mean": -0.0,
+   "sr_beta_removed": 2.7,
+   "net_w": 0.199,
+   "exante_beta_target_mean": -0.036,
+   "exante_beta_target_absmean": 0.204,
+   "exante_beta_held_mean": -0.07
+  },
+  "2026": {
+   "sr": 1.8,
+   "beta": -0.087,
+   "beta_part_of_mean": 0.05,
+   "sr_beta_removed": 1.73,
+   "net_w": 0.088,
+   "exante_beta_target_mean": -0.048,
+   "exante_beta_target_absmean": 0.229,
+   "exante_beta_held_mean": -0.093
+  }
+ },
+ "hl:listing_short": {
+  "2023": {
+   "sr": 0.53,
+   "beta": -0.053,
+   "beta_part_of_mean": -0.32,
+   "sr_beta_removed": 0.7,
+   "net_w": 0.063,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.001
+  },
+  "2024": {
+   "sr": 1.14,
+   "beta": -0.028,
+   "beta_part_of_mean": -0.09,
+   "sr_beta_removed": 1.24,
+   "net_w": 0.062,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.007
+  },
+  "2025": {
+   "sr": 2.06,
+   "beta": -0.031,
+   "beta_part_of_mean": -0.0,
+   "sr_beta_removed": 2.07,
+   "net_w": 0.083,
+   "exante_beta_target_mean": -0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.023
+  },
+  "2026": {
+   "sr": 1.35,
+   "beta": 0.007,
+   "beta_part_of_mean": -0.01,
+   "sr_beta_removed": 1.35,
+   "net_w": 0.041,
+   "exante_beta_target_mean": 0.0,
+   "exante_beta_target_absmean": 0.0,
+   "exante_beta_held_mean": 0.0
+  }
+ },
+ "hl:lowvol": {
+  "2023": {
+   "sr": -0.03,
+   "beta": -0.005,
+   "beta_part_of_mean": 0.81,
+   "sr_beta_removed": -0.0,
+   "net_w": 0.156,
+   "exante_beta_target_mean": -0.002,
+   "exante_beta_target_absmean": 0.012,
+   "exante_beta_held_mean": -0.004
+  },
+  "2024": {
+   "sr": 0.53,
+   "beta": 0.062,
+   "beta_part_of_mean": 0.63,
+   "sr_beta_removed": 0.2,
+   "net_w": 0.218,
+   "exante_beta_target_mean": 0.002,
+   "exante_beta_target_absmean": 0.011,
+   "exante_beta_held_mean": 0.004
+  },
+  "2025": {
+   "sr": 2.36,
+   "beta": 0.008,
+   "beta_part_of_mean": 0.0,
+   "sr_beta_removed": 2.36,
+   "net_w": 0.254,
+   "exante_beta_target_mean": -0.003,
+   "exante_beta_target_absmean": 0.017,
+   "exante_beta_held_mean": 0.0
+  },
+  "2026": {
+   "sr": -0.14,
+   "beta": 0.119,
+   "beta_part_of_mean": 1.22,
+   "sr_beta_removed": 0.03,
+   "net_w": 0.16,
+   "exante_beta_target_mean": -0.002,
+   "exante_beta_target_absmean": 0.019,
+   "exante_beta_held_mean": -0.001
+  }
+ },
+ "hl:tsmom (directional)": {
+  "2023": {
+   "sr": 1.23,
+   "beta": -0.008,
+   "beta_part_of_mean": -0.01,
+   "sr_beta_removed": 1.25,
+   "net_w": -0.059,
+   "exante_beta_target_mean": -0.096,
+   "exante_beta_target_absmean": 0.373,
+   "exante_beta_held_mean": -0.094
+  },
+  "2024": {
+   "sr": 0.57,
+   "beta": 0.081,
+   "beta_part_of_mean": 0.41,
+   "sr_beta_removed": 0.34,
+   "net_w": 0.105,
+   "exante_beta_target_mean": 0.135,
+   "exante_beta_target_absmean": 0.443,
+   "exante_beta_held_mean": 0.141
+  },
+  "2025": {
+   "sr": -0.25,
+   "beta": -0.24,
+   "beta_part_of_mean": 0.08,
+   "sr_beta_removed": -0.25,
+   "net_w": -0.037,
+   "exante_beta_target_mean": -0.077,
+   "exante_beta_target_absmean": 0.591,
+   "exante_beta_held_mean": -0.07
+  },
+  "2026": {
+   "sr": 1.5,
+   "beta": -0.182,
+   "beta_part_of_mean": 0.12,
+   "sr_beta_removed": 1.37,
+   "net_w": -0.054,
+   "exante_beta_target_mean": -0.06,
+   "exante_beta_target_absmean": 0.537,
+   "exante_beta_held_mean": -0.057
+  }
+ }
+}
