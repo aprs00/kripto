@@ -2282,3 +2282,4 @@ What he does not say but must be doing: he reads depth as a STATE that scales ho
  (thin books follow big moves, so depth may only proxy vol). Change my mind: depth adds a monotone effect on next-hour |ret| within vol terciles and beats a shuffled-day placebo -> it is real
  (sizing input, forward confirm 12-01..12-14); flat within terciles -> depth is a vol proxy here. Direction/empty-move forms need ~13 bp round trip: expect too few hours for power (quote MDE).
 V1E a (is3_v1e.py, v1e_a.json): 3,877 coin-hours, plumbing ok (causal, hand row); rel depth ~uncorrelated with trailing vol (-.03): depth is not a vol proxy here. Next b.
+V1E b (v1e_b.json, v1e_bv.json): depth level and change add nothing to next-hour vol beyond trailing vol (coef -.03 [-.09,.02], placebo p .29); Nanex interaction absent; only volume matters. Snapshot = top ~3 bp: a minute-scale pull/lift tape would be the real test (R11 caveat).

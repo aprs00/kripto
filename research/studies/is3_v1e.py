@@ -113,5 +113,70 @@ def form_a():
     X.to_parquet("data/is3/v1e_rows.parquet")
 
 
+
+def design(X, cols, fe=True):
+    parts = [np.ones(len(X))[:, None]] + [X[c].to_numpy(float)[:, None] for c in cols]
+    if fe:
+        parts += [pd.get_dummies(X.coin, drop_first=True, dtype=float).to_numpy(), pd.get_dummies(X.hod // 4, drop_first=True, dtype=float).to_numpy()]
+    return np.hstack(parts)
+
+
+def ols(y, A):
+    b, *_ = np.linalg.lstsq(A, y, rcond=None)
+    res = y - A @ b
+    return b, 1 - res.var() / y.var()
+
+
+def form_b(X=None, tag="b"):
+    X = pd.read_parquet("data/is3/v1e_rows.parquet") if X is None else X
+    X = X.copy()
+    X["y"] = np.log(X.r60.abs() + 1e-5)
+    X["lvol"] = np.log(X.vol24)
+    X["lntl"] = np.log(X.ntl_prev60 + 1) - X.groupby("coin").ntl_prev60.transform(lambda s: np.log(s + 1).median())
+    X["lprev"] = np.log(X.r_prev60.abs() + 1e-5)
+    X["day"] = X.time.dt.floor("D")
+    X = X.dropna(subset=["y", "lvol", "rel_depth10", "rel_spread_bp", "lntl", "lprev"])
+    base_cols = ["lvol", "lprev", "lntl"]
+    b0, r2_0 = ols(X.y.to_numpy(), design(X, base_cols))
+    b1, r2_1 = ols(X.y.to_numpy(), design(X, base_cols + ["rel_depth10"]))
+    b2, r2_2 = ols(X.y.to_numpy(), design(X, base_cols + ["rel_depth10", "rel_spread_bp"]))
+    bv, r2_v = ols(X.y.to_numpy(), design(X, []))
+    o = {"n": len(X), "days": int(X.day.nunique()), "r2_fe_only": round(r2_v, 4), "r2_base": round(r2_0, 4), "r2_plus_depth": round(r2_1, 4), "r2_plus_depth_spread": round(r2_2, 4),
+         "coef_depth": round(float(b1[1 + len(base_cols)]), 4), "coef_lvol": round(float(b1[1]), 3),
+         "coef_depth_with_spread": round(float(b2[1 + len(base_cols)]), 4), "coef_spread": round(float(b2[2 + len(base_cols)]), 4),
+         "depth_share_of_base_gain": round((r2_1 - r2_0) / max(r2_0 - r2_v, 1e-9), 3)}
+    # day-block bootstrap of the depth coefficient
+    rng = np.random.default_rng(1)
+    days = X.day.unique()
+    G = {d: X[X.day == d] for d in days}
+    bs = []
+    for _ in range(500):
+        Z = pd.concat([G[d] for d in rng.choice(days, len(days))])
+        bs.append(ols(Z.y.to_numpy(), design(Z, base_cols + ["rel_depth10"]))[0][1 + len(base_cols)])
+    o["coef_depth_ci90"] = np.percentile(bs, [5, 95]).round(4).tolist()
+    # placebo: rel depth from another day, same coin and hour-of-day block
+    pl = []
+    for s in range(200):
+        Z = X.copy()
+        Z["rel_depth10"] = Z.groupby(["coin", Z.hod // 4]).rel_depth10.transform(lambda v: v.sample(frac=1, random_state=s).to_numpy())
+        pl.append(ols(Z.y.to_numpy(), design(Z, base_cols + ["rel_depth10"]))[0][1 + len(base_cols)])
+    o["placebo_q05_q95"] = np.percentile(pl, [5, 95]).round(4).tolist()
+    o["placebo_p"] = round(float((np.abs(pl) >= abs(o["coef_depth"])).mean()), 3)
+    # dose-response: |r60| / vol24 by rel depth quintile within vol24 terciles (within coin)
+    X["vt"] = X.groupby("coin").vol24.transform(lambda s: pd.qcut(s.rank(method="first"), 3, labels=False))
+    X["dq"] = pd.qcut(X.rel_depth10.rank(method="first"), 5, labels=False)
+    X["z"] = X.r60.abs() / X.vol24
+    o["dose_z_by_vol_tercile"] = {int(v): {int(q): [int(len(x)), round(float(x.z.mean()), 3)] for q, x in g.groupby("dq")} for v, g in X.groupby("vt")}
+    o["dose_z_all"] = {int(q): [round(float(x.rel_depth10.median()), 2), int(len(x)), round(float(x.z.mean()), 3), round(float(x.z.median()), 3)] for q, x in X.groupby("dq")}
+    o["by_coin_coef"] = {c: round(float(ols(g.y.to_numpy(), design(g, base_cols + ["rel_depth10"], fe=False))[0][-1]), 3)
+                         for c, g in X.groupby("coin") if len(g) > 150}
+    # 3-h horizon, same model
+    X3 = X.dropna(subset=["r180"]).copy(); X3["y"] = np.log(X3.r180.abs() + 1e-5)
+    o["coef_depth_r180"] = round(float(ols(X3.y.to_numpy(), design(X3, base_cols + ["rel_depth10"]))[0][1 + len(base_cols)]), 4)
+    json.dump(o, open(f"research/is3/v1e_{tag}.json", "w"), indent=1)
+    print(json.dumps(o, indent=1))
+    return o
+
+
 if __name__ == "__main__":
-    {"a": form_a}[sys.argv[1] if len(sys.argv) > 1 else "a"]()
+    {"a": form_a, "b": form_b}[sys.argv[1] if len(sys.argv) > 1 else "a"]()
