@@ -1,6 +1,8 @@
 HEALTH: WARN — Claude hit its WEEKLY usage limit (11-30 13:13; resets 2026-12-03 08:00 UTC): InSilico and probably the 12-01/12-02 research and review sessions will not run until then; trader, live watcher and collectors are unaffected (no Claude). Claude login also expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then.
 
-_Updated 2026-11-30 19:45 UTC (watchdog review; earlier content from 08:40). Detail: journal/2026-11-30.md._
+_Updated 2026-11-30 20:15 UTC (research, second slot; earlier content from 19:45 / 08:40). Detail: journal/2026-11-30.md._
+
+**Research 19:55: the delisting-short book is built and trading on paper.** `delist_short@bn` (test book $2,000 + $200 twin) shorts a Binance coin after Binance announces its delisting and covers a day before settlement, 7.5 % of the book per coin, only when funding is neutral. History 2021-26: about +27 % a year, worst fall 12 %, uncorrelated with the other books; the same at $200. It waits for the next announcement (~1 a week). It is not in the main Binance book yet: the written gate needs a walk-forward record, which an event list does not have; building that is the next step (backlog DQW). No walk-forwards today beyond the morning's 7. Retired the duplicate xsmom_k@bn test book.
 
 **Review 19:40 (watchdog: InSilico queue empty):** cause is the weekly usage limit, not a lack of work, so I did not refill the queue (it would only burn the week's last tokens). The watchdog now reads the limit from the session logs and stops calling for a refill until the reset. Trader ran 19:07, collector errors 0, nothing held back, 276 tests pass.
 
@@ -11,17 +13,17 @@ _Updated 2026-11-30 19:45 UTC (watchdog review; earlier content from 08:40). Det
 |---|---|---|---|---|---|---|---|---|
 | fspread_hold@pair | 5.66 | 5.66 | 1.00 | 5.08 | 7.17 | – | incubation 0.5 | none (trading) |
 | ladder@bn | 1.94 | 2.19 | 0.97 | 2.00 | 1.88 | – | incubation 1.0 | none (trading) |
-| blend_nested | 1.82 | 1.82 | 0.79 | 1.27 | 1.53 | 1.42 | incubation 1.0 | DSR>0.9 |
+| blend_nested | 1.82 | 1.82 | 0.54 | 1.27 | 1.53 | 1.11 | incubation 1.0 | DSR>0.9 |
 | blend | 1.61 | 1.61 | 0.82 | 1.15 | 1.56 | 1.35 | candidate 0.0 | DSR>0.9 |
 | blend_nested_lam1 | 1.45 | 1.45 | 0.54 | 0.95 | 1.25 | 1.11 | candidate 0.0 | DSR>0.9 |
 | carry_trend@bn | 1.44 | 1.46 | 0.87 | 1.29 | 1.34 | – | candidate 0.0 | DSR>0.9 |
 | flow@bn | 1.32 | 1.36 | 0.79 | 0.85 | 1.34 | – | incubation 0.5 | DSR>0.9 |
 | carry@bn | 1.30 | 1.31 | 0.77 | 1.34 | 1.29 | – | candidate 0.0 | DSR>0.9 |
 | blend_nested@bn | 1.11 | 1.11 | 0.54 | 0.93 | 1.54 | 1.45 | incubation 0.5 | DSR>0.9 |
-| xsmom_k@bn | 0.99 | 1.26 | 0.50 | 0.83 | 1.03 | 0.73 | candidate 0.0 | DSR>0.9 |
-| xsmom@bn | 1.27 | 1.43 | 0.76 | 1.27 | 1.24 | -0.09 | candidate 0.0 | DSR>0.9, other venue>0 |
 | listing_short | 0.89 | – | 0.36 | 1.33 | 1.34 | 1.08 | candidate 0.0 | grid avg>0.8 (missing), DSR>0.9 |
-| tsmom | 0.08 | – | 0.31 | 0.49 | 0.62 | 0.79 | candidate 0.0 | pick>0.8, grid avg>0.8 (missing), DSR>0.9 |
+| xsmom@bn | 1.34 | – | 0.85 | 1.03 | 1.24 | -0.09 | candidate 0.0 | grid avg>0.8 (missing), DSR>0.9, other venue>0 |
+| tsmom | 0.08 | – | 0.26 | 0.49 | 0.62 | 0.97 | candidate 0.0 | pick>0.8, grid avg>0.8 (missing), DSR>0.9 |
+| delist_short@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 
 fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 54 family forms (DSRC)
 ladder@bn: DSR 0.980 at the WF count -> 0.973 with 33 family forms (DSRC)
@@ -54,7 +56,8 @@ Tomorrow: one more pre-registered test, closing carry shorts on days their fundi
 | ladder@bn shadow | +0.6 % (4 fills) | +0.6 % |
 | tsmom (HL) / blend / blend_nested / blend_nested_lam1 | +11.9 % / +7.6 % / +1.3 % / +0.5 % (1 d) | +7.7 % / +2.8 % / −4.7 % / −0.3 % |
 | blend_nested@bn / carry@bn / carry_trend@bn | −1.9 % / **−12.6 %** (EVAA squeeze) / −1.3 % | −1.7 % / −13.5 % / −0.3 % |
-| flow@bn / xsmom@bn / xsmom_k@bn | −8.9 % / −17.2 % / −16.2 % | −1.3 % / −12.4 % / −6.4 % |
+| flow@bn / xsmom@bn / xsmom_k@bn (retired 11-30) | −1.4 % / −3.4 % / +2.1 % | +0.7 % / +0.7 % / +2.4 % |
+| delist_short@bn (new 11-30, waits for a delisting) | $2,000 flat | $200 flat |
 | listing_short | −1.0 % (flat) | −1.0 % |
 
 ## Candidates (walk-forward out-of-sample Sharpe after costs: pick / grid average; worst = lowest stress test; $200 = same config in the small account)

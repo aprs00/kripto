@@ -57,6 +57,13 @@ def symbol_filters(bn: BN, max_age_h: float = 24) -> dict[str, dict]:
     return out
 
 
+def delisting_coins(filters: dict, now_ms: int | None = None) -> list[str]:
+    """Coins (Binance names) in the delisting ledger whose settlement is still ahead and that still trade."""
+    from .strategies import delist_events
+    now = pd.Timestamp(now_ms or int(time.time() * 1000), unit="ms", tz="UTC")
+    return sorted({e["coin"] for e in delist_events() if e["S"] > now and e["coin"] in filters})
+
+
 def round_step(d: float, step: float) -> float:
     """Round a size toward zero to the exchange step (never trade more than asked)."""
     if step <= 0:
@@ -65,14 +72,14 @@ def round_step(d: float, step: float) -> float:
     return math.copysign(round(n * step, 12), d)
 
 
-def refresh(bn: BN, filters: dict, held: set[str], history_days: int = P.HISTORY_DAYS) -> list[str]:
-    """Top-UNIVERSE coins by 24h quote volume (+ anything held); incremental 4h kline cache on disk."""
+def refresh(bn: BN, filters: dict, held: set[str], history_days: int = P.HISTORY_DAYS, extra: list[str] = ()) -> list[str]:
+    """Top-UNIVERSE coins by 24h quote volume (+ anything held, + `extra`, e.g. coins scheduled for delisting); incremental 4h kline cache on disk."""
     tick = [t for t in bn.ticker_24h() if t["symbol"].removesuffix("USDT") in filters and t["symbol"].endswith("USDT")]
     tick.sort(key=lambda t: float(t["quoteVolume"]), reverse=True)
     coins = [t["symbol"].removesuffix("USDT") for t in tick[:UNIVERSE]]
     if "BTC" not in coins:
         coins.append("BTC")  # beta reference for the hedged strategies
-    coins = list(dict.fromkeys(coins + sorted(c for c in held if c in filters)))
+    coins = list(dict.fromkeys(coins + sorted(c for c in set(held) | set(extra) if c in filters)))
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
     floor_ms = int((pd.Timestamp.now("UTC") - pd.Timedelta(days=history_days + 10)).timestamp() * 1000)
     for c in coins:
@@ -224,8 +231,18 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
     coins, marks and symbol filters (the two-venue pair books reuse them instead of asking again)."""
     bn = bn or BN(min_interval=float(os.environ.get("KRIPTO_BN_INTERVAL", "1.0")))
     entries = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == "bn"}
-    filters = symbol_filters(bn)
-    coins = refresh(bn, filters, P.held_coins(store, "bn"))
+    # DQL (insilico 11-30): exchangeInfo refreshed ~hourly (weight 1), so a scheduled delisting is first seen within an hour (daily: 15 h median late)
+    filters = symbol_filters(bn, max_age_h=0.9)
+    # DQB (1)(2) 2026-11-30: coins with a scheduled delisting still ahead join the kline universe (96 % are outside the top 60) and
+    # get their funding history BEFORE the targets (delist_short's entry bucket needs trailing-3-d funding)
+    dl = delisting_coins(filters)
+    coins = refresh(bn, filters, P.held_coins(store, "bn"), extra=dl)
+    try:
+        miss = [c for c in dl if not (FUND_DIR / f"{c}.parquet").exists()]
+        if miss:
+            funding_cache_refresh(bn, miss, FUND_DIR)
+    except Exception as e:
+        store.event("WARN", f"bn funding cache for delisting coins failed: {e!r}")
     marks = {x["symbol"].removesuffix("USDT"): float(x["markPrice"]) for x in bn.premium_index()
              if x["symbol"].endswith("USDT") and x["symbol"].removesuffix("USDT") in filters}
     if store.get_meta("bn_funding_accrued_ms") is None:

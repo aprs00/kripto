@@ -853,3 +853,66 @@ def sunday_fade(panel, thr=0.01, hold_h=24, top_n=100, max_names=20, cuts=(18,),
             if ok.any():
                 W[f:f + hold_h, ok] -= np.sign(mv[ok]) / max(int(ok.sum()), max_names) / len(cuts)
     return pd.DataFrame(W, c.index, c.columns)
+
+
+DELIST_LEDGER = __import__("pathlib").Path(__file__).resolve().parents[1] / "research" / "delist_ledger.json"
+
+
+def delist_events(path=None) -> list[dict]:
+    """Scheduled Binance perp delistings from the forward ledger (scripts/delist_ledger.record, hourly exchangeInfo first sight):
+    [{coin, first_seen, S, young}] with UTC Timestamps. Empty when the ledger is missing."""
+    import json
+    p = path or DELIST_LEDGER
+    try:
+        led = json.loads(p.read_text())
+    except (OSError, ValueError):
+        return []
+    return [{"coin": e["symbol"].removesuffix("USDT"), "first_seen": pd.Timestamp(e["first_seen_ms"], unit="ms", tz="UTC"),
+             "S": pd.Timestamp(e["S_ms"], unit="ms", tz="UTC"), "young": bool(e.get("young"))} for e in led.get("events", {}).values()]
+
+
+@register
+def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi=5.0, max_open=8, fund_days=3):
+    """DSQ book (insilico DSQ/DQB/DQR spec card research/is3/dqr_spec.json, built 2026-11-30): short a Binance perp after its
+    delisting is announced (deliveryDate first seen in exchangeInfo), cover 24 h before settlement.
+    Decision at each bar CLOSE T (= index + bar length): an event is entered at the first closed bar with T >= the close of the
+    first full hour after first sight, if its trailing `fund_days` mean funding (bp/day, prints up to T) is in [lo, hi) and fewer
+    than `max_open` events are open; it is then held (no re-check of funding) while T < S - 24 h. Weight -size per event
+    (young = listed < 200 d before S: -young_size). On 4h live bars entry is 0-4 h after the frozen ledger rule's hourly entry and the exit
+    0-4 h after S-24 h (cost estimate in journal 2026-11-30). `events` = list of {coin, first_seen, S, young}; None = the live ledger."""
+    c = panel["close"]
+    w = pd.DataFrame(0.0, c.index, c.columns)
+    evs = delist_events() if events is None else events
+    if not evs or len(c) < 2:
+        return w
+    step = c.index[1] - c.index[0]
+    close_t = c.index + step
+    f = panel.get("funding")
+    bpd = bars_per_day(c.index)
+    nb = max(1, int(round(fund_days * bpd)))
+    fund = f.rolling(nb, min_periods=nb).sum() / fund_days * 1e4 if f is not None else None
+    H = pd.Timedelta(hours=1)
+    plan = []
+    for e in sorted(evs, key=lambda e: (e["first_seen"], e["coin"])):
+        if e["coin"] not in c.columns:
+            continue
+        entry_close = e["first_seen"].ceil("h") + H
+        stop = e["S"] - pd.Timedelta(hours=24)
+        ok = (close_t >= entry_close) & (close_t < stop) & c[e["coin"]].notna().to_numpy()
+        if fund is not None:
+            ok &= fund[e["coin"]].notna().to_numpy()
+        if not ok.any():
+            continue
+        i = int(np.argmax(ok))
+        if fund is None or not (lo <= float(fund[e["coin"]].iloc[i]) < hi):
+            continue
+        j = int(np.argmax(close_t >= stop)) if (close_t >= stop).any() else len(c)
+        plan.append((i, j, e))
+    open_until: list[int] = []
+    for i, j, e in sorted(plan, key=lambda x: x[0]):
+        open_until = [k for k in open_until if k > i]
+        if len(open_until) >= max_open:
+            continue
+        open_until.append(j)
+        w.iloc[i:j, w.columns.get_loc(e["coin"])] -= young_size if e["young"] else size
+    return w
