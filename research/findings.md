@@ -571,12 +571,11 @@ thinner than the model thinks; C1). Binance x-sec books: corr 0.68–0.91, TE 80
 today's top-volume list contains coins (AGT after its pump) live could not hold then. Fixed: paper.record_universe (point-in-time universe per bar,
 from 11-17). Re-run weekly; quote it next to every live number. **No engine bug found.**
 ### R1 squeeze tail of the Binance x-sec books + LV1(c) high-vol shorts (bnall 1d; explore ≤ 2023-06, confirm 2023-07+; 2026-11-17) → small fix adopted
-Leg sums (explore, before funding): alt shorts lose (xsmom −0.59 vs longs +1.83; flow −0.70 vs +2.35); the worst 1% short coin-days (WAVES, FTT,
-DOGE 2021…) cost more than the other 99% earn. But removing alt shorts collapses the books (SR 1.23 → 0.33, mdd −23 → −41%): **they hedge the alt
-factor; a leg's P&L sum is not its value.** No-short filters fail on explore (r7 top-20% 7-d risers, liq less-liquid half: lower SR); high-vol shorts are
-NOT the losers (median +31–39 bp), so **LV1(c) is answered: no**. Symmetric 5% per-name cap after vol targeting (pre-registered, research/batches/
-2026-11-17_r1.json): confirm xsmom 1.61 vs 1.69 (mdd −14.4 vs −16.0), flow 1.24 vs 1.19 (−21.2 vs −21.8), xsmom_k 1.23 vs 1.37 → 2/3 pass → `cap: 0.05`
-on xsmom@bn, flow@bn, xsmom_k@bn. A risk limit, not edge. Untried: intraday stop via the live watcher (hourly data needed).
+Leg sums (explore, before funding): alt shorts lose (xsmom −0.59 vs longs +1.83; flow −0.70 vs +2.35); the worst 1 % short coin-days (WAVES, FTT, DOGE 2021) cost more than the rest earn.
+But removing alt shorts collapses the books (SR 1.23 → 0.33, mdd −23 → −41 %): **they hedge the alt factor; a leg's P&L sum is not its value.** No-short filters fail on explore.
+High-vol shorts are NOT the losers (median +31–39 bp): **LV1(c) answered no**. Symmetric 5 % per-name cap after vol targeting (pre-registered, research/batches/2026-11-17_r1.json):
+confirm xsmom 1.61 vs 1.69 (mdd −14.4 vs −16.0), flow 1.24 vs 1.19, xsmom_k 1.23 vs 1.37 → 2/3 pass → `cap: 0.05` on xsmom@bn, flow@bn, xsmom_k@bn. A risk limit, not edge.
+Untried: intraday stop via the live watcher. Full text: research/is3/r1_summary.md.
 ### T2b(e) listing_short liquidity hysteresis (cost fix after live XTEN churn; fixed configs, tag t2be, 2026-11-19) → rejected (pre-registered rule failed on HL)
 Enter at 7-d dv ≥ $1M, stay while ≥ $0.5M (B) vs one threshold (A). Explore bnall ≤ 2023-06: re-entries 7.1% → 3.0%, SR 0.44 → 0.45. Confirm: bnall 2023-07+
 SR 0.38 → 0.37, cost 1.37 → 1.22%/yr; **HL: re-entries 43% of events (!), cost 3.68 → 2.88%/yr, but SR 1.45 → 1.37, mdd −28.6 → −31.8% → FAIL.** On HL the
@@ -587,9 +586,8 @@ low-volume exit is also a squeeze filter (thin dying coins, volume returning on 
 - Rule: resting bids 30 σ below the last price on the causal top-20 Binance coins, exit 60 min. Explore 2021–23 +187 bp/fill (n 644), pre-registered 2024–25 +259 (p .001), 2026 vault once +203 (p .006).
 - WF E2a (18 configs): OOS SR 1.94, +14.7 %/yr, booked mdd −6 %, DSR .98, every year +; trade the FROZEN k30 h60 (2.14; 2× cost 2.04; $200 2.16). Any-coin version refuted.
 - The edge is the resting fill (market entry +84..150 bp, 2026 p .18); stops/calm filters hurt (the cascade pays). Minute-mark worst −17 % at 5 %/order (2025-10-10): live size 2.9 %.
-- Live: kripto/ladder.py since 11-23; incubation 11-27 as an overlay sleeve of main_bn (held back 4 days by my unwritten clause). DSR depends on trial counting (DSP2: .895–.975).
-- LDF (is3_ldf.py): per-fill sd ~1,180 bp → live fills cannot pass/fail it within 100 trips; disaster check at 40 trips (mean ≤ −142 bp → demote). Live 11-29: 5 trips +462 bp mean.
-- Full detail: research/is3/t1_ladder_summary.md.
+- Live: kripto/ladder.py since 11-23; incubation 11-27 as an overlay sleeve of main_bn. DSR depends on trial counting (DSP2: .895–.975). Detail: research/is3/t1_ladder_summary.md.
+- LDF (is3_ldf.py): per-fill sd ~1,180 bp → no pass/fail within 100 trips; disaster check at 40 trips (mean ≤ −142 bp → demote). Live 11-29: 5 trips +462 bp mean.
 
 ### HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (too few: 7 fills)
 Our websocket minute bars (data/hl/flow, 60 coins, 11-12..11-27 = explore; confirm = 11-28 onward, accrues). Frozen ladder@bn rule, HL fees + 5 bp exit slip: 7 fills / 15 d (Binance shadow: 2 since 11-23),
@@ -705,12 +703,11 @@ MDE 43, anti-dose); his small-sell/large-buy split is rare (44) and negative; ab
 trapped small sellers below a reclaimed level: no dose (MDE 51), but LARGE sellers below it were right (weaker rebound every year); volume at a bar's extreme → slight continuation. Script is3_m3.py.
 
 ### InSilico F0 filter harness + F1 filters on flow / xsmom (2026-11-24) → harness built; F1 closed OPEN (nothing usable)
-research/studies/is3_filter.py: a filter is judged against 200 random masks with the same on-share and persistence (a random 80% mask alone cut flow's mdd −23.5% → −16.4%, 87th pct: not a pass).
-bnall 1d, explore 2021–23. R8 backwards: blocking longs at volume-spike 20-day highs costs 0.5–0.7 SR (volume breakouts are the best longs). RSI-pin filters touch < 2% of weight: nothing.
-No shorts for 1 day after a cascade day (median coin ≤ −7%): explore flow 1.58 → 2.14, xsmom 1.19 → 1.62 (≥ 99.5th pct, every year), pre-registered, confirmT 2024–25 FAILED both (−0.25, −0.32): the
-next-day bounce after cascades (+61..+291 bp 2020–23) reversed in 2024–25 (−28, −150 bp). Lesson: 'bounce after a flush' held 2021–23 and failed 2024–25 three times (O1, N5, F1g).
-F1 a/e/f/h (evening): trade-size breadth, value-area location (3 readings, VA from bn100 1h day profiles), round numbers, poor extremes = random masks or worse. Blocking positions AGAINST
-value (long closing below VAL) costs flow 1.3 SR: those are the book's best days because of the plain next-day reversal (standalone: +4 bp vs return-decile matched, MDE 90). is3_f1.py, is3_f1loc.py.
+research/studies/is3_filter.py: a filter is judged against 200 random masks with the same on-share and persistence (a random 80 % mask alone cut flow's mdd −23.5 → −16.4 %, 87th pct).
+bnall 1d, explore 2021–23. Blocking longs at volume-spike 20-d highs costs 0.5–0.7 SR (volume breakouts are the best longs). RSI-pin filters touch < 2 % of weight.
+No shorts for 1 day after a cascade day: explore flow 1.58 → 2.14, xsmom 1.19 → 1.62, pre-registered, confirmT 2024–25 FAILED both (−0.25, −0.32): the next-day bounce reversed in 2024–25.
+Lesson: 'bounce after a flush' held 2021–23 and failed 2024–25 three times (O1, N5, F1g). F1 a/e/f/h (trade-size breadth, value area, round numbers, poor extremes) = random masks or worse.
+Blocking positions AGAINST value costs flow 1.3 SR (plain next-day reversal days). is3_f1.py, is3_f1loc.py. Full text: research/is3/f0_summary.md.
 
 ### InSilico F2 filters on tsmom@bn / blend@bn / listing_short (2026-11-25) → OPEN (nothing usable)
 F0 harness with a new DELAY transform (noadd: blocked days may not open/increase, held positions stay), bnall 1d explore 2021–23; fspread_hold@pair has no explore history (left out).

@@ -11230,27 +11230,39 @@
    "group": "T",
    "title": "Compress the 3 findings entries over 5 lines (R1, InSilico T1, InSilico F0): detail to research/is3/<name>_summary.md, keep 5 lines with the deciding numbers",
    "src": "backlog FCMP (findings_index lists them)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-11-30T00:59",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: R1 squeeze tail entry -> 5 lines + research/is3/r1_summary.md",
-     "status": "planned"
+     "status": "done",
+     "result": "R1 entry 6 -> 5 lines (numbers kept), verbatim in research/is3/r1_summary.md",
+     "date": "2026-11-30",
+     "evidence": "fcmp"
     },
     {
      "id": "b",
      "what": "b: InSilico T1 resting bids entry -> 5 lines + research/is3/t1_summary.md",
-     "status": "planned"
+     "status": "done",
+     "result": "T1 entry 6 -> 5 bullets (detail pointer merged), verbatim appended to t1_ladder_summary.md",
+     "date": "2026-11-30",
+     "evidence": "fcmp"
     },
     {
      "id": "c",
      "what": "c: InSilico F0 filter harness entry -> 5 lines + research/is3/f0_summary.md; findings_index shows 0 over 5",
-     "status": "planned"
+     "status": "done",
+     "result": "F0 entry 6 -> 5 lines, verbatim in f0_summary.md; findings_index: 0 entries over 5",
+     "date": "2026-11-30",
+     "evidence": "fcmp"
     }
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "verdict": "OPEN",
+   "reason": "findings entries all <= 5 lines (R1, T1, F0 compressed; verbatim copies in research/is3)",
+   "closed": "2026-11-30"
   }
  ]
 }
