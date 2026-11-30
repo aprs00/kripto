@@ -11909,6 +11909,62 @@
    "verdict": "OPEN",
    "reason": "drift trim never harmful, helps only in 2024-26 (single-name squeeze regime: +.11 SR, +2.9 pp worst 4-d on carry@bn, monotone dose) and not in 2021-23 whose tails were market-wide; pre-written two-sample rule fails; EVAA replay saves ~5 % of equity; forward ledger SQF",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "SQF",
+   "prio": 1.7,
+   "group": "T",
+   "title": "Forward squeeze ledger for the drift trim (SQT): tool + live backfill + is the 2024-26 single-name squeeze regime structural?",
+   "src": "insilico SQT 11-30, backlog SQF",
+   "status": "todo",
+   "due": "2026-11-30T10:55",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "tool scripts/squeeze_ledger.py: every live BN book holding shorts (shadow/small carry@bn, carry_trend@bn, main_bn): from fills/positions + data/bn/live_4h, flag 4h checks where a short's notional/equity > 2x its weight at the last rebalance, and what a trim would have saved by the next rebalance; known-answer = is3_sqt_evaa (EVAA 11-29 K2 +103 USD); test file",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "backfill since each book's start: events, saved USD / % equity per book, top events; is EVAA the only one?",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "regime: per-year count and P&L weight of single-name squeezes in carry@bn shorts (bnall 1d + 1h, drift > 2x in a day) and the share on coins listed < 1 year: does the 2024-26 rise track new-listing share (structural) or one cluster (MYX/LIGHT)? Writes the general criterion for a re-prereg (no verdict this session)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "id": "CSQP",
+   "prio": 1.6,
+   "group": "T",
+   "title": "CSQX precheck: the frozen negative-funding short exit inside main_bn's mix, its power, and its interaction with the SQT drift trim",
+   "src": "backlog CSQX (WF Tue 12-01), insilico CSQ/CSR/SQT 11-30",
+   "status": "todo",
+   "due": "2026-11-30T10:55",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "main_bn mix (.5 flow + .5 blend_nested top3, x main_scale) with the exit applied to the carry and carry_trend legs only (CSR: never book-wide), bnall 1d explore 2021-23 / held-out 2024-26: SR, worst 4-d, per year vs the plain mix; descriptive only (no WF)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "power for tomorrow's WF rule: daily difference series of carry +exit vs carry (and carry_trend) -> sr_diff-style se of an SR diff over the WF OOS span, p_clear_if_equal of the +.1 bar, MDE; write it into the CSQX backlog line",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "interaction: exit + SQT K2 trim together vs each alone on carry@bn (both samples): additive, redundant or conflicting (the exit removes shorts paying carry; the trim cuts squeezed ones whose funding stayed positive)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-11-30"
   }
  ]
 }
