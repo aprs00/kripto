@@ -2475,3 +2475,8 @@ No chat records. listing_short shorts new HL listings for 60 d; its median decay
  the squeeze added, so it should lose less on retraces than a stop. HL hourly candles exist only from 2026-04 (API limit): intraday paths come from Binance 1h klines of the same coin (proxy;
  HL-BN basis is small vs a +100 % move; coverage reported). Change my mind (written in the item): SR not worse by > .05 AND worst 4-d >= +2 pp in BOTH halves -> WF candidate; else no.
 SQH a/b/c (is3_sqh.py, sqh_*.json): trim inert on listing_short (HL 1-3 trims/half, bnall no effect), HL main tail worse. CLOSED OPEN. The SQT trim is a carry-only idea.
+
+## SQPL lag decay of the retail ratio (think-through 11:3x UTC 11-30, before any run)
+No chat records. If the ratio is a slow coin trait (SQP a2: mostly between-coin), lag 1 should carry nearly the same information and the explore flip is P&L-path noise (2022, re-hedge cost);
+ if it is a fast state (retail piles into shorts the day before a squeeze), the gap collapses at lag 1 and live cannot use it. Written in the item: lag-1 keeps >= 2/3 of the lag-0 gap in both samples -> path.
+SQPL a/b/c (is3_sqpl.py, sqpl.json): ratio = slow trait (lag1 64 %/110 % of gap; held-out within-day t ~4.7 at all lags). Criterion missed by a hair in explore. CLOSED OPEN; lag-1 forward ledger.

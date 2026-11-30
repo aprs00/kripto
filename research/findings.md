@@ -1422,7 +1422,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - carry@bn alt short coin-days 2021–23: retail account L/S (all_acct_ls) low → next-day squeeze 2.7 % vs .8 % (pooled, ex-BTC), P&L −27 → +75 bp/d: mostly a coin trait; within-day only the rate (1.97 vs 1.14 %, t 2.3).
 - OI change, top-trader L/S, funding, age, vol: no dose. Exclude ratio < 1.625 (re-hedged): 1.774 → 1.863, random masks 1.49 (p 0), 2022 worse. Half-size: 1.865, every year ≥ plain.
 - Prereg held-out 2024–26-10: 1.049 → 1.274, placebo .887 (p 0), worst 4-d −13.5 → −7.7 %, 2/3 years: PASS. But mean gain .2 bp/d (alpha t .2), gain = AKE + MYX; lag-1 state (live can only see next-day archives) explore 1.69 < 1.77.
-- Next: forward via scripts.squeeze_ledger episodes (note the ratio at each live squeeze); no WF unless a same-day ratio becomes lawful and the lag-1 explore failure is explained.
+- SQPL (is3_sqpl.py): a slow coin trait, not a same-day state: lag 1 keeps 64 % / 110 % of the squeeze-rate gap (2021–23 / 2024–26), within-day t 4–5 at lags 0–3 in 2024–26. Lag-1 (live-usable) is a forward-ledger candidate; no WF on seen data.
 
 ### SQH drift trim on HL listing_short and the HL main book (2026-11-30 insilico, research/studies/is3_sqh.py, not registered) → OPEN (inert / slightly harmful; carry-only idea)
 - Frozen SQT rule (K=2, hourly, Binance 1h paths as proxy, coverage 88 %). HL listing_short: 1 / 3 trims (2023–24 / 2025–26), SR and worst 4-d unchanged; K 1.5 18 trims, −.016; K 3 none.
