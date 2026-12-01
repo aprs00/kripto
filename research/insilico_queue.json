@@ -15082,6 +15082,15 @@
      "id": "c",
      "what": "c: scripts.ladder_replay still 0 undiagnosed; if the small book skipped a fill the shadow took, name the cause (5.5 % cap, min, slots)",
      "status": "planned"
+    },
+    {
+     "id": "a0",
+     "what": "a0: precheck now: which of today's 20 ladder coins can take the small-mode order on a ~$100 book (lot step, min, 5.5 % cap)",
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "12 of 20 tradable at $5.01-5.48; step pushes ZEC/SOL/NEAR/EVAA/UNI above 5.5 % ($5.6-9.4), BTC/ETH/LINK minimums $20-50. Those 5 coins = 1.6 % / 2.4 % of SLT2P's sleeve P&L (2021-24 / 2025-26): research vs live gap negligible, no change.",
+     "date": "2026-12-01",
+     "evidence": "sltl_a0"
     }
    ],
    "added": "2026-12-01",
