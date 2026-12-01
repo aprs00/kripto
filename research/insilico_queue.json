@@ -14207,7 +14207,10 @@
     {
      "id": "b",
      "what": "b: build spec card research/is3/svb_spec.json written from the code, not memory: which entries, where s lives (risk.json), how the combined kill reads two books' equity (live.py kill path, venue_pair accounts or a new meta), the $200 twin rule, what live_vs_backtest must replay; choose the simplest build that keeps per-trade accounting exact",
-     "status": "planned"
+     "status": "done",
+     "result": "spec card research/is3/svb_spec.json from the code: books split@hl / split@bn ($500 each, main / main_bn blends x main_scale x split_scale 1.42), ladder overlay on split@bn, group kill in live.py + run_books (kill_groups in risk.json), run_books generalised to several allocation books per venue, tracker replay in the same commit; rejected: raising main_scale x1.42 (per-book kills, P .35)",
+     "date": "2026-12-01",
+     "evidence": "svb_spec"
     },
     {
      "id": "c",
