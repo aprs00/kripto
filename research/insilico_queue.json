@@ -13344,6 +13344,62 @@
    "verdict": "OPEN",
    "reason": "the post-notice drift continues for hours after the instant ~7.6 % notice-minute drop; entry within 5-30 min of the notice adds ~1.8-2 pp/event over the first-full-hour close, which itself beats 1 h late by ~2 pp; a 6-h hold sized by rule (f .37) gives SR 2.1 on time / 1.45 at 1 h late on seen data (2025 weak). Build: fast detection + hourly entry, then a 6-h shadow variant (backlog DQT); forward ledger judges",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQLAT",
+   "prio": 1.2,
+   "group": "T",
+   "title": "delist_short live latency chain priced on the minute path: notice -> exchangeInfo refresh -> first_seen -> entry rule -> trader step runtime -> fill; today's chain vs the DQT designs",
+   "src": "DQM1 12-01 (dqm1_a.json minute path), DQ4b, fills table (step timing), backlog DQT",
+   "status": "todo",
+   "due": "2026-12-01T05:08",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: measure today's chain from the live ledger: BN step start/fill times vs bar close (fills.ts vs reason bar), exchangeInfo refresh cadence (meta / events), the delist_short entry rule on 4h bars -> distribution of minutes from a notice to the fill",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: price each design on the 77 exact notices with the 1-min path: today (4h), hourly bars with the current 'first full hour after first_seen' rule, hourly with 'enter at the first step after first_seen', a 5-min poll + immediate entry; mean/median per event and book SR at 7.5 %",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: the minimal code change that captures most of it (which rule/line in kripto/strategies.delist_short and venue_bn), written as a build card for DQT with the test it needs; no kripto change here",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "MTG",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Binance Monitoring Tag notices as a second event source for the delisting mechanism: does the perp drift after a public 'monitoring tag' notice, and how many of those coins are delisted later?",
+   "src": "DQM1/DQN 12-01 (same notice-minute method); binance.com announcement pages (public, read as information, as DQN)",
+   "status": "todo",
+   "due": "2026-12-01T05:08",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: collect the monitoring-tag notices 2024-2026 from binance.com announcement pages (exact publish times, coins), count those with a USDT-M perp; how many were delisted later and the lead time (would a short from the tag notice pre-empt the delisting dump?)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: perp short path after the tag notice (1-min archives, same method as DQM1), +5 min .. +6 h .. +7 d, vs placebo = same coins at random non-announcement times; costs, day-clustered t",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if b is positive after costs: book by the DQM1 size rule (worst event <= 10 % of book) on explore (<= 2024) / confirm; else diagnose (no drift, already priced, or squeezes)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
