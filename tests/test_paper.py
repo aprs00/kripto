@@ -286,3 +286,33 @@ def test_main_scale_live_vol_and_rlgw_known_answer():
     assert n == 60 and abs(v - 0.01 * np.sqrt(365) * np.sqrt(60 / 59)) < 1e-9 and lo < v < hi
     assert rlgw_flag(0.35, 0.27) and not rlgw_flag(0.35, 0.24) and not rlgw_flag(0.29, 0.26)
     assert np.isnan(live_vol(pd.Series([0.01, 0.02]))[0])
+
+
+def test_alloc_books_split_targets_twin_size_and_group_skip(tmp_path):
+    """SVB6 a (insilico 2026-12-01): risk.alloc_books adds books of the same mix at their own size, scaled by main_scale[main] x split_scale;
+    their small twins get small_equity x size / start_equity; members of kill_groups are not killed one by one here (kripto.live kills the group)."""
+    import json
+    from kripto import paper as P
+    s = Store(tmp_path / "p.db")
+    s.x("insert into targets values(?,?,?)", "a", "bar0", json.dumps({"BTC": 0.2}))
+    got = {}
+
+    def reb(book, tgt, reason):
+        got[book] = (dict(tgt), reason)
+    entries = {"a": {"status": "incubation", "alloc": 1.0}}
+    risk = {"start_equity": 1000.0, "shadow_equity": 2000.0, "small_equity": 200.0, "kill_drawdown": 0.5, "max_asset_weight": 1.0,
+            "max_gross": 3.0, "main_scale": {"main": 1.5}, "split_scale": 1.4, "alloc_books": {"main": {"split@hl": 500}},
+            "kill_groups": {"split": ["split@hl"]}}
+    P.run_books(s, entries, risk, {"BTC": 100.0}, {}, "bar1", "main", reb)
+    assert abs(got["main"][0]["BTC"] - 0.3) < 1e-12
+    assert abs(got["split@hl"][0]["BTC"] - 0.2 * 1.5 * 1.4) < 1e-12 and abs(got["small:split@hl"][0]["BTC"] - 0.42) < 1e-12
+    assert s.q("select start_equity from books where name='split@hl'")[0][0] == 500.0
+    assert s.q("select start_equity from books where name='small:split@hl'")[0][0] == 100.0
+    s.x("update books set peak=? where name='split@hl'", 10_000.0)      # would breach a per-book kill
+    got.clear()
+    P.run_books(s, entries, risk, {"BTC": 100.0}, {}, "bar2", "main", reb)
+    assert got.get("split@hl", (None, ""))[1] != "kill_switch" and s.q("select halted from books where name='split@hl'")[0][0] == 0
+    risk.pop("alloc_books"); risk.pop("kill_groups")
+    got.clear()
+    P.run_books(s, entries, risk, {"BTC": 100.0}, {}, "bar3", "main", reb)
+    assert "split@hl" not in got                                         # absent key: the extra book is not traded

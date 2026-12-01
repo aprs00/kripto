@@ -2831,3 +2831,4 @@ SVB3 a-c (is3_svb3.py, svb3.json): twin = split $100/$100 x s (SR 2.17, deployed
 SVB4 a-c: live_vs_backtest split_row (virtual split vs replay; == SVBP c). CLOSED FEATURE.
 SVB5 a-c: clauses + 13 touchpoints + design.md draft in svb_spec.json. CLOSED FEATURE.
 SPF a-c: split_frozen.json (19:37Z), is3_spf score (0 days yet), tests, retro line. CLOSED FEATURE.
+SVB6 a: run_books alloc_books + group skip + test (inactive until risk.json keys). b (live.py group kill + ladder) and c (config, design entry, replay) remain.

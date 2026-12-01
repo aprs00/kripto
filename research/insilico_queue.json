@@ -14629,14 +14629,17 @@
    "group": "T",
    "title": "BUILD the steady-vol split book from research/is3/svb_spec.json (all research, pieces and checklist done 12-01): wiring, config, design.md entry, trader run",
    "src": "SVT/SPLT/SPLM/SVB1-5/SPF 12-01; owner 11-30: money in live paper books fast",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T19:40",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: paper.run_books: extra allocation books per main from risk.alloc_books ({main: {split@hl: 500}, main_bn: {split@bn: 500}}), twins at small_equity/2, scale = main_scale[main] x split_scale, per-book kill skipped for kill_groups members; inactive without the config keys; tests",
-     "status": "planned"
+     "status": "done",
+     "result": "paper.run_books: risk.alloc_books {main: {split@hl: 500}} adds books of the same mix (targets x main_scale[main] x split_scale), twins at small_equity x size/start ($100), kill_groups members skip the per-book kill (left to kripto.live, form b); absent keys = unchanged behaviour; test (targets .42, sizes 500/100, no lone kill, inactive when keys removed); pytest 311",
+     "date": "2026-12-01",
+     "evidence": "svb6_a"
     },
     {
      "id": "b",

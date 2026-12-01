@@ -1,0 +1,6 @@
+{
+ "code": "kripto/paper.run_books: risk.alloc_books extra allocation books, twins at small x size/start, scale main_scale[main] x split_scale, kill_groups members skip the per-book kill",
+ "inactive_until": "risk.json alloc_books / kill_groups / split_scale",
+ "tests": "tests/test_paper.py::test_alloc_books_split_targets_twin_size_and_group_skip",
+ "pytest": "311 passed"
+}

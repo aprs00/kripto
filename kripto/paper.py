@@ -511,6 +511,15 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
         books[main], sizes[main] = None, risk["start_equity"]
     if main and small:
         books[f"small:{main}"], sizes[f"small:{main}"] = None, small
+    # SVB6 a (insilico 2026-12-01, research/is3/svb_spec.json): extra allocation books of the same mix, e.g. the steady-vol split
+    # risk.alloc_books = {"main": {"split@hl": 500}, "main_bn": {"split@bn": 500}}; twins at small_equity x size / start_equity;
+    # targets x main_scale[main] x split_scale. Absent key = nothing changes.
+    extra = dict(risk.get("alloc_books", {}).get(main, {})) if main else {}
+    for b, size in extra.items():
+        books[b], sizes[b] = None, float(size)
+        if small:
+            books[f"small:{b}"], sizes[f"small:{b}"] = None, small * float(size) / float(risk["start_equity"])
+    grouped = {m for g in risk.get("kill_groups", {}).values() for m in g}   # members are killed together by kripto.live (group kill)
     for b in books:
         store.ensure_book(b, sizes[b])
         store.resize_untouched(b, sizes[b])
@@ -523,7 +532,7 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
         peak = max(store.q("select peak from books where name=?", book)[0][0], eq) if priced else \
             store.q("select peak from books where name=?", book)[0][0]
         store.x("update books set peak=? where name=?", peak, book)
-        if not halted and priced and eq < peak * (1 - risk["kill_drawdown"]):
+        if not halted and priced and book not in grouped and eq < peak * (1 - risk["kill_drawdown"]):
             store.event("ALERT", f"{book}: drawdown kill-switch at equity {eq:.2f} (peak {peak:.2f}); flattening")
             reb(book, pd.Series(dtype=float), "kill_switch")
             store.x("update books set halted=1 where name=?", book)
@@ -540,7 +549,9 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
             tgt = pd.concat([a * w for a, w in parts], axis=1).fillna(0.0).sum(axis=1) if parts else pd.Series(dtype=float)
             # AL2b (design.md 2026-11-26): one monthly multiplier per main book (scripts.main_scale), so the mix of separately
             # vol-targeted books runs at the steady-mode vol; the small twin uses its big sibling's number. Absent = 1.
-            scale = float(risk.get("main_scale", {}).get(book.removeprefix("small:"), 1.0))
+            base = book.removeprefix("small:")
+            scale = float(risk.get("main_scale", {}).get(main if base in extra else base, 1.0)) * \
+                (float(risk.get("split_scale", 1.0)) if base in extra else 1.0)
             tgt = tgt * scale
             alloc_sig = json.dumps({**{n: sc["alloc"] for n, sc in live.items()}, **({"_scale": scale} if scale != 1.0 else {})},
                                    sort_keys=True)
