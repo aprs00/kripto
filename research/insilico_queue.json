@@ -14112,27 +14112,39 @@
    "group": "T",
    "title": "Tail dependence of the split: do HL main and main_bn lose together on the market's worst days (the near-zero average corr could hide a stress corr)?",
    "src": "SPL/STK 12-01 (daily corr .03, live .21), OVL 11-27 (on each book's 20 worst days the other is flat or up)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:04",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: corr of main vs main_bn by BTC daily-return bucket (worst 5 %, 5-25 %, middle, top 25 %, top 5 %), 2023-07..2026-10, with day-block bootstrap CIs; and by year",
-     "status": "planned"
+     "status": "done",
+     "result": "splt.json, 1,219 d at $500 live rules: corr by BTC bucket worst5 .10 [CI90 -.12,.37] n 61 / 5-25 .05 / middle -.02 / 75-95 -.03 / top5 .02; by year -.14/.10/-.06/.07. No stress corr (rule: > .5 with CI above .2)",
+     "date": "2026-12-01",
+     "evidence": "splt"
     },
     {
      "id": "b",
      "what": "b: joint-loss frequency: P(both < their own 5 % quantile) vs independence (.0025), and the split's worst 20 days: each half's share of the loss; exceedance corr at 10 / 5 / 1 % tails",
-     "status": "planned"
+     "status": "done",
+     "result": "joint loss: P(both below own 10 % quantile) .0131 vs .01 independent (x1.31, n 16), 5 %: .0033 vs .0025 (n 4), 1 %: 1 day. Split's worst 20 days: -43 % summed, 76 % from HL main, both halves down on 15/20, BTC mean only -.96 % (not crash days). Mild joint tails; HL main is the split's tail",
+     "date": "2026-12-01",
+     "evidence": "splt"
     },
     {
      "id": "c",
      "what": "c: live check on the ledger since 11-10: the same two numbers on live days (n tiny, context only) and the split's worst live day composition; if a shows stress corr > .5 with CI above .2 -> SVT's kill/sizing must use the stress corr (note it in SVT)",
-     "status": "planned"
+     "status": "done",
+     "result": "live 11-11..12-01 (20 d): corr .21, both down on 6 days; worst split day 11-23 -2.44 % (main -.69, main_bn -4.19). n tiny, context only; nothing contradicts a",
+     "date": "2026-12-01",
+     "evidence": "splt"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "no crash dependence (BTC-worst-5 % corr .10, CI to .37); joint 10 % tails x1.3 independence; the split's worst days are mostly HL main's. SVB can size on the joint bootstrap (SVT b already uses it)",
+   "closed": "2026-12-01"
   },
   {
    "id": "CLP",

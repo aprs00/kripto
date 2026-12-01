@@ -1302,6 +1302,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### SVT the \$1,000 split at the steady-mode vol (2026-12-01 insilico, research/studies/is3_svt.py, not registered) → OPEN (deployable only with one combined kill; backlog SVB)
 - AL2b's own rule (s = .25 / trailing-365 split vol, monthly, causal) gives x1.42 now: split SR 2.39, 62 %/yr, vol .26, mdd -13.6 (confirm 2.28, 58 %/yr); HL account alone mdd -30 % (2023-24).
 - P(25 % kill in 1 y) on the 2025-26 edge: per-account kills .351 (FAIL), one combined kill .018 (zero-edge .47). Gross p99 HL 2.96 / BN 2.31 (max_gross 3).
+- SPLT (is3_splt.py, splt.json): no crash dependence: corr on BTC's worst-5 % days .10 [CI90 -.12,.37]; joint 10 % tail x1.3 independence; split's worst 20 days 76 % HL main, not BTC crash days.
 
 ### CLP research ignored live's asset clip (2026-12-01 insilico, research/studies/is3_clp.py) → FEATURE (fixed: research.evaluate clips like paper.apply_risk)
 - HL main's BTC hedge > .35 on 41 % of days; clipped (= live) SR 2.33 vs 2.21 raw in confirm, all 1.50 vs 1.42; main_bn unchanged. Past HL-blend headlines were ~.1 SR conservative. Pair books are not clipped (live neither).

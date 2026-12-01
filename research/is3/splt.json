@@ -1,0 +1,103 @@
+{
+ "days": 1219,
+ "corr_all": 0.01,
+ "by_btc_bucket": {
+  "worst5": {
+   "n": 61,
+   "corr": 0.1,
+   "ci90": [
+    -0.12,
+    0.37
+   ],
+   "mean_hl%": -0.21,
+   "mean_bn%": 0.03
+  },
+  "5-25": {
+   "n": 244,
+   "corr": 0.05,
+   "ci90": [
+    -0.04,
+    0.12
+   ],
+   "mean_hl%": 0.14,
+   "mean_bn%": 0.24
+  },
+  "middle": {
+   "n": 609,
+   "corr": -0.02,
+   "ci90": [
+    -0.09,
+    0.06
+   ],
+   "mean_hl%": 0.1,
+   "mean_bn%": 0.12
+  },
+  "75-95": {
+   "n": 244,
+   "corr": -0.03,
+   "ci90": [
+    -0.13,
+    0.07
+   ],
+   "mean_hl%": 0.01,
+   "mean_bn%": 0.0
+  },
+  "top5": {
+   "n": 61,
+   "corr": 0.02,
+   "ci90": [
+    -0.26,
+    0.32
+   ],
+   "mean_hl%": 0.33,
+   "mean_bn%": 0.5
+  }
+ },
+ "corr_by_year": {
+  "2023": -0.14,
+  "2024": 0.1,
+  "2025": -0.06,
+  "2026": 0.07
+ },
+ "joint_loss": {
+  "0.1": {
+   "P_both": 0.0131,
+   "independent": 0.01,
+   "ratio": 1.31,
+   "exceed_corr_lower": 0.54,
+   "n_both": 16
+  },
+  "0.05": {
+   "P_both": 0.0033,
+   "independent": 0.0025,
+   "ratio": 1.31,
+   "exceed_corr_lower": 0.99,
+   "n_both": 4
+  },
+  "0.01": {
+   "P_both": 0.0008,
+   "independent": 0.0001,
+   "ratio": 8.2,
+   "exceed_corr_lower": NaN,
+   "n_both": 1
+  }
+ },
+ "split_worst20": {
+  "sum%": -42.97,
+  "share_hl": 0.76,
+  "share_bn": 0.24,
+  "both_negative": 15,
+  "btc_mean%": -0.96
+ },
+ "live": {
+  "days": 20,
+  "corr": 0.21,
+  "both_negative_days": 6,
+  "worst_day": {
+   "date": "2026-11-23",
+   "split%": -2.44,
+   "main%": -0.69,
+   "main_bn%": -4.19
+  }
+ }
+}

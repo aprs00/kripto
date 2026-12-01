@@ -2791,3 +2791,9 @@ Found in SVT c: HL main's blend carries a BTC beta hedge whose weight is > .35 o
  Expected: clipping the hedge leaves the book net long alt beta on those days: more vol, lower SR in down markets. Change my mind: clipped vs unclipped SR within .1 and beta within .1 -> note only.
 CLP a-c (is3_clp.py, clp_a.json): HL main BTC hedge > .35 on 41 % of days; clipped SR +.08..+.12 (benign). Fix: research.live_clip in evaluate (not pair), tests. CLOSED FEATURE.
 SVT a-c (is3_svt.py, svt.json): x1.42 -> SR 2.39, 62 %/yr, mdd -13.6; P(kill 1 y) per-account .351 vs combined .018; gross p99 2.96. CLOSED OPEN -> backlog SVB (build, research session).
+
+## SPLT tail dependence of the split (think-through 19:1x UTC 12-01, before any run)
+No chat records. Average corr .03 can hide a crash corr: both books hold alt shorts/longs with BTC hedges; on a market crash day the HL main long legs (tsmom/lowvol) and main_bn's carry longs
+ could lose together while their quiet-day P&L is unrelated. Unstated: SVT's kill numbers bootstrap 30-d blocks of the joint series, so they already contain the historical joint tails; SPLT
+ asks whether that history has enough crash days to trust it. Change my mind: corr on BTC's worst-5 % days > .5 with the CI above .2 -> SVB must size on the stress corr (note it in SVB).
+SPLT a-c (is3_splt.py, splt.json): stress corr .10 (CI -.12..+.37), joint tails x1.3, worst split days 76 % HL main. CLOSED OPEN.
