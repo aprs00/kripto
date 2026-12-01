@@ -14944,27 +14944,39 @@
    "group": "T",
    "title": "Ladder cap-and-size for every sleeve: <= 5 new fills/min lets the order size rise 2.9 % -> 5.5 % at the SAME E2d worst case (9 open x .5 x 5.5 % = 24.75 % vs 16 open x .5 x 2.9 % = 23.2 %)",
    "src": "SLT2P 12-01 (slt2p.json: N5 keeps 86 % of fills, 91 % of sleeve P&L); LD2 11-26 reported cap 5 -> 10 % from the wrong bound (slots, not batch)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T22:51",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: sleeve at (2.9 %, uncapped) vs (5.5 %, N5) vs (5 %, N5): ann %, booked SR, worst day, mark-low intraday mdd (is3_e2risk.account_path), explore 2021-24 / confirm 2025-26; the fair base is equal worst-case bound, plus a return-matched base (uncapped at the size giving N5-5.5 %'s ann %) for the tail",
-     "status": "planned"
+     "status": "done",
+     "result": "sleeve 2021-24/2025-26: u2.9 7.5/10.4 %/yr SR 2.26/2.08 mark-low mdd -10.1 %; n5_5.5 12.5/18.1 %/yr SR 2.36/2.02 mdd -16.4 %; n5_5 11.3/16.4, -14.9 %. Return-matched uncapped (4.9 %) mdd -17.0 %: the cap is a size effect with a slightly better tail (as LD2), not a better sleeve.",
+     "date": "2026-12-01",
+     "evidence": "lcs"
     },
     {
      "id": "b",
      "what": "b: $1,000 split (SLT series, split_live_lad) and main_bn+sleeve with each sleeve: SR, mdd, P(kill 1y) explore 2023H2-24 / confirm 2025-26",
-     "status": "planned"
+     "status": "done",
+     "result": "$1,000 split (live min at $500, sleeve unscaled): none 2.24/1.93, u2.9 2.41/2.15, n5_5.5 2.48/2.33 (+.07/+.18), n5_5 2.46/2.29; P(kill 1y) confirm .032 -> .015; mdd -15.0 -> -13.3 %.",
+     "date": "2026-12-01",
+     "evidence": "lcs"
     },
     {
      "id": "c",
      "what": "c: rule written now: switch every sleeve to (5.5 %, N5) only if b's split SR gain >= .1 in BOTH samples, P(kill 1y) not higher, and a's mark-low mdd of the sleeve not worse than -1.5x uncapped 2.9 %'s; else live stays 2.9 % uncapped",
-     "status": "planned"
+     "status": "done",
+     "result": "rule c FAILS: explore SR gain +.07 < .1 and sleeve mark-low mdd -16.4 % worse than 1.5 x -10.1 = -15.1 %. Live stays 2.9 % uncapped. (Sleeve's own worth in the split: +.17/+.22 SR vs none.)",
+     "date": "2026-12-01",
+     "evidence": "lcs"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "bigger capped sleeve (5.5 %, <= 5 fills/min) is a size effect: split +.07 SR explore / +.18 confirm, sleeve intraday mdd -16 % vs -10 %; pre-written rule fails on explore gain and tail -> live unchanged",
+   "closed": "2026-12-01"
   }
  ]
 }

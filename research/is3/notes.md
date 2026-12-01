@@ -2883,3 +2883,4 @@ No chat records. E2d sizes the ladder by its worst case: all open positions -50 
  sleeve P&L ~ x1.7. Unstated: a bigger sleeve also adds daily vol to main_bn/split@bn (ladder worst day x1.9), and the realistic tail is a cascade where the 5 kept fills keep falling;
  the mark-low path (account_path) shows that. Fair base: equal worst-case bound; tail base: uncapped at a size with the same ann %. Rule c written at refill.
  Change my mind: split SR gain < .1 in either sample (the sleeve is small vs the split's vol) -> no change.
+LCS a-c (is3_lcs.py, lcs.json): (5.5 %, N5) vs (2.9 %, uncapped): split SR +.07/+.18, sleeve mark-low mdd -16.4 vs -10.1 %; rule c fails (explore gain, tail). CLOSED OPEN, live unchanged.
