@@ -2744,3 +2744,7 @@ No chat records. The research population (dqn.json) is Binance's delisting NOTIC
  can see it live; a 1000x redenomination keeps the base asset name with a 1000 prefix. Change my mind: 0 migrations among the 137 settled perps -> no guard needed (note it); >= 1 with no down-drift -> c.
 DQMG (is3_dqmg.py, dqmg_a/b.json): auto successor match found 0 (method miss: FTM->S S+10 d, MKR->SKY 1:24000, old symbols vanish from exchangeInfo). Hand labels: 8 migrations, all in dqn's notices
  (same population live/research); 6-h at step +5.4 %/event, 8/8 > 0 vs delistings +7.7 %. Guard condition not met (c skipped). CLOSED OPEN: migrations are tradable events, not a fault.
+
+## T6F freeze T6E form b before 12-07 (11:1x UTC 12-01)
+No chat records. is3_t6b + placebo_ic / partial_ic / funding_spread (HL 1d funding - BN funding_all, 7-d; the pair panel ends 11-28 so not used); tests; dry: spread covers 173 of x's 174 coins/day.
+ Hand check BTC 11-20 exact. CLOSED FEATURE. No return joined (guard).

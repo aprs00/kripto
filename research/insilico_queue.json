@@ -13884,6 +13884,46 @@
    "verdict": "OPEN",
    "reason": "no guard needed: Binance announces migrations as perp delistings, so they are already in the research population (8 of 91 notices, hand labels) and the live ledger sees them the same way; they also drift down after the notice (6-h +5.4 %/event, 8/8 > 0) -> keep trading them",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "T6F",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Freeze T6E form b's code BEFORE the explore window closes (12-07): within-day shuffle placebo and partial IC controlling for the HL-BN funding spread (T3S), in is3_t6b, with known-answer tests",
+   "src": "T6E b (due 12-09); T6S convention: code frozen before any return is joined; owner 11-09: HL account-positioning data only we collect",
+   "status": "closed",
+   "due": "2026-12-01T11:05",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: is3_t6b.placebo_ic (x shuffled across coins within day, 20 draws, seed fixed) and partial_ic (daily cross-sectional rank residual of x on the 7-d HL-BN funding spread, then Spearman vs next-day return), outputs added to explore/confirm modes; x/dx code untouched",
+     "status": "done",
+     "result": "is3_t6b: placebo_ic (within-day shuffle, 20 draws, seed 6), partial_ic (daily rank residual on the 7-d HL-BN funding spread), funding_spread from hl 1d funding - data/bn/funding_all (no pair panel: it ends 11-28); added to explore/confirm outputs, x/dx code untouched",
+     "date": "2026-12-01",
+     "evidence": "t6f"
+    },
+    {
+     "id": "b",
+     "what": "b: known-answer tests: a planted signal gives IC ~1 and placebo ~0; a signal that is a copy of the confound gives partial IC ~0; a signal independent of the confound keeps its IC",
+     "status": "done",
+     "result": "known answers: planted IC 1.0; placebo |IC| < .05; x = confound -> partial ~0; independent x keeps partial > .5; kPEPE -> 1000PEPEUSDT; hand check BTC 11-20 spread = code exactly",
+     "date": "2026-12-01",
+     "evidence": "t6f"
+    },
+    {
+     "id": "c",
+     "what": "c: dry run (no returns joined: guard) on current data incl. the spread's coin coverage vs x's coins; commit before 12-07 so the explore run uses frozen code",
+     "status": "done",
+     "result": "dry run (no returns): x 23 days, 174 coins/day; spread on 214 coins, 173 of x's; BN funding lags ~2.5 d (by 12-09 covers the window); committed 12-01, before the explore end 12-07",
+     "date": "2026-12-01",
+     "evidence": "t6f"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "T6E form b's placebo and funding-spread control are frozen code with known-answer tests, written before the explore window closed; T6E runs them on 12-09",
+   "closed": "2026-12-01"
   }
  ]
 }

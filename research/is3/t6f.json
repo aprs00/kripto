@@ -1,0 +1,1 @@
+{"item":"T6F","frozen_before":"2026-12-07 (explore end)","functions":["placebo_ic","partial_ic","funding_spread","bn_symbol"],"dry":{"x_coins_with_spread":173,"spread_coins":214,"bn_funding_lag_d":2.5},"hand_check":"BTC 2026-11-20 7-d HL-BN spread 8.7202e-05 = code","tests":"tests/test_t6b.py::test_t6f_placebo_and_partial_ic_known_answers"}

@@ -36,3 +36,19 @@ def test_ic_and_guards():
     guard("explore", pd.Timestamp("2026-12-09", tz="UTC"))
     with pytest.raises(SystemExit):
         guard("confirm", pd.Timestamp("2027-01-15", tz="UTC"))
+
+
+def test_t6f_placebo_and_partial_ic_known_answers():
+    """T6F: planted signal -> IC ~1, placebo ~0; a copy of the confound -> partial IC ~0; an independent signal keeps its IC."""
+    from research.studies.is3_t6b import placebo_ic, partial_ic, bn_symbol
+    rng = np.random.default_rng(1)
+    idx = pd.date_range("2026-11-10", periods=30, tz="UTC")
+    cols = [f"C{i}" for i in range(40)]
+    z = pd.DataFrame(rng.normal(size=(30, 40)), idx, cols)          # confound
+    u = pd.DataFrame(rng.normal(size=(30, 40)), idx, cols)          # independent information
+    nxt = z + u
+    assert abs(np.mean(placebo_ic(u, nxt, draws=5)) ) < 0.05
+    assert np.isclose(daily_ic(nxt, nxt).mean(), 1.0)
+    assert abs(partial_ic(z, z, nxt).mean()) < 0.05                    # x = confound: nothing beyond it
+    assert partial_ic(u, z, nxt).mean() > 0.5                          # x independent of z keeps its information
+    assert bn_symbol("kPEPE") == "1000PEPEUSDT" and bn_symbol("BTC") == "BTCUSDT"

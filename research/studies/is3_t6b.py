@@ -73,6 +73,61 @@ def nw_t(s: pd.Series, L: int = 3) -> float:
     return float(s.mean() / np.sqrt(v / n))
 
 
+# ---- T6F (insilico 2026-12-01, written BEFORE the explore window closed, no return joined): T6E form b's placebo and control ----
+def placebo_ic(x: pd.DataFrame, nxt: pd.DataFrame, draws: int = 20, seed: int = 6) -> list[float]:
+    """Mean daily IC of x shuffled across coins within each day (the coins with a value keep their set; values permuted), `draws` times."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(draws):
+        xs = x.copy()
+        for t in xs.index:
+            m = xs.loc[t].notna().to_numpy()
+            v = xs.loc[t].to_numpy().copy()
+            v[m] = rng.permutation(v[m])
+            xs.loc[t] = v
+        ic = daily_ic(xs, nxt)
+        out.append(float(ic.mean()) if len(ic) else float("nan"))
+    return out
+
+
+def partial_ic(x: pd.DataFrame, z: pd.DataFrame, nxt: pd.DataFrame, min_coins: int = 10) -> pd.Series:
+    """Daily Spearman IC of x's cross-sectional rank residual on z's rank (OLS per day, coins with x, z and nxt) vs nxt: x's information beyond z."""
+    out = {}
+    for t in x.index:
+        if t not in nxt.index or t not in z.index:
+            continue
+        a, c, b = x.loc[t], z.loc[t].reindex(x.columns), nxt.loc[t].reindex(x.columns)
+        m = a.notna() & c.notna() & b.notna()
+        if m.sum() < min_coins:
+            continue
+        ra, rc = a[m].rank().to_numpy(), c[m].rank().to_numpy()
+        A = np.column_stack([np.ones(len(rc)), rc])
+        e = ra - A @ np.linalg.lstsq(A, ra, rcond=None)[0]
+        out[t] = float(np.corrcoef(pd.Series(e).rank(), b[m].rank().to_numpy())[0, 1])
+    return pd.Series(out, dtype=float)
+
+
+def bn_symbol(coin: str) -> str:
+    """HL coin -> Binance USDT perp (kPEPE -> 1000PEPEUSDT)."""
+    return ("1000" + coin[1:] if coin.startswith("k") and coin[1:2].isupper() else coin) + "USDT"
+
+
+def funding_spread(hl_funding: pd.DataFrame, bn_dir, days: int = 7) -> pd.DataFrame:
+    """T3S control: trailing `days` mean of daily (HL funding - Binance funding) per HL coin, day d = funding paid within UTC day d (known at its end)."""
+    from pathlib import Path
+    cols = {}
+    for c in hl_funding.columns:
+        f = Path(bn_dir) / f"{bn_symbol(c)}.parquet"
+        if not f.exists():
+            continue
+        g = pd.read_parquet(f, columns=["time", "fundingRate"])
+        b = pd.Series(g.fundingRate.to_numpy(), pd.to_datetime(g.time, unit="ms", utc=True)).resample("1D").sum()
+        b.index = b.index.as_unit(hl_funding.index.unit) if hasattr(b.index, "as_unit") else b.index
+        cols[c] = hl_funding[c] - b.reindex(hl_funding.index)
+    sp = pd.DataFrame(cols, index=hl_funding.index)
+    return sp.rolling(days, min_periods=max(1, days - 2)).mean()
+
+
 def guard(mode: str, today: pd.Timestamp) -> None:
     lo, hi = EXPLORE if mode == "explore" else CONFIRM
     if today < pd.Timestamp(hi, tz="UTC") + pd.Timedelta(days=1):    # the last day's next-day return must exist
@@ -86,16 +141,27 @@ def main(mode: str):
     out = {"mode": mode, "x_days": int(X.notna().any(axis=1).sum()), "x_coins_per_day": round(float(X.notna().sum(axis=1).mean()), 1),
            "dx_days": int(DX.notna().any(axis=1).sum()), "dx_coins_per_day": round(float(DX.notna().sum(axis=1).mean()), 1),
            "window": [str(X.index.min()), str(X.index.max())]}
+    if mode == "dry":   # T6F: control coverage (no returns joined)
+        from kripto import data
+        sp = funding_spread(data.load_panel("hl", "1d")["funding"], DATA / "bn" / "funding_all")
+        xs = X.columns.intersection(sp.columns)
+        out["spread_coins"] = int(sp.notna().any().sum()); out["x_coins_with_spread"] = int(len(xs)); out["spread_last_day"] = str(sp.dropna(how="all").index.max())
     if mode != "dry":
         guard(mode, pd.Timestamp.now(tz="UTC"))
         from kripto import data
         c = data.load_panel("hl", "1d")["close"]
         nxt = (c.shift(-1) / c - 1)
         lo, hi = (pd.Timestamp(v, tz="UTC") for v in (EXPLORE if mode == "explore" else CONFIRM))
+        sp = funding_spread(data.load_panel("hl", "1d")["funding"], DATA / "bn" / "funding_all")   # T6F: form b's control
         for k, s in (("x", X), ("dx", DX)):
             s = s[(s.index >= lo) & (s.index < hi)]
             ic = daily_ic(s, nxt)
             out[k] = {"days": len(ic), "ic": round(float(ic.mean()), 4), "t_nw3": round(nw_t(ic), 2) if len(ic) > 4 else None}
+            pl = placebo_ic(s, nxt)                                                                   # T6F: form b
+            pic = partial_ic(s, sp, nxt)
+            out[k] |= {"placebo_mean_ic": round(float(np.nanmean(pl)), 4), "placebo_sd_ic": round(float(np.nanstd(pl)), 4),
+                       "partial_ic_spread": round(float(pic.mean()), 4) if len(pic) else None, "partial_t_nw3": round(nw_t(pic), 2) if len(pic) > 4 else None,
+                       "partial_days": len(pic)}
     print(json.dumps(out, indent=1))
     json.dump(out, open(DATA.parent / "research" / "is3" / f"t6b_{mode}.json", "w"), indent=1)
 
