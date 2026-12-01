@@ -14824,27 +14824,39 @@
    "group": "T",
    "title": "Ladder sleeve in the split books at the live rule: orders below the symbol minimum are SKIPPED live, research (spl.ladder_at) rounded them up",
    "src": "SRU 12-01 follow-up; kripto/ladder.py skips d*bid < min_notional; is3_spl.ladder_at rounds >= half-min up (SVB3/SVT used it); E2d: SIZE .029 keeps the worst same-minute batch inside the 25 % kill",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T21:23",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: ladder sleeve daily returns at $100/$200/$500 under the research rule vs the live rule (skip below min): ann %, share of fills kept, per account",
-     "status": "planned"
+     "status": "done",
+     "result": "ladder sleeve 2023H2-26 ann: $100 research 16.5 %/live 0 % (2.9 % = $2.90 < $5 on every symbol: live twin has NO ladder); $200 9.5/9.5; $500 10.0/9.5 (kept .97 vs .83: ETH-type minima). Known answers: research rule reproduces SVT 2.39 and SVB3 2.17",
+     "date": "2026-12-01",
+     "evidence": "slt"
     },
     {
      "id": "b",
      "what": "b: restate SVB3's $200 twin (split $100+$100) and SVT's split with the live-rule ladder: SR/ann/mdd all/explore/confirm",
-     "status": "planned"
+     "status": "done",
+     "result": "restated with the live-rule ladder: $1,000 split SR 2.38 (confirm 2.27) vs 2.39/2.28 = unchanged; $200 twin SR 1.85 (explore 2.42, confirm 1.39), 48.6 %/yr, mdd -26.2 % vs reported 2.17/1.73/-20.9: the twin's 2023H2-26 path crosses the 25 % combined kill",
+     "date": "2026-12-01",
+     "evidence": "slt"
     },
     {
      "id": "c",
      "what": "c: decide: live stays (rounding a $2.90 order to $5 is 5 % per order, breaking E2d's kill rule) unless the twin loses > .2 SR; record the restated numbers in findings/STATUS",
-     "status": "planned"
+     "status": "done",
+     "result": "rule c: twin drop .32 > .2 -> the $200 version is weaker than reported (say so in STATUS). Live stays: $5 at $100 = 5 %/order breaks E2d (SLOTS does not bound the 17-fill batch, ladder.py note 12-01); an E2d-safe twin sleeve needs a batch bound first (backlog SLT2, research session, prior LOW)",
+     "date": "2026-12-01",
+     "evidence": "slt"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "research gave the $100 twin a ladder live cannot trade (sub-minimum orders skipped); $1,000 split unchanged (2.38), $200 twin restated SR 1.85 / confirm 1.39 / mdd -26 % (crosses the kill); rounding up is E2d-unsafe so live stays",
+   "closed": "2026-12-01"
   }
  ]
 }

@@ -1,0 +1,128 @@
+{
+ "a": {
+  "100": {
+   "research_ann%": 16.45,
+   "research_kept": 0.832,
+   "live_ann%": 0.0,
+   "live_kept": 0.0
+  },
+  "200": {
+   "research_ann%": 9.54,
+   "research_kept": 0.832,
+   "live_ann%": 9.54,
+   "live_kept": 0.832
+  },
+  "500": {
+   "research_ann%": 9.98,
+   "research_kept": 0.969,
+   "live_ann%": 9.54,
+   "live_kept": 0.832
+  }
+ },
+ "b": {
+  "split_research_lad": {
+   "all": {
+    "SR": 2.39,
+    "ann%": 61.6,
+    "vol": 0.257,
+    "mdd%": -13.6,
+    "worst1d%": -6.9,
+    "worst7d%": -13.2
+   },
+   "explore": {
+    "SR": 2.52,
+    "ann%": 66.3,
+    "vol": 0.263,
+    "mdd%": -9.8,
+    "worst1d%": -4.9,
+    "worst7d%": -6.9
+   },
+   "confirm": {
+    "SR": 2.28,
+    "ann%": 57.7,
+    "vol": 0.253,
+    "mdd%": -13.6,
+    "worst1d%": -6.9,
+    "worst7d%": -13.2
+   }
+  },
+  "split_live_lad": {
+   "all": {
+    "SR": 2.38,
+    "ann%": 61.2,
+    "vol": 0.257,
+    "mdd%": -13.6,
+    "worst1d%": -6.9,
+    "worst7d%": -13.2
+   },
+   "explore": {
+    "SR": 2.5,
+    "ann%": 65.8,
+    "vol": 0.263,
+    "mdd%": -9.7,
+    "worst1d%": -4.9,
+    "worst7d%": -6.9
+   },
+   "confirm": {
+    "SR": 2.27,
+    "ann%": 57.5,
+    "vol": 0.253,
+    "mdd%": -13.6,
+    "worst1d%": -6.9,
+    "worst7d%": -13.2
+   }
+  },
+  "twin_research_lad": {
+   "all": {
+    "SR": 2.17,
+    "ann%": 56.8,
+    "vol": 0.262,
+    "mdd%": -20.9,
+    "worst1d%": -5.9,
+    "worst7d%": -14.0
+   },
+   "explore": {
+    "SR": 2.69,
+    "ann%": 70.9,
+    "vol": 0.264,
+    "mdd%": -16.3,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1
+   },
+   "confirm": {
+    "SR": 1.73,
+    "ann%": 45.2,
+    "vol": 0.261,
+    "mdd%": -20.9,
+    "worst1d%": -5.9,
+    "worst7d%": -14.0
+   }
+  },
+  "twin_live_lad": {
+   "all": {
+    "SR": 1.85,
+    "ann%": 48.6,
+    "vol": 0.262,
+    "mdd%": -26.2,
+    "worst1d%": -6.6,
+    "worst7d%": -14.3
+   },
+   "explore": {
+    "SR": 2.42,
+    "ann%": 63.3,
+    "vol": 0.262,
+    "mdd%": -16.6,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1
+   },
+   "confirm": {
+    "SR": 1.39,
+    "ann%": 36.4,
+    "vol": 0.263,
+    "mdd%": -26.2,
+    "worst1d%": -6.6,
+    "worst7d%": -14.3
+   }
+  }
+ }
+}

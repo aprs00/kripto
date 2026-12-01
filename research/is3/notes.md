@@ -2861,3 +2861,4 @@ No chat records. Live ladder.py skips an order below the symbol minimum; is3_spl
  -> live twin has NO ladder; research gave it one at 5 %/order. At $500 = $14.50: only symbols with minimum in ($14.5, $29] differ (ETH $20 etc.). Unstated: rounding up would break E2d's
  sizing (17-fill batch x 50 % loss x 5 % = 42 % > 25 % kill), so the fix is the research numbers, not live. Expected: twin loses the ladder's share (~5-10 %/yr of the BN half), $1,000 split ~unchanged.
  Change my mind: twin SR drop > .2 -> say plainly the $200 version is weaker than reported and look for a twin-specific sleeve rule only if E2d-safe.
+SLT a-c (is3_slt.py, slt.json): live ladder skips sub-min orders -> $100 twin has no ladder; $1,000 split 2.38 (unchanged), $200 twin 2.17 -> 1.85 (confirm 1.39, mdd -26 %). Live stays (E2d). CLOSED OPEN.
