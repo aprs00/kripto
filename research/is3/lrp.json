@@ -1,0 +1,119 @@
+{
+ "coins": [
+  "1000PEPE",
+  "ADA",
+  "AKE",
+  "BNB",
+  "BTC",
+  "DOGE",
+  "ENA",
+  "ETH",
+  "EVAA",
+  "HYPE",
+  "IDOL",
+  "INIT",
+  "JCT",
+  "LINK",
+  "NEAR",
+  "SOL",
+  "SUI",
+  "UNI",
+  "XRP",
+  "ZEC"
+ ],
+ "window": [
+  "2026-11-24 13:00:00+00:00",
+  "2026-12-01 22:59:00+00:00"
+ ],
+ "replay_events": 7,
+ "replay_kept": 7,
+ "live_fills": 6,
+ "matched": 6,
+ "rows": [
+  {
+   "time": "2026-11-24 13:50:00+00:00",
+   "coin": "AKE",
+   "where": "both",
+   "quote": 0.0018391850417333634,
+   "h60_bp": 1314.8,
+   "live_px": 0.00183911639673814,
+   "live_exit_px": 0.002078757642059868,
+   "live_net_bp": 1296.0,
+   "px_vs_quote_bp": -0.4,
+   "replay_net_bp": 1307.8
+  },
+  {
+   "time": "2026-11-28 05:45:00+00:00",
+   "coin": "AKE",
+   "where": "both",
+   "quote": 0.0009385189655227303,
+   "h60_bp": 836.2,
+   "live_px": 0.0009386975286378886,
+   "live_exit_px": 0.001024,
+   "live_net_bp": 901.7,
+   "px_vs_quote_bp": 1.9,
+   "replay_net_bp": 829.2
+  },
+  {
+   "time": "2026-11-29 08:22:00+00:00",
+   "coin": "BTC",
+   "where": "replay_only",
+   "quote": 58580.522591292116,
+   "h60_bp": 37.4,
+   "cause": "below min/step (expected)"
+  },
+  {
+   "time": "2026-11-29 08:22:00+00:00",
+   "coin": "ENA",
+   "where": "both",
+   "quote": 0.09747673629452515,
+   "h60_bp": 73.2,
+   "live_px": 0.0974767362945252,
+   "live_exit_px": 0.09815,
+   "live_net_bp": 62.1,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": 66.2
+  },
+  {
+   "time": "2026-11-29 08:22:00+00:00",
+   "coin": "ETH",
+   "where": "both",
+   "quote": 1621.1259301552877,
+   "h60_bp": 22.3,
+   "live_px": 1621.125930155288,
+   "live_exit_px": 1623.98,
+   "live_net_bp": 10.6,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": 15.3
+  },
+  {
+   "time": "2026-11-29 08:22:00+00:00",
+   "coin": "SOL",
+   "where": "both",
+   "quote": 69.45111424424705,
+   "h60_bp": 53.1,
+   "live_px": 69.45111424424705,
+   "live_exit_px": 69.77,
+   "live_net_bp": 38.9,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": 46.1
+  },
+  {
+   "time": "2026-12-01 09:21:00+00:00",
+   "coin": "JCT",
+   "where": "both",
+   "quote": 0.0016659599288318262,
+   "h60_bp": -11.8,
+   "live_px": 0.0016659599288318268,
+   "live_exit_px": 0.001649,
+   "live_net_bp": -108.8,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -18.8
+  }
+ ],
+ "summary": {
+  "undiagnosed": 0,
+  "live_minus_replay_bp_mean": -7.5,
+  "n_compared": 6
+ }
+}

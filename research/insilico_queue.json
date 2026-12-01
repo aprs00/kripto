@@ -14977,6 +14977,46 @@
    "verdict": "OPEN",
    "reason": "bigger capped sleeve (5.5 %, <= 5 fills/min) is a size effect: split +.07 SR explore / +.18 confirm, sleeve intraday mdd -16 % vs -10 %; pre-written rule fails on explore gain and tail -> live unchanged",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LRP",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Ladder live-vs-replay known-answer check: every live ladder@bn fill 11-24..12-01 vs the research rule replayed on fresh 1-min klines (no tracker exists for the only CONFIRMED edge)",
+   "src": "CLAUDE.md lesson 'a tracking tool needs its own known-answer check'; live_vs_backtest excludes ladder fills; LDF clause covers outcomes only; 6 live fills in 7.4 d (.81/d) vs backtest .75/d",
+   "status": "closed",
+   "due": "2026-12-01T22:54",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: fetch public 1-min klines 11-23..12-01 for the live universe + every live-filled coin (~25 x 8 req, 1/s), replay is3_e2.events_late (k 30, 30 bp through, 60-min lock) + bands + kept(5 slots); match to live fills by (coin, minute)",
+     "status": "done",
+     "result": "21 coins, 11-24 13:00..12-01 23:0x: replay kept 7, live 6, matched 6/6 to the minute (AKE x2, ENA/ETH/SOL same minute 11-29, JCT); 1 replay-only BTC 11-29 08:22 = $58 order < one 0.001 step ($58.6) -> rounds to 0 (live rule, research minima already drop BTC at <= $1,000). 0 live-only.",
+     "date": "2026-12-01",
+     "evidence": "lrp"
+    },
+    {
+     "id": "b",
+     "what": "b: per matched fill: live entry px vs the quote, live exit minute and px vs replay h60, net bp live vs replay; unmatched fills each get a cause (universe day, quote staleness, service restart, band)",
+     "status": "done",
+     "result": "live entry px vs replay quote -0.4..+1.9 bp (exact); net live - replay per fill -11.8, +72.5, -4.1, -4.7, -7.2, -90.0 bp, mean -7.6 (n 6, per-fill sd ~1,180 so noise); causes: live exits at t+61 min open (~1 min before research's late c[t+61]) and pays the half spread.",
+     "date": "2026-12-01",
+     "evidence": "lrp"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: any undiagnosed mismatch = bug, fix in kripto/ladder.py with a test; all matched and |mean net live - replay| < 50 bp -> write scripts/ladder_replay as the weekly retro tracker",
+     "status": "done",
+     "result": "rule c: 0 undiagnosed, |mean| 7.5 < 50 bp -> scripts/ladder_replay written (summary.undiagnosed, per-row cause), retro line prompts/research.md, CLAUDE.md command, changelog",
+     "date": "2026-12-01",
+     "evidence": "lrp"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "live ladder = research rule (6/6 fills matched to the minute and quote; BTC skip = lot step); weekly tracker scripts.ladder_replay",
+   "closed": "2026-12-01"
   }
  ]
 }

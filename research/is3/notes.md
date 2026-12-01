@@ -2884,3 +2884,8 @@ No chat records. E2d sizes the ladder by its worst case: all open positions -50 
  the mark-low path (account_path) shows that. Fair base: equal worst-case bound; tail base: uncapped at a size with the same ann %. Rule c written at refill.
  Change my mind: split SR gain < .1 in either sample (the sleeve is small vs the split's vol) -> no change.
 LCS a-c (is3_lcs.py, lcs.json): (5.5 %, N5) vs (2.9 %, uncapped): split SR +.07/+.18, sleeve mark-low mdd -16.4 vs -10.1 %; rule c fails (explore gain, tail). CLOSED OPEN, live unchanged.
+
+## LRP ladder live-vs-replay (think-through 23:2x UTC 12-01, before any run)
+No chat records. Only CONFIRMED edge, no tracker comparing live fills with the research rule (live_vs_backtest drops ladder fills). Replay events_late's rule on fresh klines, kept(5),
+ match by (coin, bar open). Expected: same minutes; differences from step rounding (BTC at $58) and exit timing (live exits at t+61 open vs research c[t+61]).
+LRP a-c (is3_lrp.py, lrp.json, scripts/ladder_replay): 6/6 matched at the quote, 1 replay-only BTC = step; live - replay -7.5 bp (n 6). CLOSED FEATURE, retro tracker.

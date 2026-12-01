@@ -1,0 +1,109 @@
+"""LRP a/b (insilico 12-01): live ladder@bn fills vs the research rule replayed on fresh public 1-min klines (known-answer check of the only CONFIRMED edge).
+  PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_lrp     # fetches ~25 coins x 10 klines requests (1/s), cache data/is3/lrp/ -> research/is3/lrp.json
+Replay = is3_e2.events_late's rule (quote from the close two minutes back, sigma = 1440-min std of 1-min log returns, fill if low <= quote x (1 - 30 bp), 60-min lock,
+exit at the close of minute t+61), without its 24-h tail guard; bands = PERCENT_PRICE; kept() with 5 slots."""
+import json
+import time
+
+import numpy as np
+import pandas as pd
+
+from kripto import data
+from kripto import paper as P
+from kripto.bn import BN
+from kripto import ladder as LD
+from kripto import venue_bn as V
+from research.studies import is3_e2 as E
+from research.studies import is3_e2risk as RK
+
+OUT = data.DATA / "is3" / "lrp"
+START = pd.Timestamp("2026-11-22", tz="UTC")
+EQ = 2000.0                                             # shadow:ladder@bn's equity scale (risk.shadow_equity)
+LIVE0 = pd.Timestamp("2026-11-24 13:00", tz="UTC")     # first live ladder fill 11-24 13:51 (service since 11-23)
+
+
+def fetch(bn, coin, end_ms):
+    f = OUT / f"{coin}.parquet"
+    rows, s = [], int(START.timestamp() * 1000)
+    while s < end_ms:
+        k = bn.klines(f"{coin}USDT", "1m", start_ms=s, limit=1500)
+        if not k:
+            break
+        rows += k
+        s = int(k[-1][0]) + 60_000
+    x = pd.DataFrame([(int(r[0]), float(r[3]), float(r[4]), int(r[6])) for r in rows], columns=["o", "l", "c", "ct"]).drop_duplicates("o")
+    x = x[x.ct < end_ms]                                     # closed minutes only
+    x.index = pd.to_datetime(x.o, unit="ms", utc=True)
+    x.to_parquet(f)
+    return x
+
+
+def replay(x, band):
+    c, l = x.c.to_numpy(), x.l.to_numpy()
+    r = np.diff(np.log(c), prepend=np.nan)
+    sig = pd.Series(r).rolling(1440, min_periods=720).std().to_numpy()
+    cp, sp = np.roll(c, 2), np.roll(sig, 2)
+    lim = cp * (1 - 30 * sp)
+    rows, last = [], -1
+    for t in np.flatnonzero((l <= lim * (1 - 30e-4)) & (sp > 0)):
+        if t < 720 or t <= last or 30 * sp[t] > band:
+            continue
+        h60 = c[t + 61] / lim[t] - 1 if t + 61 < len(c) else np.nan
+        rows.append({"time": x.index[t], "quote": lim[t], "low": l[t], "h60": h60, "exit_px": c[t + 61] if t + 61 < len(c) else np.nan})
+        last = t + 60
+    return pd.DataFrame(rows)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    s = P.Store()
+    lf = pd.DataFrame(s.q("select ts, coin, size, px, mid, reason from fills where book='shadow:ladder@bn' order by ts"), columns=["ts", "coin", "size", "px", "mid", "reason"])
+    ent = lf[lf.reason.str.startswith("ladder bid")].copy()
+    ent["time"] = pd.to_datetime(ent.reason.str.split().str[-1].astype(int), unit="ms", utc=True)
+    ex = lf[lf.reason == "ladder exit"].copy()
+    uni = json.load(open(P.ROOT / "state" / "ladder_universe.json"))["coins"]
+    coins = sorted(set(uni) | set(ent.coin))
+    end_ms = int(time.time() // 60 * 60 * 1000)
+    bn = BN(min_interval=1.0)
+    bands = E.bands()
+    filt = V.symbol_filters(bn)
+    ev = []
+    for c in coins:
+        x = fetch(bn, c, end_ms)
+        e = replay(x, bands.get(c, 0.15))
+        if len(e):
+            ev.append(e.assign(coin=c))
+    rp = pd.concat(ev).sort_values(["time", "coin"]).reset_index(drop=True)
+    rp = rp[rp.time >= LIVE0]
+    rp["slip"] = 0.0
+    kp = RK.kept(rp.assign(fid=range(len(rp))))
+    m = kp.merge(ent[["time", "coin", "px", "ts"]], on=["time", "coin"], how="outer", indicator=True)
+    out = {"coins": coins, "window": [str(LIVE0), str(pd.Timestamp(end_ms, unit="ms", tz="UTC"))], "replay_events": len(rp), "replay_kept": len(kp),
+           "live_fills": len(ent), "matched": int((m._merge == "both").sum()), "rows": []}
+    for _, r in m.iterrows():
+        row = {"time": str(r.time), "coin": r.coin, "where": {"both": "both", "left_only": "replay_only", "right_only": "live_only"}[r._merge]}
+        if r._merge != "right_only":
+            row.update(quote=float(r.quote), h60_bp=round(float(r.h60) * 1e4, 1) if r.h60 == r.h60 else None)
+        if r._merge == "left_only":            # live shadow ($2,000 x 2.9 %) orders round DOWN to the step and skip below min_notional (kripto/ladder.py)
+            f = filt.get(r.coin, {})
+            st = f.get("step", 0.0)
+            q = (np.floor(LD.SIZE * EQ / r.quote / st + 1e-9) * st) if st > 0 else LD.SIZE * EQ / r.quote
+            row["cause"] = "below min/step (expected)" if q * r.quote < f.get("min_notional", 5.0) else "UNDIAGNOSED"
+        if r._merge != "left_only":
+            xo = ex[(ex.coin == r.coin) & (pd.to_datetime(ex.ts, utc=True) > pd.Timestamp(r.ts))].head(1)
+            row.update(live_px=float(r.px), live_exit_px=float(xo.px.iloc[0]) if len(xo) else None,
+                       live_net_bp=round((float(xo.px.iloc[0]) / float(r.px) - 1 - 7e-4) * 1e4, 1) if len(xo) else None)
+            if r._merge == "both":
+                row["px_vs_quote_bp"] = round((float(r.px) / float(r.quote) - 1) * 1e4, 1)
+                row["replay_net_bp"] = round((float(r.h60) - 7e-4) * 1e4, 1) if r.h60 == r.h60 else None
+        out["rows"].append(row)
+    both = [r for r in out["rows"] if r["where"] == "both" and r.get("live_net_bp") is not None and r.get("replay_net_bp") is not None]
+    d = [r["live_net_bp"] - r["replay_net_bp"] for r in both]
+    out["summary"] = {"undiagnosed": sum(r.get("cause") == "UNDIAGNOSED" for r in out["rows"]) + sum(r["where"] == "live_only" for r in out["rows"]),
+                      "live_minus_replay_bp_mean": round(float(np.mean(d)), 1) if d else None, "n_compared": len(d)}
+    print(json.dumps(out, indent=1))
+    json.dump(out, open("research/is3/lrp.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
