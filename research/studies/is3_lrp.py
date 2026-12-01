@@ -36,6 +36,7 @@ def fetch(bn, coin, end_ms):
     x = x[x.ct < end_ms]                                     # closed minutes only
     if old is not None and not old.empty:
         x = pd.concat([old.reset_index(drop=True), x], ignore_index=True).drop_duplicates("o").sort_values("o")
+    x = x.astype({"o": "int64", "l": float, "c": float, "ct": "int64"})      # an empty new chunk would leave object dtypes
     x.index = pd.to_datetime(x.o, unit="ms", utc=True)
     x.to_parquet(f)
     return x

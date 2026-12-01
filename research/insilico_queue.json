@@ -15385,6 +15385,46 @@
    "verdict": "OPEN",
    "reason": "sleeves follow the shadow exactly (same quote, 2.9 % x own equity); gaps = minimums and the pre-incubation fill",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LT40F",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Forward ledger for the top-40 capped ladder (frozen LT40S rule replayed on fresh public klines from 2026-12-02, before and alongside the live shadow)",
+   "src": "LT40/LT40P 12-01: 2.9 % capped top-40 picked after confirm -> forward evidence only; maker_ledger pattern (frozen config, post-registration bars)",
+   "status": "closed",
+   "due": "2026-12-01T23:50",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: scripts/ladder40_ledger.py: frozen config (k 30, 30 bp, hold 60, 5 slots, <= 5 new/min in volume-rank order, 2.9 %, causal top-40 from bnall's latest rows before each day), registered_at 2026-12-02T00:00Z, kline cache incremental, writes research/ladder40_forward.json",
+     "status": "done",
+     "result": "scripts/ladder40_ledger.py: frozen rule (k30, 30 bp, hold 60, 5 slots, <= 5 new/min rank order, 2.9 %, causal per-day top-40 from bnall rows before the day), registered 2026-12-02T00:00Z, incremental kline cache, research/ladder40_forward.json",
+     "date": "2026-12-01",
+     "evidence": "lt40f"
+    },
+    {
+     "id": "b",
+     "what": "b: known answer: on 11-24..12-01 its top-20 uncapped replay == scripts.ladder_replay's 7 kept fills",
+     "status": "done",
+     "result": "known answer: per-day top-20 uncapped on 11-24..12-01 == ladder_replay's 7 kept fills exactly (--check exit 0); fixed is3_lrp.fetch dtype on empty increments",
+     "date": "2026-12-01",
+     "evidence": "lt40f"
+    },
+    {
+     "id": "c",
+     "what": "c: retro line in prompts/research.md + disaster clause (-77 / -5 bp at 40 / 80 fills) printed by the script",
+     "status": "done",
+     "result": "retro line prompts/research.md + CLAUDE.md command; disaster flag -77 / -5 bp at 40 / 80 fills in the output",
+     "date": "2026-12-01",
+     "evidence": "lt40f"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "forward ledger of the frozen top-40 capped ladder from 12-02 (known answer exact); weekly in the retro",
+   "closed": "2026-12-01"
   }
  ]
 }

@@ -2913,3 +2913,4 @@ TWB a-c (is3_twb.py, twb.json): $100 HL half = mostly BTC (share .57-.60, beta .
 LT40O a-c (lt40o.json): rank order >= random (2.59 vs 2.48, 3.07 vs 2.87), deepest mixed -> spec unchanged; at 2.9 % capped top-40 tail -5.6/-8.1 vs live -9.8/-10.1. CLOSED OPEN.
 SLTL a0 (sltl_a0.json): small mode tradable on 12/20 coins today; step-blocked coins = 2 % of the sleeve's backtest P&L -> negligible.
 LSLV a-c (lslv.json): sleeves = shadow fills (same quote, 2.9 % x own equity), gaps = minimums / pre-incubation. CLOSED OPEN. Queue fix: start refuses closed items.
+LT40F a-c (scripts/ladder40_ledger.py, lt40f.json): forward ledger from 12-02, known answer 7/7. CLOSED FEATURE.

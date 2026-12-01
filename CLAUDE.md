@@ -183,6 +183,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.maker_ledger [--venue hl]      # frozen maker-at-the-touch forward ledgers (Binance flow / HL main), retro
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP), retro; undiagnosed > 0 = bug
+PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
 ```
 
 ## Venues
