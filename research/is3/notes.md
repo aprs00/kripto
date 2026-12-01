@@ -2910,3 +2910,4 @@ LT40W a-c (kripto/klws.py, tests/test_klws.py, lt40w_b.json): ws closed bars == 
 No chat records. At $100 the HL minimum ($10 = 10 %) keeps only weights >= 5 %: the BTC hedge (blend's beta hedge, a long when the book is net short alts) and the 1-2 largest names.
  So the HL twin half may be a BTC long plus noise; its P&L then follows BTC, not the book's edge. Change my mind: beta < .3 and SR within .3 of the $500 half -> the half still carries the edge.
 TWB a-c (is3_twb.py, twb.json): $100 HL half = mostly BTC (share .57-.60, beta .31-.36, SR .89 vs 2.03 at $500); BN half beta .04. CLOSED OPEN.
+LT40O a-c (lt40o.json): rank order >= random (2.59 vs 2.48, 3.07 vs 2.87), deepest mixed -> spec unchanged; at 2.9 % capped top-40 tail -5.6/-8.1 vs live -9.8/-10.1. CLOSED OPEN.

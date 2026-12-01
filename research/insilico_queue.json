@@ -15296,6 +15296,46 @@
    "verdict": "OPEN",
    "reason": "the $200 twin's HL account is mostly a BTC long (BTC 57-60 % of gross, beta .31-.36, SR .89 vs 2.03 at $500 in 2025-26); its BN account carries the edge (beta .04)",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LT40O",
+   "prio": 1.1,
+   "group": "T",
+   "title": "Robustness of LT40S's frozen cap order (volume rank first) vs random order and deepest-quote-first",
+   "src": "LT40S spec: 5/min cap in volume-rank order (chosen a priori, untested)",
+   "status": "closed",
+   "due": "2026-12-01T23:46",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: top-40 N5 at 2.9 % explore 2021-24: rank order vs random (20 seeds, mean and range) vs deepest-first (largest depth): SR, ann %, mark-low mdd, share 21-40",
+     "status": "done",
+     "result": "explore 2021-24 at 2.9 %: rank order SR 2.59 / 8.1 %/yr / mark-low -5.58 %; random x20 mean 2.48 (2.30-2.75); deepest-first 3.13 / 10.9 / -5.56",
+     "date": "2026-12-01",
+     "evidence": "lt40o"
+    },
+    {
+     "id": "b",
+     "what": "b: same on 2025-26 (descriptive: the spec does not change on it unless c)",
+     "status": "done",
+     "result": "2025-26: rank 3.07 / 14.5 / -8.12; random mean 2.87 (2.73-3.03); deepest 2.74 / 14.5 / -10.05. (Live top-20 uncapped 2.9 %: 2.26 / -9.79 and 2.08 / -10.08.)",
+     "date": "2026-12-01",
+     "evidence": "lt40o"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: keep rank order unless random beats it by > .3 SR in BOTH samples (then random, the neutral choice); depth-first is information only",
+     "status": "done",
+     "result": "rule c: random does not beat rank (-.11 / -.20) -> spec keeps rank order; deepest-first mixed sign (+.54 / -.33) -> information only",
+     "date": "2026-12-01",
+     "evidence": "lt40o"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "cap order: rank >= random mean in both samples, deepest-first mixed -> LT40S spec unchanged; at 2.9 % the capped top-40 also has a smaller tail than live in both samples (selection-after-confirm caveat stands)",
+   "closed": "2026-12-01"
   }
  ]
 }

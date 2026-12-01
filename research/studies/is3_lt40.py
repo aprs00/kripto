@@ -217,3 +217,38 @@ def form_d(sample="explore"):
 
 if __name__ == "__main__" and sys.argv[1] in ("d",):
     form_d(*sys.argv[2:])
+
+
+def form_o():
+    """LT40O: cap order sensitivity at 2.9 % (rank / random x 20 / deepest first)."""
+    import json
+    import numpy as np
+    from kripto import metrics as mx
+    from research.studies import is3_e2risk as RK
+    P = pd.concat([pd.read_parquet(OUT / "e2_paths.parquet"), pd.read_parquet(OUT / "lt40_paths.parquet")], ignore_index=True)
+    t20 = RK.fills().reset_index(names="fid")
+    t40 = lt40_fills().reset_index(names="fid").assign(fid=lambda d: d.fid + 10 ** 6)
+    U = pd.concat([t20, t40]); U = U[U.fid.isin(set(P.fid.unique()))]
+    size, out = 0.029, {}
+
+    def run(x, lo, hi, mark=True):
+        x = x.groupby("time", sort=True, group_keys=False).head(5).reset_index(drop=True)
+        k = RK.kept(x)
+        r = ((k.h60 - (RK.COST + k.slip)) * size).groupby(k.time.dt.floor("D")).sum().reindex(pd.date_range(lo, hi, tz="UTC"), fill_value=0.0)
+        o = {"SR": round(mx.sharpe(r, 365), 2), "ann%": round(float(r.mean() * 365 * 100), 2), "share_21_40": round(float((k.fid >= 10 ** 6).mean()), 2)}
+        if mark:
+            dd, _, _ = RK.account_path(k, P, size=size)
+            o["mark_low_mdd%"] = round(float(dd.min() * 100), 2)
+        return o
+    for s, (lo, hi) in SMP.items():
+        x = U[(U.time >= pd.Timestamp(lo, tz="UTC")) & (U.time <= pd.Timestamp(hi, tz="UTC") + pd.Timedelta("1D"))]
+        o = {"rank": run(x.sort_values(["time", "rank", "coin"]), lo, hi), "deepest": run(x.sort_values(["time", "depth"], ascending=[True, False]), lo, hi)}
+        rs = [run(x.assign(_r=np.random.default_rng(i).random(len(x))).sort_values(["time", "_r"]), lo, hi, mark=False)["SR"] for i in range(20)]
+        o["random_SR"] = {"mean": round(float(np.mean(rs)), 2), "min": round(float(min(rs)), 2), "max": round(float(max(rs)), 2)}
+        out[s] = o
+    print(json.dumps(out, indent=1))
+    json.dump(out, open("research/is3/lt40o.json", "w"), indent=1)
+
+
+if __name__ == "__main__" and sys.argv[1] == "o":
+    form_o()

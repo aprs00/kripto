@@ -50,5 +50,6 @@
    "heartbeat meta.ladder_tick: add ws_age_s and ws_errors; scripts.health WARN if ws_age_s > 180 while the service is up",
    "tests: fake feed injected into Ladder (no network): bars from feed == bars from FakeBN REST give the same fills (existing ladder tests re-run with the feed)"
   ]
- }
+ },
+ "cap_order_check": "LT40O: rank order >= random x20 mean both samples, deepest-first mixed -> keep rank order"
 }
