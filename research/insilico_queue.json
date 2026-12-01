@@ -14622,6 +14622,34 @@
    "verdict": "FEATURE",
    "reason": "frozen forward record of the steady-vol split registered 2026-12-01 19:37Z; scored weekly in the retro",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SVB6",
+   "prio": 1.1,
+   "group": "T",
+   "title": "BUILD the steady-vol split book from research/is3/svb_spec.json (all research, pieces and checklist done 12-01): wiring, config, design.md entry, trader run",
+   "src": "SVT/SPLT/SPLM/SVB1-5/SPF 12-01; owner 11-30: money in live paper books fast",
+   "status": "todo",
+   "due": "2026-12-01T19:40",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: paper.run_books: extra allocation books per main from risk.alloc_books ({main: {split@hl: 500}, main_bn: {split@bn: 500}}), twins at small_equity/2, scale = main_scale[main] x split_scale, per-book kill skipped for kill_groups members; inactive without the config keys; tests",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: live.py group kill (paper.group_kill_check after the venue loop, state in meta, flatten every member via its venue, skip per-book kill for members) + ladder.books overlay on split@bn + tests; restart kripto-live.service and check its heartbeat",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: config: risk.json alloc_books / kill_groups / split_scale; design.md entry from svb_spec's draft; live_vs_backtest replays the split books (drop the virtual row); 40-60 rebalancing as paper transfers; pytest, trader run, first fills checked against the replica",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
