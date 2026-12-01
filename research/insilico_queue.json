@@ -14817,6 +14817,34 @@
    "verdict": "FEATURE",
    "reason": "the owner-facing scoreboard now reports the real split books (equity, group drawdown, disaster bound), the virtual line retires after 7 days",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SLT",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Ladder sleeve in the split books at the live rule: orders below the symbol minimum are SKIPPED live, research (spl.ladder_at) rounded them up",
+   "src": "SRU 12-01 follow-up; kripto/ladder.py skips d*bid < min_notional; is3_spl.ladder_at rounds >= half-min up (SVB3/SVT used it); E2d: SIZE .029 keeps the worst same-minute batch inside the 25 % kill",
+   "status": "wip",
+   "due": "2026-12-01T21:23",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: ladder sleeve daily returns at $100/$200/$500 under the research rule vs the live rule (skip below min): ann %, share of fills kept, per account",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: restate SVB3's $200 twin (split $100+$100) and SVT's split with the live-rule ladder: SR/ann/mdd all/explore/confirm",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: decide: live stays (rounding a $2.90 order to $5 is 5 % per order, breaking E2d's kill rule) unless the twin loses > .2 SR; record the restated numbers in findings/STATUS",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }

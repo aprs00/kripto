@@ -2855,3 +2855,9 @@ No chat records. Found in SVB7 a/b: live split books drop every target below the
  Change my mind: truncation within .05 SR of round-up in both samples -> no live change, just restate numbers.
 SRU a-c (is3_sru.py, sru.json): $500 rule none/roundup/trunc split SR 1.96/1.98/1.92; per-venue rule -> split@hl round-up (risk.round_min_books), split@bn truncation; tracker replays the same. CLOSED FEATURE.
 SPS a-c: split_line.built()/built_line (real split books, group dd, disaster bound) first in the scoreboard; hand sum 999.88 ok. CLOSED FEATURE.
+
+## SLT ladder sleeve at the live rule (think-through 21:3x UTC 12-01, before any run)
+No chat records. Live ladder.py skips an order below the symbol minimum; is3_spl.ladder_at (SVT/SVB3) rounded >= half-min up. At $100 (twin's BN account) 2.9 % = $2.90 < $5 everywhere
+ -> live twin has NO ladder; research gave it one at 5 %/order. At $500 = $14.50: only symbols with minimum in ($14.5, $29] differ (ETH $20 etc.). Unstated: rounding up would break E2d's
+ sizing (17-fill batch x 50 % loss x 5 % = 42 % > 25 % kill), so the fix is the research numbers, not live. Expected: twin loses the ladder's share (~5-10 %/yr of the BN half), $1,000 split ~unchanged.
+ Change my mind: twin SR drop > .2 -> say plainly the $200 version is weaker than reported and look for a twin-specific sleeve rule only if E2d-safe.
