@@ -14512,9 +14512,9 @@
    "group": "T",
    "title": "SVB piece 5: every clause and every book-enumerating script the split books touch, written before the build (lesson: walk every clause against every venue)",
    "src": "svb_spec.json; CLAUDE.md lifecycle + design.md §4; STK/SVT/SPLM/SVB1-4 12-01",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T19:35",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -14529,6 +14529,34 @@
     {
      "id": "c",
      "what": "c: draft the design.md changelog entry (sizing rule, general rationale, not a gate) as text in svb_spec.json for the build session to paste; no design.md edit here",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "LRC",
+   "prio": 1.35,
+   "group": "T",
+   "title": "Pre-registration check for a general risk-contribution rule in HL main's blend (listing_short = 26 % of split variance vs ~17 % equal-risk): is a WF worth its DSR cost?",
+   "src": "HLT 12-01 (hlt_c.json), design.md T4 equal-risk blend rule",
+   "status": "todo",
+   "due": "2026-12-01T19:35",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: the general rule, written first: equal risk CONTRIBUTION (each leg's trailing-90-d covariance contribution equalised, causal, monthly) instead of equal vol units; one config, no grid",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: explore-only (HL 2023-07..2024-12): blend with the rule vs the live blend: SR, mdd, worst-20 share of listing_short; and the sr_diff power (MDE of the SR difference on the WF's OOS length)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: decision written now: WF only if explore gains >= .15 SR or >= 3 pp mdd AND sr_diff says the WF can see a difference of that size with >= .5 power; else close (the HL book keeps T4's rule)",
      "status": "planned"
     }
    ],
