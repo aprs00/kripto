@@ -2789,3 +2789,5 @@ No chat records. AL2b (general rule) runs each main book's mix at 25 % vol becau
 Found in SVT c: HL main's blend carries a BTC beta hedge whose weight is > .35 on 41 % of days (median max |w| .325); live paper.apply_risk clips every asset to .35 and rescales gross > 3,
  research (evaluate, bt.run, all is3 studies) does not; live_vs_backtest does (so the tracker matched live and could not see the gap: 'a check that reuses live's own input cannot see it').
  Expected: clipping the hedge leaves the book net long alt beta on those days: more vol, lower SR in down markets. Change my mind: clipped vs unclipped SR within .1 and beta within .1 -> note only.
+CLP a-c (is3_clp.py, clp_a.json): HL main BTC hedge > .35 on 41 % of days; clipped SR +.08..+.12 (benign). Fix: research.live_clip in evaluate (not pair), tests. CLOSED FEATURE.
+SVT a-c (is3_svt.py, svt.json): x1.42 -> SR 2.39, 62 %/yr, mdd -13.6; P(kill 1 y) per-account .351 vs combined .018; gross p99 2.96. CLOSED OPEN -> backlog SVB (build, research session).

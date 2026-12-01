@@ -14072,27 +14072,39 @@
    "group": "T",
    "title": "The $1,000 split at the steady-mode vol: AL2b's 25 % rule applied to the split as one book (x ~1.4 on both halves), and what it does to each account's kill-switch risk and margin",
    "src": "SPL 12-01 (split vol ~17 % = two 25 %-vol books at corr ~0), design.md 2026-11-26 AL2b (main books run at the steady-mode vol, general rule), KSC 11-29 (P(kill) per book)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:04",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: AL2b rule on the split, causal: s = clip(.25 / trailing-365-d vol of the split's net daily returns, .5, 2), applied monthly to BOTH halves (each half's own main_scale x s); 2023-07..2026-10 SR, cagr, mdd, worst 1-d / 7-d per account and total; explore 2023H2-24 vs confirm 2025-26; vs unscaled split and vs each book at its own main_scale",
-     "status": "planned"
+     "status": "done",
+     "result": "svt.json: AL2b rule on the split (live $500 rules, ladder): s 1.42-1.85 monthly (now 1.42); split SR 2.38 -> 2.39 scaled, 39 -> 62 %/yr, vol .166 -> .257, mdd -8.6 -> -13.6, worst 7-d -13.2; confirm 2.28 scaled 58 %/yr mdd -13.6; explore 2.52 66 %/yr. Accounts scaled: HL vol .37 mdd -30.2 (2023-24), BN .35 mdd -20.2",
+     "date": "2026-12-01",
+     "evidence": "svt"
     },
     {
      "id": "b",
      "what": "b: kill risk written before the numbers: P(25 % kill within 1 y) per account (each book keeps its own kill at its scaled vol) vs one combined kill on the split's total equity; block bootstrap 30 d from the 2025-26 edge and the full sample, plus a zero-edge null (as KSC); deployable only if P(kill in 1 y) <= 10 % on the 2025-26 edge under the kill structure that would be used",
-     "status": "planned"
+     "status": "done",
+     "result": "P(25 % kill in 1 y), 30-d block bootstrap: per-account kills (live engine today) on the 2025-26 edge HL .137 / BN .25 / either .351 (full sample .441) -> FAIL; ONE combined kill on the split's total equity .018 (full .006; zero-edge null .47) -> PASS. Unscaled per-account either .038. So the split is deployable at steady vol only with a combined kill",
+     "date": "2026-12-01",
+     "evidence": "svt"
     },
     {
      "id": "c",
      "what": "c: margin: per-account gross p50/p99 and largest single-asset weight at the scaled size vs risk.json max_gross 3.0 / max_asset_weight .35 (and the $500 min-order rules of SPL b); PASS a+b+c -> backlog item for a research session: make the split a real two-account paper book with a combined kill, design.md entry (sizing rule, not a gate), no WF",
-     "status": "planned"
+     "status": "done",
+     "result": "gross x account equity at the scaled size: HL p50 1.39 / p99 2.96 / max 3.37; BN (+ladder .145) 1.19 / 2.31 / 2.63 -> p99 <= 3.0 (HL narrowly; live's max_gross rescale handles the max). Single-asset > .35 is clipped live (CLP: benign). PASS a+b+c under a combined kill -> backlog SVB for a research session",
+     "date": "2026-12-01",
+     "evidence": "svt"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the $1,000 split scaled to the steady-mode 25 % vol by AL2b's own rule (x1.42 now) backtests at SR 2.4 / ~60 %/yr / mdd -14 %, but only with ONE kill on the combined equity (P(kill 1 y) .018 vs .351 with per-account kills); per-account gross p99 2.96. Backlog SVB: build it as a paper book (research session)",
+   "closed": "2026-12-01"
   },
   {
    "id": "SPLT",
@@ -14121,6 +14133,46 @@
     }
    ],
    "added": "2026-12-01"
+  },
+  {
+   "id": "CLP",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Research weights ignore live's apply_risk (max_asset_weight .35, max_gross 3): HL main's BTC hedge exceeds .35 on 41 % of days since 2023-07, so every research number for HL main (and the split) is a book live cannot hold",
+   "src": "found in SVT c 12-01 (paper.apply_risk clips; research.evaluate / bt.run do not; live_vs_backtest does)",
+   "status": "closed",
+   "due": "2026-12-01T19:06",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: each main book (HL main, main_bn, the split) 2023-07..2026-10 and confirm 2025-26 with and without apply_risk on the daily weights: SR, cagr, mdd, BTC beta; which assets get clipped and how often",
+     "status": "done",
+     "result": "clp_a.json: HL main BTC hedge > .35 on 41 % of days 2023-07..2026-10 (510 days; GRAM 4); main_bn 4.7 % (BTC 59); gross never > 3. SR raw vs clipped: HL main all 1.42 vs 1.50, explore .42 vs .44, confirm 2.21 vs 2.33 (mdd -12.9 vs -11.8, BTC beta -.06 vs -.09); main_bn 1.70 vs 1.71 (confirm .92 vs .91); split (no ladder) confirm 2.19 vs 2.27. Clip is benign: research understated live HL main by ~.1 SR",
+     "date": "2026-12-01",
+     "evidence": "clp_a"
+    },
+    {
+     "id": "b",
+     "what": "b: the clip's design reason (max_asset_weight in risk.json history, design.md) vs a beta hedge: is a hedge leg meant to be capped? state the general rule (not result-fitted): caps apply to directional single-asset bets; a hedge's size is set by the beta it offsets",
+     "status": "done",
+     "result": "rule (general, not result-fitted): the .35 cap is the framework's per-asset concentration limit (design.md line 108, since 11-08), no hedge exemption was ever written; a hedge leg is still one asset's exposure (exchange/oracle risk), and the clipped book stays near beta-neutral (-.09). So live keeps the cap; research must model it (CLAUDE.md lesson 'model what would really hold the money')",
+     "date": "2026-12-01",
+     "evidence": "clp_a"
+    },
+    {
+     "id": "c",
+     "what": "c: fix, written before the numbers in a decide: if clipped SR differs by >= .1 in confirm, research.evaluate gets apply_risk (so gates/WF see what live trades) OR the cap gets a hedge exemption in paper.apply_risk, whichever b's rule says; tests; trader run; findings note on which past headlines move",
+     "status": "done",
+     "result": "done: kripto/research.live_clip in evaluate (all datasets except pair, NaN kept), registry lines carry clip=live; tests/test_live_clip.py (equals paper.apply_risk row by row; pair untouched); full pytest 300 passed; trader run on the new code (see journal). Past HL-blend headlines are ~.1 SR conservative; main_bn unchanged; main_scale's mix vol (AL2b) still unclipped (vol .237 vs .234: no change needed)",
+     "date": "2026-12-01",
+     "evidence": "clp_a"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "research now evaluates what live holds (asset cap .35 / gross 3); the gap was benign (HL main +.08..+.12 SR clipped), no live change",
+   "closed": "2026-12-01"
   }
  ]
 }
