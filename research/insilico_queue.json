@@ -15086,6 +15086,34 @@
    ],
    "added": "2026-12-01",
    "defer_why": "needs live ladder fills (~.8/day)"
+  },
+  {
+   "id": "LT40",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Ladder on Binance volume ranks 21-40 (thinner names: more, more independent fills for the only CONFIRMED edge), each universe at its own E2d-safe size",
+   "src": "T1/E2 pre-registered top 10 / top 20 only (E2 notes: top-10 +195 bp/fill, top-20 +187); owner 11-09: small size is the advantage on thinner names; LCS 12-01: more ladder P&L by SIZE fails on tail, by BREADTH untested",
+   "status": "wip",
+   "due": "2026-12-01T23:07",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: data: causal rank 21-40 universe (30-d mean volume through the previous day, as is3_ladtop.universe), 1-min archive months into data/is3/k1m_top (unit), events_late k30 fills with the same slip model, bands, null/causal checks; fills per year vs top-20",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: explore 2021-24: per-fill net (h60 - 7 bp - slip) ranks 21-40 vs 1-20 (mean, median, day-clustered t, top-3-day share, by year), account kept(5 slots) top-20 vs top-40 at each one's E2d size (max open x .5 x size <= .25): SR, ann %, worst day, mark-low mdd",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: prereg, then confirm 2025-26 once: adopt TOPN 40 (research session builds) only if top-40 account SR >= top-20 + .1 in explore AND confirm at E2d-matched sizes, ranks 21-40 per-fill median > 0 in confirm, and mark-low mdd not worse than 1.5x top-20's; else ladder stays top 20",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }

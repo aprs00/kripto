@@ -2893,3 +2893,10 @@ LRP a-c (is3_lrp.py, lrp.json, scripts/ladder_replay): 6/6 matched at the quote,
 ## TWD twin deployed .49 vs .70 (think-through 23:1x UTC 12-01, before any run)
 No chat records. Either live rounds differently from the replica (a fix) or today's weights are small (regime). Check name by name, then the replica's distribution on the same denominator.
 TWD a-c (is3_twd.py, twd.json, twd_a.json): 0/28 names differ from the round-up rule; replica deployed p50 .68, live .49 at its 23rd pct, replica last 10 d .28-.55. CLOSED OPEN (regime, not a bug).
+
+## LT40 ladder on ranks 21-40 (think-through 23:1x UTC 12-01, before any run)
+No chat records (T1 source = the liquidation-cascade wick claim). Mechanism: forced selling in a cascade sweeps thin books deepest; a resting bid 30 sigma down is liquidity provision
+ paid by the forced seller. Thinner names wick more often but (i) slippage on the taker exit is larger, (ii) sigma is larger so the bid is further away, (iii) some are pumps/delistings
+ (bands, delisting settle). Unstated: whoever runs this as a business quotes many names at once and survives on breadth; a cascade hits all names together, so breadth adds fills
+ mostly on the SAME minutes (bigger batches -> smaller E2d size). So compare accounts at E2d-matched size, not per-fill means alone. Change my mind: ranks 21-40 per-fill median <= 0
+ in explore, or the batch growth eats the extra fills (top-40 E2d size x fills <= top-20's) -> stop at b.
