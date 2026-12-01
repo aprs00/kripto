@@ -13248,7 +13248,9 @@
     {
      "id": "b",
      "what": "b: placebo: is it a generic funding effect? the same funding buckets on matched non-delisting coins (same week, similar $vol rank) shorted over the same hours: bucket spread in placebo vs in events",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no bucket effect in the events (Spearman .06/.04, form a) -> nothing for a placebo to explain; a placebo of a null is not informative",
+     "date": "2026-12-01"
     },
     {
      "id": "c",
