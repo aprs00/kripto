@@ -1,0 +1,1 @@
+{"module": "kripto/klws.py", "tests": "tests/test_klws.py: url, parse closed-only, feed order/dedupe/unknown coin, bounded deque: 4 passed", "wired": false}

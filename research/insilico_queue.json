@@ -15216,6 +15216,37 @@
    "verdict": "OPEN",
    "reason": "ranks 21-40's 2025 loss = the 2025-10-10 cascade alone (-1,770 bp/fill on 18 fills; ex that day +155 bp); thin names lose ~1.8x more per fill in a crash -> the cap matters",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LT40W",
+   "prio": 1.4,
+   "group": "T",
+   "title": "LT40S data path: standalone public kline-websocket bar source (kripto/klws.py), tested, known answer vs REST; not wired into the ladder service",
+   "src": "LT40P spec (lt40s_spec.json): 40-coin REST loop has no slack; /market/stream verified 12-01",
+   "status": "wip",
+   "due": "2026-12-01T23:37",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: kripto/klws.py: stream URL builder (combined, /market/stream), closed-bar parser (k.x), thread-safe per-coin deque of (open_ms, low, close) in the ladder's layout, background thread with reconnect < 24 h, last-bar age; unit tests with fake messages",
+     "status": "done",
+     "result": "kripto/klws.py: url (/market/stream combined), parse (closed k.x only), KlineFeed (thread, lock, deque (open_ms, low, close) KEEP 1442, dedupe/out-of-order, new_bars, age_s, reconnect < 24 h, error ring); tests/test_klws.py 4 known-answer tests pass",
+     "date": "2026-12-01",
+     "evidence": "lt40w_a"
+    },
+    {
+     "id": "b",
+     "what": "b: known answer: run it 4 min on the 40 current top-volume coins, compare every closed bar with REST klines for the same minutes (low, close exact), count missing minutes",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: footprint (RSS, CPU) and the exact wiring left for the research session written into lt40s_spec.json",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
