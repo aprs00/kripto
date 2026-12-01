@@ -13144,6 +13144,38 @@
    "verdict": "OPEN",
    "reason": "real but halved: at the public notice +7-8 %/event (n 62, t 2.2), book SR ~.7; below the gate in expectation; forward ledger is the honest test",
    "closed": "2026-11-30"
+  },
+  {
+   "id": "DQL2",
+   "prio": 1.5,
+   "group": "T",
+   "title": "delist_short at the PUBLIC notice (honest SR ~.70): three formulations that could lift it above the .8 WF gate without lookahead, explore notices <= 2024 / confirm 2025+",
+   "src": "backlog DQW 'revisit only with a new angle' (DQN/DQE 11-30: research/is3/dqn*.json, dqe*.json, dqhv_events.json)",
+   "status": "todo",
+   "due": "2026-12-01T04:30",
+   "sessions": 2,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: size or filter by the lead known AT ENTRY (deliveryDate minus first-sight hour): DQE shows per-event edge rising with lead (96 h 3.9 %, 168 h 16 %); rule frozen on explore notices (e.g. trade only lead >= median), book SR/DD/day-t at the notice on confirm; report how many 2026 events it would keep",
+     "status": "planned",
+     "added": "2026-12-01"
+    },
+    {
+     "id": "b",
+     "what": "b: BTC-beta-hedged (or alt-index-hedged) short at the notice: DSQ failed only its placebo clause = alt beta; book SR, DD and the placebo-relative mean per event on explore then confirm (the hedge is not a tail fix, DSC; judge SR and mean only)",
+     "status": "planned",
+     "added": "2026-12-01"
+    },
+    {
+     "id": "c",
+     "what": "c: one cross-venue event book = Binance notices (dqn) + HL's own delistings (dqhv_events.json, mean +13 %, t 3.65) on common daily P&L: event rate up, book SR vs the BN-only .70; overlap of coins delisted on both counted once",
+     "status": "planned",
+     "added": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01",
+   "why": "the only independent edge on the books is DQW-blocked at SR .70; if one form clears .8 on confirm, the 12-02+ research session gets a one-config WF that could put delist_short into main_bn's money"
   }
  ]
 }

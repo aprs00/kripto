@@ -1,6 +1,9 @@
-HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Liquidation collector was OOM-killed at 00:00 (≈30 s of data lost); fixed 00:40.
+HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-01 00:50 UTC (review, watchdog call; earlier content from 11-30). Detail: journal/2026-12-01.md._
+_Updated 2026-12-01 03:45 UTC (review, watchdog call; earlier content from 11-30). Detail: journal/2026-12-01.md._
+
+**Review 03:40 (watchdog: InSilico queue nearly empty):** only one small item (the funding pair's November review ratio) was due. I added DQL2, aimed at money: the delisting-short book's honest Sharpe at the public notice is about 0.70, below the 0.8 entry bar for the main Binance book. DQL2 tests three ways to lift it without peeking ahead, each fixed on events up to 2024 and confirmed on 2025+: (a) trade or size by how far ahead the notice comes, which is known when we enter; (b) hedge out market beta; (c) add Hyperliquid's own delistings to double the number of events. Trader ran 03:07, collectors and the live watcher are clean (errors 0), nothing is held back, disk is 74 %.
+
 
 **Review 00:40 (watchdog: liquidation collector killed for memory):** the Binance liquidation collector ran out of its memory limit while packing yesterday's file at midnight, restarted on its own 30 s later and lost only those seconds. The order-flow collector was 4 % from the same failure. Both now do the midnight packing in a separate short-lived process and have more headroom; both restarted and recording. Monthly risk scaling done (HL main ×0.83, Binance main ×1.15; the Books table below still shows ×0.87 / ×1.16). Nothing held back.
 
