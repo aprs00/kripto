@@ -14425,6 +14425,62 @@
    "verdict": "FEATURE",
    "reason": "group kill function built and tested (not wired); SVB wiring = live.py after the venue loop + run_books skip for members (svb_spec.json)",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SVB3",
+   "prio": 1.2,
+   "group": "T",
+   "title": "SVB piece 3: what the split's $200 twin should be (every book needs one): $100 + $100 at x1.42, or the whole $200 in one account?",
+   "src": "S2H 12-01 (no robust $200 home; split at $100/acct deployed .47 at x1), SVT (x1.42 raises every target, so more names clear half the minimum)",
+   "status": "todo",
+   "due": "2026-12-01T19:26",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: $200 split = $100 HL + $100 BN at x1.42 under live rounding (SMX, symbol minimums, ladder per-coin rule): SR, cagr, mdd, deployed share vs the $1,000 split, explore and confirm",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: alternatives: whole $200 in BN (main_bn+ladder x1.42) and whole $200 in HL (HL main x1.42); same metrics",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: the twin = the option with the highest deployed share among those with confirm SR >= .5 x the $1,000 split's; ties -> the split shape (same as the big book). Result goes into svb_spec.json",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "SVB4",
+   "prio": 1.25,
+   "group": "T",
+   "title": "SVB piece 4: the tracker before the book: live_vs_backtest --split replays the split (.5/.5 x split_scale of the main replays) against the split_line virtual live line",
+   "src": "SVBP c 12-01 (by hand: corr .90, TE 80 bp/d), CLAUDE.md 'a tracker changes with the rule it tracks'",
+   "status": "todo",
+   "due": "2026-12-01T19:26",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: scripts/live_vs_backtest.py --split: per day replay = s x (.5 r_main_replay + .5 r_main_bn_replay), live = split_line's scaled line; table + corr / TE / returns",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: known answer: the --split numbers equal SVBP c's hand computation (svbp_c.json) on the same days",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: tests for the combination function (synthetic two-book daily tables -> split row) and one end-to-end run; when SVB is built the live side switches from the virtual line to the split@hl / split@bn ledgers (note in svb_spec.json)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
