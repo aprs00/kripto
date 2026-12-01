@@ -1,0 +1,58 @@
+{
+ "hl_100": {
+  "explore_2023H2_24": {
+   "SR": 1.03,
+   "btc_beta": 0.36,
+   "btc_corr": 0.47,
+   "btc_share_gross_median": 0.6
+  },
+  "confirm": {
+   "SR": 0.89,
+   "btc_beta": 0.31,
+   "btc_corr": 0.38,
+   "btc_share_gross_median": 0.57
+  }
+ },
+ "hl_500": {
+  "explore_2023H2_24": {
+   "SR": 0.47,
+   "btc_beta": 0.09,
+   "btc_corr": 0.12,
+   "btc_share_gross_median": 0.36
+  },
+  "confirm": {
+   "SR": 2.03,
+   "btc_beta": -0.04,
+   "btc_corr": -0.05,
+   "btc_share_gross_median": 0.36
+  }
+ },
+ "bn_100": {
+  "explore_2023H2_24": {
+   "SR": 2.67,
+   "btc_beta": 0.04,
+   "btc_corr": 0.05,
+   "btc_share_gross_median": 0.0
+  },
+  "confirm": {
+   "SR": 1.55,
+   "btc_beta": 0.04,
+   "btc_corr": 0.04,
+   "btc_share_gross_median": 0.0
+  }
+ },
+ "bn_500": {
+  "explore_2023H2_24": {
+   "SR": 2.66,
+   "btc_beta": 0.06,
+   "btc_corr": 0.08,
+   "btc_share_gross_median": 0.12
+  },
+  "confirm": {
+   "SR": 0.86,
+   "btc_beta": -0.02,
+   "btc_corr": -0.02,
+   "btc_share_gross_median": 0.21
+  }
+ }
+}

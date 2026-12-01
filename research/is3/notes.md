@@ -2905,3 +2905,8 @@ LT40 c/d: capped top-40 5.5 % confirm SR 3.07 vs live 2.08 but mark-low -15.41 v
 LT40P a-c (lt40p_b.json, lt40s_spec.json): ws klines needed (42 req/min REST no slack); .87 fills/d, MDE 123 bp at 1 y -> disaster clause -77/-5 bp at 40/80 fills; spec written. CLOSED FEATURE.
 LT40D a-c (lt40d.json): 2025 ranks 21-40 loss = 2025-10-10 only (ex it +155 bp/fill). CLOSED OPEN.
 LT40W a-c (kripto/klws.py, tests/test_klws.py, lt40w_b.json): ws closed bars == REST exactly (40 coins, 199 bars, 0 missing). CLOSED FEATURE; wiring in lt40s_spec.json.
+
+## TWB twin halves' BTC exposure (think-through 23:4x UTC 12-01, before any run)
+No chat records. At $100 the HL minimum ($10 = 10 %) keeps only weights >= 5 %: the BTC hedge (blend's beta hedge, a long when the book is net short alts) and the 1-2 largest names.
+ So the HL twin half may be a BTC long plus noise; its P&L then follows BTC, not the book's edge. Change my mind: beta < .3 and SR within .3 of the $500 half -> the half still carries the edge.
+TWB a-c (is3_twb.py, twb.json): $100 HL half = mostly BTC (share .57-.60, beta .31-.36, SR .89 vs 2.03 at $500); BN half beta .04. CLOSED OPEN.

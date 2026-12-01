@@ -15256,6 +15256,46 @@
    "verdict": "FEATURE",
    "reason": "kripto/klws.py public kline-ws bar source built + tested; known answer vs REST exact on 40 coins; wiring left to the LT40S research build",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "TWB",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Is the $200 split twin's $100 HL half mostly BTC exposure (live day 1: BTC $25 + XTEN $11.5)?",
+   "src": "TWD 12-01 (twd_a.json): small:split@hl holds BTC + 1 name; SMBH found the same for small:main_bn",
+   "status": "closed",
+   "due": "2026-12-01T23:44",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: replica (SVB3 rules x s) $100 HL half 2025-26 and 2023H2-24: SR, BTC beta (daily OLS), BTC share of gross (median), vs the $500 HL half",
+     "status": "done",
+     "result": "$100 HL half 2023H2-24 / 2025-26: SR 1.03 / .89, BTC beta .36 / .31, corr .47 / .38, BTC share of gross median .60 / .57; $500 HL half SR .47 / 2.03, beta .09 / -.04, BTC share .36",
+     "date": "2026-12-01",
+     "evidence": "twb"
+    },
+    {
+     "id": "b",
+     "what": "b: the same for the $100 BN half (with the SLT2P sleeve)",
+     "status": "done",
+     "result": "$100 BN half + SLT2P sleeve: SR 2.67 / 1.55, beta .04 / .04, BTC share 0 (BTC $50 min never reached); ($500 BN row here has no sleeve: SR not comparable)",
+     "date": "2026-12-01",
+     "evidence": "twb"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict written now: a half with BTC beta > .5 or BTC share of gross > 50 % is called 'mostly BTC exposure' in STATUS's $200 line; no rule change (twin = same targets)",
+     "status": "done",
+     "result": "rule c: HL $100 half BTC share > 50 % -> 'mostly BTC exposure' in STATUS's $200 line; BN $100 half is not. No rule change.",
+     "date": "2026-12-01",
+     "evidence": "twb"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the $200 twin's HL account is mostly a BTC long (BTC 57-60 % of gross, beta .31-.36, SR .89 vs 2.03 at $500 in 2025-26); its BN account carries the edge (beta .04)",
+   "closed": "2026-12-01"
   }
  ]
 }
