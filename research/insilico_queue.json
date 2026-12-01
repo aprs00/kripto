@@ -14514,7 +14514,7 @@
    "src": "svb_spec.json; CLAUDE.md lifecycle + design.md §4; STK/SVT/SPLM/SVB1-4 12-01",
    "status": "wip",
    "due": "2026-12-01T19:35",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -14540,27 +14540,36 @@
    "group": "T",
    "title": "Pre-registration check for a general risk-contribution rule in HL main's blend (listing_short = 26 % of split variance vs ~17 % equal-risk): is a WF worth its DSR cost?",
    "src": "HLT 12-01 (hlt_c.json), design.md T4 equal-risk blend rule",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:35",
    "sessions": 0,
    "forms": [
     {
      "id": "a",
      "what": "a: the general rule, written first: equal risk CONTRIBUTION (each leg's trailing-90-d covariance contribution equalised, causal, monthly) instead of equal vol units; one config, no grid",
-     "status": "planned"
+     "status": "skipped",
+     "result": "duplicate of ERC 11-28 (same rule: ERC on trailing 90-d leg returns, monthly; explore failed 2023/24 1.13/.48 vs .87/.75); queued without reading it, caught by the similar-findings print before any run",
+     "date": "2026-12-01"
     },
     {
      "id": "b",
      "what": "b: explore-only (HL 2023-07..2024-12): blend with the rule vs the live blend: SR, mdd, worst-20 share of listing_short; and the sr_diff power (MDE of the SR difference on the WF's OOS length)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "duplicate of ERC 11-28 (same rule: ERC on trailing 90-d leg returns, monthly; explore failed 2023/24 1.13/.48 vs .87/.75); queued without reading it, caught by the similar-findings print before any run",
+     "date": "2026-12-01"
     },
     {
      "id": "c",
      "what": "c: decision written now: WF only if explore gains >= .15 SR or >= 3 pp mdd AND sr_diff says the WF can see a difference of that size with >= .5 power; else close (the HL book keeps T4's rule)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "duplicate of ERC 11-28 (same rule: ERC on trailing 90-d leg returns, monthly; explore failed 2023/24 1.13/.48 vs .87/.75); queued without reading it, caught by the similar-findings print before any run",
+     "date": "2026-12-01"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "not run: duplicate of ERC 11-28 (same rule, explore failed). HLT's concentration agrees with ERC (listing_short .47-.56 of HL book variance). ERC's next step stands: another uncorrelated leg, not a reweighting",
+   "closed": "2026-12-01"
   }
  ]
 }
