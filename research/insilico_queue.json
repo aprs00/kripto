@@ -14192,14 +14192,17 @@
    "group": "T",
    "title": "SVB prechecks: live evidence for the steady-vol split before the build (virtual scaled line with a combined kill), the build spec card, and the replica check",
    "src": "SVT/SPLT 12-01 (x1.42 split, combined kill), backlog SVB",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T19:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: report-only live line: scripts.split_line also prints the split at x s (s from AL2b's rule on the split's backtest, research/is3/svt.json s_now) = r_split x s from the ledgers, with its virtual combined 25 % kill state (peak, drawdown, would-have-fired); known-answer test",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts.split_line prints the split at x1.42 from the live ledgers with a virtual combined 25 % kill: live 22 d -3.70 %, dd now -3.7 %, kill not hit (unscaled -2.57 %); known-answer tests (scaled return, kill fires at -40 %); full pytest 301",
+     "date": "2026-12-01",
+     "evidence": "svbp_a"
     },
     {
      "id": "b",

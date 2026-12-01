@@ -2797,3 +2797,9 @@ No chat records. Average corr .03 can hide a crash corr: both books hold alt sho
  could lose together while their quiet-day P&L is unrelated. Unstated: SVT's kill numbers bootstrap 30-d blocks of the joint series, so they already contain the historical joint tails; SPLT
  asks whether that history has enough crash days to trust it. Change my mind: corr on BTC's worst-5 % days > .5 with the CI above .2 -> SVB must size on the stress corr (note it in SVB).
 SPLT a-c (is3_splt.py, splt.json): stress corr .10 (CI -.12..+.37), joint tails x1.3, worst split days 76 % HL main. CLOSED OPEN.
+
+## SVBP split build prechecks (think-through 19:1x UTC 12-01)
+No chat records. The build is a research session's job; what can start NOW is the live evidence: the live ledgers of main and main_bn already trade the two halves at x1, so the steady-vol split
+ is r_split x s day by day (linear scaling; rounding at x1.42 only helps). A virtual combined kill on that line says whether the kill would have fired. Unstated: scaling the realised live
+ returns assumes s would not have changed the trades except by size, true up to min-order rounding. Change my mind: none here (tooling); c's tracker must match before any build.
+SVBP a: split_line scaled line + virtual combined kill (live x1.42: -3.70 %, dd -3.7 %). tests.

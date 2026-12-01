@@ -20,3 +20,14 @@ def test_split_unequal_start_and_daily_first():
     assert list(e) == [200.0, 220.0, 210.0]
     r = S.split(e, e * 5, 200.0, 1000.0)
     assert r["split"]["ret%"] == 5.0
+
+
+def test_scaled_known_answer_and_kill():
+    idx = pd.date_range("2026-11-10", periods=3, freq="D", tz="UTC")
+    a = pd.Series([1000.0, 1100.0, 1000.0], idx)   # +10 %, -9.09 %
+    b = pd.Series([1000.0, 1100.0, 1000.0], idx)
+    r = S.scaled(a, b, 1000.0, 1000.0, 2.0)
+    assert abs(r["ret%"] - round(((1 + 0.2) * (1 - 2 / 11) - 1) * 100, 2)) < 1e-9
+    assert not r["kill_fired"]
+    c = pd.Series([1000.0, 800.0, 800.0], idx)       # -20 % x 2 = -40 % -> fires
+    assert S.scaled(c, c, 1000.0, 1000.0, 2.0)["kill_fired"]
