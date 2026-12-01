@@ -2611,3 +2611,6 @@ Unstated: who is trapped after a notice = holders who cannot use the spot exit a
  b hedges with trailing-30d beta to BTC and to an equal-weight large-alt basket (ETH SOL BNB XRP DOGE ADA LINK AVAX), entry/exit costs on the hedge leg 5 bp + 1.5 bp. If the idio part is the edge, SR rises because vol falls more than mean.
 c: HL events' entry is a volume-spike proxy (same family that was lookahead on BN): before using it, check first_seen vs the BN notice for coins on both venues; count each coin once (BN wins).
 Change my mind: any form whose confirm book SR < .8 or confirm mean per event <= 0 -> no WF; a form that needs explore tuning on 14 events is reported as descriptive only.
+DQL2 a (is3_dql2.py a, dql2_a.json): lead filter dead: frozen 'lead >= 172 h' keeps 1/32 2026 events, confirm n 3 SR .42; confirm lead terciles 13.2/2.5/12.8 % = no dose-response.
+ Baseline at the notice (66 uncrowded, 7.5 % DQR sizing): SR .96 (explore .77 n 14, confirm 1.05 n 52, DD -15.6); WITHOUT the funding bucket 91 ev SR 1.22 (confirm 1.57, explore -.04 n 18).
+ So DQN's .70 'all' was not the notice-only number (dqn_book known_notice_only = .96 = mine). Worst event -154 % (squeeze) sits in confirm.

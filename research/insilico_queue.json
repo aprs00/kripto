@@ -13158,8 +13158,11 @@
     {
      "id": "a",
      "what": "a: size or filter by the lead known AT ENTRY (deliveryDate minus first-sight hour): DQE shows per-event edge rising with lead (96 h 3.9 %, 168 h 16 %); rule frozen on explore notices (e.g. trade only lead >= median), book SR/DD/day-t at the notice on confirm; report how many 2026 events it would keep",
-     "status": "planned",
-     "added": "2026-12-01"
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "lead >= explore median 172 h (frozen on 14 explore events): keeps 7/14 2024, 2/20 2025, 1/32 2026; confirm n 3 SR .42 vs unfiltered confirm SR 1.05 (n 52); confirm dose-response by lead tercile non-monotone (13.2/2.5/12.8 % mean). DEAD form: leads shrank 173->102 h, filter removes the live population and has no dose-response. Side fact: honest notice-book baseline = SR .96 uncrowded (66 ev, = dqn_book known_notice_only), all buckets 1.22 (91), the .70 headline mixed in non-notice events",
+     "date": "2026-12-01",
+     "evidence": "dql2_a"
     },
     {
      "id": "b",
