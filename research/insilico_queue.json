@@ -15017,6 +15017,63 @@
    "verdict": "FEATURE",
    "reason": "live ladder = research rule (6/6 fills matched to the minute and quote; BTC skip = lot step); weekly tracker scripts.ladder_replay",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "TWD",
+   "prio": 1.4,
+   "group": "T",
+   "title": "$200 split twin deployed .49 on day 1 vs SVB3 replica mean .70: rule mismatch or one day's noise?",
+   "src": "SVB7 b 12-01 (svb7_b): twins deployed .49/.49 day 1 vs SVB3 .70; lesson 11-29 LDD: an execution parameter research takes must match every venue's live rule",
+   "status": "wip",
+   "due": "2026-12-01T23:04",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: today's live small:split@hl / small:split@bn positions vs the big split's x 0.2 targets name by name: placed / rounded up / dropped, by which rule (half-min round-up, BN lot step, BTC $50, HL $10), vs what is3_svb3's replica rule would do on the same weights",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: SVB3 replica's daily deployed share distribution 2025-26 (p10/p50/p90) for each twin half: is .49 inside it; which days look like today (gross level, n names)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: any name where live and the replica's rule differ = fix the replica or live in the same commit (tracker lesson); if none, .49 is the regime and STATUS's twin line quotes the live deployed share, not .70",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "SLTL",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Live check of the twin ladder small mode (SLT2P build): first small:split@bn ladder fills vs shadow fills same minute",
+   "src": "SLT2P 12-01 built ladder small mode (5 %/min order, cap 5/min)",
+   "status": "todo",
+   "due": "2026-12-04T06:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: first small:split@bn ladder fill(s): same (coin, minute) as shadow:ladder@bn, notional = max(5 % eq, min) rounded up to step and <= 5.5 % eq",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: per-minute count never > 5 for the small book (sql on fills by reason minute)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: scripts.ladder_replay still 0 undiagnosed; if the small book skipped a fill the shadow took, name the cause (5.5 % cap, min, slots)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01",
+   "defer_why": "needs live ladder fills (~.8/day)"
   }
  ]
 }
