@@ -13351,7 +13351,7 @@
    "group": "T",
    "title": "delist_short live latency chain priced on the minute path: notice -> exchangeInfo refresh -> first_seen -> entry rule -> trader step runtime -> fill; today's chain vs the DQT designs",
    "src": "DQM1 12-01 (dqm1_a.json minute path), DQ4b, fills table (step timing), backlog DQT",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T05:08",
    "sessions": 1,
    "forms": [
@@ -13374,10 +13374,16 @@
     {
      "id": "c",
      "what": "c: the minimal code change that captures most of it (which rule/line in kripto/strategies.delist_short and venue_bn), written as a build card for DQT with the test it needs; no kripto change here",
-     "status": "planned"
+     "status": "done",
+     "result": "BUILD CARD (backlog DQT, no kripto change here): kripto/strategies.delist_short line ~910 entry_close = first_seen.ceil('h') + 1 h -> (i) research/replay: enter at the first bar with close_t >= first_seen (bar closed after first sight: no lookahead); (ii) live (events=None, the ledger): if no closed row qualifies yet but now >= first_seen and the bucket at the last row is in [lo, hi), short on the LAST row, so the step that first sees the deliveryDate fills at its mark (~notice + 10 min). Tests: live last-row entry when now >= first_seen; replay never enters at a close < first_seen; held on the next step and on the next 4h bar (target continuity); exit rule unchanged. Same commit: scripts/live_vs_backtest replay enters at the first step's fill (a tracker changes with its rule); delist_ledger's frozen clause unchanged (it is the pre-registered forward test), report the step entry beside it. Expected: +6.6 pp/event, book SR .39 -> 1.25 (seen notices)",
+     "date": "2026-12-01",
+     "evidence": "dqlat_b"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the live delist_short fills a median 220 min after a notice that the :03 step already saw ~10 min after publication; entering in that step is worth +6.6 pp/event (t 5.1), book SR .39 -> 1.25 on the 60 seen uncrowded notices; a faster poll adds nothing. Build card written (backlog DQT), one rule change + tests + replay",
+   "closed": "2026-12-01"
   },
   {
    "id": "MTG",
