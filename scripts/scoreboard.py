@@ -75,3 +75,8 @@ if __name__ == "__main__":
         print(fspread_review.line())
     except Exception as e:
         print(f"(fspread_review unavailable: {e!r})")
+    try:   # SPL c 2026-12-01: the $1,000 split (HL main + main_bn, half each) as one live number, report-only
+        from scripts import split_line
+        print(split_line.line())
+    except Exception as e:
+        print(f"(split_line unavailable: {e!r})")
