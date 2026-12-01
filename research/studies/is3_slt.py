@@ -58,6 +58,7 @@ def main():
     out["b"] = {kk: {nm: K.st(v.loc[lo:hi]) for nm, (lo, hi) in rng.items()} for kk, v in opts.items()}
     print(json.dumps(out["b"]), flush=True)
     json.dump(out, open("research/is3/slt.json", "w"), indent=1)
+    pd.DataFrame(opts).to_parquet("data/is3/slt_series.parquet")   # SKT reuses the four daily series
 
 
 if __name__ == "__main__":

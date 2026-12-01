@@ -14857,6 +14857,46 @@
    "verdict": "OPEN",
    "reason": "research gave the $100 twin a ladder live cannot trade (sub-minimum orders skipped); $1,000 split unchanged (2.38), $200 twin restated SR 1.85 / confirm 1.39 / mdd -26 % (crosses the kill); rounding up is E2d-unsafe so live stays",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SKT",
+   "prio": 1.3,
+   "group": "T",
+   "title": "P(25 % combined kill within 1 y) of the $200 split twin at the live rules (no ladder), vs the $1,000 split",
+   "src": "SLT 12-01: twin mdd -26.2 % at the live rule; SVT b: $1,000 split P(kill 1y) .018",
+   "status": "closed",
+   "due": "2026-12-01T21:25",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: p_kill (SVT's 30-d block bootstrap) on the twin_live_lad series, 2025-26 edge and 2023H2+, plus zero edge",
+     "status": "done",
+     "result": "$200 twin (live rule, no ladder) P(25 % combined kill within 1 y): 2025-26 edge .234, 2023H2+ .135; zero edge .61 (with research's ladder: .162/.101)",
+     "date": "2026-12-01",
+     "evidence": "skt"
+    },
+    {
+     "id": "b",
+     "what": "b: same for the $1,000 split_live_lad as the reference (must reproduce SVT ~.02)",
+     "status": "done",
+     "result": "$1,000 split live rule .019 (2025-26) / .006 (2023H2+), zero edge .47: reproduces SVT b .018",
+     "date": "2026-12-01",
+     "evidence": "skt"
+    },
+    {
+     "id": "c",
+     "what": "c: rule: twin P(kill 1y) > .10 on the 2025-26 edge -> STATUS states the $200 option carries a material stop risk; no kill change (one rule for both sizes)",
+     "status": "done",
+     "result": "rule: .234 > .10 -> STATUS states the $200 option carries a material stop risk (about 1 in 4 a year on the recent edge); no kill change (one rule for both sizes)",
+     "date": "2026-12-01",
+     "evidence": "skt"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "$200 split twin P(kill 1y) .23 (2025-26) / .14 (2023H2+) vs .02 for the $1,000 split: the $200 option is materially riskier; reported in STATUS, no rule change",
+   "closed": "2026-12-01"
   }
  ]
 }

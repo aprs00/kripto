@@ -1,0 +1,32 @@
+{
+ "twin_live_lad": {
+  "edge_2025_26": {
+   "p_kill_1y": 0.234,
+   "p_kill_1y_zero_edge": 0.609
+  },
+  "full_2023H2": {
+   "p_kill_1y": 0.135,
+   "p_kill_1y_zero_edge": 0.605
+  }
+ },
+ "split_live_lad": {
+  "edge_2025_26": {
+   "p_kill_1y": 0.019,
+   "p_kill_1y_zero_edge": 0.469
+  },
+  "full_2023H2": {
+   "p_kill_1y": 0.006,
+   "p_kill_1y_zero_edge": 0.442
+  }
+ },
+ "twin_research_lad": {
+  "edge_2025_26": {
+   "p_kill_1y": 0.162,
+   "p_kill_1y_zero_edge": 0.592
+  },
+  "full_2023H2": {
+   "p_kill_1y": 0.101,
+   "p_kill_1y_zero_edge": 0.614
+  }
+ }
+}

@@ -2862,3 +2862,8 @@ No chat records. Live ladder.py skips an order below the symbol minimum; is3_spl
  sizing (17-fill batch x 50 % loss x 5 % = 42 % > 25 % kill), so the fix is the research numbers, not live. Expected: twin loses the ladder's share (~5-10 %/yr of the BN half), $1,000 split ~unchanged.
  Change my mind: twin SR drop > .2 -> say plainly the $200 version is weaker than reported and look for a twin-specific sleeve rule only if E2d-safe.
 SLT a-c (is3_slt.py, slt.json): live ladder skips sub-min orders -> $100 twin has no ladder; $1,000 split 2.38 (unchanged), $200 twin 2.17 -> 1.85 (confirm 1.39, mdd -26 %). Live stays (E2d). CLOSED OPEN.
+
+## SKT $200 twin kill risk (think-through 21:2x UTC 12-01, before any run)
+No chat records. SLT's twin path reached -26 % once in 2023H2-26; one path says little, the 30-d block bootstrap (SVT's p_kill) gives the 1-y chance. Unstated: the twin and the big split share
+ one kill rule; a twin-only kill change would be a size-specific rule with no general reason. Change my mind: twin P(kill) <= .05 -> the -26 % was one bad block, no STATUS warning.
+SKT a-c (is3_skt.py, skt.json): P(kill 1y) $200 twin .234/.135 vs $1,000 split .019/.006. STATUS warns. CLOSED OPEN.
