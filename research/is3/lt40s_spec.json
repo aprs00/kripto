@@ -16,7 +16,8 @@
   "source": "public Binance kline websocket: one connection, combined streams <symbol lower>usdt@kline_1m for the 40 coins, wss://fstream.binance.com/market/stream?streams=... (verify the path delivers data on day 1: a connection is not data)",
   "closed_bar": "use messages with k.x == true (bar closed): open time, low, close",
   "resubscribe": "daily at the universe refresh; reconnect < 24 h (as kripto/liq.py RECONNECT_S)",
-  "fallback": "if the ws is silent > 2 min: REST klines for missing coins only, at the 1.5 s client interval; log the gap"
+  "fallback": "if the ws is silent > 2 min: REST klines for missing coins only, at the 1.5 s client interval; log the gap",
+  "probe_2026_12_01": "23:3x UTC: wss://fstream.binance.com/market/stream?streams=btcusdt@kline_1m and /market/ws/btcusdt@kline_1m deliver kline messages (e=kline, k.t open ms, k.l, k.x closed flag) within 1 s; legacy /ws/ and /public/ws/ connect but deliver NOTHING in 20 s. Use /market/stream?streams=a/b/... (one connection, 40 streams)."
  },
  "code": [
   "kripto/ladder.py: per-book universe (books() returns TOPN per book; ladder@bn keeps 20), bars cache fed by the ws task for the union of coins, hits judged per book against its own universe",
