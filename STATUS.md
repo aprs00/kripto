@@ -1,6 +1,8 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-01 08:30 UTC (review). Detail: journal/2026-12-01.md._
+_Updated 2026-12-01 17:50 UTC (watchdog review). Detail: journal/2026-12-01.md._
+
+**Review 17:45 (watchdog: InSilico queue empty until 12-09):** all running, nothing held back, twins OK, disk 39 G free. main $983 (−1.7 %), main_bn $954 (−4.6 %), main@pair $1,000 (−0.05 %). Queue refilled with ONE item on purpose (STK): put all three main books in one $1,000 split over two venue accounts, since main@pair's money alone earns ~2 %/yr. No more delisting forms (each one raises that book's multiple-testing bar).
 
 **Review 08:25:** all running. Trader every hour, no ERROR/WARN events in 25 h, collector 08:16 errors 0, flow/liq/live websockets live, nightly data 02:32 OK, research 06:40 rc 0, InSilico has work queued (DQV2), twins/hedges OK, nothing held back, disk 40 G free. The liquidation collector's out-of-memory kill at 00:00 was already fixed at 00:40 (no repeat). Main books now: main $976.53 (−2.35 %), main_bn $961.52 (−3.85 %), main@pair $999.47 (−0.05 %). **Owner: the Claude login expires from 12-04 (see top line).**
 

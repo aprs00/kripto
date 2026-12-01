@@ -13936,6 +13936,34 @@
    "verdict": "FEATURE",
    "reason": "T6E form b's placebo and funding-spread control are frozen code with known-answer tests, written before the explore window closed; T6E runs them on 12-09",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "STK",
+   "prio": 1.4,
+   "group": "T",
+   "title": "One $1,000 in two venue accounts holding all three shipped books stacked (HL main + pair HL legs on HL $500; main_bn mix + ladder + pair BN legs on BN $500): does it beat the best single home after costs, and can each account survive it? main@pair's capital alone earns ~2 %/yr",
+   "src": "OVL 11-27 (all three equal-capital SR 2.26, DD -7.1, daily |corr| <= .07, never built as a book), ALT 11-29, X1d/KS1 account risk; owner 11-30: money, not studies",
+   "status": "todo",
+   "due": "2026-12-01T17:37",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: replica on ONE common clock (00-UTC days, hourly P&L where the legs are intraday): frozen live configs only (HL main blend_nested slow legs x main_scale, main_bn flow+blend_nested@bn x main_scale + ladder sleeve, fspread_hold at alloc .5), each account $500 with its own fees/funding/min orders; SR, cagr, DD, costs, turnover vs each home alone and vs three separate accounts; $1,000 AND $200 (small_acct_min + deployed share). No grid: the stack weights are the live ones, nothing searched",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: account-level risk written before the numbers: per account worst 1-d / 7-d, gross and margin use, bootstrap P(account -50 % within 2 y), transfers needed under venue_pair's 70 % rule and 40 % guard; FAIL if either account's worst 7-d < -25 % or P(-50 %) > 5 %",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now, explore 2023-07..2024-12 / confirm 2025-01..2026-11 frozen: PASS = stack SR > best single home's SR in confirm AND (b) passes AND $200 deployed share >= .5; pass -> backlog item 0 for a research session (build as one two-account main book, design.md entry, gates per strategy unchanged, no WF since no new signal); fail -> write why (the pair's leverage need or an account's tail) and close",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
