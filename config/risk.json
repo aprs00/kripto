@@ -75,5 +75,8 @@
     ],
     "ack": null,
     "evidence": "insilico SPW 12-01 (research/is3/spw.json): 2.5 % lower bounds of the x1.41 split replica's 2025-26 cumulative return at 30/60/90 d (20-d blocks); power vs zero edge .29 at 90 d: a DISASTER check (review the split's sizing/legs in the next research session), never a pass test. base = the books' start equity (first fills 12-01 ~20:55Z). scripts.health WARNs on a breach; set ack after the review."
-  }
+  },
+  "round_min_books": [
+    "split@hl"
+  ]
 }

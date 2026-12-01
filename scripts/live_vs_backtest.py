@@ -233,7 +233,7 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
         coins = live_universe(c, venue)
         try:
             panel = _panel(venue, coins)
-            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0, small=book.startswith("small:"))
+            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0, small=P.rounds_to_min(book, risk))   # SRU: the replay rounds exactly the books live rounds
         except Exception as e:
             print(f"{book}: replay failed: {e!r}")
             continue

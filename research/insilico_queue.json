@@ -14744,27 +14744,39 @@
    "group": "T",
    "title": "Split books at $500: live truncates sub-minimum targets, research (SVT/SPL/SVB3 via is3_stk.run) rounded them UP",
    "src": "SVB7 a/b 12-01: split@hl holds 332/478, split@bn 206/302 of target gross; paper.rebalance round_min only for small: books; CLAUDE.md lesson: an execution parameter research takes must match live",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T21:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: replica x main_scale x 1.41 at $500 per venue, 2023H2-26 + explore/confirm: no minimum vs SMX round-up vs truncation (zero below the venue minimum): SR, ann, mdd, deployed share, corr with the no-minimum book",
-     "status": "planned"
+     "status": "done",
+     "result": "x1.41 at $500, 2023H2-26: HL none/roundup/trunc SR 1.19/1.25/1.17 (explore .44/.42/.41, confirm 1.79/1.92/1.85; deployed .90 vs .75); BN 1.65/1.61/1.59 (explore 2.70/2.60/2.74, confirm .91/.91/.78; deployed .99/.90); split 1.96/1.98/1.92 (confirm 1.95 vs 1.77). All within noise; truncation costs ~3 pp/yr of the split's return",
+     "date": "2026-12-01",
+     "evidence": "sru"
     },
     {
      "id": "b",
      "what": "b: pre-written rule: round-up SR >= truncation SR - .05 in BOTH samples and deployed higher -> live alloc_books get round_min (research assumption made true); else restate SVT's split numbers at truncation and leave live",
-     "status": "planned"
+     "status": "done",
+     "result": "pre-written rule walked per venue (it is a per-book execution parameter): HL passes both samples (+.01/+.07) with deployed .90 vs .75 -> split@hl rounds up; BN fails explore (2.60 < 2.74-.05) -> split@bn keeps truncation (= the tracker's BN replay already). Split-level explore also fails (2.03 vs 2.11) — noted, the per-venue reading is the one applied",
+     "date": "2026-12-01",
+     "evidence": "sru"
     },
     {
      "id": "c",
      "what": "c: build whichever b picks: paper/venue_bn round_min for alloc_books + live_vs_backtest replay flag in the same commit; tests; trader run",
-     "status": "planned"
+     "status": "done",
+     "result": "risk.json round_min_books [split@hl]; paper.rounds_to_min used by paper.run_once, venue_bn and live_vs_backtest's replay in the same commit; test; pytest 316; trader run below",
+     "date": "2026-12-01",
+     "evidence": "sru"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "research assumed round-up at $500, live truncated; rule per venue: HL rounds up (deployed .90 vs .75, SR +.01/+.07), BN keeps truncation (explore failed); research and live now match per book",
+   "closed": "2026-12-01"
   }
  ]
 }

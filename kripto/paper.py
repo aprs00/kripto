@@ -426,6 +426,12 @@ def round_targets_to_min(target_w: pd.Series, eq: float, mins: dict[str, float])
     return out
 
 
+def rounds_to_min(book: str, risk: dict) -> bool:
+    """SMX: the small: twins round targets to the minimum order (round_targets_to_min); SRU 12-01: also any book listed in
+    risk.round_min_books (split@hl: research/is3/sru.json, the pre-written rule passed on HL, not on Binance)."""
+    return book.startswith("small:") or book in risk.get("round_min_books", [])
+
+
 def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[str, float],
               meta_sz: dict[str, int], reason: str, *, round_size=None, fill=None,
               min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False):
@@ -612,7 +618,7 @@ def run_once():
     l2 = {}   # order books fetched in this run, shared by all books trading the same coin (see simulate_fill)
     reb = lambda book, tgt, reason: rebalance(hl, store, book, tgt, marks, sz_dec, reason,
                                               fill=lambda c, d: simulate_fill(hl, c, d, l2),
-                                              round_min=book.startswith("small:"))
+                                              round_min=rounds_to_min(book, risk))
     with trade_lock():
         settle_unmarked(store, "hl", marks, TAKER_FEE, delisted={c for c, r in ctx.items() if r.get("isDelisted")})
         books = run_books(store, entries, risk, marks, strat_w, last_bar, "main", reb)

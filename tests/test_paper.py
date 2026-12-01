@@ -316,3 +316,12 @@ def test_alloc_books_split_targets_twin_size_and_group_skip(tmp_path):
     got.clear()
     P.run_books(s, entries, risk, {"BTC": 100.0}, {}, "bar3", "main", reb)
     assert "split@hl" not in got                                         # absent key: the extra book is not traded
+
+
+def test_rounds_to_min_small_twins_and_listed_books():
+    """SRU 12-01: small: twins always round to the minimum order; other books only when listed in risk.round_min_books."""
+    from kripto import paper as P
+    risk = {"round_min_books": ["split@hl"]}
+    assert P.rounds_to_min("small:main", {}) and P.rounds_to_min("small:split@bn", risk)
+    assert P.rounds_to_min("split@hl", risk) and not P.rounds_to_min("split@bn", risk)
+    assert not P.rounds_to_min("main", risk) and not P.rounds_to_min("split@hl", {})

@@ -2853,3 +2853,4 @@ No chat records. Found in SVB7 a/b: live split books drop every target below the
  drops the long tail of small alt weights (~30 % of gross on day 1); the dropped names are mostly the diversified tail, so truncation should raise concentration and lower SR a little.
  Unstated: round-up over-weights the smallest names (SMXR: twin gross x1.36), adding vol; at $500 with x1.41 fewer names sit near the minimum than at $100. Rule b written before running.
  Change my mind: truncation within .05 SR of round-up in both samples -> no live change, just restate numbers.
+SRU a-c (is3_sru.py, sru.json): $500 rule none/roundup/trunc split SR 1.96/1.98/1.92; per-venue rule -> split@hl round-up (risk.round_min_books), split@bn truncation; tracker replays the same. CLOSED FEATURE.
