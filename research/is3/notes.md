@@ -2889,3 +2889,7 @@ LCS a-c (is3_lcs.py, lcs.json): (5.5 %, N5) vs (2.9 %, uncapped): split SR +.07/
 No chat records. Only CONFIRMED edge, no tracker comparing live fills with the research rule (live_vs_backtest drops ladder fills). Replay events_late's rule on fresh klines, kept(5),
  match by (coin, bar open). Expected: same minutes; differences from step rounding (BTC at $58) and exit timing (live exits at t+61 open vs research c[t+61]).
 LRP a-c (is3_lrp.py, lrp.json, scripts/ladder_replay): 6/6 matched at the quote, 1 replay-only BTC = step; live - replay -7.5 bp (n 6). CLOSED FEATURE, retro tracker.
+
+## TWD twin deployed .49 vs .70 (think-through 23:1x UTC 12-01, before any run)
+No chat records. Either live rounds differently from the replica (a fix) or today's weights are small (regime). Check name by name, then the replica's distribution on the same denominator.
+TWD a-c (is3_twd.py, twd.json, twd_a.json): 0/28 names differ from the round-up rule; replica deployed p50 .68, live .49 at its 23rd pct, replica last 10 d .28-.55. CLOSED OPEN (regime, not a bug).

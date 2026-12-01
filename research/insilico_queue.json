@@ -15024,27 +15024,39 @@
    "group": "T",
    "title": "$200 split twin deployed .49 on day 1 vs SVB3 replica mean .70: rule mismatch or one day's noise?",
    "src": "SVB7 b 12-01 (svb7_b): twins deployed .49/.49 day 1 vs SVB3 .70; lesson 11-29 LDD: an execution parameter research takes must match every venue's live rule",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T23:04",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: today's live small:split@hl / small:split@bn positions vs the big split's x 0.2 targets name by name: placed / rounded up / dropped, by which rule (half-min round-up, BN lot step, BTC $50, HL $10), vs what is3_svb3's replica rule would do on the same weights",
-     "status": "planned"
+     "status": "done",
+     "result": "28 names (14 HL, 14 BN): live twin placed/dropped exactly as half-min round-up of the $500 sibling's weights x $100: 0 mismatches, 0 twin-only. HL: big names are $12-20 at $500 -> $2.4-4.1 at $100 < $5 -> only BTC ($24.8) and XTEN (-$11.5 -> $10 min... held -11.5) remain; BN: 4 of 14 (AKE/ENA/JCT/PUMP at $5), BTC $12 < $25 dropped.",
+     "date": "2026-12-01",
+     "evidence": "twd_a"
     },
     {
      "id": "b",
      "what": "b: SVB3 replica's daily deployed share distribution 2025-26 (p10/p50/p90) for each twin half: is .49 inside it; which days look like today (gross level, n names)",
-     "status": "planned"
+     "status": "done",
+     "result": "replica (SVB3 rules x s, same denominator = $500 sibling) 2025-26 deployed HL p10/p50/p90 .38/.68/.87, BN .36/.67/1.00; live .50/.48 at the 23rd pct of both; replica HL last 10 days .28-.55 (12-01 .28): today's book is many small weights. Not a mismatch.",
+     "date": "2026-12-01",
+     "evidence": "twd"
     },
     {
      "id": "c",
      "what": "c: rule written now: any name where live and the replica's rule differ = fix the replica or live in the same commit (tracker lesson); if none, .49 is the regime and STATUS's twin line quotes the live deployed share, not .70",
-     "status": "planned"
+     "status": "done",
+     "result": "rule c: no name differs -> .49 is the regime (many small weights after the 12-01 universe), STATUS twin line should quote live deployed share (~.5), not SVB3's .70 mean.",
+     "date": "2026-12-01",
+     "evidence": "twd"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "twin's .49 deployed = the rule working on a book of many small weights (replica 23rd pct, its own last 10 d .28-.55); 0 of 28 names differ from the round-up rule",
+   "closed": "2026-12-01"
   },
   {
    "id": "SLTL",
