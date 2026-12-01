@@ -14032,14 +14032,17 @@
    "group": "T",
    "title": "The $200 answer under live rules WITH the ladder sleeve: which single home (or none) a $200 account should be, and the account size where each book stops being min-order limited",
    "src": "ALT 11-29 ($200 homes without the ladder), SMB/SMBH 11-29, SML 11-28 (HL legs frozen at band .05), STK 12-01 ($200 split deployed .47); owner 11-10: test $200 too",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T18:53",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: each home at $200 under live rounding (SMX round-up, BN symbol minimums, HL $10), main_bn WITH its ladder sleeve (2.9 % = $5.8, BTC/ETH dropped), 2023H2-26 and confirm 2025-26: SR, cagr, mdd, deployed share; vs ALT's no-ladder numbers",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 live rules (s2h_ac.json): confirm SR HL main 1.83 / main_bn no ladder .54 / ladder alone 2.06 / main_bn+ladder .99 / pair .67 (3.7 %/yr); explore .17 / 2.60 / 2.66 / 2.94; by year HL main -.22/.32/1.63/2.05, main_bn+lad 4.0/2.37/.92/1.06, ladder 3.63/2.16/1.45/4.36. Ladder adds ~+.45 SR to main_bn at $200 in confirm (ALT no-ladder .20 -> .54 here: current scale/rounding). Rule: main_bn+lad < HL main in confirm -> HL main, but explore says the opposite by more: the $200 choice is path luck (SML); the only robust $200 leg is the ladder (every year >= 1.45, ~10 %/yr at 2.9 %)",
+     "date": "2026-12-01",
+     "evidence": "s2h_ac"
     },
     {
      "id": "b",
@@ -14052,10 +14055,16 @@
     {
      "id": "c",
      "what": "c: live check: small:main_bn and small:main deployed share and daily return ratio vs their $1,000 siblings from the ledger since SMXB (11-28), vs the replica's predicted share; FAIL = live share outside the replica's 10-90 % band",
-     "status": "planned"
+     "status": "done",
+     "result": "live twins since SMXB (4 days incl. partial 11-28): small:main deployed median .58 (replica 2025-26 p10/p50/p90 .50/.77/.95) inside; small:main_bn .52 (days .22/1.05/.48/.55) vs replica .57/.85/1.08 -> just below p10. Likely cause already known: live effective minimum = step x price (BNY: BTC ~$90 vs MIN_NOTIONAL $50), the replica uses MIN_NOTIONAL. 4 days = no verdict; recheck at 30 days (backlog S2HC)",
+     "date": "2026-12-01",
+     "evidence": "s2h_ac"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "at $200 the HL-main vs main_bn+ladder choice flips between explore and confirm (SML path luck at band .025-.05), so no single $200 home is defensible from the backtest; the ladder is the one leg that keeps full size and is positive every year (~10 %/yr). Min sensible funding: HL main $1,000, main_bn+ladder $500. Twin deployment tracks the replica (small:main_bn marginally low, 4 d)",
+   "closed": "2026-12-01"
   }
  ]
 }

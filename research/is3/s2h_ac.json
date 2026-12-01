@@ -1,0 +1,187 @@
+{
+ "info": {
+  "ladder_fill_share_200": 0.832,
+  "ladder_fill_share_300": 0.832,
+  "ladder_fill_share_500": 0.969,
+  "ladder_fill_share_1000": 1.0,
+  "ladder_fill_share_2000": 1.0
+ },
+ "usd200": {
+  "all": {
+   "HL main": {
+    "SR": 1.03,
+    "ann%": 25.3,
+    "vol": 0.246,
+    "mdd%": -30.7,
+    "worst1d%": -13.2,
+    "worst7d%": -13.9
+   },
+   "main_bn (no ladder)": {
+    "SR": 1.44,
+    "ann%": 33.2,
+    "vol": 0.231,
+    "mdd%": -16.7,
+    "worst1d%": -7.0,
+    "worst7d%": -9.7
+   },
+   "ladder alone": {
+    "SR": 2.23,
+    "ann%": 9.5,
+    "vol": 0.043,
+    "mdd%": -2.7,
+    "worst1d%": -2.7,
+    "worst7d%": -2.5
+   },
+   "main_bn+ladder": {
+    "SR": 1.85,
+    "ann%": 42.7,
+    "vol": 0.23,
+    "mdd%": -14.3,
+    "worst1d%": -5.5,
+    "worst7d%": -9.3
+   }
+  },
+  "explore": {
+   "HL main": {
+    "SR": 0.17,
+    "ann%": 4.4,
+    "vol": 0.261,
+    "mdd%": -30.7,
+    "worst1d%": -13.2,
+    "worst7d%": -13.9
+   },
+   "main_bn (no ladder)": {
+    "SR": 2.6,
+    "ann%": 58.0,
+    "vol": 0.223,
+    "mdd%": -13.2,
+    "worst1d%": -5.4,
+    "worst7d%": -8.3
+   },
+   "ladder alone": {
+    "SR": 2.66,
+    "ann%": 8.8,
+    "vol": 0.033,
+    "mdd%": -1.4,
+    "worst1d%": -1.3,
+    "worst7d%": -1.3
+   },
+   "main_bn+ladder": {
+    "SR": 2.94,
+    "ann%": 66.8,
+    "vol": 0.228,
+    "mdd%": -13.5,
+    "worst1d%": -5.4,
+    "worst7d%": -8.3
+   }
+  },
+  "confirm": {
+   "HL main": {
+    "SR": 1.83,
+    "ann%": 42.4,
+    "vol": 0.232,
+    "mdd%": -13.8,
+    "worst1d%": -6.0,
+    "worst7d%": -9.5
+   },
+   "main_bn (no ladder)": {
+    "SR": 0.54,
+    "ann%": 12.7,
+    "vol": 0.237,
+    "mdd%": -16.7,
+    "worst1d%": -7.0,
+    "worst7d%": -9.7
+   },
+   "ladder alone": {
+    "SR": 2.06,
+    "ann%": 10.2,
+    "vol": 0.05,
+    "mdd%": -2.7,
+    "worst1d%": -2.7,
+    "worst7d%": -2.5
+   },
+   "main_bn+ladder": {
+    "SR": 0.99,
+    "ann%": 22.9,
+    "vol": 0.232,
+    "mdd%": -14.3,
+    "worst1d%": -5.5,
+    "worst7d%": -9.3
+   }
+  }
+ },
+ "usd200_by_year_SR": {
+  "HL main": {
+   "2023": -0.22,
+   "2024": 0.32,
+   "2025": 1.63,
+   "2026": 2.05
+  },
+  "main_bn (no ladder)": {
+   "2023": 3.56,
+   "2024": 2.09,
+   "2025": 0.47,
+   "2026": 0.61
+  },
+  "ladder alone": {
+   "2023": 3.63,
+   "2024": 2.16,
+   "2025": 1.45,
+   "2026": 4.36
+  },
+  "main_bn+ladder": {
+   "2023": 4.0,
+   "2024": 2.37,
+   "2025": 0.92,
+   "2026": 1.06
+  }
+ },
+ "pair_200_from_stk": {
+  "all": {
+   "SR": 1.56,
+   "ann%": 9.5,
+   "vol": 0.061,
+   "mdd%": -4.3,
+   "worst1d%": -2.3,
+   "worst7d%": -2.7
+  },
+  "confirm": {
+   "SR": 0.67,
+   "ann%": 3.7,
+   "vol": 0.056,
+   "mdd%": -4.3,
+   "worst1d%": -2.3,
+   "worst7d%": -2.6
+  }
+ },
+ "c": {
+  "small:main": {
+   "replica_p10": 0.5,
+   "replica_p50": 0.77,
+   "replica_p90": 0.95,
+   "live_days": 4,
+   "live_median": 0.58,
+   "live_by_day": {
+    "2026-11-28": 0.24,
+    "2026-11-29": 0.71,
+    "2026-11-30": 0.72,
+    "2026-12-01": 0.44
+   },
+   "inside_band": true
+  },
+  "small:main_bn": {
+   "replica_p10": 0.57,
+   "replica_p50": 0.85,
+   "replica_p90": 1.08,
+   "live_days": 4,
+   "live_median": 0.52,
+   "live_by_day": {
+    "2026-11-28": 0.22,
+    "2026-11-29": 1.05,
+    "2026-11-30": 0.48,
+    "2026-12-01": 0.55
+   },
+   "inside_band": false
+  }
+ }
+}

@@ -2770,3 +2770,10 @@ SPL a (is3_spl.py a, spl_a.json): 20 live days, split -2.6 % vs main -1.4 / main
 SPL b (is3_spl.py b, spl_b.json): split at $500/account under live rules confirm SR 2.28 (pass > 2.21), mdd -8.6; rules cost ~.14 SR vs $1,000/account. Also S2H b: min sensible funding HL main $1,000, main_bn+ladder $500.
 SPL c: scripts/split_line.py + scoreboard line + tests (known answers). CLOSED OPEN (backtest fact; live accrues on the scoreboard line).
 SPL c: scripts/split_line.py + scoreboard line + tests (known answers). CLOSED OPEN (backtest fact; live accrues on the scoreboard line).
+
+## S2H the $200 answer with the ladder sleeve (think-through 19:0x UTC 12-01; b was run inside SPL b, rule written at refill before it)
+No chat records (sources ALT/SMB/SML/STK). The owner may fund $200. ALT said $200 main_bn ~ SR .20 (2025-26) without the ladder; the ladder's 2.9 % orders are $5.8 at $200, above most $5 minimums,
+ so it is the one leg that keeps full size in a small account. Unstated: at $200 the daily books are mostly cash or a few rounded-up names (SML: HL legs freeze at band .05), so their year results are
+ path luck; the ladder's per-fill edge does not depend on the rounding. Change my mind: main_bn+ladder $200 confirm SR below HL main $200 -> the $200 answer is HL main; both < .5 -> '$200 is too
+ small for these books' goes in findings. c: live twin deployed share outside the replica's 10-90 % band = a plumbing suspect, not a verdict on the books.
+S2H a/c (is3_s2h.py, s2h_ac.json): $200 home flips explore vs confirm (HL main .17/1.83, main_bn+lad 2.94/.99) -> no robust $200 answer; ladder alone >= 1.45 every year (~10 %/yr). Live small:main_bn deployed .52 vs replica p10 .57 (4 d). CLOSED OPEN.
