@@ -14512,27 +14512,39 @@
    "group": "T",
    "title": "SVB piece 5: every clause and every book-enumerating script the split books touch, written before the build (lesson: walk every clause against every venue)",
    "src": "svb_spec.json; CLAUDE.md lifecycle + design.md §4; STK/SVT/SPLM/SVB1-4 12-01",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T19:35",
    "sessions": 2,
    "forms": [
     {
      "id": "a",
      "what": "a: walk design.md §4 and CLAUDE.md lifecycle clauses against split@hl / split@bn: sum(alloc) per venue, twins, shadow books, kill, main_scale, held_back, promotion/demotion, which book is 'the' main for gates; write each clause's answer into svb_spec.json",
-     "status": "planned"
+     "status": "done",
+     "result": "svb_spec.json clauses_SVB5: 10 clauses walked (alloc unchanged = alternative home; twins $100+$100; ONE group kill with per-book kills skipped for members in BOTH live.py and run_books; main_scale x split_scale; gates/held_back per strategy unchanged, entries enter/leave all homes together; apply_risk per member; 40-60 rebalancing as paper transfers; main/main_bn stay the gates' books)",
+     "date": "2026-12-01",
+     "evidence": "svb_spec"
     },
     {
      "id": "b",
      "what": "b: grep every script/module that enumerates books by name or prefix (paper status, dash.sh, health, twin_check, twin_deployed, scoreboard, ledger_decomp, live_vs_backtest, held_back, book_venue, ladder.books, live.py) and list what each needs for the new names -> svb_spec.json checklist",
-     "status": "planned"
+     "status": "done",
+     "result": "svb_spec.json touchpoints_SVB5: 13 modules from grep (paper.run_books, venue_bn, ladder.books, live.py, live_vs_backtest, main_scale done, split_line/scoreboard, twin_check/twin_deployed sibling map, dash, health, cost_calibration, maker_ledger, tests); book_venue already maps split@hl/@bn",
+     "date": "2026-12-01",
+     "evidence": "svb_spec"
     },
     {
      "id": "c",
      "what": "c: draft the design.md changelog entry (sizing rule, general rationale, not a gate) as text in svb_spec.json for the build session to paste; no design.md edit here",
-     "status": "planned"
+     "status": "done",
+     "result": "design.md changelog draft (sizing rule, general rationale, not a gate) stored in svb_spec.json design_md_draft_SVB5; design.md not edited here",
+     "date": "2026-12-01",
+     "evidence": "svb_spec"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "SVB build checklist complete (clauses, 13 touchpoints, design.md draft) in research/is3/svb_spec.json",
+   "closed": "2026-12-01"
   },
   {
    "id": "LRC",

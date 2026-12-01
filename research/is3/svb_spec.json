@@ -37,5 +37,33 @@
  "tracker": "scripts/live_vs_backtest --main replays split@hl / split@bn as main / main_bn x split_scale in the SAME commit (CLAUDE.md: a tracker changes with the rule it tracks) | SVB4 12-01: live_vs_backtest --main already prints 'split x s (virtual)' (split_row); after the build replace it by the split@hl / split@bn main-book replays",
  "not_needed": "venue_pair accounts/transfers: no cross-account hedge, so no transfers (STK showed why the pair legs stay out)",
  "evidence_now": "scripts.split_line already prints the virtual x s line from the main/main_bn ledgers (SVBP a); the built book replaces it with real fills",
- "simplest_alternative_rejected": "raising main_scale of main and main_bn by x1.42: each book alone would run at ~33 % vol with its own 25 % kill (P(either kill 1 y) .35, SVT b)"
+ "simplest_alternative_rejected": "raising main_scale of main and main_bn by x1.42: each book alone would run at ~33 % vol with its own 25 % kill (P(either kill 1 y) .35, SVT b)",
+ "clauses_SVB5": {
+  "sum(alloc) <= 1 per venue": "unchanged: the split adds NO allocation; it trades the same incubation/active entries as main / main_bn (an alternative home like main@pair)",
+  "every book has a $200 twin": "small:split@hl + small:split@bn at $100 each, same targets x split_scale (SVB3)",
+  "shadow books": "unaffected (per entry)",
+  "kill switch (risk.kill_drawdown .25)": "ONE group kill on split@hl + split@bn (and one on the twins); live.py AND run_books must SKIP the per-book kill for group members, or a member alone could be flattened at -25 % (SVT b: per-account kills fire .35/yr)",
+  "main_scale (AL2b)": "members use main_scale[main|main_bn] x split_scale (SVB1, monthly with main_scale --write)",
+  "promotion gates / held_back": "per strategy, unchanged; a promoted or retired entry enters / leaves main, main_bn AND the split together (same alloc table); held_back needs no change",
+  "incubation -> active (live vs backtest band)": "per strategy from its shadow book; the split's book-level live record goes beside the main books in STATUS (paper vs backtest line), never used to promote a strategy",
+  "max_gross 3 / max_asset_weight .35": "apply_risk per member as for every book (SVT c: HL gross p99 2.96 at x1.42; clipped hedge benign, CLP)",
+  "account rebalancing": "back to 50/50 when one member leaves 40-60 % of the pair (SPLM), a paper transfer like venue_pair's (log it in `transfers`)",
+  "which book is 'the' main": "main / main_bn stay the gates' venue books; the split is the funding candidate reported to the owner"
+ },
+ "touchpoints_SVB5": {
+  "kripto/paper.py": "run_books: extra allocation books per venue from risk.alloc_books (size, scale multiplier, kill group); book_venue('split@hl') -> 'hl' and ('split@bn') -> 'bn' already work",
+  "kripto/venue_bn.py": "passes 'main_bn' to run_books; extra BN alloc books via the same risk key",
+  "kripto/venue_pair.py": "untouched (no pair legs in the split)",
+  "kripto/ladder.py": "books(): split@bn (and small:split@bn) as overlay sleeves at alloc 1.0",
+  "kripto/live.py": "group kill after the venue loop (paper.group_kill_check, state in meta), skip per-book kill for members, flatten each member through its venue",
+  "scripts/live_vs_backtest.py": "MAIN_BOOKS + split books replayed as main books x split_scale; drop the virtual split_row (SVB4)",
+  "scripts/main_scale.py": "already computes split_scale (SVB1)",
+  "scripts/split_line.py + scoreboard": "switch from the virtual line to the split books' ledgers",
+  "scripts/twin_check.py / twin_deployed.py": "sibling(): small:split@hl -> split@hl (check the mapping handles '@hl')",
+  "scripts/dash.py / dash.sh, kripto.paper status": "show the split books and the group's drawdown",
+  "scripts/health.py": "group kill state in the HEALTH facts (a halted group = WARN)",
+  "scripts/cost_calibration.py / maker_ledger.py": "check they ignore or include split books deliberately",
+  "tests": "run_books with an alloc book (targets = main x scale), group kill wiring (one member -40 % no flatten), ladder.books includes split@bn"
+ },
+ "design_md_draft_SVB5": "* 2026-12-0x (research session; backlog SVB; a sizing rule for a paper main book, not a gate). **The $1,000 split.** General rationale, independent of any strategy's result: the owner funds one account-holder's $1,000; the two venue main books are separate bets (daily corr ~0), so the owner's money is best represented as half in each venue's main book, run at the steady-mode vol by AL2b's own rule applied to the pair (split_scale), with ONE drawdown kill on the combined equity (the money is one decision; per-account kills would stop a half for a loss the other half offsets). No allocation, gate or strategy changes: the split trades the same entries as main and main_bn. Accounts are rebalanced to 50/50 when one leaves 40-60 %. Evidence: research/is3/stk.json, spl_b.json, svt.json, splt.json, splm.json, svb3.json."
 }
