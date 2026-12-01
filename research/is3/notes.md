@@ -2679,3 +2679,9 @@ No chat records. Mechanism: the BN notice is public; HL prices follow BN by arbi
  not a new edge (same events). Change my mind: n < 15 HL-listed notice coins with hourly data -> underpowered, stop at a.
 DQHL a (dqhl_a.json): 9/91 BN-notice coins on HL, 0 with HL 1h bars; MDE 9-28 pp -> underpowered, b/c skipped. CLOSED OPEN (too few events).
 DQTB (5b96750): delist_short step entry + record() before targets + hold_h/delist_short6@bn; pytest 290, trader success, books created. CLOSED OPEN.
+
+## LMP Binance perp launches in minutes (think-through 05:3x UTC 12-01, before any run)
+No chat records (source DQM1 lens; LSX/LSB/LSH dead at daily/hourly: squeezes). Who trades the first hours of a new perp: airdrop/spot holders hedging or dumping (short pressure), and leverage
+ gamblers chasing the launch (long pressure); MMs quote wide. Unstated: the launch open is often far from fair (pre-market / spot price elsewhere), so the first minutes mean-revert toward spot; whether
+ that is a fade or a continuation is the question, not assumed. Launch time = first 1h bar of the coin in klines_1h_all (the first trade minute in the archive refines it).
+Change my mind: no |median| > 1 % at any of +30 min..6 h in explore vs placebo -> no minute-scale edge, close (the daily verdicts stand); a same-sign effect in explore AND a size-matched placebo near 0 -> b.
