@@ -2686,3 +2686,6 @@ No chat records (source DQM1 lens; LSX/LSB/LSH dead at daily/hourly: squeezes). 
  that is a fade or a continuation is the question, not assumed. Launch time = first 1h bar of the coin in klines_1h_all (the first trade minute in the archive refines it).
 Change my mind: no |median| > 1 % at any of +30 min..6 h in explore vs placebo -> no minute-scale edge, close (the daily verdicts stand); a same-sign effect in explore AND a size-matched placebo near 0 -> b.
 DQE2E (test_dqe2e_...): offline chain exchangeInfo -> ledger -> universe -> same-step short; 6-h exit; venue_bn order guarded. CLOSED OPEN.
+LMP b rule (written 05:4x before the full explore sample; 18 explore events were seen in a partial bug-check run): direction = sign of explore's pooled median at the horizon with the largest
+ |launch median - placebo median| among 30/60/120/360 min, only if that gap >= 2 pp AND the explore day-clustered t >= 2; entry t0 + 5 min, exit at that horizon; confirm (2025+) one look with
+ 2 x (5 bp + 25 bp launch slippage). Else form b is skipped as 'no explore effect'.
