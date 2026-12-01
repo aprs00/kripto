@@ -13632,12 +13632,18 @@
     {
      "id": "a",
      "what": "a: score_event adds step-entry P&L (entry = close of the 1-min bar ending at first_seen + 5 min from fapi 1m klines, whitelisted; exit S-24h) and the 6-h variant (exit first_seen + 6 h), known-answer test on a synthetic minute series",
-     "status": "planned"
+     "status": "done",
+     "result": "score_event_step: step entry (1-min close at first_seen+5 min) to S-24h and 6-h exit, bucket/funding/cost at the fill; known-answer test + fake-client score() test (failing 1m request leaves the frozen hourly score intact); +1 1m klines request/event",
+     "date": "2026-12-01",
+     "evidence": "dqv2"
     },
     {
      "id": "b",
      "what": "b: table() prints both beside the frozen clause; DQP fixture events re-scored (hourly unchanged, new columns filled)",
-     "status": "planned"
+     "status": "done",
+     "result": "77 exact notices re-scored: 77/77 equal an independent is3_dqsc-convention derivation (ret, ret6, pre bucket); uncrowded 60/60 = DQSC; step S-24h mean +10.5 % median +9.6 % (= DQLAT +10.5), 6-h mean/median +7.2 %, hourly frozen same events +5.4 / +8.3 %; table() prints both beside the clause",
+     "date": "2026-12-01",
+     "evidence": "dqv2"
     },
     {
      "id": "c",
@@ -13686,6 +13692,62 @@
    "verdict": "OPEN",
    "reason": "descriptive deployment card: if delist_short6's forward clause passes (30 events, ~14 months), the DQM overlay rule puts it in main_bn at alloc .55 (uncorrelated, active 3 % of days); on seen 2024-26 notices main_bn's mix SR .90 -> 1.75, +19 -> +44 %/yr, every year higher. Not evidence of a pass",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQNM",
+   "prio": 1.3,
+   "group": "T",
+   "title": "delist_short: does the notice-minute dump (notice -> step fill) predict what is left for the step-entry short? (state -> distribution; a skip/size rule for both books)",
+   "src": "DQM1 a (notice minute -7.6 %, bots) + DQSC step fill; data/is3/dqm1 1-min archives, 77 exact notices",
+   "status": "todo",
+   "due": "2026-12-01T10:51",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: explore (S <= 2024-12-31): dose-response of step-entry 6-h and S-24h P&L on the move from the notice-minute open to the fill (terciles + rank corr, day-clustered), placebo = same split on a random +30-d window of the same coins; rule for b written before confirm",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: confirm once (2025+) with the rule frozen in a (skip or half-size the tercile it names) vs the unfiltered book; SR, mean, median, worst; else 'no state effect'",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: unstated condition form: the same split by the notice-minute VOLUME (x the coin's trailing median minute volume) = how crowded the bot reaction was; explore only unless a passes",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "DQXP",
+   "prio": 1.4,
+   "group": "T",
+   "title": "delist_short6: is the 6-h exit on a plateau at STEP entry? exit-hour curve 1..12 h (robustness of a frozen X, not a re-choice)",
+   "src": "DQX2 (X=6 frozen on 14 explore events at HOURLY entry), DQSC step-entry fills; data/is3/dqm1",
+   "status": "todo",
+   "due": "2026-12-01T10:51",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: mean/median/SR of the step-entry short exited at 1,2,3,4,6,8,10,12 h, explore vs confirm, x1/x2 costs; plateau = X 4-8 h within 25 % of X=6's mean on BOTH samples",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: by year and young/seasoned at X=6 vs X=4/8; a cliff in one year = regime note in delist_short6's config note",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if NOT a plateau on confirm: write the consequence (forward clause unchanged; replica column in delist_ledger reads X=6) and a re-check date; never re-pick X on seen data",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
