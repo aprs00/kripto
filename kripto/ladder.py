@@ -41,6 +41,12 @@ ENTRY = "ladder@bn"
 # in that minute fills, as resting orders would on the exchange (they cannot be cancelled inside the minute). So the batch can reach the whole quoted universe.
 K, THROUGH, HOLD_MIN, SIZE, SLOTS, TOPN = 30.0, 30e-4, 60, 0.029, 5, 20
 MAKER_FEE_BN = 0.0002
+# SLT2P (insilico 2026-12-01, research/is3/slt2p.json, rule written before the run): a book whose SIZE order is below the $5 minimum (equity < $172.4,
+# i.e. the $100 twin small:split@bn) would never fill. It orders SMALL_SIZE instead with at most SMALL_CAP NEW fills per minute bar: max open
+# 4 + 5 = 9 x 50 % loss x 5 % = 22.5 % < the 25 % kill even standalone (E2d bound). Twin SR 1.39 -> 1.71 (2025-26), P(kill 1y) .23 -> .17.
+# Live detail (found by the test): 5 % of $100 = $5.00 rounds DOWN below the $5 minimum on most steps, so a small-mode order is the larger of 5 % and the
+# symbol minimum, rounded UP to the step, and skipped above SMALL_MAX of equity (9 x .5 x 5.5 % = 24.75 % < 25 %): the sleeve pauses below ~$91.
+SMALL_SIZE, SMALL_CAP, SMALL_MAX, MIN_ORDER = 0.05, 5, 0.055, 5.0
 WIN, MINP = 1440, 720
 MIN_MS = 60_000
 UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
@@ -232,15 +238,27 @@ class Ladder:
                         out["errors"].append(f"{b}: no mark for a held coin, no ladder fill")
                         continue
                     eq, _ = P.book_equity(self.store, b, m_all)
+                    size, cap = (SIZE * frac, None) if SIZE * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
+                    n_new = 0
                     for c, bid in hits[o]:
                         if c in held:
                             continue
+                        if cap is not None and n_new >= cap:
+                            break                 # SLT2P: arrival order within the minute (hits[o] is filled in coin order, as research's row order)
                         f = self.filters.get(c, {})
-                        d = V.round_step(SIZE * frac * eq / bid, f.get("step", 0.0))
+                        if cap is None:
+                            d = V.round_step(size * eq / bid, f.get("step", 0.0))
+                        else:
+                            st = f.get("step", 0.0)
+                            want = max(size * eq, f.get("min_notional", 5.0)) / bid
+                            d = math.ceil(want / st - 1e-9) * st if st > 0 else want
+                            if d * bid > SMALL_MAX * frac * eq:
+                                continue
                         if d <= 0 or d * bid < f.get("min_notional", 5.0):
                             continue
                         self._fill(b, c, d, bid, self.bars[c][-1][2], d * bid * MAKER_FEE_BN, 0.0, f"ladder bid {o}", t0=o)
                         out["fills"] += 1
+                        n_new += 1
         # 3. new quotes from the latest close, valid for minutes opening after now
         for c in self.coins:
             b = self.bars.get(c)

@@ -14904,7 +14904,7 @@
    "group": "T",
    "title": "Precheck: an E2d-safe ladder sleeve for the $100 twin account ($5 orders = 5 %, so cap new fills per minute)",
    "src": "SLT/SKT 12-01: twin without ladder SR 1.85, P(kill 1y) .23; with research's ladder 2.17 / .16; ladder.py: SLOTS does not bound the same-minute batch (E2d)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T21:26",
    "sessions": 1,
    "forms": [
@@ -14933,7 +14933,10 @@
      "evidence": "slt2p"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "rule c passed (twin SR +.22/+.32, P(kill 1y) .23->.17); built: ladder.py small mode for books whose 2.9 % order < $5 (= small:split@bn): max(5 %, symbol min) rounded UP to the step, skipped above 5.5 % of equity, <= 5 new fills per minute; test; kripto-ladder restarted",
+   "closed": "2026-12-01"
   }
  ]
 }

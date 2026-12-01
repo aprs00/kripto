@@ -208,3 +208,21 @@ def test_books_adds_split_overlay_only_when_configured():
     b = Lm.books(risk, cfg)
     assert b["split@bn"] == (None, 1.0) and b["small:split@bn"] == (None, 1.0)
     assert Lm.books(risk, {Lm.ENTRY: {"status": "candidate", "alloc": 0}}).get("split@bn") is None
+
+
+
+def test_small_book_uses_capped_five_percent(lad, monkeypatch):
+    """SLT2P: a book whose 2.9 % order is below $5 orders 5 % with at most SMALL_CAP new fills per minute; larger books keep SIZE and no cap."""
+    L, bn, store = lad
+    L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
+    monkeypatch.setattr(LD, "SMALL_CAP", 1)
+    L.step()
+    store.x("update books set cash=100.0 where name='small:ladder@bn'")    # $100 book: 2.9 % = $2.90 < $5
+    tick(L, bn)
+    _hit(L, bn, "SOL"); _hit(L, bn, "BTC")                                # two fills in the same minute
+    tick(L, bn)
+    f = store.q("select book, coin, size, px from fills")
+    small = [(c, q * px) for b, c, q, px in f if b == "small:ladder@bn"]
+    big = [(c, q * px) for b, c, q, px in f if b == "shadow:ladder@bn"]
+    assert len(small) == 1 and small[0][1] == pytest.approx(5.0, rel=0.03)      # 5 % of $100, capped at 1 new fill
+    assert len(big) == 2 and all(v == pytest.approx(58.0, rel=0.03) for _, v in big)   # 2.9 % of $2,000, no cap

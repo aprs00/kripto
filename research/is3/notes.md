@@ -2875,3 +2875,4 @@ No chat records. Live twin BN account ($100) has no ladder (2.9 % = $2.90 < $5 m
  (4+N) x .5 x .05 <= .25 of the $100 account -> N <= 6; N = 5 is safe both ways, N = 10 only in group terms. Expected: batches > 5 are rare (cascade days), and those are the
  ladder's best days, so the cap costs some P&L. Change my mind: capped sleeve SR gain < .15 in either sample -> twin runs without a ladder (rule c written at refill).
 SLT2P a-c (is3_slt2p.py, slt2p.json): N5 per-minute cap at 5 % ($5): max open 9 -> 22.5 % worst standalone (E2d-safe); twin SR 2.42->2.64 / 1.39->1.71, P(kill 1y) .234->.168 confirm. Rule c passes -> build (SLT3).
+SLT2P a-c: built ladder small mode (max(5 %, min) rounded UP, <= 5.5 %, cap 5/min) after the test showed $5.00 rounds below the minimum. CLOSED FEATURE.
