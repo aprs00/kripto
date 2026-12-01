@@ -1,0 +1,130 @@
+{
+ "explore_delay1_exitS-24h": {
+  "n": 14,
+  "diff_mean_pp": -3.11,
+  "diff_median_pp": -1.72,
+  "t": -2.99,
+  "share_worse": 0.86
+ },
+ "explore_delay1_exit6": {
+  "n": 14,
+  "diff_mean_pp": -2.53,
+  "diff_median_pp": -1.31,
+  "t": -2.27,
+  "share_worse": 0.71
+ },
+ "explore_delay2_exitS-24h": {
+  "n": 14,
+  "diff_mean_pp": -3.77,
+  "diff_median_pp": -1.93,
+  "t": -1.98,
+  "share_worse": 0.71
+ },
+ "explore_delay2_exit6": {
+  "n": 14,
+  "diff_mean_pp": -4.36,
+  "diff_median_pp": -3.06,
+  "t": -2.36,
+  "share_worse": 0.86
+ },
+ "explore_delay4_exitS-24h": {
+  "n": 14,
+  "diff_mean_pp": -4.42,
+  "diff_median_pp": -4.18,
+  "t": -1.85,
+  "share_worse": 0.79
+ },
+ "explore_delay4_exit6": {
+  "n": 14,
+  "diff_mean_pp": -6.93,
+  "diff_median_pp": -6.01,
+  "t": -2.6,
+  "share_worse": 0.79
+ },
+ "book_explore_delay1_exitS-24h": {
+  "events": 14,
+  "sr": 0.2,
+  "ann%": 2.1,
+  "vol%": 10.6,
+  "max_dd%": -10.4,
+  "ev_mean%": 1.29,
+  "ev_median%": 6.27,
+  "t_day": -0.0,
+  "worst_ev%": -37.4
+ },
+ "book_explore_delay1_exit6": {
+  "events": 14,
+  "sr": 2.02,
+  "ann%": 7.1,
+  "vol%": 3.5,
+  "max_dd%": -0.8,
+  "ev_mean%": 4.2,
+  "ev_median%": 2.3,
+  "t_day": 1.43,
+  "worst_ev%": -10.0
+ },
+ "confirm_delay1_exitS-24h": {
+  "n": 52,
+  "diff_mean_pp": -2.19,
+  "diff_median_pp": -1.48,
+  "t": -4.89,
+  "share_worse": 0.79
+ },
+ "confirm_delay1_exit6": {
+  "n": 52,
+  "diff_mean_pp": -2.65,
+  "diff_median_pp": -1.12,
+  "t": -2.26,
+  "share_worse": 0.65
+ },
+ "confirm_delay2_exitS-24h": {
+  "n": 52,
+  "diff_mean_pp": -3.1,
+  "diff_median_pp": -2.4,
+  "t": -4.64,
+  "share_worse": 0.81
+ },
+ "confirm_delay2_exit6": {
+  "n": 52,
+  "diff_mean_pp": -4.87,
+  "diff_median_pp": -2.65,
+  "t": -2.21,
+  "share_worse": 0.65
+ },
+ "confirm_delay4_exitS-24h": {
+  "n": 52,
+  "diff_mean_pp": -5.08,
+  "diff_median_pp": -4.55,
+  "t": -3.81,
+  "share_worse": 0.77
+ },
+ "confirm_delay4_exit6": {
+  "n": 52,
+  "diff_mean_pp": -7.66,
+  "diff_median_pp": -4.0,
+  "t": -3.07,
+  "share_worse": 0.77
+ },
+ "book_confirm_delay1_exitS-24h": {
+  "events": 52,
+  "sr": 0.75,
+  "ann%": 13.3,
+  "vol%": 17.8,
+  "max_dd%": -16.2,
+  "ev_mean%": 6.62,
+  "ev_median%": 9.79,
+  "t_day": 1.84,
+  "worst_ev%": -158.4
+ },
+ "book_confirm_delay1_exit6": {
+  "events": 52,
+  "sr": 1.37,
+  "ann%": 6.0,
+  "vol%": 4.3,
+  "max_dd%": -1.7,
+  "ev_mean%": 2.79,
+  "ev_median%": 3.09,
+  "t_day": 1.58,
+  "worst_ev%": -22.3
+ }
+}

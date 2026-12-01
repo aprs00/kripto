@@ -2632,3 +2632,11 @@ Rule written before running: drop the filter (or a bucket of it) only if bucket-
 DQB2 a (is3_dqb2.py, dqb2_a.json): funding at entry has no dose-response at the notice (Spearman .06/.04); [-10,inf) book 1.30 vs uncrowded .96 vs all 1.22, but explore n 4 dropped (XEM -64 %): pre-written rule -> KEEP. b skipped (no effect).
 DQB2 c (is3_dqb2c.py, dqb2_c.json): taker buy/sell 24 h before entry: confirm terciles 19.9/10.1/-1.3 %, explore .8/4.7/-5.2, all 3 tails in the top tercile; OI, L/S, ret7d mixed. Seen on both samples ->
  forward report-only column (DQV), not a rule. CLOSED OPEN.
+
+## DQX2 delist_short hold path at the notice (think-through 05:0x UTC 12-01, before any run)
+No chat records (source DQL2; DSW/DSS on proxy-A entries). DSW: drift >= .9 in by S-48h, tails start at entry or mid-hold, stops hurt (DSS: 6/8 stop-outs retraced). At the notice the clock changes:
+ entry is later (A preceded the notice by a median 51 h) and holds are 45-118 h in 2026, so 'front-loaded' may now mean the first hours after OUR entry, or the drift may be mostly gone before it.
+Unstated: who sells after the notice is spot holders before spot delisting + perp longs closing; after the bulk leaves, the last days are thin and squeezable (who is trapped: late shorts).
+ So an exit at entry + X h (X from explore's path) could keep most of the drift and skip the thin end. Rule: X = the first hour where explore's median cumulative P&L reaches 80 % of its S-24h value,
+ frozen, then confirm book vs S-24h ONE look. Form c (size cut on a run-up) is close to DSS's stop (which hurt): expect it to fail; run it only if a/b show tails come late.
+Change my mind: confirm SR with the early exit >= S-24h's + .1 AND worst event better -> candidate prereg for the ledger (report-only column); else the frozen S-24h stays.

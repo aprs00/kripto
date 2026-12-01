@@ -13272,24 +13272,32 @@
    "group": "T",
    "title": "delist_short hold path at the PUBLIC notice: where is the drift and where are the squeezes in notice time, and does an earlier exit raise SR without tuning?",
    "src": "DQL2 12-01 (dql2 legs at the notice), DSW 11-29 (was on proxy-A entries, lookahead-inflated: new angle = honest notice clock)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T04:54",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: mean / median cumulative short P&L by hours since entry (0..lead) and by share of the hold, 91 notice events, explore 2024 / confirm 2025+; tail events (< -30 %) located on the same clock",
-     "status": "planned"
+     "status": "done",
+     "result": "66 uncrowded notice events: median path explore h0 -.1, h4 4.0, h6 5.9 %, then back to 2.5-3.3 by h9-12, final 7.2 %; confirm h6 mean 5.6 / median 7.3 %, dips to 0-4 % by h24-72, final 9.2/9.8 %. The post-notice dump runs ~6 h after our entry. 17 of 91 events go below -30 % at some hour; 7 of them end positive (VIDT -117 -> +40, SLERF -179 -> +40, TANSSI -78 -> +38): squeezes are mostly round trips (as DSS), located anywhere from h4 to 95 % of the hold",
+     "date": "2026-12-01",
+     "evidence": "dqx2_a"
     },
     {
      "id": "b",
      "what": "b: one exit rule frozen on explore (e.g. cover at entry + min(lead-24, X) h with X from explore's path) vs S-24h: book SR, DD, worst event on confirm; one look",
-     "status": "planned"
+     "status": "done",
+     "result": "X frozen on explore by the pre-written rule (first hour median >= 80 % of final) = 6 h. Confirm (n 52, one look): entry+6h SR 1.90 vs S-24h 1.05, DD -3.8 vs -15.6, worst -27 vs -154 %, ann 10.8 vs 17.8 % at 7.5 %/event -> passes my rule (+.1 SR, better worst) AT ON-TIME ENTRY ONLY. Entry delay is the dominant variable: each hour late costs ~1.5-2 pp/event (confirm 1 h: -2.2 pp mean, t -4.9, 79 % worse; 2 h -3.1, 4 h -5.1); 6h-exit book at 1 h late 1.37 vs .75, at 2 h late .41 vs .63 (fails). DQ4b (is3_dq4b.py, dq4b.json): live 4h bars vs the hourly ledger on the 91 REAL notices: -1.87 pp/event (entry lag alone -1.34, t -1.5), not DQ4's +.03 (proxy events). Rule written in notes before the run, not L.prereg'd separately",
+     "date": "2026-12-01",
+     "evidence": "dqx2_b"
     },
     {
      "id": "c",
      "what": "c: squeeze guard as a size rule, not a stop: cut size when the coin is up >= Y % from entry (Y frozen on explore), book SR/DD on confirm vs the frozen spec; report how many events it touches",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a size cut on a run-up locks in round trips: 7 of 17 events that went below -30 % ended positive (form a), DSS's stop already hurt (6/8 retraced); nothing in the path supports it, and the money is in entry timing (b)",
+     "date": "2026-12-01"
     }
    ],
    "added": "2026-12-01"
