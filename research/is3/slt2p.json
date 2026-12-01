@@ -1,0 +1,134 @@
+{
+ "a": {
+  "uncapped": {
+   "fills": 1359,
+   "batch_p99": 11.0,
+   "batch_max": 16,
+   "max_open": 16,
+   "worst_standalone_loss%": 40.0,
+   "worst_group_loss%": 20.0,
+   "explore": {
+    "ann%": 12.19,
+    "worst_day%": -2.36
+   },
+   "confirm": {
+    "ann%": 17.7,
+    "worst_day%": -4.61
+   }
+  },
+  "N5": {
+   "fills": 1163,
+   "batch_p99": 5.0,
+   "batch_max": 5,
+   "max_open": 9,
+   "worst_standalone_loss%": 22.5,
+   "worst_group_loss%": 11.2,
+   "explore": {
+    "ann%": 11.05,
+    "worst_day%": -2.36
+   },
+   "confirm": {
+    "ann%": 16.26,
+    "worst_day%": -4.61
+   }
+  },
+  "N10": {
+   "fills": 1327,
+   "batch_p99": 10.0,
+   "batch_max": 10,
+   "max_open": 13,
+   "worst_standalone_loss%": 32.5,
+   "worst_group_loss%": 16.2,
+   "explore": {
+    "ann%": 11.62,
+    "worst_day%": -2.36
+   },
+   "confirm": {
+    "ann%": 17.56,
+    "worst_day%": -4.61
+   }
+  }
+ },
+ "b": {
+  "uncapped": {
+   "explore_2023H2_24": {
+    "SR": 2.7,
+    "ann%": 71.1,
+    "vol": 0.264,
+    "mdd%": -16.3,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1,
+    "p_kill_1y": 0.045
+   },
+   "confirm": {
+    "SR": 1.74,
+    "ann%": 45.3,
+    "vol": 0.26,
+    "mdd%": -20.8,
+    "worst1d%": -5.9,
+    "worst7d%": -14.0,
+    "p_kill_1y": 0.162
+   }
+  },
+  "N5": {
+   "explore_2023H2_24": {
+    "SR": 2.64,
+    "ann%": 69.2,
+    "vol": 0.262,
+    "mdd%": -16.4,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1,
+    "p_kill_1y": 0.045
+   },
+   "confirm": {
+    "SR": 1.71,
+    "ann%": 44.5,
+    "vol": 0.261,
+    "mdd%": -21.4,
+    "worst1d%": -5.9,
+    "worst7d%": -14.0,
+    "p_kill_1y": 0.168
+   }
+  },
+  "N10": {
+   "explore_2023H2_24": {
+    "SR": 2.67,
+    "ann%": 70.4,
+    "vol": 0.263,
+    "mdd%": -16.3,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1,
+    "p_kill_1y": 0.044
+   },
+   "confirm": {
+    "SR": 1.73,
+    "ann%": 45.2,
+    "vol": 0.261,
+    "mdd%": -20.9,
+    "worst1d%": -5.9,
+    "worst7d%": -14.0,
+    "p_kill_1y": 0.163
+   }
+  },
+  "no_sleeve": {
+   "explore_2023H2_24": {
+    "SR": 2.42,
+    "ann%": 63.3,
+    "vol": 0.262,
+    "mdd%": -16.6,
+    "worst1d%": -4.6,
+    "worst7d%": -9.1,
+    "p_kill_1y": 0.052
+   },
+   "confirm": {
+    "SR": 1.39,
+    "ann%": 36.4,
+    "vol": 0.263,
+    "mdd%": -26.2,
+    "worst1d%": -6.6,
+    "worst7d%": -14.3,
+    "p_kill_1y": 0.234
+   }
+  }
+ }
+}

@@ -2867,3 +2867,11 @@ SLT a-c (is3_slt.py, slt.json): live ladder skips sub-min orders -> $100 twin ha
 No chat records. SLT's twin path reached -26 % once in 2023H2-26; one path says little, the 30-d block bootstrap (SVT's p_kill) gives the 1-y chance. Unstated: the twin and the big split share
  one kill rule; a twin-only kill change would be a size-specific rule with no general reason. Change my mind: twin P(kill) <= .05 -> the -26 % was one bad block, no STATUS warning.
 SKT a-c (is3_skt.py, skt.json): P(kill 1y) $200 twin .234/.135 vs $1,000 split .019/.006. STATUS warns. CLOSED OPEN.
+
+## SLT2P E2d-safe ladder sleeve for the $100 twin account (think-through 22:5x UTC 12-01, before any run)
+No chat records. Live twin BN account ($100) has no ladder (2.9 % = $2.90 < $5 min). A 5 %/order sleeve ($5) trades only symbols with minimum <= $5 (not BTC/ETH).
+ E2d bound: worst same-minute batch x 50 % loss x size <= 25 % kill. Unstated: the kill is ONE combined group kill on $200 (risk.kill_groups), so the bound in group terms is
+ N x .5 x $5 <= $50 (N <= 20), while held positions add: kept() admits a batch when < 5 are open, so max open = 4 + N. I judge safety on the stricter standalone form
+ (4+N) x .5 x .05 <= .25 of the $100 account -> N <= 6; N = 5 is safe both ways, N = 10 only in group terms. Expected: batches > 5 are rare (cascade days), and those are the
+ ladder's best days, so the cap costs some P&L. Change my mind: capped sleeve SR gain < .15 in either sample -> twin runs without a ladder (rule c written at refill).
+SLT2P a-c (is3_slt2p.py, slt2p.json): N5 per-minute cap at 5 % ($5): max open 9 -> 22.5 % worst standalone (E2d-safe); twin SR 2.42->2.64 / 1.39->1.71, P(kill 1y) .234->.168 confirm. Rule c passes -> build (SLT3).

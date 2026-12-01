@@ -14904,24 +14904,33 @@
    "group": "T",
    "title": "Precheck: an E2d-safe ladder sleeve for the $100 twin account ($5 orders = 5 %, so cap new fills per minute)",
    "src": "SLT/SKT 12-01: twin without ladder SR 1.85, P(kill 1y) .23; with research's ladder 2.17 / .16; ladder.py: SLOTS does not bound the same-minute batch (E2d)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T21:26",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: from is3_e2risk fills: distribution of same-minute fill batch sizes 2021-26; ladder P&L at 5 %/order with at most N new fills per minute (N = 5, 10: N x .5 x .05 <= .25 at N 10), fills dropped in arrival order, explore 2021-24 / confirm 2025-26",
-     "status": "planned"
+     "status": "done",
+     "result": "kept fills on <=$5-min names 1359, batch p99 11 max 16 (max open 16 = 40 % of a $100 acct at -50 %); N5: 1163 fills, max open 9 = 22.5 % standalone / 11 % of the $200 group (E2d-safe), sleeve 11.1/16.3 %/yr vs uncapped 12.2/17.7 (explore 21-24/confirm 25-26); N10 max open 13 = 32.5 % standalone -> not safe standalone. N5 is the rule.",
+     "date": "2026-12-01",
+     "evidence": "slt2p"
     },
     {
      "id": "b",
      "what": "b: twin split ($100+$100) SR, mdd, P(kill 1y) with the capped sleeve vs no sleeve (SLT series), same samples",
-     "status": "planned"
+     "status": "done",
+     "result": "twin $100+$100 (SLT series) + N5 sleeve: SR 2.42->2.64 (2023H2-24), 1.39->1.71 (2025-26); mdd -26.2->-21.4 %; P(kill 1y) .052->.045, .234->.168. N10 ~same (2.67/1.73). Sleeve P&L not vol-scaled (kill-bound).",
+     "date": "2026-12-01",
+     "evidence": "slt2p"
     },
     {
      "id": "c",
      "what": "c: rule written now: build (research session: ladder.py batch cap for books < $173 equity) only if the capped sleeve adds >= .15 SR in BOTH samples and lowers twin P(kill 1y); else SLT2 stays LOW and the twin runs without a ladder",
-     "status": "planned"
+     "status": "done",
+     "result": "rule c passes: N5 +.22/+.32 SR in both samples and lower P(kill) -> build ladder.py per-minute new-fill cap 5 at 5 %/order for books whose 2.9 % order is below the minimum (twin small:split@bn). Size picked by the E2d bound written before the run, not tuned.",
+     "date": "2026-12-01",
+     "evidence": "slt2p"
     }
    ],
    "added": "2026-12-01"
