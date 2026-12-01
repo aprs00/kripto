@@ -2622,3 +2622,10 @@ DQL2 c (is3_dql2c.py, dql2_c.json): +8 HL-only delistings lift SR .96 -> 1.15 bu
 ## FSCM fspread month-end review 2026-11 (04:5x UTC 12-01; mechanical, no chat records)
 FSCM a (fscp_ab.json): ratio 06..11 = 4.29/4.30/3.12/2.89/2.40/2.79, streak 0, 6-m net +1.03 % -> ok (pair panel ends 11-28: bnall is weekly). is3_fscp now refreshes fscp_c.json for fspread_review.
 FSCM b (is3_fscm_b.py, fscm_b.json): live 17 d income/cost 2.77 vs backtest 3.13; funding .97 vs .83 % of book; live holds ~40 % more pair-days (universe/band). No fault. CLOSED OPEN; next 12-31.
+
+## DQB2 delist_short funding filter at the notice (think-through 04:5x UTC 12-01, before any run)
+No chat records (source DQL2/DQN). The [-10,5) bp/d bucket came from DSQ on proxy-A entries (lookahead-inflated): '<-10' = shorts already crowded -> squeeze risk (DSQ's mechanism);
+ '>5' = longs paying = the coin is still bid (perhaps a squeeze/pump in progress, or a thin perp whose funding sits at the cap) - the reason to exclude >5 was never written down. At the notice the filter drops 25/91.
+Unstated: crowding matters for the TAIL, not the median; a filter that removes 27 % of events to dodge 1-2 squeezes costs ~27 % of the forward test's speed (the look needs >= 30 traded).
+Rule written before running: drop the filter (or a bucket of it) only if bucket-free >= bucket on explore (2024, n 18) AND the dropped bucket's mean > 0 in BOTH samples; else keep as is.
+ A '>5'-only change is a separate hypothesis judged the same way. Change my mind on the mechanism: if '<-10' events are NOT worse in the tail (worst-decile share) in both samples, the squeeze story is not what the filter does.

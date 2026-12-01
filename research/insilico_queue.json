@@ -13233,14 +13233,17 @@
    "group": "T",
    "title": "delist_short's funding-bucket filter at the PUBLIC notice: keep, drop or replace it? (it drops 25/91 notice events; mixed-sign: explore uncrowded .77 vs all -.04, confirm 1.05 vs 1.57)",
    "src": "DQL2 12-01 (research/is3/dql2_a.json side fact), DQN 'crowding filter decided on explore'",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T04:54",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per-event P&L at the notice vs trailing-3d funding at entry as a continuous dose-response (91 events, explore 2024 / confirm 2025+), by bucket incl. >5 and <-10; decision rule written before: drop the filter only if bucket-free >= bucket on explore AND the dropped buckets' mean > 0 in both samples",
-     "status": "planned"
+     "status": "done",
+     "result": "91 notice events: no funding dose-response (Spearman pre_bp vs pnl .06 explore / .04 confirm; quintiles 8.5/7.2/4.4/11.5/10.6 % mean). Buckets confirm: [-10,5) n 52 +9.0 %, >5 n 16 +11.9 % (median 20.6), -50..-10 n 4 +13.1; explore dropped n 4 (XEM -64 %). Books: uncrowded SR .96 (66 ev), all 1.22 (91), [-10,inf) 1.30 (84), drop>5 .90. Pre-written rule (drop only if bucket-free >= bucket on explore AND dropped mean > 0 in both): explore -.04 vs .77, fails -> KEEP. Filter has no support at the notice but explore n 4 cannot overturn it; the forward ledger scores untraded buckets too, so it tests the filter for free",
+     "date": "2026-12-01",
+     "evidence": "dqb2_a"
     },
     {
      "id": "b",
