@@ -15223,7 +15223,7 @@
    "group": "T",
    "title": "LT40S data path: standalone public kline-websocket bar source (kripto/klws.py), tested, known answer vs REST; not wired into the ladder service",
    "src": "LT40P spec (lt40s_spec.json): 40-coin REST loop has no slack; /market/stream verified 12-01",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T23:37",
    "sessions": 1,
    "forms": [
@@ -15238,15 +15238,24 @@
     {
      "id": "b",
      "what": "b: known answer: run it 4 min on the 40 current top-volume coins, compare every closed bar with REST klines for the same minutes (low, close exact), count missing minutes",
-     "status": "planned"
+     "status": "done",
+     "result": "40 top-volume coins x ~4 min: 199 closed bars == REST klines (low, close) exactly, 0 missing, 1 connect, 0 errors",
+     "date": "2026-12-01",
+     "evidence": "lt40w_b"
     },
     {
      "id": "c",
      "what": "c: footprint (RSS, CPU) and the exact wiring left for the research session written into lt40s_spec.json",
-     "status": "planned"
+     "status": "done",
+     "result": "footprint .86 CPU s/min, feed RAM small (probe RSS 453 MB incl. the bnall panel); wiring steps + tests written into lt40s_spec.json klws_built",
+     "date": "2026-12-01",
+     "evidence": "lt40w_b"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "kripto/klws.py public kline-ws bar source built + tested; known answer vs REST exact on 40 coins; wiring left to the LT40S research build",
+   "closed": "2026-12-01"
   }
  ]
 }

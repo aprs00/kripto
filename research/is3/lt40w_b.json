@@ -1,0 +1,16 @@
+{
+ "coins": 40,
+ "bars_compared": 199,
+ "mismatch": [],
+ "n_mismatch": 0,
+ "missing": [],
+ "n_missing": 0,
+ "bars_per_coin": [
+  4,
+  5
+ ],
+ "connects": 1,
+ "errors": [],
+ "cpu_s_per_min": 0.86,
+ "max_rss_mb": 453
+}

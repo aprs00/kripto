@@ -125,6 +125,7 @@ kripto/bn.py          public Binance fapi client      kripto/venue_bn.py   Binan
 kripto/live.py        always-on watcher: marks every 20 s, kill switch, live equity, heartbeat (kripto-live.service)
 kripto/collect.py     hourly non-backfillable HL data (top-account positions, L2) -> data/hl/positions, data/hl/l2
 kripto/venue_pair.py  two-venue books (`<entry>@pair`, legs <COIN>@hl/<COIN>@bn; fspread_hold@pair) + two-account main book `main@pair`, daily, inside the hourly step
+kripto/klws.py        public Binance kline-websocket closed-bar feed (LT40W; not wired yet, for LT40S)
 kripto/flow.py        always-on HL trade-flow websocket collector (kripto-flow.service) -> data/hl/flow (per coin per minute)
 kripto/liq.py         always-on Binance liquidation-print websocket collector (kripto-liq.service, /market/ws path) -> data/bn/liq
 kripto/ladder.py      always-on resting-ladder paper book on Binance (kripto-ladder.service; books shadow:/small:ladder@bn + overlay sleeve of main_bn via the `sleeve` table; heartbeat meta.ladder_tick)

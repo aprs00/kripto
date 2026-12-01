@@ -2904,3 +2904,4 @@ LT40 a/b (is3_lt40.py, lt40_explore.json): ranks 21-40 per-fill +99/+94 bp (= to
 LT40 c/d: capped top-40 5.5 % confirm SR 3.07 vs live 2.08 but mark-low -15.41 vs -15.12 limit -> FAIL by .3 pp (tail = size; breadth helps at equal size). CLOSED OPEN; LT40S forward shadow at 2.9 % in backlog (websocket klines needed).
 LT40P a-c (lt40p_b.json, lt40s_spec.json): ws klines needed (42 req/min REST no slack); .87 fills/d, MDE 123 bp at 1 y -> disaster clause -77/-5 bp at 40/80 fills; spec written. CLOSED FEATURE.
 LT40D a-c (lt40d.json): 2025 ranks 21-40 loss = 2025-10-10 only (ex it +155 bp/fill). CLOSED OPEN.
+LT40W a-c (kripto/klws.py, tests/test_klws.py, lt40w_b.json): ws closed bars == REST exactly (40 coins, 199 bars, 0 missing). CLOSED FEATURE; wiring in lt40s_spec.json.

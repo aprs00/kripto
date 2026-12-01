@@ -39,5 +39,16 @@
   "disaster": "stop (retire the shadow) if mean net per fill < -77 bp at 40 fills or < -5 bp at 80 fills (lt40p_b.json, 2.5 % day-block bootstrap bounds of the 2025-26 replica)",
   "power": "MDE80 for the ranks 21-40 mean 248/175/123 bp at 90/180/365 d (mean 118): no pass test within a year; promotion only via the design.md gate on the book's own record"
  },
- "tail_note": "LT40D: ranks 21-40's 2025 per-fill loss is the 2025-10-10 cascade alone (18 fills, avg -1,770 bp; ex that day +155 bp); thin names lose ~1.8x top-20's per fill in a crash, which is what the 5/min cap bounds"
+ "tail_note": "LT40D: ranks 21-40's 2025 per-fill loss is the 2025-10-10 cascade alone (18 fills, avg -1,770 bp; ex that day +155 bp); thin names lose ~1.8x top-20's per fill in a crash, which is what the 5/min cap bounds",
+ "klws_built": {
+  "module": "kripto/klws.py (LT40W, tests/test_klws.py)",
+  "known_answer": "12-01 23:4x: 40 coins x ~4 min, 199 closed bars == REST klines (low, close) exactly, 0 missing, 1 connect, 0 errors, 0.86 CPU s/min (research/is3/lt40w_b.json)",
+  "wiring_left": [
+   "ladder.main: feed = klws.KlineFeed(union of book universes).start(); restart the feed when the universe changes (daily)",
+   "Ladder.update_bars(coin): first call per coin = REST history (WIN + 2, as today, once per coin per restart); later calls take feed.new_bars(coin, b[-1][0]) instead of REST; if feed.age_s() > 120 or a coin's last_open lags > 2 min: REST for that coin (log it)",
+   "keep the `int(r[6]) < now` closed-bar rule's equivalent: the feed only stores k.x bars, so nothing changes in hit judging",
+   "heartbeat meta.ladder_tick: add ws_age_s and ws_errors; scripts.health WARN if ws_age_s > 180 while the service is up",
+   "tests: fake feed injected into Ladder (no network): bars from feed == bars from FakeBN REST give the same fills (existing ladder tests re-run with the feed)"
+  ]
+ }
 }
