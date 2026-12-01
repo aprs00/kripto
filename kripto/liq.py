@@ -84,6 +84,21 @@ def compact(d=None, today: str | None = None):
         f.unlink()
 
 
+def compact_due(d=None, today: str | None = None) -> bool:
+    """A closed day's JSONL is waiting to be compacted."""
+    d = d or LIQ_DIR
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    return any(f.stem < today and f.name != "gaps.jsonl" for f in d.glob("*.jsonl"))
+
+
+def compact_in_child() -> int:
+    """Run compact() in a short-lived child so the collector never holds pandas/pyarrow's peak (12-01: the 14-day-old
+    process, ~200 MB resident, was OOM-killed at the 00:00 compaction against MemoryMax 250M)."""
+    import subprocess
+    import sys
+    return subprocess.run([sys.executable, "-c", "from kripto.liq import compact; compact()"], timeout=600).returncode
+
+
 def load(day_from: str | None = None) -> pd.DataFrame:
     """All recorded liquidations (closed days + today's open file)."""
     parts = [pd.read_parquet(p) for p in sorted(LIQ_DIR.glob("*.parquet")) if not day_from or p.stem >= day_from]
@@ -128,7 +143,10 @@ async def run_forever():
                     if now - last_flush >= 60:
                         write_rows(buf)
                         buf = []
-                        compact()
+                        if compact_due():
+                            rc = compact_in_child()
+                            if rc:
+                                print(f"{time.strftime('%FT%TZ', time.gmtime())} compaction child exit {rc}", flush=True)
                         last_flush = now
                         heartbeat({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "events_total": n_total,
                                    "last_event": last_event and time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(last_event / 1000)),

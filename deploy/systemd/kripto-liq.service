@@ -7,6 +7,6 @@ ExecStart=%h/kripto/.venv/bin/python -m kripto.liq
 Restart=always
 RestartSec=30
 Nice=10
-MemoryMax=250M
+MemoryMax=600M
 [Install]
 WantedBy=default.target

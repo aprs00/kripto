@@ -93,3 +93,12 @@ def test_trade_size_buckets_use_each_takers_net_per_minute():
     b = F.Agg()
     b.add(_t(9, T0 + 1000, "B"), now=T0 / 1000)                             # a print without addresses: no buckets, no crash
     assert b.pop_done(now=(T0 + 60000) / 1000 + F.GRACE_S + 1)[0]["tsz"] == ""
+
+
+def test_compact_due(tmp_path):
+    from kripto import flow
+    (tmp_path / "gaps.jsonl").write_text("{}\n")
+    (tmp_path / "2026-12-01.jsonl").write_text("")
+    assert not flow.compact_due(d=tmp_path, today="2026-12-01")
+    (tmp_path / "2026-11-30.jsonl").write_text("")
+    assert flow.compact_due(d=tmp_path, today="2026-12-01")

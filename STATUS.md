@@ -1,6 +1,8 @@
-HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. The 11-30 13:13 weekly usage limit no longer blocks sessions (review 19:37 and research 20:13 ran after it), so InSilico has work again.
+HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Liquidation collector was OOM-killed at 00:00 (≈30 s of data lost); fixed 00:40.
 
-_Updated 2026-11-30 20:45 UTC (review, watchdog call; earlier content from 20:15 / 19:45 / 08:40). Detail: journal/2026-11-30.md._
+_Updated 2026-12-01 00:50 UTC (review, watchdog call; earlier content from 11-30). Detail: journal/2026-12-01.md._
+
+**Review 00:40 (watchdog: liquidation collector killed for memory):** the Binance liquidation collector ran out of its memory limit while packing yesterday's file at midnight, restarted on its own 30 s later and lost only those seconds. The order-flow collector was 4 % from the same failure. Both now do the midnight packing in a separate short-lived process and have more headroom; both restarted and recording. Monthly risk scaling done (HL main ×0.83, Binance main ×1.15; the Books table below still shows ×0.87 / ×1.16). Nothing held back.
 
 **Review 20:40 (watchdog: InSilico queue empty):** sessions are running again after the weekly-limit message, so the 19:40 reason for leaving the queue empty no longer holds. I added one item, DQX, that serves money rather than another study: it clears the three blockers (does the announcement proxy peek ahead, which data covers the events, what daily entry costs) before the walk-forward that would let the delisting-short book into the main Binance book. Trader ran 20:04, live watcher clean, collector errors 0, nothing held back.
 

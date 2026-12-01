@@ -172,6 +172,21 @@ def compact(d=None, today: str | None = None):
         f.unlink()
 
 
+def compact_due(d=None, today: str | None = None) -> bool:
+    """A closed day's JSONL is waiting to be compacted."""
+    d = d or FLOW_DIR
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    return any(f.stem < today and f.name != "gaps.jsonl" for f in d.glob("*.jsonl"))
+
+
+def compact_in_child() -> int:
+    """compact() in a short-lived child: the collector never keeps pandas/pyarrow's compaction peak (12-01: resident
+    480 MB of the 500 MB cap after 15 days of in-process compactions; kripto-liq was OOM-killed the same way)."""
+    import subprocess
+    import sys
+    return subprocess.run([sys.executable, "-c", "from kripto.flow import compact; compact()"], timeout=900).returncode
+
+
 def top_coins(n: int = TOP_N) -> list[str]:
     from .hl import HL
     uni = data.hl_universe(HL(min_interval=max(3.0, float(os.environ.get("KRIPTO_HL_INTERVAL", "3.0")))))
@@ -227,7 +242,10 @@ async def run_forever():
                     if now - last_flush >= 60:
                         rows = agg.pop_done(now)
                         write_rows(rows)
-                        compact()
+                        if compact_due():
+                            rc = compact_in_child()
+                            if rc:
+                                print(f"{time.strftime('%FT%TZ', time.gmtime())} compaction child exit {rc}", flush=True)
                         last_flush = now
                         ok = sum(r["chk_ok"] for r in rows)
                         bad = sum(r["chk_bad"] for r in rows)

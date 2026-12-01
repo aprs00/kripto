@@ -28,3 +28,12 @@ def test_write_and_compact_roundtrip(tmp_path):
     df = pd.read_parquet(tmp_path / f"{day}.parquet")
     assert len(df) == 1 and df["sym"].iloc[0] == "AKEUSDT"
     assert not (tmp_path / f"{day}.jsonl").exists() and (tmp_path / "gaps.jsonl").exists()
+
+
+def test_compact_due(tmp_path):
+    (tmp_path / "gaps.jsonl").write_text("{}\n")
+    assert not liq.compact_due(d=tmp_path, today="2026-12-01")
+    (tmp_path / "2026-12-01.jsonl").write_text("")
+    assert not liq.compact_due(d=tmp_path, today="2026-12-01")      # today is still open
+    (tmp_path / "2026-11-30.jsonl").write_text("")
+    assert liq.compact_due(d=tmp_path, today="2026-12-01")
