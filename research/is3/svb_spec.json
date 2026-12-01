@@ -34,7 +34,7 @@
   ]
  },
  "engine_change": "run_books takes a list of allocation books per venue instead of one `main` (sizes from risk.json alloc_books = {\"hl\": {\"split@hl\": 500}, \"bn\": {\"split@bn\": 500}}), each with its own scale multiplier; signature/alloc_sig per book as today",
- "tracker": "scripts/live_vs_backtest --main replays split@hl / split@bn as main / main_bn x split_scale in the SAME commit (CLAUDE.md: a tracker changes with the rule it tracks)",
+ "tracker": "scripts/live_vs_backtest --main replays split@hl / split@bn as main / main_bn x split_scale in the SAME commit (CLAUDE.md: a tracker changes with the rule it tracks) | SVB4 12-01: live_vs_backtest --main already prints 'split x s (virtual)' (split_row); after the build replace it by the split@hl / split@bn main-book replays",
  "not_needed": "venue_pair accounts/transfers: no cross-account hedge, so no transfers (STK showed why the pair legs stay out)",
  "evidence_now": "scripts.split_line already prints the virtual x s line from the main/main_bn ledgers (SVBP a); the built book replaces it with real fills",
  "simplest_alternative_rejected": "raising main_scale of main and main_bn by x1.42: each book alone would run at ~33 % vol with its own 25 % kill (P(either kill 1 y) .35, SVT b)"

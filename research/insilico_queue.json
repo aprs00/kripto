@@ -14472,27 +14472,39 @@
    "group": "T",
    "title": "SVB piece 4: the tracker before the book: live_vs_backtest --split replays the split (.5/.5 x split_scale of the main replays) against the split_line virtual live line",
    "src": "SVBP c 12-01 (by hand: corr .90, TE 80 bp/d), CLAUDE.md 'a tracker changes with the rule it tracks'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:26",
    "sessions": 0,
    "forms": [
     {
      "id": "a",
      "what": "a: scripts/live_vs_backtest.py --split: per day replay = s x (.5 r_main_replay + .5 r_main_bn_replay), live = split_line's scaled line; table + corr / TE / returns",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts/live_vs_backtest --main now ends with a 'split x s (virtual)' row: s x (.5 main + .5 main_bn) of live ledger and replay daily returns (s = risk split_scale, else svt s_now); all days: 22 d live -3.60 vs replay -9.15 %, corr .86, TE 81 bp (11-10..12 the replay traded, live not yet)",
+     "date": "2026-12-01",
+     "evidence": "svb4"
     },
     {
      "id": "b",
      "what": "b: known answer: the --split numbers equal SVBP c's hand computation (svbp_c.json) on the same days",
-     "status": "planned"
+     "status": "done",
+     "result": "known answer: --since 2026-11-12 gives 19 d, -3.60 vs -6.48 %, corr .90, TE 79.7 bp = SVBP c's hand computation (79.8, rounding)",
+     "date": "2026-12-01",
+     "evidence": "svb4"
     },
     {
      "id": "c",
      "what": "c: tests for the combination function (synthetic two-book daily tables -> split row) and one end-to-end run; when SVB is built the live side switches from the virtual line to the split@hl / split@bn ledgers (note in svb_spec.json)",
-     "status": "planned"
+     "status": "done",
+     "result": "tests/test_lvb_split.py (combination known answer, < 3 days -> None); full pytest passes; svb_spec tracker note: after the build replay split@hl / split@bn as main books and drop the virtual row",
+     "date": "2026-12-01",
+     "evidence": "svb4"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "the split has a tracker before it is a book: live_vs_backtest --main prints the virtual split vs its replay (corr .90 on 19 common trading days)",
+   "closed": "2026-12-01"
   }
  ]
 }

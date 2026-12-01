@@ -172,12 +172,25 @@ def replay(name: str, sc: dict, venue: str, start_bar: pd.Timestamp, coins: list
 MAIN_BOOKS = {"hl": "main", "bn": "main_bn", "pair": "main@pair"}
 
 
+def split_row(a: tuple[pd.Series, pd.Series], b: tuple[pd.Series, pd.Series], s: float) -> dict | None:
+    """SVB4 (insilico 2026-12-01): the steady-vol split (backlog SVB) before it is a book: live = s x (.5 main + .5 main_bn) daily
+    ledger returns (= scripts.split_line's virtual line), replay = the same on the two books' replays. a, b = (live, replay) per book.
+    When split@hl / split@bn exist, replay them as main books instead (research/is3/svb_spec.json tracker)."""
+    days = a[0].index.intersection(b[0].index)
+    if len(days) < 3:
+        return None
+    lv = s * (0.5 * a[0].reindex(days) + 0.5 * b[0].reindex(days))
+    bt_ = s * (0.5 * a[1].reindex(days) + 0.5 * b[1].reindex(days))
+    return {"book": f"split x{s:.2f} (virtual)", "days": len(days), "ret_live%": round(100 * ((1 + lv).prod() - 1), 2),
+            "ret_bt%": round(100 * ((1 + bt_).prod() - 1), 2), "corr": round(float(lv.corr(bt_)), 2), "te_bp": round(1e4 * float((lv - bt_).std()), 1)}
+
+
 def main(only: list[str], since: str | None = None, daily: bool = False, mains: bool = False):
     """Shadow books (default) or, with mains=True, the main books and their small twins (LVB, 2026-11-28)."""
     since_ts = pd.Timestamp(since, tz="UTC") if since else None
     cfg, risk = P.load_cfg()
     c = _db()
-    rows = []
+    rows, pairs = [], {}
     jobs = []   # (book, venue, build(panel, start_bar) -> raw targets, coins)
     if not mains:
         for name, sc in cfg.items():
@@ -236,6 +249,7 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
         if len(days) == 0:
             continue
         lr, br = live_ret.reindex(days), bt_day.reindex(days)
+        pairs[book] = (lr, br)
         eq_mean = float(live.mean())
         mf = fills[~sleeve]
         live_fee = float(mf["fee"].sum())
@@ -260,6 +274,12 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
             row["sleeve_fills"] = int(sleeve.sum())
             row["sleeve_turn"] = round(float((fills.loc[sleeve, "size"].abs() * fills.loc[sleeve, "px"]).sum()) / eq_mean, 3)
         rows.append(row)
+    if mains and "main" in pairs and "main_bn" in pairs:
+        from scripts import split_line
+        sc = float(risk.get("split_scale") or split_line.steady_scale() or 1.0)
+        r = split_row(pairs["main"], pairs["main_bn"], sc)
+        if r:
+            rows.append(r)
     out = pd.DataFrame(rows)
     with pd.option_context("display.width", 200, "display.max_columns", 30):
         print(out.to_string(index=False))

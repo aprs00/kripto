@@ -2828,3 +2828,4 @@ No chat records. At x1.42 every target is 42 % larger, so names near half the mi
  $10/$100 = .10, so HL main barely trades (SML: legs frozen at .05 already); the BN account's $5 minimum is .05 at $100. A whole-$200 single-account twin halves the band. The ladder stays
  2.9 % (kill-bound, not vol-scaled) and is rounded up by SMX at small sizes. Rule written at refill (c). Same causal s series as SVT.
 SVB3 a-c (is3_svb3.py, svb3.json): twin = split $100/$100 x s (SR 2.17, deployed .70); rule c's hl_200 pick not used (CLAUDE.md twin = same targets). CLOSED OPEN.
+SVB4 a-c: live_vs_backtest split_row (virtual split vs replay; == SVBP c). CLOSED FEATURE.

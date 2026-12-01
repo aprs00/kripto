@@ -1,0 +1,25 @@
+{
+ "split_row_all": {
+  "days": 22,
+  "live%": -3.6,
+  "bt%": -9.15,
+  "corr": 0.86,
+  "te_bp": 80.6
+ },
+ "split_row_since_11_12": {
+  "days": 19,
+  "live%": -3.6,
+  "bt%": -6.48,
+  "corr": 0.9,
+  "te_bp": 79.7
+ },
+ "svbp_c_hand": {
+  "days": 19,
+  "live%": -3.6,
+  "bt%": -6.48,
+  "corr": 0.9,
+  "te_bp": 79.8
+ },
+ "code": "scripts/live_vs_backtest.split_row (row in --main)",
+ "tests": "tests/test_lvb_split.py"
+}
