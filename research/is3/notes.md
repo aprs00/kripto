@@ -2748,3 +2748,15 @@ DQMG (is3_dqmg.py, dqmg_a/b.json): auto successor match found 0 (method miss: FT
 ## T6F freeze T6E form b before 12-07 (11:1x UTC 12-01)
 No chat records. is3_t6b + placebo_ic / partial_ic / funding_spread (HL 1d funding - BN funding_all, 7-d; the pair panel ends 11-28 so not used); tests; dry: spread covers 173 of x's 174 coins/day.
  Hand check BTC 11-20 exact. CLOSED FEATURE. No return joined (guard).
+
+## STK three shipped books stacked in two venue accounts (think-through 19:0x UTC 12-01, before any number)
+No chat records (source OVL 11-27, ALT 11-29, KS1). Question: one $1,000 as HL $500 (HL main at its live weights on $500 + the pair's HL legs at the pair's $1,000 notional)
+ and BN $500 (main_bn flow/blend_nested x main_scale 1.153 + ladder sleeve 2.9 %/order + the pair's BN legs). Total = .5 R_main + .5 (R_bn + R_lad) + R_pair (pair legs re-based on $1,000).
+ Nothing searched: the weights are the live ones. Clock: every leg on 00-UTC daily bars; ladder fills booked on their fill day (exits <= 60 min later; fills after 23:00 spill = small, noted).
+ Unstated: stacking is leverage. The SR gain over the best home comes from the near-zero corr (OVL), but each ACCOUNT carries unhedged pair legs (the hedge sits in the other account), so the
+ account-level tail is what can kill it: a squeeze on the pair's short leg lands in one account while the gain lands in the other -> transfers (70 % rule) and the 40 % guard are the real constraints.
+ Who pays: same payers as each book (funding-spread receivers, flow/carry, cascade sellers); no new edge, only capital efficiency. Exit/when out: per book rules unchanged.
+ Change my mind: if stack SR <= best single home SR in confirm (2025-01..), or either account's worst 7-d < -25 %, or P(account -50 % in 2 y) > 5 % -> keep homes separate (c's rule as written in the queue).
+ Honest limit: every leg's config was chosen on data overlapping both samples (seen); the explore/confirm split only checks stability, it is not held-out evidence.
+STK a-d (is3_stk.py, stk.json): stack SR 2.77 (confirm 2.55 > HL main 2.21) but each $500 account holds .96x unhedged pair leg: worst 7-d -42 % (HL, 2024-11) / -34 % (BN, 10-10) -> b FAIL, c FAIL.
+ d (no pair legs, = OVL split with current configs): confirm SR 2.54, tails each book's own, $200 deployed .47 < .5 -> fails by .03. CLOSED OPEN; backlog SPL = report the split live (no build).

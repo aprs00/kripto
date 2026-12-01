@@ -13943,27 +13943,48 @@
    "group": "T",
    "title": "One $1,000 in two venue accounts holding all three shipped books stacked (HL main + pair HL legs on HL $500; main_bn mix + ladder + pair BN legs on BN $500): does it beat the best single home after costs, and can each account survive it? main@pair's capital alone earns ~2 %/yr",
    "src": "OVL 11-27 (all three equal-capital SR 2.26, DD -7.1, daily |corr| <= .07, never built as a book), ALT 11-29, X1d/KS1 account risk; owner 11-30: money, not studies",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T17:37",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: replica on ONE common clock (00-UTC days, hourly P&L where the legs are intraday): frozen live configs only (HL main blend_nested slow legs x main_scale, main_bn flow+blend_nested@bn x main_scale + ladder sleeve, fspread_hold at alloc .5), each account $500 with its own fees/funding/min orders; SR, cagr, DD, costs, turnover vs each home alone and vs three separate accounts; $1,000 AND $200 (small_acct_min + deployed share). No grid: the stack weights are the live ones, nothing searched",
-     "status": "planned"
+     "status": "done",
+     "result": "replica 2023-07..2026-10 (1,219 d), live configs x main_scale .832/1.153, ladder 2.9 %, pair .5 legs re-based 2x per $500 account; nothing searched. $1,000: STACK SR 2.77 / 46 %/yr / mdd -8.4 vs HL main 1.42, main_bn+ladder 2.16, pair 2.42 (5 %/yr), three $333 accounts 2.64; confirm 2025-26 STACK 2.55 vs best home HL main 2.21 (three accounts 2.55: the gain is diversification, the pair adds .8 %/yr in confirm). $200: 2.58 all / 1.54 confirm, deployed share .74",
+     "date": "2026-12-01",
+     "evidence": "stk"
     },
     {
      "id": "b",
      "what": "b: account-level risk written before the numbers: per account worst 1-d / 7-d, gross and margin use, bootstrap P(account -50 % within 2 y), transfers needed under venue_pair's 70 % rule and 40 % guard; FAIL if either account's worst 7-d < -25 % or P(-50 %) > 5 %",
-     "status": "planned"
+     "status": "done",
+     "result": "FAIL: unhedged pair legs = .96x each $500 account: HL acct vol 84 %, worst 7-d -42.3 % (2024-11-05..11, pair HL leg -23 % of $1,000), BN acct worst 7-d -34.1 % (2025-10-10 BN leg -13 % in a day), accounts corr -.92. With the 70 % transfer rule: 47 transfers in 3.3 y, 0 guard hits, P(account -50 % in 2 y) .0003 (no transfers .999). Rule worst 7-d < -25 % -> FAIL (daily closes; intraday worse)",
+     "date": "2026-12-01",
+     "evidence": "stk"
     },
     {
      "id": "c",
      "what": "c: rule written now, explore 2023-07..2024-12 / confirm 2025-01..2026-11 frozen: PASS = stack SR > best single home's SR in confirm AND (b) passes AND $200 deployed share >= .5; pass -> backlog item 0 for a research session (build as one two-account main book, design.md entry, gates per strategy unchanged, no WF since no new signal); fail -> write why (the pair's leverage need or an account's tail) and close",
-     "status": "planned"
+     "status": "done",
+     "result": "FAIL by the written rule: confirm STACK SR 2.55 > HL main 2.21 and $200 deployed .74, but b failed (account 7-d tails -42/-34 %). Not a build.",
+     "date": "2026-12-01",
+     "evidence": "stk"
+    },
+    {
+     "id": "d",
+     "what": "d (added after b, rule = c's three clauses unchanged; numbers seen in the same diagnostic run, so weaker): HL main on HL $500 + main_bn+ladder on BN $500, NO pair legs (the diagnosed tail)",
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "$1,000: SR 2.49 all / 2.54 confirm (> HL main 2.21) / 2.43 explore, 41 %/yr, mdd -8.3, worst 7-d -6.7; account tails = each book's own (-9.4/-10.3) -> b passes; $200 confirm SR 1.43 (main_bn small alone 1.57), deployed .47 < .5 -> c FAILS on deployment by .03 (HL $10 minimum on a $100 account). Equal-capital split = OVL's mix with current configs",
+     "date": "2026-12-01",
+     "evidence": "stk"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "diagnosed: stacking the pair's legs puts ~.96x unhedged leg exposure in each $500 account (worst 7-d -42/-34 %, b FAIL); the stack's SR gain over HL main (2.55 vs 2.21 confirm) is the main+main_bn diversification, the pair adds .8 %/yr in confirm. Split without the pair (d): $1,000 SR 2.54 confirm, tails = each book's own, but $200 deployed .47 < .5 -> rule fails by .03. Backlog SPL: report the live split as a number, no build",
+   "closed": "2026-12-01"
   }
  ]
 }
