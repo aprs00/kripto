@@ -24,7 +24,8 @@ LIVE0 = pd.Timestamp("2026-11-24 13:00", tz="UTC")     # first live ladder fill 
 
 def fetch(bn, coin, end_ms):
     f = OUT / f"{coin}.parquet"
-    rows, s = [], int(START.timestamp() * 1000)
+    old = pd.read_parquet(f) if f.exists() else None          # incremental: only minutes after the cached last bar
+    rows, s = [], int(START.timestamp() * 1000) if old is None or old.empty else int(old.o.max()) + 60_000
     while s < end_ms:
         k = bn.klines(f"{coin}USDT", "1m", start_ms=s, limit=1500)
         if not k:
@@ -33,6 +34,8 @@ def fetch(bn, coin, end_ms):
         s = int(k[-1][0]) + 60_000
     x = pd.DataFrame([(int(r[0]), float(r[3]), float(r[4]), int(r[6])) for r in rows], columns=["o", "l", "c", "ct"]).drop_duplicates("o")
     x = x[x.ct < end_ms]                                     # closed minutes only
+    if old is not None and not old.empty:
+        x = pd.concat([old.reset_index(drop=True), x], ignore_index=True).drop_duplicates("o").sort_values("o")
     x.index = pd.to_datetime(x.o, unit="ms", utc=True)
     x.to_parquet(f)
     return x
