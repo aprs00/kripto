@@ -13151,9 +13151,9 @@
    "group": "T",
    "title": "delist_short at the PUBLIC notice (honest SR ~.70): three formulations that could lift it above the .8 WF gate without lookahead, explore notices <= 2024 / confirm 2025+",
    "src": "backlog DQW 'revisit only with a new angle' (DQN/DQE 11-30: research/is3/dqn*.json, dqe*.json, dqhv_events.json)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T04:30",
-   "sessions": 2,
+   "sessions": 3,
    "forms": [
     {
      "id": "a",

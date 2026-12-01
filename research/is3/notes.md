@@ -2602,3 +2602,12 @@ No chat records. Live BN panel = UTC-anchored 4h bars; after the DQX fix entry i
 DQ4 a-c (is3_dq4.py, dq4.json): 4h vs hourly gap +.03 pp mean, band -7.4/+6.7 pp per event; no 1h change. CLOSED OPEN.
 DQN a-c (is3_dqn.py, dqn.json, dqn_book.json): 45 Binance notices (33 exact via binance.com announcement API) -> 91 events: at the notice +7.3/+8.1 % (n 62, t 2.2), book SR .70 vs 1.79 inflated.
  Decision: no DQW WF 12-01 (would fail gate/DSR, raise N); shadow + ledger stay. WF event file dqe_events_notice.json rebuilt with all 91 notices. CLOSED OPEN.
+
+## DQL2 delist_short at the public notice: lead filter / beta hedge / BN+HL book (think-through 04:5x UTC 12-01, before any run)
+No chat records (source: backlog DQW; DQN/DQE). Events = dqn.json rows (91 with real notice times, all 2024+), entry close of first full hour after the notice, exit S-24h, DQR sizes (7.5 % seasoned / 3.75 % young, max 8).
+Split as titled: explore S <= 2024-12-31 (18 events, 14 uncrowded: tiny), confirm 2025+. Descriptive already on disk: leads shrank (2024 median 173 h, 2026 102 h) and the uncrowded tercile curve is NOT monotone
+ (short lead 2 %, mid 13 %, long 8 %; all buckets: short lead BEST 12 %). So a: expect a lead filter to fail or to keep almost no 2026 events; I freeze 'lead >= explore median' and report the keep share.
+Unstated: who is trapped after a notice = holders who cannot use the spot exit after delisting, MMs pulling quotes; the drift is mostly the alt market's beta + idiosyncratic selling. DSQ's placebo failure says part is alt beta:
+ b hedges with trailing-30d beta to BTC and to an equal-weight large-alt basket (ETH SOL BNB XRP DOGE ADA LINK AVAX), entry/exit costs on the hedge leg 5 bp + 1.5 bp. If the idio part is the edge, SR rises because vol falls more than mean.
+c: HL events' entry is a volume-spike proxy (same family that was lookahead on BN): before using it, check first_seen vs the BN notice for coins on both venues; count each coin once (BN wins).
+Change my mind: any form whose confirm book SR < .8 or confirm mean per event <= 0 -> no WF; a form that needs explore tuning on 14 events is reported as descriptive only.
