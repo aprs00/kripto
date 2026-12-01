@@ -13784,7 +13784,7 @@
    "group": "T",
    "title": "delist books vs their ledger replica per event: entry latency, exit timing and P&L gap from the books' own fills (the 6-h forward clause is judged on fills; a gap must be seen the day it happens)",
    "src": "DQV2 c retro note; DQXP (cover > fill + 8 h = fault); standing lesson 'a tracker changes with the rule it tracks'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T10:56",
    "sessions": 1,
    "forms": [
@@ -13807,10 +13807,16 @@
     {
      "id": "c",
      "what": "c: pytest + trader run (scripts touched); retro line in prompts/research.md next to the DQV2 note",
-     "status": "planned"
+     "status": "done",
+     "result": "pytest 296 passed; trader 11:15-11:27 success on the final code (delist_ledger + health); retro line in prompts/research.md",
+     "date": "2026-12-01",
+     "evidence": "dqrb"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "delist books are compared with their ledger replica per event from their own fills; scripts.health WARNs on late entry, late 6-h cover or a > 3 pp gap; thresholds written before any live event",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQWS",
