@@ -133,12 +133,18 @@ def score_event(ev: dict, klines: list[list], funding: list[dict]) -> dict:
     dv = float(k.loc[(k.index >= entry_open - 167 * H) & (k.index <= entry_open), "qv"].sum() / 7)
     c = FEE + cost(dv)
     pnl = -(pb / pa - 1) + fund - 2 * c
-    return {"status": "scored", "entry": str(pd.Timestamp(a_ms, unit="ms", tz="UTC")), "exit": str(pd.Timestamp(b_ms, unit="ms", tz="UTC")),
+    # DQB2 c 12-01 (report only, never the clause): taker buy/sell ratio over the 24 h ending at the entry close (bars opening entry-23h..entry), fapi row
+    # [5] volume, [9] taker-buy base volume. Seen on both samples: ratio > TAKER_HOT (the study's top tercile) held all 3 squeezes, confirm mean -1.3 % vs +19.9 %.
+    tk = [(float(r[5]), float(r[9])) for r in klines if len(r) > 9 and entry_open - 23 * H <= int(r[0]) <= entry_open]
+    v, tb = sum(x[0] for x in tk), sum(x[1] for x in tk)
+    taker = round(tb / (v - tb), 3) if tk and v - tb > 0 else None
+    return {"taker24": taker, "taker_hot": (taker > TAKER_HOT) if taker is not None else None, "status": "scored", "entry": str(pd.Timestamp(a_ms, unit="ms", tz="UTC")), "exit": str(pd.Timestamp(b_ms, unit="ms", tz="UTC")),
             "ret": round(pb / pa - 1, 5), "funding": round(fund, 5), "pre_bp_day": round(pre, 2), "cost": round(c, 5),
             "traded": bool(BUCKET[0] <= pre < BUCKET[1]), "pnl": round(pnl, 5)}
 
 
 FEE_HL = 4.5e-4
+TAKER_HOT = 1.68   # DQB2 c: top tercile of taker buy/sell 24 h before the notice entry (91 events 2024-26, research/is3/dqb2_c.json), frozen 12-01
 
 
 def hl_coin(symbol: str) -> str:
@@ -206,6 +212,10 @@ def table(path: Path = LEDGER) -> str:
     hl = [e["hl_pnl"] for e in sc if e["traded"] and e.get("hl_status") == "scored"]
     if hl:   # DQH: report only, never the clause
         head += f"; HL (report only) n {len(hl)} median {np.median(hl) * 100:+.1f} %"
+    hot = [e for e in sc if e["traded"] and e.get("taker_hot") is not None]
+    if hot:   # DQB2 c: report only; forward test of 'taker buying into the notice = squeeze risk' (frozen TAKER_HOT, seen data -> not a rule)
+        h1 = [e["pnl"] for e in hot if e["taker_hot"]]; h0 = [e["pnl"] for e in hot if not e["taker_hot"]]
+        head += f"; taker-hot (report only) n {len(h1)} median {np.median(h1) * 100:+.1f} % vs rest n {len(h0)} " + (f"median {np.median(h0) * 100:+.1f} %" if h0 else "-") if h1 else ""
     if tr:
         head += f"; traded mean {np.mean(tr) * 100:+.1f} %, median {np.median(tr) * 100:+.1f} %, hit {np.mean(np.array(tr) > 0):.2f}"
         for lab, yg in (("young", True), ("seasoned", False)):

@@ -13233,7 +13233,7 @@
    "group": "T",
    "title": "delist_short's funding-bucket filter at the PUBLIC notice: keep, drop or replace it? (it drops 25/91 notice events; mixed-sign: explore uncrowded .77 vs all -.04, confirm 1.05 vs 1.57)",
    "src": "DQL2 12-01 (research/is3/dql2_a.json side fact), DQN 'crowding filter decided on explore'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T04:54",
    "sessions": 1,
    "forms": [
@@ -13255,10 +13255,16 @@
     {
      "id": "c",
      "what": "c: a squeeze-risk measure that is not funding: 72-h pre-notice OI change / top-trader L/S / taker ratio from T5b metrics where coverage exists, and pre-notice 7-d return (short squeezes need shorts already in): dose-response vs the worst-decile events; report coverage first",
-     "status": "planned"
+     "status": "done",
+     "result": "T5b coverage 90/91. Spearman vs pnl (explore n 18 / confirm n 72): OI chg72 -.20/-.03, top_pos_ls .57/.05, all_acct_ls .16/-.05, ret7d -.48/+.07 (mixed = no), taker buy/sell ratio 24 h before entry -.10/-.19: terciles all 11.2/9.9/1.9 % mean, confirm 19.9/10.1/-1.3, explore .8/4.7/-5.2 (top worst, not monotone); all 3 tails (XEM, MEMEFI, HFT) in its top tercile (pctile .98/.73/.93). Both samples SEEN together -> hypothesis, not a rule: forward report-only column (taker buy share 24 h before entry, from fapi klines' taker-buy volume) judged at the look. No live change",
+     "date": "2026-12-01",
+     "evidence": "dqb2_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "funding filter has no dose-response at the notice (Spearman .06/.04) but kept by the pre-written rule (explore's 4 dropped events can't overturn it); placebo skipped (no effect); taker buying into the notice is the only crowding feature with the same sign in both samples (confirm top tercile -1.3 % vs +19.9 % bottom, all 3 squeezes) but was found on seen data -> forward report-only column, no rule",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQX2",

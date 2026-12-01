@@ -2629,3 +2629,6 @@ No chat records (source DQL2/DQN). The [-10,5) bp/d bucket came from DSQ on prox
 Unstated: crowding matters for the TAIL, not the median; a filter that removes 27 % of events to dodge 1-2 squeezes costs ~27 % of the forward test's speed (the look needs >= 30 traded).
 Rule written before running: drop the filter (or a bucket of it) only if bucket-free >= bucket on explore (2024, n 18) AND the dropped bucket's mean > 0 in BOTH samples; else keep as is.
  A '>5'-only change is a separate hypothesis judged the same way. Change my mind on the mechanism: if '<-10' events are NOT worse in the tail (worst-decile share) in both samples, the squeeze story is not what the filter does.
+DQB2 a (is3_dqb2.py, dqb2_a.json): funding at entry has no dose-response at the notice (Spearman .06/.04); [-10,inf) book 1.30 vs uncrowded .96 vs all 1.22, but explore n 4 dropped (XEM -64 %): pre-written rule -> KEEP. b skipped (no effect).
+DQB2 c (is3_dqb2c.py, dqb2_c.json): taker buy/sell 24 h before entry: confirm terciles 19.9/10.1/-1.3 %, explore .8/4.7/-5.2, all 3 tails in the top tercile; OI, L/S, ret7d mixed. Seen on both samples ->
+ forward report-only column (DQV), not a rule. CLOSED OPEN.

@@ -96,3 +96,13 @@ def test_score_event_hl_known_answer():
     assert np.isclose(r["hl_pnl"], 0.1 - 0.0001 - 2 * r["hl_cost"], atol=1e-5)
     assert D.score_event_hl({"first_seen_ms": seen, "S_ms": S}, [], [])["hl_status"] == "no_hl"
     assert D.hl_coin("1000PEPEUSDT") == "kPEPE" and D.hl_coin("FIOUSDT") == "FIO"
+
+
+def test_score_event_taker_ratio_report_only():
+    """DQB2 c 12-01: taker buy/sell over the 24 h ending at the entry close; rows without column 9 give None (old fixtures)."""
+    seen, S = 200 * H + 123, 400 * H                                # entry bar opens 201 H
+    kl = [[t * H, 0, 0, 0, 10.0, 100.0, 0, 7e6, 0, (75.0 if 178 <= t <= 201 else 10.0)] for t in range(0, 390)]
+    r = D.score_event({"first_seen_ms": seen, "S_ms": S}, kl, [])
+    assert np.isclose(r["taker24"], 3.0) and r["taker_hot"] is True   # 24 bars x 75 buy / 25 sell
+    r = D.score_event({"first_seen_ms": seen, "S_ms": S}, [x[:9] for x in kl], [])
+    assert r["taker24"] is None and r["taker_hot"] is None
