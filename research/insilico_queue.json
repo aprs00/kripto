@@ -14656,6 +14656,62 @@
     }
    ],
    "added": "2026-12-01"
+  },
+  {
+   "id": "SVB7",
+   "prio": 1.1,
+   "group": "T",
+   "title": "Split books live plumbing check: first fills vs replica x split_scale, twins, group meta",
+   "src": "SVB6 c 12-01 (built); CLAUDE.md lesson: a new tracker needs a known-answer check before its verdicts count",
+   "status": "todo",
+   "due": "2026-12-01T20:52",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: known answer: split@hl / split@bn first rebalance targets == main / main_bn targets x split_scale (positions / equity after the same bar, weight corr >= .95, ratio of gross 1.41 +- rounding); live_vs_backtest --main runs for the split books without error",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: twins: small:split@hl / small:split@bn deployed share vs SVB3's .70 and twin_check clean; group_split / group_small_split meta peaks == sum of member equity at start",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: at >= 3 live days (12-04 or later): live_vs_backtest --main --daily for split books: corr/TE vs main/main_bn's own (SVBP c: .90 / 80 bp); a gap > 2x main's TE = plumbing suspect",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "SPW",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Split disaster clock: pre-written 30/60/90-d lower bounds for the built split, with power",
+   "src": "SVB6 12-01; MBD/PWR precedent for main_bn (risk.json main_bn_disaster); lesson: a forward clause needs its power first",
+   "status": "todo",
+   "due": "2026-12-01T20:52",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: split x1.41 replica daily returns 2025-26 (svt.json inputs / is3_svt): block-bootstrap 2.5 % lower bounds of cumulative return at 30/60/90 d and P(group kill within 90 d)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: power: chance a zero-edge split passes each bound by luck (MDE of the 90-d clause, is3_fjp method); written as a disaster check if no power",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: wire it: risk.json split_disaster (book group, base = first combined equity after the first fills, bounds) + health WARN through the existing main_bn_disaster code generalised to a list; test",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
