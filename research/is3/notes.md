@@ -2901,3 +2901,4 @@ No chat records (T1 source = the liquidation-cascade wick claim). Mechanism: for
  mostly on the SAME minutes (bigger batches -> smaller E2d size). So compare accounts at E2d-matched size, not per-fill means alone. Change my mind: ranks 21-40 per-fill median <= 0
  in explore, or the batch growth eats the extra fills (top-40 E2d size x fills <= top-20's) -> stop at b.
 LT40 a/b (is3_lt40.py, lt40_explore.json): ranks 21-40 per-fill +99/+94 bp (= top-20), t 3.8, every year +; account at own E2d size SR 1.69 vs 2.26 (batch 35 vs 17 halves size). Next d: per-minute cap makes breadth count.
+LT40 c/d: capped top-40 5.5 % confirm SR 3.07 vs live 2.08 but mark-low -15.41 vs -15.12 limit -> FAIL by .3 pp (tail = size; breadth helps at equal size). CLOSED OPEN; LT40S forward shadow at 2.9 % in backlog (websocket klines needed).

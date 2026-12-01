@@ -15093,7 +15093,7 @@
    "group": "T",
    "title": "Ladder on Binance volume ranks 21-40 (thinner names: more, more independent fills for the only CONFIRMED edge), each universe at its own E2d-safe size",
    "src": "T1/E2 pre-registered top 10 / top 20 only (E2 notes: top-10 +195 bp/fill, top-20 +187); owner 11-09: small size is the advantage on thinner names; LCS 12-01: more ladder P&L by SIZE fails on tail, by BREADTH untested",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T23:40",
    "sessions": 1,
    "forms": [
@@ -15116,17 +15116,26 @@
     {
      "id": "c",
      "what": "c: rule written now: prereg, then confirm 2025-26 once: adopt TOPN 40 (research session builds) only if top-40 account SR >= top-20 + .1 in explore AND confirm at E2d-matched sizes, ranks 21-40 per-fill median > 0 in confirm, and mark-low mdd not worse than 1.5x top-20's; else ladder stays top 20",
-     "status": "planned"
+     "status": "done",
+     "result": "pre-written rule FAILS (tail clause, .3 pp); SR clause +.99 and median clause pass. Tail excess is the 5.5 % size (top20_n5 same tail), breadth at equal size+cap better both samples. Next formulation (top-40 N5 at the live 2.9 %) was chosen after seeing confirm -> evidence only from forward data (shadow book), backlog LT40S.",
+     "date": "2026-12-01",
+     "evidence": "lt40_confirm"
     },
     {
      "id": "d",
      "what": "d: unstated condition = a per-minute cap: top-40 with <= 5 new fills/min (arrival order = volume rank) at 5.5 % (same E2d bound 9 x .5 x 5.5 %) vs top-20 N5 5.5 % vs live top-20 uncapped 2.9 %; c's thresholds vs the LIVE config (SR +.1 explore and confirm, mark-low mdd <= 1.5x)",
-     "status": "planned",
-     "added": "2026-12-01"
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "explore: top40_n5_5.5 SR 2.59 / 15.3 %/yr / mark-low -10.58 vs live top20_u2.9 2.26 / 7.5 / -9.79 vs top20_n5_5.5 2.34 / 12.2 / -12.35 (hand check DOT 2023-06-28 exact); prereg LT40_top40_n5; CONFIRM 2025-26 once: 3.07 / 27.5 / -15.41 vs live 2.08 / 10.4 / -10.08 vs top20_n5 2.10 / 18.6 / -15.68; 21-40 per-fill median +129 (mean +55, t .64, 2025 -37). FAILS the tail clause (-15.41 < 1.5 x -10.08 = -15.12) by .3 pp.",
+     "date": "2026-12-01",
+     "evidence": "lt40_d_confirm"
     }
    ],
    "added": "2026-12-01",
-   "defer_why": "fetch unit is3-lt40 (830 coin-months) running"
+   "defer_why": "fetch unit is3-lt40 (830 coin-months) running",
+   "verdict": "OPEN",
+   "reason": "ranks 21-40 per fill = top-20 in explore (+99 bp, t 3.8), weak in confirm (+55, t .64); breadth needs a per-minute cap (uncapped: E2d size halves, SR 1.69); capped 5.5 % fails the pre-written tail clause by .3 pp in confirm -> no live change; top-40 N5 at 2.9 % only as a forward shadow",
+   "closed": "2026-12-01"
   }
  ]
 }

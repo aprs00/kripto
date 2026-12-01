@@ -1,0 +1,60 @@
+{
+ "explore": {
+  "live_top20_u2.9": {
+   "fills": 1215,
+   "max_open": 19,
+   "SR": 2.26,
+   "ann%": 7.51,
+   "worst_day%": -1.37,
+   "mark_low_mdd%": -9.79,
+   "share_21_40": 0.0
+  },
+  "top20_n5_5.5": {
+   "fills": 958,
+   "max_open": 9,
+   "SR": 2.34,
+   "ann%": 12.2,
+   "worst_day%": -2.6,
+   "mark_low_mdd%": -12.35,
+   "share_21_40": 0.0
+  },
+  "top40_n5_5.5": {
+   "fills": 1256,
+   "max_open": 9,
+   "SR": 2.59,
+   "ann%": 15.32,
+   "worst_day%": -4.26,
+   "mark_low_mdd%": -10.58,
+   "share_21_40": 0.31
+  }
+ },
+ "confirm": {
+  "live_top20_u2.9": {
+   "fills": 382,
+   "max_open": 15,
+   "SR": 2.08,
+   "ann%": 10.42,
+   "worst_day%": -2.67,
+   "mark_low_mdd%": -10.08,
+   "share_21_40": 0.0
+  },
+  "top20_n5_5.5": {
+   "fills": 340,
+   "max_open": 9,
+   "SR": 2.1,
+   "ann%": 18.61,
+   "worst_day%": -4.22,
+   "mark_low_mdd%": -15.68,
+   "share_21_40": 0.0
+  },
+  "top40_n5_5.5": {
+   "fills": 583,
+   "max_open": 9,
+   "SR": 3.07,
+   "ann%": 27.52,
+   "worst_day%": -3.91,
+   "mark_low_mdd%": -15.41,
+   "share_21_40": 0.43
+  }
+ }
+}
