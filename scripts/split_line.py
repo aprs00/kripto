@@ -83,5 +83,56 @@ def line(store=None) -> str:
     return f"Split HL main + main_bn, half each, live since {first['from'] if first else '?'} ({first['days'] if first else 0} d; backtest confirm SR 2.28 vs best single 2.04): " + "; ".join(out)
 
 
+GROUPS = {"split": ("split@hl", "split@bn"), "small_split": ("small:split@hl", "small:split@bn")}
+
+
+def built(store, risk: dict | None = None) -> dict:
+    """SPS a (insilico 2026-12-01): the REAL split books (SVB6) per kill group: combined equity on the live ticks where every member has a
+    row (kripto.live writes all books with one ts), return since the members' start equity, drawdown vs the group peak (meta group_<name>),
+    halted flag, and the risk.json split_disaster bound in force. {} for a group without both books."""
+    import json
+    out = {}
+    for g, (a, b) in GROUPS.items():
+        st = [store.q("select start_equity, halted from books where name=?", x) for x in (a, b)]
+        if not all(st):
+            continue
+        rows = store.q("select ts, sum(equity), count(distinct book) from equity where book in (?,?) group by ts having count(distinct book)=2 "
+                       "order by ts", a, b)
+        if not rows:
+            continue
+        start = st[0][0][0] + st[1][0][0]
+        tot = float(rows[-1][1])
+        meta = json.loads(store.get_meta(f"group_{g}") or "{}")
+        peak = max(float(meta.get("peak", tot)), tot)
+        first = pd.Timestamp(rows[0][0])
+        r = {"from": str(first.date()), "days": round((pd.Timestamp(rows[-1][0]) - first).total_seconds() / 86400, 1), "equity": round(tot, 2),
+             "ret%": round((tot / start - 1) * 100, 2), "dd%": round((tot / peak - 1) * 100, 1), "halted": bool(st[0][0][1] or st[1][0][1])}
+        dc = (risk or {}).get("split_disaster") if g == "split" else None
+        if dc:
+            day = rows[-1][0][:10]
+            bnd = next((float(x) for d, x in sorted(dc["bounds"]) if day <= d), None)
+            r["bound%"] = None if bnd is None else round(bnd * 100, 1)
+        out[g] = r
+    return out
+
+
+def built_line(store=None) -> str:
+    from kripto import paper as P
+    store = store or P.Store()
+    _, risk = P.load_cfg()
+    b = built(store, risk)
+    if not b:
+        return ""
+    parts = []
+    for g, label in (("split", "$1,000"), ("small_split", "$200")):
+        if g in b:
+            r = b[g]
+            parts.append(f"{label} {r['equity']:.2f} ({r['ret%']:+.2f} %, dd {r['dd%']} %" + (f", disaster bound {r['bound%']} %" if r.get("bound%") is not None else "")
+                         + (", HALTED" if r["halted"] else "") + ")")
+    f = b.get("split") or next(iter(b.values()))
+    return f"Split BOOKS (split@hl + split@bn x{risk.get('split_scale', 1):.2f}, one combined kill) live since {f['from']} ({f['days']} d): " + "; ".join(parts)
+
+
 if __name__ == "__main__":
+    print(built_line())
     print(line())

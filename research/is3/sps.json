@@ -1,0 +1,1 @@
+{"built_line": "$1,000 999.88 (-0.01 %, dd -0.1 %, bound -8.3 %); $200 199.99", "hand_sum": {"split@hl": 500.32, "split@bn": 499.56, "sum": 999.88, "small_sum": 199.99}, "ts": "2026-12-01T21:06:01Z", "tests": "test_built_split_known_answer"}

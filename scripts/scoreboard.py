@@ -77,6 +77,12 @@ if __name__ == "__main__":
         print(f"(fspread_review unavailable: {e!r})")
     try:   # SPL c 2026-12-01: the $1,000 split (HL main + main_bn, half each) as one live number, report-only
         from scripts import split_line
-        print(split_line.line())
+        bl = split_line.built_line()   # SPS 12-01: the real split books first; the virtual line only until they have 7 days
+        if bl:
+            print(bl)
+        from kripto import paper as _P
+        b = split_line.built(_P.Store()).get("split")
+        if not b or b["days"] < 7:
+            print(split_line.line())
     except Exception as e:
         print(f"(split_line unavailable: {e!r})")

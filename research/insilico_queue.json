@@ -14777,6 +14777,46 @@
    "verdict": "FEATURE",
    "reason": "research assumed round-up at $500, live truncated; rule per venue: HL rounds up (deployed .90 vs .75, SR +.01/+.07), BN keeps truncation (explore failed); research and live now match per book",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SPS",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Report the REAL split books (split@hl+split@bn, twins) in split_line / scoreboard, beside the virtual line until 7 days",
+   "src": "SVB6 12-01 built the split; backlog SVB remaining: STATUS/scoreboard switch to the real ledgers",
+   "status": "closed",
+   "due": "2026-12-01T21:10",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: split_line.built(): combined equity per common live tick of each kill group (split, small_split), return since start, drawdown vs meta group peak, halted flag, disaster bound in force; test with a toy ledger",
+     "status": "done",
+     "result": "split_line.built(): per kill group combined equity on common live ticks, ret vs summed start, dd vs meta group peak, halted, disaster bound in force; known-answer test (lone rows ignored)",
+     "date": "2026-12-01",
+     "evidence": "sps"
+    },
+    {
+     "id": "b",
+     "what": "b: scoreboard prints the built line first, the virtual line after it until the real books have >= 7 days (then the virtual line is dropped)",
+     "status": "done",
+     "result": "scoreboard prints the built line first, the virtual line only while the split books have < 7 days",
+     "date": "2026-12-01",
+     "evidence": "sps"
+    },
+    {
+     "id": "c",
+     "what": "c: run scoreboard + dash end to end on the live ledger; numbers equal a hand sum of the four books' latest equity rows",
+     "status": "done",
+     "result": "end to end on the live ledger 21:06Z: $1,000 999.88 = 500.32 + 499.56 by hand, $200 199.99; scoreboard and dash both show it",
+     "date": "2026-12-01",
+     "evidence": "sps"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "the owner-facing scoreboard now reports the real split books (equity, group drawdown, disaster bound), the virtual line retires after 7 days",
+   "closed": "2026-12-01"
   }
  ]
 }

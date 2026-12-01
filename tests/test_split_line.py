@@ -31,3 +31,23 @@ def test_scaled_known_answer_and_kill():
     assert not r["kill_fired"]
     c = pd.Series([1000.0, 800.0, 800.0], idx)       # -20 % x 2 = -40 % -> fires
     assert S.scaled(c, c, 1000.0, 1000.0, 2.0)["kill_fired"]
+
+
+def test_built_split_known_answer(tmp_path, monkeypatch):
+    """SPS a: combined equity on ticks where both members have a row; ret vs summed start; dd vs the group peak in meta; bound in force."""
+    import json
+    from kripto import paper as P
+    monkeypatch.setattr(P, "DB", tmp_path / "p.db")
+    s = P.Store(tmp_path / "p.db")
+    for b in ("split@hl", "split@bn"):
+        s.ensure_book(b, 500.0)
+    s.x("insert into equity values('2026-12-01T21:00:00Z','split@hl',500,0,0)")
+    s.x("insert into equity values('2026-12-01T21:00:00Z','split@bn',500,0,0)")
+    s.x("insert into equity values('2026-12-02T00:00:00Z','split@hl',400,0,0)")     # lone row: ignored
+    s.x("insert into equity values('2026-12-02T21:00:00Z','split@hl',480,0,0)")
+    s.x("insert into equity values('2026-12-02T21:00:00Z','split@bn',470,0,0)")
+    s.set_meta("group_split", json.dumps({"peak": 1000.0, "breach": 0}))
+    r = S.built(s, {"split_disaster": {"bounds": [["2026-12-31", -0.083]]}})["split"]
+    assert r["equity"] == 950.0 and r["ret%"] == -5.0 and r["dd%"] == -5.0 and r["days"] == 1.0
+    assert r["bound%"] == -8.3 and not r["halted"]
+    assert "small_split" not in S.built(s, {})
