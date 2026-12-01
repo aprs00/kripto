@@ -13575,27 +13575,39 @@
    "group": "T",
    "title": "End-to-end dry run of the DQT delist step entry: a fake scheduled delisting in a temp ledger/store goes through venue_bn's step order (record before targets -> universe -> funding -> targets) without touching the live DB",
    "src": "DQTB 12-01 (5b96750); standing lesson 'run every new tool end-to-end once'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T05:30",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: temp copies (state, ledger, exchangeInfo cache with a deliveryDate on a live small coin), call the strategy + venue_bn pieces in step order with a fake BN client: event recorded, coin in universe, bucket computed, target short in the SAME step",
-     "status": "planned"
+     "status": "done",
+     "result": "offline chain test: exchangeInfo cache with a new deliveryDate (mtime = the step's refresh) -> delist_ledger.record -> venue_bn.delisting_coins -> delist_short: short -0.075 on the last row in the SAME step (4h panel whose last bar closed before first sight); venue_bn.run source order asserted (record < delisting_coins < compute_targets)",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     },
     {
      "id": "b",
      "what": "b: second step 1 h later and after a fake 4h close: target unchanged; at first_seen + 6 h the 6-h variant is flat",
-     "status": "planned"
+     "status": "done",
+     "result": "after the next 4h closes (step 12:05, first sight 04:05): S-24h book still short, 6-h variant (size .311) flat; same-step entry of the 6-h variant -0.311",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     },
     {
      "id": "c",
      "what": "c: write it as a test in tests/test_delist_short.py if it can run offline (< 2 s), else document the manual check in notes",
-     "status": "planned"
+     "status": "done",
+     "result": "written as tests/test_delist_short.py::test_dqe2e_new_deliverydate_is_traded_in_the_same_step (offline, < 1 s); pytest 291 green",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "plumbing verified end-to-end offline: a new deliveryDate is recorded, joins the universe and gets a short target in the same step; 6-h variant exits after first sight + 6 h; the step order is guarded by a test. Live proof waits for the first real notice (DQV)",
+   "closed": "2026-12-01"
   }
  ]
 }

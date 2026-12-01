@@ -2685,3 +2685,4 @@ No chat records (source DQM1 lens; LSX/LSB/LSH dead at daily/hourly: squeezes). 
  gamblers chasing the launch (long pressure); MMs quote wide. Unstated: the launch open is often far from fair (pre-market / spot price elsewhere), so the first minutes mean-revert toward spot; whether
  that is a fade or a continuation is the question, not assumed. Launch time = first 1h bar of the coin in klines_1h_all (the first trade minute in the archive refines it).
 Change my mind: no |median| > 1 % at any of +30 min..6 h in explore vs placebo -> no minute-scale edge, close (the daily verdicts stand); a same-sign effect in explore AND a size-matched placebo near 0 -> b.
+DQE2E (test_dqe2e_...): offline chain exchangeInfo -> ledger -> universe -> same-step short; 6-h exit; venue_bn order guarded. CLOSED OPEN.

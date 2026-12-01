@@ -166,3 +166,34 @@ def test_dqt_hold_h_exits_after_first_sight_plus_hold():
         assert held.min() >= x["first_seen"]
         assert held.max() < x["first_seen"] + pd.Timedelta(hours=6)          # decision closes held: all before fs + 6 h
         assert held.max() + H >= x["first_seen"] + pd.Timedelta(hours=6)     # covered at the first close >= fs + 6 h
+
+
+def test_dqe2e_new_deliverydate_is_traded_in_the_same_step(tmp_path, monkeypatch):
+    """DQE2E 12-01: exchangeInfo cache with a new deliveryDate -> delist_ledger.record (first_seen = cache mtime) -> venue_bn.delisting_coins
+    (universe) -> delist_short target short on the last row in the SAME step; the 6-h variant is flat once now >= first_seen + 6 h.
+    And venue_bn.run keeps the ledger record BEFORE the targets (DQT: it ran after them = one step late)."""
+    import inspect, os
+    from scripts import delist_ledger as D
+    now = pd.Timestamp("2026-08-03 04:05", tz="UTC")                        # a notice at 03:30 seen by the 04:03 step's refresh
+    S = now + pd.Timedelta(days=4)
+    info = {"symbols": [{"symbol": "ZZZUSDT", "contractType": "PERPETUAL", "quoteAsset": "USDT", "status": "TRADING",
+                         "deliveryDate": int(S.timestamp() * 1000), "onboardDate": int((now - pd.Timedelta(days=400)).timestamp() * 1000)}]}
+    ip, lp = tmp_path / "info.json", tmp_path / "led.json"
+    ip.write_text(json.dumps(info)); os.utime(ip, (now.timestamp(), now.timestamp()))
+    assert D.record(ip, lp) == ["ZZZUSDT"]
+    monkeypatch.setattr(st, "DELIST_LEDGER", lp)
+    assert venue_bn.delisting_coins({"ZZZ": {}, "BTC": {}}, now_ms=int(now.timestamp() * 1000)) == ["ZZZ"]
+    idx = pd.date_range("2026-07-01", "2026-08-03 00:00", freq="4h", tz="UTC")              # last 4h bar closed 04:00, before first sight
+    close = pd.DataFrame({"ZZZ": 1.0, "BTC": 1.0}, idx)
+    p = {"close": close, "volume": close * 1e6, "funding": pd.DataFrame(0.0, idx, close.columns)}
+    w = st.delist_short(p, now=now + pd.Timedelta(minutes=5))
+    assert np.isclose(w["ZZZ"].iloc[-1], -0.075)
+    w6 = st.delist_short(p, hold_h=6, size=0.311, now=now + pd.Timedelta(minutes=5))
+    assert np.isclose(w6["ZZZ"].iloc[-1], -0.311)
+    idx2 = pd.date_range("2026-07-01", "2026-08-03 08:00", freq="4h", tz="UTC")             # step at 12:05: bar closed 12:00 = fs + ~8 h
+    c2 = pd.DataFrame({"ZZZ": 1.0, "BTC": 1.0}, idx2)
+    p2 = {"close": c2, "volume": c2 * 1e6, "funding": pd.DataFrame(0.0, idx2, c2.columns)}
+    assert st.delist_short(p2, hold_h=6, size=0.311, now=pd.Timestamp("2026-08-03 12:05", tz="UTC"))["ZZZ"].iloc[-1] == 0
+    assert np.isclose(st.delist_short(p2, now=pd.Timestamp("2026-08-03 12:05", tz="UTC"))["ZZZ"].iloc[-1], -0.075)
+    src = inspect.getsource(venue_bn.run)
+    assert src.index("delist_ledger.record()") < src.index("delisting_coins(filters)") < src.index("compute_targets(")
