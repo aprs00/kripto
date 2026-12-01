@@ -1,0 +1,76 @@
+[
+ {
+  "bar": "1795528200000",
+  "coin": "AKE",
+  "shadow_usd": 58.0,
+  "small:ladder@bn": 5.8,
+  "small:ladder@bn_px_eq": true,
+  "main_bn": "missing: 2.9% x 922 = $26.75, rounded $26.75 vs min $5.0 -> UNDIAGNOSED",
+  "small:main_bn": "missing: 2.9% x 200 = $5.81, rounded $5.81 vs min $5.0 -> UNDIAGNOSED",
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ },
+ {
+  "bar": "1795844700000",
+  "coin": "AKE",
+  "shadow_usd": 58.22,
+  "small:ladder@bn": 5.82,
+  "small:ladder@bn_px_eq": true,
+  "main_bn": 26.37,
+  "main_bn_px_eq": true,
+  "small:main_bn": 5.76,
+  "small:main_bn_px_eq": true,
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ },
+ {
+  "bar": "1795940520000",
+  "coin": "ENA",
+  "shadow_usd": 58.29,
+  "small:ladder@bn": 5.75,
+  "small:ladder@bn_px_eq": true,
+  "main_bn": 26.32,
+  "main_bn_px_eq": true,
+  "small:main_bn": 5.65,
+  "small:main_bn_px_eq": true,
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ },
+ {
+  "bar": "1795940520000",
+  "coin": "ETH",
+  "shadow_usd": 58.36,
+  "small:ladder@bn": "missing: 2.9% x 201 = $5.84, rounded $4.86 vs min $20.0 -> below min (expected)",
+  "main_bn": 25.94,
+  "main_bn_px_eq": true,
+  "small:main_bn": "missing: 2.9% x 198 = $5.75, rounded $4.86 vs min $20.0 -> below min (expected)",
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ },
+ {
+  "bar": "1795940520000",
+  "coin": "SOL",
+  "shadow_usd": 58.34,
+  "small:ladder@bn": 5.56,
+  "small:ladder@bn_px_eq": true,
+  "main_bn": 25.7,
+  "main_bn_px_eq": true,
+  "small:main_bn": 5.56,
+  "small:main_bn_px_eq": true,
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ },
+ {
+  "bar": "1796116860000",
+  "coin": "JCT",
+  "shadow_usd": 58.39,
+  "small:ladder@bn": 5.84,
+  "small:ladder@bn_px_eq": true,
+  "main_bn": 27.75,
+  "main_bn_px_eq": true,
+  "small:main_bn": 5.84,
+  "small:main_bn_px_eq": true,
+  "split@bn": "not yet created",
+  "small:split@bn": "not yet created"
+ }
+]

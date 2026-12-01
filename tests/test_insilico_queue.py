@@ -127,3 +127,12 @@ def test_similar_findings_ranks_rare_shared_words_first(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "ROOT", tmp_path)
     hits = q.similar_findings("xsmom on HL at a weekly horizon: funding, costs, carry, blend overlap, rebalance", k=1)
     assert hits[0].startswith("- XSW")      # 11-30 XWK: 4 generic shared words must not outrank 3 rare ones
+
+
+def test_start_refuses_a_closed_item(env):
+    d = q.load()
+    d["items"][0]["status"] = "closed"
+    q.save(d)
+    with pytest.raises(SystemExit):
+        q.start("A1")
+    assert q.load()["items"][0]["status"] == "closed"

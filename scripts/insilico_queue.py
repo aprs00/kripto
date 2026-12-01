@@ -73,6 +73,8 @@ def should_run(day: str | None = None) -> tuple[bool, str]:
 def start(i: str) -> None:
     d = load()
     it = get(d, i)
+    if it.get("status") == "closed":    # 12-01: `add` refused a reused id, the chained `start` then silently re-opened the OLD closed item
+        raise SystemExit(f"{i} is closed ({it.get('verdict', '')}); pick a new id")
     it["status"], it["sessions"] = "wip", it.get("sessions", 0) + 1
     save(d)
 

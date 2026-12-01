@@ -15345,6 +15345,46 @@
    "verdict": "OPEN",
    "reason": "cap order: rank >= random mean in both samples, deepest-first mixed -> LT40S spec unchanged; at 2.9 % the capped top-40 also has a smaller tail than live in both samples (selection-after-confirm caveat stands)",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LSLV",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Ladder sleeves follow the shadow: every shadow:ladder@bn fill vs main_bn / small:main_bn / split@bn / small:split@bn / small:ladder@bn fills on the same bar, each gap with a cause",
+   "src": "LRP 12-01 checked the shadow only; the sleeves carry main_bn's and the split's money",
+   "status": "closed",
+   "due": "2026-12-01T23:48",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per shadow fill (coin, bar): which ladder books filled; for each missing one the cause from its equity then (size x eq vs min_notional and step, sleeve not yet active, book not yet created)",
+     "status": "done",
+     "result": "6 shadow fills 11-24..12-01: small:ladder@bn 5/6 (ETH: $4.86 < $20 min, expected), main_bn 5/6 (11-24 AKE before the 11-27 incubation that made it a main_bn sleeve: expected), small:main_bn 4/6 (11-24 same reason, ETH min), split books created 12-01 20:5x after the last fill (no shadow fill since). 0 undiagnosed.",
+     "date": "2026-12-01",
+     "evidence": "lslv"
+    },
+    {
+     "id": "b",
+     "what": "b: entry px equal across books (same quote); size ratio = book equity x frac / shadow equity",
+     "status": "done",
+     "result": "entry px identical to the shadow's on every shared fill (same quote); sizes $5.56-5.84 / $25.7-27.75 = 2.9 % x each book's equity (shadow $58)",
+     "date": "2026-12-01",
+     "evidence": "lslv"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: any undiagnosed gap = bug in ladder.books/step, fix with a test; else note in scripts.ladder_replay's doc that sleeves are checked here",
+     "status": "done",
+     "result": "rule c: no undiagnosed gap -> no code change; ladder_replay doc notes the sleeve check (lslv.json); split sleeves get their first check in SLTL (12-04)",
+     "date": "2026-12-01",
+     "evidence": "lslv"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "sleeves follow the shadow exactly (same quote, 2.9 % x own equity); gaps = minimums and the pre-incubation fill",
+   "closed": "2026-12-01"
   }
  ]
 }

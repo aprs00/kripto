@@ -2912,3 +2912,4 @@ No chat records. At $100 the HL minimum ($10 = 10 %) keeps only weights >= 5 %: 
 TWB a-c (is3_twb.py, twb.json): $100 HL half = mostly BTC (share .57-.60, beta .31-.36, SR .89 vs 2.03 at $500); BN half beta .04. CLOSED OPEN.
 LT40O a-c (lt40o.json): rank order >= random (2.59 vs 2.48, 3.07 vs 2.87), deepest mixed -> spec unchanged; at 2.9 % capped top-40 tail -5.6/-8.1 vs live -9.8/-10.1. CLOSED OPEN.
 SLTL a0 (sltl_a0.json): small mode tradable on 12/20 coins today; step-blocked coins = 2 % of the sleeve's backtest P&L -> negligible.
+LSLV a-c (lslv.json): sleeves = shadow fills (same quote, 2.9 % x own equity), gaps = minimums / pre-incubation. CLOSED OPEN. Queue fix: start refuses closed items.
