@@ -2,7 +2,7 @@
 a) level trigger: monthly mean of the eligible top-5 |14-d spread| (is3_fsc definition) < .10 for 3 straight months -> fire at the end of the 3rd month.
 b) income trigger: at each month end, trailing 90-d funding income per open pair-day < trailing 90-d costs per open pair-day, 3 month-ends in a row.
 For each fire: book net return 6 months before vs after. Placebo: every month end as a pseudo-fire (unconditional after-6m distribution), the fire's percentile in it.
-PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_fscp -> research/is3/fscp_ab.json"""
+PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_fscp -> research/is3/fscp_ab.json (+ the monthly table in fscp_c.json, read by scripts.fspread_review)"""
 import json
 import numpy as np, pandas as pd
 from kripto import data, backtest as bt
@@ -59,3 +59,5 @@ for tag, col in (("level_top5_lt_.10", "lvl"), ("income_lt_cost", "incl")):
 out["monthly"] = {str(k.date()): {kk: (round(float(v), 4) if pd.notna(v) else None) for kk, v in r.items()} for k, r in M.iterrows()}
 print(M.round(4).to_string()); print("placebo", out["placebo_after6"])
 json.dump(out, open("research/is3/fscp_ab.json", "w"), indent=1)
+# FSCM 12-01: scripts.fspread_review (printed by scoreboard) reads fscp_c.json; keep its monthly table in step with every re-run (it was only refreshed by hand)
+_c = json.load(open("research/is3/fscp_c.json")); _c.update({k: out[k] for k in ("months", "from", "to", "monthly")}); json.dump(_c, open("research/is3/fscp_c.json", "w"), indent=1)
