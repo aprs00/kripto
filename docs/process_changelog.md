@@ -358,3 +358,9 @@ path that will really call it, not only its unit test.
   run compact() in a short-lived child only when a closed-day JSONL exists (compact_due, tests); MemoryMax liq 250M -> 600M, flow 500M -> 800M
   (the child counts in the same cgroup). Why: liq (up 14 d, ~200 MB resident) was OOM-killed at the 00:00 compaction; flow sat at 480 of 500 MB after
   15 days of in-process compactions (pandas/pyarrow peaks are never returned to the OS). Lesson: a long-lived collector does heavy work in a child.
+
+## 2026-12-01 insilico 05:1x
+* Standing lesson on event-time proxies: removed "Exchange announcement pages are public: read them" (written 11-30). HARD RULE 1 limits exchange access to whitelisted
+  market-data endpoints; binance.com's announcement CMS API is not one. Real notice times come from the live ledger (exchangeInfo first sight) or pages read as information.
+  The 11-30 DQN table (33 times via that API) stays as recorded history; no further pulls. MTG (monitoring-tag events) closed UNTESTABLE for this reason.
+* is3_fscp now writes the monthly table fspread_review reads (it was a hand-made copy); a result whose input file changes must be re-run (DQ4 was read off an event file rebuilt 7 min later).

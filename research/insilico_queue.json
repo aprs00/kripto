@@ -13391,27 +13391,36 @@
    "group": "T",
    "title": "Binance Monitoring Tag notices as a second event source for the delisting mechanism: does the perp drift after a public 'monitoring tag' notice, and how many of those coins are delisted later?",
    "src": "DQM1/DQN 12-01 (same notice-minute method); binance.com announcement pages (public, read as information, as DQN)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T05:08",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: collect the monitoring-tag notices 2024-2026 from binance.com announcement pages (exact publish times, coins), count those with a USDT-M perp; how many were delisted later and the lead time (would a short from the tag notice pre-empt the delisting dump?)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no lawful bulk source: monitoring-tag notices live only on binance.com's announcement CMS (bapi), which is exchange access outside HARD RULE 1's whitelisted market-data endpoints; fapi exchangeInfo carries no spot tag; news reposts are sparse and per-site terms unknown",
+     "date": "2026-12-01"
     },
     {
      "id": "b",
      "what": "b: perp short path after the tag notice (1-min archives, same method as DQM1), +5 min .. +6 h .. +7 d, vs placebo = same coins at random non-announcement times; costs, day-clustered t",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no lawful bulk source: monitoring-tag notices live only on binance.com's announcement CMS (bapi), which is exchange access outside HARD RULE 1's whitelisted market-data endpoints; fapi exchangeInfo carries no spot tag; news reposts are sparse and per-site terms unknown",
+     "date": "2026-12-01"
     },
     {
      "id": "c",
      "what": "c: if b is positive after costs: book by the DQM1 size rule (worst event <= 10 % of book) on explore (<= 2024) / confirm; else diagnose (no drift, already priced, or squeezes)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no lawful bulk source: monitoring-tag notices live only on binance.com's announcement CMS (bapi), which is exchange access outside HARD RULE 1's whitelisted market-data endpoints; fapi exchangeInfo carries no spot tag; news reposts are sparse and per-site terms unknown",
+     "date": "2026-12-01"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "UNTESTABLE",
+   "reason": "the event times exist only behind binance.com's announcement API (not a whitelisted endpoint, HARD RULE 1); no on-disk or whitelisted proxy for a spot monitoring tag. Delisting notice times for live trading come from fapi exchangeInfo (deliveryDate first sight), which is lawful",
+   "closed": "2026-12-01"
   }
  ]
 }
