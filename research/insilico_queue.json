@@ -13311,14 +13311,17 @@
    "group": "T",
    "title": "delist_short minutes after the PUBLIC notice: how much of the ~6 h dump does a fast entry (5-60 min) catch, is the 6-h exit robust, and what size does a 6-h hold support?",
    "src": "DQX2 12-01 (dqx2_*.json, backlog DQT), DQN notice table (dqn.json, 77 exact times)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T05:01",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: 1-min klines (data.binance.vision daily archives, notice day + next day, 1 req/s) for the 91 events: short P&L path from notice+5/15/30/60 min and from the first-full-hour close, to +6 h and to the hourly S-24h path; costs x1/x2; exact-time notices only for the minute clock",
-     "status": "planned"
+     "status": "done",
+     "result": "77 exact notices, 1-min archives (182 files, 1 req/s). The notice minute itself drops ~7.6 % (short path at -1 min = -7.65 %: bots, not catchable; p0 = notice-minute close). After it: +1.4 % at 5 min, 2.2 at 15, 4.5 at 60, 7.0 at 120, 8.6 at 360, 9.3 % at 480 (uncrowded mean, n 60). Same exit clock (first-full-hour close + 6 h): entry n+5 6.95 % (t 4.2), n+15 7.0, n+30 6.7, n+60 4.8, hour close 5.2 (net of costs; x2 costs -.3 pp); paired n+5 minus hour close +1.75 pp (t 1.8; all buckets +1.96, t 2.25), n+60 ~ hour close. Pre-written rule: n+60 captures 68 % (< 80 %) of n+5 -> a 5-min notice poll IS worth building",
+     "date": "2026-12-01",
+     "evidence": "dqm1_a"
     },
     {
      "id": "b",
@@ -13337,7 +13340,10 @@
      "evidence": "dqm1_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the post-notice drift continues for hours after the instant ~7.6 % notice-minute drop; entry within 5-30 min of the notice adds ~1.8-2 pp/event over the first-full-hour close, which itself beats 1 h late by ~2 pp; a 6-h hold sized by rule (f .37) gives SR 2.1 on time / 1.45 at 1 h late on seen data (2025 weak). Build: fast detection + hourly entry, then a 6-h shadow variant (backlog DQT); forward ledger judges",
+   "closed": "2026-12-01"
   }
  ]
 }

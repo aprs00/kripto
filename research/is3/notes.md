@@ -2652,3 +2652,6 @@ No chat records (source DQX2). The hourly path says the dump runs ~6 h after the
 DQM1 b (is3_dqm1b.py, dqm1_b.json): 6-h exit on time t 3.4 (S-24h 2.2), x2 costs -.3 pp, 2025 weak (1.5 %), fragile at 1 h late (+8 h ~0). No choice made.
 DQM1 c rule (written before the run): size f per event = min(.10 / worst seen single-event 6-h loss, .10 / worst seen same-notice-batch summed 6-h loss), all 66 events (DSZ convention: worst seen loss
  capped near 10 % of book), gross <= 3 (risk.json-style cap), separately for on-time and 1-h-late entry; then book ann/SR/DD per sample and the $200 per-event $ vs $5.
+DQM1 c (is3_dqm1c.py, dqm1_c.json): 6-h hold sized by rule f .365 (on time) / .448 (1 h late): SR 2.11 / 1.45, +56 / +37 %/yr, DD -17.8 / -10.3; 2025 +11 / -0.4 %. Seen data (X and worst-loss bound from the same events).
+DQM1 a (is3_dqm1_dl.py, is3_dqm1a.py, dqm1_a.json): notice minute -7.6 % (bots); then +1.4 % @5 min, 4.5 @60, 8.6 @360. Entry n+5 vs first-full-hour close +1.75 pp (t 1.8), n+60 = 68 % of n+5 -> 5-min poll worth building (rule).
+ CLOSED OPEN. Money ranking for DQT: (1) a 5-min exchangeInfo poll + immediate entry (~+2 pp vs hourly on-time, ~+4 pp vs 1 h late, ~+6 pp vs today's 4h bars); (2) the 6-h exit variant as its own shadow.
