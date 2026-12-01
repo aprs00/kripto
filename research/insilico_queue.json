@@ -13226,6 +13226,62 @@
    ],
    "added": "2026-12-01",
    "defer_why": "needs the pair panel through 12-31 (bnall refresh Sun 01-03)"
+  },
+  {
+   "id": "DQB2",
+   "prio": 1.6,
+   "group": "T",
+   "title": "delist_short's funding-bucket filter at the PUBLIC notice: keep, drop or replace it? (it drops 25/91 notice events; mixed-sign: explore uncrowded .77 vs all -.04, confirm 1.05 vs 1.57)",
+   "src": "DQL2 12-01 (research/is3/dql2_a.json side fact), DQN 'crowding filter decided on explore'",
+   "status": "todo",
+   "due": "2026-12-01T04:54",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per-event P&L at the notice vs trailing-3d funding at entry as a continuous dose-response (91 events, explore 2024 / confirm 2025+), by bucket incl. >5 and <-10; decision rule written before: drop the filter only if bucket-free >= bucket on explore AND the dropped buckets' mean > 0 in both samples",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: placebo: is it a generic funding effect? the same funding buckets on matched non-delisting coins (same week, similar $vol rank) shorted over the same hours: bucket spread in placebo vs in events",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: a squeeze-risk measure that is not funding: 72-h pre-notice OI change / top-trader L/S / taker ratio from T5b metrics where coverage exists, and pre-notice 7-d return (short squeezes need shorts already in): dose-response vs the worst-decile events; report coverage first",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "DQX2",
+   "prio": 1.7,
+   "group": "T",
+   "title": "delist_short hold path at the PUBLIC notice: where is the drift and where are the squeezes in notice time, and does an earlier exit raise SR without tuning?",
+   "src": "DQL2 12-01 (dql2 legs at the notice), DSW 11-29 (was on proxy-A entries, lookahead-inflated: new angle = honest notice clock)",
+   "status": "todo",
+   "due": "2026-12-01T04:54",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: mean / median cumulative short P&L by hours since entry (0..lead) and by share of the hold, 91 notice events, explore 2024 / confirm 2025+; tail events (< -30 %) located on the same clock",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: one exit rule frozen on explore (e.g. cover at entry + min(lead-24, X) h with X from explore's path) vs S-24h: book SR, DD, worst event on confirm; one look",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: squeeze guard as a size rule, not a stop: cut size when the coin is up >= Y % from entry (Y frozen on explore), book SR/DD on confirm vs the frozen spec; report how many events it touches",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
