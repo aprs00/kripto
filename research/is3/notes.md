@@ -2833,3 +2833,14 @@ SVB5 a-c: clauses + 13 touchpoints + design.md draft in svb_spec.json. CLOSED FE
 SPF a-c: split_frozen.json (19:37Z), is3_spf score (0 days yet), tests, retro line. CLOSED FEATURE.
 SVB6 a: run_books alloc_books + group skip + test (inactive until risk.json keys). b (live.py group kill + ladder) and c (config, design entry, replay) remain.
 SVB6 b: live.py group kill + ladder.books overlay for split@bn, tests, kripto-live restarted (heartbeat ok). Left for c: risk.json alloc_books/kill_groups/split_scale, design.md entry (draft in svb_spec), live_vs_backtest replay of split books, 40-60 paper transfers, ladder restart, trader run + first fills.
+
+## SVB6 c (insilico 20:5x UTC 12-01)
+Built: risk.json alloc_books/kill_groups (+ twins)/split_scale 1.41/group_band .4; live.py 40-60 transfer (paper.group_transfer_plan/apply_transfer, test); live_vs_backtest replays split books
+ (virtual row dropped once alloc_books exist); twin_check/twin_deployed mappings; dash group line; design.md 12-01 entry. Trader run + first fills next (SVB7 a = the known-answer check).
+
+## SPW split disaster clock (think-through 21:0x UTC 12-01, before any run)
+No chat records. PWR showed main_bn's live evidence has no power within months; the split (SR ~2.3 in 2025-26 at x1.41) has more, but a 90-d clause still mostly measures luck.
+ So SPW writes a disaster check (2.5 % lower bounds of the 2025-26 replica's cumulative return at 30/60/90 d, 20-d blocks) and states the power, not a pass test. Unstated: the built split
+ runs a FIXED 1.41 (monthly main_scale --write updates it), so the replica uses x1.41 flat; the ladder sleeve sits on split@bn (its $500 returns added to the BN half as in SVT).
+ Change my mind: bounds tighter than -10 % at 90 d would make a breach likely from ordinary noise in a worse regime -> use the full-sample (2023H2+) bounds instead.
+SPW a/b (is3_spw.py, spw.json): split x1.41 2025-26 SR 2.28; 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d; zero edge passes 79-90 %, power .29 -> disaster check only. c: health generalised to every risk.json *_disaster (group = summed per tick), test.

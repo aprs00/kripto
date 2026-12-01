@@ -34,3 +34,27 @@ def test_disaster_check_known_answer():
     assert health.disaster_check(bad, {**cfg, "ack": "2026-12-20T00:00:00Z"})["breach"] is None
     assert health.disaster_check([("2026-11-29T00:00:00Z", 500.0)], cfg) is None     # before the start: ignored
     assert health.disaster_check([("2027-03-01T00:00:00Z", 990.0)], cfg) is None     # clock over
+
+
+def test_group_disaster_clock_sums_members_per_tick(tmp_path):
+    """SPW c: a '<name>_disaster' entry with 'books' sums member equity per live tick (ticks missing a member are skipped) and WARNs."""
+    import json as _j, sqlite3 as _s
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "risk.json").write_text(_j.dumps({"split_disaster": {
+        "books": ["split@hl", "split@bn"], "base": 1000.0, "start": "2026-12-01T00:00:00Z", "ack": None, "bounds": [["2026-12-31", -0.10]]}}))
+    db = tmp_path / "p.db"
+    con = _s.connect(db)
+    con.execute("create table equity(ts text, book text, equity real, gross real, n_pos integer)")
+    con.execute("create table meta(k text primary key, v text)")
+    con.execute("create table events(ts text, level text, msg text)")
+    con.execute("create table books(name text, halted integer)")
+    con.executemany("insert into equity values(?,?,?,0,0)", [
+        ("2026-12-02T00:00:00Z", "split@hl", 500.0), ("2026-12-02T00:00:00Z", "split@bn", 490.0),
+        ("2026-12-03T00:00:00Z", "split@hl", 300.0),                                              # one member only: skipped
+        ("2026-12-04T00:00:00Z", "split@hl", 450.0), ("2026-12-04T00:00:00Z", "split@bn", 440.0)])  # 890 = -11 %
+    con.commit(); con.close()
+    f = health.gather(tmp_path, db)
+    r = f["disasters"]["split_disaster"]
+    assert r["breach"][0] == "2026-12-04T00:00:00Z" and abs(r["breach"][1] + 0.11) < 1e-9
+    lvl, reasons = health.assess({**f, "last_run": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, datetime.now(timezone.utc))
+    assert any(x.startswith("split disaster bound breached") for x in reasons)

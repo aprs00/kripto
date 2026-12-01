@@ -163,11 +163,21 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         pass
     # MBDA 11-30: main_bn's disaster clock (backlog MBD) is a written review trigger; a session must not have to remember it
     try:
-        dc = json.loads((root / "config" / "risk.json").read_text()).get("main_bn_disaster")
-        if dc and db.exists():
+        rk = json.loads((root / "config" / "risk.json").read_text())
+        if db.exists():
             con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-            rows = con.execute("select ts, equity from equity where book=? and ts>=? order by ts", (dc["book"], dc["start"])).fetchall()
-            f["disaster"] = disaster_check(rows, dc)
+            for key, dc in rk.items():   # SPW c 12-01: every risk.json '<name>_disaster' clock; 'books' = a group (equity summed per live tick)
+                if not key.endswith("_disaster") or not isinstance(dc, dict):
+                    continue
+                bks = dc.get("books") or [dc["book"]]
+                q = ",".join("?" * len(bks))
+                rows = con.execute(f"select ts, sum(equity) from equity where book in ({q}) and ts>=? group by ts "
+                                   f"having count(distinct book)=? order by ts", (*bks, dc["start"], len(bks))).fetchall()
+                r = disaster_check(rows, dc)
+                if key == "main_bn_disaster":
+                    f["disaster"] = r
+                else:
+                    f.setdefault("disasters", {})[key] = r
     except Exception:
         pass
     # Always-on services restart themselves in 30 s, faster than any heartbeat check notices: count real crashes instead
@@ -317,6 +327,10 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     if dz and dz.get("breach"):
         t, r, b = dz["breach"]
         warn.append(f"main_bn disaster bound breached {t[:10]}: {r:+.1%} < {b:+.1%}: review alloc (backlog MBD), then set risk.json main_bn_disaster.ack")
+    for key, dz in (f.get("disasters") or {}).items():
+        if dz and dz.get("breach"):
+            t, r, b = dz["breach"]
+            warn.append(f"{key.removesuffix('_disaster')} disaster bound breached {t[:10]}: {r:+.1%} < {b:+.1%}: review (backlog SPW), then set risk.json {key}.ack")
     d = f.get("disk_free_gb")
     if d is not None and d < 5:
         alert.append(f"disk {d:.1f}G free")

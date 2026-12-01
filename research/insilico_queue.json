@@ -14663,9 +14663,9 @@
    "group": "T",
    "title": "Split books live plumbing check: first fills vs replica x split_scale, twins, group meta",
    "src": "SVB6 c 12-01 (built); CLAUDE.md lesson: a new tracker needs a known-answer check before its verdicts count",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T20:52",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -14691,19 +14691,25 @@
    "group": "T",
    "title": "Split disaster clock: pre-written 30/60/90-d lower bounds for the built split, with power",
    "src": "SVB6 12-01; MBD/PWR precedent for main_bn (risk.json main_bn_disaster); lesson: a forward clause needs its power first",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T20:52",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: split x1.41 replica daily returns 2025-26 (svt.json inputs / is3_svt): block-bootstrap 2.5 % lower bounds of cumulative return at 30/60/90 d and P(group kill within 90 d)",
-     "status": "planned"
+     "status": "done",
+     "result": "split x1.41 replica (HL main + main_bn + ladder at $500): 2025-26 SR 2.28, 53.6 %/yr, vol 23.5 %; 2.5 % bounds of cum. return 30/60/90 d -8.3/-9.1/-9.4 % (2023H2+: -7.3/-7.8/-7.5); P(group kill) 90 d .000, 1 y .009",
+     "date": "2026-12-01",
+     "evidence": "spw"
     },
     {
      "id": "b",
      "what": "b: power: chance a zero-edge split passes each bound by luck (MDE of the 90-d clause, is3_fjp method); written as a disaster check if no power",
-     "status": "planned"
+     "status": "done",
+     "result": "zero-edge split stays above the bounds 90/83/79 % (30/60/90 d); power vs 0 at 90 d .29, MDE 118 %/yr: NO power -> a disaster check (review trigger), never a pass test. Pre-written fallback (full sample if tighter than -10 %) not used: the full sample is TIGHTER (-7.5 %); the looser 2025-26 bounds are kept to limit false alarms",
+     "date": "2026-12-01",
+     "evidence": "spw"
     },
     {
      "id": "c",
