@@ -14352,27 +14352,39 @@
    "group": "T",
    "title": "SVB piece 1: scripts.main_scale computes split_scale (AL2b's rule on the split of the two main mixes) with a known answer, written to risk.json only with --write",
    "src": "SVT 12-01 (s_now 1.42), svb_spec.json scale",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:23",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: function split_scale(r_hl, r_bn, main_scale) = clip(.25 / trailing-365-d vol of .5 x r_hl x ms_hl + .5 x r_bn x ms_bn, .5, 2), reusing main_scale's own mix_returns per venue; known-answer test on synthetic series",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts/main_scale.split_scale(r_hl, r_bn, ms_hl, ms_bn) = AL2b's scale_from_returns on .5/.5 of the scaled mixes, common days; tests/test_split_scale.py: sqrt(2) case equals the formula, floor .5 / cap 2 / scales multiply vol / < 120 d -> 1",
+     "date": "2026-12-01",
+     "evidence": "svb1"
     },
     {
      "id": "b",
      "what": "b: main_scale prints split_scale beside the two main scales; --write stores risk.json split_scale (unused by the engine until SVB is built; no trade change)",
-     "status": "planned"
+     "status": "done",
+     "result": "main_scale prints 'split ... -> split_scale x' and --write stores risk.json split_scale beside main_scale (engine ignores it until SVB); nothing written this session (main_scale_due 2027-01-01)",
+     "date": "2026-12-01",
+     "evidence": "svb1"
     },
     {
      "id": "c",
      "what": "c: consistency: today's split_scale from main_scale's inputs vs svt.json s_now 1.42 (different bar sets / clip: explain any gap > .1)",
-     "status": "planned"
+     "status": "done",
+     "result": "today: mixes 30.1 % / 21.7 % vol, scales .83 / 1.15, split vol 17.8 % -> 1.41 vs SVT's 1.42 ($500 rules + ladder): consistent (< .1)",
+     "date": "2026-12-01",
+     "evidence": "svb1"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "split_scale computed monthly by scripts.main_scale (1.41 now = SVT 1.42); written with --write, unused until SVB is built",
+   "closed": "2026-12-01"
   },
   {
    "id": "SVB2",
@@ -14380,27 +14392,39 @@
    "group": "T",
    "title": "SVB piece 2: a tested group-kill function (combined equity of member books vs a group peak, CONFIRM ticks), not wired into live yet",
    "src": "svb_spec.json kill, SVT b (combined kill P .018 vs per-account .351)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:23",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: kripto/paper.group_kill_check(equities, state, kill, confirm) pure function: sums member equity, tracks the group peak in a state dict, returns (fire, peak, dd); no I/O",
-     "status": "planned"
+     "status": "done",
+     "result": "kripto/paper.group_kill_check(equities, state, kill, confirm): pure, sums members, peak/breach in a caller-persisted dict, returns (fire, peak, dd); not wired",
+     "date": "2026-12-01",
+     "evidence": "svb2"
     },
     {
      "id": "b",
      "what": "b: tests from the spec: one member -40 % and the other +20 % -> no kill; both -20 % -> kill after CONFIRM ticks; a missing member equity -> no decision (as live.py's nomark rule); peak persists across calls",
-     "status": "planned"
+     "status": "done",
+     "result": "tests/test_group_kill.py: -40/+20 % -> no kill (dd -10 %); both -26 % -> fires on the 2nd tick; recovery resets breach; missing member -> no decision, state unchanged; full pytest 307 passed",
+     "date": "2026-12-01",
+     "evidence": "svb2"
     },
     {
      "id": "c",
      "what": "c: a dry evaluation on the live ledgers of main + main_bn x split_scale since 11-10 (the virtual line): the function's peak/dd equal split_line's (known answer across two implementations)",
-     "status": "planned"
+     "status": "done",
+     "result": "known answer across implementations: a 5-day two-ledger fixture x1.42 through group_kill_check gives the same drawdown as scripts.split_line.scaled (test 4); on the live ledgers split_line's virtual line shows dd -3.7 %, no kill",
+     "date": "2026-12-01",
+     "evidence": "svb2"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "group kill function built and tested (not wired); SVB wiring = live.py after the venue loop + run_books skip for members (svb_spec.json)",
+   "closed": "2026-12-01"
   }
  ]
 }

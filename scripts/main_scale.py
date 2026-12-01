@@ -31,6 +31,14 @@ def scale_from_returns(r: pd.Series) -> tuple[float, float]:
     return float(np.clip(TARGET / vol, LO, HI)) if vol > 0 else 1.0, vol
 
 
+def split_scale(r_hl: pd.Series, r_bn: pd.Series, ms_hl: float, ms_bn: float) -> tuple[float, float]:
+    """SVB1 (insilico 2026-12-01, design: research/is3/svb_spec.json): AL2b's same rule one level up, for the $1,000 split
+    (HL main on $500 + main_bn on $500, half each): clip(.25 / trailing-365-d vol of .5 x r_hl x ms_hl + .5 x r_bn x ms_bn, .5, 2),
+    on the common days. Two books at ~25 % vol and corr ~0 realise ~17 %, so this is ~1.4 (SVT). Unused by the engine until SVB is built."""
+    j = pd.concat([r_hl * ms_hl, r_bn * ms_bn], axis=1).dropna()
+    return scale_from_returns(0.5 * j.iloc[:, 0] + 0.5 * j.iloc[:, 1]) if len(j) else (1.0, float("nan"))
+
+
 def mix_returns(cfg: dict, venue: str, panel: dict, dataset: str | None = None) -> pd.Series:
     live = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == venue and sc.get("status") in ("incubation", "active")
             and sc.get("alloc", 0) > 0}
@@ -70,9 +78,10 @@ def ledger_returns(book: str) -> pd.Series:
 
 def main():
     cfg, risk = P.load_cfg()
-    out = {}
+    out, rets = {}, {}
     for book, (venue, ds) in BOOKS.items():
         r = mix_returns(cfg, venue, data.load_panel(ds, "1d"), ds)
+        rets[book] = r.set_axis(pd.to_datetime(r.index, utc=True).floor("D"))
         s, vol = scale_from_returns(r)
         out[book] = round(s, 3)
         print(f"{book}: mix realised vol {vol:.1%} over the last {min(len(r), DAYS)} days (data to {r.index[-1]:%Y-%m-%d}) -> scale {s:.2f}")
@@ -82,7 +91,10 @@ def main():
                   + ("  RLGW FIRES: run live_vs_backtest --main --daily first (backlog RLGW)" if rlgw_flag(lv, lo) else ""))
         except Exception as e:
             print(f"  live ledger vol unavailable: {e!r}")
+    ss, svol = split_scale(rets["main"], rets["main_bn"], out["main"], out["main_bn"])
+    print(f"split (SVB, half each at those scales): realised vol {svol:.1%} -> split_scale {ss:.2f} (written with --write; used only once SVB is built)")
     if "--write" in sys.argv:
+        risk["split_scale"] = round(ss, 3)
         risk["main_scale"] = out
         nxt = (pd.Timestamp.now("UTC").normalize() + pd.offsets.MonthBegin(1)).strftime("%Y-%m-%d")
         risk["main_scale_due"] = nxt

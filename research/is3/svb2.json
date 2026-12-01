@@ -1,0 +1,6 @@
+{
+ "code": "kripto/paper.group_kill_check",
+ "tests": "tests/test_group_kill.py (4: one down/one up no kill, both down kill after confirm, reset + missing member, equals split_line virtual dd)",
+ "pytest_full": "307 passed",
+ "wired": false
+}

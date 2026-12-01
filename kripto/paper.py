@@ -343,6 +343,30 @@ def book_equity(store: Store, book: str, marks: dict[str, float]) -> tuple[float
     return eq, gross
 
 
+def group_kill_check(equities: dict, state: dict, kill: float, confirm: int) -> tuple[bool, float, float]:
+    """SVB2 (insilico 2026-12-01; research/is3/svb_spec.json): ONE drawdown kill on the combined equity of several books (the split's
+    HL and Binance accounts are one owner's $1,000). Pure: `state` = {"peak": float, "breach": int} is updated in place and must be
+    persisted by the caller. A member without an equity (None/NaN: no mark this tick) -> no decision and no state change, like
+    live.py's nomark rule. Fires after `confirm` consecutive breaching calls (breach reset on fire). Returns (fire, peak, drawdown).
+    Not wired into live.py / run_books yet (backlog SVB)."""
+    vals = list(equities.values())
+    if not vals or any(v is None or not np.isfinite(v) for v in vals):
+        pk = float(state.get("peak", float("nan")))
+        return False, pk, float("nan")
+    tot = float(sum(vals))
+    peak = max(float(state.get("peak", tot)), tot)
+    state["peak"] = peak
+    dd = tot / peak - 1 if peak > 0 else 0.0
+    if tot < peak * (1 - kill):
+        state["breach"] = int(state.get("breach", 0)) + 1
+        if state["breach"] >= confirm:
+            state["breach"] = 0
+            return True, peak, dd
+    else:
+        state["breach"] = 0
+    return False, peak, dd
+
+
 def apply_risk(w: pd.Series, risk: dict) -> pd.Series:
     w = w.fillna(0.0).clip(-risk["max_asset_weight"], risk["max_asset_weight"])
     g = w.abs().sum()

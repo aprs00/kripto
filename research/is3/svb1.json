@@ -1,0 +1,9 @@
+{
+ "split_scale_main_scale_inputs": 1.41,
+ "split_vol": 0.178,
+ "svt_s_now": 1.42,
+ "main": 0.83,
+ "main_bn": 1.15,
+ "code": "scripts/main_scale.split_scale",
+ "tests": "tests/test_split_scale.py"
+}

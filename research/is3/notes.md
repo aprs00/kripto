@@ -2820,3 +2820,5 @@ No chat records. With no cross-account hedge, the two accounts only need rebalan
  tested), rebalancing is mean reversion. Unstated: each transfer is a real-world act (withdraw stablecoin, deposit) the owner would do by hand, so fewer is better; the combined kill does not care
  about the split. Rule written in the queue: the simplest of never / monthly / 40-60 band within .05 SR and 1 pp mdd of the best is the default. Same x s (causal) and $500 rules as SVT.
 SPLM a-c (is3_splm.py, splm.json): 40-60 band rebalancing (~1/yr) SR 2.34 vs never 2.27 / monthly 2.39 -> SVB default. CLOSED OPEN.
+SVB1 a-c: main_scale.split_scale + tests; 1.41 now (SVT 1.42). CLOSED FEATURE.
+SVB2 a-c: paper.group_kill_check + 4 tests (equals split_line's dd). CLOSED FEATURE. SVB now = wiring only.
