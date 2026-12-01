@@ -2656,3 +2656,11 @@ DQM1 c (is3_dqm1c.py, dqm1_c.json): 6-h hold sized by rule f .365 (on time) / .4
 DQM1 a (is3_dqm1_dl.py, is3_dqm1a.py, dqm1_a.json): notice minute -7.6 % (bots); then +1.4 % @5 min, 4.5 @60, 8.6 @360. Entry n+5 vs first-full-hour close +1.75 pp (t 1.8), n+60 = 68 % of n+5 -> 5-min poll worth building (rule).
  CLOSED OPEN. Money ranking for DQT: (1) a 5-min exchangeInfo poll + immediate entry (~+2 pp vs hourly on-time, ~+4 pp vs 1 h late, ~+6 pp vs today's 4h bars); (2) the 6-h exit variant as its own shadow.
 DQM1 hand-check: TOKEN/BNX/FORTH 1-min bars: volume x100-1000 exactly in the notice minute -> notice times aligned, no lookahead; per-event direction varies (BNX/TOKEN up, FORTH -16 % in minute 0).
+
+## DQLAT delist_short live latency chain (think-through 05:1x UTC 12-01, before any run)
+No chat records (source DQM1). Measured: trader timer :03, BN fills at ~:10 (fills table 11-24..), exchangeInfo refreshed in the step when older than .9 h (~:05) -> first_seen ~ the first :05 after the notice.
+Today: entry at the first 4h close >= ceil(first_seen)+1h, filled ~:10 after it. Designs: H1RULE = same rule on 1h bars; H1STEP = enter in the step that first sees it (~first_seen + 5 min);
+ POLL5 = 5-min poll + immediate order (notice + ~5-10 min). Unstated: the paper fill is at the live mark when the step runs, so the decisive time is the FILL time, not a bar close.
+Change my mind: if H1STEP gets >= 80 % of POLL5's per-event P&L, the poll is not worth its complexity (a one-line rule change suffices).
+DQLAT a/b (is3_dqlat.py, dqlat_b.json): notices mostly at hh:00, the :03 step sees them by ~:05; today's rule then waits to the 4h close after ceil(first_seen)+1h = median 220 min -> +4.0 %/event, book SR .39.
+ Entering in the step that first sees it (median 10 min): +10.5 %/event, book SR 1.25 (+6.6 pp paired, t 5.1); a 5-min poll adds nothing more (rule: H1STEP >= 80 % of POLL5). The build is a rule change.

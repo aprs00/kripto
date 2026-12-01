@@ -13351,19 +13351,25 @@
    "group": "T",
    "title": "delist_short live latency chain priced on the minute path: notice -> exchangeInfo refresh -> first_seen -> entry rule -> trader step runtime -> fill; today's chain vs the DQT designs",
    "src": "DQM1 12-01 (dqm1_a.json minute path), DQ4b, fills table (step timing), backlog DQT",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T05:08",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: measure today's chain from the live ledger: BN step start/fill times vs bar close (fills.ts vs reason bar), exchangeInfo refresh cadence (meta / events), the delist_short entry rule on 4h bars -> distribution of minutes from a notice to the fill",
-     "status": "planned"
+     "status": "done",
+     "result": "chain measured: trader timer :03, run ends ~:15 (journal), Binance fills at ~:10 (fills 11-24..: 470 at :10, 160 at :13), exchangeInfo refreshed in the step when > .9 h old (~:05) -> first_seen = first ~hh:05 after the notice; delist_short then enters at the first 4h close >= ceil(first_seen)+1 h, filled ~:10 after it. Notice-to-fill on the 77 exact notices: today median 220 min (p90 310), hourly same rule 130 (160), enter in the first step that sees it 10 (40), 5-min poll 10 (10). Most Binance notices are published at hh:00 (median), so the :03 step already sees them within minutes",
+     "date": "2026-12-01",
+     "evidence": "dqlat_b"
     },
     {
      "id": "b",
      "what": "b: price each design on the 77 exact notices with the 1-min path: today (4h), hourly bars with the current 'first full hour after first_seen' rule, hourly with 'enter at the first step after first_seen', a 5-min poll + immediate entry; mean/median per event and book SR at 7.5 %",
-     "status": "planned"
+     "status": "done",
+     "result": "77 exact notices, 1-min entry prices. Uncrowded n 60, S-24h exit: today 4h +4.0 % mean (median 6.5, t 1.0; book SR .39 at 7.5 %), H1RULE +5.7 (book .60), H1STEP (enter in the step that first sees the deliveryDate) +10.5 % (median 9.6, t 2.7; book SR 1.25, +19 %/yr, DD -16), POLL5 +9.8 (book 1.07), POLL0 +9.1 (.99). Paired H1STEP minus today +6.6 pp/event (t 5.1). 6-h exit: today -1.6 %, H1STEP +7.4 % (t 4.8). Pre-written rule: H1STEP >= 80 % of POLL5 -> no poll needed; the money is a rule change: enter in the step that first sees it",
+     "date": "2026-12-01",
+     "evidence": "dqlat_b"
     },
     {
      "id": "c",
