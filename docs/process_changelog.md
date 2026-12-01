@@ -364,3 +364,6 @@ path that will really call it, not only its unit test.
   market-data endpoints; binance.com's announcement CMS API is not one. Real notice times come from the live ledger (exchangeInfo first sight) or pages read as information.
   The 11-30 DQN table (33 times via that API) stays as recorded history; no further pulls. MTG (monitoring-tag events) closed UNTESTABLE for this reason.
 * is3_fscp now writes the monthly table fspread_review reads (it was a hand-made copy); a result whose input file changes must be re-run (DQ4 was read off an event file rebuilt 7 min later).
+* 2026-12-01 (research): nearly re-sized the ladder sleeve x3.4 from a parameter's NAME (SLOTS = 5 read as "at most 5 fills in a crash") without reading how the engine applies it (once per minute,
+  then every hit fills). Caught by reading kripto/ladder.py first. Fix: a comment at SIZE/SLOTS in kripto/ladder.py. General rule already exists ("model what would really hold the money"); this is its
+  instance for risk sizing: re-derive a size only from the engine's fill code, never from a config value's name.

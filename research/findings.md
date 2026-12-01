@@ -1381,7 +1381,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - No short in top-decile 7-d gainers: 2021–23 SR 1.79 → 2.15, 2024–26 .83 → .53 (worse than 90 % of random masks): sign flips, dead.
 - Zero a short when its daily funding <= 0: carry SR 1.79 → 1.85 / .83 → 1.09 (random-mask p .02 / .08), 6/6 years; frozen on carry_trend 2.29 → 2.44 / .47 → .61, 5/6 years.
   Tail unchanged (EVAA's funding stayed positive): a return rule, not a squeeze control. Prereg CSQ_short_exit_negative_funding → backlog CSQX (one WF each).
-- CSR frozen replication on price-ranked books: xsmom@bn 2021–23 worse (tail ×2), flow@bn tail −13.8 → −22.9 %, HL tsmom ~flat: 3/5 < 4/5 → carry-family only, never book-wide.
+- CSR frozen replication on price-ranked books: xsmom@bn 2021–23 worse (tail ×2), flow@bn tail −13.8 → −22.9 %, HL tsmom ~flat: 3/5 < 4/5 → carry-family only, never book-wide. **CSQX closed 12-01 (research) without its 4 WFs:** re-hedged gain −.03/+.06 (CSQH), ~40 % of the as-shipped gain is BTC beta (CSQP); no beta-neutral reason to spend DSR.
 
 ### FLX2 funding-residualised flow (arm iii) vs shipped flow inside the main_bn mix (2026-11-30 research, WF bnall 1d, batch 2026-11-29_flx2.json) → OPEN (no change: (i) stays)
 - Pre-registered: (iii) replaces (i) iff mix(.5 arm + .5 blend fixed carry_trend/carry/xsmom) OOS SR ≥ (i)'s + .1. Mix (iii) 1.84 vs (i) 1.82: diff +.02, se .13, p_clear_if_equal .20 → FAIL; blend alone 1.68 vs mix (i) 1.82 → flow stays.

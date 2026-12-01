@@ -37,6 +37,8 @@ from . import venue_bn as V
 
 ENTRY = "ladder@bn"
 # SIZE 0.05 -> 0.029 (2026-11-23 E2d, rule fixed before the run): -50% on every fill of the largest historical same-minute batch (17) must stay above the 25% kill.
+# SLOTS does NOT bound that batch (checked 2026-12-01 before a mistaken re-sizing to .25/(.5*5) = 10 %): the slot test runs once per minute, then EVERY bid hit
+# in that minute fills, as resting orders would on the exchange (they cannot be cancelled inside the minute). So the batch can reach the whole quoted universe.
 K, THROUGH, HOLD_MIN, SIZE, SLOTS, TOPN = 30.0, 30e-4, 60, 0.029, 5, 20
 MAKER_FEE_BN = 0.0002
 WIN, MINP = 1440, 720
