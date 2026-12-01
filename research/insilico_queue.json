@@ -14505,6 +14505,34 @@
    "verdict": "FEATURE",
    "reason": "the split has a tracker before it is a book: live_vs_backtest --main prints the virtual split vs its replay (corr .90 on 19 common trading days)",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SVB5",
+   "prio": 1.2,
+   "group": "T",
+   "title": "SVB piece 5: every clause and every book-enumerating script the split books touch, written before the build (lesson: walk every clause against every venue)",
+   "src": "svb_spec.json; CLAUDE.md lifecycle + design.md §4; STK/SVT/SPLM/SVB1-4 12-01",
+   "status": "todo",
+   "due": "2026-12-01T19:35",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: walk design.md §4 and CLAUDE.md lifecycle clauses against split@hl / split@bn: sum(alloc) per venue, twins, shadow books, kill, main_scale, held_back, promotion/demotion, which book is 'the' main for gates; write each clause's answer into svb_spec.json",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: grep every script/module that enumerates books by name or prefix (paper status, dash.sh, health, twin_check, twin_deployed, scoreboard, ledger_decomp, live_vs_backtest, held_back, book_venue, ladder.books, live.py) and list what each needs for the new names -> svb_spec.json checklist",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: draft the design.md changelog entry (sizing rule, general rationale, not a gate) as text in svb_spec.json for the build session to paste; no design.md edit here",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
