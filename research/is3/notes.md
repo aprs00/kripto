@@ -2717,3 +2717,12 @@ DQNM a (is3_dqnm.py, dqnm_a.json): explore n 14, no sign (6-h rho .04 p .90; S-2
 DQNM c explore (dqnm_c.json): notice-minute volume x trailing median minute volume, 6-h rho +.39 (p .16, n 14; T1 +1.7 / T2 +12.8 / T3 +8.3 %), S-24h rho .04 -> confirm test due (rule above). Predicted sign if real: + (attention = drift).
 DQNM b/c (dqnm_b.json, dqnm_c.json): confirm n 46: pre-move rho -.05 (p .72) = nothing; volume rho -.29 (p .053) = opposite of explore's +.39 -> failed; low-volume tercile +14.3 vs +4.4 % is confirm-seen only.
  CLOSED OPEN. Both books stay unfiltered. If ever revisited: the forward ledger would need the notice-hour 1-min volume (fetch 1m from first_seen - 6 h); not built (power ~.3 at 30 events).
+
+## DQXP 6-h exit plateau at step entry (think-through 10:5x UTC 12-01, before any run)
+No chat records (source DQX2: X=6 frozen on 14 explore events at HOURLY entry; the book now enters ~1 h earlier at the step). If the drift is front-loaded, an earlier entry shifts the
+ optimum earlier too (the dump may be done by fill+4 h, and 6 h then holds into the bounce). Unstated: the bounce comes from shorts covering and dip buyers; its timing is tied to the clock of
+ the notice, not to our fill, so at step entry the 'same' X is effectively X+1 h on the notice clock. This is a robustness check of a frozen choice, NOT a re-pick: X stays 6 whatever the curve says
+ (re-picking on seen data is the tuning HARD RULE 5 forbids); the output is a statement of how sensitive the live shadow is. Minute data covers notice day + next day, so X <= 12 h is covered
+ for notices before ~11:00 UTC; later notices lose long X (report n per X). Change my mind: X 4-8 within 25 % of X=6's mean on both samples = plateau; a cliff = note in the config.
+DQXP a/b (is3_dqxp.py, dqxp.json): confirm n 46 plateau 3-8 h (+7.3..+8.7 %/event, X=6 +7.5); explore n 14 still rising at 6 h; after 8 h means fall (10 h +5.8) while medians hold = late squeezes.
+ No year cliff at 6 h (2024/25/26: 6.4/6.2/8.5). c skipped (plateau). CLOSED OPEN; X stays 6; config note: live cover later than fill + 8 h = fault.

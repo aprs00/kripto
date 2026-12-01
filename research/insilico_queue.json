@@ -13739,27 +13739,38 @@
    "group": "T",
    "title": "delist_short6: is the 6-h exit on a plateau at STEP entry? exit-hour curve 1..12 h (robustness of a frozen X, not a re-choice)",
    "src": "DQX2 (X=6 frozen on 14 explore events at HOURLY entry), DQSC step-entry fills; data/is3/dqm1",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T10:51",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: mean/median/SR of the step-entry short exited at 1,2,3,4,6,8,10,12 h, explore vs confirm, x1/x2 costs; plateau = X 4-8 h within 25 % of X=6's mean on BOTH samples",
-     "status": "planned"
+     "status": "done",
+     "result": "step-entry short exited at X h, uncrowded: confirm n 46 mean 1h 4.5 / 3h 7.3 / 4h 7.7 / 6h 7.5 / 8h 8.7 / 10h 5.8 / 12h 5.6 % (medians 2.9..9.2, rising to 8 h), plateau 4-8 within 25 % of X=6: YES; explore n 14 still rising (4h 3.9, 6h 6.4, 8h 7.0): no; x2 costs -.4 pp flat; past 8 h means fall while medians hold = squeezes arrive late (event SR 4.3 @8h -> 1.6 @12h). X stays 6 (no re-pick)",
+     "date": "2026-12-01",
+     "evidence": "dqxp"
     },
     {
      "id": "b",
      "what": "b: by year and young/seasoned at X=6 vs X=4/8; a cliff in one year = regime note in delist_short6's config note",
-     "status": "planned"
+     "status": "done",
+     "result": "by year mean 4h/6h/8h: 2024 (n 14) 3.9/6.4/7.0, 2025 (20) 7.8/6.2/7.7, 2026 (26) 7.7/8.5/9.4: no year has a cliff at 6 h; young n 1 (uninformative); seasoned 6.4/6.7/8.1",
+     "date": "2026-12-01",
+     "evidence": "dqxp"
     },
     {
      "id": "c",
      "what": "c: if NOT a plateau on confirm: write the consequence (forward clause unchanged; replica column in delist_ledger reads X=6) and a re-check date; never re-pick X on seen data",
-     "status": "planned"
+     "status": "skipped",
+     "result": "plateau holds on confirm (the condition for c); consequence written anyway in delist_short6@bn's note: a live exit later than fill + 8 h is a fault (tails start after 8 h)",
+     "date": "2026-12-01"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "robustness of a frozen choice: X=6 sits on the confirm plateau (3-8 h within ~15 %), explore still rising at 6 h; means fall after 8 h (late squeezes), so live exit latency up to ~+1 h is harmless and > +2 h is a fault; seen data, X unchanged",
+   "closed": "2026-12-01"
   }
  ]
 }
