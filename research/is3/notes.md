@@ -2822,3 +2822,9 @@ No chat records. With no cross-account hedge, the two accounts only need rebalan
 SPLM a-c (is3_splm.py, splm.json): 40-60 band rebalancing (~1/yr) SR 2.34 vs never 2.27 / monthly 2.39 -> SVB default. CLOSED OPEN.
 SVB1 a-c: main_scale.split_scale + tests; 1.41 now (SVT 1.42). CLOSED FEATURE.
 SVB2 a-c: paper.group_kill_check + 4 tests (equals split_line's dd). CLOSED FEATURE. SVB now = wiring only.
+
+## SVB3 the split's $200 twin (think-through 19:3x UTC 12-01, before any run)
+No chat records. At x1.42 every target is 42 % larger, so names near half the minimum cross it: deployment should rise vs S2H's x1 numbers. Unstated: in a $100 HL account the band is
+ $10/$100 = .10, so HL main barely trades (SML: legs frozen at .05 already); the BN account's $5 minimum is .05 at $100. A whole-$200 single-account twin halves the band. The ladder stays
+ 2.9 % (kill-bound, not vol-scaled) and is rounded up by SMX at small sizes. Rule written at refill (c). Same causal s series as SVT.
+SVB3 a-c (is3_svb3.py, svb3.json): twin = split $100/$100 x s (SR 2.17, deployed .70); rule c's hl_200 pick not used (CLAUDE.md twin = same targets). CLOSED OPEN.

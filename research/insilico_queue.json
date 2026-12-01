@@ -14432,27 +14432,39 @@
    "group": "T",
    "title": "SVB piece 3: what the split's $200 twin should be (every book needs one): $100 + $100 at x1.42, or the whole $200 in one account?",
    "src": "S2H 12-01 (no robust $200 home; split at $100/acct deployed .47 at x1), SVT (x1.42 raises every target, so more names clear half the minimum)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:26",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: $200 split = $100 HL + $100 BN at x1.42 under live rounding (SMX, symbol minimums, ladder per-coin rule): SR, cagr, mdd, deployed share vs the $1,000 split, explore and confirm",
-     "status": "planned"
+     "status": "done",
+     "result": "svb3.json, x s causal: $100 HL + $100 BN split SR all 2.17 / explore 2.69 / confirm 1.73, 57 %/yr, mdd -20.9, deployed .70 (2025-26, vs .47 at x1 in STK d: the scale lifts names over half the minimum); reference $1,000-class split ($2,000 rules) 2.27 / 2.33 / 2.22",
+     "date": "2026-12-01",
+     "evidence": "svb3"
     },
     {
      "id": "b",
      "what": "b: alternatives: whole $200 in BN (main_bn+ladder x1.42) and whole $200 in HL (HL main x1.42); same metrics",
-     "status": "planned"
+     "status": "done",
+     "result": "whole $200 BN (main_bn+ladder x s): 1.71 / 2.90 / .77, mdd -24.7, deployed .89; whole $200 HL: 1.03 / .22 / 1.82, mdd -34.9, worst day -19.5 %, deployed .89. Same flip as S2H",
+     "date": "2026-12-01",
+     "evidence": "svb3"
     },
     {
      "id": "c",
      "what": "c: rule written now: the twin = the option with the highest deployed share among those with confirm SR >= .5 x the $1,000 split's; ties -> the split shape (same as the big book). Result goes into svb_spec.json",
-     "status": "planned"
+     "status": "done",
+     "result": "rule as written picks hl_200 (eligible: split 1.73, hl_200 1.82 >= .5 x 2.22; deployed .89 > .70). NOT adopted, and the rule is not re-tuned: CLAUDE.md defines every twin as the same targets at $200 (pre-existing, result-independent), which fixes the shape = split $100/$100; my rule c should not have offered other shapes. Recorded in svb_spec.json with the rule's output beside it",
+     "date": "2026-12-01",
+     "evidence": "svb3"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the split's $200 twin = $100 HL + $100 BN at the same x s (CLAUDE.md twin definition): backtest SR 2.17 (confirm 1.73), deployed .70; rule c's hl_200 pick (explore SR .22, mdd -35 %) is reported, not used",
+   "closed": "2026-12-01"
   },
   {
    "id": "SVB4",

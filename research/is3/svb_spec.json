@@ -2,17 +2,36 @@
  "item": "SVBP b (insilico 2026-12-01), build spec for backlog SVB; written from kripto/paper.py run_books, kripto/live.py kill loop, kripto/ladder.py books(), scripts/live_vs_backtest.py",
  "what": "the $1,000 split at the steady-mode vol: HL account $500 + Binance account $500, ONE drawdown kill on their combined equity",
  "books": {
-  "split@hl": {"venue": "hl", "equity": 500, "targets": "the same blend run_books computes for `main` (alloc-weighted live HL entries) x risk.main_scale.main x risk.split_scale", "risk": "apply_risk per book as today"},
-  "split@bn": {"venue": "bn", "equity": 500, "targets": "the same blend as `main_bn` x risk.main_scale.main_bn x risk.split_scale", "sleeve": "ladder.books(): add split@bn as a third overlay at alloc 1.0 (orders = SIZE x its equity: $14.5 at $500)"},
-  "small:split@hl / small:split@bn": {"equity": "100 each (report-only, S2H: no robust $200 home; deployed share quoted beside, never a target)"}
+  "split@hl": {
+   "venue": "hl",
+   "equity": 500,
+   "targets": "the same blend run_books computes for `main` (alloc-weighted live HL entries) x risk.main_scale.main x risk.split_scale",
+   "risk": "apply_risk per book as today"
+  },
+  "split@bn": {
+   "venue": "bn",
+   "equity": 500,
+   "targets": "the same blend as `main_bn` x risk.main_scale.main_bn x risk.split_scale",
+   "sleeve": "ladder.books(): add split@bn as a third overlay at alloc 1.0 (orders = SIZE x its equity: $14.5 at $500)"
+  },
+  "small:split@hl / small:split@bn": {
+   "equity": "100 each, same targets x split_scale (CLAUDE.md twin definition)",
+   "evidence": "SVB3 svb3.json: SR 2.17 all / 1.73 confirm, mdd -20.9, deployed .70 vs the big split; whole-\\$200-in-HL won a pre-written deployment rule (confirm 1.82, deployed .89) but explore .22 / mdd -35 % and it is not the same targets, so not used"
+  }
  },
- "scale": {"key": "risk.json split_scale", "rule": "AL2b on the split: clip(.25 / trailing-365-d vol of .5 x mix_returns(hl) x main_scale.main + .5 x mix_returns(bn) x main_scale.main_bn, .5, 2); monthly with main_scale (scripts.main_scale --write computes both)", "now": 1.42},
+ "scale": {
+  "key": "risk.json split_scale",
+  "rule": "AL2b on the split: clip(.25 / trailing-365-d vol of .5 x mix_returns(hl) x main_scale.main + .5 x mix_returns(bn) x main_scale.main_bn, .5, 2); monthly with main_scale (scripts.main_scale --write computes both)",
+  "now": 1.42
+ },
  "kill": {
   "rule": "group kill: equity(split@hl) + equity(split@bn) < (1 - kill_drawdown) x group peak -> flatten BOTH and halt both; members are skipped by the per-book kill",
-  "where": ["risk.json kill_groups = {\"split\": [\"split@hl\", \"split@bn\"]} (and the small pair)",
-            "kripto/live.py: after the venue loop (marks of both venues in `got`), sum member equity, group peak in meta `peak_group_<name>`, CONFIRM ticks, flatten each member via its venue's flatten",
-            "kripto/paper.run_books: skip the per-book kill for group members; refuse to trade a member while the group is halted",
-            "tests: a fixture where one member is -40 % and the other +20 % (no kill) and both -20 % (kill both)"]
+  "where": [
+   "risk.json kill_groups = {\"split\": [\"split@hl\", \"split@bn\"]} (and the small pair)",
+   "kripto/live.py: after the venue loop (marks of both venues in `got`), sum member equity, group peak in meta `peak_group_<name>`, CONFIRM ticks, flatten each member via its venue's flatten",
+   "kripto/paper.run_books: skip the per-book kill for group members; refuse to trade a member while the group is halted",
+   "tests: a fixture where one member is -40 % and the other +20 % (no kill) and both -20 % (kill both)"
+  ]
  },
  "engine_change": "run_books takes a list of allocation books per venue instead of one `main` (sizes from risk.json alloc_books = {\"hl\": {\"split@hl\": 500}, \"bn\": {\"split@bn\": 500}}), each with its own scale multiplier; signature/alloc_sig per book as today",
  "tracker": "scripts/live_vs_backtest --main replays split@hl / split@bn as main / main_bn x split_scale in the SAME commit (CLAUDE.md: a tracker changes with the rule it tracks)",
