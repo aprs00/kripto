@@ -14312,27 +14312,39 @@
    "group": "T",
    "title": "The split's two accounts drift apart (no cross-venue hedge, so no transfers are forced): never rebalance, monthly 50/50, or only when one side leaves 40-60 %?",
    "src": "SVB spec 12-01 (svb_spec.json: no transfers needed), SVT (x1.42, combined kill)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:20",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: drift: distribution of the HL account's share of the split after 6 / 12 / 24 months with no rebalancing (block bootstrap 2023-07..2026-10, $500 live rules, x1.42)",
-     "status": "planned"
+     "status": "done",
+     "result": "splm.json, x s causal, $500 rules: with no rebalancing the HL share after 6/12/24 m p5/p50/p95 .32/.46/.59, .23/.42/.61, .14/.33/.61; P(outside 40-60 %) .29/.51/.72; history ended at .24 (min .17): BN half compounds faster",
+     "date": "2026-12-01",
+     "evidence": "splm"
     },
     {
      "id": "b",
      "what": "b: rules written now: (1) never, (2) monthly to 50/50, (3) back to 50/50 when a side leaves 40-60 %; SR, cagr, mdd, P(combined kill 1 y) for each; the simplest rule within .05 SR and 1 pp mdd of the best is the SVB default",
-     "status": "planned"
+     "status": "done",
+     "result": "2023H2-26 never / monthly / 40-60 band: SR 2.27 / 2.39 / 2.34, mdd -16.6 / -13.8 / -14.2, confirm SR 1.81 / 2.22 / 2.17; P(combined kill 1 y) .008/.007/.007. Rule (written at refill): simplest within .05 SR and 1 pp mdd of the best (monthly) = the 40-60 band -> SVB default",
+     "date": "2026-12-01",
+     "evidence": "splm"
     },
     {
      "id": "c",
      "what": "c: transfers per year for the chosen rule and their cost (a stablecoin withdrawal ~$1 per transfer at $1,000 = 10 bp of $1,000 per transfer, fixed), net effect on cagr",
-     "status": "planned"
+     "status": "done",
+     "result": "band: 3 transfers in 3.3 y (median 1 per year in bootstrap) vs monthly 11.7/y; at ~$1 per stablecoin transfer = ~.1 %/yr of $1,000: negligible; manual-operable",
+     "date": "2026-12-01",
+     "evidence": "splm"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the split needs rebalancing (no-rebalance drifts to the BN half, SR 2.27 vs 2.39, mdd -16.6 vs -13.8); back to 50/50 when a side leaves 40-60 % keeps SR 2.34 / mdd -14.2 with ~1 transfer a year -> SVB default",
+   "closed": "2026-12-01"
   }
  ]
 }

@@ -1,0 +1,102 @@
+{
+ "history": {
+  "never": {
+   "SR": 2.27,
+   "ann%": 63.4,
+   "vol": 0.28,
+   "mdd%": -16.6,
+   "worst1d%": -7.4,
+   "worst7d%": -15.6,
+   "transfers": 0,
+   "transfers_per_y": 0.0,
+   "hl_share_min": 0.17,
+   "hl_share_max": 0.52,
+   "hl_share_end": 0.24,
+   "confirm": {
+    "SR": 1.81,
+    "ann%": 52.2,
+    "vol": 0.288,
+    "mdd%": -16.6,
+    "worst1d%": -7.4,
+    "worst7d%": -15.6
+   }
+  },
+  "monthly": {
+   "SR": 2.39,
+   "ann%": 62.1,
+   "vol": 0.26,
+   "mdd%": -13.8,
+   "worst1d%": -6.9,
+   "worst7d%": -13.5,
+   "transfers": 39,
+   "transfers_per_y": 11.7,
+   "hl_share_min": 0.4,
+   "hl_share_max": 0.57,
+   "hl_share_end": 0.52,
+   "confirm": {
+    "SR": 2.22,
+    "ann%": 56.9,
+    "vol": 0.256,
+    "mdd%": -13.8,
+    "worst1d%": -6.9,
+    "worst7d%": -13.5
+   }
+  },
+  "band": {
+   "SR": 2.34,
+   "ann%": 60.8,
+   "vol": 0.26,
+   "mdd%": -14.2,
+   "worst1d%": -6.9,
+   "worst7d%": -12.9,
+   "transfers": 3,
+   "transfers_per_y": 0.9,
+   "hl_share_min": 0.4,
+   "hl_share_max": 0.57,
+   "hl_share_end": 0.55,
+   "confirm": {
+    "SR": 2.17,
+    "ann%": 55.0,
+    "vol": 0.254,
+    "mdd%": -14.2,
+    "worst1d%": -6.9,
+    "worst7d%": -12.9
+   }
+  }
+ },
+ "kill_1y_combined": {
+  "never": 0.008,
+  "monthly": 0.007,
+  "band": 0.007
+ },
+ "transfers_1y_median": {
+  "monthly": 11.0,
+  "band": 1.0
+ },
+ "drift_no_rebalance": {
+  "6": {
+   "hl_share_p5_p50_p95": [
+    0.32,
+    0.46,
+    0.59
+   ],
+   "P_outside_40_60": 0.291
+  },
+  "12": {
+   "hl_share_p5_p50_p95": [
+    0.23,
+    0.42,
+    0.61
+   ],
+   "P_outside_40_60": 0.51
+  },
+  "24": {
+   "hl_share_p5_p50_p95": [
+    0.14,
+    0.33,
+    0.61
+   ],
+   "P_outside_40_60": 0.72
+  }
+ }
+}

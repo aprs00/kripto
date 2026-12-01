@@ -2814,3 +2814,9 @@ No chat records. HL main = equal-risk blend of listing_short (shorts new HL list
  Change my mind: no leg explains > 50 % of the worst days' loss -> the tail is the blend's, not a leg's (close with that).
 HLT a-c (is3_hlt.py, hlt*.json): tail = listing_short (57 % of HL main worst-20, 39 % of split's; 2023 SR -1.08, 2025-26 best leg). No state lead. CLOSED OPEN.
 LTX a-c (ltx_a.json table, is3_ltx.py, ltx_b.json): BN symbol minimum +.01 SR, clip order .00 -> nothing to fix. CLOSED OPEN (audit clean).
+
+## SPLM split account rebalancing (think-through 19:2x UTC 12-01, before any run)
+No chat records. With no cross-account hedge, the two accounts only need rebalancing to keep the 50/50 risk split; drift toward the better half is momentum in book returns (a bet nobody
+ tested), rebalancing is mean reversion. Unstated: each transfer is a real-world act (withdraw stablecoin, deposit) the owner would do by hand, so fewer is better; the combined kill does not care
+ about the split. Rule written in the queue: the simplest of never / monthly / 40-60 band within .05 SR and 1 pp mdd of the best is the default. Same x s (causal) and $500 rules as SVT.
+SPLM a-c (is3_splm.py, splm.json): 40-60 band rebalancing (~1/yr) SR 2.34 vs never 2.27 / monthly 2.39 -> SVB default. CLOSED OPEN.
