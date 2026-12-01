@@ -13331,7 +13331,10 @@
     {
      "id": "c",
      "what": "c: size for a 6-h hold by a rule written before the run (worst seen 6-h event loss <= 10 % of book, same rule DSZ used for the multi-day hold): resulting size, book ann/SR/DD both samples, $200 twin per-event $ vs the $5 minimum",
-     "status": "planned"
+     "status": "done",
+     "result": "rule written first (f = min(.10/worst event, .10/worst batch, 3/max open)); event binds. On time: f .365/event (worst 6-h event -27.4 %, max 5 open), book all SR 2.11, +56 %/yr, vol 27 %, DD -17.8 (explore 3.11 n 14, confirm 1.98 n 52; 2024 +35, 2025 +11, 2026 +92 %). 1 h late: f .448, SR 1.45, +37 %/yr, DD -10.3, 2025 -0.4 %. Ref S-24h at 7.5 %: SR .96, +14.7 %/yr, DD -15.6. $200 twin $73-90/event (> $5). Caveats: X and the worst-loss bound come from the same seen events (a 6-h squeeze worse than -27 % has not been seen, not excluded); 66 events, 2.5 y; per-event $ at f .37 on thin coins needs the depth check (DSE: entry-hour $vol median $613k -> $365 fine)",
+     "date": "2026-12-01",
+     "evidence": "dqm1_c"
     }
    ],
    "added": "2026-12-01"

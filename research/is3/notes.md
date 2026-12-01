@@ -2649,3 +2649,6 @@ No chat records (source DQX2). The hourly path says the dump runs ~6 h after the
  is the build that matters and an hourly engine catches the tail of it) or spread over hours (then hourly bars are enough). Unstated: the first minutes after a notice are the most crowded, spreads blow out;
  a fill at notice+5 min may cost 20-50 bp more than the model -> form a reports costs x2 and uses only the 77 exact-time notices. Who is on the other side: spot holders dumping into the perp/spot books, bots
  shorting the announcement (we are not faster than them: the question is what is LEFT at 5/15/30/60 min). Change my mind: if notice+60 min captures >= 80 % of notice+5 min's 6-h P&L, the 5-min poll is not worth building.
+DQM1 b (is3_dqm1b.py, dqm1_b.json): 6-h exit on time t 3.4 (S-24h 2.2), x2 costs -.3 pp, 2025 weak (1.5 %), fragile at 1 h late (+8 h ~0). No choice made.
+DQM1 c rule (written before the run): size f per event = min(.10 / worst seen single-event 6-h loss, .10 / worst seen same-notice-batch summed 6-h loss), all 66 events (DSZ convention: worst seen loss
+ capped near 10 % of book), gross <= 3 (risk.json-style cap), separately for on-time and 1-h-late entry; then book ann/SR/DD per sample and the $200 per-event $ vs $5.

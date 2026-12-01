@@ -1,0 +1,119 @@
+{
+ "delay0": {
+  "worst_event%": -27.4,
+  "worst_batch_sum%": -27.4,
+  "max_open": 5,
+  "f": 0.365,
+  "binding": "event",
+  "explore": {
+   "events": 14,
+   "sr": 3.11,
+   "ann%": 55.4,
+   "vol%": 17.8,
+   "max_dd%": 0.0,
+   "ev_mean%": 6.74,
+   "ev_median%": 5.77,
+   "t_day": 3.01,
+   "worst_ev%": -0.7,
+   "by_year": {
+    "2024": 34.5
+   }
+  },
+  "confirm": {
+   "events": 52,
+   "sr": 1.98,
+   "ann%": 58.5,
+   "vol%": 29.5,
+   "max_dd%": -17.8,
+   "ev_mean%": 5.44,
+   "ev_median%": 7.11,
+   "t_day": 2.24,
+   "worst_ev%": -27.4,
+   "by_year": {
+    "2025": 10.9,
+    "2026": 92.4
+   }
+  },
+  "all": {
+   "events": 66,
+   "sr": 2.11,
+   "ann%": 56.0,
+   "vol%": 26.6,
+   "max_dd%": -17.8,
+   "ev_mean%": 5.71,
+   "ev_median%": 6.52,
+   "t_day": 3.35,
+   "worst_ev%": -27.4,
+   "by_year": {
+    "2024": 34.5,
+    "2025": 10.9,
+    "2026": 92.4
+   }
+  },
+  "twin_200_usd_per_event": 73.1
+ },
+ "delay1": {
+  "worst_event%": -22.3,
+  "worst_batch_sum%": -15.9,
+  "max_open": 5,
+  "f": 0.448,
+  "binding": "event",
+  "explore": {
+   "events": 14,
+   "sr": 2.02,
+   "ann%": 42.4,
+   "vol%": 20.9,
+   "max_dd%": -4.8,
+   "ev_mean%": 4.2,
+   "ev_median%": 2.3,
+   "t_day": 1.43,
+   "worst_ev%": -10.0,
+   "by_year": {
+    "2024": 26.4
+   }
+  },
+  "confirm": {
+   "events": 52,
+   "sr": 1.33,
+   "ann%": 36.8,
+   "vol%": 27.6,
+   "max_dd%": -9.9,
+   "ev_mean%": 2.79,
+   "ev_median%": 3.09,
+   "t_day": 1.58,
+   "worst_ev%": -22.3,
+   "by_year": {
+    "2025": -0.4,
+    "2026": 65.4
+   }
+  },
+  "all": {
+   "events": 66,
+   "sr": 1.45,
+   "ann%": 37.1,
+   "vol%": 25.6,
+   "max_dd%": -10.3,
+   "ev_mean%": 3.09,
+   "ev_median%": 2.75,
+   "t_day": 2.15,
+   "worst_ev%": -22.3,
+   "by_year": {
+    "2024": 26.4,
+    "2025": -0.4,
+    "2026": 65.4
+   }
+  },
+  "twin_200_usd_per_event": 89.6
+ },
+ "ref_S-24h_7.5pct_all": {
+  "events": 66,
+  "sr": 0.96,
+  "ann%": 14.7,
+  "vol%": 15.2,
+  "max_dd%": -15.6,
+  "ev_mean%": 7.88,
+  "ev_median%": 9.08,
+  "t_day": 2.21,
+  "worst_ev%": -154.0
+ }
+}
