@@ -14897,6 +14897,34 @@
    "verdict": "OPEN",
    "reason": "$200 split twin P(kill 1y) .23 (2025-26) / .14 (2023H2+) vs .02 for the $1,000 split: the $200 option is materially riskier; reported in STATUS, no rule change",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SLT2P",
+   "prio": 1.4,
+   "group": "T",
+   "title": "Precheck: an E2d-safe ladder sleeve for the $100 twin account ($5 orders = 5 %, so cap new fills per minute)",
+   "src": "SLT/SKT 12-01: twin without ladder SR 1.85, P(kill 1y) .23; with research's ladder 2.17 / .16; ladder.py: SLOTS does not bound the same-minute batch (E2d)",
+   "status": "todo",
+   "due": "2026-12-01T21:26",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: from is3_e2risk fills: distribution of same-minute fill batch sizes 2021-26; ladder P&L at 5 %/order with at most N new fills per minute (N = 5, 10: N x .5 x .05 <= .25 at N 10), fills dropped in arrival order, explore 2021-24 / confirm 2025-26",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: twin split ($100+$100) SR, mdd, P(kill 1y) with the capped sleeve vs no sleeve (SLT series), same samples",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: build (research session: ladder.py batch cap for books < $173 equity) only if the capped sleeve adds >= .15 SR in BOTH samples and lowers twin P(kill 1y); else SLT2 stays LOW and the twin runs without a ladder",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
