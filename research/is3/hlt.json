@@ -1,0 +1,189 @@
+{
+ "check_corr_book_vs_sum_legs": 0.98,
+ "ann_book%": 33.6,
+ "ann_sum_legs%": 34.1,
+ "by_year": {
+  "2023": {
+   "listing_short": {
+    "ann%": -15.2,
+    "SR": -1.08
+   },
+   "lowvol": {
+    "ann%": -5.0,
+    "SR": -0.55
+   },
+   "tsmom": {
+    "ann%": 12.1,
+    "SR": 1.08
+   },
+   "book": {
+    "ann%": -5.7,
+    "SR": -0.27
+   }
+  },
+  "2024": {
+   "listing_short": {
+    "ann%": 14.8,
+    "SR": 0.97
+   },
+   "lowvol": {
+    "ann%": -2.0,
+    "SR": -0.18
+   },
+   "tsmom": {
+    "ann%": 2.3,
+    "SR": 0.2
+   },
+   "book": {
+    "ann%": 17.3,
+    "SR": 0.72
+   }
+  },
+  "2025": {
+   "listing_short": {
+    "ann%": 36.8,
+    "SR": 2.33
+   },
+   "lowvol": {
+    "ann%": 21.7,
+    "SR": 2.01
+   },
+   "tsmom": {
+    "ann%": 7.9,
+    "SR": 0.95
+   },
+   "book": {
+    "ann%": 63.1,
+    "SR": 2.71
+   }
+  },
+  "2026": {
+   "listing_short": {
+    "ann%": 29.0,
+    "SR": 1.71
+   },
+   "lowvol": {
+    "ann%": -1.5,
+    "SR": -0.09
+   },
+   "tsmom": {
+    "ann%": 16.5,
+    "SR": 1.23
+   },
+   "book": {
+    "ann%": 41.7,
+    "SR": 1.66
+   }
+  }
+ },
+ "explore": {
+  "listing_short": {
+   "ann%": 4.8,
+   "SR": 0.32
+  },
+  "lowvol": {
+   "ann%": -3.0,
+   "SR": -0.28
+  },
+  "tsmom": {
+   "ann%": 5.5,
+   "SR": 0.49
+  },
+  "book": {
+   "ann%": 9.6,
+   "SR": 0.42
+  }
+ },
+ "confirm": {
+  "listing_short": {
+   "ann%": 33.2,
+   "SR": 2.04
+  },
+  "lowvol": {
+   "ann%": 11.2,
+   "SR": 0.81
+  },
+  "tsmom": {
+   "ann%": 11.8,
+   "SR": 1.08
+  },
+  "book": {
+   "ann%": 53.4,
+   "SR": 2.21
+  }
+ },
+ "worst20_book": {
+  "listing_short": -42.28,
+  "lowvol": -23.17,
+  "tsmom": -11.06,
+  "book": -74.64
+ },
+ "gross_share": {
+  "explore": {
+   "listing_short": 0.29,
+   "lowvol": 0.5,
+   "tsmom": 0.21
+  },
+  "confirm": {
+   "listing_short": 0.27,
+   "lowvol": 0.48,
+   "tsmom": 0.25
+  }
+ },
+ "state": {
+  "btc30": {
+   "explore": {
+    "spearman": 0.13,
+    "tercile_next30_%": [
+     -0.34,
+     2.53,
+     1.44
+    ]
+   },
+   "confirm": {
+    "spearman": 0.16,
+    "tercile_next30_%": [
+     3.47,
+     4.1,
+     5.15
+    ]
+   }
+  },
+  "breadth": {
+   "explore": {
+    "spearman": 0.07,
+    "tercile_next30_%": [
+     0.64,
+     1.9,
+     1.08
+    ]
+   },
+   "confirm": {
+    "spearman": 0.21,
+    "tercile_next30_%": [
+     3.23,
+     3.79,
+     5.7
+    ]
+   }
+  },
+  "listings30": {
+   "explore": {
+    "spearman": NaN,
+    "tercile_next30_%": [
+     -0.27,
+     1.7,
+     2.2
+    ]
+   },
+   "confirm": {
+    "spearman": NaN,
+    "tercile_next30_%": [
+     4.92,
+     2.95,
+     4.84
+    ]
+   }
+  }
+ }
+}

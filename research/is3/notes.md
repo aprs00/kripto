@@ -2805,3 +2805,11 @@ No chat records. The build is a research session's job; what can start NOW is th
 SVBP a: split_line scaled line + virtual combined kill (live x1.42: -3.70 %, dd -3.7 %). tests.
 SVBP b: research/is3/svb_spec.json (split@hl/@bn, group kill, run_books alloc_books, tracker).
 SVBP c (svbp_c.json): split replica from live_vs_backtest --main --daily x1.42: corr .90, TE 80 bp/d (main_bn's), live -3.6 vs replica -6.5 % on 19 d. CLOSED OPEN; SVB build ready for a research session.
+
+## HLT HL main's tail by leg (think-through 19:1x UTC 12-01, before any run)
+No chat records. HL main = equal-risk blend of listing_short (shorts new HL listings), lowvol and tsmom (slow legs, lam .33), one vol scale per day. 2023H2-24 SR ~.4 vs 2025-26 ~2.2.
+ Prior guesses: listing_short pays when new listings dump (2025-26 many HL listings, then the 2026 drought, HLD) and bleeds on listing pumps (2023-24 alt mania / launch squeezes); tsmom loses in
+ chop. Unstated: the blend's vol scale is shared, so a leg that is quiet raises the others' size. Decomposition: leg weight = k_t x w_i / 3 with k_t = the day's scale from scheduled(); leg P&L by
+ bt.run on its own weights (costs not additive: approximate). b: state -> 30-d P&L, explore and confirm, same sign or nothing. c is report-only by its own text.
+ Change my mind: no leg explains > 50 % of the worst days' loss -> the tail is the blend's, not a leg's (close with that).
+HLT a-c (is3_hlt.py, hlt*.json): tail = listing_short (57 % of HL main worst-20, 39 % of split's; 2023 SR -1.08, 2025-26 best leg). No state lead. CLOSED OPEN.

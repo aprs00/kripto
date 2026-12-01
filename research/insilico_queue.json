@@ -14232,27 +14232,39 @@
    "group": "T",
    "title": "HL main is the split's tail (76 % of its worst 20 days) and was weak in 2023H2-24 (SR .4): which leg, and is it a regime the split should know about?",
    "src": "SPLT b 12-01, SPL b (HL main explore .17-.59 at every size), SML 11-28",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: HL main's live config (blend_nested slow_lam .33, x main_scale, clipped) decomposed into listing_short / lowvol / tsmom contributions per year and on its 20 worst days (and the split's 20 worst days)",
-     "status": "planned"
+     "status": "done",
+     "result": "hlt.json (legs = k_t x w_i/3 x main_scale; legs sum to book corr .98): listing_short ann/SR 2023 -15.2 %/-1.08, 2024 +14.8/.97, 2025 +36.8/2.33, 2026 +29.0/1.71; lowvol -5.0/-2.0/+21.7/-1.5 %; tsmom +12.1/+2.3/+7.9/+16.5 %. HL main's worst 20 days: listing_short -42.3 of -74.6 % (57 %), lowvol 31 %, tsmom 15 %. 2023-24 weakness = listing_short 2023 (alt-mania launch squeezes) + lowvol; confirm listing_short SR 2.04 is also the book's main source",
+     "date": "2026-12-01",
+     "evidence": "hlt"
     },
     {
      "id": "b",
      "what": "b: state view: HL main's 30-d P&L vs BTC trend / alt breadth / HL listing count (continuous, terciles), 2023-07..2026-10, explore 2023H2-24 vs confirm 2025-26: does a state explain the weak period, same sign in both samples?",
-     "status": "planned"
+     "status": "done",
+     "result": "state -> next-30-d HL main P&L, Spearman explore / confirm: BTC 30-d trend .13 / .16, alt breadth .07 / .21 (same sign, weak; overlapping 30-d windows -> ~18 independent obs per sample), HL listings in 30 d: no ordering (terciles -.3/1.7/2.2 vs 4.9/3.0/4.8 %). No usable state lead; nothing to pre-register",
+     "date": "2026-12-01",
+     "evidence": "hlt"
     },
     {
      "id": "c",
      "what": "c: if one leg explains the tail: its weight inside the split (not HL main alone) at equal-risk vs live alloc, written as a report only (no tuning: any change goes to a research session WF with a pre-registered rule)",
-     "status": "planned"
+     "status": "done",
+     "result": "hlt_c.json, report only: in the split ($1,000 band) listing_short = 26 % of variance (equal-risk budget ~17 %) and 39 % of the split's worst-20-day loss (lowvol 19, tsmom 13, main_bn+ladder 29). A down-weight would be a new WF with a pre-registered rule (research session), not a change here",
+     "date": "2026-12-01",
+     "evidence": "hlt_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "HL main's tail and its weak 2023 are one leg: listing_short (57 % of the book's worst-20 loss, 39 % of the split's; 2023 SR -1.08), which is also its best leg since 2024 (confirm SR 2.04). No state lead (rho <= .21). The split's concentration in listing_short is reported, not changed",
+   "closed": "2026-12-01"
   }
  ]
 }

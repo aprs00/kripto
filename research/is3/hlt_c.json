@@ -1,0 +1,15 @@
+{
+ "split_worst20_share": {
+  "listing_short": 0.39,
+  "lowvol": 0.19,
+  "tsmom": 0.13,
+  "main_bn+lad": 0.29
+ },
+ "variance_share": {
+  "listing_short": 0.26,
+  "lowvol": 0.16,
+  "tsmom": 0.12,
+  "main_bn+lad": 0.46
+ },
+ "risk_budget_equal": "each HL leg 1/6, main_bn+ladder 1/2"
+}
