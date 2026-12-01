@@ -2640,3 +2640,6 @@ Unstated: who sells after the notice is spot holders before spot delisting + per
  So an exit at entry + X h (X from explore's path) could keep most of the drift and skip the thin end. Rule: X = the first hour where explore's median cumulative P&L reaches 80 % of its S-24h value,
  frozen, then confirm book vs S-24h ONE look. Form c (size cut on a run-up) is close to DSS's stop (which hurt): expect it to fail; run it only if a/b show tails come late.
 Change my mind: confirm SR with the early exit >= S-24h's + .1 AND worst event better -> candidate prereg for the ledger (report-only column); else the frozen S-24h stays.
+DQX2 a/b (is3_dqx2.py, is3_dqx2_chk.py, dqx2_*.json): the post-notice dump runs ~6 h after entry, then bounces; entry delay costs 1.5-2 pp/event per hour (confirm 1 h t -4.9). 6-h exit (X frozen on explore = 6) confirm SR 1.90 vs 1.05
+ on time, 1.37 vs .75 at 1 h late, .41 vs .63 at 2 h late. DQ4b (is3_dq4b.py): live 4h bars cost -1.87 pp/event on REAL notices; DQ4's +.03 came from S-96h proxies -> DQ4's own rule fires: hourly bars (backlog DQT).
+ c skipped (round trips, DSS). CLOSED OPEN. My error 11-30: DQ4's verdict was taken on an event file that was rebuilt 7 minutes later; a result whose input file changes must be re-run.

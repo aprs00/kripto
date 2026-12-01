@@ -13272,7 +13272,7 @@
    "group": "T",
    "title": "delist_short hold path at the PUBLIC notice: where is the drift and where are the squeezes in notice time, and does an earlier exit raise SR without tuning?",
    "src": "DQL2 12-01 (dql2 legs at the notice), DSW 11-29 (was on proxy-A entries, lookahead-inflated: new angle = honest notice clock)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T04:54",
    "sessions": 1,
    "forms": [
@@ -13300,7 +13300,10 @@
      "date": "2026-12-01"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "the drift after a delisting notice is front-loaded (~6 h dump after entry, then a partial bounce); entry delay is the dominant variable (1.5-2 pp/event per hour, t -4.9); live 4h bars lose ~1.9 pp/event on real notices (DQ4 had said ~0 on proxies); a 6-h exit frozen on explore lifts confirm SR 1.05 -> 1.90 only with on-time (<= 1 h) entry. Build owed: hourly entry (backlog DQT); exit variant only after it",
+   "closed": "2026-12-01"
   }
  ]
 }
