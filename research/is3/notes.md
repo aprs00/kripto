@@ -2672,3 +2672,9 @@ No chat records (source DQLAT). Pure consolidation for the DQT build: one frozen
 Change my mind: the 6-h variant's rule size at H1STEP > .5/event -> cap at .5 (gross 3 at 6 open) and say so; a forward clause with power < .5 at 30 events is written as a veto, not a test.
 DQSC a-c (is3_dqsc.py, dqsc.json): at step entry S-24h spec SR 1.25 (+19 %/yr, DD -16); 6-h variant f .311 SR 2.04 (+55 %/yr, DD -10); <-10 bucket n 6 -11.9 % (filter's lower bound earns its keep at step entry);
  6-h clause (n 30, mean & median > 3 %, t > 2) power .88 / false .02; S-24h clause power ~.5 = veto. CLOSED OPEN; card in backlog DQT.
+
+## DQHL BN notice -> HL short (think-through 05:1x UTC 12-01, before any run)
+No chat records. Mechanism: the BN notice is public; HL prices follow BN by arbitrage (DSH: HL ret = BN ret), HL keeps listing the coin until its own vote, so an HL short captures the same drift with
+ HL fees (4.5 bp) and HL funding (often positive = shorts paid). Unstated: HL books are thinner for these names; HL often delists the same coin later (DQHV), so the HL leg could be held longer. Value is capacity/venue,
+ not a new edge (same events). Change my mind: n < 15 HL-listed notice coins with hourly data -> underpowered, stop at a.
+DQHL a (dqhl_a.json): 9/91 BN-notice coins on HL, 0 with HL 1h bars; MDE 9-28 pp -> underpowered, b/c skipped. CLOSED OPEN (too few events).

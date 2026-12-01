@@ -13468,27 +13468,37 @@
    "group": "T",
    "title": "Binance delisting notice -> short the same coin on HL (where HL lists it) at step entry: power first, then the 1-h path on HL candles",
    "src": "DQLAT 12-01; DQHV (HL own delistings, testable not tradable live); DSV (7 shared coins ~0 over the full hold)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T05:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: count BN notices (dqn.json) whose coin trades on HL at the notice (data/hl/candles_1d coverage) and has HL 1h candles over the notice window; MDE at that n for a 6-h and an S-24h hold (power .8, the BN per-event sd)",
-     "status": "planned"
+     "status": "done",
+     "result": "9 of 91 BN-notice coins were listed on HL at the notice (ORBS LOOM MATIC VINE BLZ BADGER MKR AI16Z FXS: 4/3/2 by year), 0 with HL 1h candles around the notice (data/hl/candles_1h starts ~2026-04, top 80 only). MDE at n 9 (power .8): ~28 pp for S-24h (sd ~30 %), ~9 pp for a 6-h hold (sd ~10 %) > the 6-pp bar -> underpowered, stop. Binance delists illiquid coins HL mostly never listed (10 %): capacity add ~nil",
+     "date": "2026-12-01",
+     "evidence": "dqhl_a"
     },
     {
      "id": "b",
      "what": "b: if n gives MDE <= 6 pp: HL short path after the BN notice (HL 1h closes, HL funding, 4.5 bp + slippage_model) vs the BN path on the same events; else report 'underpowered' with the MDE and stop",
-     "status": "planned"
+     "status": "skipped",
+     "result": "form a: n 9, no hourly HL data, MDE 9-28 pp > 6 pp (pre-written stop)",
+     "date": "2026-12-01"
     },
     {
      "id": "c",
      "what": "c: account view: would the HL leg add money beyond the BN leg (same events, correlated) or only capacity; which account (main HL vs main_bn) it would live in by the written overlay rule (design.md 11-27)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "form a: n 9, no hourly HL data, MDE 9-28 pp > 6 pp (pre-written stop)",
+     "date": "2026-12-01"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "too few events: only 10 % of Binance delisting notices are coins HL lists (n 9 in 2.5 y, none with HL hourly bars); MDE 9-28 pp; the HL leg adds no capacity worth building",
+   "closed": "2026-12-01"
   }
  ]
 }
