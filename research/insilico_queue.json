@@ -14265,6 +14265,62 @@
    "verdict": "OPEN",
    "reason": "HL main's tail and its weak 2023 are one leg: listing_short (57 % of the book's worst-20 loss, 39 % of the split's; 2023 SR -1.08), which is also its best leg since 2024 (confirm SR 2.04). No state lead (rho <= .21). The split's concentration in listing_short is reported, not changed",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LTX",
+   "prio": 1.15,
+   "group": "T",
+   "title": "Audit every live transform between a strategy's target and the order (CLP found research ignored apply_risk): is each one in research.evaluate AND in the live_vs_backtest replay?",
+   "src": "CLP 12-01; CLAUDE.md lessons 'model what would really hold the money', 'a tracker changes with the rule it tracks'",
+   "status": "todo",
+   "due": "2026-12-01T19:20",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: list from the code (paper.run_books/rebalance, venue_bn, venue_pair, ladder sleeve, live.py): alloc mix, main_scale, apply_risk, no_trade_frac band, venue minimum/step rounding, SMX round-up (twins), sleeve exclusion, settle_unmarked/delisted, 4h vs 1d bar clock, funding; for each: in research.evaluate? in the replay? in scripts.main_scale's mix vol? -> table research/is3/ltx_a.json",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: quantify every gap a finds on the three main books (2023-07..2026-10 and confirm): SR / vol / cagr with vs without the transform, like CLP a",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: fix the gaps worth >= .05 SR or >= 2 % vol in research (and the replay if missing), tests, trader run; record which past headline moves",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "SPLM",
+   "prio": 1.3,
+   "group": "T",
+   "title": "The split's two accounts drift apart (no cross-venue hedge, so no transfers are forced): never rebalance, monthly 50/50, or only when one side leaves 40-60 %?",
+   "src": "SVB spec 12-01 (svb_spec.json: no transfers needed), SVT (x1.42, combined kill)",
+   "status": "todo",
+   "due": "2026-12-01T19:20",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: drift: distribution of the HL account's share of the split after 6 / 12 / 24 months with no rebalancing (block bootstrap 2023-07..2026-10, $500 live rules, x1.42)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: rules written now: (1) never, (2) monthly to 50/50, (3) back to 50/50 when a side leaves 40-60 %; SR, cagr, mdd, P(combined kill 1 y) for each; the simplest rule within .05 SR and 1 pp mdd of the best is the SVB default",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: transfers per year for the chosen rule and their cost (a stablecoin withdrawal ~$1 per transfer at $1,000 = 10 bp of $1,000 per transfer, fixed), net effect on cagr",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
