@@ -13421,6 +13421,62 @@
    "verdict": "UNTESTABLE",
    "reason": "the event times exist only behind binance.com's announcement API (not a whitelisted endpoint, HARD RULE 1); no on-disk or whitelisted proxy for a spot monitoring tag. Delisting notice times for live trading come from fapi exchangeInfo (deliveryDate first sight), which is lawful",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQSC",
+   "prio": 1.1,
+   "group": "T",
+   "title": "delist_short spec card at STEP entry (DQLAT H1STEP: fill ~10 min after the notice): sizes, the 6-h variant, young/crowded handling and the forward clause's power, so the DQT build ships one frozen spec",
+   "src": "DQLAT/DQM1 12-01 (dqlat_b.json, dqm1_c.json), DQR spec card (dqr_spec.json), DSZ/DKS sizing rules",
+   "status": "todo",
+   "due": "2026-12-01T05:11",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: replay at H1STEP fills (1-min entry price) of the frozen S-24h spec at 7.5 %/3.75 % and of the 6-h variant at its rule size (worst event <= 10 % of book, recomputed at H1STEP), max 8 open: book SR/ann/DD/worst, explore 2024 / confirm 2025+, $200 twin per-event $ vs $5",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: young (< 200 d) and the funding buckets at step entry: per-group mean/median/worst; keep the frozen bucket and half-size young unless a pre-written rule says otherwise (DQB2 rule)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: forward look clause for each variant with its power (standing lesson): events/month 2025-26, power of 'mean AND median > X' at 20/30 events vs a +1 % null, false pass; write the clause numbers into the card",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "DQHL",
+   "prio": 2.2,
+   "group": "T",
+   "title": "Binance delisting notice -> short the same coin on HL (where HL lists it) at step entry: power first, then the 1-h path on HL candles",
+   "src": "DQLAT 12-01; DQHV (HL own delistings, testable not tradable live); DSV (7 shared coins ~0 over the full hold)",
+   "status": "todo",
+   "due": "2026-12-01T05:11",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: count BN notices (dqn.json) whose coin trades on HL at the notice (data/hl/candles_1d coverage) and has HL 1h candles over the notice window; MDE at that n for a 6-h and an S-24h hold (power .8, the BN per-event sd)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if n gives MDE <= 6 pp: HL short path after the BN notice (HL 1h closes, HL funding, 4.5 bp + slippage_model) vs the BN path on the same events; else report 'underpowered' with the MDE and stop",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: account view: would the HL leg add money beyond the BN leg (same events, correlated) or only capacity; which account (main HL vs main_bn) it would live in by the written overlay rule (design.md 11-27)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
