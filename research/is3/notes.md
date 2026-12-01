@@ -2832,3 +2832,4 @@ SVB4 a-c: live_vs_backtest split_row (virtual split vs replay; == SVBP c). CLOSE
 SVB5 a-c: clauses + 13 touchpoints + design.md draft in svb_spec.json. CLOSED FEATURE.
 SPF a-c: split_frozen.json (19:37Z), is3_spf score (0 days yet), tests, retro line. CLOSED FEATURE.
 SVB6 a: run_books alloc_books + group skip + test (inactive until risk.json keys). b (live.py group kill + ladder) and c (config, design entry, replay) remain.
+SVB6 b: live.py group kill + ladder.books overlay for split@bn, tests, kripto-live restarted (heartbeat ok). Left for c: risk.json alloc_books/kill_groups/split_scale, design.md entry (draft in svb_spec), live_vs_backtest replay of split books, 40-60 paper transfers, ladder restart, trader run + first fills.

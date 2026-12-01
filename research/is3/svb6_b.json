@@ -1,0 +1,11 @@
+{
+ "live.py": "group_kills(): risk.kill_groups, members skipped by the per-book kill, CONFIRM ticks via paper.group_kill_check, meta group_<name>, flatten all members via their venues + halt",
+ "ladder.py": "books(): sleeve on main_bn's alloc_books",
+ "tests": [
+  "tests/test_live.py::test_group_kill_one_member_down_other_up_then_both_down",
+  "tests/test_ladder.py::test_books_adds_split_overlay_only_when_configured"
+ ],
+ "pytest": "313 passed",
+ "kripto-live restarted": "19:43, heartbeat 19:43:52 ok, 0 restarts",
+ "kripto-ladder": "not restarted (code inactive without config; form c restarts it after setting alloc_books)"
+}

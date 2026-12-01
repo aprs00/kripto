@@ -14644,7 +14644,10 @@
     {
      "id": "b",
      "what": "b: live.py group kill (paper.group_kill_check after the venue loop, state in meta, flatten every member via its venue, skip per-book kill for members) + ladder.books overlay on split@bn + tests; restart kripto-live.service and check its heartbeat",
-     "status": "planned"
+     "status": "done",
+     "result": "live.py group_kills (risk.kill_groups; members never killed alone; confirmed combined breach flattens + halts all members; meta group_<name>) + ladder.books sleeve on main_bn's alloc_books; tests (-40/+20 % no kill, -40 % combined kills both after confirm; overlay only when configured); pytest 313; kripto-live restarted 19:43, heartbeat ok; kripto-ladder restart left to c (inactive code)",
+     "date": "2026-12-01",
+     "evidence": "svb6_b"
     },
     {
      "id": "c",
