@@ -13699,27 +13699,39 @@
    "group": "T",
    "title": "delist_short: does the notice-minute dump (notice -> step fill) predict what is left for the step-entry short? (state -> distribution; a skip/size rule for both books)",
    "src": "DQM1 a (notice minute -7.6 %, bots) + DQSC step fill; data/is3/dqm1 1-min archives, 77 exact notices",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T10:51",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: explore (S <= 2024-12-31): dose-response of step-entry 6-h and S-24h P&L on the move from the notice-minute open to the fill (terciles + rank corr, day-clustered), placebo = same split on a random +30-d window of the same coins; rule for b written before confirm",
-     "status": "planned"
+     "status": "done",
+     "result": "explore traded n 14 (4/4/6 by explore terciles of notice-open->fill move, cuts -7.7/-0.6 %): 6-h T1 +13.6 T2 -0.7 T3 +6.4 %, S-24h +13.2/+5.6/-1.4 %; rank corr 6-h .04 (p .90), S-24h -.31 (p .29); worst tercile differs by outcome -> no sign; placebo 2310 ordinary 1-h moves rho .03 (p .17), terciles -.15..-.28 %. MDE at n 4/tercile ~15 pp: underpowered",
+     "date": "2026-12-01",
+     "evidence": "dqnm_a"
     },
     {
      "id": "b",
      "what": "b: confirm once (2025+) with the rule frozen in a (skip or half-size the tercile it names) vs the unfiltered book; SR, mean, median, worst; else 'no state effect'",
-     "status": "planned"
+     "status": "done",
+     "result": "confirm traded n 46 (one look, rule rewritten before it: two-sided Spearman, nothing chosen): pre-move vs 6-h rho -.05 (p .72), vs S-24h -.15 (p .32); terciles 6-h +8.1/+5.9/+7.4 % vs unfiltered +7.5 %: no state effect; MDE ~ rho .4 at n 46",
+     "date": "2026-12-01",
+     "evidence": "dqnm_b"
     },
     {
      "id": "c",
      "what": "c: unstated condition form: the same split by the notice-minute VOLUME (x the coin's trailing median minute volume) = how crowded the bot reaction was; explore only unless a passes",
-     "status": "planned"
+     "status": "done",
+     "result": "notice-minute volume x trailing median: explore 6-h rho +.39 (p .16, n 14) -> confirm rho -.29 (p .053, n 46): SIGN FLIP = explore hypothesis failed; confirm terciles +14.3/+5.9/+4.4 % (low volume best) is a confirm-seen pattern, forward only; S-24h confirm rho -.26 (p .09)",
+     "date": "2026-12-01",
+     "evidence": "dqnm_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "no stable state effect: the notice->fill price move predicts nothing on either sample (rho .04/-.05); notice-minute volume flipped sign between explore (+.39, n 14) and confirm (-.29, p .053, n 46). Explore was too small (n 14) to set a sign; the confirm pattern (quiet notice minute = more left, +14 vs +4 %) is a new hypothesis needing unseen events (live ledger, ~2/month)",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQXP",

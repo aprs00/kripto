@@ -2702,3 +2702,18 @@ DQR3 (is3_dqr3.py, dqr3.json): 6-h sleeve alloc .549 by the DQM rule, corr -.02;
 No chat records (tooling item; lesson 'a tracker changes with the rule it tracks'). The books trade step entry (DQT) and a 6-h exit; the ledger only scored the frozen hourly clause, so a live-vs-replica gap
  could not be seen. Unstated risk: minute-label off-by-one (open vs close time) would shift the fill by 1 min in the most volatile minutes -> check against an independent derivation on the 77 real notices.
 DQV2 a/b (scripts/delist_ledger.score_event_step, is3_dqv2.py, dqv2.json): 77/77 events equal is3_dqsc conventions; step S-24h +10.5 %/event (DQLAT 10.5), 6-h +7.2 %, hourly frozen +5.4 % on the same 60 uncrowded.
+
+## DQNM notice-minute dump vs what is left (think-through 11:0x UTC 12-01, before any run)
+No chat records (source DQM1 a: the notice minute drops ~7.6 %, bots). Question: is the step-entry short's P&L a function of how much already happened between the notice minute's open and our fill
+ (~10 min later)? Two mechanisms, opposite signs: (i) exhaustion: a big bot dump took the easy part, the rest is a bounce (skip/half-size the big-dump tercile); (ii) information: a big dump = the market
+ judges the coin worthless (no relisting elsewhere, thin spot), so the drift continues (size up the big-dump tercile). Unstated: who is trapped = spot holders who cannot exit before S and the perp longs;
+ a coin that barely moved in the first 10 min may simply be one the market had already priced (rumour, earlier spot delisting) = less left. Explore n 14 uncrowded (+4 crowded) is far too small
+ to choose a threshold, so a only sets the SIGN and the cut points (explore all-bucket terciles of the pre-move); b's rule = halve the tercile explore says is worst, frozen before confirm (n 46).
+ Placebo: same coins, 1h bars on 30 random hours in the 60 d before each notice: pre = 1-h move, outcome = next 6 h short, same cut points (is the relation generic short-term reversal?).
+Change my mind: confirm worst-tercile mean < rest by > MDE80 AND the filtered book's SR > unfiltered + .1 with a smaller worst event -> report-only column in the ledger (not a live change, seen data).
+DQNM a (is3_dqnm.py, dqnm_a.json): explore n 14, no sign (6-h rho .04 p .90; S-24h rho -.31 p .29; worst tercile = middle for 6-h, top for S-24h); placebo flat. The pre-written b (halve the worst tercile)
+ has no defensible tercile. b REWRITTEN before the confirm look (nothing chosen, so safe): two-sided Spearman of pre-move vs 6-h and vs S-24h P&L on confirm traded (n ~46) + terciles at explore cuts;
+ |rho| with p < .05 on the 6-h outcome = a lead to pre-register on the forward ledger (report-only column), else 'no state effect'. c (volume) explore first, then the same confirm test if its explore rho p < .3.
+DQNM c explore (dqnm_c.json): notice-minute volume x trailing median minute volume, 6-h rho +.39 (p .16, n 14; T1 +1.7 / T2 +12.8 / T3 +8.3 %), S-24h rho .04 -> confirm test due (rule above). Predicted sign if real: + (attention = drift).
+DQNM b/c (dqnm_b.json, dqnm_c.json): confirm n 46: pre-move rho -.05 (p .72) = nothing; volume rho -.29 (p .053) = opposite of explore's +.39 -> failed; low-volume tercile +14.3 vs +4.4 % is confirm-seen only.
+ CLOSED OPEN. Both books stay unfiltered. If ever revisited: the forward ledger would need the notice-hour 1-min volume (fetch 1m from first_seen - 6 h); not built (power ~.3 at 30 events).

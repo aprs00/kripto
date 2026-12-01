@@ -1,0 +1,232 @@
+{
+ "mode": "b",
+ "state": "pre",
+ "cuts_explore_all_buckets": [
+  -0.0773,
+  -0.0063
+ ],
+ "n_explore": 18,
+ "n_explore_traded": 14,
+ "explore_traded": {
+  "T1": {
+   "h6": {
+    "n": 4,
+    "mean%": 13.59,
+    "median%": 18.92,
+    "worst%": -9.8,
+    "hit": 0.75
+   },
+   "full": {
+    "n": 4,
+    "mean%": 13.24,
+    "median%": 26.74,
+    "worst%": -36.5,
+    "hit": 0.75
+   },
+   "pre_range": [
+    -0.2732,
+    -0.1146
+   ]
+  },
+  "T2": {
+   "h6": {
+    "n": 4,
+    "mean%": -0.67,
+    "median%": -0.62,
+    "worst%": -2.2,
+    "hit": 0.5
+   },
+   "full": {
+    "n": 4,
+    "mean%": 5.59,
+    "median%": 5.93,
+    "worst%": 1.4,
+    "hit": 1.0
+   },
+   "pre_range": [
+    -0.0203,
+    -0.0094
+   ]
+  },
+  "T3": {
+   "h6": {
+    "n": 6,
+    "mean%": 6.36,
+    "median%": 8.05,
+    "worst%": 0.8,
+    "hit": 1.0
+   },
+   "full": {
+    "n": 6,
+    "mean%": -1.38,
+    "median%": 4.7,
+    "worst%": -20.1,
+    "hit": 0.67
+   },
+   "pre_range": [
+    -0.0001,
+    0.2023
+   ]
+  }
+ },
+ "explore_rank_corr_h6": {
+  "rho": 0.037,
+  "p": 0.899,
+  "n": 14
+ },
+ "explore_rank_corr_full": {
+  "rho": -0.305,
+  "p": 0.288,
+  "n": 14
+ },
+ "explore_all_buckets": {
+  "T1": {
+   "h6": {
+    "n": 6,
+    "mean%": 8.99,
+    "median%": 11.06,
+    "worst%": -9.8,
+    "hit": 0.67
+   },
+   "full": {
+    "n": 6,
+    "mean%": 0.19,
+    "median%": 17.73,
+    "worst%": -65.1,
+    "hit": 0.67
+   },
+   "pre_range": [
+    -0.2732,
+    -0.0836
+   ]
+  },
+  "T2": {
+   "h6": {
+    "n": 6,
+    "mean%": -2.03,
+    "median%": -1.76,
+    "worst%": -5.5,
+    "hit": 0.33
+   },
+   "full": {
+    "n": 6,
+    "mean%": 1.79,
+    "median%": 3.64,
+    "worst%": -11.9,
+    "hit": 0.83
+   },
+   "pre_range": [
+    -0.0742,
+    -0.0094
+   ]
+  },
+  "T3": {
+   "h6": {
+    "n": 6,
+    "mean%": 6.36,
+    "median%": 8.05,
+    "worst%": 0.8,
+    "hit": 1.0
+   },
+   "full": {
+    "n": 6,
+    "mean%": -1.38,
+    "median%": 4.7,
+    "worst%": -20.1,
+    "hit": 0.67
+   },
+   "pre_range": [
+    -0.0001,
+    0.2023
+   ]
+  }
+ },
+ "confirm_traded": {
+  "T1": {
+   "h6": {
+    "n": 25,
+    "mean%": 8.05,
+    "median%": 7.35,
+    "worst%": -13.6,
+    "hit": 0.8
+   },
+   "full": {
+    "n": 25,
+    "mean%": 11.15,
+    "median%": 20.18,
+    "worst%": -148.1,
+    "hit": 0.72
+   },
+   "pre_range": [
+    -0.2685,
+    -0.079
+   ]
+  },
+  "T2": {
+   "h6": {
+    "n": 8,
+    "mean%": 5.9,
+    "median%": 4.85,
+    "worst%": -4.8,
+    "hit": 0.62
+   },
+   "full": {
+    "n": 8,
+    "mean%": 16.78,
+    "median%": 23.25,
+    "worst%": -33.2,
+    "hit": 0.75
+   },
+   "pre_range": [
+    -0.0592,
+    -0.0167
+   ]
+  },
+  "T3": {
+   "h6": {
+    "n": 13,
+    "mean%": 7.36,
+    "median%": 6.69,
+    "worst%": -32.1,
+    "hit": 0.77
+   },
+   "full": {
+    "n": 13,
+    "mean%": 11.59,
+    "median%": 4.97,
+    "worst%": -17.7,
+    "hit": 0.85
+   },
+   "pre_range": [
+    -0.0048,
+    0.2381
+   ]
+  }
+ },
+ "confirm_unfiltered": {
+  "h6": {
+   "n": 46,
+   "mean%": 7.48,
+   "median%": 7.23,
+   "worst%": -32.1,
+   "hit": 0.76
+  },
+  "full": {
+   "n": 46,
+   "mean%": 12.25,
+   "median%": 14.45,
+   "worst%": -148.1,
+   "hit": 0.76
+  }
+ },
+ "confirm_rank_corr_h6": {
+  "rho": -0.054,
+  "p": 0.721,
+  "n": 46
+ },
+ "confirm_rank_corr_full": {
+  "rho": -0.15,
+  "p": 0.321,
+  "n": 46
+ }
+}
