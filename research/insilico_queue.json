@@ -13805,6 +13805,46 @@
     }
    ],
    "added": "2026-12-01"
+  },
+  {
+   "id": "DQWS",
+   "prio": 1.2,
+   "group": "T",
+   "title": "delist_short6: could a gate walk-forward pass honestly NOW? DSR precheck at the step-entry 6-h spec on the clean sample (X chosen on 2024 explore; SR is size-free) before spending a research-session WF",
+   "src": "DQSC/DQXP/DQR3 (6-h sleeve lifts main_bn mix SR .90 -> 1.75 if it passes); design.md DSRC 11-30 (N = WFs + family forms); backlog DQW",
+   "status": "closed",
+   "due": "2026-12-01T10:58",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: daily book series of the 6-h spec from dqv2 event P&L (fill day, .311/.156), confirm 2025-01..2026-11 (X's clean sample) and 2024-26; SR, PSR, DSR at N = registry WFs + delist family forms done (counted from the queue)",
+     "status": "done",
+     "result": "6-h spec daily book (dqv2 event P&L, .311/.156): clean 2025-26 SR 1.89 (x2 costs 1.83), +53 %/yr, vol 28 %, DD -10, 24 event days in 699, skew 8.6 kurt 108; DSR .37 at N 250 (.56 at N 97); 2024-26 SR 1.84, DSR .69 (N 250) / .84 (N 97). Sparse + skewed series: PSR0 1.0 but the DSR max-SR bar dominates",
+     "date": "2026-12-01",
+     "evidence": "dqws"
+    },
+    {
+     "id": "b",
+     "what": "b: contamination audit in writing: which choice (entry, X, bucket, size, max_open) was made on which sample; is a 2025+ OOS honest for every SR-relevant choice; what the WF must replay (minute fills? hourly approx with its measured cost)",
+     "status": "done",
+     "result": "contamination: entry = latency fact (not fitted); X=6 on 2024 explore (14 events); bucket [-10,5) and young half-size on 2021-24 proxy data (pre-2025); max_open never binding; size does not change SR -> 2025-26 is clean for every SR-relevant choice; a WF would need minute fills (no dataset loader; hourly bars cost ~1.5-2 pp/event, DQX2)",
+     "date": "2026-12-01",
+     "evidence": "dqws"
+    },
+    {
+     "id": "c",
+     "what": "c: decision written before the numbers are read in full: DSR >= .95 on the clean sample at the family N -> backlog DQW gets a ready step-entry WF design for the next research session; .9-.95 -> design + note that the margin is thin; < .9 -> no WF, the forward clause stays the route",
+     "status": "done",
+     "result": "pre-written rule: DSR < .90 at N 250 on the clean sample -> NO WF; the forward clause (n 30, mean & median > 3 %, t > 2; power .88) stays the only route; 2.5 y of ~2 events/month cannot clear a 250-trial DSR at SR ~1.9 (needs ~4+ y at this SR)",
+     "date": "2026-12-01",
+     "evidence": "dqws"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "no gate WF now: clean-sample SR 1.89 but DSR .37 at the family N 250 (.56 at WF-only N 97); sparse (24 event days) and too short; forward clause is the route (~14 months), shadow + twin keep trading",
+   "closed": "2026-12-01"
   }
  ]
 }

@@ -2726,3 +2726,13 @@ No chat records (source DQX2: X=6 frozen on 14 explore events at HOURLY entry; t
  for notices before ~11:00 UTC; later notices lose long X (report n per X). Change my mind: X 4-8 within 25 % of X=6's mean on both samples = plateau; a cliff = note in the config.
 DQXP a/b (is3_dqxp.py, dqxp.json): confirm n 46 plateau 3-8 h (+7.3..+8.7 %/event, X=6 +7.5); explore n 14 still rising at 6 h; after 8 h means fall (10 h +5.8) while medians hold = late squeezes.
  No year cliff at 6 h (2024/25/26: 6.4/6.2/8.5). c skipped (plateau). CLOSED OPEN; X stays 6; config note: live cover later than fill + 8 h = fault.
+
+## DQWS can a gate WF of delist_short6 pass honestly now? (think-through 11:0x UTC 12-01, before any number)
+No chat records. The 6-h sleeve is the largest lever found for main_bn (DQR3), but its forward clause needs ~14 months. A WF is the gate's route; DQN/DQSC said DSR blocks on 2.5 y. Re-ask with the
+ step-entry spec: SR is size-free, so the only SR-relevant choices are entry (step: a latency fact, not a fit), bucket [-10,5) (DSQ 11-28, chosen on pre-2025 proxy data), X=6 (DQX2, 14 explore
+ events 2024) and max_open (never binding). So 2025-01..2026-11 (46 events) is clean for every SR-relevant choice; 2024 is not. Unstated: the event LIST (exact notices) came from binance.com
+ pages read 11-30, after all of these, which is fine (it is the population, not a choice); the young/seasoned half-size and bucket width were seen on 2021-24 proxies (DQE: lookahead) -> not tuned on 2025+.
+ N for DSR = 97 WFs + every done form of the delisting family (152 incl. engine-plumbing items DLS/DLP/DLX: conservative) = 250.
+Decision (written before reading the numbers): DSR >= .95 on 2025-26 at N 250 -> backlog DQW gets a ready step-entry WF design for the next research session; .90-.95 -> design + 'thin margin';
+ < .90 -> no WF; the forward clause stays the route. Also report DSR at N 97 (WF count only) beside, never used to decide.
+DQWS (is3_dqws.py, dqws.json): clean 2025-26 SR 1.89 (x2 1.83), +53 %/yr, DD -10, but 24 event days -> DSR .37 at N 250 (.56 at N 97). Rule: < .90 -> no WF. CLOSED OPEN; forward clause is the route.
