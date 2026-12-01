@@ -129,3 +129,51 @@ def explore(sample="explore"):
 
 if __name__ == "__main__" and sys.argv[1] in ("explore", "confirm"):
     explore(sys.argv[1])
+
+
+def paths40():
+    """Minute paths (fill -> exit) for the ranks 21-40 fills, same layout as is3_e2risk.paths (fid = row in lt40_fills(), offset 10**6)."""
+    import numpy as np
+    t = lt40_fills()
+    rows = []
+    for coin, g in t.groupby("coin"):
+        for x in T.series(coin, E.LO, E.HI):
+            for i, f in g[(g.time >= x.index[0]) & (g.time <= x.index[-1])].iterrows():
+                seg = x.loc[f.time: f.time + pd.Timedelta(minutes=61)]
+                if len(seg) < 62:
+                    continue
+                p = seg.c.iloc[61] / (1 + f.h60)
+                rows.append(pd.DataFrame({"fid": 10 ** 6 + i, "m": np.arange(62), "time": seg.index[:62],
+                                          "lo": seg.l.to_numpy()[:62] / p - 1, "cl": seg.c.to_numpy()[:62] / p - 1}))
+    P = pd.concat(rows, ignore_index=True)
+    P.to_parquet(OUT / "lt40_paths.parquet")
+    print(len(t), "fills,", P.fid.nunique(), "with paths", flush=True)
+
+
+def mark_mdd(sample="explore"):
+    """Mark-low mdd of the top-20 and top-40 accounts at the sizes in lt40_<sample>.json (e2_paths + lt40_paths)."""
+    import json
+    from research.studies import is3_e2risk as RK
+    res = json.load(open(f"research/is3/lt40_{sample}.json"))
+    P = pd.concat([pd.read_parquet(OUT / "e2_paths.parquet"), pd.read_parquet(OUT / "lt40_paths.parquet")], ignore_index=True)
+    t20 = RK.fills().reset_index(names="fid")
+    t40 = lt40_fills().reset_index(names="fid").assign(fid=lambda d: d.fid + 10 ** 6)
+    out = {}
+    for nm, t, key in (("top20", t20, "top20"), ("top40", pd.concat([t20, t40]).sort_values(["time", "coin"]).reset_index(drop=True), "top40")):
+        t = t[t.fid.isin(P.fid.unique())]
+        o = {}
+        for s, (lo, hi) in SMP.items():
+            if s == "confirm" and sample != "confirm":
+                continue
+            x = t[(t.time >= pd.Timestamp(lo, tz="UTC")) & (t.time <= pd.Timestamp(hi, tz="UTC") + pd.Timedelta("1D"))].reset_index(drop=True)
+            k = RK.kept(x)
+            dd, _, _ = RK.account_path(k, P, size=res["account"][key]["size"])
+            o[s] = round(float(dd.min() * 100), 2)
+        out[nm] = o
+    res["mark_low_mdd%"] = out
+    print(json.dumps(out))
+    json.dump(res, open(f"research/is3/lt40_{sample}.json", "w"), indent=1)
+
+
+if __name__ == "__main__" and sys.argv[1] in ("paths", "mark"):
+    {"paths": paths40, "mark": mark_mdd}[sys.argv[1]](*sys.argv[2:])

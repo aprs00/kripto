@@ -15093,19 +15093,25 @@
    "group": "T",
    "title": "Ladder on Binance volume ranks 21-40 (thinner names: more, more independent fills for the only CONFIRMED edge), each universe at its own E2d-safe size",
    "src": "T1/E2 pre-registered top 10 / top 20 only (E2 notes: top-10 +195 bp/fill, top-20 +187); owner 11-09: small size is the advantage on thinner names; LCS 12-01: more ladder P&L by SIZE fails on tail, by BREADTH untested",
-   "status": "wip",
-   "due": "2026-12-01T23:07",
+   "status": "todo",
+   "due": "2026-12-01T23:40",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: data: causal rank 21-40 universe (30-d mean volume through the previous day, as is3_ladtop.universe), 1-min archive months into data/is3/k1m_top (unit), events_late k30 fills with the same slip model, bands, null/causal checks; fills per year vs top-20",
-     "status": "planned"
+     "status": "done",
+     "result": "rank 21-40 causal universe 42,600 coin-days / 457 coins; 830 archive months fetched (k1m_top 2.2 GB); events_late k30 (same function as the CONFIRMED top-20 build) 1,788 fills on 313 coins, 1,735 inside bands, all with paths",
+     "date": "2026-12-01",
+     "evidence": "lt40_explore"
     },
     {
      "id": "b",
      "what": "b: explore 2021-24: per-fill net (h60 - 7 bp - slip) ranks 21-40 vs 1-20 (mean, median, day-clustered t, top-3-day share, by year), account kept(5 slots) top-20 vs top-40 at each one's E2d size (max open x .5 x size <= .25): SR, ann %, worst day, mark-low mdd",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 2021-24 per fill: 21-40 n 1338 mean +99 / median +94 bp (1-20: +96 / +83), day t 3.8, top-3-day share .23, + every year (281/54/50/132). Account at own E2d size: batch max 17 -> 35, max open 19 -> 38, size 2.6 -> 1.3 %: SR 2.26 -> 1.69, ann 6.8 -> 4.9 %. Edge real per fill, breadth eaten by cascade correlation (the predicted failure).",
+     "date": "2026-12-01",
+     "evidence": "lt40_explore"
     },
     {
      "id": "c",
@@ -15113,7 +15119,8 @@
      "status": "planned"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "defer_why": "fetch unit is3-lt40 (830 coin-months) running"
   }
  ]
 }

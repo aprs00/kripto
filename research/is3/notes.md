@@ -2900,3 +2900,4 @@ No chat records (T1 source = the liquidation-cascade wick claim). Mechanism: for
  (bands, delisting settle). Unstated: whoever runs this as a business quotes many names at once and survives on breadth; a cascade hits all names together, so breadth adds fills
  mostly on the SAME minutes (bigger batches -> smaller E2d size). So compare accounts at E2d-matched size, not per-fill means alone. Change my mind: ranks 21-40 per-fill median <= 0
  in explore, or the batch growth eats the extra fills (top-40 E2d size x fills <= top-20's) -> stop at b.
+LT40 a/b (is3_lt40.py, lt40_explore.json): ranks 21-40 per-fill +99/+94 bp (= top-20), t 3.8, every year +; account at own E2d size SR 1.69 vs 2.26 (batch 35 vs 17 halves size). Next d: per-minute cap makes breadth count.
