@@ -177,3 +177,43 @@ def mark_mdd(sample="explore"):
 
 if __name__ == "__main__" and sys.argv[1] in ("paths", "mark"):
     {"paths": paths40, "mark": mark_mdd}[sys.argv[1]](*sys.argv[2:])
+
+
+# ---- d: per-minute cap ------------------------------------------------------------------------------------------------------------------------------
+ARMS_D = {"live_top20_u2.9": ("1-20", None, 0.029), "top20_n5_5.5": ("1-20", 5, 0.055), "top40_n5_5.5": ("all", 5, 0.055)}
+
+
+def form_d(sample="explore"):
+    import json
+    from kripto import metrics as mx
+    from research.studies import is3_e2risk as RK
+    P = pd.concat([pd.read_parquet(OUT / "e2_paths.parquet"), pd.read_parquet(OUT / "lt40_paths.parquet")], ignore_index=True)
+    t20 = RK.fills().reset_index(names="fid")
+    t40 = lt40_fills().reset_index(names="fid").assign(fid=lambda d: d.fid + 10 ** 6)
+    have = set(P.fid.unique())
+    U = {"1-20": t20[t20.fid.isin(have)], "all": pd.concat([t20, t40])}
+    U["all"] = U["all"][U["all"].fid.isin(have)]
+    out = {}
+    for s, (lo, hi) in SMP.items():
+        if s == "confirm" and sample != "confirm":
+            continue
+        o = {}
+        for nm, (u, cap, size) in ARMS_D.items():
+            x = U[u]
+            x = x[(x.time >= pd.Timestamp(lo, tz="UTC")) & (x.time <= pd.Timestamp(hi, tz="UTC") + pd.Timedelta("1D"))]
+            x = x.sort_values(["time", "rank", "coin"]).reset_index(drop=True)          # arrival order inside a minute = volume rank
+            if cap:
+                x = x.groupby("time", sort=True, group_keys=False).head(cap).reset_index(drop=True)
+            k = RK.kept(x)
+            r = ((k.h60 - (RK.COST + k.slip)) * size).groupby(k.time.dt.floor("D")).sum().reindex(pd.date_range(lo, hi, tz="UTC"), fill_value=0.0)
+            dd, _, _ = RK.account_path(k, P, size=size)
+            o[nm] = {"fills": len(k), "max_open": LC_max_open(k), "SR": round(mx.sharpe(r, 365), 2), "ann%": round(float(r.mean() * 365 * 100), 2),
+                     "worst_day%": round(float(r.min() * 100), 2), "mark_low_mdd%": round(float(dd.min() * 100), 2),
+                     "share_21_40": round(float((k.fid >= 10 ** 6).mean()), 2)}
+        out[s] = o
+    print(json.dumps(out, indent=1))
+    json.dump(out, open(f"research/is3/lt40_d_{sample}.json", "w"), indent=1)
+
+
+if __name__ == "__main__" and sys.argv[1] in ("d",):
+    form_d(*sys.argv[2:])

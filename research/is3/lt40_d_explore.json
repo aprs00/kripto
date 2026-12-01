@@ -1,0 +1,31 @@
+{
+ "explore": {
+  "live_top20_u2.9": {
+   "fills": 1215,
+   "max_open": 19,
+   "SR": 2.26,
+   "ann%": 7.51,
+   "worst_day%": -1.37,
+   "mark_low_mdd%": -9.79,
+   "share_21_40": 0.0
+  },
+  "top20_n5_5.5": {
+   "fills": 958,
+   "max_open": 9,
+   "SR": 2.34,
+   "ann%": 12.2,
+   "worst_day%": -2.6,
+   "mark_low_mdd%": -12.35,
+   "share_21_40": 0.0
+  },
+  "top40_n5_5.5": {
+   "fills": 1256,
+   "max_open": 9,
+   "SR": 2.59,
+   "ann%": 15.32,
+   "worst_day%": -4.26,
+   "mark_low_mdd%": -10.58,
+   "share_21_40": 0.31
+  }
+ }
+}

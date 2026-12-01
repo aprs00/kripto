@@ -15117,6 +15117,12 @@
      "id": "c",
      "what": "c: rule written now: prereg, then confirm 2025-26 once: adopt TOPN 40 (research session builds) only if top-40 account SR >= top-20 + .1 in explore AND confirm at E2d-matched sizes, ranks 21-40 per-fill median > 0 in confirm, and mark-low mdd not worse than 1.5x top-20's; else ladder stays top 20",
      "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "d: unstated condition = a per-minute cap: top-40 with <= 5 new fills/min (arrival order = volume rank) at 5.5 % (same E2d bound 9 x .5 x 5.5 %) vs top-20 N5 5.5 % vs live top-20 uncapped 2.9 %; c's thresholds vs the LIVE config (SR +.1 explore and confirm, mark-low mdd <= 1.5x)",
+     "status": "planned",
+     "added": "2026-12-01"
     }
    ],
    "added": "2026-12-01",
