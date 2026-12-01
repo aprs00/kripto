@@ -13167,8 +13167,11 @@
     {
      "id": "b",
      "what": "b: BTC-beta-hedged (or alt-index-hedged) short at the notice: DSQ failed only its placebo clause = alt beta; book SR, DD and the placebo-relative mean per event on explore then confirm (the hedge is not a tail fix, DSC; judge SR and mean only)",
-     "status": "planned",
-     "added": "2026-12-01"
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "beta hedge at entry (trailing-30d hourly beta, median BTC 1.12 / alt8 .89, 6.5 bp hedge legs): uncrowded book SR .96 -> 1.01 BTC / 1.02 alt8; explore .77 -> .51/.49 (n 14), confirm 1.05 -> 1.16/1.17 (n 52), DD -15.6 -> -13.9/-14.1; vol 15.2 -> 14.8. Book vol is idiosyncratic squeezes (worst -154 %), not alt beta: hedge moves SR ~+.05, explore worse. DEAD as the lever (below .8-gate lift needed? base already .96; gain within luck), hedge optional cosmetics",
+     "date": "2026-12-01",
+     "evidence": "dql2_b"
     },
     {
      "id": "c",

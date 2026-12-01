@@ -2614,3 +2614,5 @@ Change my mind: any form whose confirm book SR < .8 or confirm mean per event <=
 DQL2 a (is3_dql2.py a, dql2_a.json): lead filter dead: frozen 'lead >= 172 h' keeps 1/32 2026 events, confirm n 3 SR .42; confirm lead terciles 13.2/2.5/12.8 % = no dose-response.
  Baseline at the notice (66 uncrowded, 7.5 % DQR sizing): SR .96 (explore .77 n 14, confirm 1.05 n 52, DD -15.6); WITHOUT the funding bucket 91 ev SR 1.22 (confirm 1.57, explore -.04 n 18).
  So DQN's .70 'all' was not the notice-only number (dqn_book known_notice_only = .96 = mine). Worst event -154 % (squeeze) sits in confirm.
+DQL2 b (dql2_b.json): beta hedge changes little: uncrowded SR .96 -> 1.01 (BTC) / 1.02 (alt8), explore worse (.77 -> .5), confirm +.1; vol 15.2 -> 14.8. Book risk is idiosyncratic squeezes, not alt beta. Not the lever.
+ Side: the funding-bucket filter is mixed-sign at the notice (explore uncrowded .77 vs all -.04 n 18; confirm 1.05 vs 1.57): a two-hypothesis grid, not a choice to make on confirm.
