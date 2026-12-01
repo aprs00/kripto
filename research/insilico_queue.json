@@ -13992,7 +13992,7 @@
    "group": "T",
    "title": "The $1,000 split (HL main on $500 + main_bn+ladder on $500): live evidence, $500 min-order rules, and a live scoreboard line",
    "src": "STK d 12-01 (backtest SR 2.54 confirm vs best home 2.21); owner 11-30: money, not studies",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T18:53",
    "sessions": 1,
    "forms": [
@@ -14015,10 +14015,16 @@
     {
      "id": "c",
      "what": "c: tooling, report-only: scripts.scoreboard prints a 'split $1,000' line (live .5/.5 of main and main_bn daily returns since the common start, SR, return, mdd) with a known-answer test (two synthetic ledgers); no new book, no trade change",
-     "status": "planned"
+     "status": "done",
+     "result": "built scripts/split_line.py (+ scoreboard line, tests/test_split_line.py known answers; full pytest 298 passed): live $1,000 split -2.57 % in 22 d (main -1.44, main_bn -3.70, corr .21), $200 -2.33 %; matches spl_a computed independently",
+     "date": "2026-12-01",
+     "evidence": "spl_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "backtest fact, live too short to judge: split HL main + main_bn(+ladder) at $500/account under live min-order rules confirm SR 2.28 vs HL main 2.04 / main_bn+lad 1.40 (mdd -8.6 vs -14); live 22 d -2.6 %, corr .21 inside the backtest band. Now a scoreboard line; the evidence that matters accrues there",
+   "closed": "2026-12-01"
   },
   {
    "id": "S2H",

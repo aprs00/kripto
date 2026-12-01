@@ -1,0 +1,6 @@
+{
+ "line": "Split HL main + main_bn, half each, live since 2026-11-09 (22 d; backtest confirm SR 2.28 vs best single 2.04): $1,000 -2.57 % (mdd -4.6; main -1.44, main_bn -3.70; corr 0.21); $200 -2.33 % (mdd -2.8; small:main -6.16, small:main_bn +1.51; corr -0.54)",
+ "code": "scripts/split_line.py",
+ "tests": "tests/test_split_line.py",
+ "pytest_full": "298 passed"
+}

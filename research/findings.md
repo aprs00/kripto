@@ -1289,6 +1289,8 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - HL \$500 = HL main + pair HL legs; BN \$500 = main_bn + ladder + pair BN legs; live configs, nothing searched, 2023-07..2026-10. \$1,000 SR 2.77 (confirm 2.55 vs HL main 2.21, three \$333 accounts 2.55).
 - FAIL: the pair legs are .96x unhedged per account: worst 7-d HL acct -42 % (2024-11), BN -34 % (2025-10-10); transfers (70 %) keep P(acct -50 %/2 y) at .0003 but 47 transfers in 3.3 y. The pair adds .8 %/yr in confirm.
 - Split without the pair (form d, seen in the diagnostic run): SR 2.49 / confirm 2.54, 41 %/yr, mdd -8.3, account tails = each book's own; \$200 confirm SR 1.43, deployed .47 (< .5 rule). Backlog SPL: report it live, no build.
+- SPL 12-01 (is3_spl.py, spl_a/b.json): at \$500/account live rules (band max(min, .01 eq), SMX, ladder per-coin minimum) split confirm SR 2.28 / 38 %/yr / mdd -8.6 vs HL main 2.04, main_bn+ladder 1.40; rules cost ~.14 SR.
+- Minimum sensible funding (confirm SR within .2 of \$2,000): HL main \$1,000, main_bn+ladder \$500. Live 22 d: split -2.6 %, corr .21 (backtest 20-d band -.29..+.45). Live line: scripts.split_line (scoreboard).
 
 
 ### SCL main_bn SR vs book multiplier at the band edge (2026-11-29 insilico, research/studies/is3_scl.py, not registered) → OPEN (2025–26 SR ≈ .5–1.0 by name luck)

@@ -2769,3 +2769,4 @@ No chat records (source STK d). The split is not a new signal; its whole case is
 SPL a (is3_spl.py a, spl_a.json): 20 live days, split -2.6 % vs main -1.4 / main_bn -3.7; live corr .21 inside the backtest's 20-d band (-.29..+.45). No verdict possible (SR se 4.3). Trackers fine (live_vs_backtest --main).
 SPL b (is3_spl.py b, spl_b.json): split at $500/account under live rules confirm SR 2.28 (pass > 2.21), mdd -8.6; rules cost ~.14 SR vs $1,000/account. Also S2H b: min sensible funding HL main $1,000, main_bn+ladder $500.
 SPL c: scripts/split_line.py + scoreboard line + tests (known answers). CLOSED OPEN (backtest fact; live accrues on the scoreboard line).
+SPL c: scripts/split_line.py + scoreboard line + tests (known answers). CLOSED OPEN (backtest fact; live accrues on the scoreboard line).
