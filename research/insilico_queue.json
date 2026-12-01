@@ -14007,7 +14007,10 @@
     {
      "id": "b",
      "what": "b: $500-account rules on the backtest: HL $10 = band .02 + SMX round-up at $500, BN symbol minimums at $500, ladder 2.9 % of $500 = $14.5; SR / cagr / deployed share vs the $1,000-per-book numbers of STK d; FAIL (keep quoting books separately) if the split's confirm SR at $500 rules <= HL main's 2.21",
-     "status": "planned"
+     "status": "done",
+     "result": "PASS: live rules per $500 account (band max(venue min, .01 eq), SMX round-up, ladder per-coin min rule, 97 % of fills kept): split confirm SR 2.28 / 38 %/yr / mdd -8.6 (> 2.21; like-for-like HL main $1,000 under the same rounding 2.04, main_bn+lad 1.40); explore 2.50, all 2.38. Split at $1,000/account 2.42 -> the $500 rules cost ~.14 SR. One run, nothing searched",
+     "date": "2026-12-01",
+     "evidence": "spl_b"
     },
     {
      "id": "c",
@@ -14023,9 +14026,9 @@
    "group": "T",
    "title": "The $200 answer under live rules WITH the ladder sleeve: which single home (or none) a $200 account should be, and the account size where each book stops being min-order limited",
    "src": "ALT 11-29 ($200 homes without the ladder), SMB/SMBH 11-29, SML 11-28 (HL legs frozen at band .05), STK 12-01 ($200 split deployed .47); owner 11-10: test $200 too",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T18:53",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -14035,7 +14038,10 @@
     {
      "id": "b",
      "what": "b: dose-response over account size $200 / $300 / $500 / $1,000 / $2,000 for HL main and main_bn+ladder: SR and deployed share at each (where the min-order cliff is); written now: 'minimum sensible funding' per book = smallest size whose confirm SR is within .2 of its $2,000 SR",
-     "status": "planned"
+     "status": "done",
+     "result": "same run as SPL b (spl_b.json), rule written at refill: confirm SR by account size 200/300/500/1000/2000: HL main 1.83/1.90/1.81/2.04/2.17 (deployed vs $2,000 .78/.91/1.0/1.0/1.0), main_bn+lad .99/1.02/1.42/1.40/1.32 (.83/.91/.98/.99/1.0). Minimum sensible funding (within .2 of $2,000): HL main $1,000, main_bn+ladder $500. Explore years disagree for HL main (0.17-0.44 at every size): sizes do not rescue a weak year",
+     "date": "2026-12-01",
+     "evidence": "spl_b"
     },
     {
      "id": "c",

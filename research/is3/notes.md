@@ -2767,3 +2767,4 @@ No chat records (source STK d). The split is not a new signal; its whole case is
  needs no transfers between venues (each book trades its own account), so the only operational cost is two accounts. Power: ~21 live days -> an SR difference is unmeasurable (MDE >> 2); a only checks
  corr and sign, reported as context, never as a verdict. Change my mind: b's $500 confirm SR <= HL main 2.21 -> keep quoting books separately; live corr > .5 on >= 20 days -> note as a warning.
 SPL a (is3_spl.py a, spl_a.json): 20 live days, split -2.6 % vs main -1.4 / main_bn -3.7; live corr .21 inside the backtest's 20-d band (-.29..+.45). No verdict possible (SR se 4.3). Trackers fine (live_vs_backtest --main).
+SPL b (is3_spl.py b, spl_b.json): split at $500/account under live rules confirm SR 2.28 (pass > 2.21), mdd -8.6; rules cost ~.14 SR vs $1,000/account. Also S2H b: min sensible funding HL main $1,000, main_bn+ladder $500.

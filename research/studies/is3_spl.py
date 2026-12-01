@@ -46,5 +46,72 @@ def run_a():
     json.dump(out, open("research/is3/spl_a.json", "w"), indent=1)
 
 
+SIZES = (200, 300, 500, 1000, 2000)
+
+
+def ladder_at(E, k=None):
+    """Ladder sleeve daily returns on an account of $E: 2.9 % per order, SMX rule per coin (>= half the symbol minimum -> the minimum, below -> dropped)."""
+    from kripto.research import small_minima
+    from research.studies import is3_e2risk as RK
+    k = RK.kept(RK.fills()) if k is None else k
+    mins = small_minima(sorted(k.coin.unique()), "bnall")
+    want = 0.029 * E
+    size = k.coin.map(lambda c: 0.029 if want >= mins[c] else (mins[c] / E if want >= mins[c] / 2 else 0.0))
+    net = (k.h60 - (RK.COST + k.slip)) * size
+    idx = pd.date_range("2021-01-01", "2026-11-01", tz="UTC", inclusive="left")
+    return net.groupby(k.time.dt.floor("D")).sum().reindex(idx, fill_value=0.0), float((size > 0).mean())
+
+
+def sized():
+    """HL main and main_bn(+ladder) at every account size in SIZES under the live rules: band max(venue min, .01 x equity) / equity, SMX round-up."""
+    from kripto import data
+    from kripto.research import small_minima
+    from research.studies import is3_stk as K
+    from research.studies import is3_e2risk as RK
+    R, G, info = {}, {}, {}
+    p = data.load_panel("hl", "1d")
+    w = K.weights(p, {"blend_nested": 1.0}) * K.MS["main"]
+    m = pd.Series(10.0, p["close"].columns)
+    for E in SIZES:
+        R[("main", E)], G[("main", E)] = K.run(p, w, 0.00045, max(10 / E, .01), m, E)
+    del p
+    p = data.load_panel("bnall", "1d")
+    w = K.weights(p, {"flow@bn": .5, "blend_nested@bn": .5}) * K.MS["main_bn"]
+    m = small_minima(p["close"].columns, "bnall")
+    for E in SIZES:
+        R[("main_bn", E)], G[("main_bn", E)] = K.run(p, w, 0.0005, max(5 / E, .01), m, E)
+    del p
+    kk = RK.kept(RK.fills())
+    for E in SIZES:
+        lad, share = ladder_at(E, kk)
+        R[("lad", E)] = lad
+        info[f"ladder_fill_share_{E}"] = round(share, 3)
+    R = pd.DataFrame(R); G = pd.DataFrame(G)
+    R.index = pd.to_datetime(R.index, utc=True).floor("D"); G.index = pd.to_datetime(G.index, utc=True).floor("D")
+    return R, G, info
+
+
+def run_b():
+    from research.studies import is3_stk as K
+    R, G, info = sized()
+    R = R.loc["2023-07-01":"2026-10-31"].dropna(subset=[("main", 1000), ("main_bn", 1000)])
+    for E in SIZES:
+        R[("lad", E)] = R[("lad", E)].fillna(0.0)
+    G = G.reindex(R.index)
+    out = {"info": info, "by_size": {}}
+    for E in SIZES:
+        hl, bn = R[("main", E)], R[("main_bn", E)] + R[("lad", E)]
+        row = {}
+        for nm, (lo, hi) in {"all": ("2023-07-01", "2026-10-31"), **K.SAMPLES}.items():
+            row[nm] = {"HL main": K.st(hl.loc[lo:hi]), "main_bn+lad": K.st(bn.loc[lo:hi]), "split": K.st((.5 * hl + .5 * bn).loc[lo:hi])}
+        row["deployed_vs_2000_2025_26"] = {b: round(float((G[(b, E)] / G[(b, 2000)].replace(0, np.nan)).loc["2025":].median()), 2) for b in ("main", "main_bn")}
+        out["by_size"][E] = row
+    # SPL b rule: split with each account at $500 (the $1,000 split)
+    s500 = out["by_size"][500]["confirm"]["split"]["SR"]
+    out["verdict_b"] = {"split_500_confirm_SR": s500, "HL_main_1000_confirm_SR_STK": 2.21, "pass": bool(s500 > 2.21)}
+    print(json.dumps(out, indent=1))
+    json.dump(out, open("research/is3/spl_b.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"a": run_a}[sys.argv[1]]()
+    {"a": run_a, "b": run_b}[sys.argv[1]]()
