@@ -13992,14 +13992,17 @@
    "group": "T",
    "title": "The $1,000 split (HL main on $500 + main_bn+ladder on $500): live evidence, $500 min-order rules, and a live scoreboard line",
    "src": "STK d 12-01 (backtest SR 2.54 confirm vs best home 2.21); owner 11-30: money, not studies",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T18:53",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: live ledger since both books share days: .5 x main + .5 x main_bn daily returns (00-UTC days, ledger equity) vs each alone and vs the replica of the same days (stk legs); live daily corr vs the backtest's .03; n days, honest power note (MDE of an SR difference on n days)",
-     "status": "planned"
+     "status": "done",
+     "result": "live 11-11..12-01 (20 d): split -2.57 % (SR -2.2) vs main -1.44 / main_bn -3.70; $200 split -2.33 (main -6.16, main_bn +1.51). Live corr .21 (backtest 20-d window p10/p50/p90 -.29/.03/.45; 31 % of windows higher) -> no warning. SR se on 20 d = 4.3: context only. STK replica with today's config on the same days (main +4.3 %) is NOT live's point-in-time config; live_vs_backtest --main: main -1.44 vs -1.82 replay (corr .95), main_bn -3.70 vs -11.09 -> tracking OK",
+     "date": "2026-12-01",
+     "evidence": "spl_a"
     },
     {
      "id": "b",

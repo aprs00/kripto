@@ -2760,3 +2760,10 @@ No chat records (source OVL 11-27, ALT 11-29, KS1). Question: one $1,000 as HL $
  Honest limit: every leg's config was chosen on data overlapping both samples (seen); the explore/confirm split only checks stability, it is not held-out evidence.
 STK a-d (is3_stk.py, stk.json): stack SR 2.77 (confirm 2.55 > HL main 2.21) but each $500 account holds .96x unhedged pair leg: worst 7-d -42 % (HL, 2024-11) / -34 % (BN, 10-10) -> b FAIL, c FAIL.
  d (no pair legs, = OVL split with current configs): confirm SR 2.54, tails each book's own, $200 deployed .47 < .5 -> fails by .03. CLOSED OPEN; backlog SPL = report the split live (no build).
+
+## SPL the $1,000 split live (think-through 19:0x UTC 12-01, before any run)
+No chat records (source STK d). The split is not a new signal; its whole case is the near-zero corr of HL main and main_bn (backtest .03). What can falsify it now: live daily corr far above
+ the backtest (both books long the same alt beta in live days), or $500 min-order rules eating the gain (HL $10 at $500 = band .02: SML showed HL's legs freeze at band .05). Unstated: a split account
+ needs no transfers between venues (each book trades its own account), so the only operational cost is two accounts. Power: ~21 live days -> an SR difference is unmeasurable (MDE >> 2); a only checks
+ corr and sign, reported as context, never as a verdict. Change my mind: b's $500 confirm SR <= HL main 2.21 -> keep quoting books separately; live corr > .5 on >= 20 days -> note as a warning.
+SPL a (is3_spl.py a, spl_a.json): 20 live days, split -2.6 % vs main -1.4 / main_bn -3.7; live corr .21 inside the backtest's 20-d band (-.29..+.45). No verdict possible (SR se 4.3). Trackers fine (live_vs_backtest --main).
