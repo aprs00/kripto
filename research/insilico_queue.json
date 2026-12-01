@@ -13985,6 +13985,62 @@
    "verdict": "OPEN",
    "reason": "diagnosed: stacking the pair's legs puts ~.96x unhedged leg exposure in each $500 account (worst 7-d -42/-34 %, b FAIL); the stack's SR gain over HL main (2.55 vs 2.21 confirm) is the main+main_bn diversification, the pair adds .8 %/yr in confirm. Split without the pair (d): $1,000 SR 2.54 confirm, tails = each book's own, but $200 deployed .47 < .5 -> rule fails by .03. Backlog SPL: report the live split as a number, no build",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SPL",
+   "prio": 1.3,
+   "group": "T",
+   "title": "The $1,000 split (HL main on $500 + main_bn+ladder on $500): live evidence, $500 min-order rules, and a live scoreboard line",
+   "src": "STK d 12-01 (backtest SR 2.54 confirm vs best home 2.21); owner 11-30: money, not studies",
+   "status": "todo",
+   "due": "2026-12-01T18:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: live ledger since both books share days: .5 x main + .5 x main_bn daily returns (00-UTC days, ledger equity) vs each alone and vs the replica of the same days (stk legs); live daily corr vs the backtest's .03; n days, honest power note (MDE of an SR difference on n days)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: $500-account rules on the backtest: HL $10 = band .02 + SMX round-up at $500, BN symbol minimums at $500, ladder 2.9 % of $500 = $14.5; SR / cagr / deployed share vs the $1,000-per-book numbers of STK d; FAIL (keep quoting books separately) if the split's confirm SR at $500 rules <= HL main's 2.21",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: tooling, report-only: scripts.scoreboard prints a 'split $1,000' line (live .5/.5 of main and main_bn daily returns since the common start, SR, return, mdd) with a known-answer test (two synthetic ledgers); no new book, no trade change",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "S2H",
+   "prio": 1.35,
+   "group": "T",
+   "title": "The $200 answer under live rules WITH the ladder sleeve: which single home (or none) a $200 account should be, and the account size where each book stops being min-order limited",
+   "src": "ALT 11-29 ($200 homes without the ladder), SMB/SMBH 11-29, SML 11-28 (HL legs frozen at band .05), STK 12-01 ($200 split deployed .47); owner 11-10: test $200 too",
+   "status": "todo",
+   "due": "2026-12-01T18:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: each home at $200 under live rounding (SMX round-up, BN symbol minimums, HL $10), main_bn WITH its ladder sleeve (2.9 % = $5.8, BTC/ETH dropped), 2023H2-26 and confirm 2025-26: SR, cagr, mdd, deployed share; vs ALT's no-ladder numbers",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: dose-response over account size $200 / $300 / $500 / $1,000 / $2,000 for HL main and main_bn+ladder: SR and deployed share at each (where the min-order cliff is); written now: 'minimum sensible funding' per book = smallest size whose confirm SR is within .2 of its $2,000 SR",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: live check: small:main_bn and small:main deployed share and daily return ratio vs their $1,000 siblings from the ledger since SMXB (11-28), vs the replica's predicted share; FAIL = live share outside the replica's 10-90 % band",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
