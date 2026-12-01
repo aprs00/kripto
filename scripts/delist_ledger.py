@@ -6,7 +6,8 @@ record(): reads the cached exchangeInfo (data/bn/live_exchange_info.json, refres
 score(): for records whose S-24h has passed: one 1h-klines and one fundingRate request (public, whitelisted in kripto/bn.py). Frozen rule: short at the close
   of the first full hour after first_seen, cover at the close of the hour ending S-24h; trade only if the trailing-3-d mean funding at entry is in
   [-10, +5) bp/day; P&L = -ret + funding received - 2 x (5 bp fee + backtest.slippage_model's cost at the trailing 7-d $ volume). Untraded records keep their
-  numbers too (the other buckets are the comparison). Ledger: research/delist_ledger.json (committed; the retro runs --score and quotes it).
+  numbers too (the other buckets are the comparison). DQV2 12-01: + one 1m-klines request per event for the step-entry rule the books trade
+  (step_* to S-24h, h6_* = the 6-h variant), report only. Ledger: research/delist_ledger.json (committed; the retro runs --score and quotes it).
 usage: python -m scripts.delist_ledger [--score]
 """
 from __future__ import annotations
@@ -143,6 +144,48 @@ def score_event(ev: dict, klines: list[list], funding: list[dict]) -> dict:
             "traded": bool(BUCKET[0] <= pre < BUCKET[1]), "pnl": round(pnl, 5)}
 
 
+MIN = 60_000
+
+
+def score_event_step(ev: dict, klines_1m: list[list], klines_1h: list[list], funding: list[dict], hold_h: float = 6.0) -> dict:
+    """DQV2 (insilico 12-01), REPORT ONLY (the frozen clause stays on score_event's hourly rule): the rule the books trade since DQT 12-01.
+    Entry t = first_seen + 5 min floored to the minute (the hourly step that first sees the deliveryDate fills ~5 min after its exchangeInfo
+    refresh; is3_dqsc's H1STEP fill), price = close of the 1-min bar ENDING at t (fapi 1m row with open t - 1 min).
+    step_*: exit at the close of the hour ending S-24h (delist_short@bn); h6_*: exit at the 1-min close at t + hold_h (delist_short6@bn),
+    only if t + hold_h <= S-24h (else 'short_window', as in DQSC). Bucket from funding in (t - 72 h, t] (the live rule's last bar closed
+    at or before first sight); funding received in (t, exit]; cost = score_event's (trailing 7-d $ volume of the hourly bars before entry)."""
+    m = {int(r[0]) + MIN: float(r[4]) for r in klines_1m}                       # close time -> close
+    k = {int(r[0]): (float(r[4]), float(r[7])) for r in klines_1h}
+    t = (ev["first_seen_ms"] + 5 * MIN) // MIN * MIN
+    if t not in m:
+        return {"step_status": "no_minutes"}
+    pa = m[t]
+    f = pd.Series({int(x["fundingTime"]): float(x["fundingRate"]) for x in funding}, dtype=float)
+    fsum = lambda a, b: float(f[(f.index > a) & (f.index <= b)].sum()) if len(f) else 0.0
+    pre = fsum(t - 72 * H, t) / 3 * 1e4
+    h0 = t // H * H                                                               # the hour bar containing the fill
+    dv = sum(v[1] for o, v in k.items() if h0 - 168 * H <= o < h0) / 7
+    c = FEE + cost(dv)
+    out = {"step_status": "scored", "step_entry": str(pd.Timestamp(t, unit="ms", tz="UTC")), "step_pre_bp_day": round(pre, 2),
+           "step_traded": bool(BUCKET[0] <= pre < BUCKET[1]), "step_cost": round(c, 5)}
+    exit_open = ev["S_ms"] - 25 * H
+    if exit_open in k and exit_open + H > t:
+        pb, fu = k[exit_open][0], fsum(t, exit_open + H)
+        out |= {"step_ret": round(pb / pa - 1, 5), "step_funding": round(fu, 5), "step_pnl": round(-(pb / pa - 1) + fu - 2 * c, 5)}
+    else:
+        out["step_status"] = "no_exit_bar"
+    t6 = t + int(hold_h * H)
+    if t6 > ev["S_ms"] - 24 * H:
+        out["h6_status"] = "short_window"
+    elif t6 not in m:
+        out["h6_status"] = "no_minutes"
+    else:
+        pb, fu = m[t6], fsum(t, t6)
+        out |= {"h6_status": "scored", "h6_exit": str(pd.Timestamp(t6, unit="ms", tz="UTC")), "h6_ret": round(pb / pa - 1, 5),
+                "h6_funding": round(fu, 5), "h6_pnl": round(-(pb / pa - 1) + fu - 2 * c, 5)}
+    return out
+
+
 FEE_HL = 4.5e-4
 TAKER_HOT = 1.68   # DQB2 c: top tercile of taker buy/sell 24 h before the notice entry (91 events 2024-26, research/is3/dqb2_c.json), frozen 12-01
 
@@ -184,11 +227,16 @@ def score(path: Path = LEDGER, now_ms: int | None = None, bn=None, hl=None) -> i
         from kripto.bn import BN
         bn = BN(min_interval=1.5)
     for e in todo:
-        start = -(-e["first_seen_ms"] // H) * H - 168 * H
+        start = -(-e["first_seen_ms"] // H) * H - 169 * H     # DQV2: one hour more, so the step-entry cost window (168 bars before the fill hour) is complete
         kl = bn.klines(e["symbol"], "1h", start, limit=1500)
         fr = bn.funding_rate(e["symbol"], start - 72 * H, e["S_ms"])
         e.update(score_event(e, kl, fr))
         e["scored"] = e["status"] == "scored"
+        try:   # DQV2: step-entry and 6-h variants on 1-min klines (report only; never blocks the hourly score). 400 rows = t-1 min .. t+6 h 39 min
+            t = (e["first_seen_ms"] + 5 * MIN) // MIN * MIN
+            e.update(score_event_step(e, bn.klines(e["symbol"], "1m", t - MIN, limit=400), kl, fr))
+        except Exception as ex:
+            e["step_status"] = f"error: {ex!r}"[:120]
         try:   # DQH: the same event on HL prices when the coin trades there (report only; a failure never blocks the Binance score)
             if hl is None:
                 from kripto.hl import HL
@@ -216,6 +264,10 @@ def table(path: Path = LEDGER) -> str:
     if hot:   # DQB2 c: report only; forward test of 'taker buying into the notice = squeeze risk' (frozen TAKER_HOT, seen data -> not a rule)
         h1 = [e["pnl"] for e in hot if e["taker_hot"]]; h0 = [e["pnl"] for e in hot if not e["taker_hot"]]
         head += f"; taker-hot (report only) n {len(h1)} median {np.median(h1) * 100:+.1f} % vs rest n {len(h0)} " + (f"median {np.median(h0) * 100:+.1f} %" if h0 else "-") if h1 else ""
+    for lab, pre in (("step S-24h", "step"), ("step 6h", "h6")):   # DQV2: the rules the books trade (report only; live fills vs these = fill/latency gap)
+        x = [e[f"{pre}_pnl"] for e in sc if e.get("step_traded") and e.get(f"{pre}_pnl") is not None]
+        if x:
+            head += f"; {lab} (report only) n {len(x)} mean {np.mean(x) * 100:+.1f} % median {np.median(x) * 100:+.1f} %"
     if tr:
         head += f"; traded mean {np.mean(tr) * 100:+.1f} %, median {np.median(tr) * 100:+.1f} %, hit {np.mean(np.array(tr) > 0):.2f}"
         for lab, yg in (("young", True), ("seasoned", False)):

@@ -2697,3 +2697,8 @@ No chat records. Descriptive, seen events: what the DQM overlay rule (alloc = mi
  and whether mix+sleeve beats mix on SR and DD in 2024-26 (the only years with real notice times). Same clock as DQM (hour's open -> UTC day = bnall label). Unstated: a 6-h sleeve is flat ~97 % of days,
  so its daily vol is lumpy; the alloc rule may give 1.0 and the twin's $ per event stays far above $5. Change my mind: mix+sleeve worse than mix in any of 2024/2025/2026 -> note it in the card.
 DQR3 (is3_dqr3.py, dqr3.json): 6-h sleeve alloc .549 by the DQM rule, corr -.02; main_bn mix SR .90 -> 1.75 (2024-26, seen), every year higher; $200 twin $34/event. CLOSED OPEN (deployment card).
+
+## DQV2 delist_ledger scores the step-entry rule (think-through 10:5x UTC 12-01)
+No chat records (tooling item; lesson 'a tracker changes with the rule it tracks'). The books trade step entry (DQT) and a 6-h exit; the ledger only scored the frozen hourly clause, so a live-vs-replica gap
+ could not be seen. Unstated risk: minute-label off-by-one (open vs close time) would shift the fill by 1 min in the most volatile minutes -> check against an independent derivation on the 77 real notices.
+DQV2 a/b (scripts/delist_ledger.score_event_step, is3_dqv2.py, dqv2.json): 77/77 events equal is3_dqsc conventions; step S-24h +10.5 %/event (DQLAT 10.5), 6-h +7.2 %, hourly frozen +5.4 % on the same 60 uncrowded.

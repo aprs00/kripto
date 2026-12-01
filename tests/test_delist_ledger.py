@@ -106,3 +106,56 @@ def test_score_event_taker_ratio_report_only():
     assert np.isclose(r["taker24"], 3.0) and r["taker_hot"] is True   # 24 bars x 75 buy / 25 sell
     r = D.score_event({"first_seen_ms": seen, "S_ms": S}, [x[:9] for x in kl], [])
     assert r["taker24"] is None and r["taker_hot"] is None
+
+
+def test_score_event_step_known_answer():
+    """DQV2: step entry = 1-min close at first_seen + 5 min; S-24h exit on the hourly bar; 6-h exit on the 1-min close at entry + 6 h."""
+    M = 60_000
+    seen = 200 * H + 5 * M + 1234                                   # step saw it at 200 H + 5 min; fill minute ends 200 H + 10 min
+    S = 400 * H
+    t = 200 * H + 10 * M
+    m1 = [[o, 0, 0, 0, 10.0 if o + M <= t else 9.0, 0, 0, 0, 0] for o in range(t - M, t + 7 * H, M)]   # close at t = 10, after = 9
+    kl = [[x * H, 0, 0, 0, 8.0, 0, 0, 7e6, 0] for x in range(0, 390)]
+    fr = [{"fundingTime": 150 * H, "fundingRate": -0.0003}, {"fundingTime": 204 * H, "fundingRate": 0.0001}, {"fundingTime": 300 * H, "fundingRate": 0.0002}]
+    r = D.score_event_step({"first_seen_ms": seen, "S_ms": S}, m1, kl, fr)
+    assert r["step_status"] == "scored" and r["step_entry"].startswith("1970-01-09 08:10")
+    assert np.isclose(r["step_pre_bp_day"], -1.0) and r["step_traded"]
+    assert np.isclose(r["step_cost"], 5e-4 + D.cost(7e6 * 168 / 7), atol=1e-5)
+    assert np.isclose(r["step_ret"], -0.2) and np.isclose(r["step_funding"], 0.0003)
+    assert np.isclose(r["step_pnl"], 0.2 + 0.0003 - 2 * r["step_cost"], atol=1e-5)
+    assert r["h6_status"] == "scored" and r["h6_exit"].startswith("1970-01-09 14:10")
+    assert np.isclose(r["h6_ret"], -0.1) and np.isclose(r["h6_funding"], 0.0001)
+    assert np.isclose(r["h6_pnl"], 0.1 + 0.0001 - 2 * r["step_cost"], atol=1e-5)
+    # 6 h past S-24h -> no 6-h score; no minute rows -> no step score; the hourly frozen score is untouched by both
+    assert D.score_event_step({"first_seen_ms": seen, "S_ms": t + 29 * H}, m1, kl, fr)["h6_status"] == "short_window"
+    assert D.score_event_step({"first_seen_ms": seen, "S_ms": S}, [], kl, fr) == {"step_status": "no_minutes"}
+
+
+def test_score_adds_step_columns_without_touching_the_frozen_score(tmp_path):
+    """DQV2: score() with a fake client fills hourly AND step columns; a failing 1m request leaves the hourly score intact."""
+    M = 60_000
+    seen, S = 200 * H + 5 * M, 400 * H
+    lp = tmp_path / "l.json"
+    lp.write_text(json.dumps({"events": {"X:1": {"symbol": "XUSDT", "S_ms": S, "first_seen_ms": seen, "scored": False}}}))
+
+    class BN:
+        def __init__(s, fail=False): s.fail = fail
+        def klines(s, sym, iv, start, limit=1500):
+            if iv == "1m":
+                if s.fail:
+                    raise RuntimeError("boom")
+                return [[o, 0, 0, 0, 10.0, 0, 0, 0, 0] for o in range(start, start + limit * M, M)]
+            return [[x * H, 0, 0, 0, 10.0 if x <= 200 else 8.0, 0, 0, 7e6, 0] for x in range(start // H, start // H + 400)]
+        def funding_rate(s, *a, **k): return []
+
+    class HL:
+        def candles(s, *a): return []
+        def funding_history(s, *a): return []
+    assert D.score(lp, now_ms=S, bn=BN(), hl=HL()) == 1
+    e = json.loads(lp.read_text())["events"]["X:1"]
+    assert e["scored"] and e["step_status"] == "scored" and e["h6_status"] == "scored" and np.isclose(e["step_ret"], -0.2)
+    lp.write_text(json.dumps({"events": {"X:1": {"symbol": "XUSDT", "S_ms": S, "first_seen_ms": seen, "scored": False}}}))
+    D.score(lp, now_ms=S, bn=BN(fail=True), hl=HL())
+    e = json.loads(lp.read_text())["events"]["X:1"]
+    assert e["scored"] and np.isclose(e["pnl"], -2 * e["cost"], atol=1e-5) and e["step_status"].startswith("error")
+    assert "step S-24h" not in D.table(lp)                               # failed step score: nothing reported

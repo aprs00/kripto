@@ -1,0 +1,2173 @@
+{
+ "events": 77,
+ "match": 77,
+ "mismatch": [],
+ "uncrowded_at_step": 60,
+ "step_S24_mean%": 10.51,
+ "step_S24_median%": 9.56,
+ "n_step": 60,
+ "h6_mean%": 7.23,
+ "h6_median%": 7.23,
+ "n_h6": 60,
+ "hourly_frozen_same_events_mean%": 5.44,
+ "hourly_frozen_median%": 8.28,
+ "n_hourly": 60,
+ "rows": [
+  {
+   "sym": "XEMUSDT",
+   "S": "2024-12-09 10:00:00+00:00",
+   "fill": "2024-11-29 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-11-29 04:10:00+00:00",
+    "step_pre_bp_day": -28.27,
+    "step_traded": false,
+    "step_cost": 0.00095,
+    "step_ret": 0.48413,
+    "step_funding": -0.16472,
+    "step_pnl": -0.65075,
+    "h6_status": "scored",
+    "h6_exit": "2024-11-29 10:10:00+00:00",
+    "h6_ret": 0.05556,
+    "h6_funding": -0.01127,
+    "h6_pnl": -0.06873
+   },
+   "ind": {
+    "ret": 0.4841269841269842,
+    "ret6": 0.05555555555555558,
+    "pre": -28.268400000000007
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.62184,
+   "match": true
+  },
+  {
+   "sym": "ORBSUSDT",
+   "S": "2024-12-09 09:00:00+00:00",
+   "fill": "2024-11-29 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-11-29 04:10:00+00:00",
+    "step_pre_bp_day": 12.76,
+    "step_traded": false,
+    "step_cost": 0.00108,
+    "step_ret": 0.13136,
+    "step_funding": 0.01408,
+    "step_pnl": -0.11944,
+    "h6_status": "scored",
+    "h6_exit": "2024-11-29 10:10:00+00:00",
+    "h6_ret": 0.03767,
+    "h6_funding": -0.00034,
+    "h6_pnl": -0.04017
+   },
+   "ind": {
+    "ret": 0.13136065370805983,
+    "ret6": 0.037668688869629596,
+    "pre": 12.760599999999998
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.1,
+   "match": true
+  },
+  {
+   "sym": "LOOMUSDT",
+   "S": "2024-12-09 09:00:00+00:00",
+   "fill": "2024-11-29 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-11-29 04:10:00+00:00",
+    "step_pre_bp_day": -50.31,
+    "step_traded": false,
+    "step_cost": 0.00086,
+    "step_ret": 0.06561,
+    "step_funding": 0.0703,
+    "step_pnl": 0.00297,
+    "h6_status": "scored",
+    "h6_exit": "2024-11-29 10:10:00+00:00",
+    "h6_ret": 0.05227,
+    "h6_funding": -0.00058,
+    "h6_pnl": -0.05456
+   },
+   "ind": {
+    "ret": 0.06561023074784544,
+    "ret6": 0.052265777036419214,
+    "pre": -50.308533333333344
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.02575,
+   "match": true
+  },
+  {
+   "sym": "REEFUSDT",
+   "S": "2025-01-22 10:00:00+00:00",
+   "fill": "2025-01-15 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-01-15 08:10:00+00:00",
+    "step_pre_bp_day": 2.5,
+    "step_traded": true,
+    "step_cost": 0.00129,
+    "step_ret": 0.05754,
+    "step_funding": -0.02418,
+    "step_pnl": -0.08428,
+    "h6_status": "scored",
+    "h6_exit": "2025-01-15 14:10:00+00:00",
+    "h6_ret": 0.04948,
+    "h6_funding": -0.00464,
+    "h6_pnl": -0.0567
+   },
+   "ind": {
+    "ret": 0.05753739930955115,
+    "ret6": 0.04948216340621414,
+    "pre": 2.5047
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.13637,
+   "match": true
+  },
+  {
+   "sym": "DEFIUSDT",
+   "S": "2025-08-11 09:00:00+00:00",
+   "fill": "2025-08-06 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-08-06 08:10:00+00:00",
+    "step_pre_bp_day": 1.64,
+    "step_traded": true,
+    "step_cost": 0.00213,
+    "step_ret": 0.17617,
+    "step_funding": 0.0036,
+    "step_pnl": -0.17683,
+    "h6_status": "scored",
+    "h6_exit": "2025-08-06 14:10:00+00:00",
+    "h6_ret": -0.00026,
+    "h6_funding": 0.0,
+    "h6_pnl": -0.004
+   },
+   "ind": {
+    "ret": 0.17616647279307207,
+    "ret6": -0.00025849812588862875,
+    "pre": 1.6426333333333334
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.18427,
+   "match": true
+  },
+  {
+   "sym": "MEMEFIUSDT",
+   "S": "2025-08-11 10:00:00+00:00",
+   "fill": "2025-08-06 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-08-06 08:10:00+00:00",
+    "step_pre_bp_day": 9.72,
+    "step_traded": false,
+    "step_cost": 0.00117,
+    "step_ret": 0.78942,
+    "step_funding": 0.01181,
+    "step_pnl": -0.77995,
+    "h6_status": "scored",
+    "h6_exit": "2025-08-06 14:10:00+00:00",
+    "h6_ret": 0.32415,
+    "h6_funding": 0.00094,
+    "h6_pnl": -0.32555
+   },
+   "ind": {
+    "ret": 0.7894156560088204,
+    "ret6": 0.3241455347298787,
+    "pre": 9.724699999999999
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.902,
+   "match": true
+  },
+  {
+   "sym": "SXPUSDT",
+   "S": "2025-12-05 10:00:00+00:00",
+   "fill": "2025-12-01 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-01 09:10:00+00:00",
+    "step_pre_bp_day": -12.32,
+    "step_traded": false,
+    "step_cost": 0.00139,
+    "step_ret": 0.13443,
+    "step_funding": -0.02806,
+    "step_pnl": -0.16527,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-01 15:10:00+00:00",
+    "h6_ret": -0.05902,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.05623
+   },
+   "ind": {
+    "ret": 0.1344262295081966,
+    "ret6": -0.05901639344262288,
+    "pre": -12.320700000000002
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.17085,
+   "match": true
+  },
+  {
+   "sym": "OBOLUSDT",
+   "S": "2025-12-05 10:00:00+00:00",
+   "fill": "2025-12-01 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-01 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00231,
+    "step_ret": -0.25644,
+    "step_funding": 0.00242,
+    "step_pnl": 0.25424,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-01 15:10:00+00:00",
+    "h6_ret": -0.05227,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.0477
+   },
+   "ind": {
+    "ret": -0.25643939393939386,
+    "ret6": -0.05227272727272725,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24236,
+   "match": true
+  },
+  {
+   "sym": "TOKENUSDT",
+   "S": "2025-12-05 10:00:00+00:00",
+   "fill": "2025-12-01 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-01 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00232,
+    "step_ret": -0.01261,
+    "step_funding": 0.01027,
+    "step_pnl": 0.01824,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-01 15:10:00+00:00",
+    "h6_ret": -0.07154,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.06695
+   },
+   "ind": {
+    "ret": -0.012611786287548776,
+    "ret6": -0.07154322403118563,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.00843,
+   "match": true
+  },
+  {
+   "sym": "EOSUSDT",
+   "S": "2025-05-21 09:00:00+00:00",
+   "fill": "2025-05-14 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-05-14 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00065,
+    "step_ret": -0.14446,
+    "step_funding": -4e-05,
+    "step_pnl": 0.14312,
+    "h6_status": "scored",
+    "h6_exit": "2025-05-14 15:10:00+00:00",
+    "h6_ret": -0.08623,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.08493
+   },
+   "ind": {
+    "ret": -0.14445688689809633,
+    "ret6": -0.08622620380739088,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.08697,
+   "match": true
+  },
+  {
+   "sym": "MATICUSDT",
+   "S": "2024-09-04 09:00:00+00:00",
+   "fill": "2024-08-28 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-08-28 09:10:00+00:00",
+    "step_pre_bp_day": 0.29,
+    "step_traded": true,
+    "step_cost": 0.00065,
+    "step_ret": -0.09241,
+    "step_funding": 0.00203,
+    "step_pnl": 0.09314,
+    "h6_status": "scored",
+    "h6_exit": "2024-08-28 15:10:00+00:00",
+    "h6_ret": -0.02115,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.01985
+   },
+   "ind": {
+    "ret": -0.09240703629481184,
+    "ret6": -0.021153417947005093,
+    "pre": 0.2900333333333334
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.08601,
+   "match": true
+  },
+  {
+   "sym": "RADUSDT",
+   "S": "2024-05-14 10:00:00+00:00",
+   "fill": "2024-05-06 05:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-05-06 05:10:00+00:00",
+    "step_pre_bp_day": 2.41,
+    "step_traded": true,
+    "step_cost": 0.00128,
+    "step_ret": -0.0142,
+    "step_funding": 0.0022,
+    "step_pnl": 0.01384,
+    "h6_status": "scored",
+    "h6_exit": "2024-05-06 11:10:00+00:00",
+    "h6_ret": 0.01974,
+    "h6_funding": 0.0001,
+    "h6_pnl": -0.02219
+   },
+   "ind": {
+    "ret": -0.014196029636332708,
+    "ret6": 0.01973870256207233,
+    "pre": 2.407666666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.0282,
+   "match": true
+  },
+  {
+   "sym": "IDEXUSDT",
+   "S": "2024-05-15 10:00:00+00:00",
+   "fill": "2024-05-08 05:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-05-08 05:10:00+00:00",
+    "step_pre_bp_day": 1.17,
+    "step_traded": true,
+    "step_cost": 0.00116,
+    "step_ret": -0.09876,
+    "step_funding": -0.00516,
+    "step_pnl": 0.09127,
+    "h6_status": "scored",
+    "h6_exit": "2024-05-08 11:10:00+00:00",
+    "h6_ret": 0.01082,
+    "h6_funding": 0.0001,
+    "h6_pnl": -0.01304
+   },
+   "ind": {
+    "ret": -0.09876156137325598,
+    "ret6": 0.01081674243611852,
+    "pre": 1.171433333333333
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.13808,
+   "match": true
+  },
+  {
+   "sym": "GLMRUSDT",
+   "S": "2024-05-15 10:00:00+00:00",
+   "fill": "2024-05-08 05:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-05-08 05:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00128,
+    "step_ret": -0.06043,
+    "step_funding": 0.0019,
+    "step_pnl": 0.05976,
+    "h6_status": "scored",
+    "h6_exit": "2024-05-08 11:10:00+00:00",
+    "h6_ret": -0.0031,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.00063
+   },
+   "ind": {
+    "ret": -0.06042583142706326,
+    "ret6": -0.0030969558331866986,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.06583,
+   "match": true
+  },
+  {
+   "sym": "AUDIOUSDT",
+   "S": "2024-05-16 10:00:00+00:00",
+   "fill": "2024-05-08 05:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-05-08 05:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00136,
+    "step_ret": -0.0594,
+    "step_funding": 0.00223,
+    "step_pnl": 0.0589,
+    "h6_status": "scored",
+    "h6_exit": "2024-05-08 11:10:00+00:00",
+    "h6_ret": -0.01041,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.00778
+   },
+   "ind": {
+    "ret": -0.059399877526025824,
+    "ret6": -0.01041028781383957,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.05952,
+   "match": true
+  },
+  {
+   "sym": "WAVESUSDT",
+   "S": "2024-06-11 09:00:00+00:00",
+   "fill": "2024-06-03 03:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-06-03 03:10:00+00:00",
+    "step_pre_bp_day": 4.11,
+    "step_traded": true,
+    "step_cost": 0.00103,
+    "step_ret": -0.32747,
+    "step_funding": -0.01265,
+    "step_pnl": 0.31277,
+    "h6_status": "scored",
+    "h6_exit": "2024-06-03 09:10:00+00:00",
+    "h6_ret": -0.15887,
+    "h6_funding": -8e-05,
+    "h6_pnl": 0.15673
+   },
+   "ind": {
+    "ret": -0.3274699650225579,
+    "ret6": -0.1588685557864855,
+    "pre": 4.111833333333334
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24335,
+   "match": true
+  },
+  {
+   "sym": "AGIXUSDT",
+   "S": "2024-06-25 10:00:00+00:00",
+   "fill": "2024-06-14 11:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-06-14 11:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00083,
+    "step_ret": -0.08824,
+    "step_funding": 0.00258,
+    "step_pnl": 0.08915,
+    "h6_status": "scored",
+    "h6_exit": "2024-06-14 17:10:00+00:00",
+    "h6_ret": -0.0845,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.08294
+   },
+   "ind": {
+    "ret": -0.08823529411764697,
+    "ret6": -0.084502836667662,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.07379,
+   "match": true
+  },
+  {
+   "sym": "OCEANUSDT",
+   "S": "2024-06-25 10:00:00+00:00",
+   "fill": "2024-06-14 11:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-06-14 11:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00096,
+    "step_ret": -0.09735,
+    "step_funding": 0.00259,
+    "step_pnl": 0.09801,
+    "h6_status": "scored",
+    "h6_exit": "2024-06-14 17:10:00+00:00",
+    "h6_ret": -0.07979,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.07797
+   },
+   "ind": {
+    "ret": -0.09734513274336287,
+    "ret6": -0.07979351032448379,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.08395,
+   "match": true
+  },
+  {
+   "sym": "GALUSDT",
+   "S": "2024-07-11 10:00:00+00:00",
+   "fill": "2024-07-05 02:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-07-05 02:10:00+00:00",
+    "step_pre_bp_day": 2.8,
+    "step_traded": true,
+    "step_cost": 0.0011,
+    "step_ret": 0.19989,
+    "step_funding": 0.00101,
+    "step_pnl": -0.20108,
+    "h6_status": "scored",
+    "h6_exit": "2024-07-05 08:10:00+00:00",
+    "h6_ret": -0.10866,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.1065
+   },
+   "ind": {
+    "ret": 0.19988686619356155,
+    "ret6": -0.10865987863828042,
+    "pre": 2.7976333333333336
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.27982,
+   "match": true
+  },
+  {
+   "sym": "FRONTUSDT",
+   "S": "2024-08-23 09:00:00+00:00",
+   "fill": "2024-08-19 11:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-08-19 11:10:00+00:00",
+    "step_pre_bp_day": 1.92,
+    "step_traded": true,
+    "step_cost": 0.00121,
+    "step_ret": 0.15279,
+    "step_funding": -0.01166,
+    "step_pnl": -0.16686,
+    "h6_status": "scored",
+    "h6_exit": "2024-08-19 17:10:00+00:00",
+    "h6_ret": -0.09217,
+    "h6_funding": -0.00414,
+    "h6_pnl": 0.08562
+   },
+   "ind": {
+    "ret": 0.15278868813825608,
+    "ret6": -0.09217072532076465,
+    "pre": 1.920466666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.25017,
+   "match": true
+  },
+  {
+   "sym": "KLAYUSDT",
+   "S": "2024-10-22 09:00:00+00:00",
+   "fill": "2024-10-16 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-10-16 08:10:00+00:00",
+    "step_pre_bp_day": 2.41,
+    "step_traded": true,
+    "step_cost": 0.00145,
+    "step_ret": -0.00608,
+    "step_funding": 0.00158,
+    "step_pnl": 0.00475,
+    "h6_status": "scored",
+    "h6_exit": "2024-10-16 14:10:00+00:00",
+    "h6_ret": -0.01141,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.0085
+   },
+   "ind": {
+    "ret": -0.006083650190114032,
+    "ret6": -0.011406844106463865,
+    "pre": 2.407566666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.00166,
+   "match": true
+  },
+  {
+   "sym": "UNFIUSDT",
+   "S": "2024-10-30 10:00:00+00:00",
+   "fill": "2024-10-23 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-10-23 07:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00098,
+    "step_ret": -0.22929,
+    "step_funding": -0.00519,
+    "step_pnl": 0.22213,
+    "h6_status": "scored",
+    "h6_exit": "2024-10-23 13:10:00+00:00",
+    "h6_ret": -0.26516,
+    "h6_funding": -0.00017,
+    "h6_pnl": 0.26302
+   },
+   "ind": {
+    "ret": -0.22929120409906067,
+    "ret6": -0.2651579846285226,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.05269,
+   "match": true
+  },
+  {
+   "sym": "RENUSDT",
+   "S": "2024-12-03 10:00:00+00:00",
+   "fill": "2024-11-26 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-11-26 09:10:00+00:00",
+    "step_pre_bp_day": 3.36,
+    "step_traded": true,
+    "step_cost": 0.00105,
+    "step_ret": 0.26559,
+    "step_funding": -0.09775,
+    "step_pnl": -0.36544,
+    "h6_status": "scored",
+    "h6_exit": "2024-11-26 15:10:00+00:00",
+    "h6_ret": 0.09573,
+    "h6_funding": 0.0,
+    "h6_pnl": -0.09784
+   },
+   "ind": {
+    "ret": 0.26559080962800863,
+    "ret6": 0.09573304157549223,
+    "pre": 3.3578333333333332
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.34253,
+   "match": true
+  },
+  {
+   "sym": "KEYUSDT",
+   "S": "2024-12-03 09:00:00+00:00",
+   "fill": "2024-11-26 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-11-26 09:10:00+00:00",
+    "step_pre_bp_day": 5.93,
+    "step_traded": false,
+    "step_cost": 0.00103,
+    "step_ret": -0.19109,
+    "step_funding": -0.05663,
+    "step_pnl": 0.13239,
+    "h6_status": "scored",
+    "h6_exit": "2024-11-26 15:10:00+00:00",
+    "h6_ret": -0.06645,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.06438
+   },
+   "ind": {
+    "ret": -0.1910935738444195,
+    "ret6": -0.06644588500563697,
+    "pre": 5.928166666666668
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.0481,
+   "match": true
+  },
+  {
+   "sym": "BLZUSDT",
+   "S": "2024-12-23 09:00:00+00:00",
+   "fill": "2024-12-18 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2024-12-18 08:10:00+00:00",
+    "step_pre_bp_day": 1.25,
+    "step_traded": true,
+    "step_cost": 0.00117,
+    "step_ret": -0.3751,
+    "step_funding": -0.01273,
+    "step_pnl": 0.36004,
+    "h6_status": "scored",
+    "h6_exit": "2024-12-18 14:10:00+00:00",
+    "h6_ret": -0.22394,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.22165
+   },
+   "ind": {
+    "ret": -0.3751038877089298,
+    "ret6": -0.2239357281374088,
+    "pre": 1.2469000000000003
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.3661,
+   "match": true
+  },
+  {
+   "sym": "AMBUSDT",
+   "S": "2025-02-21 09:00:00+00:00",
+   "fill": "2025-02-17 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-02-17 07:10:00+00:00",
+    "step_pre_bp_day": -1.51,
+    "step_traded": true,
+    "step_cost": 0.00126,
+    "step_ret": -0.43984,
+    "step_funding": 0.03422,
+    "step_pnl": 0.47153,
+    "h6_status": "scored",
+    "h6_exit": "2025-02-17 13:10:00+00:00",
+    "h6_ret": -0.20137,
+    "h6_funding": -0.00071,
+    "h6_pnl": 0.19813
+   },
+   "ind": {
+    "ret": -0.4398379052369077,
+    "ret6": -0.20137157107231918,
+    "pre": -1.5101
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.36343,
+   "match": true
+  },
+  {
+   "sym": "STMXUSDT",
+   "S": "2025-02-21 10:00:00+00:00",
+   "fill": "2025-02-17 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-02-17 07:10:00+00:00",
+    "step_pre_bp_day": -129.38,
+    "step_traded": false,
+    "step_cost": 0.00151,
+    "step_ret": 0.01622,
+    "step_funding": -0.05866,
+    "step_pnl": -0.0779,
+    "h6_status": "scored",
+    "h6_exit": "2025-02-17 13:10:00+00:00",
+    "h6_ret": 0.06216,
+    "h6_funding": -0.03458,
+    "h6_pnl": -0.09976
+   },
+   "ind": {
+    "ret": 0.01621621621621605,
+    "ret6": 0.06216216216216219,
+    "pre": -129.37966666666668
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.02835,
+   "match": true
+  },
+  {
+   "sym": "BNXUSDT",
+   "S": "2025-03-17 10:00:00+00:00",
+   "fill": "2025-02-26 02:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-02-26 02:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00065,
+    "step_ret": 0.05495,
+    "step_funding": 0.01614,
+    "step_pnl": -0.04012,
+    "h6_status": "scored",
+    "h6_exit": "2025-02-26 08:10:00+00:00",
+    "h6_ret": -0.00661,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.0054
+   },
+   "ind": {
+    "ret": 0.05495376486129455,
+    "ret6": -0.006605019815059454,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.0756,
+   "match": true
+  },
+  {
+   "sym": "COMBOUSDT",
+   "S": "2025-03-27 10:00:00+00:00",
+   "fill": "2025-03-21 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-03-21 06:10:00+00:00",
+    "step_pre_bp_day": 0.81,
+    "step_traded": true,
+    "step_cost": 0.00123,
+    "step_ret": -0.47043,
+    "step_funding": -0.05624,
+    "step_pnl": 0.41173,
+    "h6_status": "scored",
+    "h6_exit": "2025-03-21 12:10:00+00:00",
+    "h6_ret": -0.12792,
+    "h6_funding": -0.00471,
+    "h6_pnl": 0.12076
+   },
+   "ind": {
+    "ret": -0.47042640990371387,
+    "ret6": -0.12792297111416784,
+    "pre": 0.8074000000000001
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.37319,
+   "match": true
+  },
+  {
+   "sym": "LINAUSDT",
+   "S": "2025-03-27 10:00:00+00:00",
+   "fill": "2025-03-21 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-03-21 06:10:00+00:00",
+    "step_pre_bp_day": -3.85,
+    "step_traded": true,
+    "step_cost": 0.00094,
+    "step_ret": -0.58239,
+    "step_funding": 0.00198,
+    "step_pnl": 0.58249,
+    "h6_status": "scored",
+    "h6_exit": "2025-03-21 12:10:00+00:00",
+    "h6_ret": -0.21384,
+    "h6_funding": -6e-05,
+    "h6_pnl": 0.2119
+   },
+   "ind": {
+    "ret": -0.5823899371069183,
+    "ret6": -0.21383647798742145,
+    "pre": -3.8459999999999996
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.51903,
+   "match": true
+  },
+  {
+   "sym": "BADGERUSDT",
+   "S": "2025-04-14 10:00:00+00:00",
+   "fill": "2025-04-08 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-04-08 06:10:00+00:00",
+    "step_pre_bp_day": -7.15,
+    "step_traded": true,
+    "step_cost": 0.00148,
+    "step_ret": -0.10584,
+    "step_funding": -0.03866,
+    "step_pnl": 0.06423,
+    "h6_status": "scored",
+    "h6_exit": "2025-04-08 12:10:00+00:00",
+    "h6_ret": -0.09443,
+    "h6_funding": -0.01967,
+    "h6_pnl": 0.07181
+   },
+   "ind": {
+    "ret": -0.10584206703330912,
+    "ret6": -0.09442772647089337,
+    "pre": -7.154566666666666
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.04116,
+   "match": true
+  },
+  {
+   "sym": "BALUSDT",
+   "S": "2025-04-14 10:00:00+00:00",
+   "fill": "2025-04-08 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-04-08 06:10:00+00:00",
+    "step_pre_bp_day": 0.18,
+    "step_traded": true,
+    "step_cost": 0.00169,
+    "step_ret": -0.0623,
+    "step_funding": -0.03976,
+    "step_pnl": 0.01916,
+    "h6_status": "scored",
+    "h6_exit": "2025-04-08 12:10:00+00:00",
+    "h6_ret": -0.13552,
+    "h6_funding": -0.00745,
+    "h6_pnl": 0.1247
+   },
+   "ind": {
+    "ret": -0.06229508196721312,
+    "ret6": -0.13551912568306013,
+    "pre": 0.18070000000000006
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.1608,
+   "match": true
+  },
+  {
+   "sym": "NULSUSDT",
+   "S": "2025-04-14 10:00:00+00:00",
+   "fill": "2025-04-08 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-04-08 06:10:00+00:00",
+    "step_pre_bp_day": 2.17,
+    "step_traded": true,
+    "step_cost": 0.00181,
+    "step_ret": -0.37774,
+    "step_funding": -0.1452,
+    "step_pnl": 0.22893,
+    "h6_status": "scored",
+    "h6_exit": "2025-04-08 12:10:00+00:00",
+    "h6_ret": -0.34639,
+    "h6_funding": -0.00727,
+    "h6_pnl": 0.33551
+   },
+   "ind": {
+    "ret": -0.37774294670846387,
+    "ret6": -0.3463949843260188,
+    "pre": 2.1701
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.0144,
+   "match": true
+  },
+  {
+   "sym": "VIDTUSDT",
+   "S": "2025-04-14 10:00:00+00:00",
+   "fill": "2025-04-08 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-04-08 06:10:00+00:00",
+    "step_pre_bp_day": 1.75,
+    "step_traded": true,
+    "step_cost": 0.0008,
+    "step_ret": -0.71329,
+    "step_funding": -0.2669,
+    "step_pnl": 0.44479,
+    "h6_status": "scored",
+    "h6_exit": "2025-04-08 12:10:00+00:00",
+    "h6_ret": -0.17292,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.17142
+   },
+   "ind": {
+    "ret": -0.7132867132867133,
+    "ret6": -0.17291799109980932,
+    "pre": 1.7543
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.3609,
+   "match": true
+  },
+  {
+   "sym": "MKRUSDT",
+   "S": "2025-09-08 09:00:00+00:00",
+   "fill": "2025-07-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-07-18 09:10:00+00:00",
+    "step_pre_bp_day": 2.93,
+    "step_traded": true,
+    "step_cost": 0.00075,
+    "step_ret": -0.2009,
+    "step_funding": 0.01139,
+    "step_pnl": 0.21079,
+    "h6_status": "scored",
+    "h6_exit": "2025-07-18 15:10:00+00:00",
+    "h6_ret": -0.05084,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.04935
+   },
+   "ind": {
+    "ret": -0.2008980775527387,
+    "ret6": -0.05084428644931949,
+    "pre": 2.9346666666666663
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.20683,
+   "match": true
+  },
+  {
+   "sym": "AI16ZUSDT",
+   "S": "2025-11-06 10:00:00+00:00",
+   "fill": "2025-10-31 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-10-31 07:10:00+00:00",
+    "step_pre_bp_day": -1.05,
+    "step_traded": true,
+    "step_cost": 0.00087,
+    "step_ret": -0.15745,
+    "step_funding": 0.00293,
+    "step_pnl": 0.15864,
+    "h6_status": "scored",
+    "h6_exit": "2025-10-31 13:10:00+00:00",
+    "h6_ret": 0.31951,
+    "h6_funding": 3e-05,
+    "h6_pnl": -0.32122
+   },
+   "ind": {
+    "ret": -0.15745007680491552,
+    "ret6": 0.3195084485407065,
+    "pre": -1.0526666666666666
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.17855,
+   "match": true
+  },
+  {
+   "sym": "KDAUSDT",
+   "S": "2025-11-06 10:00:00+00:00",
+   "fill": "2025-11-03 03:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-03 03:10:00+00:00",
+    "step_pre_bp_day": 19.75,
+    "step_traded": false,
+    "step_cost": 0.00082,
+    "step_ret": -0.2658,
+    "step_funding": 0.01449,
+    "step_pnl": 0.27864,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-03 09:10:00+00:00",
+    "h6_ret": -0.11627,
+    "h6_funding": 0.00026,
+    "h6_pnl": 0.11489
+   },
+   "ind": {
+    "ret": -0.26579925650557623,
+    "ret6": -0.11627426683188757,
+    "pre": 19.7523
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.27263,
+   "match": true
+  },
+  {
+   "sym": "1000XUSDT",
+   "S": "2025-11-14 09:00:00+00:00",
+   "fill": "2025-11-10 14:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-10 14:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00201,
+    "step_ret": -0.1408,
+    "step_funding": 0.00326,
+    "step_pnl": 0.14004,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-10 20:10:00+00:00",
+    "h6_ret": -0.05489,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.05096
+   },
+   "ind": {
+    "ret": -0.1408045977011494,
+    "ret6": -0.054885057471264265,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.08166,
+   "match": true
+  },
+  {
+   "sym": "MYROUSDT",
+   "S": "2025-11-14 09:00:00+00:00",
+   "fill": "2025-11-10 14:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-10 14:10:00+00:00",
+    "step_pre_bp_day": 8.87,
+    "step_traded": false,
+    "step_cost": 0.00153,
+    "step_ret": -0.36199,
+    "step_funding": 0.00235,
+    "step_pnl": 0.36129,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-10 20:10:00+00:00",
+    "h6_ret": -0.20646,
+    "h6_funding": 0.00062,
+    "h6_pnl": 0.20403
+   },
+   "ind": {
+    "ret": -0.36199342825848846,
+    "ret6": -0.2064622124863088,
+    "pre": 8.869566666666666
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.22701,
+   "match": true
+  },
+  {
+   "sym": "XCNUSDT",
+   "S": "2025-11-21 09:00:00+00:00",
+   "fill": "2025-11-18 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-18 04:10:00+00:00",
+    "step_pre_bp_day": -11.38,
+    "step_traded": false,
+    "step_cost": 0.00187,
+    "step_ret": 0.0952,
+    "step_funding": -0.0145,
+    "step_pnl": -0.11345,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-18 10:10:00+00:00",
+    "h6_ret": 0.10538,
+    "h6_funding": -0.00133,
+    "h6_pnl": -0.11047
+   },
+   "ind": {
+    "ret": 0.09519850342964031,
+    "ret6": 0.1053834961546456,
+    "pre": -11.3845
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.01869,
+   "match": true
+  },
+  {
+   "sym": "FLMUSDT",
+   "S": "2025-11-21 09:00:00+00:00",
+   "fill": "2025-11-18 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-18 04:10:00+00:00",
+    "step_pre_bp_day": 25.01,
+    "step_traded": false,
+    "step_cost": 0.00163,
+    "step_ret": -0.29341,
+    "step_funding": 0.00786,
+    "step_pnl": 0.29802,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-18 10:10:00+00:00",
+    "h6_ret": -0.11976,
+    "h6_funding": 0.00102,
+    "h6_pnl": 0.11752
+   },
+   "ind": {
+    "ret": -0.2934131736526946,
+    "ret6": -0.11976047904191622,
+    "pre": 25.008666666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24377,
+   "match": true
+  },
+  {
+   "sym": "PERPUSDT",
+   "S": "2025-11-21 10:00:00+00:00",
+   "fill": "2025-11-18 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-18 04:10:00+00:00",
+    "step_pre_bp_day": 11.72,
+    "step_traded": false,
+    "step_cost": 0.00176,
+    "step_ret": -0.19866,
+    "step_funding": 0.00126,
+    "step_pnl": 0.19639,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-18 10:10:00+00:00",
+    "h6_ret": -0.13022,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.12674
+   },
+   "ind": {
+    "ret": -0.19866444073455758,
+    "ret6": -0.13021702838063443,
+    "pre": 11.719933333333335
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.14752,
+   "match": true
+  },
+  {
+   "sym": "PONKEUSDT",
+   "S": "2025-11-28 09:00:00+00:00",
+   "fill": "2025-11-24 14:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-24 14:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.0023,
+    "step_ret": 0.0,
+    "step_funding": 0.00083,
+    "step_pnl": -0.00377,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-24 20:10:00+00:00",
+    "h6_ret": 0.04317,
+    "h6_funding": 3e-05,
+    "h6_pnl": -0.04774
+   },
+   "ind": {
+    "ret": 0.0,
+    "ret6": 0.04316737288135597,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.02859,
+   "match": true
+  },
+  {
+   "sym": "SWELLUSDT",
+   "S": "2025-11-28 09:00:00+00:00",
+   "fill": "2025-11-24 14:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-24 14:10:00+00:00",
+    "step_pre_bp_day": -5.19,
+    "step_traded": true,
+    "step_cost": 0.00167,
+    "step_ret": -0.00552,
+    "step_funding": 0.00029,
+    "step_pnl": 0.00247,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-24 20:10:00+00:00",
+    "h6_ret": -0.06406,
+    "h6_funding": -0.00012,
+    "h6_pnl": 0.06059
+   },
+   "ind": {
+    "ret": -0.005522827687776233,
+    "ret6": -0.06406480117820323,
+    "pre": -5.186800000000001
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.10806,
+   "match": true
+  },
+  {
+   "sym": "QUICKUSDT",
+   "S": "2025-11-28 10:00:00+00:00",
+   "fill": "2025-11-24 14:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-11-24 14:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00248,
+    "step_ret": -0.00377,
+    "step_funding": 0.00187,
+    "step_pnl": 0.00069,
+    "h6_status": "scored",
+    "h6_exit": "2025-11-24 20:10:00+00:00",
+    "h6_ret": 0.03243,
+    "h6_funding": 0.0001,
+    "h6_pnl": -0.03728
+   },
+   "ind": {
+    "ret": -0.0037707390648566985,
+    "ret6": 0.03242835595776783,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.00964,
+   "match": true
+  },
+  {
+   "sym": "FISUSDT",
+   "S": "2025-12-10 09:00:00+00:00",
+   "fill": "2025-12-05 11:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-05 11:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00154,
+    "step_ret": -0.29548,
+    "step_funding": 0.0012,
+    "step_pnl": 0.29361,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-05 17:10:00+00:00",
+    "h6_ret": -0.10105,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.09807
+   },
+   "ind": {
+    "ret": -0.2954835417198266,
+    "ret6": -0.10104618525133979,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.23855,
+   "match": true
+  },
+  {
+   "sym": "VOXELUSDT",
+   "S": "2025-12-10 09:00:00+00:00",
+   "fill": "2025-12-05 11:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-05 11:10:00+00:00",
+    "step_pre_bp_day": 5.69,
+    "step_traded": false,
+    "step_cost": 0.00136,
+    "step_ret": -0.24259,
+    "step_funding": 0.00927,
+    "step_pnl": 0.24914,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-05 17:10:00+00:00",
+    "h6_ret": -0.05554,
+    "h6_funding": 0.00083,
+    "h6_pnl": 0.05364
+   },
+   "ind": {
+    "ret": -0.24258943781942077,
+    "ret6": -0.05553662691652472,
+    "pre": 5.685099999999999
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24698,
+   "match": true
+  },
+  {
+   "sym": "FXSUSDT",
+   "S": "2026-01-06 09:00:00+00:00",
+   "fill": "2025-12-26 03:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2025-12-26 03:10:00+00:00",
+    "step_pre_bp_day": 0.26,
+    "step_traded": true,
+    "step_cost": 0.0019,
+    "step_ret": -0.05724,
+    "step_funding": -0.00377,
+    "step_pnl": 0.04967,
+    "h6_status": "scored",
+    "h6_exit": "2025-12-26 09:10:00+00:00",
+    "h6_ret": 0.00169,
+    "h6_funding": 8e-05,
+    "h6_pnl": -0.0054
+   },
+   "ind": {
+    "ret": -0.0572352693010828,
+    "ret6": 0.0016875263675997232,
+    "pre": 0.25980000000000003
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.05241,
+   "match": true
+  },
+  {
+   "sym": "DMCUSDT",
+   "S": "2026-01-21 10:00:00+00:00",
+   "fill": "2026-01-17 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-01-17 08:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.003,
+    "step_ret": -0.34231,
+    "step_funding": 0.0009,
+    "step_pnl": 0.33721,
+    "h6_status": "scored",
+    "h6_exit": "2026-01-17 14:10:00+00:00",
+    "h6_ret": -0.20411,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.19816
+   },
+   "ind": {
+    "ret": -0.3423104181431609,
+    "ret6": -0.2041105598866051,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.30288,
+   "match": true
+  },
+  {
+   "sym": "BIDUSDT",
+   "S": "2026-01-21 09:00:00+00:00",
+   "fill": "2026-01-17 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-01-17 08:10:00+00:00",
+    "step_pre_bp_day": 5.64,
+    "step_traded": false,
+    "step_cost": 0.003,
+    "step_ret": -0.3873,
+    "step_funding": 0.00153,
+    "step_pnl": 0.38283,
+    "h6_status": "scored",
+    "h6_exit": "2026-01-17 14:10:00+00:00",
+    "h6_ret": -0.16465,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.1587
+   },
+   "ind": {
+    "ret": -0.38729720400414225,
+    "ret6": -0.16465308940283052,
+    "pre": 5.641466666666666
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.33642,
+   "match": true
+  },
+  {
+   "sym": "TANSSIUSDT",
+   "S": "2026-01-21 10:00:00+00:00",
+   "fill": "2026-01-17 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-01-17 08:10:00+00:00",
+    "step_pre_bp_day": 3.24,
+    "step_traded": true,
+    "step_cost": 0.00242,
+    "step_ret": -0.50488,
+    "step_funding": -0.00553,
+    "step_pnl": 0.49451,
+    "h6_status": "scored",
+    "h6_exit": "2026-01-17 14:10:00+00:00",
+    "h6_ret": -0.40965,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.40485
+   },
+   "ind": {
+    "ret": -0.5048840048840049,
+    "ret6": -0.40964590964590963,
+    "pre": 3.242
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.27412,
+   "match": true
+  },
+  {
+   "sym": "CHESSUSDT",
+   "S": "2026-02-06 10:00:00+00:00",
+   "fill": "2026-02-02 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-02-02 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00299,
+    "step_ret": 0.00073,
+    "step_funding": 0.01451,
+    "step_pnl": 0.00779,
+    "h6_status": "scored",
+    "h6_exit": "2026-02-02 15:10:00+00:00",
+    "h6_ret": -0.25749,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.25155
+   },
+   "ind": {
+    "ret": 0.0007304601899196239,
+    "ret6": -0.2574872169466764,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.28553,
+   "match": true
+  },
+  {
+   "sym": "NKNUSDT",
+   "S": "2026-02-06 10:00:00+00:00",
+   "fill": "2026-02-02 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-02-02 09:10:00+00:00",
+    "step_pre_bp_day": 3.89,
+    "step_traded": true,
+    "step_cost": 0.00237,
+    "step_ret": -0.25749,
+    "step_funding": 0.00366,
+    "step_pnl": 0.2564,
+    "h6_status": "scored",
+    "h6_exit": "2026-02-02 15:10:00+00:00",
+    "h6_ret": -0.16866,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.16397
+   },
+   "ind": {
+    "ret": -0.2574850299401197,
+    "ret6": -0.1686626746506985,
+    "pre": 3.889899999999999
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.09101,
+   "match": true
+  },
+  {
+   "sym": "A2ZUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00218,
+    "step_ret": -0.11659,
+    "step_funding": 0.03368,
+    "step_pnl": 0.1459,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": -0.25975,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.25543
+   },
+   "ind": {
+    "ret": -0.11659129451667605,
+    "ret6": -0.259751271905031,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.05932,
+   "match": true
+  },
+  {
+   "sym": "FORTHUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00248,
+    "step_ret": -0.38696,
+    "step_funding": 0.00021,
+    "step_pnl": 0.38221,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": -0.08877,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.08386
+   },
+   "ind": {
+    "ret": -0.38696255201109564,
+    "ret6": -0.08876560332871009,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.38398,
+   "match": true
+  },
+  {
+   "sym": "HOOKUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00161,
+    "step_ret": -0.3054,
+    "step_funding": -0.0199,
+    "step_pnl": 0.28229,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": -0.08268,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.07946
+   },
+   "ind": {
+    "ret": -0.3053993250843645,
+    "ret6": -0.08267716535433067,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.25441,
+   "match": true
+  },
+  {
+   "sym": "LRCUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 0.02,
+    "step_traded": true,
+    "step_cost": 0.00193,
+    "step_ret": -0.04585,
+    "step_funding": -0.02499,
+    "step_pnl": 0.017,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": 0.05419,
+    "h6_funding": -0.00215,
+    "h6_pnl": -0.0602
+   },
+   "ind": {
+    "ret": -0.045852438516048366,
+    "ret6": 0.05418924551896609,
+    "pre": 0.02066666666666656
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.1175,
+   "match": true
+  },
+  {
+   "sym": "NTRNUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 8.93,
+    "step_traded": false,
+    "step_cost": 0.00159,
+    "step_ret": -0.1072,
+    "step_funding": -0.01203,
+    "step_pnl": 0.09199,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": -0.0464,
+    "h6_funding": -3e-05,
+    "h6_pnl": 0.0432
+   },
+   "ind": {
+    "ret": -0.10720000000000007,
+    "ret6": -0.0464,
+    "pre": 8.9252
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.07765,
+   "match": true
+  },
+  {
+   "sym": "RDNTUSDT",
+   "S": "2026-03-24 10:00:00+00:00",
+   "fill": "2026-03-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-03-18 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.0018,
+    "step_ret": 0.21803,
+    "step_funding": -0.05889,
+    "step_pnl": -0.28052,
+    "h6_status": "scored",
+    "h6_exit": "2026-03-18 15:10:00+00:00",
+    "h6_ret": 0.00045,
+    "h6_funding": 0.0,
+    "h6_pnl": -0.00405
+   },
+   "ind": {
+    "ret": 0.2180265228141156,
+    "ret6": 0.00044953922229717946,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.25265,
+   "match": true
+  },
+  {
+   "sym": "FIOUSDT",
+   "S": "2026-04-15 09:00:00+00:00",
+   "fill": "2026-04-09 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-09 06:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00228,
+    "step_ret": -0.38259,
+    "step_funding": 0.02075,
+    "step_pnl": 0.39878,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-09 12:10:00+00:00",
+    "h6_ret": -0.0239,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.01944
+   },
+   "ind": {
+    "ret": -0.3825931089424418,
+    "ret6": -0.023899621589324904,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.37635,
+   "match": true
+  },
+  {
+   "sym": "FUNUSDT",
+   "S": "2026-04-15 10:00:00+00:00",
+   "fill": "2026-04-09 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-09 06:10:00+00:00",
+    "step_pre_bp_day": 2.81,
+    "step_traded": true,
+    "step_cost": 0.00206,
+    "step_ret": -0.45374,
+    "step_funding": 0.00512,
+    "step_pnl": 0.45475,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-09 12:10:00+00:00",
+    "h6_ret": -0.13878,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.13477
+   },
+   "ind": {
+    "ret": -0.45374015748031493,
+    "ret6": -0.1387795275590551,
+    "pre": 2.811733333333334
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.36746,
+   "match": true
+  },
+  {
+   "sym": "OXTUSDT",
+   "S": "2026-04-15 10:00:00+00:00",
+   "fill": "2026-04-09 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-09 06:10:00+00:00",
+    "step_pre_bp_day": -0.66,
+    "step_traded": true,
+    "step_cost": 0.00298,
+    "step_ret": -0.17085,
+    "step_funding": -0.03292,
+    "step_pnl": 0.13196,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-09 12:10:00+00:00",
+    "h6_ret": -0.0674,
+    "h6_funding": -0.00202,
+    "h6_pnl": 0.05941
+   },
+   "ind": {
+    "ret": -0.17084639498432597,
+    "ret6": -0.06739811912225702,
+    "pre": -0.6618
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.13529,
+   "match": true
+  },
+  {
+   "sym": "DEGOUSDT",
+   "S": "2026-04-21 09:00:00+00:00",
+   "fill": "2026-04-17 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-17 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00167,
+    "step_ret": -0.36087,
+    "step_funding": 0.00444,
+    "step_pnl": 0.36196,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-17 15:10:00+00:00",
+    "h6_ret": -0.10024,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.09695
+   },
+   "ind": {
+    "ret": -0.36086607858861275,
+    "ret6": -0.10024057738572578,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.26718,
+   "match": true
+  },
+  {
+   "sym": "DENTUSDT",
+   "S": "2026-04-21 10:00:00+00:00",
+   "fill": "2026-04-17 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-17 09:10:00+00:00",
+    "step_pre_bp_day": -0.12,
+    "step_traded": true,
+    "step_cost": 0.00202,
+    "step_ret": -0.43198,
+    "step_funding": 0.00589,
+    "step_pnl": 0.43383,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-17 15:10:00+00:00",
+    "h6_ret": -0.07686,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.07283
+   },
+   "ind": {
+    "ret": -0.4319754035357417,
+    "ret6": -0.07686395080707142,
+    "pre": -0.11936666666666643
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.38291,
+   "match": true
+  },
+  {
+   "sym": "TRUUSDT",
+   "S": "2026-04-21 10:00:00+00:00",
+   "fill": "2026-04-17 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-04-17 09:10:00+00:00",
+    "step_pre_bp_day": -44.43,
+    "step_traded": false,
+    "step_cost": 0.00085,
+    "step_ret": -0.33627,
+    "step_funding": -0.02055,
+    "step_pnl": 0.31403,
+    "h6_status": "scored",
+    "h6_exit": "2026-04-17 15:10:00+00:00",
+    "h6_ret": -0.06608,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.06439
+   },
+   "ind": {
+    "ret": -0.33627400103788263,
+    "ret6": -0.06607853312575673,
+    "pre": -44.43150000000001
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.31701,
+   "match": true
+  },
+  {
+   "sym": "MLNUSDT",
+   "S": "2026-05-19 10:00:00+00:00",
+   "fill": "2026-05-13 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-05-13 08:10:00+00:00",
+    "step_pre_bp_day": 3.24,
+    "step_traded": true,
+    "step_cost": 0.00245,
+    "step_ret": -0.03501,
+    "step_funding": -0.03012,
+    "step_pnl": -2e-05,
+    "h6_status": "scored",
+    "h6_exit": "2026-05-13 14:10:00+00:00",
+    "h6_ret": -0.07753,
+    "h6_funding": -0.0008,
+    "h6_pnl": 0.07183
+   },
+   "ind": {
+    "ret": -0.035014589412255104,
+    "ret6": -0.07753230512713627,
+    "pre": 3.2412666666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.10714,
+   "match": true
+  },
+  {
+   "sym": "PHBUSDT",
+   "S": "2026-05-19 10:00:00+00:00",
+   "fill": "2026-05-13 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-05-13 08:10:00+00:00",
+    "step_pre_bp_day": 3.51,
+    "step_traded": true,
+    "step_cost": 0.00159,
+    "step_ret": -0.36156,
+    "step_funding": -0.01311,
+    "step_pnl": 0.34528,
+    "h6_status": "scored",
+    "h6_exit": "2026-05-13 14:10:00+00:00",
+    "h6_ret": -0.18839,
+    "h6_funding": 0.0,
+    "h6_pnl": 0.18522
+   },
+   "ind": {
+    "ret": -0.36156041864890576,
+    "ret6": -0.1883920076117983,
+    "pre": 3.5140333333333333
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24749,
+   "match": true
+  },
+  {
+   "sym": "SYSUSDT",
+   "S": "2026-05-19 10:00:00+00:00",
+   "fill": "2026-05-13 08:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-05-13 08:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00222,
+    "step_ret": -0.35316,
+    "step_funding": 0.00698,
+    "step_pnl": 0.3557,
+    "h6_status": "scored",
+    "h6_exit": "2026-05-13 14:10:00+00:00",
+    "h6_ret": -0.17968,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.17529
+   },
+   "ind": {
+    "ret": -0.3531598513011154,
+    "ret6": -0.1796778190830236,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.21833,
+   "match": true
+  },
+  {
+   "sym": "DUSDT",
+   "S": "2026-06-11 10:00:00+00:00",
+   "fill": "2026-06-05 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-06-05 07:10:00+00:00",
+    "step_pre_bp_day": 2.72,
+    "step_traded": true,
+    "step_cost": 0.00169,
+    "step_ret": -0.28541,
+    "step_funding": -0.02855,
+    "step_pnl": 0.25348,
+    "h6_status": "scored",
+    "h6_exit": "2026-06-05 13:10:00+00:00",
+    "h6_ret": -0.08852,
+    "h6_funding": 9e-05,
+    "h6_pnl": 0.08523
+   },
+   "ind": {
+    "ret": -0.2854146273248497,
+    "ret6": -0.08851908823940702,
+    "pre": 2.7219333333333333
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.24872,
+   "match": true
+  },
+  {
+   "sym": "HIGHUSDT",
+   "S": "2026-06-11 10:00:00+00:00",
+   "fill": "2026-06-05 07:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-06-05 07:10:00+00:00",
+    "step_pre_bp_day": -2.85,
+    "step_traded": true,
+    "step_cost": 0.00143,
+    "step_ret": -0.23096,
+    "step_funding": -0.02626,
+    "step_pnl": 0.20184,
+    "h6_status": "scored",
+    "h6_exit": "2026-06-05 13:10:00+00:00",
+    "h6_ret": -0.05993,
+    "h6_funding": -0.00074,
+    "h6_pnl": 0.05632
+   },
+   "ind": {
+    "ret": -0.23096129837702872,
+    "ret6": -0.05992509363295884,
+    "pre": -2.8482666666666665
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.20558,
+   "match": true
+  },
+  {
+   "sym": "ACXUSDT",
+   "S": "2026-08-07 09:00:00+00:00",
+   "fill": "2026-08-03 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-03 04:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00236,
+    "step_ret": -0.04511,
+    "step_funding": 0.00126,
+    "step_pnl": 0.04164,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-03 10:10:00+00:00",
+    "h6_ret": -0.08157,
+    "h6_funding": 5e-05,
+    "h6_pnl": 0.0769
+   },
+   "ind": {
+    "ret": -0.04510556621881001,
+    "ret6": -0.08157389635316703,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.03639,
+   "match": true
+  },
+  {
+   "sym": "HFTUSDT",
+   "S": "2026-08-07 10:00:00+00:00",
+   "fill": "2026-08-03 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-03 04:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.0021,
+    "step_ret": 1.48982,
+    "step_funding": 0.01269,
+    "step_pnl": -1.48134,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-03 10:10:00+00:00",
+    "h6_ret": -0.07761,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.0735
+   },
+   "ind": {
+    "ret": 1.4898218829516536,
+    "ret6": -0.07760814249363868,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -1.59708,
+   "match": true
+  },
+  {
+   "sym": "VICUSDT",
+   "S": "2026-08-07 10:00:00+00:00",
+   "fill": "2026-08-03 04:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-03 04:10:00+00:00",
+    "step_pre_bp_day": 2.91,
+    "step_traded": true,
+    "step_cost": 0.00228,
+    "step_ret": 0.30552,
+    "step_funding": 0.00418,
+    "step_pnl": -0.3059,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-03 10:10:00+00:00",
+    "h6_ret": 0.11974,
+    "h6_funding": 5e-05,
+    "h6_pnl": -0.12425
+   },
+   "ind": {
+    "ret": 0.3055152394775036,
+    "ret6": 0.11973875181422344,
+    "pre": 2.905466666666667
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.26858,
+   "match": true
+  },
+  {
+   "sym": "ICXUSDT",
+   "S": "2026-08-26 09:00:00+00:00",
+   "fill": "2026-08-20 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-20 06:10:00+00:00",
+    "step_pre_bp_day": 2.67,
+    "step_traded": true,
+    "step_cost": 0.00262,
+    "step_ret": 0.00779,
+    "step_funding": 0.00489,
+    "step_pnl": -0.00814,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-20 12:10:00+00:00",
+    "h6_ret": -0.04796,
+    "h6_funding": 7e-05,
+    "h6_pnl": 0.0428
+   },
+   "ind": {
+    "ret": 0.007793764988009544,
+    "ret6": -0.04796163069544379,
+    "pre": 2.6670333333333334
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.08607,
+   "match": true
+  },
+  {
+   "sym": "SCRTUSDT",
+   "S": "2026-08-26 10:00:00+00:00",
+   "fill": "2026-08-20 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-20 06:10:00+00:00",
+    "step_pre_bp_day": 5.5,
+    "step_traded": false,
+    "step_cost": 0.00136,
+    "step_ret": -0.31293,
+    "step_funding": 0.01173,
+    "step_pnl": 0.32195,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-20 12:10:00+00:00",
+    "h6_ret": -0.18727,
+    "h6_funding": 0.0001,
+    "h6_pnl": 0.18466
+   },
+   "ind": {
+    "ret": -0.3129251700680271,
+    "ret6": -0.18727490996398544,
+    "pre": 5.495399999999999
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.21309,
+   "match": true
+  },
+  {
+   "sym": "STORJUSDT",
+   "S": "2026-08-26 10:00:00+00:00",
+   "fill": "2026-08-20 06:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-08-20 06:10:00+00:00",
+    "step_pre_bp_day": 0.09,
+    "step_traded": true,
+    "step_cost": 0.00129,
+    "step_ret": 0.29173,
+    "step_funding": -0.03815,
+    "step_pnl": -0.33247,
+    "h6_status": "scored",
+    "h6_exit": "2026-08-20 12:10:00+00:00",
+    "h6_ret": 0.04522,
+    "h6_funding": 4e-05,
+    "h6_pnl": -0.04777
+   },
+   "ind": {
+    "ret": 0.29173126614987077,
+    "ret6": 0.04521963824289399,
+    "pre": 0.08879999999999998
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": -0.25577,
+   "match": true
+  },
+  {
+   "sym": "STGUSDT",
+   "S": "2026-09-24 09:00:00+00:00",
+   "fill": "2026-09-18 09:10:00+00:00",
+   "step": {
+    "step_status": "scored",
+    "step_entry": "2026-09-18 09:10:00+00:00",
+    "step_pre_bp_day": 3.0,
+    "step_traded": true,
+    "step_cost": 0.00153,
+    "step_ret": 0.04819,
+    "step_funding": 0.00502,
+    "step_pnl": -0.04623,
+    "h6_status": "scored",
+    "h6_exit": "2026-09-18 15:10:00+00:00",
+    "h6_ret": 0.13333,
+    "h6_funding": 5e-05,
+    "h6_pnl": -0.13634
+   },
+   "ind": {
+    "ret": 0.04819277108433728,
+    "ret6": 0.1333333333333333,
+    "pre": 3.0000000000000004
+   },
+   "hourly_status": "scored",
+   "hourly_pnl": 0.10529,
+   "match": true
+  }
+ ]
+}

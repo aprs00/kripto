@@ -13625,9 +13625,9 @@
    "group": "T",
    "title": "delist_ledger scores the NEW step-entry rule too (report only): the frozen clause stays on the hourly rule, but the books now trade step entry and the 6-h variant",
    "src": "DQTB 12-01 (5b96750); scripts/delist_ledger.score_event; standing lesson 'a tracker changes with the rule it tracks'",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-01T06:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
