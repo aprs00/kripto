@@ -132,6 +132,13 @@ def books() -> None:
         tag = {"candidate": "", "incubation": "ⁱ", "active": "ᵃ"}.get(st, "")
         print(f"{(short[:12 - len(tag)] + tag):13s}{eq:9.2f}{retc(f'{ret:+8.2%}')}{n:4d} "
               f"{(reb[5:13] + 'h') if reb else 'never':>9s}" + (red(" HALT") if halted else ""))
+    for g in ("split", "small_split"):   # SVB6: the $1,000 split (HL $500 + Binance $500), one combined kill
+        eqs = [q("select equity from equity where book=? order by ts desc limit 1", b)
+               for b in (("split@hl", "split@bn") if g == "split" else ("small:split@hl", "small:split@bn"))]
+        if all(eqs):
+            tot, st = sum(e[0][0] for e in eqs), (1000.0 if g == "split" else 200.0)
+            pk = json.loads(meta.get(f"group_{g}") or "{}").get("peak", tot)
+            print(f"{g:13s}{tot:9.2f}{(green if tot > st else red)(f'{tot / st - 1:+8.2%}')} dd {tot / max(pk, tot) - 1:+.1%}")
     ev = q("select ts,level,msg from events where level!='INFO' and ts > ? order by ts desc limit 3",
            now().strftime("%Y-%m-%d"))
     for t, l, m in ev:
