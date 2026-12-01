@@ -13428,27 +13428,39 @@
    "group": "T",
    "title": "delist_short spec card at STEP entry (DQLAT H1STEP: fill ~10 min after the notice): sizes, the 6-h variant, young/crowded handling and the forward clause's power, so the DQT build ships one frozen spec",
    "src": "DQLAT/DQM1 12-01 (dqlat_b.json, dqm1_c.json), DQR spec card (dqr_spec.json), DSZ/DKS sizing rules",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T05:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: replay at H1STEP fills (1-min entry price) of the frozen S-24h spec at 7.5 %/3.75 % and of the 6-h variant at its rule size (worst event <= 10 % of book, recomputed at H1STEP), max 8 open: book SR/ann/DD/worst, explore 2024 / confirm 2025+, $200 twin per-event $ vs $5",
-     "status": "planned"
+     "status": "done",
+     "result": "77 exact notices, step-entry fills (1-min price). Frozen S-24h spec (7.5/3.75 %, bucket, max 8), 60 uncrowded: SR 1.25, +19.0 %/yr, DD -16.2, worst -147 % (explore .88 n 14, confirm 1.39 n 46; 2024 +4.8, 2025 +24.4, 2026 +16.0 %); x2 costs 1.21. 6-h variant at rule size f .311 (worst 6-h event -32.1 % = worst batch, max 5 open): SR 2.04, +54.6 %/yr, vol 27 %, DD -10.1 (explore 2.57, confirm 2.02; 2024 +28, 2025 +39, 2026 +63 %); x2 costs 1.99. $200 twin $15/$7.5 (S-24h) and $62/$31 (6h) per event > $5. Seen data: X, size bound and bucket all from these events",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     },
     {
      "id": "b",
      "what": "b: young (< 200 d) and the funding buckets at step entry: per-group mean/median/worst; keep the frozen bucket and half-size young unless a pre-written rule says otherwise (DQB2 rule)",
-     "status": "planned"
+     "status": "done",
+     "result": "groups at step entry (unit size): bucket [-10,5) n 60 S-24h +10.5 % / 6h +7.3; <-10 n 6 -11.9 / -3.1 (crowded shorts are bad: supports the filter's lower bound); >5 n 11 +13.0 (median 24.8) / +6.4 (a separate hypothesis; DQB2 rule keeps the bucket); young n 2 (-13.5 / +4.1): nothing to decide, half-size young stays (DQY). No spec change",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     },
     {
      "id": "c",
      "what": "c: forward look clause for each variant with its power (standing lesson): events/month 2025-26, power of 'mean AND median > X' at 20/30 events vs a +1 % null, false pass; write the clause numbers into the card",
-     "status": "planned"
+     "status": "done",
+     "result": "uncrowded events 2.09/month (2025-26) -> 30 events ~14 months. Clause 'mean AND median > X, t > 2' bootstrapped from step-entry seasoned uncrowded P&L vs a +1 % null: S-24h power .49-.53 at n 20-30 for X 3-5 % (false pass .08-.09) = a veto, not a test; 6-h X 3 %: power .75 (n 20) / .88 (n 30), false pass .04/.02; X 5 %: .68/.78, false .01/.003. Card: 6-h variant judged at n 30 with X = 3 %; S-24h clause stays a disaster check (mean <= 0 at n 30 -> review)",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "spec card at step entry written (S-24h frozen SR 1.25; 6-h at f .31 SR 2.04, DD -10; both on seen notices); 6-h variant has a testable forward clause (power .88 at 30 events, X 3 %), the S-24h one only a veto (power ~.5). Build = backlog DQT",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQHL",

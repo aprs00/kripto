@@ -2664,3 +2664,11 @@ Today: entry at the first 4h close >= ceil(first_seen)+1h, filled ~:10 after it.
 Change my mind: if H1STEP gets >= 80 % of POLL5's per-event P&L, the poll is not worth its complexity (a one-line rule change suffices).
 DQLAT a/b (is3_dqlat.py, dqlat_b.json): notices mostly at hh:00, the :03 step sees them by ~:05; today's rule then waits to the 4h close after ceil(first_seen)+1h = median 220 min -> +4.0 %/event, book SR .39.
  Entering in the step that first sees it (median 10 min): +10.5 %/event, book SR 1.25 (+6.6 pp paired, t 5.1); a 5-min poll adds nothing more (rule: H1STEP >= 80 % of POLL5). The build is a rule change.
+
+## DQSC delist_short spec card at step entry (think-through 05:1x UTC 12-01, before any run)
+No chat records (source DQLAT). Pure consolidation for the DQT build: one frozen spec per variant (S-24h at 7.5/3.75 %, 6-h at a rule size), replayed at H1STEP fills (minute entry price) on the 77 exact notices.
+ Nothing is chosen here except by rules already written (DSZ/DQM1 c size rule, DQB2 bucket rule, DQY half-size young). Unstated: at step entry the fill is in the most volatile minutes; the cost model is the
+ trailing-7-d one and the minute after a notice trades 100x the usual volume (DQM1 hand-check), so costs are likely overstated, not understated; spreads in minute 1-10 are unknown (report x2 costs).
+Change my mind: the 6-h variant's rule size at H1STEP > .5/event -> cap at .5 (gross 3 at 6 open) and say so; a forward clause with power < .5 at 30 events is written as a veto, not a test.
+DQSC a-c (is3_dqsc.py, dqsc.json): at step entry S-24h spec SR 1.25 (+19 %/yr, DD -16); 6-h variant f .311 SR 2.04 (+55 %/yr, DD -10); <-10 bucket n 6 -11.9 % (filter's lower bound earns its keep at step entry);
+ 6-h clause (n 30, mean & median > 3 %, t > 2) power .88 / false .02; S-24h clause power ~.5 = veto. CLOSED OPEN; card in backlog DQT.
