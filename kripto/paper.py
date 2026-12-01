@@ -367,6 +367,29 @@ def group_kill_check(equities: dict, state: dict, kill: float, confirm: int) -> 
     return False, peak, dd
 
 
+def group_transfer_plan(equities: dict, band: float) -> tuple[str, str, float] | None:
+    """SVB6 c / SPLM (insilico 2026-12-01, research/is3/splm.json): a two-account group (the $1,000 split) is put back to 50/50 when
+    one member's share of the combined equity leaves [band, 1 - band] (SPLM: the 40-60 band, ~1 transfer a year). Pure.
+    Returns (src, dst, amount) moving half the difference from the larger to the smaller member, or None (in band, not two
+    members, or a member unpriced / not positive)."""
+    if len(equities) != 2 or any(v is None or not np.isfinite(v) or v <= 0 for v in equities.values()):
+        return None
+    (a, ea), (b, eb) = sorted(equities.items(), key=lambda kv: -kv[1])
+    if eb / (ea + eb) >= band:
+        return None
+    return a, b, (ea - eb) / 2
+
+
+def apply_transfer(store, group: str, src: str, dst: str, amount: float) -> None:
+    """Paper transfer between two books' cash (one transaction); each book's peak moves with its cash so a member's own drawdown
+    is not distorted by the move; logged in `transfers` (book = the group name) and as an INFO event."""
+    with store.c:   # sqlite3 connection as a context manager: commit all three or none
+        store.c.execute("update books set cash=cash-?, peak=max(peak-?, 0) where name=?", (amount, amount, src))
+        store.c.execute("update books set cash=cash+?, peak=peak+? where name=?", (amount, amount, dst))
+        store.c.execute("insert into transfers values(?,?,?,?,?)", (now_iso(), group, src, dst, amount))
+    store.event("INFO", f"group {group}: transfer {amount:.2f} {src} -> {dst} (back to 50/50, SPLM band)")
+
+
 def apply_risk(w: pd.Series, risk: dict) -> pd.Series:
     w = w.fillna(0.0).clip(-risk["max_asset_weight"], risk["max_asset_weight"])
     g = w.abs().sum()

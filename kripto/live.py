@@ -107,6 +107,11 @@ def group_kills(store: P.Store, risk: dict, venues: list[Venue], state: dict, go
         fire, peak, dd = P.group_kill_check(eqs, gs, risk["kill_drawdown"], CONFIRM)
         store.set_meta(f"group_{gname}", json.dumps(gs))
         if not fire:
+            band = risk.get("group_band")   # SVB6 c / SPLM: back to 50/50 outside the 40-60 band (absent key = never)
+            plan = P.group_transfer_plan(eqs, float(band)) if band else None
+            if plan:
+                with P.trade_lock():
+                    P.apply_transfer(store, gname, *plan)
             continue
         with P.trade_lock():
             store.event("ALERT", f"group {gname}: combined drawdown kill-switch at {sum(eqs.values()):.2f} (peak {peak:.2f}); flattening {members}")

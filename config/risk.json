@@ -30,5 +30,26 @@
     ],
     "ack": null,
     "evidence": "insilico PWR 11-29 (research/is3/pwr_ab.json), backlog MBD: 2025-26 replica 2.5 % lower bounds at 30/60/90 d under the fixed band (LDD); base = first main_bn mark after the 11-30 00:14 step (equity table 00:21:11Z 949.78). Breach -> review alloc in the next research session, not an automatic retire. Set ack to a timestamp after a review to clear earlier breaches."
-  }
+  },
+  "split_scale": 1.41,
+  "alloc_books": {
+    "main": {
+      "split@hl": 500.0
+    },
+    "main_bn": {
+      "split@bn": 500.0
+    }
+  },
+  "kill_groups": {
+    "split": [
+      "split@hl",
+      "split@bn"
+    ],
+    "small_split": [
+      "small:split@hl",
+      "small:split@bn"
+    ]
+  },
+  "group_band": 0.4,
+  "split_evidence": "SVB6 (insilico 2026-12-01, research/is3/svb_spec.json; design.md 2026-12-01 'The $1,000 split'): split@hl + split@bn $500 each (twins $100), targets = main / main_bn mix x main_scale x split_scale (AL2b on the pair, scripts.main_scale --write), ONE combined 25 % kill per group (kripto.live), 50/50 transfer outside the 40-60 band (group_band)."
 }

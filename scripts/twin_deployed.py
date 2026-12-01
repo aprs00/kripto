@@ -34,7 +34,7 @@ def table(rows: dict[str, tuple[float, float, int]]) -> list[dict]:
 def main():
     t = table(latest(sqlite3.connect(DB)))
     if "--line" in sys.argv:
-        mains = [r for r in t if r["sibling"] in ("main", "main_bn", "main@pair")]
+        mains = [r for r in t if r["sibling"] in ("main", "main_bn", "main@pair", "split@hl", "split@bn")]
         print("$200 deployed share of the $1,000 book: " + ", ".join(f"{r['twin']} {r['deployed']} ({r['names']} vs {r['sibling_names']} names)" for r in mains))
         return
     for r in t:

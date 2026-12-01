@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "state" / "paper.db"
-MAINS = {"main", "main_bn", "main@pair"}
+MAINS = {"main", "main_bn", "main@pair", "split@hl", "split@bn"}   # SVB6 c: the split books are main books (risk.alloc_books)
 
 
 def sibling(book: str) -> str | None:

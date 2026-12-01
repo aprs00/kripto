@@ -212,6 +212,15 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
             for book in (mb, f"small:{mb}"):
                 if not only or book in only:
                     jobs.append((book, venue, build))
+            # SVB6 c: extra allocation books of the same mix (the split, risk.alloc_books), replayed x main_scale x split_scale,
+            # exactly as paper.run_books sizes them
+            for xb in risk.get("alloc_books", {}).get(mb, {}):
+                xs = scale * float(risk.get("split_scale", 1.0))
+                xbuild = lambda pn, sb, live_e=live_e, xs=xs, venue=venue: main_targets(
+                    [(sc["alloc"], entry_targets(n, sc, venue, pn, sb)) for n, sc in live_e.items()], xs)
+                for book in (xb, f"small:{xb}"):
+                    if not only or book in only:
+                        jobs.append((book, venue, xbuild))
     for book, venue, build in jobs:
         reb = pd.read_sql("select bar from rebalances where book=? order by bar", c, params=(book,))
         if reb.empty:
@@ -274,7 +283,7 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
             row["sleeve_fills"] = int(sleeve.sum())
             row["sleeve_turn"] = round(float((fills.loc[sleeve, "size"].abs() * fills.loc[sleeve, "px"]).sum()) / eq_mean, 3)
         rows.append(row)
-    if mains and "main" in pairs and "main_bn" in pairs:
+    if mains and "main" in pairs and "main_bn" in pairs and not risk.get("alloc_books"):   # the real split books replace the virtual row
         from scripts import split_line
         sc = float(risk.get("split_scale") or split_line.steady_scale() or 1.0)
         r = split_row(pairs["main"], pairs["main_bn"], sc)

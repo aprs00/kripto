@@ -131,3 +131,28 @@ def test_group_kill_one_member_down_other_up_then_both_down(tmp_path, monkeypatc
     assert set(out["killed"]) == {"split@hl", "split@bn"} and set(log) == {"split@hl", "split@bn"}
     assert s.q("select halted from books where name in ('split@hl','split@bn')") == [(1,), (1,)]
     assert json.loads(s.get_meta("group_split"))["peak"] == 1000.0
+
+
+def test_group_transfer_back_to_50_50_outside_the_band(tmp_path, monkeypatch):
+    """SVB6 c / SPLM: with risk.group_band .4 a member below 40 % of the group gets half the difference; total, group peak unchanged."""
+    assert P.group_transfer_plan({"a": 550.0, "b": 450.0}, 0.4) is None
+    assert P.group_transfer_plan({"a": 700.0, "b": 300.0}, 0.4) == ("a", "b", 200.0)
+    assert P.group_transfer_plan({"a": 700.0, "b": None}, 0.4) is None
+    monkeypatch.setattr(P, "DB", tmp_path / "p.db")
+    s = P.Store(tmp_path / "p.db")
+    for b, c in (("split@hl", "X"), ("split@bn", "Y")):
+        s.ensure_book(b, 500.0)
+        s.x("update books set cash=0.0 where name=?", b)
+        s.x("insert into positions values(?,?,5.0)", b, c)
+    hl, bn, log, state = {"X": 100.0}, {"Y": 100.0}, [], {}
+    v = [_venue("hl", hl, log), _venue("bn", bn, log)]
+    risk = {"kill_drawdown": 0.25, "kill_groups": {"split": ["split@hl", "split@bn"]}, "group_band": 0.4}
+    live.tick(s, risk, v, state, now=0.0)
+    bn["Y"] = 160.0                                  # HL 500, BN 800: BN 61.5 % of the group
+    live.tick(s, risk, v, state, now=20.0)
+    assert s.q("select count(*) from transfers")[0][0] == 1
+    e_hl, e_bn = P.book_equity(s, "split@hl", hl)[0], P.book_equity(s, "split@bn", bn)[0]
+    assert e_hl == pytest.approx(650.0) and e_bn == pytest.approx(650.0) and log == []
+    live.tick(s, risk, v, state, now=40.0)
+    assert s.q("select count(*) from transfers")[0][0] == 1   # back in band: no second transfer
+    assert json.loads(s.get_meta("group_split"))["peak"] == 1300.0
