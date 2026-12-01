@@ -13151,7 +13151,7 @@
    "group": "T",
    "title": "delist_short at the PUBLIC notice (honest SR ~.70): three formulations that could lift it above the .8 WF gate without lookahead, explore notices <= 2024 / confirm 2025+",
    "src": "backlog DQW 'revisit only with a new angle' (DQN/DQE 11-30: research/is3/dqn*.json, dqe*.json, dqhv_events.json)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T04:30",
    "sessions": 3,
    "forms": [
@@ -13176,12 +13176,18 @@
     {
      "id": "c",
      "what": "c: one cross-venue event book = Binance notices (dqn) + HL's own delistings (dqhv_events.json, mean +13 %, t 3.65) on common daily P&L: event rate up, book SR vs the BN-only .70; overlap of coins delisted on both counted once",
-     "status": "planned",
-     "added": "2026-12-01"
+     "status": "done",
+     "added": "2026-12-01",
+     "result": "BN notice legs (66 uncrowded) + 8 HL-only delistings (dqhv, coins shared with BN dropped): book SR .96 -> 1.15 (explore .77 -> 1.30 on +3 HL events, confirm 1.05 -> 1.17), DD unchanged -15.6. HL proxy: on shared coins first_seen is 16-18 h AFTER the BN notice (3/5; MATIC 183 h, ORBS months) = late, not lookahead; but the HL detector fires on 25 % of ordinary windows (placebo 32/128) and HL has no live notice feed (/info isDelisted flips at delisting): the HL legs are NOT tradable live. 8 events in 2.5 y. Not a WF lift",
+     "date": "2026-12-01",
+     "evidence": "dql2_c"
     }
    ],
    "added": "2026-12-01",
-   "why": "the only independent edge on the books is DQW-blocked at SR .70; if one form clears .8 on confirm, the 12-02+ research session gets a one-config WF that could put delist_short into main_bn's money"
+   "why": "the only independent edge on the books is DQW-blocked at SR .70; if one form clears .8 on confirm, the 12-02+ research session gets a one-config WF that could put delist_short into main_bn's money",
+   "verdict": "OPEN",
+   "reason": "none of 3 lifts works: lead filter removes the 2026 population (1/32) with no dose-response; beta hedge +.05 SR (risk = idiosyncratic squeezes, worst -154 %); HL legs +.19 SR but untradable live (no notice feed) and n 8. Honest notice-only book SR .96 (n 66, confirm 1.05); the binding gate is DSR > .9 on ~2.5 y of notices, not the .8 SR. Ledger + shadow stay the test",
+   "closed": "2026-12-01"
   }
  ]
 }

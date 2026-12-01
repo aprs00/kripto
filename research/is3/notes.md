@@ -2616,3 +2616,5 @@ DQL2 a (is3_dql2.py a, dql2_a.json): lead filter dead: frozen 'lead >= 172 h' ke
  So DQN's .70 'all' was not the notice-only number (dqn_book known_notice_only = .96 = mine). Worst event -154 % (squeeze) sits in confirm.
 DQL2 b (dql2_b.json): beta hedge changes little: uncrowded SR .96 -> 1.01 (BTC) / 1.02 (alt8), explore worse (.77 -> .5), confirm +.1; vol 15.2 -> 14.8. Book risk is idiosyncratic squeezes, not alt beta. Not the lever.
  Side: the funding-bucket filter is mixed-sign at the notice (explore uncrowded .77 vs all -.04 n 18; confirm 1.05 vs 1.57): a two-hypothesis grid, not a choice to make on confirm.
+DQL2 c (is3_dql2c.py, dql2_c.json): +8 HL-only delistings lift SR .96 -> 1.15 but HL has no live notice feed (untradable) and its detector fires on 25 % of ordinary windows; on shared coins it is 16-18 h after BN's notice (late). CLOSED OPEN:
+ no lift is WF-worthy; the honest notice book is SR ~1 on 2.5 y, the DSR clause (> .9) is what blocks it. Fault found: dqn_book.json had no committed script; is3_dql2.py now builds the notice book reproducibly.
