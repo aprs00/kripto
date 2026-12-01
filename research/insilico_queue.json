@@ -13506,7 +13506,7 @@
    "group": "T",
    "title": "BUILD DQT: delist_short enters in the step that first sees the notice (+6.6 pp/event on seen notices), plus a 6-h variant shadow",
    "src": "DQLAT/DQSC 12-01 (dqlat_b.json, dqsc.json), backlog DQT build card",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T05:13",
    "sessions": 1,
    "forms": [
@@ -13529,10 +13529,16 @@
     {
      "id": "c",
      "what": "c: pytest, trader run (rule 6), live_vs_backtest/held_back sanity, STATUS/journal lines",
-     "status": "planned"
+     "status": "done",
+     "result": "pytest 290 green; trader run 05:16-05:3x Result=success, no WARN/ERROR events; books shadow:/small:delist_short6@bn created beside delist_short@bn (equity rows written); held_back --check: no unwritten hold-back; health WARN only for the Claude login (12-04). live_vs_backtest replays call the same function (no separate replay rule to change)",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "built and live: delist_short enters in the step that first sees the deliveryDate (ledger recorded before targets), 6-h variant shadow with a written forward clause; both candidates, judged by their ledgers (~2 events/month)",
+   "closed": "2026-12-01"
   }
  ]
 }

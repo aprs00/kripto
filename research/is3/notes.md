@@ -2678,3 +2678,4 @@ No chat records. Mechanism: the BN notice is public; HL prices follow BN by arbi
  HL fees (4.5 bp) and HL funding (often positive = shorts paid). Unstated: HL books are thinner for these names; HL often delists the same coin later (DQHV), so the HL leg could be held longer. Value is capacity/venue,
  not a new edge (same events). Change my mind: n < 15 HL-listed notice coins with hourly data -> underpowered, stop at a.
 DQHL a (dqhl_a.json): 9/91 BN-notice coins on HL, 0 with HL 1h bars; MDE 9-28 pp -> underpowered, b/c skipped. CLOSED OPEN (too few events).
+DQTB (5b96750): delist_short step entry + record() before targets + hold_h/delist_short6@bn; pytest 290, trader success, books created. CLOSED OPEN.
