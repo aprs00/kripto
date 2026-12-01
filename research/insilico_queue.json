@@ -15176,6 +15176,46 @@
    "verdict": "FEATURE",
    "reason": "LT40S build spec ready (ws klines, per-book universe, cap, disaster clause); forward-only evidence, MDE 123 bp at 1 y",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LT40D",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Why ranks 21-40 ladder fills lost in 2025 (-37 bp/fill) while 2026 +131: one event or a pattern?",
+   "src": "LT40 12-01 confirm per-fill 21-40 mean +55, t .64; 2025 -37 bp (n 181)",
+   "status": "closed",
+   "due": "2026-12-01T23:32",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: 2025 ranks 21-40 per-fill net by month, worst 5 days (date, n fills, sum), share of fills in coins later delisted (is3_lib.bn_delisted), depth and age split",
+     "status": "done",
+     "result": "2025 ranks 21-40: n 181 mean -37 / median +156 bp; 11 of 12 months +, Oct -980 bp mean; 2025-10-10 = 18 fills summing -31,851 bp (avg -1,770); ex that day +155, ex worst 3 +173; delisted share 0 (bn_delisted); age < 180 d -26 vs >= 180 -45 (no age pattern)",
+     "date": "2026-12-01",
+     "evidence": "lt40d"
+    },
+    {
+     "id": "b",
+     "what": "b: the same for ranks 1-20 in 2025 (+ the 2025-10-10 cascade explicitly): does the loss sit on the same days",
+     "status": "done",
+     "result": "ranks 1-20 2025: mean +142, 2025-10-10 17 fills -17,887 bp (the same day, worst for both); ex that day +253. The cascade hit thin names ~1.8x harder per fill",
+     "date": "2026-12-01",
+     "evidence": "lt40d"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict written now: if excluding the single worst day flips 2025 21-40 to >= 0, call it one-event and say so in LT40S's spec; else name the pattern (delisting / new coins / depth) and add it as a candidate filter to test only on forward data",
+     "status": "done",
+     "result": "verdict: ONE event (excluding 2025-10-10 flips 21-40 2025 to +155). LT40S spec note: a 10-10-type day is the tail the 5/min cap exists for; the forward disaster clause's day-block bootstrap includes it",
+     "date": "2026-12-01",
+     "evidence": "lt40d"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "ranks 21-40's 2025 loss = the 2025-10-10 cascade alone (-1,770 bp/fill on 18 fills; ex that day +155 bp); thin names lose ~1.8x more per fill in a crash -> the cap matters",
+   "closed": "2026-12-01"
   }
  ]
 }

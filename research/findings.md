@@ -1334,6 +1334,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Explore 2021-24 per fill: ranks 21-40 +99 / median +94 bp (top-20 +96 / +83), day t 3.8, + every year. Uncapped, cascades hit both tiers: batch 17 -> 35, E2d size halves, SR 2.26 -> 1.69.
 - With <= 5 new fills/min at 5.5 %: explore SR 2.59 vs live 2.26 (mark-low -10.6 vs -9.8 %); confirm 2025-26 3.07 vs 2.08, 27.5 vs 10.4 %/yr, but mark-low -15.41 vs limit -15.12 % -> FAIL.
 - Tail excess = the 5.5 % size (top-20 capped: -15.68 %); breadth at equal size beats top-20 both samples. Ranks 21-40 alone weak in confirm (+55 bp, t .64, 2025 -37). No live change.
+- LT40D (lt40d.json): ranks 21-40's 2025 loss = 2025-10-10 alone (18 fills avg -1,770 bp, 1.8x top-20's per fill); ex that day +155 bp. LT40P: build spec lt40s_spec.json, ws klines, disaster -77/-5 bp at 40/80 fills.
 ### TWD $200 split twin deployed .49 vs SVB3's .70 (2026-12-01 insilico, research/studies/is3_twd.py) → OPEN (regime, not a bug)
 - Day-1 twin halves hold 2/14 HL and 4/14 BN names: 0 of 28 differ from the half-minimum round-up rule (twd_a.json). Big-book weights are 2.4-4 % -> $2.4-4 at $100, below $5.
 - Replica on the same denominator ($500 sibling): 2025-26 p10/p50/p90 HL .38/.68/.87, BN .36/.67/1.00; live .50/.48 = 23rd pct; replica's own last 10 days HL .28-.55. Quote live ~.5, not .70.

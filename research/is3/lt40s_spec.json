@@ -37,5 +37,6 @@
  "forward_judge": {
   "disaster": "stop (retire the shadow) if mean net per fill < -77 bp at 40 fills or < -5 bp at 80 fills (lt40p_b.json, 2.5 % day-block bootstrap bounds of the 2025-26 replica)",
   "power": "MDE80 for the ranks 21-40 mean 248/175/123 bp at 90/180/365 d (mean 118): no pass test within a year; promotion only via the design.md gate on the book's own record"
- }
+ },
+ "tail_note": "LT40D: ranks 21-40's 2025 per-fill loss is the 2025-10-10 cascade alone (18 fills, avg -1,770 bp; ex that day +155 bp); thin names lose ~1.8x top-20's per fill in a crash, which is what the 5/min cap bounds"
 }
