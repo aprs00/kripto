@@ -2845,3 +2845,4 @@ No chat records. PWR showed main_bn's live evidence has no power within months; 
  Change my mind: bounds tighter than -10 % at 90 d would make a breach likely from ordinary noise in a worse regime -> use the full-sample (2023H2+) bounds instead.
 SPW a/b (is3_spw.py, spw.json): split x1.41 2025-26 SR 2.28; 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d; zero edge passes 79-90 %, power .29 -> disaster check only. c: health generalised to every risk.json *_disaster (group = summed per tick), test.
 SVB7 a: split@hl fills == targets x .832 x 1.41 x 500 for every name >= $10; 17 small names dropped by the $10 minimum (held gross 332 of 478 expected, = SPL b's $500 cost).
+SVB7 a: split@hl fills == targets x .832 x 1.41 x 500 for every name >= $10; 17 small names dropped by the $10 minimum (held gross 332 of 478 expected, = SPL b's $500 cost).

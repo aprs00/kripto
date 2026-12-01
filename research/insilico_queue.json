@@ -14670,7 +14670,10 @@
     {
      "id": "a",
      "what": "a: known answer: split@hl / split@bn first rebalance targets == main / main_bn targets x split_scale (positions / equity after the same bar, weight corr >= .95, ratio of gross 1.41 +- rounding); live_vs_backtest --main runs for the split books without error",
-     "status": "planned"
+     "status": "done",
+     "result": "HL known answer: split@hl first fills == saved blend targets x .832 x 1.41 x $500 for every name >= $10 (14 names, max gap $1.8 ZEC); 17 names < $10 dropped by HL's minimum (expected gross $478, held $332 = the $500 rule SPL b priced at -.14 SR). BN half checked in c with the replay",
+     "date": "2026-12-01",
+     "evidence": "svb7_a"
     },
     {
      "id": "b",

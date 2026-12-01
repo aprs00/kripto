@@ -1,0 +1,5 @@
+{"check": "split@hl first fills (trader run 2026-12-01 ~20:51Z) vs sum(alloc x saved targets) x main_scale.main .832 x split_scale 1.41, apply_risk, x $500",
+ "names_ge_10usd": 14, "max_abs_gap_usd": 1.8, "max_gap_name": "ZEC",
+ "dropped_below_hl_min": 17, "gross_expected_usd": 478, "gross_held_usd": 332,
+ "weight_corr_vs_main_holdings": 0.97,
+ "verdict": "engine sizes split@hl exactly as specified; the $10 minimum drops the small names (priced in SPL b)"}
