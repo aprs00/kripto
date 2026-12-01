@@ -14582,6 +14582,46 @@
    "verdict": "OPEN",
    "reason": "not run: duplicate of ERC 11-28 (same rule, explore failed). HLT's concentration agrees with ERC (listing_short .47-.56 of HL book variance). ERC's next step stands: another uncorrelated leg, not a reweighting",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SPF",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Frozen forward record of the steady-vol split: register its exact definition today and score it only on bars after registration (forward_score covers WF results only)",
+   "src": "SVT/SPLM/SVB1 12-01; forward ledger principle (design: data that did not exist when the choice was made)",
+   "status": "closed",
+   "due": "2026-12-01T19:37",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: research/is3/split_frozen.json: registration time + commit, entries and params as of now (config/strategies.json), main_scale .832 / 1.153, split_scale 1.42, 40-60 rebalancing, combined kill .25; no later edit (a new definition = a new record)",
+     "status": "done",
+     "result": "research/is3/split_frozen.json written once (19:37Z, commit 70edebc): HL blend_nested (slow_lam .33), BN flow .5 + blend_nested@bn .5 + ladder sleeve, main_scale .832/1.153, split_scale 1.42, 40-60 rebalance, combined kill .25; freeze() refuses to overwrite",
+     "date": "2026-12-01",
+     "evidence": "spf"
+    },
+    {
+     "id": "b",
+     "what": "b: research/studies/is3_spf.py score: replay the FROZEN definition on hl / bnall 1d bars strictly after registration (current code, frozen params), plus the live virtual line (split_line) on the same days; prints n days, return, SR, dd, kill state",
+     "status": "done",
+     "result": "research/studies/is3_spf.py score: frozen weights x scales, live_clip, bt.run on hl/bnall 1d, only bars closing after registration, SPLM band path + group_kill_check; live virtual line on ledger days after registration; first run: 0 days (correct)",
+     "date": "2026-12-01",
+     "evidence": "spf"
+    },
+    {
+     "id": "c",
+     "what": "c: known-answer test: registration excludes earlier bars (a fixture panel where pre-registration bars would change the result); one end-to-end run; a line in prompts/research.md's retro list to run it weekly (process_changelog entry)",
+     "status": "done",
+     "result": "tests/test_spf.py: after() keeps only bars closing after 19:37Z (12-01 bar yes, 11-30 no); band transfer and kill fire; retro line in prompts/research.md; process_changelog entry",
+     "date": "2026-12-01",
+     "evidence": "spf"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "frozen forward record of the steady-vol split registered 2026-12-01 19:37Z; scored weekly in the retro",
+   "closed": "2026-12-01"
   }
  ]
 }

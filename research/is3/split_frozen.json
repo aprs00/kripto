@@ -1,0 +1,77 @@
+{
+ "registered": "2026-12-01T19:37Z",
+ "commit": "70edebc",
+ "hl": {
+  "blend_nested": {
+   "strategy": "blend",
+   "status": "incubation",
+   "alloc": 1.0,
+   "params": {
+    "components": {
+     "listing_short": {},
+     "lowvol": {},
+     "tsmom": {}
+    },
+    "slow_lam": 0.33
+   },
+   "note": "2026-11-10 H4: blend_nested = blend whose components are re-chosen every 60 days out-of-sample (top-3 expanding Sharpe of 10 pool strategies at default params). HL 1d WF OOS 1.87 / 2.16y (worst 1.29 = 1 day late; 2x costs 1.34), bnall 1.16 / 5.4y (DSR 0.63, worst 0.98). Fails only DSR. Live = `blend` with the rule's CURRENT HL choice (listing_short, lowvol, tsmom at defaults; the live panel holds 220 days, too short to rerun the selection). Next HL refit on the 60-day epoch grid: 2027-01-02 -> run `python -m scripts.nested_choice hl` and update components. | M1 2026-11-12: incubation = main-book best estimate (design.md 2026-11-10 rule: venue OOS > 0.8 and robust.worst > 0; components of an included blend are not added again). Not a funding recommendation. HL main = this alone (1.87/worst 1.29); blend (hindsight) and listing_short are subsumed. | 2026-11-28 PRB2: slow legs (tsmom, lowvol) trade 1/3 of the gap to target per day (strategies.partial_path; listing_short in full). Pre-registered 1-config WF hl 1d (research/batches/2026-11-28_prb2.json): OOS 1.82 vs 1.45 for the unchanged rule on the SAME data (re-run today; the 11-10 1.87 was on pre-backfill funding), worst 1.27 vs 0.95, 2x costs 1.31 vs 0.95, $200 1.23 vs 0.89, costs 8.8 -> 6.6 %/yr, turnover 80 -> 58x; DSR 0.58 vs 0.37. Live components (blend, inspect): 1.33 -> 1.62, costs 8.6 -> 5.5 %/yr, better every year 2023-26. Caveat: lam .33 comes from insilico PRL/PRD on the same HL history (2025-26 seen twice); forward judge = shadow:blend_nested_lam1. M1 best-estimate rule: the better config of the main book's own entry is used.",
+   "due": "2027-01-02",
+   "due_what": "refit: run `python -m scripts.nested_choice hl`, update components + due"
+  }
+ },
+ "bn": {
+  "flow@bn": {
+   "strategy": "flow",
+   "venue": "bn",
+   "status": "incubation",
+   "alloc": 0.5,
+   "params": {
+    "lookback": 3,
+    "cap": 0.05
+   },
+   "note": "2026-11-09 interactive: Binance paper venue (B1). Params = latest bnall 1d walk-forward fold choice. bnall WF OOS 1.13 / 6.1y (DSR 0.70), continuation 6/6 >0; corr xsmom 0.43. Not HL-testable. Shadow only. | 2026-11-09 v2 (tranches, band 0.01, $1,000 book): bnall OOS 1.42 (DSR 0.88, worst 0.75 at 2x costs); WF now picks lb3 (daily turnover is high: watch live costs). Params switched before the first trade. | M1 2026-11-12: incubation = main-book best estimate (design.md 2026-11-10 rule: venue OOS > 0.8 and robust.worst > 0; components of an included blend are not added again). Not a funding recommendation. main_bn = flow@bn + xsmom@bn + blend@bn, 1/3 each; xsmom_k@bn subsumed by blend@bn. | 2026-11-17 R1: per-name alt cap 5% (strategies.alt_cap) adopted by the pre-registered rule in research/batches/2026-11-17_r1.json (confirm 2023-07+: xsmom SR 1.61 vs 1.69, mdd -14.4 vs -16.0; flow 1.24 vs 1.19, mdd -21.2 vs -21.8; xsmom_k 1.23 vs 1.37, mdd -10.0 vs -14.8). Risk limit, not edge. | M1 re-derivation 2026-11-26 (clean TF1 numbers, fixed rule design.md 2026-11-12/11-17): bnall qualifiers flow 1.45/1.36/1.20, xsmom 1.27/1.43/1.27, blend 1.35/1.05, blend_nested 1.17/0.99 (pick/avg/worst); tsmom, xsmom_k = blend components. The rule's 'of two blends the hindsight-free one is used' had been applied on HL (11-12) but not on Binance; applied now: blend@bn -> blend_nested@bn, and xsmom is one of blend_nested@bn's current components, so xsmom@bn is not added again. main_bn = flow@bn 1/2 + blend_nested@bn 1/2. Not a funding recommendation."
+  },
+  "ladder@bn": {
+   "status": "incubation",
+   "venue": "ladder",
+   "alloc": 1.0,
+   "params": {
+    "k": 30,
+    "through_bp": 30,
+    "hold_min": 60,
+    "size": 0.029,
+    "slots": 5,
+    "universe": "top-20 by 30-d mean volume (bnall)"
+   },
+   "note": "InSilico T1 CONFIRMED (2026-11-22); E2a WF OOS SR 1.94, E2b frozen k30 h60: SR 2.14, 2x cost 2.04, one-bar-late 2.14, robust.worst 2.00, DSR .98 (the only entry above the DSR bar). Live since 2026-11-23 (kripto-ladder.service; one-bar-late quotes, fills 30 bp through, 2 bp maker in / taker depth-walk out). SIZE 0.029/order (E2d: -50% on the largest same-minute batch stays above the 25% kill). | 2026-11-27: incubation, overlay sleeve of main_bn + small:main_bn (design.md 2026-11-27: alloc = fraction of the frozen per-order size x WHOLE main-book equity, outside sum(alloc)<=1; at the cap its vol ~4%/yr vs ~19% for the daily mix, i.e. below its equal-risk share). Was held back 11-23..11-27 by an unwritten 'prove it live' condition (my error). Monitor: live fills vs backtest; retire per \u00a74. Mark-low mdd at 2.9%: about -10% (E2c size table), on top of the daily books in the same account."
+  },
+  "blend_nested@bn": {
+   "strategy": "blend",
+   "venue": "bn",
+   "status": "incubation",
+   "alloc": 0.5,
+   "params": {
+    "components": {
+     "carry_trend": {},
+     "carry": {},
+     "xsmom": {}
+    }
+   },
+   "due": "2027-01-02",
+   "due_what": "refit: run `python -m scripts.nested_choice bnall combo` (NPC2 adopted 2026-11-30), update components + due; from then the gate evidence is the select='combo' bnall WF (add a research/gate_evidence.json override citing it, since `blend` params carry no select)",
+   "note": "2026-11-26: H4 nested blend on Binance = `blend` with the rule's CURRENT bnall choice (scripts.nested_choice bnall, refit 2026-11-03: carry_trend 1.46, carry 1.33, xsmom 1.24 expanding SR), defaults. bnall 1d WF (clean, TF1 11-25) 1.17, worst 0.99. Live BN panel carries funding since 2026-11-26 (venue_bn.funding_panel, 60-day cache): carry legs need it. | M1 re-derivation 2026-11-26 (clean TF1 numbers, fixed rule design.md 2026-11-12/11-17): bnall qualifiers flow 1.45/1.36/1.20, xsmom 1.27/1.43/1.27, blend 1.35/1.05, blend_nested 1.17/0.99 (pick/avg/worst); tsmom, xsmom_k = blend components. The rule's 'of two blends the hindsight-free one is used' had been applied on HL (11-12) but not on Binance; applied now: blend@bn -> blend_nested@bn, and xsmom is one of blend_nested@bn's current components, so xsmom@bn is not added again. main_bn = flow@bn 1/2 + blend_nested@bn 1/2. Not a funding recommendation. | 2026-11-30 NPC2 (pre-registered, batch 2026-11-29_npc2.json): select='combo' bnall WF 1.42 vs same-session H4 re-run 1.11 (sr_diff +.31, se .22, 5/6 years >=, p_clear_if_equal .33 = adopted, indistinguishable from H4; worst 1.27). Applies from the 2027-01-02 refit; combo's 11-03 choice would be carry/tsmom/xsmom."
+  }
+ },
+ "main_scale": {
+  "main": 0.832,
+  "main_bn": 1.153
+ },
+ "split_scale": 1.42,
+ "rebalance": "back to 50/50 when a side leaves 40-60 %",
+ "kill": 0.25,
+ "accounts": {
+  "hl": 500,
+  "bn": 500
+ },
+ "evidence": "research/is3/svt.json, splm.json, svb3.json, svb_spec.json"
+}

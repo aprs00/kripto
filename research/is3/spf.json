@@ -1,0 +1,8 @@
+{
+ "frozen": "research/is3/split_frozen.json",
+ "registered": "2026-12-01T19:37Z",
+ "score_run": {
+  "replay_days": 0
+ },
+ "tests": "tests/test_spf.py (after() boundary at the bar close; band transfer + kill)"
+}
