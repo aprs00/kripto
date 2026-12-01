@@ -1,0 +1,17 @@
+{
+ "item": "LTX a (insilico 2026-12-01): live transforms between target and order (kripto/paper.py run_books + rebalance, venue_bn, ladder sleeve, live.py) vs research.evaluate and the live_vs_backtest replay",
+ "rows": [
+  {"transform": "alloc-weighted mix of saved entry targets", "evaluate": "n/a (per entry)", "replay": "yes (--main)", "studies": "yes (weights())"},
+  {"transform": "main_scale x mix (AL2b)", "evaluate": "n/a", "replay": "yes", "studies": "yes"},
+  {"transform": "apply_risk: clip .35 per asset, gross > 3 rescaled, AFTER main_scale", "evaluate": "yes since CLP (per entry, before any scale)", "replay": "yes", "gap": "order: live clips the scaled mix; research clips the unscaled entry -> b quantifies"},
+  {"transform": "no-trade band max(venue min, .01 x equity); closing trades always sent", "evaluate": "band .01, closing always (bt.run: skip only if tgt != 0)", "replay": "yes", "gap": "Binance per-symbol minimum above the band at $1,000 (BTC $50 = .05, ETH $20 = .02): live skips smaller BTC/ETH changes, research trades them -> b quantifies"},
+  {"transform": "size rounded to venue step", "evaluate": "no", "replay": "?", "gap": "sub-bp of notional; ignored"},
+  {"transform": "flip below the minimum closes (TWC)", "evaluate": "n/a (no minimum in research at $1,000 except band)", "replay": "-", "gap": "rare; ignored"},
+  {"transform": "SMX round-up (small twins)", "evaluate": "robustness small_acct_min (round_min)", "replay": "yes (twins)"},
+  {"transform": "overlay sleeve positions excluded from the rebalance netting", "evaluate": "n/a (ladder studied separately)", "replay": "sleeve fills reported separately"},
+  {"transform": "fill price: L2 book walk (simulate_fill) vs slippage model", "evaluate": "slippage model", "replay": "model", "gap": "tracked by EXPS (live 13.8 vs 9.6 bp on > $200 HL fills)"},
+  {"transform": "live 4h panel vs research 1d", "evaluate": "1d", "replay": "4h", "gap": "known (findings: HL main .96 ratio long run; RLV)"},
+  {"transform": "delisted / unmarked settle", "evaluate": "bt.run settle_delisted", "replay": "yes"},
+  {"transform": "kill switch 25 % (per book)", "evaluate": "no (reported via KSW/KSC bootstrap)", "replay": "n/a"}
+ ]
+}

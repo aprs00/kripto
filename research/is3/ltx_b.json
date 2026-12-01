@@ -1,0 +1,123 @@
+{
+ "bn_symbol_min": {
+  "columns_above_band": {
+   "BCH": 0.02,
+   "BTC": 0.05,
+   "ETC": 0.02,
+   "ETH": 0.02,
+   "LINK": 0.02,
+   "LTC": 0.02
+  },
+  "all": {
+   "research": {
+    "SR": 1.71,
+    "ann%": 38.5,
+    "vol": 0.226,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.4
+   },
+   "live_min": {
+    "SR": 1.72,
+    "ann%": 38.6,
+    "vol": 0.225,
+    "mdd%": -13.2,
+    "worst1d%": -8.4,
+    "worst7d%": -10.0
+   }
+  },
+  "explore": {
+   "research": {
+    "SR": 2.81,
+    "ann%": 59.0,
+    "vol": 0.21,
+    "mdd%": -11.5,
+    "worst1d%": -4.2,
+    "worst7d%": -6.6
+   },
+   "live_min": {
+    "SR": 2.81,
+    "ann%": 58.6,
+    "vol": 0.208,
+    "mdd%": -11.4,
+    "worst1d%": -4.3,
+    "worst7d%": -6.6
+   }
+  },
+  "confirm": {
+   "research": {
+    "SR": 0.91,
+    "ann%": 21.7,
+    "vol": 0.238,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.4
+   },
+   "live_min": {
+    "SR": 0.93,
+    "ann%": 22.1,
+    "vol": 0.237,
+    "mdd%": -13.2,
+    "worst1d%": -8.4,
+    "worst7d%": -10.0
+   }
+  },
+  "turnover_ratio": 0.942
+ },
+ "hl_clip_order": {
+  "all": {
+   "clip_then_scale(research)": {
+    "SR": 1.5,
+    "ann%": 34.9,
+    "vol": 0.233,
+    "mdd%": -19.8,
+    "worst1d%": -8.7,
+    "worst7d%": -9.6
+   },
+   "scale_then_clip(live)": {
+    "SR": 1.5,
+    "ann%": 35.0,
+    "vol": 0.234,
+    "mdd%": -18.7,
+    "worst1d%": -8.2,
+    "worst7d%": -9.2
+   }
+  },
+  "explore": {
+   "clip_then_scale(research)": {
+    "SR": 0.37,
+    "ann%": 8.3,
+    "vol": 0.226,
+    "mdd%": -19.8,
+    "worst1d%": -8.7,
+    "worst7d%": -9.6
+   },
+   "scale_then_clip(live)": {
+    "SR": 0.44,
+    "ann%": 10.1,
+    "vol": 0.227,
+    "mdd%": -18.7,
+    "worst1d%": -8.2,
+    "worst7d%": -9.2
+   }
+  },
+  "confirm": {
+   "clip_then_scale(research)": {
+    "SR": 2.38,
+    "ann%": 56.8,
+    "vol": 0.239,
+    "mdd%": -12.0,
+    "worst1d%": -5.9,
+    "worst7d%": -8.1
+   },
+   "scale_then_clip(live)": {
+    "SR": 2.33,
+    "ann%": 55.6,
+    "vol": 0.238,
+    "mdd%": -11.8,
+    "worst1d%": -5.9,
+    "worst7d%": -8.1
+   }
+  }
+ }
+}

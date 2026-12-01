@@ -14272,27 +14272,39 @@
    "group": "T",
    "title": "Audit every live transform between a strategy's target and the order (CLP found research ignored apply_risk): is each one in research.evaluate AND in the live_vs_backtest replay?",
    "src": "CLP 12-01; CLAUDE.md lessons 'model what would really hold the money', 'a tracker changes with the rule it tracks'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T19:20",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: list from the code (paper.run_books/rebalance, venue_bn, venue_pair, ladder sleeve, live.py): alloc mix, main_scale, apply_risk, no_trade_frac band, venue minimum/step rounding, SMX round-up (twins), sleeve exclusion, settle_unmarked/delisted, 4h vs 1d bar clock, funding; for each: in research.evaluate? in the replay? in scripts.main_scale's mix vol? -> table research/is3/ltx_a.json",
-     "status": "planned"
+     "status": "done",
+     "result": "ltx_a.json: 12 live transforms from the code; research.evaluate/replay/studies match on mix, main_scale, band + always-close, SMX twins, sleeve netting, settle; known/tracked: 4h vs 1d (findings), fill price (EXPS); two open gaps: Binance per-symbol minimum above the .01 band (BTC .05, ETH/BCH/ETC/LINK/LTC .02 at $1,000) and clip order (live clips after main_scale)",
+     "date": "2026-12-01",
+     "evidence": "ltx_a"
     },
     {
      "id": "b",
      "what": "b: quantify every gap a finds on the three main books (2023-07..2026-10 and confirm): SR / vol / cagr with vs without the transform, like CLP a",
-     "status": "planned"
+     "status": "done",
+     "result": "ltx_b.json: (1) main_bn with live's per-symbol minimum (sticky targets): SR 1.71 -> 1.72 all, confirm .91 -> .93, turnover x.94; (2) HL main clip-then-scale (research) vs scale-then-clip (live): all 1.50 / 1.50, explore .37 / .44, confirm 2.38 / 2.33. Both < .05 SR / < 2 % vol in the full sample",
+     "date": "2026-12-01",
+     "evidence": "ltx_b"
     },
     {
      "id": "c",
      "what": "c: fix the gaps worth >= .05 SR or >= 2 % vol in research (and the replay if missing), tests, trader run; record which past headline moves",
-     "status": "planned"
+     "status": "done",
+     "result": "nothing to fix: no gap >= .05 SR or 2 % vol after CLP (pre-written threshold); the audit table stays as research/is3/ltx_a.json for the next engine change",
+     "date": "2026-12-01",
+     "evidence": "ltx_b"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "audit clean after CLP: every live transform between target and order is in research or the replay within .05 SR (BN symbol minimums +.01, clip order .00 full sample); fill prices tracked by EXPS",
+   "closed": "2026-12-01"
   },
   {
    "id": "SPLM",

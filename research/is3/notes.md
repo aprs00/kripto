@@ -2813,3 +2813,4 @@ No chat records. HL main = equal-risk blend of listing_short (shorts new HL list
  bt.run on its own weights (costs not additive: approximate). b: state -> 30-d P&L, explore and confirm, same sign or nothing. c is report-only by its own text.
  Change my mind: no leg explains > 50 % of the worst days' loss -> the tail is the blend's, not a leg's (close with that).
 HLT a-c (is3_hlt.py, hlt*.json): tail = listing_short (57 % of HL main worst-20, 39 % of split's; 2023 SR -1.08, 2025-26 best leg). No state lead. CLOSED OPEN.
+LTX a-c (ltx_a.json table, is3_ltx.py, ltx_b.json): BN symbol minimum +.01 SR, clip order .00 -> nothing to fix. CLOSED OPEN (audit clean).

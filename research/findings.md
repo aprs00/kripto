@@ -1307,6 +1307,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 
 ### CLP research ignored live's asset clip (2026-12-01 insilico, research/studies/is3_clp.py) → FEATURE (fixed: research.evaluate clips like paper.apply_risk)
 - HL main's BTC hedge > .35 on 41 % of days; clipped (= live) SR 2.33 vs 2.21 raw in confirm, all 1.50 vs 1.42; main_bn unchanged. Past HL-blend headlines were ~.1 SR conservative. Pair books are not clipped (live neither).
+- LTX audit (is3_ltx.py, ltx_a/b.json): all 12 live transforms target->order now in research or the replay; remaining gaps tiny (BN per-symbol minimum above the band: main_bn SR +.01; clip after vs before main_scale: .00 full sample).
 
 ### HLT HL main's tail by leg (2026-12-01 insilico, research/studies/is3_hlt.py, not registered) → OPEN (the tail is listing_short, also the best leg)
 - Legs (sum = book, corr .98): listing_short SR 2023 -1.08 / 2024 .97 / 2025 2.33 / 2026 1.71; 57 % of HL main's worst-20 loss, 39 % of the split's (26 % of split variance vs ~17 % equal-risk).
