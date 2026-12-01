@@ -1,0 +1,13 @@
+{
+ "fills_per_day": 0.87,
+ "fills_21_40_per_day": 0.38,
+ "per_fill_mean_bp": 157.3,
+ "per_fill_sd_bp": 903.0,
+ "per_fill_21_40_mean_bp": 118.4,
+ "per_fill_21_40_sd_bp": 518.0,
+ "MDE80_21_40_bp_90d": 248.0,
+ "MDE80_21_40_bp_180d": 175.0,
+ "MDE80_21_40_bp_365d": 123.0,
+ "lower2.5_mean_bp_at_40": -77.0,
+ "lower2.5_mean_bp_at_80": -5.0
+}

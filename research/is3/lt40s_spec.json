@@ -1,0 +1,41 @@
+{
+ "item": "LT40S (backlog), precheck LT40P 2026-12-01 insilico",
+ "book": "shadow:ladder40@bn + small:ladder40@bn (candidate, no main-book money until it earns a gate)",
+ "rule": {
+  "universe": "causal top 40 by 30-d mean daily quote volume (kripto.ladder.compute_universe with TOPN 40, live-tradable perps)",
+  "k": 30,
+  "through_bp": 30,
+  "hold_min": 60,
+  "slots": 5,
+  "new_fills_per_minute_cap": 5,
+  "cap_order": "volume rank (most liquid first)",
+  "size": 0.029,
+  "why_size": "live size; 5.5 % failed LT40's confirm tail clause; 2.9 % picked after confirm -> forward evidence only"
+ },
+ "data_path": {
+  "source": "public Binance kline websocket: one connection, combined streams <symbol lower>usdt@kline_1m for the 40 coins, wss://fstream.binance.com/market/stream?streams=... (verify the path delivers data on day 1: a connection is not data)",
+  "closed_bar": "use messages with k.x == true (bar closed): open time, low, close",
+  "resubscribe": "daily at the universe refresh; reconnect < 24 h (as kripto/liq.py RECONNECT_S)",
+  "fallback": "if the ws is silent > 2 min: REST klines for missing coins only, at the 1.5 s client interval; log the gap"
+ },
+ "code": [
+  "kripto/ladder.py: per-book universe (books() returns TOPN per book; ladder@bn keeps 20), bars cache fed by the ws task for the union of coins, hits judged per book against its own universe",
+  "generalise the SLT2P cap: books with cap (risk.json ladder_caps {book: 5}) take at most N new fills per minute bar in volume-rank order (today hits[o] is coin-sorted: sort by rank)",
+  "config/strategies.json: ladder40@bn candidate entry (strategy note cites LT40 + this spec)",
+  "scripts/ladder_replay.py: replay per book (universe + cap), undiagnosed > 0 = bug"
+ ],
+ "tests": [
+  "ws message parser: closed vs open bar, known answer",
+  "cap order = volume rank, at most 5 per minute for the capped book, uncapped book unchanged (existing tests stay green)",
+  "per-book universe: a coin in ranks 21-40 fills ladder40 only",
+  "fallback path when ws silent"
+ ],
+ "ops": [
+  "kripto-ladder.service restart; heartbeat meta.ladder_tick adds ws_last_bar age; health.py WARNs if > 3 min",
+  "rule 6: pytest, trader run"
+ ],
+ "forward_judge": {
+  "disaster": "stop (retire the shadow) if mean net per fill < -77 bp at 40 fills or < -5 bp at 80 fills (lt40p_b.json, 2.5 % day-block bootstrap bounds of the 2025-26 replica)",
+  "power": "MDE80 for the ranks 21-40 mean 248/175/123 bp at 90/180/365 d (mean 118): no pass test within a year; promotion only via the design.md gate on the book's own record"
+ }
+}

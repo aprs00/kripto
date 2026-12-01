@@ -15136,6 +15136,46 @@
    "verdict": "OPEN",
    "reason": "ranks 21-40 per fill = top-20 in explore (+99 bp, t 3.8), weak in confirm (+55, t .64); breadth needs a per-minute cap (uncapped: E2d size halves, SR 1.69); capped 5.5 % fails the pre-written tail clause by .3 pp in confirm -> no live change; top-40 N5 at 2.9 % only as a forward shadow",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LT40P",
+   "prio": 1.5,
+   "group": "T",
+   "title": "Precheck for LT40S (forward shadow: ladder ranks 1-40, <= 5 new fills/min, 2.9 %): data path, forward power / disaster bound, build spec",
+   "src": "LT40 12-01 (lt40_*.json): failed confirm tail clause by .3 pp; 2.9 % chosen after confirm -> forward evidence only",
+   "status": "closed",
+   "due": "2026-12-01T23:31",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: data path: requests the 40-coin REST loop needs per minute vs the 1.5 s client interval; public Binance kline websocket (combined stream <sym>@kline_1m, fstream) as in kripto/liq.py's pattern; HARD RULE 1 check (public read-only ws = owner delegation 11-10)",
+     "status": "done",
+     "result": "REST: 40 coins x 1 klines/min + depth on fills + premiumIndex ~42 req/min = 42 s/min at the polite 1 req/s (today 20 coins x 1.5 s = 30 s): no slack -> public kline websocket (combined <sym>@kline_1m streams, fstream /market/ path per kripto/liq.py's 11-17 lesson), 0 REST for bars; HARD RULE 1: public read-only ws = owner delegation 11-10 (no key, no signature).",
+     "date": "2026-12-01",
+     "evidence": "lt40p_b"
+    },
+    {
+     "id": "b",
+     "what": "b: forward power: expected fills/day for top-40 N5 (2025-26), per-fill sd, days until a +x bp/fill difference vs top-20 is detectable (MDE at 90/180/365 d); a disaster clause (2.5 % lower bound of cumulative net at 40/80 fills) written now",
+     "status": "done",
+     "result": "top-40 N5 2025-26: .87 fills/day (.38 from ranks 21-40), per fill +157 bp sd 903 (21-40: +118, sd 518); MDE80 for the 21-40 mean 248/175/123 bp at 90/180/365 d -> forward = disaster check only: stop if mean net/fill < -77 bp at 40 fills or < -5 bp at 80 (2.5 % day-block bootstrap bounds).",
+     "date": "2026-12-01",
+     "evidence": "lt40p_b"
+    },
+    {
+     "id": "c",
+     "what": "c: build spec research/is3/lt40s_spec.json: ladder.py per-book universe (TOPN per book), the N5 cap for the new book, ws bars source, tests, unit changes, replay tracker extension",
+     "status": "done",
+     "result": "spec research/is3/lt40s_spec.json: shadow:ladder40@bn (+ twin), top-40 N5 2.9 %, ws kline source + REST fallback, per-book universe + rank-ordered cap in ladder.py, tests, ops, forward disaster clause -77/-5 bp at 40/80 fills",
+     "date": "2026-12-01",
+     "evidence": "lt40s_spec"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "LT40S build spec ready (ws klines, per-book universe, cap, disaster clause); forward-only evidence, MDE 123 bp at 1 y",
+   "closed": "2026-12-01"
   }
  ]
 }
