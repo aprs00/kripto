@@ -11151,7 +11151,7 @@
    "group": "T",
    "title": "fspread_hold@pair month-end review ratio for 2026-11 (FSCP rule: REVIEW when trailing-90-d funding income per open pair-day < 2x modelled cost per pair-day at 3 consecutive month-ends, or trailing 6-month net <= 0)",
    "src": "backlog FSCR / FSCP 11-29 (research/is3/fscp_ab.json, fscp_c.json)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T04:00",
    "sessions": 2,
    "forms": [
@@ -11167,8 +11167,11 @@
     {
      "id": "b",
      "what": "b: the same ratio from the live ledger (ledger_decomp shadow:fspread_hold@pair, 19 d) vs the backtest's November: are live funding per pair-day and costs per pair-day within the backtest's range",
-     "status": "planned",
-     "added": "2026-11-30"
+     "status": "done",
+     "added": "2026-11-30",
+     "result": "live vs backtest on 17 common days (11-12..11-28): funding .97 % vs .83 % of book, costs .35 % vs .26 %, income/cost 2.77 vs 3.13 (excl. first day 3.45 vs 2.71); per pair-day .78 vs .93 bp; live holds more pairs (124 vs 89 pair-days, 6-10 vs 4-7/day: universe/band difference, not a clause issue). November was a rich stretch (live per pair-day at the 98th pct of 2026 17-d backtest windows), income front-loaded 11-13..11-17, ~0 since 11-19. Live within the backtest's range: no fault, clause reads ok",
+     "date": "2026-12-01",
+     "evidence": "fscm_b"
     },
     {
      "id": "c",
@@ -11181,7 +11184,10 @@
     }
    ],
    "added": "2026-11-30",
-   "defer_why": "forms a/b need November complete (month-end 11-30 24:00) and the nightly pair refresh done (window 01:15-03:30)"
+   "defer_why": "forms a/b need November complete (month-end 11-30 24:00) and the nightly pair refresh done (window 01:15-03:30)",
+   "verdict": "OPEN",
+   "reason": "month-end 11-30: ratio 2.79 (streak 0, 6-m net +1.0 %) -> no review; live ledger matches the backtest's income/cost (2.8 vs 3.1). Ratio trend 4.3 -> 2.4-2.8 in 5 months: next reading 12-31 (after the Sunday bnall refresh)",
+   "closed": "2026-12-01"
   },
   {
    "id": "RLV",
@@ -13191,6 +13197,35 @@
    "verdict": "OPEN",
    "reason": "none of 3 lifts works: lead filter removes the 2026 population (1/32) with no dose-response; beta hedge +.05 SR (risk = idiosyncratic squeezes, worst -154 %); HL legs +.19 SR but untradable live (no notice feed) and n 8. Honest notice-only book SR .96 (n 66, confirm 1.05); the binding gate is DSR > .9 on ~2.5 y of notices, not the .8 SR. Ledger + shadow stay the test",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "FSCM2",
+   "prio": 2.5,
+   "group": "T",
+   "title": "fspread_hold@pair month-end review ratio for 2026-12 (FSCP rule: REVIEW when income/cost per pair-day < 2 at 3 consecutive month-ends, or 6-m net <= 0)",
+   "src": "backlog FSCR; FSCM 12-01 (research/is3/fscm_b.json)",
+   "status": "todo",
+   "due": "2027-01-04T06:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: python -m research.studies.is3_fscp after the Sunday bnall refresh (pair panel through 12-31): 12-31 ratio, streak, 6-m net; scripts.fspread_review line",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: python -m research.studies.is3_fscm_b with the December common days: live vs backtest income/cost and per pair-day (live held ~40 % more pair-days in Nov: is that still so, and why: universe or band)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if the ratio is < 2.5 at 12-31: the backlog FSCR opportunity-cost question in numbers (fspread's share of main@pair vs the same capital in main_bn's mix, trailing 6 m), written as a recommendation for the next research session",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01",
+   "defer_why": "needs the pair panel through 12-31 (bnall refresh Sun 01-03)"
   }
  ]
 }

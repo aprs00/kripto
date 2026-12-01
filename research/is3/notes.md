@@ -2618,3 +2618,7 @@ DQL2 b (dql2_b.json): beta hedge changes little: uncrowded SR .96 -> 1.01 (BTC) 
  Side: the funding-bucket filter is mixed-sign at the notice (explore uncrowded .77 vs all -.04 n 18; confirm 1.05 vs 1.57): a two-hypothesis grid, not a choice to make on confirm.
 DQL2 c (is3_dql2c.py, dql2_c.json): +8 HL-only delistings lift SR .96 -> 1.15 but HL has no live notice feed (untradable) and its detector fires on 25 % of ordinary windows; on shared coins it is 16-18 h after BN's notice (late). CLOSED OPEN:
  no lift is WF-worthy; the honest notice book is SR ~1 on 2.5 y, the DSR clause (> .9) is what blocks it. Fault found: dqn_book.json had no committed script; is3_dql2.py now builds the notice book reproducibly.
+
+## FSCM fspread month-end review 2026-11 (04:5x UTC 12-01; mechanical, no chat records)
+FSCM a (fscp_ab.json): ratio 06..11 = 4.29/4.30/3.12/2.89/2.40/2.79, streak 0, 6-m net +1.03 % -> ok (pair panel ends 11-28: bnall is weekly). is3_fscp now refreshes fscp_c.json for fspread_review.
+FSCM b (is3_fscm_b.py, fscm_b.json): live 17 d income/cost 2.77 vs backtest 3.13; funding .97 vs .83 % of book; live holds ~40 % more pair-days (universe/band). No fault. CLOSED OPEN; next 12-31.

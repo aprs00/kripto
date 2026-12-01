@@ -1,0 +1,203 @@
+{
+ "common_days": [
+  "2026-11-12",
+  "2026-11-28"
+ ],
+ "live": {
+  "days": 17,
+  "pair_days": 124,
+  "inc_ppd_bp": 0.783,
+  "cost_ppd_bp": 0.283,
+  "ratio": 2.77,
+  "funding_pct": 0.971,
+  "cost_pct": 0.351
+ },
+ "backtest": {
+  "days": 17,
+  "pair_days": 89,
+  "inc_ppd_bp": 0.927,
+  "cost_ppd_bp": 0.296,
+  "ratio": 3.13,
+  "funding_pct": 0.825,
+  "cost_pct": 0.264
+ },
+ "live_excl_first_day": {
+  "days": 16,
+  "pair_days": 116,
+  "inc_ppd_bp": 0.772,
+  "cost_ppd_bp": 0.224,
+  "ratio": 3.45,
+  "funding_pct": 0.896,
+  "cost_pct": 0.26
+ },
+ "backtest_excl_first_day": {
+  "days": 16,
+  "pair_days": 82,
+  "inc_ppd_bp": 0.869,
+  "cost_ppd_bp": 0.321,
+  "ratio": 2.71,
+  "funding_pct": 0.712,
+  "cost_pct": 0.263
+ },
+ "daily": [
+  {
+   "index": "2026-11-12 00:00:00+00:00",
+   "live_fund_bp": "7.56",
+   "bt_fund_bp": "11.25",
+   "live_pairs": "8",
+   "bt_pairs": "7",
+   "live_cost_bp": "9.13",
+   "bt_cost_bp": "0.07"
+  },
+  {
+   "index": "2026-11-13 00:00:00+00:00",
+   "live_fund_bp": "35.71",
+   "bt_fund_bp": "3.79",
+   "live_pairs": "9",
+   "bt_pairs": "6",
+   "live_cost_bp": "1.61",
+   "bt_cost_bp": "4.94"
+  },
+  {
+   "index": "2026-11-14 00:00:00+00:00",
+   "live_fund_bp": "15.8",
+   "bt_fund_bp": "16.52",
+   "live_pairs": "10",
+   "bt_pairs": "6",
+   "live_cost_bp": "3.56",
+   "bt_cost_bp": "3.84"
+  },
+  {
+   "index": "2026-11-15 00:00:00+00:00",
+   "live_fund_bp": "30.75",
+   "bt_fund_bp": "24.46",
+   "live_pairs": "8",
+   "bt_pairs": "6",
+   "live_cost_bp": "2.13",
+   "bt_cost_bp": "0.34"
+  },
+  {
+   "index": "2026-11-16 00:00:00+00:00",
+   "live_fund_bp": "13.26",
+   "bt_fund_bp": "14.34",
+   "live_pairs": "7",
+   "bt_pairs": "6",
+   "live_cost_bp": "1.44",
+   "bt_cost_bp": "0.0"
+  },
+  {
+   "index": "2026-11-17 00:00:00+00:00",
+   "live_fund_bp": "10.87",
+   "bt_fund_bp": "9.73",
+   "live_pairs": "6",
+   "bt_pairs": "6",
+   "live_cost_bp": "0.04",
+   "bt_cost_bp": "0.0"
+  },
+  {
+   "index": "2026-11-18 00:00:00+00:00",
+   "live_fund_bp": "-9.86",
+   "bt_fund_bp": "-9.42",
+   "live_pairs": "7",
+   "bt_pairs": "6",
+   "live_cost_bp": "1.85",
+   "bt_cost_bp": "0.07"
+  },
+  {
+   "index": "2026-11-19 00:00:00+00:00",
+   "live_fund_bp": "1.28",
+   "bt_fund_bp": "2.87",
+   "live_pairs": "7",
+   "bt_pairs": "6",
+   "live_cost_bp": "0.16",
+   "bt_cost_bp": "0.0"
+  },
+  {
+   "index": "2026-11-20 00:00:00+00:00",
+   "live_fund_bp": "4.93",
+   "bt_fund_bp": "5.69",
+   "live_pairs": "8",
+   "bt_pairs": "5",
+   "live_cost_bp": "1.57",
+   "bt_cost_bp": "2.41"
+  },
+  {
+   "index": "2026-11-21 00:00:00+00:00",
+   "live_fund_bp": "-5.11",
+   "bt_fund_bp": "1.22",
+   "live_pairs": "8",
+   "bt_pairs": "4",
+   "live_cost_bp": "0.82",
+   "bt_cost_bp": "2.56"
+  },
+  {
+   "index": "2026-11-22 00:00:00+00:00",
+   "live_fund_bp": "-1.89",
+   "bt_fund_bp": "0.51",
+   "live_pairs": "8",
+   "bt_pairs": "4",
+   "live_cost_bp": "1.26",
+   "bt_cost_bp": "0.0"
+  },
+  {
+   "index": "2026-11-23 00:00:00+00:00",
+   "live_fund_bp": "-6.17",
+   "bt_fund_bp": "0.4",
+   "live_pairs": "7",
+   "bt_pairs": "4",
+   "live_cost_bp": "0.23",
+   "bt_cost_bp": "0.0"
+  },
+  {
+   "index": "2026-11-24 00:00:00+00:00",
+   "live_fund_bp": "-0.26",
+   "bt_fund_bp": "-0.01",
+   "live_pairs": "7",
+   "bt_pairs": "4",
+   "live_cost_bp": "3.1",
+   "bt_cost_bp": "0.29"
+  },
+  {
+   "index": "2026-11-25 00:00:00+00:00",
+   "live_fund_bp": "4.72",
+   "bt_fund_bp": "0.11",
+   "live_pairs": "6",
+   "bt_pairs": "4",
+   "live_cost_bp": "2.52",
+   "bt_cost_bp": "0.44"
+  },
+  {
+   "index": "2026-11-26 00:00:00+00:00",
+   "live_fund_bp": "-2.42",
+   "bt_fund_bp": "1.04",
+   "live_pairs": "6",
+   "bt_pairs": "5",
+   "live_cost_bp": "1.19",
+   "bt_cost_bp": "2.16"
+  },
+  {
+   "index": "2026-11-27 00:00:00+00:00",
+   "live_fund_bp": "-2.19",
+   "bt_fund_bp": "0.2",
+   "live_pairs": "6",
+   "bt_pairs": "4",
+   "live_cost_bp": "2.51",
+   "bt_cost_bp": "1.31"
+  },
+  {
+   "index": "2026-11-28 00:00:00+00:00",
+   "live_fund_bp": "0.14",
+   "bt_fund_bp": "-0.22",
+   "live_pairs": "6",
+   "bt_pairs": "6",
+   "live_cost_bp": "1.98",
+   "bt_cost_bp": "7.95"
+  }
+ ],
+ "bt_2026_17d_inc_ppd_bp_p10_p50_p90": [
+  0.072,
+  0.2,
+  0.388
+ ],
+ "live_pctile_in_bt_2026": 0.98
+}
