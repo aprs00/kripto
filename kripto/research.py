@@ -129,6 +129,23 @@ def round_to_min(w: pd.DataFrame, minw: pd.Series) -> pd.DataFrame:
     return w.where(w.isna() | (a >= rm), np.sign(w) * np.where(a >= rm / 2, rm, 0.0))
 
 
+def live_clip(w: pd.DataFrame, dataset: str) -> pd.DataFrame:
+    """CLP 2026-12-01: the weights live can hold. paper.apply_risk clips every asset to max_asset_weight and rescales gross above max_gross
+    before each HL / Binance book trades; research did not, so HL blends' BTC hedge (> .35 on 41 % of days since 2023-07) was evaluated at a
+    size live never holds (research/is3/clp_a.json: HL main SR 2.21 raw vs 2.33 clipped, confirm 2025-26). Two-venue `pair` books
+    (venue_pair) are not clipped live, so not here either. NaN rows stay NaN."""
+    if base_dataset(dataset) == "pair":
+        return w
+    try:
+        r = json.loads(RISK.read_text())
+        cap, gmax = float(r["max_asset_weight"]), float(r["max_gross"])
+    except Exception:
+        return w
+    c = w.clip(-cap, cap)
+    g = c.abs().sum(axis=1)
+    return c.mul((gmax / g).where(g > gmax, 1.0), axis=0).where(w.notna())
+
+
 def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: float = 1.0,
              band: float | None = None, log: bool = True, start: str | None = None, lag: int = 0,
              tag: str | None = None, maker: dict | None = None, exec_desc: str | None = None,
@@ -143,7 +160,7 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
         # intraday order strategies (kripto/events.py) simulate their own fills and return a daily BTResult
         res = EVENTS[name](panel, cost_mult=cost_mult, lag=lag, band=band, **params)
     else:
-        w = REGISTRY[name](panel, **params)
+        w = live_clip(REGISTRY[name](panel, **params), dataset)
         if min_weight is not None:
             mw = min_weight.reindex(w.columns).fillna(0.0).to_numpy()
             w = w.where((w.abs() >= mw) | (w == 0) | w.isna(), 0.0)
@@ -168,7 +185,8 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
                    **({"lag": lag} if lag else {}), **({"tag": tag} if tag else {}),
                    **({"exec": exec_desc or "maker"} if maker is not None else {}),
                    **({"min_w": "symbol"} if min_weight is not None else {}),
-                   **({"round_min": "symbol"} if round_min is not None else {}), **s})
+                   **({"round_min": "symbol"} if round_min is not None else {}),
+                   **({"clip": "live"} if name not in EVENTS and base_dataset(dataset) != "pair" else {}), **s})
     return res, s
 
 

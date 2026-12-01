@@ -1,0 +1,187 @@
+{
+ "main": {
+  "share_days_any_clip": 0.408,
+  "clipped_assets": {
+   "BTC": 510,
+   "GRAM": 4
+  },
+  "share_days_gross_gt_max": 0.0,
+  "raw": {
+   "all": {
+    "SR": 1.42,
+    "ann%": 33.6,
+    "vol": 0.237,
+    "mdd%": -18.5,
+    "worst1d%": -8.1,
+    "worst7d%": -9.4,
+    "beta_btc": -0.0
+   },
+   "explore": {
+    "SR": 0.42,
+    "ann%": 9.6,
+    "vol": 0.232,
+    "mdd%": -18.5,
+    "worst1d%": -8.1,
+    "worst7d%": -9.4,
+    "beta_btc": 0.061
+   },
+   "confirm": {
+    "SR": 2.21,
+    "ann%": 53.4,
+    "vol": 0.241,
+    "mdd%": -12.9,
+    "worst1d%": -5.9,
+    "worst7d%": -8.0,
+    "beta_btc": -0.063
+   }
+  },
+  "clipped": {
+   "all": {
+    "SR": 1.5,
+    "ann%": 35.0,
+    "vol": 0.234,
+    "mdd%": -18.7,
+    "worst1d%": -8.2,
+    "worst7d%": -9.2,
+    "beta_btc": -0.03
+   },
+   "explore": {
+    "SR": 0.44,
+    "ann%": 10.1,
+    "vol": 0.227,
+    "mdd%": -18.7,
+    "worst1d%": -8.2,
+    "worst7d%": -9.2,
+    "beta_btc": 0.031
+   },
+   "confirm": {
+    "SR": 2.33,
+    "ann%": 55.6,
+    "vol": 0.238,
+    "mdd%": -11.8,
+    "worst1d%": -5.9,
+    "worst7d%": -8.1,
+    "beta_btc": -0.092
+   }
+  }
+ },
+ "main_bn": {
+  "share_days_any_clip": 0.047,
+  "clipped_assets": {
+   "BTC": 59
+  },
+  "share_days_gross_gt_max": 0.0,
+  "raw": {
+   "all": {
+    "SR": 1.7,
+    "ann%": 38.5,
+    "vol": 0.226,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.7,
+    "beta_btc": 0.012
+   },
+   "explore": {
+    "SR": 2.79,
+    "ann%": 58.7,
+    "vol": 0.21,
+    "mdd%": -11.5,
+    "worst1d%": -4.2,
+    "worst7d%": -6.6,
+    "beta_btc": 0.038
+   },
+   "confirm": {
+    "SR": 0.92,
+    "ann%": 21.8,
+    "vol": 0.238,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.7,
+    "beta_btc": -0.016
+   }
+  },
+  "clipped": {
+   "all": {
+    "SR": 1.71,
+    "ann%": 38.5,
+    "vol": 0.226,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.4,
+    "beta_btc": 0.011
+   },
+   "explore": {
+    "SR": 2.81,
+    "ann%": 59.0,
+    "vol": 0.21,
+    "mdd%": -11.5,
+    "worst1d%": -4.2,
+    "worst7d%": -6.6,
+    "beta_btc": 0.037
+   },
+   "confirm": {
+    "SR": 0.91,
+    "ann%": 21.7,
+    "vol": 0.238,
+    "mdd%": -13.7,
+    "worst1d%": -8.4,
+    "worst7d%": -10.4,
+    "beta_btc": -0.018
+   }
+  }
+ },
+ "split_no_ladder": {
+  "raw": {
+   "all": {
+    "SR": 2.17,
+    "ann%": 36.1,
+    "vol": 0.166,
+    "mdd%": -10.4,
+    "worst1d%": -4.1,
+    "worst7d%": -8.3
+   },
+   "explore": {
+    "SR": 2.14,
+    "ann%": 34.2,
+    "vol": 0.159,
+    "mdd%": -7.4,
+    "worst1d%": -2.6,
+    "worst7d%": -4.6
+   },
+   "confirm": {
+    "SR": 2.19,
+    "ann%": 37.6,
+    "vol": 0.171,
+    "mdd%": -10.4,
+    "worst1d%": -4.1,
+    "worst7d%": -8.3
+   }
+  },
+  "clipped": {
+   "all": {
+    "SR": 2.24,
+    "ann%": 36.8,
+    "vol": 0.165,
+    "mdd%": -10.6,
+    "worst1d%": -4.1,
+    "worst7d%": -8.3
+   },
+   "explore": {
+    "SR": 2.19,
+    "ann%": 34.6,
+    "vol": 0.158,
+    "mdd%": -5.9,
+    "worst1d%": -2.6,
+    "worst7d%": -4.6
+   },
+   "confirm": {
+    "SR": 2.27,
+    "ann%": 38.6,
+    "vol": 0.17,
+    "mdd%": -10.6,
+    "worst1d%": -4.1,
+    "worst7d%": -8.3
+   }
+  }
+ }
+}

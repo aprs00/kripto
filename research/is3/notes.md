@@ -2777,3 +2777,15 @@ No chat records (sources ALT/SMB/SML/STK). The owner may fund $200. ALT said $20
  path luck; the ladder's per-fill edge does not depend on the rounding. Change my mind: main_bn+ladder $200 confirm SR below HL main $200 -> the $200 answer is HL main; both < .5 -> '$200 is too
  small for these books' goes in findings. c: live twin deployed share outside the replica's 10-90 % band = a plumbing suspect, not a verdict on the books.
 S2H a/c (is3_s2h.py, s2h_ac.json): $200 home flips explore vs confirm (HL main .17/1.83, main_bn+lad 2.94/.99) -> no robust $200 answer; ladder alone >= 1.45 every year (~10 %/yr). Live small:main_bn deployed .52 vs replica p10 .57 (4 d). CLOSED OPEN.
+
+## SVT the split at the steady-mode vol (think-through 19:1x UTC 12-01, before any run)
+No chat records. AL2b (general rule) runs each main book's mix at 25 % vol because diversification inside a mix lowers realised vol; the same logic applied one level up gives the split
+ x ~1.4. SR is scale-free, so the gain is return (~40 -> ~55 %/yr in backtest) bought with each account's vol (~23 -> ~33 %), and the binding risk is each book's own 25 % kill: KSC put
+ main_bn's P(kill in 1 y) at 18.6 % on the 2025-26 edge at its CURRENT size. Unstated: a combined kill on the split's total equity is the natural structure for one owner's $1,000 (the two
+ accounts are one decision), but per-account kills are what the live engine has; I report both. Returns are scaled linearly (r x s): rounding/band effects at x1.4 ignored (SPL b: rules cost .14 SR
+ at $500; larger size only reduces that). Change my mind: P(kill in 1 y) > 10 % on the 2025-26 edge under the structure that would be used, or per-account gross p99 > 3.0 -> no.
+
+## CLP research ignores live's .35 asset clip (think-through 19:2x UTC 12-01)
+Found in SVT c: HL main's blend carries a BTC beta hedge whose weight is > .35 on 41 % of days (median max |w| .325); live paper.apply_risk clips every asset to .35 and rescales gross > 3,
+ research (evaluate, bt.run, all is3 studies) does not; live_vs_backtest does (so the tracker matched live and could not see the gap: 'a check that reuses live's own input cannot see it').
+ Expected: clipping the hedge leaves the book net long alt beta on those days: more vol, lower SR in down markets. Change my mind: clipped vs unclipped SR within .1 and beta within .1 -> note only.
