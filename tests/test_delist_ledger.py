@@ -159,3 +159,35 @@ def test_score_adds_step_columns_without_touching_the_frozen_score(tmp_path):
     e = json.loads(lp.read_text())["events"]["X:1"]
     assert e["scored"] and np.isclose(e["pnl"], -2 * e["cost"], atol=1e-5) and e["step_status"].startswith("error")
     assert "step S-24h" not in D.table(lp)                               # failed step score: nothing reported
+
+
+def test_book_vs_replica_known_answer(tmp_path):
+    """DQRB: a book's own fills -> lag, hold, return on notional, gap to the replica, faults (thresholds written before any live event)."""
+    from kripto.paper import Store
+    M = 60_000
+    fs = 1_796_000_000_000 // H * H + 5 * M                 # first sight at hh:05
+    S = fs + 100 * H
+    lp = tmp_path / "l.json"
+    lp.write_text(json.dumps({"events": {"X:1": {"symbol": "XUSDT", "S_ms": S, "first_seen_ms": fs, "scored": True, "step_status": "scored",
+                                                 "step_traded": True, "step_pnl": 0.10, "h6_status": "scored", "h6_pnl": 0.05}}}))
+    st = Store(tmp_path / "p.db")
+    iso = lambda ms: str(np.datetime64(ms, "ms")) + "Z"
+    for b in ("shadow:delist_short@bn", "shadow:delist_short6@bn", "small:delist_short6@bn"):
+        st.x("insert into books(name, cash, start_equity, peak, created) values(?,?,?,?,?)", b, 2000, 2000, 2000, iso(fs - 24 * H))
+    ins = lambda b, ms, sz, px, fee: st.x("insert into fills values(?,?,?,?,?,?,?,?,?)", iso(ms), b, "X", sz, px, px, fee, 0.0, "t")
+    # S-24h book: short 10 @ 10 at +6 min, cover @ 9 at S-24h; fees 0.1 total; funding +0.2 -> (10 - 0.1 + 0.2) / 100 = +10.1 % vs replica 10 % -> no fault
+    ins("shadow:delist_short@bn", fs + 6 * M, -10, 10.0, 0.05); ins("shadow:delist_short@bn", S - 24 * H, 10, 9.0, 0.05)
+    st.x("insert into funding values(?,?,?,?,?)", iso(fs + 3 * H), "shadow:delist_short@bn", "X", 0.2, 0.0001)
+    # 6-h book: entry 45 min late, cover 9 h later at 10.5 -> -5 %: three faults
+    ins("shadow:delist_short6@bn", fs + 45 * M, -10, 10.0, 0.0); ins("shadow:delist_short6@bn", fs + 45 * M + 9 * H, 10, 10.5, 0.0)
+    R = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}
+    a = R["shadow:delist_short@bn"]
+    assert a["status"] == "closed" and a["entry_lag_min"] == 6 and np.isclose(a["ret"], 0.101) and np.isclose(a["gap"], 0.001) and a["faults"] == []
+    b = R["shadow:delist_short6@bn"]
+    assert b["status"] == "closed" and np.isclose(b["ret"], -0.05) and len(b["faults"]) == 3
+    c = R["small:delist_short6@bn"]
+    assert c["status"] == "no_fills" and c["faults"] == ["replica traded, book has no fill"]
+    # still short at the window's end -> 'open', not judged on P&L
+    ins("small:delist_short6@bn", fs + 7 * M, -3, 10.0, 0.0)
+    c = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}["small:delist_short6@bn"]
+    assert c["status"] == "open" and c["faults"] == []

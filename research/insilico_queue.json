@@ -13771,6 +13771,40 @@
    "verdict": "OPEN",
    "reason": "robustness of a frozen choice: X=6 sits on the confirm plateau (3-8 h within ~15 %), explore still rising at 6 h; means fall after 8 h (late squeezes), so live exit latency up to ~+1 h is harmless and > +2 h is a fault; seen data, X unchanged",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQRB",
+   "prio": 1.3,
+   "group": "T",
+   "title": "delist books vs their ledger replica per event: entry latency, exit timing and P&L gap from the books' own fills (the 6-h forward clause is judged on fills; a gap must be seen the day it happens)",
+   "src": "DQV2 c retro note; DQXP (cover > fill + 8 h = fault); standing lesson 'a tracker changes with the rule it tracks'",
+   "status": "wip",
+   "due": "2026-12-01T10:56",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: scripts.delist_ledger.book_vs_replica(store, path): per scored event and book (shadow/small delist_short@bn, delist_short6@bn): first short fill latency vs first_seen, cover time, return on entry notional from fills+fees+funding, replica step_pnl/h6_pnl, gap; known-answer test on a temp Store",
+     "status": "done",
+     "result": "book_vs_replica: per scored event x 4 delist books: entry lag, hold, ret on short notional from fills - fees + funding, replica step/h6 pnl, gap; open positions not judged; known-answer test (+10.1 % vs 10 % ok; 45-min-late, 9-h, -5 % -> 3 faults; no-fill and open cases); live DB: 0 events yet",
+     "date": "2026-12-01",
+     "evidence": "dqrb"
+    },
+    {
+     "id": "b",
+     "what": "b: CLI --books prints it; scripts.health WARNs on a closed event with entry latency > 30 min, a 6-h cover later than entry + 8 h, or |gap| > 3 pp (written now, before any live event)",
+     "status": "done",
+     "result": "CLI --books; scripts.health WARN 'delist book vs replica' on lag > 30 min, 6-h cover > 8 h (DQXP), |gap| > 3 pp, replica traded but book not; test_ops test; thresholds written before any live event",
+     "date": "2026-12-01",
+     "evidence": "dqrb"
+    },
+    {
+     "id": "c",
+     "what": "c: pytest + trader run (scripts touched); retro line in prompts/research.md next to the DQV2 note",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }

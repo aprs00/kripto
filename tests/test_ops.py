@@ -172,6 +172,14 @@ def test_health_warns_on_missed_delisting():
     assert health.assess({**_ok(), "delist_missed": []}, NOW) == ("OK", [])
 
 
+def test_health_warns_on_delist_book_fault():
+    """DQRB (insilico 12-01): a delisting book that traded an event unlike its ledger replica warns at once."""
+    f = {**_ok(), "delist_book_faults": ["shadow:delist_short6@bn XUSDT: 6-h cover 9.0 h after entry (> 8)"]}
+    lvl, why = health.assess(f, NOW)
+    assert lvl == "WARN" and any("delist book vs replica: 1 fault" in w for w in why)
+    assert health.assess({**_ok(), "delist_book_faults": []}, NOW) == ("OK", [])
+
+
 def test_findings_too_long_flags_entries_over_five_lines():
     from scripts import findings_index as fi
     txt = "### A ok → OPEN\n- 1\n- 2\n\n### B long → DEAD\n" + "".join(f"- {i}\n" for i in range(7)) + "\n### C → OPEN\n- x\n"

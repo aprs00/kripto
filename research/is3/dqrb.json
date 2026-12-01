@@ -1,0 +1,1 @@
+{"item":"DQRB","tool":"scripts.delist_ledger.book_vs_replica","thresholds":{"max_lag_min":30,"max_hold6_h":8,"max_gap":0.03},"written_before_any_live_event":true,"live_events_now":0,"tests":["tests/test_delist_ledger.py::test_book_vs_replica_known_answer","tests/test_ops.py::test_health_warns_on_delist_book_fault"],"pytest":"295 passed"}

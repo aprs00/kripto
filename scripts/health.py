@@ -155,6 +155,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         f["delist_missed"] = sorted(m["symbol"] for m in json.loads(led.read_text()).get("missed", {}).values()) if led.exists() else []
     except Exception:
         pass
+    # DQRB 12-01: a delisting book that trades an event differently from its ledger replica (late entry, late 6-h cover, P&L gap) is a fault the day it happens
+    try:
+        from scripts import delist_ledger
+        f["delist_book_faults"] = [f"{r['book']} {r['symbol']}: {'; '.join(r['faults'])}" for r in delist_ledger.book_vs_replica(db) if r["faults"]]
+    except Exception:
+        pass
     # MBDA 11-30: main_bn's disaster clock (backlog MBD) is a written review trigger; a session must not have to remember it
     try:
         dc = json.loads((root / "config" / "risk.json").read_text()).get("main_bn_disaster")
@@ -304,6 +310,9 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     dm = f.get("delist_missed") or []
     if dm:
         warn.append(f"delist ledger MISSED {len(dm)} delisting(s) ({', '.join(dm[:3])}): deliveryDate not visible ahead; apply the DSR rule in backlog DSQ")
+    bf = f.get("delist_book_faults") or []
+    if bf:
+        warn.append(f"delist book vs replica: {len(bf)} fault(s), e.g. {bf[0]} (scripts.delist_ledger --books)")
     dz = f.get("disaster")
     if dz and dz.get("breach"):
         t, r, b = dz["breach"]

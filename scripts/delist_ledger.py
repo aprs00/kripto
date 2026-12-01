@@ -8,7 +8,7 @@ score(): for records whose S-24h has passed: one 1h-klines and one fundingRate r
   [-10, +5) bp/day; P&L = -ret + funding received - 2 x (5 bp fee + backtest.slippage_model's cost at the trailing 7-d $ volume). Untraded records keep their
   numbers too (the other buckets are the comparison). DQV2 12-01: + one 1m-klines request per event for the step-entry rule the books trade
   (step_* to S-24h, h6_* = the 6-h variant), report only. Ledger: research/delist_ledger.json (committed; the retro runs --score and quotes it).
-usage: python -m scripts.delist_ledger [--score]
+usage: python -m scripts.delist_ledger [--score] [--books]
 """
 from __future__ import annotations
 
@@ -249,6 +249,65 @@ def score(path: Path = LEDGER, now_ms: int | None = None, bn=None, hl=None) -> i
     return len(todo)
 
 
+DB = ROOT / "state" / "paper.db"
+BOOKS = ("shadow:delist_short@bn", "small:delist_short@bn", "shadow:delist_short6@bn", "small:delist_short6@bn")
+MAX_LAG_MIN, MAX_HOLD6_H, MAX_GAP = 30, 8, 0.03   # DQRB 12-01, written before any live event: DQLAT fill ~10 min; DQXP tails after 8 h; gap = fill/latency fault
+
+
+def book_vs_replica(db: Path = DB, path: Path = LEDGER, books=BOOKS) -> list[dict]:
+    """DQRB (insilico 12-01): each scored ledger event as the delisting books really traded it, from their own fills, beside the ledger's replica
+    (step_pnl for delist_short, h6_pnl for delist_short6). ret = (sum of -size*px over the coin's fills - fees + funding received) / short notional opened,
+    window first_seen - 5 min .. cover (S-24h + 2 h, or first_seen + 12 h for the 6-h book); only judged when the position is flat at the window's end.
+    faults: replica traded but the book did not; first fill > MAX_LAG_MIN after first_seen; 6-h cover > MAX_HOLD6_H after the first fill; |ret - replica| > MAX_GAP."""
+    import sqlite3
+    if not db.exists():
+        return []
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    created = dict(con.execute("select name, created from books").fetchall())
+    iso = lambda ms: pd.Timestamp(ms, unit="ms", tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = []
+    for e in load(path)["events"].values():
+        if e.get("step_status") not in ("scored", "no_exit_bar"):
+            continue
+        coin = e["symbol"].removesuffix("USDT")
+        for b in books:
+            if b not in created or pd.Timestamp(created[b]) > pd.Timestamp(e["first_seen_ms"], unit="ms", tz="UTC"):
+                continue
+            six = "delist_short6" in b
+            rep = e.get("h6_pnl") if six else e.get("step_pnl")
+            a = e["first_seen_ms"] - 5 * MIN
+            z = (e["first_seen_ms"] + 12 * H) if six else (e["S_ms"] - 22 * H)
+            fl = con.execute("select ts, size, px, fee from fills where book=? and coin=? and ts>=? and ts<=? order by ts", (b, coin, iso(a), iso(z))).fetchall()
+            r = {"book": b, "symbol": e["symbol"], "replica": rep, "faults": []}
+            if not fl:
+                if rep is not None and (e.get("step_traded") if not six else e.get("h6_status") == "scored" and e.get("step_traded")):
+                    r["faults"].append("replica traded, book has no fill")
+                out.append(r | {"status": "no_fills"})
+                continue
+            ts = [pd.Timestamp(x[0]) for x in fl]
+            pos = sum(x[1] for x in fl)
+            fund = sum(x[0] for x in con.execute("select amount from funding where book=? and coin=? and ts>=? and ts<=?", (b, coin, iso(a), iso(z))).fetchall())
+            notional = sum(-x[1] * x[2] for x in fl if x[1] < 0)
+            lag = (ts[0] - pd.Timestamp(e["first_seen_ms"], unit="ms", tz="UTC")).total_seconds() / 60
+            r |= {"entry_lag_min": round(lag, 1), "fills": len(fl)}
+            if lag > MAX_LAG_MIN:
+                r["faults"].append(f"entry {lag:.0f} min after first sight (> {MAX_LAG_MIN})")
+            if abs(pos * fl[-1][2]) > 0.5:                     # still short (> $0.50): judged once covered
+                out.append(r | {"status": "open"})
+                continue
+            hold = (ts[-1] - ts[0]).total_seconds() / 3600
+            ret = (sum(-x[1] * x[2] for x in fl) - sum(x[3] for x in fl) + fund) / notional if notional > 0 else None
+            r |= {"status": "closed", "hold_h": round(hold, 2), "ret": None if ret is None else round(ret, 5)}
+            if six and hold > MAX_HOLD6_H:
+                r["faults"].append(f"6-h cover {hold:.1f} h after entry (> {MAX_HOLD6_H})")
+            if ret is not None and rep is not None:
+                r["gap"] = round(ret - rep, 5)
+                if abs(r["gap"]) > MAX_GAP:
+                    r["faults"].append(f"book {ret:+.1%} vs replica {rep:+.1%}")
+            out.append(r)
+    return out
+
+
 def table(path: Path = LEDGER) -> str:
     ev = [e for e in load(path)["events"].values()]
     sc = [e for e in ev if e.get("status") == "scored"]
@@ -281,6 +340,9 @@ if __name__ == "__main__":
     added = record()
     if "--score" in sys.argv:
         score()
+    if "--books" in sys.argv:   # DQRB: each delisting book's own fills vs the ledger replica
+        for r in book_vs_replica():
+            print(r)
     if added:
         print("new scheduled delistings:", ", ".join(added))
     record_listings()

@@ -118,6 +118,7 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   DQV2 12-01: the ledger also prints `step S-24h` and `step 6h` (report only): the rules shadow:delist_short@bn / delist_short6@bn trade (fill = 1-min close at
   first sight + 5 min). The 6-h book's forward clause (DQSC: n 30, mean & median > 3 %, t > 2) is judged on the BOOK's own fills (ledger_decomp); the `step 6h` column is
   its replica: per event, book P&L minus replica beyond ~1 pp = a fill/latency/step fault to diagnose, not edge.
+  DQRB 12-01: `python -m scripts.delist_ledger --books` lists it per event and book (lag, hold, ret, gap); scripts.health WARNs on lag > 30 min, 6-h cover > 8 h, |gap| > 3 pp.
 * Live vs backtest (T0a, LVB 2026-11-28): `nice -n 19 .venv/bin/python -m scripts.live_vs_backtest --since <last alloc/main_scale change>` (shadows)
   and the same with `--main` (main, main_bn + small twins). corr < .7 or live below replay by > 3 % = a fault to chase that day; a small: twin that holds
   far less gross than its sibling is the min-order limit, say so next to its return in STATUS.md.
