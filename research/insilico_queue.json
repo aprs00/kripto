@@ -13499,6 +13499,40 @@
    "verdict": "OPEN",
    "reason": "too few events: only 10 % of Binance delisting notices are coins HL lists (n 9 in 2.5 y, none with HL hourly bars); MDE 9-28 pp; the HL leg adds no capacity worth building",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQTB",
+   "prio": 1.0,
+   "group": "T",
+   "title": "BUILD DQT: delist_short enters in the step that first sees the notice (+6.6 pp/event on seen notices), plus a 6-h variant shadow",
+   "src": "DQLAT/DQSC 12-01 (dqlat_b.json, dqsc.json), backlog DQT build card",
+   "status": "wip",
+   "due": "2026-12-01T05:13",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: kripto/strategies.delist_short: bucket at the last close <= first_seen, replay entry at the first close >= first_seen, live (ledger) entry on the last row once now >= first_seen; tests updated + new (live last-row entry, replay never before first_seen, continuity across steps and the next 4h bar)",
+     "status": "done",
+     "result": "kripto/strategies.delist_short: bucket at the last close <= first_seen; replay entry = first close >= first_seen; live (ledger) entry on the last row at the step clock once now >= first_seen (stateless: same bucket row at the next 4h close keeps it short). venue_bn: delist_ledger.record() moved BEFORE the targets (it ran after them: a new delisting would have entered one step = 1 h later). Tests: fixture entry now = the study's entry close (1 h earlier), never before first_seen; new live last-row test (flat before first sight, short in the first step, same bar later step, next 4h close); 290 pass",
+     "date": "2026-12-01",
+     "evidence": "dqlat_b"
+    },
+    {
+     "id": "b",
+     "what": "b: hold_h param (flat once the decision time >= first_seen + hold_h) + config delist_short6@bn candidate shadow (size .311, young .156) with the DQSC forward clause in its note; test",
+     "status": "done",
+     "result": "hold_h param (flat from the first decision time >= first_seen + hold_h, anchored on first sight so it is stateless across live steps) + test; config delist_short6@bn candidate (size .311, young .1555, hold_h 6) with the DQSC forward clause in its note (30 events: mean AND median > +3 %, t > 2; mean <= 0 -> retire); delist_short@bn note records the entry-rule change before its first event",
+     "date": "2026-12-01",
+     "evidence": "dqsc"
+    },
+    {
+     "id": "c",
+     "what": "c: pytest, trader run (rule 6), live_vs_backtest/held_back sanity, STATUS/journal lines",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }

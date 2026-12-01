@@ -872,20 +872,23 @@ def delist_events(path=None) -> list[dict]:
 
 
 @register
-def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi=5.0, max_open=8, fund_days=3, events_file=None):
-    """DSQ book (insilico DSQ/DQB/DQR spec card research/is3/dqr_spec.json, built 2026-11-30): short a Binance perp after its
-    delisting is announced (deliveryDate first seen in exchangeInfo), cover 24 h before settlement.
-    Decision at each bar CLOSE T (= index + bar length): an event is entered at the first closed bar with T >= the close of the
-    first full hour after first sight, if its trailing `fund_days` mean funding (bp/day, prints up to T) is in [lo, hi) and fewer
-    than `max_open` events are open; it is then held (no re-check of funding) while the NEXT bar also ends by S - 24 h (T + bar <= S - 24 h),
-    so the book is never short past S-24 h. Weight -size per event (young = listed < 200 d before S: -young_size). On 4h live bars entry
-    is 0-4 h after the frozen ledger rule's hourly entry and the exit 0-4 h BEFORE S-24 h (DQX 11-30: holding into the final day cost
-    -0.86 pp/event on 4h bars, worst -25 pp, no median gain; on 1d bars a late exit took the 2021-26 book from SR 1.75 to 0.99, DD -40 %).
-    On 1h bars the exit is exactly the hour ending S-24 h. `events` = list of {coin, first_seen, S, young}; None = the live ledger.
-    events_file (DQWP 11-30, research walk-forwards): a committed JSON {"events": [{coin, first_seen, S, young}, ...]} (timestamps as strings);
-    a path is JSON-able, so the registry line names the frozen event set. Ignored when `events` is given."""
+def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi=5.0, max_open=8, fund_days=3, events_file=None, hold_h=None, now=None):
+    """DSQ book (insilico DSQ/DQB/DQR spec card research/is3/dqr_spec.json, built 2026-11-30; entry rule DQT 2026-12-01): short a Binance perp
+    after its delisting is announced (deliveryDate first seen in exchangeInfo), cover 24 h before settlement (or `hold_h` hours after first sight).
+    Bucket: trailing `fund_days` mean funding (bp/day) at the last bar that CLOSED at or before first sight must be in [lo, hi).
+    Entry (DQT/DQLAT 12-01: the drift is front-loaded, each hour late cost 1.5-2 pp/event; the old 'first full hour after first sight, on
+    4h bars' rule filled a median 220 min after the notice, SR .39 vs 1.25 when entering in the first step that sees it):
+      * replay/research: the first bar with close >= first sight (a bar that closed before first sight is never short: no lookahead);
+      * live (events from the ledger): the LAST row once `now` >= first sight, i.e. the hourly step that first sees the deliveryDate
+        fills at its mark; on the next 4h close the replay rule takes over with the same bucket row, so the target stays short.
+    Held while the position for the next bar also ends by S - 24 h (T + bar <= S - 24 h), never short past S-24 h (DQX 11-30). With
+    `hold_h` (DQSC 6-h variant) flat from the first decision time >= first sight + hold_h (anchored on first sight, so it is stateless across
+    steps; the live last row's decision time is `now`). Weight -size per event (young = listed < 200 d before S: -young_size), max_open events.
+    `events` = list of {coin, first_seen, S, young}; None = the live ledger. events_file (DQWP 11-30, research walk-forwards): a committed JSON
+    {"events": [{coin, first_seen, S, young}, ...]} (timestamps as strings); ignored when `events` is given. `now` (tests) defaults to the clock."""
     c = panel["close"]
     w = pd.DataFrame(0.0, c.index, c.columns)
+    live = events is None and not events_file
     if events is None and events_file:
         import json
         from pathlib import Path
@@ -896,6 +899,46 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
     evs = delist_events() if events is None else events
     if not evs or len(c) < 2:
         return w
+    step = c.index[1] - c.index[0]
+    close_t = c.index + step
+    dec_t = close_t
+    if live:   # the live last row is decided at the step's clock, not at its bar close
+        now = pd.Timestamp.now(tz="UTC") if now is None else now
+        dec_t = close_t.where(np.arange(len(c)) < len(c) - 1, max(close_t[-1], now))
+    f = panel.get("funding")
+    bpd = bars_per_day(c.index)
+    nb = max(1, int(round(fund_days * bpd)))
+    fund = f.rolling(nb, min_periods=nb).sum() / fund_days * 1e4 if f is not None else None
+    plan = []
+    for e in sorted(evs, key=lambda e: (e["first_seen"], e["coin"])):
+        if e["coin"] not in c.columns or fund is None:
+            continue
+        fs = e["first_seen"]
+        stop = e["S"] - pd.Timedelta(hours=24)
+        valid = c[e["coin"]].notna().to_numpy()
+        kk = np.nonzero((close_t <= fs) & valid)[0]
+        if not len(kk):
+            continue
+        b = float(fund[e["coin"]].iloc[kk[-1]])
+        if not (lo <= b < hi):                              # NaN fails too
+            continue
+        ok = (dec_t >= fs) & (close_t + step <= stop) & valid
+        if hold_h is not None:
+            ok &= dec_t < fs + pd.Timedelta(hours=hold_h)
+        if not ok.any():
+            continue
+        i = int(np.argmax(ok))
+        end = ~ok & (np.arange(len(c)) > i)
+        j = int(np.argmax(end)) if end.any() else len(c)
+        plan.append((i, j, e))
+    open_until: list[int] = []
+    for i, j, e in sorted(plan, key=lambda x: x[0]):
+        open_until = [k for k in open_until if k > i]
+        if len(open_until) >= max_open:
+            continue
+        open_until.append(j)
+        w.iloc[i:j, w.columns.get_loc(e["coin"])] -= young_size if e["young"] else size
+    return w
     step = c.index[1] - c.index[0]
     close_t = c.index + step
     f = panel.get("funding")

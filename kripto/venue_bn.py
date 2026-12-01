@@ -235,6 +235,13 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
     filters = symbol_filters(bn, max_age_h=0.9)
     # DQB (1)(2) 2026-11-30: coins with a scheduled delisting still ahead join the kline universe (96 % are outside the top 60) and
     # get their funding history BEFORE the targets (delist_short's entry bucket needs trailing-3-d funding)
+    try:   # DSQ d (insilico 11-28): forward ledger of scheduled delistings; reads the cached exchangeInfo only, no request.
+           # DQT 12-01: recorded BEFORE the targets (was after them), so delist_short enters in the step that first sees the deliveryDate, not one hour later
+        from scripts import delist_ledger
+        for sym in delist_ledger.record():
+            store.event("INFO", f"delist ledger: {sym} scheduled for delisting (deliveryDate set)")
+    except Exception as e:
+        store.event("WARN", f"delist ledger record failed: {e!r}")
     dl = delisting_coins(filters)
     coins = refresh(bn, filters, P.held_coins(store, "bn"), extra=dl)
     try:
@@ -279,12 +286,6 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
             store.set_meta("bn_funding_cache_bar", last_bar)
         except Exception as e:                                   # a stale cache only ages the carry signal
             store.event("WARN", f"bn funding cache refresh failed: {e!r}")
-    try:   # DSQ d (insilico 11-28): forward ledger of scheduled delistings; reads the cached exchangeInfo only, no request
-        from scripts import delist_ledger
-        for sym in delist_ledger.record():
-            store.event("INFO", f"delist ledger: {sym} scheduled for delisting (deliveryDate set)")
-    except Exception as e:
-        store.event("WARN", f"delist ledger record failed: {e!r}")
     try:   # LBH c (insilico 11-29): first sight of new Binance perps (listing lead time), cached exchangeInfo only, no request
         from scripts import delist_ledger
         for sym in delist_ledger.record_listings():
