@@ -51,5 +51,29 @@
     ]
   },
   "group_band": 0.4,
-  "split_evidence": "SVB6 (insilico 2026-12-01, research/is3/svb_spec.json; design.md 2026-12-01 'The $1,000 split'): split@hl + split@bn $500 each (twins $100), targets = main / main_bn mix x main_scale x split_scale (AL2b on the pair, scripts.main_scale --write), ONE combined 25 % kill per group (kripto.live), 50/50 transfer outside the 40-60 band (group_band)."
+  "split_evidence": "SVB6 (insilico 2026-12-01, research/is3/svb_spec.json; design.md 2026-12-01 'The $1,000 split'): split@hl + split@bn $500 each (twins $100), targets = main / main_bn mix x main_scale x split_scale (AL2b on the pair, scripts.main_scale --write), ONE combined 25 % kill per group (kripto.live), 50/50 transfer outside the 40-60 band (group_band).",
+  "split_disaster": {
+    "books": [
+      "split@hl",
+      "split@bn"
+    ],
+    "base": 1000.0,
+    "start": "2026-12-01T21:00:00Z",
+    "bounds": [
+      [
+        "2026-12-31",
+        -0.083
+      ],
+      [
+        "2027-01-30",
+        -0.091
+      ],
+      [
+        "2027-03-01",
+        -0.094
+      ]
+    ],
+    "ack": null,
+    "evidence": "insilico SPW 12-01 (research/is3/spw.json): 2.5 % lower bounds of the x1.41 split replica's 2025-26 cumulative return at 30/60/90 d (20-d blocks); power vs zero edge .29 at 90 d: a DISASTER check (review the split's sizing/legs in the next research session), never a pass test. base = the books' start equity (first fills 12-01 ~20:55Z). scripts.health WARNs on a breach; set ack after the review."
+  }
 }

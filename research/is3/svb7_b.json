@@ -1,0 +1,6 @@
+{"bn_known_answer": {"targets": "sum(alloc x saved) x main_scale.main_bn 1.153 x split_scale 1.41 x $500", "gross_expected_usd": 302, "gross_held_usd": 206,
+  "exact_names": ["AKE","JCT","PUMP","ENA","HYPE","TRUMP","MMT","INIT","PIEVERSE","ADA"], "lot_or_min_rounded": {"BTC": [90.0, 60.5], "ETH": [-10.6, 0], "UNI": [-12.7, -9.9], "AVAX": [11.2, 6.6], "EVAA": [9.6, 8.8], "LINK": [-8.1, 0]},
+  "below_5usd_dropped": 17},
+ "twins": {"small:split@hl": {"deployed": 0.49, "names": [2, 14]}, "small:split@bn": {"deployed": 0.49, "names": [4, 14]}, "svb3_expected_mean": 0.70, "twin_check": "OK"},
+ "group_meta": {"group_split_peak": 1000.10, "group_small_split_peak": 200.06, "equals_member_sum_at_start": true},
+ "verdict": "plumbing correct; BN half holds 68 % of its target gross on day 1 (BTC lot $60 is the main gap); twins .49 deployed on day 1 vs .70 mean in SVB3: re-measure in c"}

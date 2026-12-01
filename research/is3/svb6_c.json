@@ -1,0 +1,5 @@
+{"config": {"split_scale": 1.41, "alloc_books": {"main": {"split@hl": 500}, "main_bn": {"split@bn": 500}}, "kill_groups": ["split", "small_split"], "group_band": 0.4},
+ "code": ["kripto/paper.py group_transfer_plan + apply_transfer", "kripto/live.py 40-60 transfer in group_kills", "scripts/live_vs_backtest.py split replays (virtual row dropped)", "scripts/twin_check.py + twin_deployed.py mappings", "scripts/dash.py group line", "scripts/health.py any *_disaster clock (SPW c)"],
+ "tests": "pytest 315 passed", "design_md": "2026-12-01 'The $1,000 split' entry appended",
+ "trader_run": "2026-12-01 20:51Z start, Result=success ExecMainStatus=0; split@hl 14 fills $368, split@bn 14 fills $206, twins 2 + 4 fills; kripto-live + kripto-ladder restarted",
+ "first_fills_vs_replica": "see svb7_a.json / svb7_b.json (exact for names above the venue minimums)"}

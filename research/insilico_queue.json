@@ -14629,7 +14629,7 @@
    "group": "T",
    "title": "BUILD the steady-vol split book from research/is3/svb_spec.json (all research, pieces and checklist done 12-01): wiring, config, design.md entry, trader run",
    "src": "SVT/SPLT/SPLM/SVB1-5/SPF 12-01; owner 11-30: money in live paper books fast",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T19:40",
    "sessions": 1,
    "forms": [
@@ -14652,10 +14652,16 @@
     {
      "id": "c",
      "what": "c: config: risk.json alloc_books / kill_groups / split_scale; design.md entry from svb_spec's draft; live_vs_backtest replays the split books (drop the virtual row); 40-60 rebalancing as paper transfers; pytest, trader run, first fills checked against the replica",
-     "status": "planned"
+     "status": "done",
+     "result": "risk.json alloc_books/kill_groups (+twins)/split_scale 1.41/group_band .4; live.py 40-60 paper transfers (test); live_vs_backtest split replays; twin mappings; dash line; design.md entry; pytest 315; trader run success 20:51Z, split books traded (HL 14 fills, BN 14, twins 2+4), first fills = targets exactly above venue minimums (SVB7 a/b)",
+     "date": "2026-12-01",
+     "evidence": "svb6_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "the $1,000 split (split@hl + split@bn $500, x1.41, one combined 25 % kill, 40-60 transfers, $100 twins) trades live from 12-01 20:55Z; first fills match the spec exactly above venue minimums",
+   "closed": "2026-12-01"
   },
   {
    "id": "SVB7",
@@ -14663,8 +14669,8 @@
    "group": "T",
    "title": "Split books live plumbing check: first fills vs replica x split_scale, twins, group meta",
    "src": "SVB6 c 12-01 (built); CLAUDE.md lesson: a new tracker needs a known-answer check before its verdicts count",
-   "status": "wip",
-   "due": "2026-12-01T20:52",
+   "status": "todo",
+   "due": "2026-12-04T06:00",
    "sessions": 1,
    "forms": [
     {
@@ -14678,7 +14684,10 @@
     {
      "id": "b",
      "what": "b: twins: small:split@hl / small:split@bn deployed share vs SVB3's .70 and twin_check clean; group_split / group_small_split meta peaks == sum of member equity at start",
-     "status": "planned"
+     "status": "done",
+     "result": "BN known answer: split@bn == targets x 1.153 x 1.41 x $500 on 10 names exactly; BN lot/min rules round BTC 90->60.5 (one lot ~$60), ETH ($20 min), UNI/AVAX/EVAA/LINK; held gross 206 of 302. Twins deployed .49/.49 day 1 (SVB3 mean .70), twin_check OK; group peaks 1000.10 / 200.06 = member sums. Plumbing correct",
+     "date": "2026-12-01",
+     "evidence": "svb7_b"
     },
     {
      "id": "c",
@@ -14686,7 +14695,8 @@
      "status": "planned"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "defer_why": "c needs >= 3 live days of the split books"
   },
   {
    "id": "SPW",
@@ -14694,7 +14704,7 @@
    "group": "T",
    "title": "Split disaster clock: pre-written 30/60/90-d lower bounds for the built split, with power",
    "src": "SVB6 12-01; MBD/PWR precedent for main_bn (risk.json main_bn_disaster); lesson: a forward clause needs its power first",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T20:52",
    "sessions": 1,
    "forms": [
@@ -14717,10 +14727,16 @@
     {
      "id": "c",
      "what": "c: wire it: risk.json split_disaster (book group, base = first combined equity after the first fills, bounds) + health WARN through the existing main_bn_disaster code generalised to a list; test",
-     "status": "planned"
+     "status": "done",
+     "result": "risk.json split_disaster (books split@hl+split@bn, base 1000 at 12-01 21:00Z, bounds -8.3/-9.1/-9.4 % to 12-31/01-30/03-01); health.py now reads every *_disaster clock (group = members summed per live tick, ticks missing a member skipped); test; live check: ret -.05 %, no breach",
+     "date": "2026-12-01",
+     "evidence": "spw"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "split disaster clock written before live data: 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d, no power (.29) so a review trigger only; health WARNs",
+   "closed": "2026-12-01"
   }
  ]
 }
