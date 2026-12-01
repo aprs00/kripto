@@ -1,0 +1,12 @@
+{
+ "days": 19,
+ "from": "2026-11-13",
+ "to": "2026-12-01",
+ "corr_split": 0.9,
+ "te_bp_per_day": 79.8,
+ "live_ret%": -3.6,
+ "replica_ret%": -6.48,
+ "corr_hl": 0.96,
+ "corr_bn": 0.86,
+ "replica_note": "scripts.live_vs_backtest --main --daily (point-in-time configs, apply_risk, live's 4h bars); split = .5/.5 x 1.42 from 11-13 (first day both books held positions)"
+}

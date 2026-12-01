@@ -14192,7 +14192,7 @@
    "group": "T",
    "title": "SVB prechecks: live evidence for the steady-vol split before the build (virtual scaled line with a combined kill), the build spec card, and the replica check",
    "src": "SVT/SPLT 12-01 (x1.42 split, combined kill), backlog SVB",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T19:11",
    "sessions": 1,
    "forms": [
@@ -14215,10 +14215,16 @@
     {
      "id": "c",
      "what": "c: replica: the backtest's scaled split on the live days (11-10..) vs the virtual live line (corr, tracking error), so the build starts with a tracker that already matches",
-     "status": "planned"
+     "status": "done",
+     "result": "replica = live_vs_backtest --main --daily (point-in-time configs, apply_risk) .5/.5 x1.42, 11-13..12-01 (19 d): corr .90, TE 80 bp/day, live -3.60 % vs replica -6.48 %; per half corr HL .96 / BN .86: the split's tracking error is main_bn's (LVF judges it 12-13). The build can reuse live_vs_backtest's main replays x split_scale",
+     "date": "2026-12-01",
+     "evidence": "svbp_c"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "build prerequisites ready: live virtual line (split_line x1.42, combined kill), spec card svb_spec.json, replica tracks (corr .90; main_bn is the noisy half). The build itself = backlog SVB (research session)",
+   "closed": "2026-12-01"
   },
   {
    "id": "HLT",

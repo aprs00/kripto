@@ -2804,3 +2804,4 @@ No chat records. The build is a research session's job; what can start NOW is th
  returns assumes s would not have changed the trades except by size, true up to min-order rounding. Change my mind: none here (tooling); c's tracker must match before any build.
 SVBP a: split_line scaled line + virtual combined kill (live x1.42: -3.70 %, dd -3.7 %). tests.
 SVBP b: research/is3/svb_spec.json (split@hl/@bn, group kill, run_books alloc_books, tracker).
+SVBP c (svbp_c.json): split replica from live_vs_backtest --main --daily x1.42: corr .90, TE 80 bp/d (main_bn's), live -3.6 vs replica -6.5 % on 19 d. CLOSED OPEN; SVB build ready for a research session.
