@@ -1,11 +1,11 @@
 {
  "mode": "dry",
- "x_days": 20,
- "x_coins_per_day": 173.3,
- "dx_days": 19,
- "dx_coins_per_day": 164.5,
+ "x_days": 23,
+ "x_coins_per_day": 173.9,
+ "dx_days": 22,
+ "dx_coins_per_day": 165.4,
  "window": [
   "2026-11-09 00:00:00+00:00",
-  "2026-11-28 00:00:00+00:00"
+  "2026-12-01 00:00:00+00:00"
  ]
 }

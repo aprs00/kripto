@@ -2736,3 +2736,11 @@ No chat records. The 6-h sleeve is the largest lever found for main_bn (DQR3), b
 Decision (written before reading the numbers): DSR >= .95 on 2025-26 at N 250 -> backlog DQW gets a ready step-entry WF design for the next research session; .90-.95 -> design + 'thin margin';
  < .90 -> no WF; the forward clause stays the route. Also report DSR at N 97 (WF count only) beside, never used to decide.
 DQWS (is3_dqws.py, dqws.json): clean 2025-26 SR 1.89 (x2 1.83), +53 %/yr, DD -10, but 24 event days -> DSR .37 at N 250 (.56 at N 97). Rule: < .90 -> no WF. CLOSED OPEN; forward clause is the route.
+
+## DQMG migrations look like delistings to the live ledger (think-through 11:0x UTC 12-01, before any run)
+No chat records. The research population (dqn.json) is Binance's delisting NOTICES; the live trigger is ANY deliveryDate on a TRADING perp. Token swaps / rebrands / 1000x redenominations
+ (MATIC->POL, RNDR->RENDER, FTM->S style) settle the old perp with a deliveryDate while a successor lists; holders are not forced sellers (they get the new token), so there is no reason for the
+ post-notice dump, and the book would put .311 of equity short into noise (sd ~10 %/event -> ~3 % of book per event). Unstated: Binance often lists the successor BEFORE the old perp settles, so a guard
+ can see it live; a 1000x redenomination keeps the base asset name with a 1000 prefix. Change my mind: 0 migrations among the 137 settled perps -> no guard needed (note it); >= 1 with no down-drift -> c.
+DQMG (is3_dqmg.py, dqmg_a/b.json): auto successor match found 0 (method miss: FTM->S S+10 d, MKR->SKY 1:24000, old symbols vanish from exchangeInfo). Hand labels: 8 migrations, all in dqn's notices
+ (same population live/research); 6-h at step +5.4 %/event, 8/8 > 0 vs delistings +7.7 %. Guard condition not met (c skipped). CLOSED OPEN: migrations are tradable events, not a fault.

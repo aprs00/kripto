@@ -13845,6 +13845,45 @@
    "verdict": "OPEN",
    "reason": "no gate WF now: clean-sample SR 1.89 but DSR .37 at the family N 250 (.56 at WF-only N 97); sparse (24 event days) and too short; forward clause is the route (~14 months), shadow + twin keep trading",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQMG",
+   "prio": 1.2,
+   "group": "T",
+   "title": "delist_short guard: Binance migrations/rebrands also set a deliveryDate (old perp settles, a successor lists); the live ledger cannot tell them from delistings, so the books (6-h at .311/event) would short a token swap",
+   "src": "DQV2/DQRB (ledger = live trigger); standing lesson 'compare research inputs with live inputs' (dqn.json = delisting NOTICES only, live = every deliveryDate)",
+   "status": "closed",
+   "due": "2026-12-01T11:01",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: census: every SETTLING USDT perp in the cached exchangeInfo (137): successor = a perp onboarded within [S-45 d, S+7 d] whose overlapping daily returns correlate > .9 (or price ratio a power of 10 within 5 % across the gap); count migrations vs delistings, cross-check with dqn.json notices",
+     "status": "done",
+     "result": "census of 136 SETTLING perps in exchangeInfo: the automatic successor match (corr/power-of-10 within S-45..S+7 d) found 0, a miss not a fact (FTM->S listed S+10 d, MKR->SKY 1:24000, MATIC/RNDR/EOS absent from exchangeInfo); hand labels instead: 8 confident migrations (AGIX, OCEAN, GAL, MATIC, KLAY, BNX, EOS, MKR) are ALL inside dqn.json's 91 Binance notices -> research and live populations are the same (both include swaps)",
+     "date": "2026-12-01",
+     "evidence": "dqmg_a"
+    },
+    {
+     "id": "b",
+     "what": "b: the delist_short S-24h and 6-h-style drift on migration events (proxy entry S-96h / S-72h, daily+hourly bars) vs delisting events at the same proxy: does a migration drift down at all?",
+     "status": "done",
+     "result": "migrations (hand labels, uncertain) at step entry n 8: 6-h mean +5.4 % median +6.4 %, worst +0.5 % (8/8 > 0); S-24h +5.0 / +9.1 %; delistings n 51: 6-h +7.7 / +7.3 %, worst -32 %. Migrations also drift down after the notice (smaller): no reason to skip them",
+     "date": "2026-12-01",
+     "evidence": "dqmg_b"
+    },
+    {
+     "id": "c",
+     "what": "c: if migrations exist: a live guard written from a only (e.g. skip a deliveryDate event when exchangeInfo has a PENDING_TRADING/TRADING perp onboarded within 45 d whose baseAsset shares a prefix or whose price ratio is a power of 10), its false-skip rate on the 91 real delisting notices, test; build in delist_short/ledger only if false-skip = 0 and >= 1 migration caught",
+     "status": "skipped",
+     "result": "pre-written condition for a guard (>= 1 migration with no down-drift) not met: 8/8 migrations profitable at 6 h; a guard would cut ~13 % of events that earn +5 %/event",
+     "date": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "no guard needed: Binance announces migrations as perp delistings, so they are already in the research population (8 of 91 notices, hand labels) and the live ledger sees them the same way; they also drift down after the notice (6-h +5.4 %/event, 8/8 > 0) -> keep trading them",
+   "closed": "2026-12-01"
   }
  ]
 }

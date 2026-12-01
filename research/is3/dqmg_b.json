@@ -1,0 +1,89 @@
+{
+ "migration": {
+  "notice_hourly_uncrowded": {
+   "n": 8,
+   "mean%": 3.8,
+   "median%": 9.4
+  },
+  "step_S24": {
+   "n": 8,
+   "mean%": 5.0,
+   "median%": 9.1
+  },
+  "step_6h": {
+   "n": 8,
+   "mean%": 5.4,
+   "median%": 6.4,
+   "worst%": 0.5
+  }
+ },
+ "delisting": {
+  "notice_hourly_uncrowded": {
+   "n": 57,
+   "mean%": 8.7,
+   "median%": 9.1
+  },
+  "step_S24": {
+   "n": 51,
+   "mean%": 11.5,
+   "median%": 14.0
+  },
+  "step_6h": {
+   "n": 51,
+   "mean%": 7.7,
+   "median%": 7.3,
+   "worst%": -32.1
+  }
+ },
+ "migration_events": {
+  "AGIXUSDT": {
+   "pnl_N": 0.0908,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.08294
+  },
+  "BNXUSDT": {
+   "pnl_N": -0.0532,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.0054
+  },
+  "EOSUSDT": {
+   "pnl_N": 0.0967,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.08493
+  },
+  "GALUSDT": {
+   "pnl_N": -0.2698,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.1065
+  },
+  "KLAYUSDT": {
+   "pnl_N": 0.0164,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.0085
+  },
+  "MATICUSDT": {
+   "pnl_N": 0.1158,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.01985
+  },
+  "MKRUSDT": {
+   "pnl_N": 0.2033,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.04935
+  },
+  "OCEANUSDT": {
+   "pnl_N": 0.1013,
+   "bucket": "-10..5",
+   "exact": true,
+   "h6": 0.07797
+  }
+ },
+ "labels": "hand labels from memory (token swaps/rebrands/mergers announced by Binance as perp delistings), uncertain; FXS (possible FRAX rebrand) excluded from both groups"
+}
