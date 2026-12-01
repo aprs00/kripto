@@ -2876,3 +2876,10 @@ No chat records. Live twin BN account ($100) has no ladder (2.9 % = $2.90 < $5 m
  ladder's best days, so the cap costs some P&L. Change my mind: capped sleeve SR gain < .15 in either sample -> twin runs without a ladder (rule c written at refill).
 SLT2P a-c (is3_slt2p.py, slt2p.json): N5 per-minute cap at 5 % ($5): max open 9 -> 22.5 % worst standalone (E2d-safe); twin SR 2.42->2.64 / 1.39->1.71, P(kill 1y) .234->.168 confirm. Rule c passes -> build (SLT3).
 SLT2P a-c: built ladder small mode (max(5 %, min) rounded UP, <= 5.5 %, cap 5/min) after the test showed $5.00 rounds below the minimum. CLOSED FEATURE.
+
+## LCS ladder cap-and-size for every sleeve (think-through 23:1x UTC 12-01, before any run)
+No chat records. E2d sizes the ladder by its worst case: all open positions -50 % at once must stay inside the 25 % kill. Uncapped, max open = 16 (4 held + a 12+ batch) -> 2.9 %.
+ Capping new fills at 5 a minute bounds open at 9 -> 5.5 % at the same worst case. The cap drops 14 % of fills (the 6th+ of a cascade batch, which LD1/LD2 found earn less), so expected
+ sleeve P&L ~ x1.7. Unstated: a bigger sleeve also adds daily vol to main_bn/split@bn (ladder worst day x1.9), and the realistic tail is a cascade where the 5 kept fills keep falling;
+ the mark-low path (account_path) shows that. Fair base: equal worst-case bound; tail base: uncapped at a size with the same ann %. Rule c written at refill.
+ Change my mind: split SR gain < .1 in either sample (the sleeve is small vs the split's vol) -> no change.

@@ -14937,6 +14937,34 @@
    "verdict": "FEATURE",
    "reason": "rule c passed (twin SR +.22/+.32, P(kill 1y) .23->.17); built: ladder.py small mode for books whose 2.9 % order < $5 (= small:split@bn): max(5 %, symbol min) rounded UP to the step, skipped above 5.5 % of equity, <= 5 new fills per minute; test; kripto-ladder restarted",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LCS",
+   "prio": 1.5,
+   "group": "T",
+   "title": "Ladder cap-and-size for every sleeve: <= 5 new fills/min lets the order size rise 2.9 % -> 5.5 % at the SAME E2d worst case (9 open x .5 x 5.5 % = 24.75 % vs 16 open x .5 x 2.9 % = 23.2 %)",
+   "src": "SLT2P 12-01 (slt2p.json: N5 keeps 86 % of fills, 91 % of sleeve P&L); LD2 11-26 reported cap 5 -> 10 % from the wrong bound (slots, not batch)",
+   "status": "wip",
+   "due": "2026-12-01T22:51",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: sleeve at (2.9 %, uncapped) vs (5.5 %, N5) vs (5 %, N5): ann %, booked SR, worst day, mark-low intraday mdd (is3_e2risk.account_path), explore 2021-24 / confirm 2025-26; the fair base is equal worst-case bound, plus a return-matched base (uncapped at the size giving N5-5.5 %'s ann %) for the tail",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: $1,000 split (SLT series, split_live_lad) and main_bn+sleeve with each sleeve: SR, mdd, P(kill 1y) explore 2023H2-24 / confirm 2025-26",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written now: switch every sleeve to (5.5 %, N5) only if b's split SR gain >= .1 in BOTH samples, P(kill 1y) not higher, and a's mark-low mdd of the sleeve not worse than -1.5x uncapped 2.9 %'s; else live stays 2.9 % uncapped",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
