@@ -2643,3 +2643,9 @@ Change my mind: confirm SR with the early exit >= S-24h's + .1 AND worst event b
 DQX2 a/b (is3_dqx2.py, is3_dqx2_chk.py, dqx2_*.json): the post-notice dump runs ~6 h after entry, then bounces; entry delay costs 1.5-2 pp/event per hour (confirm 1 h t -4.9). 6-h exit (X frozen on explore = 6) confirm SR 1.90 vs 1.05
  on time, 1.37 vs .75 at 1 h late, .41 vs .63 at 2 h late. DQ4b (is3_dq4b.py): live 4h bars cost -1.87 pp/event on REAL notices; DQ4's +.03 came from S-96h proxies -> DQ4's own rule fires: hourly bars (backlog DQT).
  c skipped (round trips, DSS). CLOSED OPEN. My error 11-30: DQ4's verdict was taken on an event file that was rebuilt 7 minutes later; a result whose input file changes must be re-run.
+
+## DQM1 delist_short minutes after the notice (think-through 05:0x UTC 12-01, before any run)
+No chat records (source DQX2). The hourly path says the dump runs ~6 h after the first-full-hour close; the minute path says whether most of the move is in the first minutes (then a 5-min poll
+ is the build that matters and an hourly engine catches the tail of it) or spread over hours (then hourly bars are enough). Unstated: the first minutes after a notice are the most crowded, spreads blow out;
+ a fill at notice+5 min may cost 20-50 bp more than the model -> form a reports costs x2 and uses only the 77 exact-time notices. Who is on the other side: spot holders dumping into the perp/spot books, bots
+ shorting the announcement (we are not faster than them: the question is what is LEFT at 5/15/30/60 min). Change my mind: if notice+60 min captures >= 80 % of notice+5 min's 6-h P&L, the 5-min poll is not worth building.

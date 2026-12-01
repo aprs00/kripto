@@ -13323,7 +13323,10 @@
     {
      "id": "b",
      "what": "b: 6-h exit robustness on hourly data (no choice made here): by year, 2x costs, notice hour-of-day halves, X = 4/6/8 h reported beside the frozen 6, day-clustered t",
-     "status": "planned"
+     "status": "done",
+     "result": "66 uncrowded, hourly. On-time entry: exit +4/+6/+8 h mean 4.7/5.7/4.8 %, median 4.6/6.5/4.8, day-t 3.0/3.4/2.8 vs S-24h 7.9/9.1 (t 2.2); 2x costs -.3 pp only; 6 h by year 2024 6.7 / 2025 1.5 (median 4.0, t .1) / 2026 7.9 %; notice 00-11 UTC n 57 6.2 % vs 12-23 n 9 2.6 %. 1 h late: +4/+6/+8 h 2.3/3.1/-0.0 % (2025 negative), S-24h 5.5 %. Read: the early exit raises t and cuts tail/vol but gives up per-event mean, and at 1 h late it is fragile in X (8 h ~0: the h9 bounce trough). 2025 is weak for every exit. No choice made",
+     "date": "2026-12-01",
+     "evidence": "dqm1_b"
     },
     {
      "id": "c",
