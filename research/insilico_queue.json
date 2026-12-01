@@ -13618,6 +13618,62 @@
    "verdict": "OPEN",
    "reason": "plumbing verified end-to-end offline: a new deliveryDate is recorded, joins the universe and gets a short target in the same step; 6-h variant exits after first sight + 6 h; the step order is guarded by a test. Live proof waits for the first real notice (DQV)",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "DQV2",
+   "prio": 1.4,
+   "group": "T",
+   "title": "delist_ledger scores the NEW step-entry rule too (report only): the frozen clause stays on the hourly rule, but the books now trade step entry and the 6-h variant",
+   "src": "DQTB 12-01 (5b96750); scripts/delist_ledger.score_event; standing lesson 'a tracker changes with the rule it tracks'",
+   "status": "todo",
+   "due": "2026-12-01T06:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: score_event adds step-entry P&L (entry = close of the 1-min bar ending at first_seen + 5 min from fapi 1m klines, whitelisted; exit S-24h) and the 6-h variant (exit first_seen + 6 h), known-answer test on a synthetic minute series",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: table() prints both beside the frozen clause; DQP fixture events re-scored (hourly unchanged, new columns filled)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: pytest, trader run (scripts touched), retro note: the forward clause of delist_short6@bn reads the book's own fills, the ledger column is its replica (live vs replica gap = fill/latency fault)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "DQR3",
+   "prio": 2.0,
+   "group": "T",
+   "title": "delist_short6@bn as an overlay sleeve of main_bn (if its forward clause passes): alloc by the written equal-risk overlay rule, mix SR/DD, $200 twin",
+   "src": "DQM 11-30 (overlay rule, dqm.json), DQSC 12-01 (6-h spec at step entry)",
+   "status": "todo",
+   "due": "2026-12-01T06:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: daily P&L of the 6-h spec at step entry (dqsc legs) on the hourly->UTC-day clock vs main_bn's frozen mix daily P&L (2024-26 common days): correlation, the overlay alloc by the DQM rule (sigma_leg / sigma_6h)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: mix + sleeve vs mix: SR, DD, worst day, by year (descriptive, seen events)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: $200 twin: per-event $ at that alloc vs the $5 minimum; gross cap check (main_bn gross + 8 x size)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
