@@ -195,3 +195,16 @@ def test_candidate_ladder_does_not_touch_main_book(lad):
     _hit(L, bn)
     assert tick(L, bn)["fills"] == 2
     assert not store.positions("main_bn")
+
+
+def test_books_adds_split_overlay_only_when_configured():
+    """SVB6 b: an alloc_books entry of main_bn (the split's Binance book) gets the ladder sleeve like main_bn; absent key = unchanged."""
+    from kripto import ladder as Lm
+    cfg = {Lm.ENTRY: {"status": "incubation", "alloc": 1.0}}
+    risk = {"start_equity": 1000.0, "shadow_equity": 2000.0, "small_equity": 200.0}
+    base = Lm.books(risk, cfg)
+    assert "split@bn" not in base and base[Lm.MAIN] == (None, 1.0)
+    risk["alloc_books"] = {Lm.MAIN: {"split@bn": 500}}
+    b = Lm.books(risk, cfg)
+    assert b["split@bn"] == (None, 1.0) and b["small:split@bn"] == (None, 1.0)
+    assert Lm.books(risk, {Lm.ENTRY: {"status": "candidate", "alloc": 0}}).get("split@bn") is None

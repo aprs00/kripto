@@ -63,6 +63,10 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
         out[MAIN] = (None, float(sc["alloc"]))
         if risk.get("small_equity"):
             out[f"small:{MAIN}"] = (None, float(sc["alloc"]))
+        for b in risk.get("alloc_books", {}).get(MAIN, {}):   # SVB6 b: the split's Binance book carries the same sleeve (svb_spec.json)
+            out[b] = (None, float(sc["alloc"]))
+            if risk.get("small_equity"):
+                out[f"small:{b}"] = (None, float(sc["alloc"]))
     return out
 
 
