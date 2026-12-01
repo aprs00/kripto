@@ -107,3 +107,27 @@ def test_pair_venue_prices_both_legs_from_this_ticks_marks(tmp_path, monkeypatch
     assert P.book_venue("shadow:f@pair") == "pair"
     with pytest.raises(RuntimeError):     # one venue missing -> no partial marks
         pv.marks({"hl": {"kPEPE": 0.01}})
+
+
+def test_group_kill_one_member_down_other_up_then_both_down(tmp_path, monkeypatch):
+    """SVB6 b: members of risk.kill_groups are never killed alone; the group is killed (both flattened, halted) on a confirmed combined breach."""
+    monkeypatch.setattr(P, "DB", tmp_path / "p.db")
+    s = P.Store(tmp_path / "p.db")
+    for b, c in (("split@hl", "X"), ("split@bn", "Y")):
+        s.ensure_book(b, 500.0)
+        s.x("update books set cash=0.0 where name=?", b)
+        s.x("insert into positions values(?,?,5.0)", b, c)
+    hl, bn, log, state = {"X": 100.0}, {"Y": 100.0}, [], {}
+    v = [_venue("hl", hl, log), _venue("bn", bn, log)]
+    risk = {"kill_drawdown": 0.25, "kill_groups": {"split": ["split@hl", "split@bn"]}}
+    live.tick(s, risk, v, state, now=0.0)
+    hl["X"], bn["Y"] = 60.0, 120.0                 # HL -40 % alone, BN +20 %: total -10 %
+    for t in (20.0, 40.0, 60.0):
+        out = live.tick(s, risk, v, state, now=t)
+        assert out["killed"] == [] and log == []
+    hl["X"], bn["Y"] = 30.0, 90.0                  # total 600 = -40 % of the group peak 1000
+    assert live.tick(s, risk, v, state, now=80.0)["killed"] == []      # first breach: wait
+    out = live.tick(s, risk, v, state, now=100.0)
+    assert set(out["killed"]) == {"split@hl", "split@bn"} and set(log) == {"split@hl", "split@bn"}
+    assert s.q("select halted from books where name in ('split@hl','split@bn')") == [(1,), (1,)]
+    assert json.loads(s.get_meta("group_split"))["peak"] == 1000.0

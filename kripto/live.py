@@ -90,11 +90,40 @@ def pair_venue(hl: HL, bn) -> Venue:
     return Venue("pair", marks, flatten, derived=True)
 
 
+def group_kills(store: P.Store, risk: dict, venues: list[Venue], state: dict, got: dict, out: dict) -> None:
+    """SVB6 b (insilico 2026-12-01, research/is3/svb_spec.json): ONE drawdown kill on the combined equity of each risk.kill_groups
+    group (the $1,000 split's HL and Binance books are one owner's money). Needs every member priced this tick (else no decision),
+    CONFIRM consecutive breaches (paper.group_kill_check); then every member is flattened through its own venue and halted.
+    Group peak/breach persist in meta `group_<name>`."""
+    for gname, members in risk.get("kill_groups", {}).items():
+        rows = [store.q("select halted from books where name=?", m) for m in members]
+        if any(not r for r in rows) or any(r[0][0] for r in rows):
+            continue
+        eqs = {}
+        for m in members:
+            mk, pos = got.get(P.book_venue(m)), store.positions(m)
+            eqs[m] = None if mk is None or any(mk.get(c, 0.0) <= 0 for c in pos) else P.book_equity(store, m, mk)[0]
+        gs = state.setdefault("groups", {}).setdefault(gname, json.loads(store.get_meta(f"group_{gname}") or "{}"))
+        fire, peak, dd = P.group_kill_check(eqs, gs, risk["kill_drawdown"], CONFIRM)
+        store.set_meta(f"group_{gname}", json.dumps(gs))
+        if not fire:
+            continue
+        with P.trade_lock():
+            store.event("ALERT", f"group {gname}: combined drawdown kill-switch at {sum(eqs.values()):.2f} (peak {peak:.2f}); flattening {members}")
+            for m in members:
+                v = next(x for x in venues if x.name == P.book_venue(m))
+                if store.positions(m):
+                    v.flatten(store, m, got[v.name])
+                store.x("update books set halted=1 where name=?", m)
+                out["killed"].append(m)
+
+
 def tick(store: P.Store, risk: dict, venues: list[Venue], state: dict, now: float | None = None) -> dict:
     """One pass over every open book. `state` carries breach counts and the last equity-row time between ticks."""
     now = time.time() if now is None else now
     out = {"ts": P.now_iso(), "open_books": 0, "worst_dd": 0.0, "nomark": 0, "killed": [], "errors": []}
     breach = state.setdefault("breach", {})
+    grouped = {m for g in risk.get("kill_groups", {}).values() for m in g}   # SVB6 b: killed together below, never one by one
     write_eq = now - state.get("eq_ts", 0.0) >= EQUITY_EVERY
     got: dict = {}
     for v in venues:
@@ -119,7 +148,7 @@ def tick(store: P.Store, risk: dict, venues: list[Venue], state: dict, now: floa
                 peak = eq
                 store.x("update books set peak=? where name=?", peak, name)
             out["worst_dd"] = round(min(out["worst_dd"], eq / peak - 1), 4)
-            if eq < peak * (1 - risk["kill_drawdown"]):
+            if name not in grouped and eq < peak * (1 - risk["kill_drawdown"]):
                 breach[name] = breach.get(name, 0) + 1
                 if breach[name] >= CONFIRM:
                     with P.trade_lock():
@@ -135,6 +164,7 @@ def tick(store: P.Store, risk: dict, venues: list[Venue], state: dict, now: floa
                 breach.pop(name, None)
             if write_eq or name in out["killed"]:
                 store.x("insert into equity values(?,?,?,?,?)", out["ts"], name, eq, gross, len(store.positions(name)))
+    group_kills(store, risk, venues, state, got, out)
     if write_eq:
         state["eq_ts"] = now
     store.set_meta("live_tick", json.dumps(out))
