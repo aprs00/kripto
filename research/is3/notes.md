@@ -2846,3 +2846,10 @@ No chat records. PWR showed main_bn's live evidence has no power within months; 
 SPW a/b (is3_spw.py, spw.json): split x1.41 2025-26 SR 2.28; 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d; zero edge passes 79-90 %, power .29 -> disaster check only. c: health generalised to every risk.json *_disaster (group = summed per tick), test.
 SVB7 a: split@hl fills == targets x .832 x 1.41 x 500 for every name >= $10; 17 small names dropped by the $10 minimum (held gross 332 of 478 expected, = SPL b's $500 cost).
 SVB7 a: split@hl fills == targets x .832 x 1.41 x 500 for every name >= $10; 17 small names dropped by the $10 minimum (held gross 332 of 478 expected, = SPL b's $500 cost).
+
+## SRU split books at $500: truncation (live) vs round-up (research) (think-through 21:1x UTC 12-01, before any run)
+No chat records. Found in SVB7 a/b: live split books drop every target below the venue minimum ($10 HL, $5+ BN per symbol), but is3_stk.run (behind SVT/SPL/SVB3's $500 numbers)
+ applied round_to_min (SMX: >= half the minimum placed AT it). So the split's 2.39 was measured under a rule live does not use. Expected: round-up keeps ~all names (deployed ~1), truncation
+ drops the long tail of small alt weights (~30 % of gross on day 1); the dropped names are mostly the diversified tail, so truncation should raise concentration and lower SR a little.
+ Unstated: round-up over-weights the smallest names (SMXR: twin gross x1.36), adding vol; at $500 with x1.41 fewer names sit near the minimum than at $100. Rule b written before running.
+ Change my mind: truncation within .05 SR of round-up in both samples -> no live change, just restate numbers.

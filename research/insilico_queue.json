@@ -14737,6 +14737,34 @@
    "verdict": "FEATURE",
    "reason": "split disaster clock written before live data: 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d, no power (.29) so a review trigger only; health WARNs",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "SRU",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Split books at $500: live truncates sub-minimum targets, research (SVT/SPL/SVB3 via is3_stk.run) rounded them UP",
+   "src": "SVB7 a/b 12-01: split@hl holds 332/478, split@bn 206/302 of target gross; paper.rebalance round_min only for small: books; CLAUDE.md lesson: an execution parameter research takes must match live",
+   "status": "todo",
+   "due": "2026-12-01T21:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: replica x main_scale x 1.41 at $500 per venue, 2023H2-26 + explore/confirm: no minimum vs SMX round-up vs truncation (zero below the venue minimum): SR, ann, mdd, deployed share, corr with the no-minimum book",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: pre-written rule: round-up SR >= truncation SR - .05 in BOTH samples and deployed higher -> live alloc_books get round_min (research assumption made true); else restate SVT's split numbers at truncation and leave live",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: build whichever b picks: paper/venue_bn round_min for alloc_books + live_vs_backtest replay flag in the same commit; tests; trader run",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-01"
   }
  ]
 }
