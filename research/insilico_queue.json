@@ -13625,7 +13625,7 @@
    "group": "T",
    "title": "delist_ledger scores the NEW step-entry rule too (report only): the frozen clause stays on the hourly rule, but the books now trade step entry and the 6-h variant",
    "src": "DQTB 12-01 (5b96750); scripts/delist_ledger.score_event; standing lesson 'a tracker changes with the rule it tracks'",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-01T06:00",
    "sessions": 1,
    "forms": [
@@ -13648,10 +13648,16 @@
     {
      "id": "c",
      "what": "c: pytest, trader run (scripts touched), retro note: the forward clause of delist_short6@bn reads the book's own fills, the ledger column is its replica (live vs replica gap = fill/latency fault)",
-     "status": "planned"
+     "status": "done",
+     "result": "pytest 296 passed; trader 10:50-11:15 success (status 0) with score_event_step in; retro note in prompts/research.md (6-h clause judged on the book's fills, ledger step 6h column = replica; gap > ~1 pp = fault)",
+     "date": "2026-12-01",
+     "evidence": "dqv2"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "FEATURE",
+   "reason": "delist_ledger scores step entry (S-24h and 6-h) beside the frozen hourly clause, report only; 77/77 past notices equal the research replay; trader run OK",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQR3",
