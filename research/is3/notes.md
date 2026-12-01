@@ -2689,3 +2689,5 @@ DQE2E (test_dqe2e_...): offline chain exchangeInfo -> ledger -> universe -> same
 LMP b rule (written 05:4x before the full explore sample; 18 explore events were seen in a partial bug-check run): direction = sign of explore's pooled median at the horizon with the largest
  |launch median - placebo median| among 30/60/120/360 min, only if that gap >= 2 pp AND the explore day-clustered t >= 2; entry t0 + 5 min, exit at that horizon; confirm (2025+) one look with
  2 x (5 bp + 25 bp launch slippage). Else form b is skipped as 'no explore effect'.
+LMP a (is3_lmp_dl.py, is3_lmp.py, lmp_a.json): 535 launches, short from t0+5 min: medians within .65 pp (explore) / 1.0 pp (confirm) of a +30-d placebo up to 6 h; means negative from squeezes (29/320 confirm < -30 % in 6 h).
+ b/c skipped by the pre-written rule. CLOSED OPEN (no effect before costs, one form). The launch-hour tail is the daily squeeze tail.

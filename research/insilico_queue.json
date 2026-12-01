@@ -13546,28 +13546,38 @@
    "group": "T",
    "title": "Binance new-perp launches in MINUTES: is there a short (or long) edge in the first hours after a perp opens, where daily listing shorts died of squeezes?",
    "src": "DQM1 12-01 (entry-timing lens: notice-driven drift sits in the first hours); LSX/LSB/LSH (daily/hourly listing shorts NO-GO: squeezes)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T06:00",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
      "what": "a: 1-min archives (data.binance.vision daily, launch day + next day, 1 req/s) for every bnall perp launch 2023-26 with >= $1M first-week volume: path from the first minute's close at +5/15/30/60 min, 2/6/24 h, by year; explore <= 2024 / confirm 2025+; placebo = the same coins 30 d later at the same clock time",
-     "status": "planned"
+     "status": "done",
+     "result": "535 Binance perp launches 2023-26 (1-min archives, 1 req/s), short from t0+5 min: explore n 215 medians 0.0/-.1/+.1/+.5/+1.1 % at 15/30/60/120/360 min vs placebo (same coin +30 d) -.0/+.0/+.1/+.2/+.5: largest gap .65 pp at 6 h; means negative (-.2..-.8 %) from a squeeze tail (6 h: 7 explore / 29 confirm events < -30 %). Confirm n 320 same picture (gap <= 1.0 pp). MDE ~2.2 pp on the mean at n 215 (sd ~11.5 % at 6 h). No minute-scale launch drift either way",
+     "date": "2026-12-01",
+     "evidence": "lmp_a"
     },
     {
      "id": "b",
      "what": "b: if a has a same-sign effect in explore beyond placebo: one frozen rule (entry minute and exit hour from explore's median path, pre-written like DQX2) -> confirm one look, costs x1/x2 (launch spreads), squeeze tail (share < -30 %)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "pre-written rule: no explore horizon with |launch - placebo median| >= 2 pp (max .65) -> no rule to confirm",
+     "date": "2026-12-01"
     },
     {
      "id": "c",
      "what": "c: if b passes: size by the DQM1 rule (worst event <= 10 % of book), book SR/DD, $200 twin; else diagnose (no drift, squeeze tail, costs)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "pre-written rule: no explore horizon with |launch - placebo median| >= 2 pp (max .65) -> no rule to confirm",
+     "date": "2026-12-01"
     }
    ],
    "added": "2026-12-01",
-   "defer_why": "is3-lmp unit downloading ~1,000 1-min archives at 1 req/s (~20 min)"
+   "defer_why": "is3-lmp unit downloading ~1,000 1-min archives at 1 req/s (~20 min)",
+   "verdict": "OPEN",
+   "reason": "no effect before costs: launch-hour paths match a same-coin placebo within .65 pp (explore) / 1.0 pp (confirm) at 15 min-6 h; short medians slightly positive but means negative from squeezes (9 % of confirm launches < -30 % in 6 h), the daily LSX verdict's tail at minute scale. One form only -> OPEN, not DEAD",
+   "closed": "2026-12-01"
   },
   {
    "id": "DQE2E",
