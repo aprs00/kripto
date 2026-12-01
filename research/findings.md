@@ -1086,6 +1086,7 @@ bnall 1d SR by year 2.80/−.10/2.05/1.09/.44/.26; monthly slope HAC t −1.0 (b
 No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's price edge has been ~0 for two years; 2022 had a similar lull → backlog FLX2 (pre-registered WF, forward days decide).
 ### T6P HL positioning precheck (2026-11-28 insilico, research/studies/is3_t6p.py) → T6b PRE-REGISTERED
 0 gaps in 453 hours, 38 accounts/snapshot but 14 % day-to-day overlap (3812 accounts). MDE of the daily rank IC: 28 d .096, 60 d .065 → explore 11-10..12-07, confirm 12-08..2027-02-05 untouched.
+- T6F 12-01 (FEATURE): T6E form b frozen before the explore end: within-day shuffle placebo + partial IC on the 7-d HL-BN funding spread (hl funding - bn funding_all; 173 of 174 x coins), known-answer tests (research/is3/t6f.json).
 
 
 ### SMXR dry-run of the SMX round-to-minimum rule (2026-11-28 insilico, research/studies/is3_smxr.py) → OPEN (shipped rule works; watch twin gross)
