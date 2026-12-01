@@ -2691,3 +2691,9 @@ LMP b rule (written 05:4x before the full explore sample; 18 explore events were
  2 x (5 bp + 25 bp launch slippage). Else form b is skipped as 'no explore effect'.
 LMP a (is3_lmp_dl.py, is3_lmp.py, lmp_a.json): 535 launches, short from t0+5 min: medians within .65 pp (explore) / 1.0 pp (confirm) of a +30-d placebo up to 6 h; means negative from squeezes (29/320 confirm < -30 % in 6 h).
  b/c skipped by the pre-written rule. CLOSED OPEN (no effect before costs, one form). The launch-hour tail is the daily squeeze tail.
+
+## DQR3 6-h delist variant as a main_bn overlay (think-through 06:0x UTC 12-01, before any run)
+No chat records. Descriptive, seen events: what the DQM overlay rule (alloc = min(1, mean leg vol in main_bn / sleeve vol at the cap)) would deploy if delist_short6's forward clause passes,
+ and whether mix+sleeve beats mix on SR and DD in 2024-26 (the only years with real notice times). Same clock as DQM (hour's open -> UTC day = bnall label). Unstated: a 6-h sleeve is flat ~97 % of days,
+ so its daily vol is lumpy; the alloc rule may give 1.0 and the twin's $ per event stays far above $5. Change my mind: mix+sleeve worse than mix in any of 2024/2025/2026 -> note it in the card.
+DQR3 (is3_dqr3.py, dqr3.json): 6-h sleeve alloc .549 by the DQM rule, corr -.02; main_bn mix SR .90 -> 1.75 (2024-26, seen), every year higher; $200 twin $34/event. CLOSED OPEN (deployment card).

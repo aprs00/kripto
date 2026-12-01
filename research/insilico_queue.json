@@ -13653,27 +13653,39 @@
    "group": "T",
    "title": "delist_short6@bn as an overlay sleeve of main_bn (if its forward clause passes): alloc by the written equal-risk overlay rule, mix SR/DD, $200 twin",
    "src": "DQM 11-30 (overlay rule, dqm.json), DQSC 12-01 (6-h spec at step entry)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-01T06:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: daily P&L of the 6-h spec at step entry (dqsc legs) on the hourly->UTC-day clock vs main_bn's frozen mix daily P&L (2024-26 common days): correlation, the overlay alloc by the DQM rule (sigma_leg / sigma_6h)",
-     "status": "planned"
+     "status": "done",
+     "result": "2024-01..2026-11-28 (1,063 days): 6-h sleeve at cap (.311/event, step entry) daily vol 24.1 % vs main_bn leg vol 13.3 % -> DQM rule alloc .549; corr with the mix -.018; active 3.3 % of days",
+     "date": "2026-12-01",
+     "evidence": "dqr3"
     },
     {
      "id": "b",
      "what": "b: mix + sleeve vs mix: SR, DD, worst day, by year (descriptive, seen events)",
-     "status": "planned"
+     "status": "done",
+     "result": "mix SR .90 (+19.1 %/yr, vol 21.3, DD -17.7) -> mix+sleeve 1.75 (+43.6 %/yr, vol 24.9, DD -19.2, worst day unchanged -8.4 %); by year 1.67->2.25 / .39->1.16 / .63->1.92: higher every year. Seen events (X, size bound, entry timing all from them): what a passed forward clause would deploy, not evidence it will pass",
+     "date": "2026-12-01",
+     "evidence": "dqr3"
     },
     {
      "id": "c",
      "what": "c: $200 twin: per-event $ at that alloc vs the $5 minimum; gross cap check (main_bn gross + 8 x size)",
-     "status": "planned"
+     "status": "done",
+     "result": "$200 twin $34/event at alloc .549 (> $5 min, every event placeable); max sleeve gross .85 (5 open x .311 x .549) on top of main_bn's mix (< 3)",
+     "date": "2026-12-01",
+     "evidence": "dqr3"
     }
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "verdict": "OPEN",
+   "reason": "descriptive deployment card: if delist_short6's forward clause passes (30 events, ~14 months), the DQM overlay rule puts it in main_bn at alloc .55 (uncorrelated, active 3 % of days); on seen 2024-26 notices main_bn's mix SR .90 -> 1.75, +19 -> +44 %/yr, every year higher. Not evidence of a pass",
+   "closed": "2026-12-01"
   }
  ]
 }
