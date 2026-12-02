@@ -1,0 +1,10 @@
+{
+ "book": "main_bn",
+ "since": "2026-12-02",
+ "spec": "MBN: k0 q3, rest at the close of the order's minute, fill on a trade-through > 3 bp from the next minute within 24 h, Binance 1-min archive, fees 5/2",
+ "fills_since": 4,
+ "minutes": {
+  "orders": 0
+ },
+ "run": "2026-12-02T14:41:51+00:00"
+}

@@ -269,7 +269,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   exchangeInfo status (`is3_lib.bn_delisted()`); the engine and the live books now settle delisted positions at the last price (bt.run settle_delisted, paper.settle_unmarked).
 * **A connection is not data; a heartbeat is not health.** Check that data arrives and that each source's last bar is recent (`scripts.data_status`);
   count restarts of auto-restarting services. A number that is legitimately small early on can hide a pipeline that will never grow it.
-* **"Nothing to do" is a fault.** An idle queue, a skipped session, a book that never trades: fix it in the session that sees it (11-26: InSilico idle 40 h).
+* **"Nothing to do" is a fault.** An idle queue, a skipped session, a book that never trades: fix it in the session that sees it (11-26: InSilico idle 40 h). A ledger that cannot reach a verdict at its data resolution (12-02: 4h maker bounds) is the same fault: fix the data, do not wait 60 days.
 * **No unwritten hold-backs** (design.md §4): a strategy that passes every written clause trades; run `scripts.held_back`. Write the advocate's case before leaving one out.
 * **A $200 number needs its deployed share:** min orders (HL $10, BN per symbol: BTC $50) leave the $200 twins mostly cash (11-28: small:main = BTC only,
   small:main_bn 3 of 31 names). Quote `small_acct_min` + `small_deployed`, never the one-band `small_acct` alone; check twins with `live_vs_backtest --main`.

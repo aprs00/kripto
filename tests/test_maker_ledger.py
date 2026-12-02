@@ -45,3 +45,21 @@ def test_hl_minute_replay_filled_from_the_next_minute_only():
     x.loc[ts.floor("1min") + pd.Timedelta(minutes=30), "l"] = 99.9       # 10 bp through, later: filled
     s = score(replay_minutes(fills, {"X": x}), HL_TAKER, HL_MAKER, HL_Q_BP)
     assert s["fill_share_notional"] == 1.0 and np.isclose(s["net_bp_per_unit"], 4.5 - 1.5 + 1.0)
+
+
+def test_bn_minutes_from_cache_no_network(tmp_path):
+    """MBN: the 1-min loader reads cached archive days (no request) and returns h/l/c on a UTC minute index; a buy is filled from the NEXT minute."""
+    from scripts.maker_ledger import load_bn_minutes, replay_minutes
+    t0 = pd.Timestamp("2026-11-20", tz="UTC")
+    idx = pd.date_range(t0, periods=2 * 1440, freq="1min", tz="UTC")
+    for d in ("2026-11-20", "2026-11-21"):
+        part = idx[idx.normalize() == pd.Timestamp(d, tz="UTC")]
+        lo = np.full(len(part), 100.0)
+        if d == "2026-11-20":
+            lo[11] = 99.9                                           # 10 bp through, at minute 00:11 (after the 00:10 order minute)
+        pd.DataFrame({"t": ((part - pd.Timestamp(0, tz="UTC")) // pd.Timedelta("1ms")).astype("int64"), "h": 100.0, "l": lo, "c": 100.0}).to_parquet(tmp_path / f"XUSDT-{d}.parquet")
+    m = load_bn_minutes(["X"], t0, t0 + pd.Timedelta("1D"), cache=tmp_path)
+    assert len(m["X"]) == 2880 and m["X"].index[0] == t0
+    f = pd.DataFrame({"ts": [t0 + pd.Timedelta("10min")], "coin": ["X"], "size": [1.0], "px": [100.0], "mid": [100.0], "slip_bps": [0.0]})
+    d = replay_minutes(f, m, q_bp=3.0)
+    assert np.isclose(d["thru_bp"].iloc[0], 10.0) and score(d)["fill_share_notional"] == 1.0

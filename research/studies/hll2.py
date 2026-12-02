@@ -142,7 +142,7 @@ def main():
         if len(g) < 2000:
             continue
         ev += events_for(g[["minute", "l", "c"]], bn, c)
-        j = g.set_index("minute")[["l", "c"]].join(bn, rsuffix="_bn", how="inner")
+        j = g.set_index("minute")[["l", "c"]].join(bn.add_suffix("_bn"), how="inner")
         r = (j["c"] / j["c_bn"]).rolling(1440, min_periods=720).median()
         gaps.append(((j["l"] / (j["l_bn"] * r) - 1) * 1e4).dropna())
     gp = pd.concat(gaps)

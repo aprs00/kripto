@@ -59,7 +59,10 @@ def replay_minutes(fills: pd.DataFrame, mins: dict[str, pd.DataFrame], now: pd.T
             continue
         side = float(np.sign(r["size"]))
         ext = float(w["l"].min()) if side > 0 else float(w["h"].max())
-        rows.append({"ts": r["ts"], "coin": r["coin"], "book": r.get("book"), "side": side, "notional": abs(r["size"] * r["px"]),
+        thru = side * (ref - (w["l"] if side > 0 else w["h"])) / ref * 1e4
+        hit = np.flatnonzero(thru.to_numpy() > q_bp)
+        fill_min = float((w.index[hit[0]] - m0) / pd.Timedelta("1min")) if len(hit) else np.nan   # minutes to the first trade-through (MBN)
+        rows.append({"ts": r["ts"], "coin": r["coin"], "book": r.get("book"), "side": side, "notional": abs(r["size"] * r["px"]), "fill_min": fill_min,
                      "thru_bp": side * (ref - ext) / ref * 1e4, "move24": side * (float(w["c"].iloc[-1]) / ref - 1) * 1e4,
                      "slip_bps": float(r["slip_bps"] or 0.0)})
     return pd.DataFrame(rows)
@@ -77,6 +80,7 @@ def score(d: pd.DataFrame, taker: float = TAKER, maker: float = MAKER, q_bp: flo
             "fill_share_notional": round(float(d.notional[fill].sum() / d.notional.sum()), 3),
             "move24_filled_bp": wavg(d.move24, fill), "move24_unfilled_bp": wavg(d.move24, ~fill),
             "net_bp_per_unit": round(float(nd.net.sum() / nd.n.sum()), 2),
+            **({"fill_min_q50_q90": [round(float(d.fill_min.quantile(q)), 1) for q in (.5, .9)]} if "fill_min" in d and d.fill_min.notna().any() else {}),
             "day_t": round(float(pdn.mean() / pdn.std(ddof=1) * np.sqrt(len(pdn))), 2) if len(pdn) > 2 else None,
             "share_days_pos": round(float((pdn > 0).mean()), 2)}
 
@@ -116,6 +120,41 @@ def load(book: str, since: str, until: str | None = None):
     return f, bars
 
 
+BN_1M_URL = "https://data.binance.vision/data/futures/um/daily/klines/{s}/1m/{s}-1m-{d}.zip"
+
+
+def load_bn_minutes(coins, start: pd.Timestamp, end: pd.Timestamp, cache: Path | None = None) -> dict[str, pd.DataFrame]:
+    """Binance 1-min OHLC from the public daily archive (data.binance.vision; one small zip per coin-day, cached; a day not yet
+    published is skipped, so the 24-h window check in replay_minutes drops the orders it would cut). MBN 2026-12-02."""
+    import io, time, urllib.request, zipfile
+    cache = cache or ROOT / "data" / "bn" / "maker_1m"
+    cache.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for c in coins:
+        parts = []
+        for d in pd.date_range(start.normalize(), end.normalize(), freq="D").strftime("%Y-%m-%d"):
+            fp, miss = cache / f"{c}USDT-{d}.parquet", cache / f"{c}USDT-{d}.missing"
+            if not fp.exists():
+                if miss.exists() and pd.Timestamp(d, tz="UTC") < pd.Timestamp.now(tz="UTC") - pd.Timedelta("3D"):
+                    continue
+                try:
+                    b = urllib.request.urlopen(BN_1M_URL.format(s=f"{c}USDT", d=d), timeout=30).read()
+                except Exception:
+                    miss.touch()
+                    continue
+                z = zipfile.ZipFile(io.BytesIO(b))
+                rows = [r.split(",") for r in z.read(z.namelist()[0]).decode().strip().splitlines() if r[:1].isdigit()]
+                pd.DataFrame({"t": [int(r[0]) for r in rows], "h": [float(r[2]) for r in rows], "l": [float(r[3]) for r in rows],
+                              "c": [float(r[4]) for r in rows]}).to_parquet(fp)
+                time.sleep(0.2)
+            parts.append(pd.read_parquet(fp))
+        if parts:
+            x = pd.concat(parts).drop_duplicates("t").sort_values("t")
+            x.index = pd.to_datetime(x["t"], unit="ms", utc=True)
+            out[c] = x[["h", "l", "c"]]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-11-29")
@@ -123,6 +162,7 @@ def main():
     ap.add_argument("--venue", default="bn", choices=("bn", "hl"))
     ap.add_argument("--book", action="append", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--minutes", action="store_true", help="Binance: replay on 1-min archive bars (MBN, T9Q-style k0 q3) instead of 4h bars")
     a = ap.parse_args()
     now = pd.Timestamp.now(tz="UTC")
     if a.venue == "hl":
@@ -141,6 +181,17 @@ def main():
     a.book = (a.book or ["shadow:flow@bn"])[0]
     a.out = "research/maker_forward.json" if a.out is None else a.out
     f, bars = load(a.book, a.since, a.until)
+    if a.minutes:
+        mins = load_bn_minutes(sorted(f["coin"].unique()), f["ts"].min(), now) if len(f) else {}
+        d = replay_minutes(f, mins, now=now, q_bp=Q_BP)
+        out = {"book": a.book, "since": a.since, "spec": "MBN: k0 q3, rest at the close of the order's minute, fill on a trade-through > 3 bp from the next minute "
+               "within 24 h, Binance 1-min archive, fees 5/2", "fills_since": int(len(f)), "minutes": score(d), "run": now.isoformat(timespec="seconds")}
+        print(json.dumps(out, indent=1))
+        if a.out:
+            p = (ROOT / a.out)
+            p = p.with_name(p.stem + "_1m.json") if a.out == "research/maker_forward.json" else p
+            p.write_text(json.dumps(out, indent=1) + "\n")
+        return
     out = {"book": a.book, "since": a.since, "spec": "k0 q3 skip, 24 h, 4h bars", "fills_since": int(len(f)),
            "conservative_first_bar_excluded": score(replay(f, bars, now=now)),
            "optimistic_first_bar_included": score(replay(f, bars, now=now, include_first=True)),

@@ -389,3 +389,8 @@ locked a coin for 60 min only when some book FILLED it; research (is3_e2 events_
 at a hit), common for a capped book, and the replay would have reported the resulting fills as 'live_only' (undiagnosed). Lock now = max(last fill, last hit);
 test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST klines every minute (~1,200 requests/h less on the shared IP).
 - 2026-12-02 (interactive): FOCUS RESET in CLAUDE.md + backlog F1-F5 (ladder, maker execution, HL-only data, effective-N DSR proposal, retire-for-focus); plumbing studies stopped. Why: sessions were auditing the project's own bookkeeping instead of raising after-cost return; owner 11-30/12-02.
+- 2026-12-02 (research 14:10): scripts.maker_ledger `--minutes` (Binance 1-min daily archive from data.binance.vision, cached in data/bn/maker_1m; known-answer test
+  without network) + `fill_min_q50_q90` on every minute replay; retro prompt now quotes the 1-min numbers. Why: the T9G 4h ledger was set up 11-28 with bounds that
+  CANNOT agree at 4h resolution (its own note said "expect undecided unless minute data settles it") and the retro was told to wait 60 order-days on it. The 1-min data
+  needed 15 min to fetch and settled it the same day (+4.1 bp/unit, 100 % fills). Lesson: a ledger whose verdict is blocked by data resolution is a tool fault to fix
+  now, not evidence to wait for.

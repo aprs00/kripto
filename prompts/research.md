@@ -104,6 +104,9 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
 * Maker forward ledger (T9G as a ledger, insilico T9W 2026-11-28): `.venv/bin/python -m scripts.maker_ledger` (frozen k0/q3 maker-at-the-touch replay of
   shadow:flow@bn's orders since 2026-11-29; conservative and optimistic 4h bounds). Commit research/maker_forward.json. Judge only at >= 60 order-days, and only
   if BOTH bounds agree in sign; history (T9P, 11-10..27): conservative -32, optimistic +4 bp/unit: the bounds disagree, so expect 'undecided' unless minute data settles it.
+  **Minute data settled it (MBN 2026-12-02):** also run `.venv/bin/python -m scripts.maker_ledger --minutes` (flow@bn -> research/maker_forward_1m.json) and
+  `... --minutes --book main_bn --since 2026-12-02 --out research/maker_forward_main_bn_1m.json` (Binance 1-min archive, cached in data/bn/maker_1m). These are the
+  numbers to quote; the 4h bounds stay only as the frozen T9G record. History: +4.1 bp/unit, 100 % filled, q90 fill 4.5-15 min. Watch fill share and q90 in volatile up-weeks.
   HL books (T9WH): `.venv/bin/python -m scripts.maker_ledger --venue hl` (main + shadow:blend_nested on HL 1-min paths, T9Q k0/q5) -> research/maker_forward_hl.json;
   history +3.9 bp/unit with ~100 % fills; judge at >= 60 order-days that include a high-vol week (the risk is the rare unfilled runaway, not the mean).
 * Squeeze ledger (insilico SQT/SQF 2026-11-30): `.venv/bin/python -m scripts.squeeze_ledger --json research/squeeze_forward.json` (every BN book: 4h checks where a short drifted > 2x its

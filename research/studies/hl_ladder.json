@@ -64,5 +64,54 @@
    }
   },
   "generated": "2026-11-27T07:13Z"
+ },
+ "confirm": {
+  "sample": "confirm",
+  "all": {
+   "n": 8,
+   "days": 2,
+   "coins": 8,
+   "mean_net_bp": -393.9,
+   "median_net_bp": 23.6,
+   "mean_gross_bp": -382.9,
+   "hit": 0.75,
+   "day_t": -0.82,
+   "top3_day_share": NaN
+  },
+  "top_coins": {
+   "BTC": {
+    "count": 1,
+    "mean": 0.0016
+   },
+   "ENA": {
+    "count": 1,
+    "mean": 0.0075
+   },
+   "ETH": {
+    "count": 1,
+    "mean": 0.0
+   },
+   "FARTCOIN": {
+    "count": 1,
+    "mean": -0.0177
+   },
+   "PUMP": {
+    "count": 1,
+    "mean": 0.016
+   },
+   "SOL": {
+    "count": 1,
+    "mean": 0.0031
+   },
+   "UNI": {
+    "count": 1,
+    "mean": 0.006
+   },
+   "WLFI": {
+    "count": 1,
+    "mean": -0.3317
+   }
+  },
+  "generated": "2026-12-02T14:12Z"
  }
 }

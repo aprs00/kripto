@@ -1,6 +1,6 @@
 {
   "tsmom": {
-    "status": "candidate",
+    "status": "retired",
     "alloc": 0.0,
     "params": {
       "lookbacks": [
@@ -13,7 +13,7 @@
       "top_n": 12,
       "target_vol": 0.3
     },
-    "note": "2026-11-08: BN WF OOS SR 1.26 (all years +), HL WF OOS SR 0.55/0.51, HL grid median 0.89 (16/16 >0). Fails HL gate -> shadow only. | 2026-11-09 T0 re-run (fixed code): HL OOS 0.43 (grid med 0.47, 12/12>0), BN 1.31; concentrated HL 0.55 (med 0.90, 16/16), BN 1.03. Still fails HL gate. bnall 1d OOS 0.97 (12/12>0). | 2026-11-09 v2 (tranches, band 0.01, $1,000 book): HL 1d OOS 0.08 (grid med 0.58), bnall 0.65 (med 0.96). Weak alone; kept as a blend leg and for tracking."
+    "note": "2026-11-08: BN WF OOS SR 1.26 (all years +), HL WF OOS SR 0.55/0.51, HL grid median 0.89 (16/16 >0). Fails HL gate -> shadow only. | 2026-11-09 T0 re-run (fixed code): HL OOS 0.43 (grid med 0.47, 12/12>0), BN 1.31; concentrated HL 0.55 (med 0.90, 16/16), BN 1.03. Still fails HL gate. bnall 1d OOS 0.97 (12/12>0). | 2026-11-09 v2 (tranches, band 0.01, $1,000 book): HL 1d OOS 0.08 (grid med 0.58), bnall 0.65 (med 0.96). Weak alone; kept as a blend leg and for tracking. | 2026-12-02 research: RETIRED for focus (owner focus reset F5): generic trend (focus reset: no new trend variants), pick .08 fails the pick clause, and it is already a leg of blend/blend_nested. History kept in the ledger."
   },
   "xsmom": {
     "status": "retired",
@@ -34,14 +34,14 @@
     "note": "2026-11-08: BN WF OOS SR 1.35 (funding +15%/yr, all years +); needs breadth (top_n 30). HL test pending full funding history. | 2026-11-08 HL WF OOS SR -0.58, grid median -0.68 (3/12 >0): funding +6.5%/yr but price leg SR -0.66 (high-funding HL names keep squeezing up). Does NOT transfer from Binance -> retired. | 2026-11-09 T0 re-run confirms: HL OOS -0.89 (med -0.34, 2/12>0), BN 1.06. Stays retired."
   },
   "listing_short": {
-    "status": "candidate",
+    "status": "retired",
     "alloc": 0.0,
     "params": {
       "skip_days": 1,
       "hold_days": 60,
       "min_dv": 1000000
     },
-    "note": "2026-11-09: T2 new-listing short, BTC-beta hedged. HL 1d WF OOS 0.75 (2.95y), grid med 1.11 (9/9>0); cfg(1,60) band0.005 SR 1.57 corr BTC -0.06. bnall WF 1.08 is a band artifact (corr BTC 0.63); at band 0.005 SR 0.44. Fails gate (HL<0.8, DSR). Shadow only; params = current WF choice. | 2026-11-09 v2 (tranches, band 0.01, $1,000 book): HL 1d OOS 0.89 (med 1.34, 9/9, worst 1.33); bnall 0.86 (corr BTC 0.00 at band 0.01: the old band artifact is gone)."
+    "note": "2026-11-09: T2 new-listing short, BTC-beta hedged. HL 1d WF OOS 0.75 (2.95y), grid med 1.11 (9/9>0); cfg(1,60) band0.005 SR 1.57 corr BTC -0.06. bnall WF 1.08 is a band artifact (corr BTC 0.63); at band 0.005 SR 0.44. Fails gate (HL<0.8, DSR). Shadow only; params = current WF choice. | 2026-11-09 v2 (tranches, band 0.01, $1,000 book): HL 1d OOS 0.89 (med 1.34, 9/9, worst 1.33); bnall 0.86 (corr BTC 0.00 at band 0.01: the old band artifact is gone). | 2026-12-02 research: RETIRED for focus (owner focus reset F5): DSR .36, grid avg missing: no route to a gate; it is a leg of blend/blend_nested. History kept in the ledger."
   },
   "xsmom_k": {
     "status": "retired",
@@ -103,14 +103,14 @@
   "xsmom@bn": {
     "strategy": "xsmom",
     "venue": "bn",
-    "status": "candidate",
+    "status": "retired",
     "alloc": 0.0,
     "params": {
       "lookback": 28,
       "every_days": 1,
       "cap": 0.05
     },
-    "note": "2026-11-09 v2: broad x-sec momentum needs ~30 names, impossible at $200, executable at $1,000 (min order 1% of equity). bnall 1d WF OOS 1.34 / 6.1y (DSR 0.85, grid med 1.15, 12/12 >0; worst 1.03 = one day late). Fails: DSR < 0.9 and HL is negative (-0.09). Shadow only. | M1 2026-11-12: incubation = main-book best estimate (design.md 2026-11-10 rule: venue OOS > 0.8 and robust.worst > 0; components of an included blend are not added again). Not a funding recommendation. main_bn = flow@bn + xsmom@bn + blend@bn, 1/3 each; xsmom_k@bn subsumed by blend@bn. | 2026-11-17 R1: per-name alt cap 5% (strategies.alt_cap) adopted by the pre-registered rule in research/batches/2026-11-17_r1.json (confirm 2023-07+: xsmom SR 1.61 vs 1.69, mdd -14.4 vs -16.0; flow 1.24 vs 1.19, mdd -21.2 vs -21.8; xsmom_k 1.23 vs 1.37, mdd -10.0 vs -14.8). Risk limit, not edge. | M1 re-derivation 2026-11-26 (clean TF1 numbers, fixed rule design.md 2026-11-12/11-17): bnall qualifiers flow 1.45/1.36/1.20, xsmom 1.27/1.43/1.27, blend 1.35/1.05, blend_nested 1.17/0.99 (pick/avg/worst); tsmom, xsmom_k = blend components. The rule's 'of two blends the hindsight-free one is used' had been applied on HL (11-12) but not on Binance; applied now: blend@bn -> blend_nested@bn, and xsmom is one of blend_nested@bn's current components, so xsmom@bn is not added again. main_bn = flow@bn 1/2 + blend_nested@bn 1/2. Not a funding recommendation. -> candidate (shadow book continues)."
+    "note": "2026-11-09 v2: broad x-sec momentum needs ~30 names, impossible at $200, executable at $1,000 (min order 1% of equity). bnall 1d WF OOS 1.34 / 6.1y (DSR 0.85, grid med 1.15, 12/12 >0; worst 1.03 = one day late). Fails: DSR < 0.9 and HL is negative (-0.09). Shadow only. | M1 2026-11-12: incubation = main-book best estimate (design.md 2026-11-10 rule: venue OOS > 0.8 and robust.worst > 0; components of an included blend are not added again). Not a funding recommendation. main_bn = flow@bn + xsmom@bn + blend@bn, 1/3 each; xsmom_k@bn subsumed by blend@bn. | 2026-11-17 R1: per-name alt cap 5% (strategies.alt_cap) adopted by the pre-registered rule in research/batches/2026-11-17_r1.json (confirm 2023-07+: xsmom SR 1.61 vs 1.69, mdd -14.4 vs -16.0; flow 1.24 vs 1.19, mdd -21.2 vs -21.8; xsmom_k 1.23 vs 1.37, mdd -10.0 vs -14.8). Risk limit, not edge. | M1 re-derivation 2026-11-26 (clean TF1 numbers, fixed rule design.md 2026-11-12/11-17): bnall qualifiers flow 1.45/1.36/1.20, xsmom 1.27/1.43/1.27, blend 1.35/1.05, blend_nested 1.17/0.99 (pick/avg/worst); tsmom, xsmom_k = blend components. The rule's 'of two blends the hindsight-free one is used' had been applied on HL (11-12) but not on Binance; applied now: blend@bn -> blend_nested@bn, and xsmom is one of blend_nested@bn's current components, so xsmom@bn is not added again. main_bn = flow@bn 1/2 + blend_nested@bn 1/2. Not a funding recommendation. -> candidate (shadow book continues). | 2026-12-02 research: RETIRED for focus (owner focus reset F5): generic momentum, fails the other-venue clause (HL -0.09), and it is a leg of the nested blend pool. History kept in the ledger."
   },
   "blend@bn": {
     "strategy": "blend",
@@ -138,7 +138,7 @@
   },
   "blend_nested_lam1": {
     "strategy": "blend",
-    "status": "candidate",
+    "status": "retired",
     "alloc": 0.0,
     "params": {
       "components": {
@@ -147,7 +147,7 @@
         "tsmom": {}
       }
     },
-    "note": "2026-11-28 PRB2: reference shadow = the HL main book's config BEFORE slow_lam (every leg rebalanced in full each day). Exists only so the forward ledger can compare live fees/slippage and price P&L of blend_nested (slow_lam 0.33) against it on the same days. Keep its components equal to blend_nested's at every refit (scripts.nested_choice hl). Retire once PRB2 is decided (switch criterion in backlog PRB2).",
+    "note": "2026-11-28 PRB2: reference shadow = the HL main book's config BEFORE slow_lam (every leg rebalanced in full each day). Exists only so the forward ledger can compare live fees/slippage and price P&L of blend_nested (slow_lam 0.33) against it on the same days. Keep its components equal to blend_nested's at every refit (scripts.nested_choice hl). Retire once PRB2 is decided (switch criterion in backlog PRB2). | 2026-12-02 research: RETIRED for focus (owner focus reset F5): reference shadow of the pre-PRB2 HL config: a near-duplicate of main whose live difference cannot be resolved in months (WFP: +.1 SR between near-identical configs clears by luck 24-40 % on HL). History kept in the ledger.",
     "due": "2027-01-02",
     "due_what": "refit: run `python -m scripts.nested_choice hl`, update components + due"
   },
@@ -174,7 +174,7 @@
       "slots": 5,
       "universe": "top-20 by 30-d mean volume (bnall)"
     },
-    "note": "InSilico T1 CONFIRMED (2026-11-22); E2a WF OOS SR 1.94, E2b frozen k30 h60: SR 2.14, 2x cost 2.04, one-bar-late 2.14, robust.worst 2.00, DSR .98 (the only entry above the DSR bar). Live since 2026-11-23 (kripto-ladder.service; one-bar-late quotes, fills 30 bp through, 2 bp maker in / taker depth-walk out). SIZE 0.029/order (E2d: -50% on the largest same-minute batch stays above the 25% kill). | 2026-11-27: incubation, overlay sleeve of main_bn + small:main_bn (design.md 2026-11-27: alloc = fraction of the frozen per-order size x WHOLE main-book equity, outside sum(alloc)<=1; at the cap its vol ~4%/yr vs ~19% for the daily mix, i.e. below its equal-risk share). Was held back 11-23..11-27 by an unwritten 'prove it live' condition (my error). Monitor: live fills vs backtest; retire per §4. Mark-low mdd at 2.9%: about -10% (E2c size table), on top of the daily books in the same account."
+    "note": "InSilico T1 CONFIRMED (2026-11-22); E2a WF OOS SR 1.94, E2b frozen k30 h60: SR 2.14, 2x cost 2.04, one-bar-late 2.14, robust.worst 2.00, DSR .98 (the only entry above the DSR bar). Live since 2026-11-23 (kripto-ladder.service; one-bar-late quotes, fills 30 bp through, 2 bp maker in / taker depth-walk out). SIZE 0.029/order (E2d: -50% on the largest same-minute batch stays above the 25% kill). | 2026-11-27: incubation, overlay sleeve of main_bn + small:main_bn (design.md 2026-11-27: alloc = fraction of the frozen per-order size x WHOLE main-book equity, outside sum(alloc)<=1; at the cap its vol ~4%/yr vs ~19% for the daily mix, i.e. below its equal-risk share). Was held back 11-23..11-27 by an unwritten 'prove it live' condition (my error). Monitor: live fills vs backtest; retire per \u00a74. Mark-low mdd at 2.9%: about -10% (E2c size table), on top of the daily books in the same account."
   },
   "blend_nested@bn": {
     "strategy": "blend",
