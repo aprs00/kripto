@@ -299,3 +299,23 @@ def test_lagging_feed_falls_back_to_rest_for_that_coin(lad):
     out = tick(L, bn)
     assert [c for c, _ in bn.calls[n0:]] == ["SOL"] and out["rest_fallbacks"] == 1
     assert L.bars["SOL"][-1][0] == L.bars["BTC"][-1][0] == bn.now // M * M - M
+
+
+def test_lock_runs_from_an_unfilled_hit(lad, monkeypatch):
+    """Research locks a coin 60 min from every event, filled or not: a hit while all slots are full blocks that coin for the hour."""
+    L, bn, store = lad
+    monkeypatch.setattr(LD, "SLOTS", 1)
+    L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
+    L.step()
+    tick(L, bn)
+    _hit(L, bn, "BTC")
+    assert tick(L, bn)["fills"] == 2           # BTC takes the only slot in both books
+    o = T0 + (bn.now - T0) // M * M
+    _hit(L, bn, "SOL")
+    assert tick(L, bn)["fills"] == 0           # SOL hit, slots full: no fill, but the SOL lock starts now
+    assert L.locked_until("SOL") == o + LD.HOLD_MIN * M
+    for _ in range(30):
+        tick(L, bn)
+    _hit(L, bn, "SOL")                         # a second SOL hit 31 min later is inside the lock: not an event
+    tick(L, bn)
+    assert L.hit_at["SOL"] == o

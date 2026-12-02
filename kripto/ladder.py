@@ -140,6 +140,7 @@ class Ladder:
         self.universes: dict[str, list] = {}  # rule -> coins in volume-rank order; a rule missing here uses self.coins
         self.feed = None                      # kripto.klws.KlineFeed (LT40S): closed bars without REST polling
         self.rest_fallbacks = 0
+        self.hit_at: dict[str, int] = {}      # coin -> open ms of its last hit (event lock)
         self.filters: dict = {}
         self.band: dict = {}
         self.depth: dict = {}
@@ -160,8 +161,12 @@ class Ladder:
                 self.store.x("insert or replace into sleeve values(?,?,?,?)", b, c, s, int(r[0][0].split()[-1]) if r else 0)
 
     def locked_until(self, coin: str) -> int:
+        """The 60-min lock runs from every HIT, filled or not (research: is3_e2 events_late / is3_lrp.replay set `last` on each event,
+        before slots and caps). The fills table keeps it across restarts; self.hit_at adds hits no book took (slots full, capped out:
+        LT40S 12-02, common for the capped top-40 book)."""
         r = self.store.q("select reason from fills where coin=? and reason like 'ladder bid %' order by ts desc limit 1", coin)
-        return int(r[0][0].split()[-1]) + HOLD_MIN * MIN_MS if r else -1
+        t = max(int(r[0][0].split()[-1]) if r else -1, self.hit_at.get(coin, -1))
+        return t + HOLD_MIN * MIN_MS if t >= 0 else -1
 
     def _fill(self, book, c, d, px, mid, fee, slip, reason, t0=None):
         """One transaction: cash, position, fill and the sleeve row (t0 = fill minute on entry, None = exit)."""
@@ -260,6 +265,7 @@ class Ladder:
                 q = [x for x in self.quotes.get(c, []) if x[0] <= o]
                 if q and lo <= q[-1][1] * (1 - THROUGH) and o > self.locked_until(c):
                     hits.setdefault(o, []).append((c, q[-1][1]))
+                    self.hit_at[c] = o
                     break                     # one fill per coin per hour: later bars of this batch are inside the lock
         m_all = self.all_marks(bk) if hits else {}
         with P.trade_lock():
