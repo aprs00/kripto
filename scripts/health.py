@@ -135,6 +135,8 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
                              + [t for t, mode in f.get("starts", []) if mode == "insilico"])
                 dues = sorted(it.get("due", "") for it in q["items"] if it["status"] in ("todo", "wip") and it.get("due"))
                 f["insilico_idle"] = {"last_session": ins[-1] if ins else None, "next_due": dues[0] if dues else None}
+                if q.get("idle_ok"):   # a review's written, dated decision to leave the slot idle (12-02: 3 reviews re-triggered by one choice)
+                    f["insilico_idle"]["idle_ok"] = q["idle_ok"]
     except Exception:
         pass
     # TWC 11-28: twin / hedge integrity (one-legged pairs, a small twin on the other side of its sibling) from the positions table
@@ -229,6 +231,9 @@ MAX_AGE_D = {"hl ctx": 0.5, "hl meta flags": 0.5, "hl positions": 2, "hl l2": 2,
              "bn live 4h (venue)": 0.5, "bn exchangeInfo cache": 1.5}
 
 
+IDLE_OK_MAX_H = 72   # research/insilico_queue.json "idle_ok": {"until", "why"}; further ahead = ignored, refill WARN as before
+
+
 def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     """(level, reasons). Reasons that start with "agent:" mean Claude itself is failing."""
     alert, warn = [], []
@@ -305,6 +310,12 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
     wl = parse_ts(f.get("weekly_limit_until")) if f.get("weekly_limit_until") else None
     if wl is not None and wl > now:
         warn.append(f"agent: weekly usage limit until {f['weekly_limit_until'][:16]}; InSilico idle by design until then")
+        ii = None
+    ok = (ii or {}).get("idle_ok") or {}
+    ou = parse_ts(ok.get("until")) if ok.get("until") else None
+    # honoured only if dated, in the future and at most IDLE_OK_MAX_H ahead: a deliberate idle can never become a silent 40 h one
+    if ii is not None and ou is not None and now < ou <= now + timedelta(hours=IDLE_OK_MAX_H):
+        warn.append(f"agent: InSilico idle on purpose until {ok['until'][:16]} ({str(ok.get('why', ''))[:60]})")
         ii = None
     if ii is not None:
         ih = age(parse_ts(ii.get("last_session"))) if ii.get("last_session") else None

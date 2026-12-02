@@ -1,10 +1,10 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-02 01:45 UTC (watchdog review). Detail: journal/2026-12-02.md._
+_Updated 2026-12-02 06:45 UTC (watchdog review). Detail: journal/2026-12-02.md._
+
+**Review 06:35 (watchdog: InSilico queue idle 7 h):** this was the third review started for the same thing. Earlier reviews had chosen to leave the InSilico sessions without work until 12-04, to save the usage budget for books that can make money. That choice is now written in the queue file with an end date (at most 3 days ahead), so the watchdog notes it and no longer starts reviews. All running, nothing held back. main $994 (−0.6 %), main_bn $960 (−4.0 %), main@pair $1,000 (−0.02 %); $200 twins $187 / $203 / $198.
 
 **Review 01:40 (watchdog: Binance all-coin daily data 3 days old):** it was only refreshed in the Sunday retro. Now the nightly data job tops it up every night (fix committed; refreshed by hand at 02:09, now 0–1 day old; adds ~33 min to the nightly job). Everything else running; nothing held back. main $988 (−1.2 %), main_bn $953 (−4.7 %), main@pair $1,000 (−0.04 %). The InSilico sessions have no work due until 12-04, on purpose (saves the usage budget for books that can make money).
-
-**Review 17:45 (watchdog: InSilico queue empty until 12-09):** all running, nothing held back, twins OK, disk 39 G free. main $983 (−1.7 %), main_bn $954 (−4.6 %), main@pair $1,000 (−0.05 %). Queue refilled with ONE item on purpose (STK): put all three main books in one $1,000 split over two venue accounts, since main@pair's money alone earns ~2 %/yr. No more delisting forms (each one raises that book's multiple-testing bar).
 
 **Review 08:25:** all running. Trader every hour, no ERROR/WARN events in 25 h, collector 08:16 errors 0, flow/liq/live websockets live, nightly data 02:32 OK, research 06:40 rc 0, InSilico has work queued (DQV2), twins/hedges OK, nothing held back, disk 40 G free. The liquidation collector's out-of-memory kill at 00:00 was already fixed at 00:40 (no repeat). Main books now: main $976.53 (−2.35 %), main_bn $961.52 (−3.85 %), main@pair $999.47 (−0.05 %). **Owner: the Claude login expires from 12-04 (see top line).**
 

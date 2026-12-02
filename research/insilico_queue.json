@@ -1,4 +1,9 @@
 {
+ "idle_ok": {
+  "until": "2026-12-04T06:00:00Z",
+  "why": "owner 11-30 budget: no filler studies; SVB7/SLTL due 12-04",
+  "set_by": "review 2026-12-02 06:35"
+ },
  "items": [
   {
    "id": "L1",

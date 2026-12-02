@@ -213,3 +213,16 @@ def test_weekly_limit_cleared_by_later_ok_session():
     assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1)]) == "2026-12-03T08:00:00Z"
     assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1), ("2026-11-30T21:00:00Z", "research", 1)]) == "2026-12-03T08:00:00Z"
     assert health.weekly_limit(why, [("2026-11-30T13:13:00Z", "insilico", 1), ("2026-11-30T21:00:00Z", "research", 0)]) is None
+
+
+def test_deliberate_idle_insilico_is_a_note_with_a_cap():
+    """12-02: a dated 'idle_ok' in the queue file quiets the refill WARN (no review), but only up to IDLE_OK_MAX_H ahead."""
+    f = _ok(); f["insilico_idle"] = {"last_session": iso(hours=40), "next_due": "2026-12-05",
+                                     "idle_ok": {"until": (NOW + timedelta(hours=40)).strftime("%Y-%m-%dT%H:%M:%SZ"), "why": "budget"}}
+    level, why = health.assess(f, NOW)
+    assert not any("refill" in r for r in why) and all(r.startswith("agent:") for r in why)
+    assert not health.should_trigger(level, why, {}, NOW)
+    f["insilico_idle"]["idle_ok"]["until"] = (NOW + timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ")   # too far: ignored
+    assert any("refill" in r for r in health.assess(f, NOW)[1])
+    f["insilico_idle"]["idle_ok"]["until"] = (NOW - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")   # expired
+    assert any("refill" in r for r in health.assess(f, NOW)[1])

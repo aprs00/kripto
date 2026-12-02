@@ -375,3 +375,9 @@ path that will really call it, not only its unit test.
 - 2026-12-02 review: bnall got its fapi top-up only in the Sunday retro, so the 3-day staleness WARN (11-29) would fire every midweek. The nightly
   `download all` now runs `data.bn_all_recent` too (weekly `download bnall` keeps the archive pass). Lesson: a new staleness alarm needs a refresh
   cadence that can satisfy it; check both in the same commit.
+
+## 2026-12-02 06:35 review: deliberate InSilico idle is machine-readable
+The watchdog started three reviews (12-01 17:45, 12-02 01:40, 06:35) over one decision: keep the InSilico queue idle until 12-04 so the usage budget
+goes to money books (owner 11-30). Each review re-decided the same and cost budget. Now a dated `idle_ok` {until, why} at the top of
+research/insilico_queue.json turns the refill WARN into a non-triggering `agent:` note, capped at 72 h ahead so it can never become the
+11-25 silent 40 h idle. prompts/review.md 3b documents it; test_ops covers the cap and the expiry.
