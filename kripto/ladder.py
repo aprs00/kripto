@@ -57,6 +57,7 @@ UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
 # minute's hits as research's groupby(time).head(cap) does (a hit skipped for the minimum order still uses a place). No main-book money.
 RULES = {ENTRY: {"topn": 20, "cap": None}, "ladder40@bn": {"topn": 40, "cap": 5}}
 TOPN_MAX = max(r["topn"] for r in RULES.values())
+FEED_WAIT_S = 3.0            # wait at most this long for late websocket closed bars before REST fallback (the step starts 3 s after the minute)
 FEED_STALE_S = 120           # websocket silent this long -> REST only, and only for ladder@bn's top 20 + held coins (keeps its minute on time)
 DELISTED_BAND = 0.15
 
@@ -140,6 +141,7 @@ class Ladder:
         self.universes: dict[str, list] = {}  # rule -> coins in volume-rank order; a rule missing here uses self.coins
         self.feed = None                      # kripto.klws.KlineFeed (LT40S): closed bars without REST polling
         self.rest_fallbacks = 0
+        self.feed_wait_s = 0.0                # main() sets FEED_WAIT_S; tests keep 0 (fake clock)
         self.fallback_last: list[str] = []      # last few "<coin>:<none|late|hole>" (diagnosis)
         self.hit_at: dict[str, int] = {}      # coin -> open ms of its last hit (event lock)
         self.filters: dict = {}
@@ -255,6 +257,10 @@ class Ladder:
         held_all = {c for b in bk for c in self.entries(b)}
         base = set(self.universes.get(ENTRY, self.coins))
         feed_dead = self.feed is not None and self.feed.age_s() > FEED_STALE_S
+        if self.feed is not None and not feed_dead and self.feed_wait_s > 0:   # 12-02: ~1 coin a minute's closed bar arrives > 3 s after the close
+            exp, t_end = now // MIN_MS * MIN_MS - MIN_MS, time.time() + self.feed_wait_s
+            while time.time() < t_end and any((self.feed.last_open(c) or 0) < exp for c in self.coins if c in self.bars):
+                time.sleep(0.25)
         for c in sorted(set(self.coins) | held_all):
             if feed_dead and c not in base and c not in held_all and c in self.bars:
                 continue                  # REST for 40 coins would take the whole minute: the wider book waits (its quotes go stale and drop)
@@ -387,6 +393,7 @@ def main():
                 if L.feed is not None:
                     L.feed.stop()
                 L.feed = klws.KlineFeed(want).start()
+                L.feed_wait_s = FEED_WAIT_S
                 print(f"{P.now_iso()} kline feed (re)started: {len(want)} coins", flush=True)
             L.filters = V.symbol_filters(bn)
             L.band = bands(json.loads(V.INFO_CACHE.read_text()))
