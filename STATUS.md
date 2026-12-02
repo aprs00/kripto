@@ -1,6 +1,10 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-02 07:10 UTC (research). Detail: journal/2026-12-02.md._
+_Updated 2026-12-02 08:30 UTC (review; research text below from 07:10). Detail: journal/2026-12-02.md._
+
+**Review 08:25:** all running. Trader ran every hour (exit 0), no ERROR/WARN events in 25 h, collector errors=0, flow/liq websockets live, nightly data ok,
+research 06:40 rc=0. The new ladder price stream works: 40 coins, 0 REST fallbacks (was ~1/min before the 3 s wait fix). Nothing held back.
+Only open item is the owner's: **Claude login expires 12-04**. InSilico idle on purpose until 12-04 06:00 (set today, not extended).
 
 **Research 06:40, in short: built the wider ladder test book; no new backtests.** The resting-bid ladder (the only strategy that passes every check) now also
 runs as a separate paper book on the 40 most-traded Binance coins instead of 20, taking at most 5 new trades a minute, most-traded coins first
