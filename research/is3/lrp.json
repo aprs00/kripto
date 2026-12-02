@@ -1,4 +1,5 @@
 {
+ "book": "shadow:ladder@bn",
  "coins": [
   "1000PEPE",
   "ADA",
@@ -10,20 +11,20 @@
   "ETH",
   "EVAA",
   "HYPE",
-  "IDOL",
   "INIT",
   "JCT",
-  "LINK",
+  "MMT",
   "NEAR",
   "SOL",
   "SUI",
+  "TRUMP",
   "UNI",
   "XRP",
   "ZEC"
  ],
  "window": [
   "2026-11-24 13:00:00+00:00",
-  "2026-12-01 23:51:00+00:00"
+  "2026-12-02 06:53:00+00:00"
  ],
  "replay_events": 7,
  "replay_kept": 7,

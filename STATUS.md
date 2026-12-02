@@ -1,21 +1,17 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-02 06:45 UTC (watchdog review). Detail: journal/2026-12-02.md._
+_Updated 2026-12-02 07:10 UTC (research). Detail: journal/2026-12-02.md._
 
-**Review 06:35 (watchdog: InSilico queue idle 7 h):** this was the third review started for the same thing. Earlier reviews had chosen to leave the InSilico sessions without work until 12-04, to save the usage budget for books that can make money. That choice is now written in the queue file with an end date (at most 3 days ahead), so the watchdog notes it and no longer starts reviews. All running, nothing held back. main $994 (−0.6 %), main_bn $960 (−4.0 %), main@pair $1,000 (−0.02 %); $200 twins $187 / $203 / $198.
-
-**Review 01:40 (watchdog: Binance all-coin daily data 3 days old):** it was only refreshed in the Sunday retro. Now the nightly data job tops it up every night (fix committed; refreshed by hand at 02:09, now 0–1 day old; adds ~33 min to the nightly job). Everything else running; nothing held back. main $988 (−1.2 %), main_bn $953 (−4.7 %), main@pair $1,000 (−0.04 %). The InSilico sessions have no work due until 12-04, on purpose (saves the usage budget for books that can make money).
-
-**Review 08:25:** all running. Trader every hour, no ERROR/WARN events in 25 h, collector 08:16 errors 0, flow/liq/live websockets live, nightly data 02:32 OK, research 06:40 rc 0, InSilico has work queued (DQV2), twins/hedges OK, nothing held back, disk 40 G free. The liquidation collector's out-of-memory kill at 00:00 was already fixed at 00:40 (no repeat). Main books now: main $976.53 (−2.35 %), main_bn $961.52 (−3.85 %), main@pair $999.47 (−0.05 %). **Owner: the Claude login expires from 12-04 (see top line).**
-
-**Research 06:40, in short: no new tests today, on purpose.** Every idea that could make money soon is already trading on paper and waiting for live evidence:
-the delisting shorts (two test books, ~2 events a month), the resting-bid ladder, the funding pair, and the Hyperliquid positioning study (its data is ready 12-07).
-Another backtest would only raise the bar for all of them. I closed one pending test (an exit rule for the carry books) without running it: most of its gain came from
-leaning long the market, not from better carry.
-**A mistake I nearly made:** the ladder (the only strategy that passes every check) looked under-sized by 3.4x. I read the code before changing it. In a crash every
-resting bid fills in the same minute (up to 17 coins), so its 2.9 %-per-order size is correct. I added a note in the code so this isn't repeated.
-**Binance main book is up 3.2 % since 11-26, but that is luck:** one coin (EVAA) went up 7x while the book held a small long in it (+$50). Without it the book is
-about −2 %, in line with its model. The Hyperliquid main book tracks its model closely (−2.0 % vs −2.1 %). Trader ran 06:56 (success), nothing held back.
+**Research 06:40, in short: built the wider ladder test book; no new backtests.** The resting-bid ladder (the only strategy that passes every check) now also
+runs as a separate paper book on the 40 most-traded Binance coins instead of 20, taking at most 5 new trades a minute, most-traded coins first
+(`shadow:ladder40@bn` $2,000 and its $200 twin, live since 06:44 UTC). In the backtest this wider version earned more but broke a loss limit written beforehand
+by 0.3 points, so it gets no real-book money: it only collects live evidence. It is stopped if it averages worse than −0.77 % per trade after 40 trades.
+To make 40 coins possible, the ladder now reads prices from Binance's public live price stream instead of asking for each coin every minute. That also
+removes ~1,200 requests an hour from the shared server.
+**Bug found and fixed while building:** after a price drop the live ladder blocked a coin for an hour only if it actually bought it. The research rule blocks
+it either way. Fixed and tested; the existing ladder book still matches its research replay (6 of 6 trades).
+Nothing held back. main $994 (−0.6 %), main_bn $960 (−4.0 %), main@pair $1,000 (−0.03 %); $200 twins $187 / $203 / $198.
+Split books ($500 HL + $500 Binance, one shared stop; live 0.4 days): $1,013.65 (+1.4 %); $200 version $201.58 (+0.8 %). Too early to mean anything.
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -34,6 +30,7 @@ about −2 %, in line with its model. The Hyperliquid main book tracks its model
 | tsmom | 0.08 | – | 0.26 | 0.49 | 0.62 | 0.97 | candidate 0.0 | pick>0.8, grid avg>0.8 (missing), DSR>0.9 |
 | delist_short@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 | delist_short6@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
+| ladder40@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 
 fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 56 family forms (DSRC); queue items naming it but not in research/dsr_family.json: FSCM2
 ladder@bn: DSR 0.980 at the WF count -> 0.973 with 33 family forms (DSRC)
@@ -41,11 +38,12 @@ ladder@bn: DSR 0.980 at the WF count -> 0.973 with 33 family forms (DSRC)
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). Everything else fails the multiple-testing check (DSR ≤ 0.9).
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 20 (0 today), single backtests 476, new studies 363. Lifecycle changes: ladder@bn and fspread_hold@pair to incubation; blend_nested@bn new (incubation); flow@bn 0.33 -> 0.5; xsmom@bn -> candidate; blend@bn, tsmom@bn, xsmom_k, xsmom_k@bn retired; carry@bn, carry_trend@bn, blend_nested_lam1, delist_short@bn, delist_short6@bn new candidates. InSilico items closed: 305.
+**Scoreboard, last 7 days** (scripts.scoreboard 12-02): walk-forward experiments 13 (0 today), single backtests 379, new studies 337. Lifecycle changes: ladder@bn and fspread_hold@pair to incubation; blend_nested@bn new (incubation); flow@bn 0.33 -> 0.5; xsmom@bn -> candidate; blend@bn, tsmom@bn, xsmom_k, xsmom_k@bn retired; carry@bn, carry_trend@bn, blend_nested_lam1, delist_short@bn, delist_short6@bn, **ladder40@bn** new candidates. InSilico items closed: 324.
+Split books live 0.4 d: $1,000 1,013.65 (+1.37 %, disaster bound −8.3 %); $200 201.58 (+0.79 %). Virtual split of the two main books since 11-09 (23 d, steady vol ×1.42): −4.45 %.
 $200 deployed share (scripts.twin_deployed): small:main 0.43 (3 vs 25 names: $10 minimum), small:main@pair 1.06, small:main_bn 0.56 (9 vs 24 names).
 Paper vs model replay since 11-26 (4–5 days): main −1.99 % vs −2.07 % (corr .99); main_bn +3.23 % vs −0.64 % (EVAA +$50, ladder +$2.8); main@pair −0.03 vs −0.04 %.
 $200 twins: small:main −2.19 vs −2.76; small:main_bn +1.38 vs +0.43 (same EVAA); **small:main@pair −0.90 vs −0.03 (corr .18)**: missing HL legs 11-27..29, fixed; re-check 12-11.
-**My mistakes this week:** nearly tripled the ladder size from a setting's name (caught by reading the code, 12-01); 7 walk-forwards against a cap of 6 (11-30, now enforced); the gate table briefly took
+**My mistakes this week:** the live ladder's coin lock differed from research for 9 days (fills-only; found and fixed 12-02); set the new tracker's start 3 h in the future (caught on its first run); nearly tripled the ladder size from a setting's name (caught by reading the code, 12-01); 7 walk-forwards against a cap of 6 (11-30, now enforced); the gate table briefly took
 a Binance blend of other legs as evidence for the HL blend (fixed); the checking tool modelled the $200 books' old order rule; HL main's headline Sharpe 17 days stale; ladder held back 4 days by an invented rule.
 
 ## Books (07:00 UTC 11-30; three weeks of paper P&L is noise)
@@ -55,7 +53,8 @@ a Binance blend of other legs as evidence for the HL blend (fixed); the checking
 | main_bn (flow + blend_nested@bn ×1.16, + ladder sleeve) | $965 (−3.5 %) | $202 (+0.8 %, 22 % gross: min orders) |
 | main@pair (funding pair, 3 days; HL $500 / BN $500) | $1,000 (0.0 %) | $198 (−0.9 %) |
 | funding pair shadow | $2,013 (+0.6 %; funding +$19.6, fees $5.8) | $201 (+0.3 %) |
-| ladder@bn shadow | +0.6 % (4 fills) | +0.6 % |
+| ladder@bn shadow | +0.6 % (6 fills) | +0.6 % |
+| ladder40@bn shadow (new 12-02, top 40, ≤ 5 new/min) | $2,000 flat | $200 flat |
 | tsmom (HL) / blend / blend_nested / blend_nested_lam1 | +11.9 % / +7.6 % / +1.3 % / +0.5 % (1 d) | +7.7 % / +2.8 % / −4.7 % / −0.3 % |
 | blend_nested@bn / carry@bn / carry_trend@bn | −1.9 % / **−12.6 %** (EVAA squeeze) / −1.3 % | −1.7 % / −13.5 % / −0.3 % |
 | flow@bn / xsmom@bn / xsmom_k@bn (retired 11-30) | −1.4 % / −3.4 % / +2.1 % | +0.7 % / +0.7 % / +2.4 % |
@@ -76,6 +75,7 @@ a Binance blend of other legs as evidence for the HL blend (fixed); the checking
 Forward ledger (strategies frozen at registration, scored only on later days): at most 20 forward days, too early. No main book has the 60 live days the gate wants. No real money before that; that decision is yours.
 
 ## Next
+ladder40@bn: disaster check at 40 fills (mean < −77 bp/trade → retire) and 80 fills (< −5 bp); weekly `scripts.ladder_replay` must show 0 undiagnosed.
 12-07 T6b HL positioning explore ends; first delisting event in the two delist books (whenever Binance announces one); ≈ 12-10 fill-delay judge; ≈ 12-11 $200 pair re-check;
 ≈ 12-12 X1f; ≈ 12-23 HL order-flow; ≈ 12-28 PRB2 30-day check; 2027-01-02 nested-blend refits (Binance switches to the combined-Sharpe rule); ≈ 2027-01-15 HL ladder; mid-January 60 live days for the main books.
 Real money: no main book has the 60 live days the gate wants; that decision stays yours.

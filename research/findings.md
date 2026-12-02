@@ -1340,6 +1340,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Tail excess = the 5.5 % size (top-20 capped: -15.68 %); breadth at equal size beats top-20 both samples. Ranks 21-40 alone weak in confirm (+55 bp, t .64, 2025 -37). No live change.
 - LT40D (lt40d.json): ranks 21-40's 2025 loss = 2025-10-10 alone (18 fills avg -1,770 bp, 1.8x top-20's per fill); ex that day +155 bp. LT40P: build spec lt40s_spec.json, ws klines, disaster -77/-5 bp at 40/80 fills.
 - LT40O (lt40o.json): at 2.9 % capped top-40 SR 2.59 / 3.07, mark-low -5.6 / -8.1 % vs live 2.26 / 2.08, -9.8 / -10.1 %; rank order >= random (2.48 / 2.87), deepest-first mixed. Spec unchanged.
+- LT40S BUILT 12-02 research: shadow:/small:ladder40@bn (candidate, no main money) live from 06:44Z on the kline websocket; replay tracker `scripts.ladder_replay shadow:ladder40@bn` (lrp40.json). Coin lock now runs from every hit (research's event lock). Judge: disaster -77/-5 bp at 40/80 fills; gate on its own record.
 ### TWD $200 split twin deployed .49 vs SVB3's .70 (2026-12-01 insilico, research/studies/is3_twd.py) → OPEN (regime, not a bug)
 - Day-1 twin halves hold 2/14 HL and 4/14 BN names: 0 of 28 differ from the half-minimum round-up rule (twd_a.json). Big-book weights are 2.4-4 % -> $2.4-4 at $100, below $5.
 - Replica on the same denominator ($500 sibling): 2025-26 p10/p50/p90 HL .38/.68/.87, BN .36/.67/1.00; live .50/.48 = 23rd pct; replica's own last 10 days HL .28-.55. Quote live ~.5, not .70.

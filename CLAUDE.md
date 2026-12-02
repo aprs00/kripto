@@ -125,10 +125,10 @@ kripto/bn.py          public Binance fapi client      kripto/venue_bn.py   Binan
 kripto/live.py        always-on watcher: marks every 20 s, kill switch, live equity, heartbeat (kripto-live.service)
 kripto/collect.py     hourly non-backfillable HL data (top-account positions, L2) -> data/hl/positions, data/hl/l2
 kripto/venue_pair.py  two-venue books (`<entry>@pair`, legs <COIN>@hl/<COIN>@bn; fspread_hold@pair) + two-account main book `main@pair`, daily, inside the hourly step
-kripto/klws.py        public Binance kline-websocket closed-bar feed (LT40W; not wired yet, for LT40S)
+kripto/klws.py        public Binance kline-websocket closed-bar feed; feeds kripto/ladder.py since 12-02 (REST only for history/late bars)
 kripto/flow.py        always-on HL trade-flow websocket collector (kripto-flow.service) -> data/hl/flow (per coin per minute)
 kripto/liq.py         always-on Binance liquidation-print websocket collector (kripto-liq.service, /market/ws path) -> data/bn/liq
-kripto/ladder.py      always-on resting-ladder paper book on Binance (kripto-ladder.service; books shadow:/small:ladder@bn + overlay sleeve of main_bn via the `sleeve` table; heartbeat meta.ladder_tick)
+kripto/ladder.py      always-on resting-ladder paper book on Binance (kripto-ladder.service; books shadow:/small:ladder@bn + overlay sleeve of main_bn via the `sleeve` table, + shadow:/small:ladder40@bn = RULES top 40 capped 5/min (LT40S); heartbeat meta.ladder_tick)
 kripto/events.py      intraday ORDER strategies (limits, targets, stops; conservative fills) -> daily BTResult; research.evaluate dispatches on EVENTS
 kripto/tsize.py       trade-size buckets of taker flow (Binance aggTrades via scripts/aggtrades.py -> data/bn/tsize; HL: `tsz` in kripto/flow.py)
 scripts/insilico_study.py  tables for the InSilico rules (calendar, tsize, decomp <strategy>, replicate); research/insilico_rules.md = the catalogue
@@ -182,7 +182,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.twin_deployed [--line]         # each $200 twin's deployed share of its $1,000 sibling (also printed by scoreboard)
 .venv/bin/python -m scripts.maker_ledger [--venue hl]      # frozen maker-at-the-touch forward ledgers (Binance flow / HL main), retro
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
-PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP), retro; undiagnosed > 0 = bug
+PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
 ```
 

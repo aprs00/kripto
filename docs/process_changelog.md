@@ -381,3 +381,10 @@ The watchdog started three reviews (12-01 17:45, 12-02 01:40, 06:35) over one de
 goes to money books (owner 11-30). Each review re-decided the same and cost budget. Now a dated `idle_ok` {until, why} at the top of
 research/insilico_queue.json turns the refill WARN into a non-triggering `agent:` note, capped at 72 h ahead so it can never become the
 11-25 silent 40 h idle. prompts/review.md 3b documents it; test_ops covers the cap and the expiry.
+
+## 2026-12-02 06:40 research: one ladder engine, two rules; the coin lock follows research
+LT40S built as a rule table in kripto/ladder.py (RULES: universe size + per-minute cap per entry) instead of a second service, so both ladder books share one
+websocket feed, one ledger path and one replay tracker (scripts.ladder_replay now replays each book with its own universe and cap). Found while building: live
+locked a coin for 60 min only when some book FILLED it; research (is3_e2 events_late, is3_lrp.replay) locks from every event. Rare for ladder@bn (slots full
+at a hit), common for a capped book, and the replay would have reported the resulting fills as 'live_only' (undiagnosed). Lock now = max(last fill, last hit);
+test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST klines every minute (~1,200 requests/h less on the shared IP).

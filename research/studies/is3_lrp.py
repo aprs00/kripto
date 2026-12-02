@@ -21,7 +21,7 @@ START = pd.Timestamp("2026-11-22", tz="UTC")
 EQ = 2000.0                                             # shadow:ladder@bn's equity scale (risk.shadow_equity)
 LIVE0 = pd.Timestamp("2026-11-24 13:00", tz="UTC")     # first live ladder fill 11-24 13:51 (service since 11-23)
 # LT40S 12-02: the top-40 capped book. Its replay = the same rule on universe coins40, then research's groupby(time).head(cap) in rank order, then kept().
-BOOKS = {"shadow:ladder@bn": LIVE0, "shadow:ladder40@bn": pd.Timestamp("2026-12-02 10:00", tz="UTC")}
+BOOKS = {"shadow:ladder@bn": LIVE0, "shadow:ladder40@bn": pd.Timestamp("2026-12-02 06:46", tz="UTC")}   # service with ladder40 from 06:44Z, first quotes 06:45
 
 
 def fetch(bn, coin, end_ms):

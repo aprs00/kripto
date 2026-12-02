@@ -4,7 +4,7 @@ Why: a 40-coin resting ladder (backlog LT40S) cannot poll REST klines every minu
 What: ONE connection to wss://fstream.binance.com/market/stream?streams=<sym>@kline_1m/... (public, unauthenticated, read-only market data;
 HARD RULE 1 as amended 2026-11-10). Legacy /ws/ and /public/ws/ paths connect but deliver nothing (probed 2026-12-01). Only CLOSED bars
 (k.x true) are kept, in kripto.ladder's layout: per coin a deque of (open_ms, low, close).
-Not wired into kripto.ladder yet: the research session does that (LT40S). Usage:
+Wired into kripto.ladder 2026-12-02 (LT40S research): one feed for every ladder rule's coins + held coins; REST only for history and late bars. Usage:
     feed = KlineFeed(["BTC", "ETH"]); feed.start(); ... feed.new_bars("BTC", after_open_ms) ... feed.age_s()
 """
 from __future__ import annotations

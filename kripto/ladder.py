@@ -140,6 +140,7 @@ class Ladder:
         self.universes: dict[str, list] = {}  # rule -> coins in volume-rank order; a rule missing here uses self.coins
         self.feed = None                      # kripto.klws.KlineFeed (LT40S): closed bars without REST polling
         self.rest_fallbacks = 0
+        self.fallback_last: list[str] = []      # last few "<coin>:<none|late|hole>" (diagnosis)
         self.hit_at: dict[str, int] = {}      # coin -> open ms of its last hit (event lock)
         self.filters: dict = {}
         self.band: dict = {}
@@ -213,6 +214,7 @@ class Ladder:
                 b.extend(fb)                               # the feed stores closed (k.x) bars only, contiguous with ours
                 return fb
             self.rest_fallbacks += 1                       # late, missing or a hole: REST for this coin this minute
+            self.fallback_last = (self.fallback_last + [f"{coin}:{'none' if not fb else 'late' if fb[-1][0] < exp else 'hole'}"])[-6:]
         rows = self.bn.klines(V.sym(coin), "1m", limit=limit)
         new = [(int(r[0]), float(r[3]), float(r[4])) for r in rows if int(r[6]) < now]   # close time passed = closed
         if not b:
@@ -325,6 +327,7 @@ class Ladder:
             out["ws_age_s"] = round(min(self.feed.age_s(), 1e6), 1)
             out["ws_errors"] = len(self.feed.errors)
             out["rest_fallbacks"] = self.rest_fallbacks
+            out["fallback_last"] = self.fallback_last
         if out["fills"] or out["exits"]:
             m = self.all_marks(bk)
             for b in bk:
