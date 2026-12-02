@@ -44,6 +44,27 @@ rather than on money-making books. The project is on notice. Every session is ju
 after-cost profit?* Volume of tests, studies, tooling and bookkeeping is not progress. Spend the budget on the few ideas most likely to make money, and
 get them into live paper books fast. The pressure does NOT relax HARD RULE 5: a tuned backtest that later loses is the fastest way to get shut down.
 
+**FOCUS RESET (owner + interactive review, 2026-12-02). Read before choosing any work; it overrides older "next priorities" in the backlog.**
+Diagnosis: the project drifted into auditing itself. 32 books, twins, sleeves, splits and pairs breed plumbing faults, and the faults breed studies
+(most InSilico items of 11-27..12-01 were checks of our own bookkeeping, not of a market edge). Meanwhile the main books are mostly generic
+trend/momentum blends, which the owner flagged as crowded on 11-09. Facts every session must keep straight:
+* **Live paper cannot prove a Sharpe-1 edge in months.** Over 60 days a true SR 1.0 book has t ≈ 0.4 and loses money about 1 time in 3; t = 2 needs ~4 years.
+  Live paper proves that **the implementation matches the backtest** (tracking) and catches disasters. Say this in STATUS; never present "60 days" as the proof of an edge.
+* **Costs are the one lever that is certain.** A fee saved is real money with no estimation error; a new signal is a guess.
+* **The economics:** at $1,000 even the good case (12–27 %/yr) is $120–270 a year, less than the Claude usage that runs this. Session time must go to what
+  can raise the expected after-cost return, not to bookkeeping.
+Work only on these three tracks, in this order, until the owner or a written result changes them:
+1. **Ladder (resting bids that buy forced selling)** — the only strategy that passes every check, and a mechanism where small size is the advantage
+   (liquidity provision into liquidation cascades). Grow it: ladder40 live evidence, then HL ladder (bring HLL1 forward with a pre-registered
+   explore/confirm split on the flow data we have, instead of waiting to 2027-01-15), then sizing within the written risk limits.
+2. **Maker execution for the books that trade** — T9: the maker-fee saving was the robust part (~+8–9 %/yr of flow's turnover on Binance). Build a
+   maker-execution SHADOW of each main book (post at the touch, residue at taker after the window) so the saving is measured on real books, not only in a ledger.
+3. **Data only we have** — HL top-account positioning (T6b, explore ends 12-07) and the HL-vs-Binance funding spread. One pre-registered test each, then decide.
+Keep running untouched (no new studies unless a disaster check fires): fspread pair, delisting shorts, carry/flow/blend books, the split books.
+**Stopped:** new studies of our own plumbing unless a live number disagrees with its replay; new generic trend/momentum/carry variants; new book types.
+**Retire for focus** in the next research session (they cost attention, not edge): candidate shadows with no route to a gate and a duplicate elsewhere
+(write the list and the reason in the journal; keep their history; never retire a book that trades the main books' money).
+
 Read this literally. Architecture, data, cadence, bar size, venues' public feeds, execution model, the research protocol,
 which strategies trade the paper books: all yours, including things earlier text calls "owner-set". Do not wait to be asked
 and do not preserve a design because it is the design. The owner should never again be the one who discovers a limitation

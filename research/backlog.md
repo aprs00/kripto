@@ -2,6 +2,15 @@
 
 Also read research/findings.md before picking: it records what is already DEAD and why.
 
+**FOCUS 2026-12-02 (owner reset; CLAUDE.md "FOCUS RESET" overrides every older "Next priorities" line below). Order:**
+1. [ ] F1 ladder: ladder40 live evidence (running); bring HLL1 (HL ladder) forward: pre-register explore/confirm on the flow data already collected, run it,
+   and if it passes build `shadow:ladder@hl`. Then ladder sizing inside risk.json limits.
+2. [ ] F2 maker execution shadows of main / main_bn (from T9P/T9W: post at the touch, residue at taker after the window, maker fee). Measures a certain cost saving on real books.
+3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED): implement correlation-cluster N in kripto.metrics with known-answer tests; apply from the session after.
+4. [ ] F4 T6b HL positioning (explore ends 12-07): one pre-registered confirm, then a verdict.
+5. [ ] F5 retire for focus: candidate shadows with no route to a gate and a duplicate elsewhere; list + reasons in the journal.
+Everything below is parked unless it serves F1-F5 or a disaster check fires.
+
 Format: `- [ ] <id> <hypothesis> — why it could pay / data needed` ; when done: `- [x] ... → <one-line result, link to journal>`
 
 **2026-11-27 research DONE:** ladder@bn → incubation as an overlay sleeve of main_bn (+ $200 twin); X1e → fspread_hold@pair incubation in the new two-account book main@pair
