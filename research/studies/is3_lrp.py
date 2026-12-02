@@ -20,6 +20,8 @@ OUT = data.DATA / "is3" / "lrp"
 START = pd.Timestamp("2026-11-22", tz="UTC")
 EQ = 2000.0                                             # shadow:ladder@bn's equity scale (risk.shadow_equity)
 LIVE0 = pd.Timestamp("2026-11-24 13:00", tz="UTC")     # first live ladder fill 11-24 13:51 (service since 11-23)
+# LT40S 12-02: the top-40 capped book. Its replay = the same rule on universe coins40, then research's groupby(time).head(cap) in rank order, then kept().
+BOOKS = {"shadow:ladder@bn": LIVE0, "shadow:ladder40@bn": pd.Timestamp("2026-12-02 10:00", tz="UTC")}
 
 
 def fetch(bn, coin, end_ms):
@@ -58,14 +60,17 @@ def replay(x, band):
     return pd.DataFrame(rows)
 
 
-def main():
+def main(book="shadow:ladder@bn"):
     OUT.mkdir(parents=True, exist_ok=True)
+    live0, rule = BOOKS[book], LD.RULES[LD.rule_of(book)]
     s = P.Store()
-    lf = pd.DataFrame(s.q("select ts, coin, size, px, mid, reason from fills where book='shadow:ladder@bn' order by ts"), columns=["ts", "coin", "size", "px", "mid", "reason"])
+    lf = pd.DataFrame(s.q("select ts, coin, size, px, mid, reason from fills where book=? order by ts", book), columns=["ts", "coin", "size", "px", "mid", "reason"])
     ent = lf[lf.reason.str.startswith("ladder bid")].copy()
     ent["time"] = pd.to_datetime(ent.reason.str.split().str[-1].astype(int), unit="ms", utc=True)
     ex = lf[lf.reason == "ladder exit"].copy()
-    uni = json.load(open(P.ROOT / "state" / "ladder_universe.json"))["coins"]
+    u = json.load(open(P.ROOT / "state" / "ladder_universe.json"))
+    uni = (u.get("coins40") or u["coins"])[:rule["topn"]]
+    rank = {c: i for i, c in enumerate(uni)}
     coins = sorted(set(uni) | set(ent.coin))
     end_ms = int(time.time() // 60 * 60 * 1000)
     bn = BN(min_interval=1.0)
@@ -77,12 +82,20 @@ def main():
         e = replay(x, bands.get(c, 0.15))
         if len(e):
             ev.append(e.assign(coin=c))
-    rp = pd.concat(ev).sort_values(["time", "coin"]).reset_index(drop=True)
-    rp = rp[rp.time >= LIVE0]
+    rp = pd.concat(ev).sort_values(["time", "coin"]).reset_index(drop=True) if ev else pd.DataFrame(columns=["time", "coin", "quote", "low", "h60", "exit_px"])
+    rp = rp[rp.time >= live0]
+    if rp.empty and ent.empty:
+        out = {"book": book, "coins": coins, "window": [str(live0), str(pd.Timestamp(end_ms, unit="ms", tz="UTC"))], "replay_events": 0, "live_fills": 0,
+               "rows": [], "summary": {"undiagnosed": 0, "live_minus_replay_bp_mean": None, "n_compared": 0}}
+        json.dump(out, open(OUTJ[book], "w"), indent=1)
+        return
     rp["slip"] = 0.0
+    if rule["cap"]:
+        rp = rp.assign(rank=rp.coin.map(rank).fillna(999)).sort_values(["time", "rank", "coin"]).groupby("time", group_keys=False).head(rule["cap"])
+        rp = rp.drop(columns="rank").reset_index(drop=True)
     kp = RK.kept(rp.assign(fid=range(len(rp))))
     m = kp.merge(ent[["time", "coin", "px", "ts"]], on=["time", "coin"], how="outer", indicator=True)
-    out = {"coins": coins, "window": [str(LIVE0), str(pd.Timestamp(end_ms, unit="ms", tz="UTC"))], "replay_events": len(rp), "replay_kept": len(kp),
+    out = {"book": book, "coins": coins, "window": [str(live0), str(pd.Timestamp(end_ms, unit="ms", tz="UTC"))], "replay_events": len(rp), "replay_kept": len(kp),
            "live_fills": len(ent), "matched": int((m._merge == "both").sum()), "rows": []}
     for _, r in m.iterrows():
         row = {"time": str(r.time), "coin": r.coin, "where": {"both": "both", "left_only": "replay_only", "right_only": "live_only"}[r._merge]}
@@ -106,8 +119,11 @@ def main():
     out["summary"] = {"undiagnosed": sum(r.get("cause") == "UNDIAGNOSED" for r in out["rows"]) + sum(r["where"] == "live_only" for r in out["rows"]),
                       "live_minus_replay_bp_mean": round(float(np.mean(d)), 1) if d else None, "n_compared": len(d)}
     print(json.dumps(out, indent=1))
-    json.dump(out, open("research/is3/lrp.json", "w"), indent=1)
+    json.dump(out, open(OUTJ[book], "w"), indent=1)
 
+
+OUTJ = {"shadow:ladder@bn": "research/is3/lrp.json", "shadow:ladder40@bn": "research/is3/lrp40.json"}
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "shadow:ladder@bn")

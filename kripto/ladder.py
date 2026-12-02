@@ -17,7 +17,9 @@ The frozen rule, simulated against the LIVE public 1-minute klines (paper only: 
 Books: shadow:ladder@bn (shadow_equity) and small:ladder@bn (small_equity); while ladder@bn is incubation/active with alloc > 0
 also an overlay sleeve of main_bn and small:main_bn (books(); positions tracked in the `sleeve` table so paper.rebalance leaves them alone). book_venue -> "bn", so kripto.live marks them every
 20 s and enforces the kill switch, and venue_bn accrues their funding. This loop respects `halted`. Heartbeat: meta.ladder_tick.
-Request budget: one klines call (limit <= 5, weight 1) per universe coin per minute through a 1.5 s client = ~30 s of each minute.
+Bars (LT40S 2026-12-02): closed 1-min bars come from the public kline websocket (kripto.klws, one connection for every rule's coins + held coins);
+REST klines (1.5 s client) only for the first history per coin and for a coin whose feed bar is late or has a hole (rest_fallbacks in the heartbeat).
+Books shadow:/small:ladder40@bn (RULES: top 40, <= 5 new fills a minute in volume-rank order) exist while config ladder40@bn is not retired.
 """
 from __future__ import annotations
 
@@ -50,6 +52,12 @@ SMALL_SIZE, SMALL_CAP, SMALL_MAX, MIN_ORDER = 0.05, 5, 0.055, 5.0
 WIN, MINP = 1440, 720
 MIN_MS = 60_000
 UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
+# LT40S (research 2026-12-02, spec research/is3/lt40s_spec.json): a second ladder rule as its own forward shadow book. Same quote/fill/exit rule;
+# universe = volume ranks 1-40 and at most `cap` new fills per minute bar taken in volume-rank order (LT40's form d / LT40O), counted on the
+# minute's hits as research's groupby(time).head(cap) does (a hit skipped for the minimum order still uses a place). No main-book money.
+RULES = {ENTRY: {"topn": 20, "cap": None}, "ladder40@bn": {"topn": 40, "cap": 5}}
+TOPN_MAX = max(r["topn"] for r in RULES.values())
+FEED_STALE_S = 120           # websocket silent this long -> REST only, and only for ladder@bn's top 20 + held coins (keeps its minute on time)
 DELISTED_BAND = 0.15
 
 
@@ -64,6 +72,10 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
     per-order size is capped by the E2d kill-switch rule, so it shares the account's margin instead of carving out capital)."""
     out = {f"shadow:{ENTRY}": (risk.get("shadow_equity", risk["start_equity"]), 1.0),
            f"small:{ENTRY}": (risk.get("small_equity", 200.0), 1.0)}
+    for e in RULES:
+        if e != ENTRY and (cfg or {}).get(e, {}).get("status") in ("candidate", "incubation", "active"):
+            out[f"shadow:{e}"] = (risk.get("shadow_equity", risk["start_equity"]), 1.0)
+            out[f"small:{e}"] = (risk.get("small_equity", 200.0), 1.0)
     sc = (cfg or {}).get(ENTRY, {})
     if sc.get("status") in ("incubation", "active") and sc.get("alloc", 0) > 0:
         out[MAIN] = (None, float(sc["alloc"]))
@@ -74,6 +86,11 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
             if risk.get("small_equity"):
                 out[f"small:{b}"] = (None, float(sc["alloc"]))
     return out
+
+
+def rule_of(book: str) -> str:
+    """Which ladder rule a book trades: shadow:/small:ladder40@bn -> ladder40@bn; everything else (own books, sleeves of main books) -> ladder@bn."""
+    return next((e for e in RULES if e != ENTRY and book.split(":", 1)[-1] == e), ENTRY)
 
 
 def sigma(closes) -> float:
@@ -97,7 +114,8 @@ def bands(info: dict) -> dict[str, float]:
 
 
 def compute_universe() -> dict:
-    """Top TOPN coins by 30-day mean daily volume through the last row of bnall (live-tradable perps only)."""
+    """Top TOPN coins by 30-day mean daily volume through the last row of bnall (live-tradable perps only); `coins40` = top TOPN_MAX
+    in rank order (LT40S). `coins` stays the top 20 (ladder@bn, scripts.ladder_replay read it)."""
     from . import data
     if (data.DATA / ".refreshing_bnall").exists():
         raise RuntimeError("bnall is being refreshed")
@@ -108,7 +126,8 @@ def compute_universe() -> dict:
     trading = {s["symbol"].removesuffix("USDT") for s in info["symbols"]
                if s.get("contractType") == "PERPETUAL" and s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"}
     m = m[[c for c in m.index if c in trading]] if trading else m
-    return {"data_end": str(v.index[-1].date()), "coins": list(m.sort_values(ascending=False).index[:TOPN])}
+    ranked = list(m.sort_values(ascending=False).index)
+    return {"data_end": str(v.index[-1].date()), "coins": ranked[:TOPN], "coins40": ranked[:TOPN_MAX]}
 
 
 class Ladder:
@@ -117,7 +136,10 @@ class Ladder:
         self.now_ms = now_ms or (lambda: int(time.time() * 1000))
         self.bars: dict[str, deque] = {}       # coin -> deque of (open_ms, low, close), closed minutes only
         self.quotes: dict[str, list] = {}      # coin -> [(valid_from_ms, bid)], newest last
-        self.coins: list[str] = []
+        self.coins: list[str] = []            # union of every rule's universe (quotes, bars)
+        self.universes: dict[str, list] = {}  # rule -> coins in volume-rank order; a rule missing here uses self.coins
+        self.feed = None                      # kripto.klws.KlineFeed (LT40S): closed bars without REST polling
+        self.rest_fallbacks = 0
         self.filters: dict = {}
         self.band: dict = {}
         self.depth: dict = {}
@@ -177,6 +199,15 @@ class Ladder:
             limit = int(min(1500, max(3, (now - b[-1][0]) // MIN_MS + 2)))
             if limit >= 1500:            # long gap: start over rather than leave a hole in sigma
                 b, limit = None, WIN + 2
+        if b and self.feed is not None:
+            exp = now // MIN_MS * MIN_MS - MIN_MS          # open of the last minute that has closed
+            fb = self.feed.new_bars(coin, b[-1][0])
+            if not fb and b[-1][0] >= exp:
+                return []
+            if fb and fb[-1][0] >= exp and all(y[0] - x[0] == MIN_MS for x, y in zip([b[-1]] + fb[:-1], fb)):
+                b.extend(fb)                               # the feed stores closed (k.x) bars only, contiguous with ours
+                return fb
+            self.rest_fallbacks += 1                       # late, missing or a hole: REST for this coin this minute
         rows = self.bn.klines(V.sym(coin), "1m", limit=limit)
         new = [(int(r[0]), float(r[3]), float(r[4])) for r in rows if int(r[6]) < now]   # close time passed = closed
         if not b:
@@ -214,7 +245,12 @@ class Ladder:
                     out["exits"] += 1
         # 2. new closed bars, judged against quotes placed before each bar opened
         hits: dict[int, list] = {}
-        for c in sorted(set(self.coins) | {c for b in bk for c in self.entries(b)}):
+        held_all = {c for b in bk for c in self.entries(b)}
+        base = set(self.universes.get(ENTRY, self.coins))
+        feed_dead = self.feed is not None and self.feed.age_s() > FEED_STALE_S
+        for c in sorted(set(self.coins) | held_all):
+            if feed_dead and c not in base and c not in held_all and c in self.bars:
+                continue                  # REST for 40 coins would take the whole minute: the wider book waits (its quotes go stale and drop)
             try:
                 new = self.update_bars(c, now)
             except Exception as e:
@@ -239,8 +275,15 @@ class Ladder:
                         continue
                     eq, _ = P.book_equity(self.store, b, m_all)
                     size, cap = (SIZE * frac, None) if SIZE * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
+                    rule = rule_of(b)
+                    uni = self.universes.get(rule, self.coins)
+                    rank = {c: i for i, c in enumerate(uni)}
+                    mine = [(c, bid) for c, bid in hits[o] if c in rank]
+                    rcap = RULES[rule]["cap"]
+                    if rcap is not None:      # LT40S: volume-rank order, at most rcap of the minute's hits (research head(cap) on events)
+                        mine = sorted(mine, key=lambda x: rank[x[0]])[:rcap]
                     n_new = 0
-                    for c, bid in hits[o]:
+                    for c, bid in mine:
                         if c in held:
                             continue
                         if cap is not None and n_new >= cap:
@@ -272,6 +315,10 @@ class Ladder:
             self.quotes[c] = (self.quotes.get(c, []) + [(now, b[-1][2] * (1 - K * sg))])[-3:]
             out["quotes"] += 1
         self.depth.clear()
+        if self.feed is not None:
+            out["ws_age_s"] = round(min(self.feed.age_s(), 1e6), 1)
+            out["ws_errors"] = len(self.feed.errors)
+            out["rest_fallbacks"] = self.rest_fallbacks
         if out["fills"] or out["exits"]:
             m = self.all_marks(bk)
             for b in bk:
@@ -286,7 +333,7 @@ def refresh_universe(bn) -> dict:
     """Once a UTC day, in a child process (frees the panel's RAM). Keeps yesterday's list when it cannot run."""
     old = json.loads(UNI_FILE.read_text()) if UNI_FILE.exists() else {}
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    if old.get("day") == today:
+    if old.get("day") == today and "coins40" in old:
         return old
     V.symbol_filters(bn)                 # refreshes the exchangeInfo cache (daily)
     r = subprocess.run([sys.executable, "-m", "kripto.ladder", "universe"], cwd=P.ROOT, capture_output=True, text=True, timeout=600)
@@ -309,6 +356,7 @@ def main():
     store = P.Store()
     _, risk = P.load_cfg()
     L = Ladder(store, bn, risk)
+    from . import klws
     L.migrate()
     print(f"ladder started: k={K} through={THROUGH * 1e4:.0f}bp hold={HOLD_MIN}m size={SIZE} slots={SLOTS}", flush=True)
     last_note = ""
@@ -321,7 +369,16 @@ def main():
                 time.sleep(60)
                 continue
             u = refresh_universe(bn) if st != "retired" else {}
-            L.coins = u.get("coins", [])     # retired: no quotes, open positions still exit on schedule
+            unis = {e: (u.get("coins40") or u.get("coins", []))[:r["topn"]] for e, r in RULES.items()
+                    if e == ENTRY or any(rule_of(b) == e for b in books(L.risk, cfg))}
+            L.universes = unis
+            L.coins = list(dict.fromkeys(c for v in unis.values() for c in v))   # retired: no quotes, open positions still exit on schedule
+            want = sorted(set(L.coins) | {c for (c,) in store.q("select distinct coin from sleeve where size!=0")})
+            if want and (L.feed is None or sorted(L.feed.coins) != want):
+                if L.feed is not None:
+                    L.feed.stop()
+                L.feed = klws.KlineFeed(want).start()
+                print(f"{P.now_iso()} kline feed (re)started: {len(want)} coins", flush=True)
             L.filters = V.symbol_filters(bn)
             L.band = bands(json.loads(V.INFO_CACHE.read_text()))
             out = L.step()

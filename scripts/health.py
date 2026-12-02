@@ -279,6 +279,8 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
                          "(systemctl --user restart kripto-ladder)")
         elif ld.get("errors"):
             warn.append(f"ladder book: {str(ld['errors'])[:60]}")
+        elif ld.get("ws_age_s", 0) > 180:     # LT40S: kline websocket silent; REST keeps ladder@bn going, ladder40's ranks 21-40 stop quoting
+            warn.append(f"ladder kline websocket silent {ld['ws_age_s']:.0f} s (errors {ld.get('ws_errors')}): ladder40 ranks 21-40 not quoted")
         elif ld.get("coins", 0) and not ld.get("quotes"):
             warn.append("ladder book: universe loaded but no coin quoted (stale klines or bands)")
     lq = f.get("liq")

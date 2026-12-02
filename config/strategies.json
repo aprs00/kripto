@@ -233,5 +233,20 @@
       "hold_h": 6
     },
     "note": "2026-12-01 insilico DQTB (DQX2/DQM1/DQLAT/DQSC, research/is3/dqsc.json): the delisting short covered 6 h after first sight instead of S-24h. Same entry (the hourly step that first sees the deliveryDate, ~10 min after a Binance notice) and bucket [-10, 5); size .311/event (young .156) by the written rule worst seen 6-h event (-32 %) -> -10 % of book; max 8 open. Seen-data replay at step entry (60 uncrowded notices 2024-26): SR 2.04, +55 %/yr, vol 27 %, DD -10 (explore 2.57 n 14, confirm 2.02 n 46; x2 costs 1.99); the 6-h X itself was frozen on 14 explore events. FORWARD CLAUSE (written before any live event, power .88 / false pass .02 vs a +1 % null): at 30 traded events, mean AND median > +3 % and t > 2 -> argue for a WF/allocation; mean <= 0 at 30 -> retire. ~2 events/month -> ~14 months. No WF (DSR blocks 2.5 y of notices). Candidate shadow + $200 twin ($62/event > $5). | 2026-12-01 insilico DQXP (research/is3/dqxp.json): 6 h is on the step-entry plateau (confirm 3-8 h: +7.3..+8.7 %/event, 6 h +7.5); means fall after 8 h (10 h +5.8, late squeezes): a live cover later than fill + 8 h is a fault to fix, not noise."
+  },
+  "ladder40@bn": {
+    "status": "candidate",
+    "venue": "ladder",
+    "alloc": 0.0,
+    "params": {
+      "k": 30,
+      "through_bp": 30,
+      "hold_min": 60,
+      "size": 0.029,
+      "slots": 5,
+      "universe": "top-40 by 30-d mean volume (bnall), volume-rank order",
+      "new_fills_per_minute_cap": 5
+    },
+    "note": "LT40S forward shadow book (research 2026-12-02; spec research/is3/lt40s_spec.json). Same rule as ladder@bn on volume ranks 1-40 with <= 5 new fills per minute bar in rank order. Evidence: LT40 (insilico 12-01) at equal size+cap breadth beat top-20 in both samples (SR 2.59 vs 2.34 explore, 3.07 vs 2.10 confirm) but FAILED the pre-written confirm tail clause (-15.41 vs -15.12 % at 5.5 %); ranks 21-40 per fill weak in 2025-26 (+55 bp, t .64); 2.9 % size chosen after confirm -> forward evidence only. No WF run (DSR family). Disaster stop: mean net/fill < -77 bp at 40 fills or < -5 bp at 80 (retire). Judge: scripts.ladder_replay shadow:ladder40@bn (undiagnosed 0) + scripts.ladder40_ledger; promotion only via design.md gate on the book's own record. Bars from the public kline websocket (kripto.klws)."
   }
 }

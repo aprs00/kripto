@@ -226,3 +226,76 @@ def test_small_book_uses_capped_five_percent(lad, monkeypatch):
     big = [(c, q * px) for b, c, q, px in f if b == "shadow:ladder@bn"]
     assert len(small) == 1 and small[0][1] == pytest.approx(5.0, rel=0.03)      # 5 % of $100, capped at 1 new fill
     assert len(big) == 2 and all(v == pytest.approx(58.0, rel=0.03) for _, v in big)   # 2.9 % of $2,000, no cap
+
+
+# ---- LT40S (research 2026-12-02): per-book universe, rank-ordered cap, websocket bars ------------------------------------------------------------
+
+def test_rule_of_and_books_add_ladder40_only_when_configured():
+    risk = {"start_equity": 1000.0, "shadow_equity": 2000.0, "small_equity": 200.0}
+    assert LD.rule_of("shadow:ladder40@bn") == "ladder40@bn" and LD.rule_of("small:ladder40@bn") == "ladder40@bn"
+    assert LD.rule_of("shadow:ladder@bn") == LD.ENTRY and LD.rule_of("main_bn") == LD.ENTRY and LD.rule_of("small:split@bn") == LD.ENTRY
+    assert "shadow:ladder40@bn" not in LD.books(risk, {})
+    b = LD.books(risk, {"ladder40@bn": {"status": "candidate", "alloc": 0}})
+    assert b["shadow:ladder40@bn"] == (2000.0, 1.0) and b["small:ladder40@bn"] == (200.0, 1.0)
+    assert "shadow:ladder40@bn" not in LD.books(risk, {"ladder40@bn": {"status": "retired"}})
+
+
+def test_coin_outside_top20_fills_only_ladder40_and_cap_takes_rank_order(lad, monkeypatch):
+    L, bn, store = lad
+    L.cfg = {"ladder40@bn": {"status": "candidate", "alloc": 0}}
+    L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
+    L.universes = {LD.ENTRY: ["BTC"], "ladder40@bn": ["SOL", "BTC"]}    # SOL = rank 1 of the wide book, outside the top-20 book
+    monkeypatch.setitem(LD.RULES, "ladder40@bn", {"topn": 40, "cap": 1})
+    L.step()
+    tick(L, bn)
+    _hit(L, bn, "SOL"); _hit(L, bn, "BTC")                                # both crash in the same minute
+    tick(L, bn)
+    f = {(b, c) for b, c in store.q("select book, coin from fills")}
+    assert ("shadow:ladder@bn", "BTC") in f and ("shadow:ladder@bn", "SOL") not in f      # SOL is not in the top-20 universe
+    assert ("shadow:ladder40@bn", "SOL") in f and ("shadow:ladder40@bn", "BTC") not in f  # cap 1 takes the best rank (SOL), not coin order (BTC)
+    assert ("small:ladder40@bn", "SOL") in f
+
+
+class FakeFeed:
+    """kripto.klws.KlineFeed stand-in: serves FakeBN's closed bars, optionally lagging by `lag` minutes for some coins."""
+    def __init__(self, bn, lag=None):
+        self.bn, self.lag, self.errors, self.coins = bn, lag or {}, [], ["SOL", "BTC"]
+
+    def new_bars(self, coin, after):
+        last = (self.bn.now - T0) // M - 1 - self.lag.get(coin, 0)
+        return [(T0 + i * M, float(self.bn.low[coin][i]), float(self.bn.close[coin][i])) for i in range(last + 1) if T0 + i * M > after]
+
+    def age_s(self):
+        return 1.0
+
+
+def test_feed_bars_replace_rest_and_give_the_same_fills(tmp_path):
+    out = {}
+    for mode in ("rest", "feed"):
+        store = P.Store(tmp_path / f"{mode}.db")
+        bn = FakeBN()
+        L = LD.Ladder(store, bn, {"start_equity": 1000.0, "shadow_equity": 2000.0, "small_equity": 200.0}, now_ms=lambda: bn.now)
+        L.coins = ["SOL", "BTC"]
+        L.filters = {"SOL": {"step": 0.01, "min_notional": 5.0}, "BTC": {"step": 0.001, "min_notional": 50.0}}
+        L.band = {"SOL": 0.15, "BTC": 0.05}
+        if mode == "feed":
+            L.feed = FakeFeed(bn)
+        L.step()
+        n0 = len(bn.calls)
+        tick(L, bn)
+        _hit(L, bn, "SOL")
+        for _ in range(70):
+            tick(L, bn)
+        out[mode] = (store.q("select book, coin, size, px, reason from fills order by book, ts"), len(bn.calls) - n0)
+    assert out["feed"][0] == out["rest"][0] and len(out["feed"][0]) == 4       # entry + exit, shadow and small
+    assert out["feed"][1] == 0 and out["rest"][1] > 100                       # no klines REST calls once the feed serves bars
+
+
+def test_lagging_feed_falls_back_to_rest_for_that_coin(lad):
+    L, bn, store = lad
+    L.feed = FakeFeed(bn, lag={"SOL": 1})
+    L.step()
+    n0 = len(bn.calls)
+    out = tick(L, bn)
+    assert [c for c, _ in bn.calls[n0:]] == ["SOL"] and out["rest_fallbacks"] == 1
+    assert L.bars["SOL"][-1][0] == L.bars["BTC"][-1][0] == bn.now // M * M - M

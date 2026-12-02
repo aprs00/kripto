@@ -8,5 +8,7 @@ from research.studies import is3_lrp
 
 
 if __name__ == "__main__":
-    is3_lrp.main()
-    print(json.dumps(json.load(open("research/is3/lrp.json"))["summary"]))
+    import sys
+    for book in (sys.argv[1:] or list(is3_lrp.BOOKS)):     # LT40S 12-02: both ladder books (shadow:ladder40@bn -> research/is3/lrp40.json)
+        is3_lrp.main(book)
+        print(book, json.dumps(json.load(open(is3_lrp.OUTJ[book]))["summary"]))
