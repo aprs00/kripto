@@ -388,3 +388,4 @@ websocket feed, one ledger path and one replay tracker (scripts.ladder_replay no
 locked a coin for 60 min only when some book FILLED it; research (is3_e2 events_late, is3_lrp.replay) locks from every event. Rare for ladder@bn (slots full
 at a hit), common for a capped book, and the replay would have reported the resulting fills as 'live_only' (undiagnosed). Lock now = max(last fill, last hit);
 test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST klines every minute (~1,200 requests/h less on the shared IP).
+- 2026-12-02 (interactive): FOCUS RESET in CLAUDE.md + backlog F1-F5 (ladder, maker execution, HL-only data, effective-N DSR proposal, retire-for-focus); plumbing studies stopped. Why: sessions were auditing the project's own bookkeeping instead of raising after-cost return; owner 11-30/12-02.
