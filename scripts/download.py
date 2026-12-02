@@ -1,5 +1,5 @@
 """Refresh datasets. Usage: python -m scripts.download [hl|bn|all|bnall|bn100|metrics] [--funding-since 2024-07-01]
-`all` = hl + bn (nightly). `bnall` = every Binance USDT perp incl. delisted, daily bars (weekly, incremental)."""
+`all` = hl + bn + the bnall fapi top-up (nightly). `bnall` = every Binance USDT perp incl. delisted, daily bars (weekly, incremental)."""
 import argparse, os, sys
 from kripto import data
 from kripto.hl import HL
@@ -36,6 +36,15 @@ if a.what in ("hl", "all"):
     tried_p.write_text(json.dumps(tried))
 if a.what in ("bn", "all"):
     data.bn_download(data.BN_SYMBOLS, log=log)
+if a.what == "all":
+    # 2026-12-02 review: bnall was topped up only in the Sunday retro, so it aged to 3-7 d every week (health WARN, insilico and
+    # forward_score read stale days). The fapi top-up past the last archive is cheap (<= 2 polite requests per live symbol); the
+    # monthly-archive pass (bn_download_all_daily) stays weekly in `bnall`.
+    try:
+        with data.refreshing("bnall"):
+            log(f"[bn all recent] {data.bn_all_recent(log=log)} symbols topped up")
+    except Exception as e:                  # never fail the nightly price refresh because of this
+        log(f"[bn all recent] FAILED: {e!r}")
 if a.what == "bn100":   # survivorship-free hourly top-100 (data.bn_top_symbols), monthly archives, incremental
     syms = data.bn_top_symbols(100)
     log(f"bn100: {len(syms)} symbols ever in the point-in-time top 100")

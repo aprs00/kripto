@@ -372,3 +372,6 @@ path that will really call it, not only its unit test.
 - 2026-12-01 insilico LRP: scripts/ladder_replay = weekly known-answer tracker for ladder@bn (live fills vs research replay on fresh 1-min klines); the only CONFIRMED edge had no live-vs-research check (live_vs_backtest excludes ladder fills). Retro line in prompts/research.md, command in CLAUDE.md.
 - 2026-12-01 insilico: insilico_queue start refuses a closed item (a reused id in `add` + chained `start` silently re-opened old LSB/LSF; reverted); test added.
 - 2026-12-01 insilico LT40F: forward ledgers start the unseen-data record of a rule chosen after its confirm on the night it is frozen (scripts.ladder40_ledger), instead of waiting for the live book build.
+- 2026-12-02 review: bnall got its fapi top-up only in the Sunday retro, so the 3-day staleness WARN (11-29) would fire every midweek. The nightly
+  `download all` now runs `data.bn_all_recent` too (weekly `download bnall` keeps the archive pass). Lesson: a new staleness alarm needs a refresh
+  cadence that can satisfy it; check both in the same commit.

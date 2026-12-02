@@ -1,6 +1,8 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-01 17:50 UTC (watchdog review). Detail: journal/2026-12-01.md._
+_Updated 2026-12-02 01:45 UTC (watchdog review). Detail: journal/2026-12-02.md._
+
+**Review 01:40 (watchdog: Binance all-coin daily data 3 days old):** it was only refreshed in the Sunday retro. Now the nightly data job tops it up every night (fix committed, refreshed by hand now). Everything else running; nothing held back. main $988 (−1.2 %), main_bn $953 (−4.7 %), main@pair $1,000 (−0.04 %). The InSilico sessions have no work due until 12-04, on purpose (saves the usage budget for books that can make money).
 
 **Review 17:45 (watchdog: InSilico queue empty until 12-09):** all running, nothing held back, twins OK, disk 39 G free. main $983 (−1.7 %), main_bn $954 (−4.6 %), main@pair $1,000 (−0.05 %). Queue refilled with ONE item on purpose (STK): put all three main books in one $1,000 split over two venue accounts, since main@pair's money alone earns ~2 %/yr. No more delisting forms (each one raises that book's multiple-testing bar).
 
