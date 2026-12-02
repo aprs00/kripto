@@ -1,0 +1,19 @@
+{
+ "id": "HLL2",
+ "written": "2026-12-02T14:30Z, before any HLL2 number was computed (HLL1 had looked at its own sigma rule on 11-12..11-27 only)",
+ "question": "Does a resting HL bid priced d bp below Binance's basis-adjusted last close (one bar late) fill on HL wicks that Binance does not make, and do those fills earn after HL costs? Control: the same bid priced off HL's own close (ref=own).",
+ "mechanism": "HL books are thinner; HL liquidations and market sells hit them directly while arbitrageurs re-align HL to Binance within minutes. The resting bid is paid by the impatient/forced HL seller.",
+ "explore_end": "2026-11-25",
+ "confirm_end": "2026-12-02",
+ "confirm_note": "confirm = 2026-11-25 00:00 .. 2026-12-01 23:59 (7 days, not looked at for this rule); it accrues later with fresh flow data, same frozen cell.",
+ "through_bp": 30,
+ "d_bp": [50, 100, 200],
+ "H_min": [5, 15, 60],
+ "warmup_min": 1440,
+ "lock_min": 60,
+ "costs": "HL maker 1.5 bp in, taker 4.5 bp out + 5 bp exit slippage; exit = HL close H minutes after the fill minute",
+ "select_rule": "On explore, ref=bn cells with n >= 30: pick the max day-clustered t of net bp/fill. Proceed to confirm only if that cell has day_t >= 2 AND median > 0. Else verdict OPEN (no form on explore).",
+ "confirm_clause": "PASS if the frozen cell on confirm has n >= 20, mean > 0, median > 0 and day_t > 1.5. n < 20 -> 'accruing', re-run with later data (same cell, no change).",
+ "mechanism_check": "Also report the HL-low minus Binance-low quantiles (q0.1 %, 1 %, 10 %, 50 %) and the ref=bn minus ref=own difference at the chosen d,H; if HL-only fills (Binance low did not reach the bid) are < 1/3, the cross-venue story is not what pays.",
+ "build_if_pass": "an HL resting-bid shadow book (minute loop, HL flow websocket as price source, Binance close as reference)"
+}
