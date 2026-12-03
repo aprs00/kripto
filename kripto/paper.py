@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from . import collect, data
+from . import maker as M
 from .backtest import TAKER_FEE
 from .hl import HL
 from .strategies import REGISTRY
@@ -263,6 +264,23 @@ def simulate_fill(hl: HL, coin: str, size: float, cache: dict | None = None) -> 
 
 
 # --------------------------------------------------------------------------- core steps
+MAKER_FEE_HL, MAKER_THRU_BP_HL = 0.00015, 5.0   # T9Q frozen HL spec: maker 1.5 bp, trade-through > 5 bp
+
+
+def post_maker_hl(hl: HL, store: Store, book: str, coin: str, d: float, l2: dict) -> None:
+    """F2 maker book on HL (kripto/maker.py): post at the touch of the live L2 (shared snapshot of the run)."""
+    _, mid, slip = simulate_fill(hl, coin, d, l2)
+    bids, asks = l2[coin][1]["levels"][0], l2[coin][1]["levels"][1]
+    M.post(store, book, coin, d, float(bids[0]["px"]) if d > 0 else float(asks[0]["px"]), mid, slip, now_iso())
+
+
+def minutes_hl(hl: HL, coin: str, posted: pd.Timestamp) -> pd.DataFrame:
+    t0 = int(posted.floor("1min").timestamp() * 1000)
+    rows = hl.candles(coin, "1m", t0, t0 + (M.WINDOW_MIN + 5) * 60_000)
+    return pd.DataFrame([[float(r["h"]), float(r["l"]), float(r["c"])] for r in rows], columns=["h", "l", "c"],
+                        index=pd.to_datetime([int(r["t"]) for r in rows], unit="ms", utc=True))
+
+
 def hl_held(store: Store) -> list[tuple]:
     return [tuple(r) for r in store.q("select book, coin, size from positions where size!=0") if book_venue(r[0]) == "hl"]
 
@@ -630,11 +648,22 @@ def run_once():
     record_universe(store, "hl", panel, last_bar)
     strat_w = compute_targets(store, entries, panel, last_bar)
     l2 = {}   # order books fetched in this run, shared by all books trading the same coin (see simulate_fill)
-    reb = lambda book, tgt, reason: rebalance(hl, store, book, tgt, marks, sz_dec, reason,
-                                              fill=lambda c, d: simulate_fill(hl, c, d, l2),
-                                              round_min=rounds_to_min(book, risk))
+    def reb(book, tgt, reason):
+        mk = book.startswith("mk:")
+        if mk:   # F2: cancel-and-replace, orders still resting from the last rebalance are cancelled first
+            M.cancel(store, book, now_iso(), reason)
+        rebalance(hl, store, book, tgt, marks, sz_dec, reason, fill=lambda c, d: simulate_fill(hl, c, d, l2),
+                  round_min=rounds_to_min(book, risk),
+                  post=(lambda c, d: post_maker_hl(hl, store, book, c, d, l2)) if mk else None)
     with trade_lock():
         settle_unmarked(store, "hl", marks, TAKER_FEE, delisted={c for c, r in ctx.items() if r.get("isDelisted")})
+        if any(book_venue(b) == "hl" for (b,) in store.q("select book from pending")):
+            try:
+                store.set_meta("hl_maker_last", json.dumps({"ts": now_iso(), **M.resolve(
+                    store, lambda b: book_venue(b) == "hl", lambda c, t: minutes_hl(hl, c, t), marks,
+                    MAKER_FEE_HL, TAKER_FEE, MAKER_THRU_BP_HL)}))
+            except Exception as e:   # orders stay resting; never blocks the taker books
+                store.event("ERROR", f"hl maker resolve failed: {e!r}")
         books = run_books(store, entries, risk, marks, strat_w, last_bar, "main", reb)
     store.set_meta("hl_trades_done", now_iso())   # fill-delay audit: trades finished, before funding/BN/pair/collector
     try:

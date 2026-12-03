@@ -6,13 +6,13 @@ Also read research/findings.md before picking: it records what is already DEAD a
 1. [ ] F1 ladder: ladder40 live evidence (running). HL ladder brought forward 12-02: HLL1 confirm 8 fills (6 in one minute, accruing to 2027-01);
    HLL2 (bid off Binance's price on HL) FAILED on explore (HL-only dislocations are lasting HL price breaks, −350 bp/fill; findings HLL2): HL is not where the
    ladder grows. NEXT for F1: ladder sizing inside risk.json limits on Binance (LCS said bigger orders fail the E2d bound; re-derive with ladder40's live fills at 40).
-2. [ ] F2 maker execution. 12-02 MBN: on Binance 1-min archive bars the main_bn / flow@bn orders fill 100 % at the touch (median 1 min, q90 4.5-15 min),
-   +4.1 bp/unit, every day positive; HL +3.9 (T9Q). The measurement question is settled within the fill model; worth ~+1-3 %/yr at today's turnover.
-   NEXT (build, one session): `exec: "maker"` per book in kripto/paper.rebalance as a new shadow twin of main_bn (`shadow:main_bn~mk`): post at the decision mid,
-   at the next hourly step fetch that coin's 1-min klines since the order (<= 1 fapi request per order coin) and fill at the limit if traded through > 3 bp,
-   else the residue at taker after 60 min; live_vs_backtest replay in the same commit; then the same for HL main from data/hl/flow. Forward record meanwhile:
-   `scripts.maker_ledger --minutes --book main_bn --since 2026-12-02` in the retro.
-3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED): implement correlation-cluster N in kripto.metrics with known-answer tests; apply from the session after.
+2. [ ] F2 maker execution. BUILT 12-03: books `mk:main_bn` / `mk:main` ($1,000, kripto/maker.py) post every rebalance trade at the touch, fill at the
+   limit + maker fee on a 1-min trade-through (BN > 3 bp, HL > 5 bp), residue at taker at +60 min. Tracker `scripts.maker_book [--book mk:main]` (retro + review).
+   Written verdict rule (journal 12-03): at >= 60 resolved orders per book, saving <= 0 bp/unit -> stop; > +2 bp with maker share >= 80 % -> make maker the
+   main books' default execution (update live_vs_backtest's replay in the same commit). Forward ledgers (maker_ledger --minutes) keep running alongside.
+3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED). 12-03 feasibility: only 7 of 96 result files store `oos_daily`; clustering the real trial set
+   needs ~90 WF re-runs (hours, nice) or a new-trials-only N. Parked below F1/F2/F4 (gate bookkeeping, not money). Cheapest honest form when picked up:
+   re-run the 97 registry WF configs with a `--no-register --store-daily` path in a transient systemd unit, then cluster.
 4. [ ] F4 T6b HL positioning (explore ends 12-07): one pre-registered confirm, then a verdict.
 5. [x] F5 retire for focus → 12-02: tsmom, xsmom@bn, blend_nested_lam1, listing_short retired (journal 12-02 14:10).
 Everything below is parked unless it serves F1-F5 or a disaster check fires.

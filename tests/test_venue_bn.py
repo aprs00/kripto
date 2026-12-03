@@ -5,6 +5,7 @@ import pytest
 
 from kripto import paper as P
 from kripto import venue_bn as V
+from kripto import maker as M
 from kripto.bn import BN
 
 COINS = {"BTC": (60000.0, 0.001, 50.0), "ETH": (3000.0, 0.001, 20.0), "SOL": (150.0, 1.0, 5.0), "DOGE": (0.2, 1.0, 5.0)}
@@ -167,20 +168,20 @@ def test_maker_outcome_known_answers():
     base = _mins("2026-12-03T10:05:00Z", [100.0] * n, [100.0] * n, [100.0] * n)
     # buy at 100: a low of 99.98 is only 2 bp through -> no fill; residue at the close of minute 11:05 (ends 11:06)
     k = base.copy(); k.loc[k.index[3], "l"] = 99.98; k.loc[pd.Timestamp("2026-12-03T11:05:00Z"), "c"] = 101.0
-    assert V.maker_outcome(1.0, 100.0, posted, k, now) == ("residue", pd.Timestamp("2026-12-03T11:06:00Z"), 101.0)
+    assert M.outcome(1.0, 100.0, posted, k, now, 3.0) == ("residue", pd.Timestamp("2026-12-03T11:06:00Z"), 101.0)
     # the posting minute itself never fills (the order may postdate its low)
     k = base.copy(); k.loc[k.index[0], "l"] = 90.0
-    assert V.maker_outcome(1.0, 100.0, posted, k, now)[0] == "residue"
+    assert M.outcome(1.0, 100.0, posted, k, now, 3.0)[0] == "residue"
     # 4 bp through at minute 10:20 -> maker fill at the limit, stamped at the minute's end
     k = base.copy(); k.loc[pd.Timestamp("2026-12-03T10:20:00Z"), "l"] = 99.96
-    assert V.maker_outcome(1.0, 100.0, posted, k, now) == ("maker", pd.Timestamp("2026-12-03T10:21:00Z"), 100.0)
+    assert M.outcome(1.0, 100.0, posted, k, now, 3.0) == ("maker", pd.Timestamp("2026-12-03T10:21:00Z"), 100.0)
     # sell side uses highs
     k = base.copy(); k.loc[pd.Timestamp("2026-12-03T10:07:00Z"), "h"] = 100.04
-    assert V.maker_outcome(-1.0, 100.0, posted, k, now)[0] == "maker"
+    assert M.outcome(-1.0, 100.0, posted, k, now, 3.0)[0] == "maker"
     # a trade-through after the window does not count; window not closed yet -> still resting
     k = base.copy(); k.loc[pd.Timestamp("2026-12-03T11:08:00Z"), "l"] = 90.0
-    assert V.maker_outcome(1.0, 100.0, posted, k, now)[0] == "residue"
-    assert V.maker_outcome(1.0, 100.0, posted, base, pd.Timestamp("2026-12-03T10:40:00Z")) is None
+    assert M.outcome(1.0, 100.0, posted, k, now, 3.0)[0] == "residue"
+    assert M.outcome(1.0, 100.0, posted, base, pd.Timestamp("2026-12-03T10:40:00Z"), 3.0) is None
 
 
 def test_maker_book_posts_then_fills_from_minutes(env):

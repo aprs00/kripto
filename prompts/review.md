@@ -33,3 +33,4 @@ scheduled, something is broken: `cat state/health.json` tells you what.
 5. If you noticed a process weakness, fix it now if it's quick, or add it to the backlog. Log fixes in the CLAUDE.md
    process changelog (docs/process_changelog.md).
 6. Overwrite STATUS.md, append a short entry to journal/<today>.md, commit, push.
+* F2 maker books (12-03): `meta bn_maker_last` / `hl_maker_last` must move each hour orders rest; `select count(*) from pending` should be small (orders resolve within ~2 steps). A pending row older than 6 h = a bug in kripto/maker.py.

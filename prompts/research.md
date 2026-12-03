@@ -109,6 +109,9 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   numbers to quote; the 4h bounds stay only as the frozen T9G record. History: +4.1 bp/unit, 100 % filled, q90 fill 4.5-15 min. Watch fill share and q90 in volatile up-weeks.
   HL books (T9WH): `.venv/bin/python -m scripts.maker_ledger --venue hl` (main + shadow:blend_nested on HL 1-min paths, T9Q k0/q5) -> research/maker_forward_hl.json;
   history +3.9 bp/unit with ~100 % fills; judge at >= 60 order-days that include a high-vol week (the risk is the rare unfilled runaway, not the mean).
+* Maker BOOKS (F2 build 2026-12-03): `.venv/bin/python -m scripts.maker_book --json research/maker_book.json` and `... --book mk:main --json research/maker_book_hl.json`.
+  Verdict rule written 12-03: at >= 60 resolved orders per book, saving <= 0 bp/unit -> stop; > +2 bp with maker share >= 80 % -> maker becomes the main
+  books' default execution (live_vs_backtest replay updated in the same commit). Below 60: 'accruing'. Also quote equity mk:<main> vs <main> (main_bn has the ladder sleeve).
 * Squeeze ledger (insilico SQT/SQF 2026-11-30): `.venv/bin/python -m scripts.squeeze_ledger --json research/squeeze_forward.json` (every BN book: 4h checks where a short drifted > 2x its
   rebalance weight, what a trim back would have saved by the next rebalance). Count one coin-squeeze across books as ONE episode. Re-preregister the trim only at >= 10 episodes, net > 0, >= 60 % positive.
 * Ladder live-vs-replay (insilico LRP 2026-12-01): `PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay` (every live shadow:ladder@bn fill vs the research rule

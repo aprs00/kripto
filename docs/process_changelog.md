@@ -394,3 +394,6 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   CANNOT agree at 4h resolution (its own note said "expect undecided unless minute data settles it") and the retro was told to wait 60 order-days on it. The 1-min data
   needed 15 min to fetch and settled it the same day (+4.1 bp/unit, 100 % fills). Lesson: a ledger whose verdict is blocked by data resolution is a tool fault to fix
   now, not evidence to wait for.
+* 2026-12-03 research: maker execution measured on BOOKS, not only replayed on taker orders (kripto/maker.py, mk:main_bn / mk:main, scripts.maker_book).
+  The ledger could not see what resting orders do to a book (positions lagging their target, cancels, residue adverse selection); the book can. Verdict
+  rule written before any order filled (backlog F2). Prompts: research retro + review lines added; CLAUDE.md layout/commands.
