@@ -1,0 +1,11 @@
+{
+ "registered": "2026-12-02 00:00:00+00:00",
+ "through": "2026-12-03 06:44:00+00:00",
+ "fills": 0,
+ "fills_per_day": 0.0,
+ "mean_net_bp": null,
+ "median_net_bp": null,
+ "book_ret_pct": 0.0,
+ "disaster": false,
+ "fills_list": []
+}

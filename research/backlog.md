@@ -10,6 +10,8 @@ Also read research/findings.md before picking: it records what is already DEAD a
    limit + maker fee on a 1-min trade-through (BN > 3 bp, HL > 5 bp), residue at taker at +60 min. Tracker `scripts.maker_book [--book mk:main]` (retro + review).
    Written verdict rule (journal 12-03): at >= 60 resolved orders per book, saving <= 0 bp/unit -> stop; > +2 bp with maker share >= 80 % -> make maker the
    main books' default execution (update live_vs_backtest's replay in the same commit). Forward ledgers (maker_ledger --minutes) keep running alongside.
+   F2c (library N16, LMX 12-03): the unfilled tail is the risk; at >= 60 resolved orders, read unfilled drift from maker_orders and test a CHASE/stop variant
+   (re-post at the new touch / cross once drift > ~7 bp) on the same orders before changing anything. LMX ladder maker exit: one form failed (findings), prior low.
 3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED). 12-03 feasibility: only 7 of 96 result files store `oos_daily`; clustering the real trial set
    needs ~90 WF re-runs (hours, nice) or a new-trials-only N. Parked below F1/F2/F4 (gate bookkeeping, not money). Cheapest honest form when picked up:
    re-run the 97 registry WF configs with a `--no-register --store-daily` path in a transient systemd unit, then cluster.

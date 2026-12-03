@@ -103,3 +103,11 @@ Mechanical rule for us: PRB2's partial path (lam .33/day) = the curve; envelope 
 at the touch for the gap to the curve, cross (taker) only for the part outside the envelope. Applies to the slow legs, whose alpha barely decays within
 a day (T9B), not to fast legs (T9 r2: skipping fills cost signal there). Data: HL 1h OHLC ≥ 18 months for the trade-through fill model (T9), or live
 paper with a resting-order engine (kripto/ladder.py style). New vs T9: no taker fallback to the full target and no obligation, only an envelope.
+
+### N16 Non-execution risk is the third cost; post at discrete ticks, condition fill odds on the book (gueant-2016 §7.1.3, §7.2.2.2; mined 2026-12-03) → backlog F2c
+Claim: limit orders swap the cost of crossing for the risk of not being filled; a usable model chooses among a few DISCRETE prices (touch, improve by one
+tick, one level deeper, or a market order) with fill intensity conditioned on spread, queue sizes, book imbalance and order-flow imbalance, and stays near
+a target trading curve rather than hitting it. Mechanical rule for us: the maker books post at the touch and wait a fixed 60 min; a CHASE variant re-posts at
+the new touch whenever the price moves away by >= 1 spread (or crosses at taker once the drift exceeds the saving, ~7 bp), and a skip variant does not post
+when the book imbalance is against the order. Data: the maker books' own maker_orders log (unfilled drift by imbalance needs L2 at posting = the depth
+snapshot we already fetch; store top-of-book sizes). Prior: the unfilled tail is what kills maker exits (LMX 12-03), so a stop/chase is the natural next form.
