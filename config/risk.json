@@ -78,5 +78,9 @@
   },
   "round_min_books": [
     "split@hl"
-  ]
+  ],
+  "maker_books": {
+    "main_bn": 1000.0
+  },
+  "maker_evidence": "F2 (backlog 2026-12-02, MBN): mk:main_bn = main_bn's mix and main_scale, every rebalance trade posted at the touch (kripto/venue_bn.post_maker), filled at the limit + 2 bp maker fee on a 1-min trade-through > 3 bp after the posting minute, else at taker at minute +60 (close + post-time slippage); no ladder sleeve, no small twin. Tracker: scripts.maker_book."
 }

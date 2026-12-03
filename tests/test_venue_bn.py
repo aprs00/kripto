@@ -153,3 +153,78 @@ def test_funding_cache_refresh_incremental(tmp_path):
     V.funding_cache_refresh(b, ["AAA"], tmp_path, now_ms=1_000_200, days=1)
     assert b.calls[0][0] == "AAAUSDT" and b.calls[1][1] == 1_000_003
     assert len(pd.read_parquet(tmp_path / "AAA.parquet")) == 3
+
+
+def _mins(t0, lows, highs, closes):
+    idx = pd.date_range(t0, periods=len(lows), freq="1min")
+    return pd.DataFrame({"h": highs, "l": lows, "c": closes}, index=idx)
+
+
+def test_maker_outcome_known_answers():
+    posted = pd.Timestamp("2026-12-03T10:05:30Z")       # posting minute 10:05
+    now = pd.Timestamp("2026-12-03T12:00:00Z")
+    n = 70
+    base = _mins("2026-12-03T10:05:00Z", [100.0] * n, [100.0] * n, [100.0] * n)
+    # buy at 100: a low of 99.98 is only 2 bp through -> no fill; residue at the close of minute 11:05 (ends 11:06)
+    k = base.copy(); k.loc[k.index[3], "l"] = 99.98; k.loc[pd.Timestamp("2026-12-03T11:05:00Z"), "c"] = 101.0
+    assert V.maker_outcome(1.0, 100.0, posted, k, now) == ("residue", pd.Timestamp("2026-12-03T11:06:00Z"), 101.0)
+    # the posting minute itself never fills (the order may postdate its low)
+    k = base.copy(); k.loc[k.index[0], "l"] = 90.0
+    assert V.maker_outcome(1.0, 100.0, posted, k, now)[0] == "residue"
+    # 4 bp through at minute 10:20 -> maker fill at the limit, stamped at the minute's end
+    k = base.copy(); k.loc[pd.Timestamp("2026-12-03T10:20:00Z"), "l"] = 99.96
+    assert V.maker_outcome(1.0, 100.0, posted, k, now) == ("maker", pd.Timestamp("2026-12-03T10:21:00Z"), 100.0)
+    # sell side uses highs
+    k = base.copy(); k.loc[pd.Timestamp("2026-12-03T10:07:00Z"), "h"] = 100.04
+    assert V.maker_outcome(-1.0, 100.0, posted, k, now)[0] == "maker"
+    # a trade-through after the window does not count; window not closed yet -> still resting
+    k = base.copy(); k.loc[pd.Timestamp("2026-12-03T11:08:00Z"), "l"] = 90.0
+    assert V.maker_outcome(1.0, 100.0, posted, k, now)[0] == "residue"
+    assert V.maker_outcome(1.0, 100.0, posted, base, pd.Timestamp("2026-12-03T10:40:00Z")) is None
+
+
+def test_maker_book_posts_then_fills_from_minutes(env):
+    store, cfg, risk, bn = env
+    cfg["tsmom@bn"]["status"], cfg["tsmom@bn"]["alloc"] = "incubation", 1.0
+    risk = {**risk, "maker_books": {"main_bn": 1000.0}}
+    V.run(store, cfg, risk, bn)
+    assert {b for (b,) in store.q("select name from books")} >= {"main_bn", "mk:main_bn"}
+    assert store.q("select 1 from fills where book='main_bn'")            # taker sibling trades now
+    assert not store.q("select 1 from fills where book='mk:main_bn'")     # maker book only posts
+    pend = store.q("select coin, size, limit_px, mid from pending where book='mk:main_bn'")
+    assert pend and all((lim < mid) == (sz > 0) for _, sz, lim, mid in pend)   # buys rest at the bid, sells at the ask
+    # minute bars after posting: every coin trades 10 bp through its limit at minute +2
+    posted = pd.Timestamp(store.q("select ts from pending limit 1")[0][0])
+    lim = {c: l for c, _, l, _ in pend}
+
+    def klines_1m(symbol, interval, start_ms=None, limit=1500):
+        c = symbol.removesuffix("USDT"); m0 = posted.floor("1min")
+        out = []
+        for i in range(0, 70):
+            t = m0 + pd.Timedelta(minutes=i); L = lim[c]
+            lo, hi = (L * 0.999, L * 1.001) if i == 2 else (L * 1.0001 if dict((x[0], x[1]) for x in pend)[c] > 0 else L * 0.9999,) * 2
+            out.append([int(t.timestamp() * 1000), "0", str(hi), str(lo), str(L), "1"])
+        return out
+    bn.klines_1m = klines_1m
+    orig = bn.klines
+    bn.klines = lambda s, i, start_ms=None, limit=1500: klines_1m(s, i, start_ms, limit) if i == "1m" else orig(s, i, start_ms, limit)
+    n = V.resolve_pending(bn, store, {}, now=posted + pd.Timedelta(minutes=30))
+    assert n["maker"] == len(pend) and not store.q("select 1 from pending")
+    for coin, size, px, fee, reason in store.q("select coin, size, px, fee, reason from fills where book='mk:main_bn'"):
+        assert reason == "maker" and px == pytest.approx(lim[coin]) and fee == pytest.approx(abs(size) * px * V.MAKER_FEE_BN)
+    assert store.positions("mk:main_bn") == pytest.approx({c: s for c, s, _, _ in pend})
+    assert store.q("select count(*) from maker_orders where kind='maker'")[0][0] == len(pend)
+
+
+def test_maker_book_tracker_known_answer():
+    from scripts.maker_book import pair_orders, summary
+    t0 = pd.Timestamp("2026-12-03T10:10:00Z")
+    o = pd.DataFrame([{"coin": "SOL", "size": 2.0, "limit_px": 99.9, "px": 99.9, "kind": "maker", "posted": t0, "done": t0 + pd.Timedelta(minutes=5)},
+                      {"coin": "ETH", "size": -1.0, "limit_px": 10.0, "px": 9.95, "kind": "maker_residue", "posted": t0,
+                       "done": t0 + pd.Timedelta(minutes=61)}])
+    f = pd.DataFrame([{"ts": t0 + pd.Timedelta(seconds=30), "coin": "SOL", "size": 2.0, "px": 100.0, "fee": 0.1},
+                      {"ts": t0, "coin": "ETH", "size": -1.0, "px": 10.0, "fee": 0.005}])
+    p = pair_orders(o, f)
+    assert p.saving_bp.tolist() == pytest.approx([10.0 + 3.0, -50.0 + 0.0])   # buy 10 bp cheaper + fee 3; sell 50 bp lower, same fee
+    s = summary(p)
+    assert s["maker_share_notional"] == pytest.approx(199.8 / (199.8 + 9.95), rel=1e-3) and s["fill_min_q50_q90"][0] == 33.0

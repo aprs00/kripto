@@ -209,6 +209,87 @@ def simulate_fill(bn: BN, coin: str, size: float, cache: dict | None = None) -> 
     return px, mid, (px / mid - 1) * 1e4 * (1 if size > 0 else -1)
 
 
+MAKER_FEE_BN = 0.0002
+MAKER_THRU_BP = 3.0      # MBN/T9G frozen: a resting order fills only if the market trades THROUGH it by > 3 bp (queue position)
+MAKER_WINDOW_MIN = 60    # minutes the order rests; the residue is then taken at taker (close of minute +60, the post-time taker slippage)
+
+
+def post_maker(bn: BN, store: P.Store, book: str, coin: str, d: float, depth: dict | None = None) -> None:
+    """F2 maker book: record a post-only order of size d at the touch (best bid to buy, best ask to sell) from the live depth
+    (shared snapshot of the run). The taker slippage this order would have paid now is stored for the residue."""
+    _, mid, slip = simulate_fill(bn, coin, d, depth)
+    bk = depth[coin][1] if depth is not None and coin in depth else bn.depth(sym(coin), 20)
+    touch = float(bk["bids"][0][0]) if d > 0 else float(bk["asks"][0][0])
+    store.x("insert or replace into pending values(?,?,?,?,?,?,?)", book, coin, d, touch, mid, slip, P.now_iso())
+
+
+def maker_outcome(side: float, limit: float, posted: pd.Timestamp, k: pd.DataFrame, now: pd.Timestamp,
+                  thru_bp: float = MAKER_THRU_BP, window: int = MAKER_WINDOW_MIN):
+    """Pure rule (known-answer tested). k = 1-min klines (index = minute open, cols h l c). Minutes strictly after the posting
+    minute, closed by `now`, up to posting minute + window. Returns ("maker", fill_minute_end, limit) on the first trade-through,
+    ("residue", minute_end, close) when minute +window is closed without one, or None (still resting)."""
+    m0 = posted.floor("1min")
+    w = k[(k.index > m0) & (k.index <= m0 + pd.Timedelta(minutes=window)) & (k.index + pd.Timedelta(minutes=1) <= now)]
+    thr = limit * (1 - side * thru_bp / 1e4)
+    hit = w[(w["l"] < thr)] if side > 0 else w[(w["h"] > thr)]
+    if len(hit):
+        t = hit.index[0]
+        return "maker", t + pd.Timedelta(minutes=1), limit
+    last = m0 + pd.Timedelta(minutes=window)
+    if len(w) and w.index[-1] == last:
+        return "residue", last + pd.Timedelta(minutes=1), float(w["c"].iloc[-1])
+    return None
+
+
+def resolve_pending(bn: BN, store: P.Store, marks: dict[str, float], now: pd.Timestamp | None = None) -> dict:
+    """Fill or keep each resting order of the maker books from Binance 1-min klines (one request per pending order). Maker fill:
+    at the limit, maker fee. Residue after the window: close of minute +window, worse by the post-time taker slippage, taker fee.
+    A halted book's orders are dropped. An order whose klines stay empty for 6 h is taken at the mark (delisting / no data)."""
+    now = now or pd.Timestamp.now("UTC")
+    n = {"maker": 0, "residue": 0, "resting": 0, "dropped": 0}
+    for book, coin, size, limit, mid, slip, ts in store.q("select * from pending"):
+        halted = store.q("select halted from books where name=?", book)
+        if not halted or halted[0][0]:
+            store.x("insert into maker_orders values(?,?,?,?,?,?,?,?,?,?)", book, coin, size, limit, mid, slip, ts, P.now_iso(), "dropped", None)
+            store.x("delete from pending where book=? and coin=?", book, coin)
+            n["dropped"] += 1
+            continue
+        posted = pd.Timestamp(ts)
+        side = 1.0 if size > 0 else -1.0
+        try:
+            rows = bn.klines(sym(coin), "1m", start_ms=int(posted.floor("1min").timestamp() * 1000),
+                             limit=min(1500, MAKER_WINDOW_MIN + 5))
+        except Exception as e:
+            store.event("WARN", f"{book}: 1-min klines for {coin} failed: {e!r}")
+            rows = []
+        k = pd.DataFrame([[float(r[2]), float(r[3]), float(r[4])] for r in rows], columns=["h", "l", "c"],
+                         index=pd.to_datetime([int(r[0]) for r in rows], unit="ms", utc=True))
+        out = maker_outcome(side, limit, posted, k, now)
+        if out is None and now - posted > pd.Timedelta(hours=6) and coin in marks:
+            out = ("residue", now, marks[coin])
+        if out is None:
+            n["resting"] += 1
+            continue
+        kind, t, px = out
+        if kind == "maker":
+            fee, slip_rec = abs(size) * px * MAKER_FEE_BN, side * (px / mid - 1) * 1e4
+        else:
+            px = px * (1 + side * max(slip, 0.0) / 1e4)
+            fee, slip_rec = abs(size) * px * TAKER_FEE_BN, side * (px / mid - 1) * 1e4
+        with store.c:   # one transaction: the live watcher never sees cash without the position
+            store.c.execute("update books set cash=cash-?-? where name=?", (size * px, fee, book))
+            store.c.execute("insert into positions values(?,?,?) on conflict(book,coin) do update set "
+                            "size=size+excluded.size", (book, coin, size))
+            store.c.execute("insert into fills values(?,?,?,?,?,?,?,?,?)",
+                            (t.strftime("%Y-%m-%dT%H:%M:%SZ"), book, coin, size, px, mid, fee, slip_rec,
+                             "maker" if kind == "maker" else "maker_residue"))
+            store.c.execute("delete from pending where book=? and coin=?", (book, coin))
+            store.c.execute("insert into maker_orders values(?,?,?,?,?,?,?,?,?,?)",
+                            (book, coin, size, limit, mid, slip, ts, t.strftime("%Y-%m-%dT%H:%M:%SZ"), kind, px))
+        n[kind] += 1
+    return n
+
+
 def accrue_funding(bn: BN, store: P.Store, marks: dict[str, float]):
     key = "bn_funding_accrued_ms"
     nowms = int(time.time() * 1000)
@@ -264,15 +345,29 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
     depth = {}   # depth snapshots of this run, shared by all books trading the same coin
 
     def reb(book, tgt, reason):
+        mk = book.startswith("mk:")
+        if mk:   # cancel-and-replace: orders still resting from the last rebalance are cancelled before new ones post
+            gone = store.q("select count(*) from pending where book=?", book)[0][0]
+            if gone:
+                store.x("insert into maker_orders select book, coin, size, limit_px, mid, slip_bps, ts, ?, 'cancelled', null "
+                        "from pending where book=?", P.now_iso(), book)
+                store.x("delete from pending where book=?", book)
+                store.event("INFO", f"{book}: {gone} resting orders cancelled by a new rebalance ({reason})")
         P.rebalance(None, store, book, tgt, marks, {}, reason,
                     round_size=lambda c, d: round_step(d, filters.get(c, {}).get("step", 0.0)),
                     fill=lambda c, d: simulate_fill(bn, c, d, depth),
                     min_notional=lambda c: filters.get(c, {}).get("min_notional", 5.0),
                     step=lambda c: filters.get(c, {}).get("step", 0.0),
-                    fee_rate=TAKER_FEE_BN, round_min=P.rounds_to_min(book, risk))
+                    fee_rate=TAKER_FEE_BN, round_min=P.rounds_to_min(book, risk),
+                    post=(lambda c, d: post_maker(bn, store, book, c, d, depth)) if mk else None)
 
     with P.trade_lock():
         P.settle_unmarked(store, "bn", marks, TAKER_FEE_BN)
+        if store.q("select 1 from pending limit 1"):
+            try:
+                store.set_meta("bn_maker_last", json.dumps({"ts": P.now_iso(), **resolve_pending(bn, store, marks)}))
+            except Exception as e:   # a failed check leaves the orders resting; never blocks the taker books
+                store.event("ERROR", f"maker resolve failed: {e!r}")
         books = P.run_books(store, entries, risk, marks, strat_w, last_bar, "main_bn", reb)
     for b in books:
         eq, gross = P.book_equity(store, b, marks)

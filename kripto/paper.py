@@ -65,6 +65,10 @@ create table if not exists universe(venue text, bar text, coins text, primary ke
 create table if not exists sleeve(book text, coin text, size real, t0 integer, primary key(book, coin));
 create table if not exists accounts(book text, venue text, transfer real, peak real, primary key(book, venue));
 create table if not exists transfers(ts text, book text, src text, dst text, amount real);
+create table if not exists pending(book text, coin text, size real, limit_px real, mid real, slip_bps real, ts text,
+    primary key(book, coin));
+create table if not exists maker_orders(book text, coin text, size real, limit_px real, mid real, slip_bps real, posted text,
+    done text, kind text, px real);
 """
 
 
@@ -434,10 +438,12 @@ def rounds_to_min(book: str, risk: dict) -> bool:
 
 def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[str, float],
               meta_sz: dict[str, int], reason: str, *, round_size=None, fill=None,
-              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False):
+              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False, post=None):
     """Trade `book` to target weights. HL defaults; another venue passes round_size(coin, d), fill(coin, d),
     min_notional(coin) and step(coin) (size increment). `fee_rate` is a number or fee_rate(coin) (two-venue books pay each
-    leg its venue's fee). round_min (the small: twins, SMX): targets are first rounded with round_targets_to_min."""
+    leg its venue's fee). round_min (the small: twins, SMX): targets are first rounded with round_targets_to_min.
+    post(coin, d) (F2 maker books, venue_bn.post_maker): the trade is posted as a resting order instead of filled now; a kill switch
+    or retirement never posts (it flattens at taker)."""
     round_size = round_size or (lambda c, d: float(np.round(d, meta_sz.get(c, 4))))
     fill = fill or (lambda c, d: simulate_fill(hl, c, d))
     min_notional = min_notional or (lambda c: MIN_NOTIONAL)
@@ -471,6 +477,9 @@ def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[
         if closing:
             d = -pos.get(c, 0.0)
         if d == 0 or (abs(d) * marks[c] < max(min_notional(c), band_usd) and not closing):
+            continue
+        if post is not None and reason not in ("kill_switch", "retired"):
+            post(c, d)
             continue
         px, mid, slip = fill(c, d)
         fee = abs(d) * px * (fee_rate(c) if callable(fee_rate) else fee_rate)
@@ -548,6 +557,11 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
         books[b], sizes[b] = None, float(size)
         if small:
             books[f"small:{b}"], sizes[f"small:{b}"] = None, small * float(size) / float(risk["start_equity"])
+    # F2 (backlog 2026-12-02): maker-execution shadow of a main book, same mix and scale, orders rest at the touch (venue_bn.post_maker).
+    # risk.maker_books = {"main_bn": 1000.0} -> book mk:main_bn. No small twin (the measurement is the fee saving, not the min order).
+    mk = {f"mk:{main}": float(risk["maker_books"][main])} if main and main in risk.get("maker_books", {}) else {}
+    for b, size in mk.items():
+        books[b], sizes[b] = None, size
     grouped = {m for g in risk.get("kill_groups", {}).values() for m in g}   # members are killed together by kripto.live (group kill)
     for b in books:
         store.ensure_book(b, sizes[b])
@@ -578,7 +592,7 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
             tgt = pd.concat([a * w for a, w in parts], axis=1).fillna(0.0).sum(axis=1) if parts else pd.Series(dtype=float)
             # AL2b (design.md 2026-11-26): one monthly multiplier per main book (scripts.main_scale), so the mix of separately
             # vol-targeted books runs at the steady-mode vol; the small twin uses its big sibling's number. Absent = 1.
-            base = book.removeprefix("small:")
+            base = book.removeprefix("small:").removeprefix("mk:")
             scale = float(risk.get("main_scale", {}).get(main if base in extra else base, 1.0)) * \
                 (float(risk.get("split_scale", 1.0)) if base in extra else 1.0)
             tgt = tgt * scale
