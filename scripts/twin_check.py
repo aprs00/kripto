@@ -25,12 +25,23 @@ def sibling(book: str) -> str | None:
     return x if x in MAINS else f"shadow:{x}"
 
 
-def violations(rows) -> list[str]:
-    """rows = (book, coin, size) with size != 0. Returns human-readable problems."""
+def violations(rows, sleeves=()) -> list[str]:
+    """rows = (book, coin, size) with size != 0; sleeves = (book, coin, size) of overlay sleeves (ladder inside main_bn/split@bn).
+    Twins are compared on the base position (position minus sleeve) and on the sleeve separately: a ladder long overlaid on a
+    base short can flip the net sign in one twin only (min-order round-up), which is not a fault (12-03 small:split@bn AKE)."""
     pos: dict[str, dict[str, float]] = {}
     for b, c, s in rows:
         if s:
             pos.setdefault(b, {})[c] = float(s)
+    slv: dict[str, dict[str, float]] = {}
+    for b, c, s in sleeves:
+        if s:
+            slv.setdefault(b, {})[c] = float(s)
+            base = pos.setdefault(b, {}).get(c, 0.0) - float(s)
+            if abs(base) < 1e-12:
+                pos[b].pop(c, None)
+            else:
+                pos[b][c] = base
     out = []
     for b, p in sorted(pos.items()):
         legs: dict[str, dict[str, float]] = {}
@@ -52,12 +63,21 @@ def violations(rows) -> list[str]:
             for c, s in sorted(p.items()):
                 if big.get(c, 0.0) * s <= 0:
                     out.append(f"{b}: holds {c} {s:+g} but {sib} holds {big.get(c, 0.0):+g}")
+            bigs = slv.get(sib, {})
+            for c, s in sorted(slv.get(b, {}).items()):
+                if bigs.get(c, 0.0) * s <= 0:
+                    out.append(f"{b}: sleeve {c} {s:+g} but {sib} sleeve {bigs.get(c, 0.0):+g}")
     return out
 
 
 def check(db: Path = DB) -> list[str]:
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    return violations(con.execute("select book, coin, size from positions where size != 0").fetchall())
+    rows = con.execute("select book, coin, size from positions where size != 0").fetchall()
+    try:
+        sl = con.execute("select book, coin, size from sleeve where size != 0").fetchall()
+    except sqlite3.OperationalError:
+        sl = []
+    return violations(rows, sl)
 
 
 if __name__ == "__main__":

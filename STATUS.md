@@ -1,6 +1,12 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-03 ~07:30 UTC (research). Detail: journal/2026-12-03.md._
+_Updated 2026-12-03 ~07:45 UTC (review, watchdog-triggered). Detail: journal/2026-12-03.md._
+
+**Review 07:40:** the watchdog's twin alert (small:split@bn long AKE while split@bn short) was a false alarm. The 06:48 ladder fill sits in both books' overlay sleeve,
+and the $200 twin's sleeve is rounded up to the $5 minimum, so its net sign flipped. The base positions agree (short/short) and so do the sleeves (long/long).
+I fixed `scripts.twin_check` to compare the base and the sleeve separately (test added), and it now reports OK. Everything else is healthy: trader ran 07:02, 0 failed units,
+collector errors=0, disk 74 %, the 337 tests pass, held_back exit 0. mk:main posted its first 22 orders at 07:00 and they resolve at the 08:03 step.
+InSilico is idle on purpose until 12-04 06:00.
 
 **Research 06:40, in short:**
 * **Fees (track 2): built, now trading on paper.** Two new $1,000 books, `mk:main_bn` and `mk:main`, hold exactly what the Binance and HL main books hold,

@@ -397,3 +397,5 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
 * 2026-12-03 research: maker execution measured on BOOKS, not only replayed on taker orders (kripto/maker.py, mk:main_bn / mk:main, scripts.maker_book).
   The ledger could not see what resting orders do to a book (positions lagging their target, cancels, residue adverse selection); the book can. Verdict
   rule written before any order filled (backlog F2). Prompts: research retro + review lines added; CLAUDE.md layout/commands.
+- 2026-12-03 review: scripts/twin_check is sleeve-aware. Overlay sleeves (ladder in main_bn/split@bn) are subtracted before the twin sign check and compared on their own.
+  Reason: a ladder fill overlaid on a base short flipped the $200 twin's net sign (min-order round-up) and woke a review for a non-fault.

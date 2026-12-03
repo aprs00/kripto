@@ -30,3 +30,13 @@ def test_health_warns_on_twin_problems():
     assert any("twin/hedge integrity" in w for w in why)
     lvl0, why0 = health.assess({**base, "twins": []}, now)
     assert not any("twin/hedge" in w for w in why0)
+
+
+def test_sleeve_overlay_net_sign_flip_is_not_a_fault():
+    from scripts.twin_check import violations
+    rows = [("split@bn", "AKE", -3706.0), ("small:split@bn", "AKE", 1551.0)]
+    sl = [("split@bn", "AKE", 19768.0), ("small:split@bn", "AKE", 6893.0)]
+    assert violations(rows, sl) == []
+    assert violations(rows) != []          # without the sleeve it is flagged
+    bad = [("split@bn", "AKE", 19768.0), ("small:split@bn", "AKE", -6893.0)]
+    assert any("sleeve" in v for v in violations([("split@bn", "AKE", 19768.0), ("small:split@bn", "AKE", 0.0)], bad))
