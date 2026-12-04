@@ -406,3 +406,11 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   `se_bp` and `verdict: accruing n/500` so a review cannot quote +5.6 bp on 4 orders as a result (tests/test_maker_ledger.py). Lesson already in the manual
   ("a forward clause needs its power first"); it was missed because the rule was written in the build session. Fix in practice: replay the live rule on the
   books' own past fills BEFORE writing a forward rule (research/studies/f2p_pair_maker.py does that for any book list).
+
+## 2026-12-04 insilico (LE2/LE3/LE4): worst-case risk numbers are checked against the observed worst, on the full exposure the rule allows
+- E2d (ladder sizing) assumed -50 % on every open fill; 2025-10-10 showed -56 %, and a full uncapped book (19 open, not the 6 that happened) would have lost 30.7 % > the 25 % kill.
+  max_asset_weight .35 implicitly assumed no name moves > 71 % against in a day; HL alts did +365 %, and HL main held single new-listing shorts at 18-35 %.
+  Both numbers were written a priori and never compared with the data in three weeks. Fixed: ladder cap 5/min, twin SMALL_CAP 4, per-venue single_name_caps.
+- Lesson (CLAUDE.md Standing lessons): every worst-case bound states its assumed loss, and that loss is checked against the worst observed on the venue
+  (1-min marks for intraday books, daily for daily books) times the exposure the rule ALLOWS, not the exposure that happened. The F2H double count
+  (mk book's orders + its sibling's replay = the same trades) is the same family: a count must be of distinct events.
