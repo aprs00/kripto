@@ -2958,3 +2958,8 @@ Plumbing check for the 12-09 explore run (no IC read). Expected complete (T6P 0 
 T6Q a-c (t6q_a.json, t6b_dry.json, t6q_b.json): 0 missing hours 11-09..12-04, 24/day, ~38 accounts/h, 178 coins/h; dry: x 26 d x 174 coins, dx 25 d x 166; all 179 x coins in the HL panel (172-177/day with a close); spread control 173 coins. Inputs complete. CLOSED OPEN.
 LE5 a-c (le5_a.json): LE4 follow-through: twins' round-up could exceed caps (\$10 = 10 % of \$100 HL); kill-group members now capped in group equity (cap_mult); round-up beyond cap -> 0; live/research/tracker + tests. CLOSED FEATURE.
 LE6 a-c (is3_le6.py, le6.json): main_scale ignored the clip/caps; HL main live-rule vol 21.2 % vs 25 % target -> tool fixed (one step on live_clip), next --write .98 (due 12-05, next session). CLOSED FEATURE.
+
+## LE7 split headline under the caps (think-through 11:3x UTC 12-04, before any run)
+STATUS quotes the split (SPL b confirm SR 2.28) as the owner's funding candidate; LE4 cut HL main's backtest SR 1.48 -> 1.26 standalone. In the split each half is capped in
+ group equity (x2), so HL alt shorts may reach 13.6 % of the half (= 6.8 % of the group) vs 35 % before: smaller cut than standalone. Expected split SR -.1 or so. Honest number either way.
+LE7 a-c (is3_le7.py, le7.json): split under caps (group x2): SR 2.28 -> 2.18 (confirm 2.32 -> 2.17), 52 -> 48 %/yr, P(kill) .002 same. Quote 2.18. CLOSED OPEN.

@@ -15736,6 +15736,46 @@
    "verdict": "FEATURE",
    "reason": "main_scale now targets the book live holds (clip + name caps): HL main .83 -> .98 at the next --write (due 12-05); main_bn unchanged",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE7",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Restate the $1,000 split's backtest (STATUS funding candidate, SPL SR 2.28) under the LE4/LE5 caps (group equity)",
+   "src": "LE4/LE5 12-04; SPL b (spl_b.json), SVT legs500",
+   "status": "closed",
+   "due": "2026-12-04T11:25",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: HL half and BN half at $500 x main_scale x 1.41 under the live rule (clip .35, name caps x group/own = 2, gross 3, minimum rounding as live) vs without caps; SR/ann/mdd explore 2023H2-24 and confirm 2025-26",
+     "status": "done",
+     "result": "halves at $500 x MS x 1.41: HL SR explore .32 -> .24, confirm 2.05 -> 1.90; BN 2.92 -> 2.91, 1.27 -> 1.22 (group-equity caps x2)",
+     "date": "2026-12-04",
+     "evidence": "le7"
+    },
+    {
+     "id": "b",
+     "what": "b: the split (half each + ladder sleeve at $500) with and without caps; P(kill 1y) by SVT's block bootstrap",
+     "status": "done",
+     "result": "split 2023H2-26 SR 2.28 -> 2.18 (explore 2.23 -> 2.19, confirm 2.32 -> 2.17), ann 51.9 -> 48.4 %/yr, mdd -12.7 -> -12.8, P(kill 1y) .002 both",
+     "date": "2026-12-04",
+     "evidence": "le7"
+    },
+    {
+     "id": "c",
+     "what": "c: the restated line for STATUS/scoreboard (numbers with caps) and whether scripts.split_line's replica needs the caps (tracker = live rule)",
+     "status": "done",
+     "result": "STATUS/scoreboard should quote split backtest SR 2.18 (48 %/yr) with caps; scripts.split_line is ledger-only (no replica) -> no change; live_vs_backtest replay already capped from CAPS_FROM",
+     "date": "2026-12-04",
+     "evidence": "le7"
+    }
+   ],
+   "added": "2026-12-04",
+   "verdict": "OPEN",
+   "reason": "split headline restated under the caps: SR 2.28 -> 2.18, 52 -> 48 %/yr backtest; kill odds unchanged",
+   "closed": "2026-12-04"
   }
  ]
 }
