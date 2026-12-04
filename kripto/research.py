@@ -121,12 +121,28 @@ def small_minima(columns, dataset: str) -> pd.Series:
     return pd.Series({c: one(c) for c in columns}, dtype=float)
 
 
-def round_to_min(w: pd.DataFrame, minw: pd.Series) -> pd.DataFrame:
+def round_to_min(w: pd.DataFrame, minw: pd.Series, caps: dict | None = None) -> pd.DataFrame:
     """SMD/SMX rule: a target with |w| >= half the column's minimum weight is placed AT the minimum (sign kept), below half -> 0,
     at or above the minimum unchanged; NaN stays NaN."""
     rm = minw.reindex(w.columns).fillna(0.0).to_numpy()
     a = w.abs()
-    return w.where(w.isna() | (a >= rm), np.sign(w) * np.where(a >= rm / 2, rm, 0.0))
+    up = a >= rm / 2
+    if caps:   # LE5 12-04 (paper.round_targets_to_min caps): no round-up of a non-major name beyond its single-name cap
+        alt = np.array([c not in caps["majors"] for c in w.columns])
+        lim = np.where(w < 0, caps["short"], caps["long"])
+        up = up & ~(alt & (rm > lim + 1e-12))
+    return w.where(w.isna() | (a >= rm), np.sign(w) * np.where(up, rm, 0.0))
+
+
+def dataset_caps(dataset: str) -> dict | None:
+    """LE4/LE5: the single-name caps live applies to a dataset's venue (bn* -> bn, pair -> none, else hl)."""
+    if base_dataset(dataset) == "pair":
+        return None
+    try:
+        from kripto import paper as _P
+        return _P.venue_caps(json.loads(RISK.read_text()), "bn" if base_dataset(dataset).startswith("bn") else "hl")
+    except Exception:
+        return None
 
 
 def live_clip(w: pd.DataFrame, dataset: str) -> pd.DataFrame:
@@ -167,7 +183,7 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
             mw = min_weight.reindex(w.columns).fillna(0.0).to_numpy()
             w = w.where((w.abs() >= mw) | (w == 0) | w.isna(), 0.0)
         if round_min is not None:
-            w = round_to_min(w, round_min)
+            w = round_to_min(w, round_min, dataset_caps(dataset))
         if lag:
             w = w.shift(lag)
         bpd = bars_per_day(panel["close"].index)

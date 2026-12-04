@@ -15656,6 +15656,46 @@
    "verdict": "OPEN",
    "reason": "T6b inputs complete (0 missing hours, 174 coins/day, all with HL closes); explore runs 12-09 unchanged",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE5",
+   "prio": 1.0,
+   "group": "T",
+   "title": "LE4 consistency: round-up to the minimum must respect the single-name caps; kill-group members capped in group equity",
+   "src": "LE4 12-04 (single_name_caps), SMX round-up, SVB kill_groups",
+   "status": "closed",
+   "due": "2026-12-04T11:19",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: live positions beyond the new caps now, and which come from the twins' round-up (a $100 HL account's $10 minimum = 10 % > .068)",
+     "status": "done",
+     "result": "12 positions beyond the caps today (approx weights): XTEN -8..-12 % in main/mk:main/blend shadows/split@hl/twins (new listing), XMR -7 % shadow:blend; small:split@bn JCT/XRP -5.1 % = $5 round-ups on $99; all trimmed at the next rebalance",
+     "date": "2026-12-04",
+     "evidence": "le5_a"
+    },
+    {
+     "id": "b",
+     "what": "b: rule (general): a round-up that would exceed the cap is not made; caps are fractions of the KILL UNIT's equity (kill_groups: group / own equity), build in paper (both venues), research.round_to_min, tracker replay; tests",
+     "status": "done",
+     "result": "built: paper.round_targets_to_min(caps) skips a round-up beyond the cap (-> 0), venue_caps/cap_mult (kill-group members: caps x group/own equity, the kill is the group's), apply_risk(cap_mult), venue_bn + HL reb closures, research.round_to_min(caps) via evaluate, live_vs_backtest replay (static_cap_mult at start equities); 3 tests",
+     "date": "2026-12-04",
+     "evidence": "le5_a"
+    },
+    {
+     "id": "c",
+     "what": "c: what each twin can hold after the fix: per-book short cap in $ vs the venue minimum ($10 HL, $5 BN)",
+     "status": "done",
+     "result": "short caps in $: main/main_bn $68/$47; split@hl/@bn (x2 group) $68/$47 of $500 each... = 13.6 %/9.4 % of own; small:main $13.6 HL / small:main_bn $9.4 BN; small:split halves $13.6 / $9.4: every cap >= the venue minimum ($10 / $5), so twins keep alt shorts",
+     "date": "2026-12-04",
+     "evidence": "le5_a"
+    }
+   ],
+   "added": "2026-12-04",
+   "verdict": "FEATURE",
+   "reason": "round-up beyond a cap is not made; group members capped in group equity; every book's alt short cap stays >= its venue minimum",
+   "closed": "2026-12-04"
   }
  ]
 }

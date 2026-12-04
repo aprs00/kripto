@@ -297,7 +297,7 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
                     fill=lambda c, d: simulate_fill(bn, c, d, depth),
                     min_notional=lambda c: filters.get(c, {}).get("min_notional", 5.0),
                     step=lambda c: filters.get(c, {}).get("step", 0.0),
-                    fee_rate=TAKER_FEE_BN, round_min=P.rounds_to_min(book, risk),
+                    fee_rate=TAKER_FEE_BN, round_min=P.rounds_to_min(book, risk), caps=P.venue_caps(risk, "bn", P.cap_mult(store, book, risk)),
                     post=(lambda c, d: post_maker(bn, store, book, c, d, depth)) if mk else None)
 
     with P.trade_lock():

@@ -412,23 +412,25 @@ def apply_transfer(store, group: str, src: str, dst: str, amount: float) -> None
     store.event("INFO", f"group {group}: transfer {amount:.2f} {src} -> {dst} (back to 50/50, SPLM band)")
 
 
-def apply_risk(w: pd.Series, risk: dict, venue: str | None = None) -> pd.Series:
+def apply_risk(w: pd.Series, risk: dict, venue: str | None = None, cap_mult: float = 1.0) -> pd.Series:
     """Clip every asset to max_asset_weight; on a single venue (hl / bn) also clip each non-major name to that venue's single-name caps
     (LE4 2026-12-04: one name may not alone take the book to the kill on the venue's worst observed 1-day move); then cap gross."""
     w = w.fillna(0.0).clip(-risk["max_asset_weight"], risk["max_asset_weight"])
-    w = name_caps(w, risk, venue)
+    w = name_caps(w, risk, venue, cap_mult)
     g = w.abs().sum()
     if g > risk["max_gross"]:
         w = w * risk["max_gross"] / g
     return w
 
 
-def name_caps(w, risk: dict, venue: str | None):
-    """LE4: clip non-major names (risk.single_name_caps.majors exempt) to [-short, long] of `venue`; Series or DataFrame (rows = bars)."""
+def name_caps(w, risk: dict, venue: str | None, mult: float = 1.0):
+    """LE4: clip non-major names (risk.single_name_caps.majors exempt) to [-short, long] of `venue`; Series or DataFrame (rows = bars).
+    mult (LE5): kill-group members are capped in units of the GROUP's equity (the 25 % kill is the group's): mult = group / own equity."""
     sc = risk.get("single_name_caps") or {}
-    caps = sc.get(venue) if venue else None
+    caps = dict(sc.get(venue)) if venue and sc.get(venue) else None
     if not caps:
         return w
+    caps = {"short": caps["short"] * mult, "long": caps["long"] * mult}
     majors = set(sc.get("majors", []))
     names = w.index if isinstance(w, pd.Series) else w.columns
     alts = [c for c in names if c not in majors]
@@ -451,10 +453,32 @@ def effective_min(min_notional: float, step: float, mark: float) -> float:
     return n * step * mark
 
 
-def round_targets_to_min(target_w: pd.Series, eq: float, mins: dict[str, float]) -> pd.Series:
+def venue_caps(risk: dict, venue: str | None, mult: float = 1.0) -> dict | None:
+    """LE4/LE5: {"majors", "short", "long"} of a venue's single-name caps (x mult, see cap_mult), or None (no venue / no caps)."""
+    sc = risk.get("single_name_caps") or {}
+    v = sc.get(venue) if venue else None
+    return {"majors": set(sc.get("majors", [])), "short": v["short"] * mult, "long": v["long"] * mult} if v else None
+
+
+def cap_mult(store: "Store", book: str, risk: dict) -> float:
+    """LE5: a risk.kill_groups member is killed on the GROUP's drawdown, so its single-name caps are fractions of the group's equity:
+    mult = sum of the members' latest equity / this book's (>= 1). Other books 1. Twins: small:<book> follows its own group."""
+    for members in risk.get("kill_groups", {}).values():
+        if book in members:
+            eq = {}
+            for m in members:
+                r = store.q("select equity from equity where book=? order by ts desc limit 1", m)
+                eq[m] = float(r[0][0]) if r else 0.0
+            return max(1.0, sum(eq.values()) / eq[book]) if eq.get(book, 0) > 0 else 1.0
+    return 1.0
+
+
+def round_targets_to_min(target_w: pd.Series, eq: float, mins: dict[str, float], caps: dict | None = None) -> pd.Series:
     """SMX rule for the small: twins (SMD/SMY/SMP 11-28; same rule as research.round_to_min): a target whose notional is at
     least half the coin's effective minimum is placed AT that minimum (sign kept), below half -> 0, at or above unchanged.
-    mins = coin -> effective minimum notional ($). A $200 trader rounds up instead of silently dropping the names."""
+    mins = coin -> effective minimum notional ($). A $200 trader rounds up instead of silently dropping the names.
+    caps (venue_caps; LE5 12-04): a round-up that would put a non-major name beyond its single-name cap is not made (-> 0):
+    on a $100 account HL's $10 minimum is 10 % > the .068 short cap."""
     if target_w.empty or eq <= 0:
         return target_w
     out = target_w.astype(float).copy()
@@ -464,7 +488,10 @@ def round_targets_to_min(target_w: pd.Series, eq: float, mins: dict[str, float])
             continue
         n = abs(float(w)) * eq
         if n < m - 1e-9:
-            out[c] = float(np.sign(w)) * (m / eq if n >= m / 2 else 0.0)
+            up = n >= m / 2
+            if up and caps and c not in caps["majors"] and m / eq > (caps["short"] if w < 0 else caps["long"]) + 1e-12:
+                up = False
+            out[c] = float(np.sign(w)) * (m / eq if up else 0.0)
     return out
 
 
@@ -476,7 +503,7 @@ def rounds_to_min(book: str, risk: dict) -> bool:
 
 def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[str, float],
               meta_sz: dict[str, int], reason: str, *, round_size=None, fill=None,
-              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False, post=None):
+              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False, post=None, caps: dict | None = None):
     """Trade `book` to target weights. HL defaults; another venue passes round_size(coin, d), fill(coin, d),
     min_notional(coin) and step(coin) (size increment). `fee_rate` is a number or fee_rate(coin) (two-venue books pay each
     leg its venue's fee). round_min (the small: twins, SMX): targets are first rounded with round_targets_to_min.
@@ -490,7 +517,7 @@ def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[
     band_usd = no_trade_frac() * eq        # LDD: research's band, live (see no_trade_frac)
     if round_min and reason not in ("kill_switch", "retired"):
         target_w = round_targets_to_min(target_w, eq, {c: effective_min(min_notional(c), step(c), marks[c])
-                                                       for c in target_w.index if c in marks})
+                                                       for c in target_w.index if c in marks}, caps)
     pos = store.positions(book)
     # Overlay sleeves (kripto/ladder.py trading inside a main book, same account): the part of a position the sleeve owns is
     # not this rebalance's to net. A kill switch or retirement closes everything, sleeve included, and drops the sleeve rows.
@@ -646,7 +673,7 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
                 continue
             tgt, due = strat_w[n], True
         if due:
-            reb(book, apply_risk(tgt, risk, {"main": "hl", "main_bn": "bn"}.get(main)), f"bar {last_bar}")
+            reb(book, apply_risk(tgt, risk, {"main": "hl", "main_bn": "bn"}.get(main), cap_mult(store, book, risk)), f"bar {last_bar}")
             store.x("insert or ignore into rebalances values(?,?)", book, last_bar)
     return list(books)
 
@@ -673,7 +700,7 @@ def run_once():
         if mk:   # F2: cancel-and-replace, orders still resting from the last rebalance are cancelled first
             M.cancel(store, book, now_iso(), reason)
         rebalance(hl, store, book, tgt, marks, sz_dec, reason, fill=lambda c, d: simulate_fill(hl, c, d, l2),
-                  round_min=rounds_to_min(book, risk),
+                  round_min=rounds_to_min(book, risk), caps=venue_caps(risk, "hl", cap_mult(store, book, risk)),
                   post=(lambda c, d: post_maker_hl(hl, store, book, c, d, l2)) if mk else None)
     with trade_lock():
         settle_unmarked(store, "hl", marks, TAKER_FEE, delisted={c for c, r in ctx.items() if r.get("isDelisted")})

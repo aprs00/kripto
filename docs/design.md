@@ -314,3 +314,5 @@ See `CLAUDE.md`. Summary: paper only; public data only; respect API rate limits;
   Caps (risk.json single_name_caps): short = .25 / worst 1-day up, long = .25 / |worst 1-day drop|, per venue (HL .068 / .277, Binance .047 / .252);
   BTC/ETH keep max_asset_weight; pair books (hedged legs) exempt. Live (paper.apply_risk), research (research.live_clip) and the tracker replay
   change together. Cost in backtest: HL main SR 1.48 -> 1.26 (2023-26), main_bn ~0. The written rule (adopt unless > .2 SR in BOTH samples) was set before the numbers.
+  LE5 (same day): the caps are fractions of the equity the 25 % kill is measured on (a risk.kill_groups member: the group's), and a
+  round-up to a venue minimum is not made if it would exceed the cap.

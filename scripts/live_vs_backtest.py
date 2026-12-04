@@ -128,7 +128,7 @@ def main_targets(parts: list[tuple[float, pd.DataFrame]], scale: float) -> pd.Da
 ROUND_FROM = pd.Timestamp("2026-11-28 15:02", tz="UTC")
 
 
-def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, since: pd.Timestamp = ROUND_FROM) -> pd.DataFrame:
+def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, since: pd.Timestamp = ROUND_FROM, mult: float = 1.0) -> pd.DataFrame:
     """Apply the live SMX round-to-minimum rule to target rows at or after `since` (HL $10; Binance each symbol's effective minimum)."""
     filt = venue_bn.symbol_filters(None, max_age_h=1e9) if venue == "bn" else {}
     w = w.copy()
@@ -142,14 +142,24 @@ def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, sin
                     for c in row.index if np.isfinite(px.get(c, np.nan))}
         else:
             mins = {c: MIN_ORDER[venue] for c in row.index}
-        w.loc[t] = P.round_targets_to_min(row.fillna(0.0), eq0, mins).where(row.notna())
+        w.loc[t] = P.round_targets_to_min(row.fillna(0.0), eq0, mins, P.venue_caps(json.loads((P.ROOT / "config" / "risk.json").read_text()), venue, mult)).where(row.notna())
     return w
 
 
-def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False):
-    w = w.apply(lambda row: P.apply_risk(row, risk, venue if venue in ("hl", "bn") else None) if row.notna().any() else row, axis=1)
+def static_cap_mult(c, book: str, risk: dict) -> float:
+    """LE5: paper.cap_mult at the books' START equities (live uses the latest; the split's 40-60 band keeps the ratio near 2)."""
+    for members in risk.get("kill_groups", {}).values():
+        if book in members:
+            eq = {m: float((c.execute("select start_equity from books where name=?", (m,)).fetchone() or [0.0])[0]) for m in members}
+            return max(1.0, sum(eq.values()) / eq[book]) if eq.get(book, 0) > 0 else 1.0
+    return 1.0
+
+
+def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False, mult: float = 1.0):
+    """mult = paper.cap_mult at the start equities (kill-group members: group / own; LE5)."""
+    w = w.apply(lambda row: P.apply_risk(row, risk, venue if venue in ("hl", "bn") else None, mult) if row.notna().any() else row, axis=1)
     if small and venue in ("hl", "bn"):
-        w = round_rows(w, panel["close"], venue, eq0)
+        w = round_rows(w, panel["close"], venue, eq0, mult=mult)
     if venue == "bn":   # each symbol's own MIN_NOTIONAL (BTC $50, ETH $20): a target below it is never opened live (LVB 11-28:
         # without this small:main_bn's replay held BTC at $36 and tracked live at corr -.02; with it .79). Zeroing approximates live,
         # which can keep an older, bigger position; disk cache only, no request.
@@ -233,7 +243,8 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
         coins = live_universe(c, venue)
         try:
             panel = _panel(venue, coins)
-            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0, small=P.rounds_to_min(book, risk))   # SRU: the replay rounds exactly the books live rounds
+            res, panel = run_replay(build(panel, start_bar), panel, venue, start_bar, risk, eq0, small=P.rounds_to_min(book, risk),   # SRU: the replay rounds exactly the books live rounds
+                                    mult=static_cap_mult(c, book, risk))
         except Exception as e:
             print(f"{book}: replay failed: {e!r}")
             continue

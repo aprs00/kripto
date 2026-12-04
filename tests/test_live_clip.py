@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 import pandas as pd
 
@@ -38,3 +39,29 @@ def test_single_name_caps_known_answer():
     assert P.apply_risk(w, risk)["GRAM"] == -0.35                   # pair books / no venue: unchanged
     big = pd.Series({f"A{i}": -0.2 for i in range(60)})
     assert abs(P.apply_risk(big, risk, "hl").abs().sum() - 3.0) < 1e-9   # 60 x .068 = 4.08 > max_gross 3 -> rescaled after the name caps
+
+
+def test_round_up_respects_single_name_caps():
+    """LE5 12-04: a twin's round-up to the venue minimum is not made when the minimum is beyond the name's cap (-> 0); majors and fine sizes unchanged."""
+    caps = {"majors": {"BTC", "ETH"}, "short": 0.068, "long": 0.277}
+    t = pd.Series({"XTEN": -0.06, "SOL": 0.06, "BTC": -0.06})
+    out = P.round_targets_to_min(t, 100.0, {"XTEN": 10.0, "SOL": 10.0, "BTC": 10.0}, caps)   # $100 account, $10 minimum = 10 %
+    assert out["XTEN"] == 0.0 and out["SOL"] == pytest.approx(0.10) and out["BTC"] == pytest.approx(-0.10)
+    assert P.round_targets_to_min(t, 100.0, {"XTEN": 10.0}, None)["XTEN"] == pytest.approx(-0.10)      # no caps: old rule
+    assert P.round_targets_to_min(t, 200.0, {"XTEN": 10.0}, caps)["XTEN"] == pytest.approx(-0.06)       # $12 >= $10: unchanged
+    w = pd.DataFrame({"XTEN": [-0.06], "SOL": [0.06], "BTC": [-0.06]})
+    r = R.round_to_min(w, pd.Series(0.10, w.columns), caps)
+    assert r.iloc[0].tolist() == pytest.approx([0.0, 0.10, -0.10])
+
+
+def test_cap_mult_uses_kill_group_equity(tmp_path):
+    """LE5 12-04: a kill-group member's single-name caps are fractions of the group's equity (the kill is the group's)."""
+    st = P.Store(tmp_path / "p.db")
+    for b, e in (("split@hl", 500.0), ("split@bn", 480.0), ("main", 1000.0)):
+        st.x("insert into equity values(?,?,?,?,?)", "2026-12-04T00:00:00Z", b, e, 0.0, 0)
+    risk = {"kill_groups": {"split": ["split@hl", "split@bn"]}, "max_asset_weight": 0.35, "max_gross": 3.0,
+            "single_name_caps": {"majors": ["BTC"], "hl": {"short": 0.068, "long": 0.277}}}
+    assert P.cap_mult(st, "split@hl", risk) == pytest.approx(980 / 500)
+    assert P.cap_mult(st, "main", risk) == 1.0
+    w = pd.Series({"XTEN": -0.2})
+    assert P.apply_risk(w, risk, "hl", P.cap_mult(st, "split@hl", risk))["XTEN"] == pytest.approx(-0.068 * 980 / 500)
