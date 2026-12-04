@@ -15536,6 +15536,34 @@
    "verdict": "OPEN",
    "reason": "HL maker verdict is powered (P adopt .96 at the history's +4.45, false .07) but ~80 days away (2027-02-22) at 6.2 distinct orders/day; the 12-04 count double-counted mk:main + main, fixed in the prereg; early stop at 250",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE3",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Corrected E2d (LE2: -56 % observed, full book) applied to the other ladder sleeves: $200 twin small mode, main sleeve size headroom, account-level 10-10",
+   "src": "LE2 12-04 (le2_a/c/d.json), design.md 2026-12-04 entry, SLT2P small mode (5-5.5 %, cap 5, max open 9)",
+   "status": "wip",
+   "due": "2026-12-04T11:02",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: $200 twin small mode at the observed loss: max open x .558 x 5.5 % vs 25 % (expected 27.6 % = breach); compliant options (SMALL_CAP 4 -> 8 open, or 3) and the twin's SR/ann cost via is3_slt2p's arms; rule written now: smallest change that is compliant at the observed loss; build + test",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: main sleeve size under LE2 c's pre-written 1.5x headroom rule with cap 5: max size (expected ~3.3 %), backtest ann/SR/mark-low vs the old uncapped 2.9 % live; recorded for the NEXT research session to apply (the rule was written this session: HARD RULE 5 spirit), not applied here",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: account level: main_bn's directional mix on 2025-10-10 (bnall 1d) next to the sleeve's mark-low that day: did the book offset or add to the ladder's loss (E2d judges the sleeve alone; the kill sees the account)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-04"
   }
  ]
 }
