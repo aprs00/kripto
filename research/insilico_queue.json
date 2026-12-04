@@ -1,9 +1,4 @@
 {
- "idle_ok": {
-  "until": "2026-12-04T06:00:00Z",
-  "why": "owner 11-30 budget: no filler studies; SVB7/SLTL due 12-04",
-  "set_by": "review 2026-12-02 06:35"
- },
  "items": [
   {
    "id": "L1",
@@ -15816,6 +15811,34 @@
    "verdict": "OPEN",
    "reason": "listing_short still earns its place in HL main under the caps in 2025-26 (+.40 SR) but not 2023-24 (-.23): mixed by sample, no change",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "BTO",
+   "prio": 1.5,
+   "group": "T",
+   "title": "main_bn turnover lever (F2 track, cost): partial rebalance / no-trade band on the $1,000 main_bn book under its live rules and caps; descriptive precheck, any change = research-session WF",
+   "src": "backlog F2 12-04 (F2W: on Binance maker ~0, 'cheaper certain lever = turnover'); findings 262 (X1b hysteresis), T1c (smoothing lag kills tsmom), MBT/LDD (live band = paper.no_trade_frac)",
+   "status": "todo",
+   "due": "2026-12-04T18:30",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: main_bn $1,000 live rule (caps, paper.no_trade_frac) vs partial rebalance toward target (lam .5/.33 per step on each leg, flow leg separately): gross, fees, turnover, net SR/ann/mdd; explore 2023-24, confirm 2025-26; frozen grid {1,.5,.33}",
+     "status": "todo"
+    },
+    {
+     "id": "b",
+     "what": "b: no-trade band per name widened to {1x,2x,3x} the live minimum-order band (trade only when |target-held| > band): same split and outputs; report the fee saved vs return lost separately",
+     "status": "todo"
+    },
+    {
+     "id": "c",
+     "what": "c: rule written before running: propose a research-session WF only if one setting beats live net SR in BOTH samples by >= .1 AND cuts fees >= 25 %; quote scripts.sr_diff-style luck rate on the daily difference; else close no change",
+     "status": "todo"
+    }
+   ],
+   "added": "2026-12-04"
   }
  ]
 }
