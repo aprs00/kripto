@@ -89,3 +89,13 @@ def test_delisted_coin_is_settled_at_last_price_but_short_gaps_are_held():
     assert np.isclose(new.costs.iloc[6], 0.3 * 1e-3, rtol=0.2)      # settlement fee (B) + small rebalancing drift trades
     assert new.weights.loc[idx[11], "C"] > 0.29                     # short gap kept
     assert np.allclose(new.returns.iloc[:6], old.returns.iloc[:6])
+
+
+def test_partial_rebalance_moves_fraction_and_closes_fully():
+    idx = pd.date_range("2024-01-01", periods=5, freq="1D", tz="UTC")
+    close = pd.DataFrame(100.0, idx, ["A"])
+    w = pd.DataFrame({"A": [1.0, 1.0, 1.0, 0.0, 0.0]}, idx)
+    res = bt.run(w, close, fee=0.0, partial=0.5)       # weights = held over the bar (set at the previous close)
+    assert np.allclose(res.weights["A"].to_numpy(), [0.0, 0.5, 0.75, 0.875, 0.0])
+    full = bt.run(w, close, fee=0.0)
+    assert np.allclose(full.weights["A"].to_numpy(), [0.0, 1.0, 1.0, 1.0, 0.0])

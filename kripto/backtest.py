@@ -51,14 +51,16 @@ class BTResult:
 def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None = None,
         cost: pd.DataFrame | float | None = None, band: float = 0.0, fee: float = TAKER_FEE,
         cost_mult: float = 1.0, rebalance_every: int = 1, maker: dict | None = None,
-        settle_delisted: bool = True) -> BTResult:
+        settle_delisted: bool = True, partial: float = 1.0) -> BTResult:
     """maker = execution.maker_fills(...) output + {"fee": maker fee}: trades on (t, asset) cells with hourly data use the
     passive policy (filled at the decision price for the maker fee, else drift since the decision + taker cost);
     other cells pay the taker cost. maker["skip_unfilled"]=True: post-only, an unfilled trade is not done (no drift paid,
     the position stays where it was until the next rebalance). cost_mult scales fees/slippage, not the drift (a price fact, not an estimate).
     settle_delisted (DLS, insilico 2026-11-28): a coin whose prices END more than 3 days before the panel does is delisted; the bar
     after its last price the position is settled at that last price (paying the fee), as the exchange does. Before this, a missing
-    price meant 'keep whatever we hold' forever, so dead coins sat in the book as zero-return gross (bnall carry_trend 2026: .07 of .5)."""
+    price meant 'keep whatever we hold' forever, so dead coins sat in the book as zero-return gross (bnall carry_trend 2026: .07 of .5).
+    partial (BTO, insilico 2026-12-04): each rebalance moves only this fraction of the way to the target (closes, tgt = 0, trade fully);
+    1.0 = full rebalance (unchanged). Applied before the band."""
     idx, cols = close.index, close.columns
     W = weights.reindex(index=idx, columns=cols).to_numpy()   # native dtype, rows cast to float64 below
     # 2026-11-19: prices, funding and costs stay in their native dtype and are turned into float64 returns/costs ONE ROW at a
@@ -136,6 +138,8 @@ def run(weights: pd.DataFrame, close: pd.DataFrame, funding: pd.DataFrame | None
             # can't trade an asset without a price: keep whatever we hold
             tgt = np.where(tradable[t], tgt, w)
             dw = tgt - w
+            if partial != 1.0:
+                dw = np.where(tgt != 0, partial * dw, dw)
             if band > 0:
                 small = (np.abs(dw) < band) & (tgt != 0)
                 dw = np.where(small, 0.0, dw)

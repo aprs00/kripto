@@ -2969,3 +2969,12 @@ LE4 note: pair books exempt checked: main@pair legs ~10 % of each venue account 
 LE4 caps hit mostly listing_short (new-listing shorts 18-35 % -> 6.8 %). Its edge is concentrated in few big shorts, so the cap may remove most of it while keeping its costs/turnover.
  Unstated: the nested selection may already drop it in some months; the cap also cuts its tail (JELLY-type squeezes), which the backtest under-samples. Change my mind: with > without in either sample -> keep.
 LE8 a-c (is3_le8.py, le8.json): HL main with caps: with listing_short .27/1.91 vs without .50/1.51; ls alone capped -.11/1.66 (uncapped .35/1.96). Rule (both samples) fails -> no change. CLOSED OPEN.
+
+## BTO main_bn turnover lever (think-through 18:5x UTC 12-04, before any run)
+No chat records (backlog F2 refill). F2W: on Binance the maker saving is ~0 after adverse selection, so the certain cost lever left is turnover. main_bn = .5 flow@bn + .5 blend_nested@bn
+ x main_scale 1.153, live_clip (caps), band .01 (paper.no_trade_frac), taker 5 bp + slippage model. Mechanism: daily re-targeting chases noise in the signal; a partial step
+ (w += lam*(tgt-w)) or a wider band skips small trades whose expected alpha < their cost. Counter (T1c, X1b 262): smoothing lags trend/flow signals, the lost return can exceed the fee.
+ Unstated: (i) flow is the fast leg (most turnover) and the one most hurt by lag -> test lam on the combined book AND smoothing only the slow leg / only flow;
+ (ii) closes (tgt=0) always trade fully live -> keep that; (iii) costs on BN are 5 bp + slippage, small vs a 30 %-vol book: expected fee cut 30-50 % but SR change within luck.
+ Expected: no setting clears rule c in both samples (fees are maybe 2-4 %/yr of a ~40 %/yr gross). Change my mind: a setting with >= +.1 SR in both samples and >= 25 % fee cut.
+ Partial rebalance needs the held weight -> backtest.run gets `partial` (default 1.0 = unchanged; closes trade fully).
