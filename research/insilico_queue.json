@@ -15818,27 +15818,39 @@
    "group": "T",
    "title": "main_bn turnover lever (F2 track, cost): partial rebalance / no-trade band on the $1,000 main_bn book under its live rules and caps; descriptive precheck, any change = research-session WF",
    "src": "backlog F2 12-04 (F2W: on Binance maker ~0, 'cheaper certain lever = turnover'); findings 262 (X1b hysteresis), T1c (smoothing lag kills tsmom), MBT/LDD (live band = paper.no_trade_frac)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-04T18:30",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: main_bn $1,000 live rule (caps, paper.no_trade_frac) vs partial rebalance toward target (lam .5/.33 per step on each leg, flow leg separately): gross, fees, turnover, net SR/ann/mdd; explore 2023-24, confirm 2025-26; frozen grid {1,.5,.33}",
-     "status": "todo"
+     "status": "done",
+     "result": "main_bn replica live SR 2.36/0.68 (explore 23-24/confirm 25-26), fees 8.2/5.2 %/yr, turnover 123/76x. Book partial lam .5/.33: SR 1.91/1.04, 1.80/0.84 (fees -57..-84 %, explore -.44/-.56 SR: lag costs more than fees). Flow-leg EMA .5: 2.46/1.07 (fees -31/-36 %); .33: 2.27/0.96; blend-leg EMA .5: 2.19/0.94, .33: 2.00/0.93. Pattern: every slowdown hurts 2023-24 (trend) and helps 2025-26 (chop); only flow_ema.5 >0 in both",
+     "date": "2026-12-04",
+     "evidence": "bto"
     },
     {
      "id": "b",
      "what": "b: no-trade band per name widened to {1x,2x,3x} the live minimum-order band (trade only when |target-held| > band): same split and outputs; report the fee saved vs return lost separately",
-     "status": "todo"
+     "status": "done",
+     "result": "band 2x/3x live (.02/.03): SR 2.01/0.68, 2.02/1.48 vs live 2.36/0.68; fees -21/-30 %, -40/-53 %; explore -.34 both, confirm non-monotone (.00 then +.81) = path noise (boot se .35-.50). Wider band rejected: costs explore SR, fee saved < return lost",
+     "date": "2026-12-04",
+     "evidence": "bto"
     },
     {
      "id": "c",
      "what": "c: rule written before running: propose a research-session WF only if one setting beats live net SR in BOTH samples by >= .1 AND cuts fees >= 25 %; quote scripts.sr_diff-style luck rate on the daily difference; else close no change",
-     "status": "todo"
+     "status": "done",
+     "result": "written rule (dSR >= .1 both samples AND fee cut >= 25 %): only flow_ema0.5 passes (+.108 explore, se .17, P(dSR<=0) .23; +.39 confirm, se .24, P .07; fees -31/-36 % = -2.6/-1.9 %/yr). 1 of 7 settings, explore 0.6 se: weak. Per the rule -> research-session WF queued (backlog BTO-WF), no live change from this",
+     "date": "2026-12-04",
+     "evidence": "bto"
     }
    ],
-   "added": "2026-12-04"
+   "added": "2026-12-04",
+   "verdict": "OPEN",
+   "reason": "slowing main_bn cuts fees 20-84 % but costs as much signal in 2023-24 (lag) as it saves; only flow-leg EMA .5 passes rule c weakly (1 of 7, explore 0.6 se) -> one research WF (backlog BTO-WF)",
+   "closed": "2026-12-04"
   }
  ]
 }

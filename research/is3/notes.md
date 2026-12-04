@@ -2978,3 +2978,6 @@ No chat records (backlog F2 refill). F2W: on Binance the maker saving is ~0 afte
  (ii) closes (tgt=0) always trade fully live -> keep that; (iii) costs on BN are 5 bp + slippage, small vs a 30 %-vol book: expected fee cut 30-50 % but SR change within luck.
  Expected: no setting clears rule c in both samples (fees are maybe 2-4 %/yr of a ~40 %/yr gross). Change my mind: a setting with >= +.1 SR in both samples and >= 25 % fee cut.
  Partial rebalance needs the held weight -> backtest.run gets `partial` (default 1.0 = unchanged; closes trade fully).
+BTO a-c (is3_bto.py, bto.json; backtest.run partial + test): main_bn live SR 2.36/.68, fees 8.2/5.2 %/yr. Book partial .5/.33 and band 2-3x cut fees 21-84 % but lose .34-.56 SR in 2023-24
+ (and win in 2025-26: regime, path noise se .35-.6). Only flow-leg EMA .5 passes rule c (+.11 se .17 / +.39 se .24; fees -31/-36 %): 1 of 7, weak -> backlog BTO-WF (one research WF). First luck
+ measure (centred mean diff) was wrong (var change), replaced by paired block bootstrap of dSR before the verdict. CLOSED OPEN.

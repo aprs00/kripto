@@ -4,7 +4,7 @@ taker 5 bp + slippage model, live band .01 (paper.no_trade_frac). Frozen grids (
      (EMA of that leg's target, lam {.5, .33}): flow only, blend only.
   b: no-trade band {.01, .02, .03} (1x/2x/3x live).
   c: rule: a setting is proposed for a research-session WF only if net SR beats live by >= .1 in BOTH samples AND fees fall >= 25 %;
-     luck rate = P(SR diff >= .1 by chance) from a 20-day block bootstrap of the daily difference series, centred at zero.
+     luck: paired 20-day block bootstrap of the SR difference (se, P(dSR <= 0)).
 Outputs per sample (explore 2023-01..2024-12, confirm 2025-01..2026-11): SR, ann %, mdd %, fees %/yr, turnover x/yr, gross (before costs) %/yr.
   PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_bto   -> research/is3/bto.json"""
 import json
@@ -42,20 +42,20 @@ def stats(res, lo, hi):
             "gross%yr": round(float((r + res.costs.loc[lo:hi]).mean() * 365 * 100), 2)}
 
 
-def luck(d, base, B=2000, blk=20, seed=0):
-    """P(SR(x) - SR(base) >= .1) when the true difference is 0: resample 20-day blocks of (base, base + d - mean(d))."""
+def luck(x, base, B=2000, blk=20, seed=0):
+    """Paired 20-day block bootstrap of SR(x) - SR(base): se, P(dSR <= 0), P(dSR >= .1). (First version centred the mean difference,
+    which is not a zero-SR-difference null when x also changes the variance: gave P ~ .5-.7 for everything; replaced 12-04 before any verdict.)"""
     rng = np.random.default_rng(seed)
-    b = base.to_numpy()
-    d0 = (d - d.mean()).to_numpy()
+    b, y = base.to_numpy(), x.to_numpy()
     n = len(b)
-    hits = 0
+    sr = lambda v: v.mean() / v.std() * np.sqrt(365)
+    ds = []
     for _ in range(B):
         st_ = rng.integers(0, n - blk, n // blk + 1)
         ix = np.concatenate([np.arange(s, s + blk) for s in st_])[:n]
-        x, y = b[ix], b[ix] + d0[ix]
-        sr = lambda v: v.mean() / v.std() * np.sqrt(365)
-        hits += (sr(y) - sr(x)) >= .1
-    return round(hits / B, 3)
+        ds.append(sr(y[ix]) - sr(b[ix]))
+    ds = np.array(ds)
+    return {"se": round(float(ds.std()), 3), "p_le0": round(float((ds <= 0).mean()), 3), "p_ge.1": round(float((ds >= .1).mean()), 3)}
 
 
 def main():
@@ -86,10 +86,9 @@ def main():
             continue
         row = {}
         for s, (lo, hi) in SMP.items():
-            d = (res[k].returns - base).loc[lo:hi]
             o, l = out[k][s], out["live"][s]
             row[s] = {"dSR": round(o["SR"] - l["SR"], 3), "fee_cut": round(1 - o["fees%yr"] / l["fees%yr"], 3),
-                      "luck_dSR>=.1": luck(d, base.loc[lo:hi])}
+                      "boot": luck(res[k].returns.loc[lo:hi], base.loc[lo:hi])}
         row["passes"] = all(row[s]["dSR"] >= .1 and row[s]["fee_cut"] >= .25 for s in SMP)
         rule[k] = row
         print("rule", k, json.dumps(row), flush=True)
