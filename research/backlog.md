@@ -22,7 +22,7 @@ Also read research/findings.md before picking: it records what is already DEAD a
 **12-04 insilico (LE2-LE7) for the NEXT session (review/research), in order:** (1) `scripts.main_scale --write` (due 12-05; LE6 fixed the tool to fit the CLIPPED, name-capped
 book: HL main .83 -> .98, main_bn 1.16, split 1.41). (2) ladder SIZE .029 -> .033 (LE3 b; rule written 12-04, so not applied then; ladder40 <= .032). (3) STATUS: quote the
 split backtest 2.18 / 48 %/yr (LE7, was 2.28) and HL main with caps (LE4: SR 1.48 -> 1.26 2023-26); say a single new-listing short is now capped at 6.8 % (HL) / 4.7 % (BN).
-(4) The next WF of blend_nested / any HL mix runs under the caps (research.live_clip); held_back evidence is pre-cap until then (gate margins are large: no row is near .8).
+(5) review 12-05: after the first daily rebalance post-deploy, no non-major position beyond its cap (XTEN was -8..-12 % in main/split@hl/twins on 12-04; positions / equity x cap_mult) and live_vs_backtest --main runs clean. (4) The next WF of blend_nested / any HL mix runs under the caps (research.live_clip); held_back evidence is pre-cap until then (gate margins are large: no row is near .8).
 Everything below is parked unless it serves F1-F5 or a disaster check fires.
 
 Format: `- [ ] <id> <hypothesis> — why it could pay / data needed` ; when done: `- [x] ... → <one-line result, link to journal>`
