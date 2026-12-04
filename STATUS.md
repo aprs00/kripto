@@ -1,6 +1,8 @@
 HEALTH: ALERT — Claude login can end any time from today until 2026-12-07: owner, as kripto run `claude auth login` (or `claude setup-token` for unattended jobs). If it lapses, all Claude sessions stop; the trader, watcher, ladder and collectors keep running without it.
 
-_Updated 2026-12-04 18:40 UTC (watchdog-called review; research text below from 07:00). Detail: journal/2026-12-04.md._
+_Updated 2026-12-04 23:40 UTC (watchdog-called review; research text below from 07:00). Detail: journal/2026-12-04.md._
+
+**Review 23:40 (watchdog: 8 ladder twin mismatches):** not a fault. At 22:48 the $1,000 ladder books filled 5 coins at once and were full (5 slots); the $200 twins had to skip 3 of those coins as below the minimum order, so they still had free slots and bought SUI/AVAX/PUMP/TAO/LIT a minute later. Each book follows its own slot limit, as written. The check now accepts a twin-only ladder coin when the big book is full (test added). Trader, watcher, ladder (ws_age 0 s), maker books all fine, no failed units, held_back clean. main $1,003 (+0.3 %), main_bn $927 (−7.3 %), main@pair $999.
 
 **Review 18:40 (watchdog: InSilico queue empty):** I queued BTO, a test of whether trading main_bn less often cuts its fees by more than it costs in return. That is the cost lever F2W pointed to on Binance. Results are judged on 2025–26 data held out from the start. Queue now has work (should-run 0). Trader, watcher, ladder (ws_age 0 s), collector (errors 0) all fine; no failed units, no pending maker orders, held_back clean. main $983 (−1.7 %), main_bn $928 (−7.2 %), main@pair $1,000.
 

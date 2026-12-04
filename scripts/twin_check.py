@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "state" / "paper.db"
+SLOTS = 5   # kripto.ladder.SLOTS (test_twin_check asserts they agree)
 MAINS = {"main", "main_bn", "main@pair", "split@hl", "split@bn"}   # SVB6 c: the split books are main books (risk.alloc_books)
 
 
@@ -65,6 +66,8 @@ def violations(rows, sleeves=()) -> list[str]:
                     out.append(f"{b}: holds {c} {s:+g} but {sib} holds {big.get(c, 0.0):+g}")
             bigs = slv.get(sib, {})
             for c, s in sorted(slv.get(b, {}).items()):
+                if c not in bigs and len(bigs) >= SLOTS:
+                    continue      # 12-04 TWS: big ladder full (SLOTS), the twin had free slots (min-order skips): rule as written
                 if bigs.get(c, 0.0) * s <= 0:
                     out.append(f"{b}: sleeve {c} {s:+g} but {sib} sleeve {bigs.get(c, 0.0):+g}")
     return out

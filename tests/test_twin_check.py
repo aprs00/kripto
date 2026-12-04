@@ -40,3 +40,16 @@ def test_sleeve_overlay_net_sign_flip_is_not_a_fault():
     assert violations(rows) != []          # without the sleeve it is flagged
     bad = [("split@bn", "AKE", 19768.0), ("small:split@bn", "AKE", -6893.0)]
     assert any("sleeve" in v for v in violations([("split@bn", "AKE", 19768.0), ("small:split@bn", "AKE", 0.0)], bad))
+
+
+def test_twin_sleeve_when_big_ladder_full_is_not_a_fault():
+    """12-04 TWS: the $1,000 ladder filled 5 coins in one minute (slots full); the $200 twin skipped 3 for the minimum order,
+    so it had free slots and filled SUI the next minute. Per-book slots as written, not a twin fault."""
+    from kripto.ladder import SLOTS as LS
+    from scripts.twin_check import SLOTS
+    assert SLOTS == LS
+    big = [("shadow:ladder@bn", c, 1.0) for c in ("A", "B", "C", "D", "E")]
+    small = [("small:ladder@bn", "A", 1.0), ("small:ladder@bn", "SUI", 1.0)]
+    assert violations(big + small, big + small) == []
+    # not full: still flagged
+    assert violations(big[:4] + small, big[:4] + small) != []

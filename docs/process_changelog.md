@@ -414,3 +414,4 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
 - Lesson (CLAUDE.md Standing lessons): every worst-case bound states its assumed loss, and that loss is checked against the worst observed on the venue
   (1-min marks for intraday books, daily for daily books) times the exposure the rule ALLOWS, not the exposure that happened. The F2H double count
   (mk book's orders + its sibling's replay = the same trades) is the same family: a count must be of distinct events.
+* 2026-12-04 23:40 review (TWS): twin_check flagged ladder twins for coins the big book could not take because its slots were full (the twin had free slots after min-order skips). A tracker must encode the rule it tracks: it now skips that case (SLOTS kept in sync by a test).
