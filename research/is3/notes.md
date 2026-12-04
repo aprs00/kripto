@@ -2981,3 +2981,10 @@ No chat records (backlog F2 refill). F2W: on Binance the maker saving is ~0 afte
 BTO a-c (is3_bto.py, bto.json; backtest.run partial + test): main_bn live SR 2.36/.68, fees 8.2/5.2 %/yr. Book partial .5/.33 and band 2-3x cut fees 21-84 % but lose .34-.56 SR in 2023-24
  (and win in 2025-26: regime, path noise se .35-.6). Only flow-leg EMA .5 passes rule c (+.11 se .17 / +.39 se .24; fees -31/-36 %): 1 of 7, weak -> backlog BTO-WF (one research WF). First luck
  measure (centred mean diff) was wrong (var change), replaced by paired block bootstrap of dSR before the verdict. CLOSED OPEN.
+
+## BTOY BTO flow-EMA replication on 2021-22 (think-through 18:5x UTC 12-04, before any run)
+No chat records. BTO's only pass (flow EMA .5) contradicts PRB/PRL (flow lam .33 on BN lost .26 SR). 2021-22 bnall is unseen by BTO (explore 23-24, confirm 25-26); PRB used 2021 halves on flow alone.
+ Unstated: EMA-of-target (ignores drift, closes fully) differs from partial-on-held; flow targets are capped at .05/name so the EMA mostly delays sign flips. 2021 = strong trend (lag hurts),
+ 2022 = bear/chop. Expected: dSR < 0 in 2021, ~0 in 2022 -> BTO-WF dropped. Rule (written now): flow_ema .5 dSR >= 0 on 2021-22 combined, else drop BTO-WF.
+BTOY a-c (is3_btoy.py, btoy.json): flow-EMA .5 on unseen 2021-22 dSR -.12 (rule fails, BTO-WF dropped). Standalone flow smoothing loses 2021, wins 2022-26 (= PRB c, no conflict).
+ By year main_bn: fee saved 1.2-2.6 %/yr steady, gross change -11.5..+9.2 with the regime -> slowing is a regime bet, not a cost lever. CLOSED OPEN; BTO -> DEAD as cost lever.

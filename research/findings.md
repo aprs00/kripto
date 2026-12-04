@@ -252,7 +252,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - LE2 ladder E2d worst case vs the data (2026-12-04 insilico, research/studies/is3_le2.py, not registered) → FEATURE (live ladder capped 5 new fills/min)
 - LE4 single-name tail vs the 25 % kill (2026-12-04 insilico, research/studies/is3_le4.py, not registered) → FEATURE (single-name caps per venue)
 - F2W maker at the touch with a 60-min taker residue = the live mk-book rule, replayed on the books' own fills (2026-12-04 research, research/studies/f2p_pair_maker.py, f2…
-- BTO main_bn turnover lever: partial rebalance / wider band / one-leg smoothing (2026-12-04 insilico, research/studies/is3_bto.py, not registered) → OPEN (one WF queued)
+- BTO main_bn turnover lever: partial rebalance / wider band / one-leg smoothing (2026-12-04 insilico, research/studies/is3_bto.py, not registered) → DEAD as a cost lever …
 <!-- /INDEX -->
 
 ## Cross-cutting lessons (apply to everything)
@@ -1590,9 +1590,10 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Power: per-order sd ~52 bp with a fat left tail; at 60 orders false adopt 43 % -> verdict rule moved to >= 500 orders per venue (journal 12-04). Untried: window to the next rebalance (4 h BN / 24 h HL) with residue; HL-only maker; post inside the spread where it is > 1 tick.
 - F2H (12-04 insilico, research/is3/f2h_prereg.json): HL-only judge on DISTINCT orders (the 12-04 count added mk:main's orders to main's replay = same trades twice). HL sd 22 bp: at 500 P(adopt | +4.45) .96, false .07; ~6.2 orders/day -> 500 ~2027-02-22, early stop at 250 if <= 0.
 
-### BTO main_bn turnover lever: partial rebalance / wider band / one-leg smoothing (2026-12-04 insilico, research/studies/is3_bto.py, not registered) → OPEN (one WF queued)
+### BTO main_bn turnover lever: partial rebalance / wider band / one-leg smoothing (2026-12-04 insilico, research/studies/is3_bto.py, not registered) → DEAD as a cost lever (BTOY: did not replicate 2021-22)
 - Replica (live_clip, band .01, 5 bp + slippage): SR 2.36 / .68 (2023-24 / 2025-26), fees 8.2 / 5.2 %/yr, turnover 123 / 76x a year.
 - Book partial lam .5/.33 cuts fees 57-84 % but loses .44/.56 SR in 2023-24; band 2x/3x cuts 21-53 %, -.34 SR in 2023-24. All slowdowns win 2025-26 (+.16..+.81, bootstrap se .35-.6): regime, not cost.
 - Only flow-leg EMA .5 passes the written rule (+.11 se .17 / +.39 se .24, fees -31/-36 % = -2.6/-1.9 %/yr): 1 of 7, weak -> backlog BTO-WF, one research-session WF.
 - Why the lever is small: BN costs are ~5-8 %/yr of a 20-55 %/yr gross and the lag cost is the same size. Agrees with PRB/PRL/PRN/CPB (BN fast-book turnover = signal; flow lam .33 1.60 -> 1.34),
-  which I read only after the run (my miss): the flow-EMA .5 pass needs a frozen replication on unseen 2021-22 before any WF (queue BTOY).
+  which I read only after the run (my miss). BTOY (btoy.json): frozen on unseen 2021-22 flow-EMA .5 dSR -.12 (rule failed, WF dropped); by year dSR -.31/.00/-.23/+.47/+.27/+.58
+  (2021-26), fee saved a steady 1.2-2.6 %/yr, gross change -11.5..+9.2: slowing = a regime bet (loses in trends), not a cost saving. 3 formulations x 3 samples: closed.
