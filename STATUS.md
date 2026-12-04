@@ -4,6 +4,8 @@ _Updated 2026-12-04 08:30 UTC (review; research text below from 07:00). Detail: 
 
 **Review 08:25:** everything runs. Trader 25/25 hourly steps, no failed units, collector errors 0, flow/liq websockets up, ladder feed ws_age 0 s, twins and hedges OK (yesterday's AKE twin flag cleared), no pending maker orders, held_back clean, InSilico queue has work. Disk 38 GB free. main $984 (−1.6 %), main_bn $934 (−6.6 %), main@pair $999.
 
+InSilico pass 3: 1,177/1,259 forms done (67 skipped), items closed 365/372 (the 7 open are dated: T6E 12-09, X1C 12-12, LVF 12-13, V1E/Z1 12-14, FSCM2/V2 Jan). Best finding so far: the ladder (resting bids into liquidation cascades) is the only confirmed edge. 12-04: two written risk limits were looser than the data: the ladder's assumed worst loss (-50 %; 2025-10-10 did -56 %) and one-coin shorts up to 35 % (Hyperliquid coins have risen 365 % in a day). Both are now capped live; split backtest restated at Sharpe 2.18 (was 2.28).
+
 **Research 06:40, in short: the maker-fee saving is smaller than I told you yesterday.**
 * I replayed the exact rule the new maker books use on the 923 trades the main books made since 11-09. Rest at the best price for 60 minutes; if not filled, pay taker.
   95 % of the money fills as maker and saves 5.6 bp. The 5 % that never fills are cases where the price ran away, and they cost about −100 bp each.
