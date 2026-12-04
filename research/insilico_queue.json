@@ -15448,6 +15448,62 @@
    "verdict": "FEATURE",
    "reason": "forward ledger of the frozen top-40 capped ladder from 12-02 (known answer exact); weekly in the retro",
    "closed": "2026-12-01"
+  },
+  {
+   "id": "LE2",
+   "prio": 1.0,
+   "group": "T",
+   "title": "Ladder sizing: is E2d's assumed -50 % on every open fill the right worst case? (F1 NEXT: sizing inside risk limits)",
+   "src": "backlog F1 NEXT (12-02 focus); design.md 2026-11-27 overlay rule (E2d -50 % a priori); LCS/LT40 tails",
+   "status": "todo",
+   "due": "2026-12-04T10:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: empirical adverse excursion of ladder fills 2021-26 (e2_paths top-20 + lt40_paths): per-fill worst 1-min low within the hold, and at every minute the MEAN low across all simultaneously open fills; the worst such minute vs the assumed -50 %, by year and by batch size",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: probabilistic form: 30-d block bootstrap of the capped top-40 sleeve's mark-low path at 2.9 / 4 / 5.5 %: P(sleeve alone reaches -25 %) and P(adds the kill to main_bn's book) per year; a size is E2d-equivalent if its P is <= the 2.9 % live's P x 1.5",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: beyond history: stress = the worst historical batch (2025-10-10) at x1.5 / x2 depth and with exits at the hour's low; size at which the stressed sleeve alone breaches -25 %; written rule for a change: only if a AND c leave >= 1.5x headroom at a bigger size, else E2d stays (one general rationale in design.md, applied next session)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-04"
+  },
+  {
+   "id": "F2H",
+   "prio": 1.5,
+   "group": "T",
+   "title": "HL maker-only judge: power and ETA of the 500-order verdict on mk:main (F2 one form left)",
+   "src": "backlog F2 (12-04: HL +4.4 bp/unit on F2W replay, BN -1.0); F2 verdict rule 12-04",
+   "status": "todo",
+   "due": "2026-12-04T10:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: count resolved HL maker orders in mk:main since 12-03 + main-book HL fills since 12-04 (replayable), per day -> ETA of 500",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: power: per-order sd from F2W (HL); at 500 orders se and MDE80 vs the +4.4 bp point estimate and the adopt bar max(2, 1.3 se); P(adopt | true +4.4), P(stop | true 0)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: pre-register in research/is3/f2h_prereg.json: HL-only maker rule, data from 12-04, verdict at 500 orders by the written rule, what changes live if adopted (mk:main -> main execution) and if stopped",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-04"
   }
  ]
 }
