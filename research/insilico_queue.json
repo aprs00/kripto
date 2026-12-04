@@ -14674,7 +14674,7 @@
    "group": "T",
    "title": "Split books live plumbing check: first fills vs replica x split_scale, twins, group meta",
    "src": "SVB6 c 12-01 (built); CLAUDE.md lesson: a new tracker needs a known-answer check before its verdicts count",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-04T06:00",
    "sessions": 2,
    "forms": [
@@ -14697,11 +14697,17 @@
     {
      "id": "c",
      "what": "c: at >= 3 live days (12-04 or later): live_vs_backtest --main --daily for split books: corr/TE vs main/main_bn's own (SVBP c: .90 / 80 bp); a gap > 2x main's TE = plumbing suspect",
-     "status": "planned"
+     "status": "done",
+     "result": "3 live days: split@hl corr .99 TE 30 bp (main 31), small:split@hl .98/36; split@bn .94/58 bp (main_bn .78/104), small:split@bn .98/9. Per-day split@bn diffs +.07/+.15/-.88 % track main_bn's +.15/-.01/-.84 (the 12-03 UTC-day gap is common to both = main_bn-level, LVF's job). No gap > 2x main's TE: plumbing OK",
+     "date": "2026-12-04",
+     "evidence": "svb7_c"
     }
    ],
    "added": "2026-12-01",
-   "defer_why": "c needs >= 3 live days of the split books"
+   "defer_why": "c needs >= 3 live days of the split books",
+   "verdict": "OPEN",
+   "reason": "split books replicate main/main_bn x split_scale (a/b exact) and track their replay as well as the mains (TE 30/58 bp vs 31/104); the 12-03 main_bn -0.84 % gap is shared, belongs to LVF",
+   "closed": "2026-12-04"
   },
   {
    "id": "SPW",

@@ -2920,3 +2920,5 @@ No chat records (plumbing item). Split books first filled 12-01 ~21 UTC -> 12-02
  (SVBP c: .90 / TE 80 bp); differences from minimums (17 HL names dropped) are in BOTH the replay (if replay applies min rules) and live. A gap > 2x main's TE = plumbing suspect.
  Unstated: 3 days give no corr power (n=3); the useful check is per-day |live - replay| in bp vs main's on the same days, plus positions vs replay targets.
 SLTL a-c (sltl.json): 1 live fill 12-03 AKE $5.08 = 5.01 % of small:split@bn, same minute as shadow; max 1/min; ladder_replay 0 undiagnosed. CLOSED OPEN.
+SVB7 c (svb7_c.txt): split@hl TE 30 bp (main 31), split@bn 58 (main_bn 104); 12-03 split@bn -.88 % gap = main_bn's -.84 (shared, LVF). CLOSED OPEN.
+SVB7 c (svb7_c.json): split@hl TE 30 bp (main 31), split@bn 58 (main_bn 104); 12-03 UTC-day split@bn -.88 % gap = main_bn's -.84 (shared, LVF). CLOSED OPEN.

@@ -1325,6 +1325,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - split@hl + split@bn $500 each (twins $100) = main / main_bn mixes x main_scale x split_scale 1.41; ONE combined 25 % kill per group (kripto.live), 50/50 paper transfer outside 40-60.
 - First fills = spec exactly above venue minimums; $500 minimums hold 69 % (HL) / 68 % (BN: BTC lot ~$60) of target gross on day 1; twins .49 deployed (SVB3 mean .70).
 - Disaster clock (SPW): 2.5 % bounds -8.3/-9.1/-9.4 % at 30/60/90 d of the x1.41 replica (2025-26 SR 2.28, 54 %/yr, vol 23.5 %); power vs zero edge .29 → review trigger only.
+- SVB7 c (12-04, svb7_c.json): 3 live days vs replay: split@hl TE 30 bp (main 31), split@bn 58 (main_bn 104); split gaps = the main's gaps the same day → plumbing OK.
 
 ### SRU split books' minimum-order rule: research round-up vs live truncation (2026-12-01 insilico, research/studies/is3_sru.py) → FEATURE (live = research per book)
 - SVT/SPL/SVB3 ($500) assumed SMX round-up; live split books truncated. x1.41, 2023H2-26: split SR none/roundup/trunc 1.96/1.98/1.92 (confirm 1.87/1.95/1.77); differences are noise-sized.
