@@ -6,12 +6,15 @@ Also read research/findings.md before picking: it records what is already DEAD a
 1. [ ] F1 ladder: ladder40 live evidence (running). HL ladder brought forward 12-02: HLL1 confirm 8 fills (6 in one minute, accruing to 2027-01);
    HLL2 (bid off Binance's price on HL) FAILED on explore (HL-only dislocations are lasting HL price breaks, −350 bp/fill; findings HLL2): HL is not where the
    ladder grows. NEXT for F1: ladder sizing inside risk.json limits on Binance (LCS said bigger orders fail the E2d bound; re-derive with ladder40's live fills at 40).
-2. [ ] F2 maker execution. BUILT 12-03: books `mk:main_bn` / `mk:main` ($1,000, kripto/maker.py) post every rebalance trade at the touch, fill at the
-   limit + maker fee on a 1-min trade-through (BN > 3 bp, HL > 5 bp), residue at taker at +60 min. Tracker `scripts.maker_book [--book mk:main]` (retro + review).
-   Written verdict rule (journal 12-03): at >= 60 resolved orders per book, saving <= 0 bp/unit -> stop; > +2 bp with maker share >= 80 % -> make maker the
-   main books' default execution (update live_vs_backtest's replay in the same commit). Forward ledgers (maker_ledger --minutes) keep running alongside.
-   F2c (library N16, LMX 12-03): the unfilled tail is the risk; at >= 60 resolved orders, read unfilled drift from maker_orders and test a CHASE/stop variant
-   (re-post at the new touch / cross once drift > ~7 bp) on the same orders before changing anything. LMX ladder maker exit: one form failed (findings), prior low.
+2. [ ] F2 maker execution. BUILT 12-03: books `mk:main_bn` / `mk:main` ($1,000, kripto/maker.py): post at the touch, 1-min trade-through fill (BN > 3 / HL > 5 bp),
+   taker residue at +60 min. **12-04 F2W replay of the live rule on 923 past main-book orders: +0.08 bp/unit (HL +4.4, BN −1.0): 95 % fill at +5.6 bp, the 5 % runaways
+   at −101 bp pay it back. Stop (F2C) and rest-to-next-rebalance (F2R) not adopted; pair book (F2P) −7.2, no mk:main@pair.** Expected value now ≈ +1 %/yr on HL main, ≈ 0 on BN.
+   Verdict rule REWRITTEN 12-04 (60 orders had 43 % false adopt): per venue at >= 500 resolved orders (mk book + replay of later main-book fills, prompts/research.md retro),
+   adopt if > max(2, 1.3 se), stop if <= 0. NEXT (one form left, prior MEDIUM on HL only): pre-register 'HL maker only' on forward HL fills from 12-04 (no new book needed:
+   mk:main IS that book; judge at 500 HL orders). On BN, cheaper certain lever = turnover (no-trade band / slower rebalance of the flow leg), not maker.
+   F2s (library N17, prereg 12-04, forward only): maker only where half-spread at posting >= 1.5 bp, taker otherwise. Exploration (F2W, 11-09..12-03) top tercile
+   BN +4.5 / HL +10.7 vs bottom −4.2 / +1.5. Judge on orders posted after 2026-12-04 (mk books' maker_orders with (mid−limit)/mid as the half-spread + the replay of
+   main-book fills with their slip): at >= 250 orders in the >= 1.5 bp class, adopt the filter if that class saves > max(2, 1.3 se) AND beats the < 1.5 class by > 2 bp.
 3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED). 12-03 feasibility: only 7 of 96 result files store `oos_daily`; clustering the real trial set
    needs ~90 WF re-runs (hours, nice) or a new-trials-only N. Parked below F1/F2/F4 (gate bookkeeping, not money). Cheapest honest form when picked up:
    re-run the 97 registry WF configs with a `--no-register --store-daily` path in a transient systemd unit, then cluster.

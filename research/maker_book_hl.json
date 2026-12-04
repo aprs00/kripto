@@ -1,0 +1,27 @@
+{
+ "book": "mk:main",
+ "sibling": "main",
+ "orders": 24,
+ "by_kind": {
+  "maker": 18,
+  "maker_residue": 6
+ },
+ "maker_share_notional": 0.856,
+ "fill_min_q50_q90": [
+  3.8,
+  60.6
+ ],
+ "matched": 1,
+ "saving_bp_per_unit": 4.14,
+ "saving_maker_bp": 4.14,
+ "saving_residue_bp": null,
+ "saving_usd": 0.005,
+ "se_bp": null,
+ "verdict": "accruing (1/500; no reading before that)",
+ "resting_now": 0,
+ "equity": {
+  "mk:main": 967.51,
+  "main": 982.93
+ },
+ "run": "2026-12-04T06:50:37+00:00"
+}

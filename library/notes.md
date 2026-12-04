@@ -111,3 +111,10 @@ a target trading curve rather than hitting it. Mechanical rule for us: the maker
 the new touch whenever the price moves away by >= 1 spread (or crosses at taker once the drift exceeds the saving, ~7 bp), and a skip variant does not post
 when the book imbalance is against the order. Data: the maker books' own maker_orders log (unfilled drift by imbalance needs L2 at posting = the depth
 snapshot we already fetch; store top-of-book sizes). Prior: the unfilled tail is what kills maker exits (LMX 12-03), so a stop/chase is the natural next form.
+
+### N17 A limit order earns half the spread minus the short-horizon impact; in competitive markets they cancel (bouchaud-farmer-lillo-2008 §7.1; mined 2026-12-04) → backlog F2s
+Claim: market makers' average gain per trade = E[S/2] − R_ℓ (impact over the holding horizon); in liquid electronic markets the spread adjusts until the two
+nearly balance (the mrr model: a limit order's gain is exactly zero), so maker execution pays only where the spread is wide relative to the impact.
+Our data (F2W 12-04, EXPLORATION, mechanically flattered because the replay's limit mirrors the taker slip): saving by half-spread tercile BN −4.2 / −1.9 / +4.5 bp,
+HL +1.5 / +1.7 / +10.7; runaway share 8 % -> 3 %. Mechanical rule: post maker only when the half-spread at posting >= 1.5 bp (the live depth snapshot has it),
+take otherwise. Data: maker books' maker_orders (posted touch vs mid) + forward replay fills after 12-04. Judged forward only (below).

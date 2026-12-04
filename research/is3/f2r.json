@@ -1,0 +1,137 @@
+{
+ "spec": "One frozen config, no pick: W = 240 min on Binance (4h books), 1440 min on HL (daily books), taker residue at +W, otherwise the live rule unchanged.",
+ "W": {
+  "bn": 240,
+  "hl": 1440
+ },
+ "explore": {
+  "base_60": {
+   "orders": 517,
+   "days": 14,
+   "maker_share_notional": 0.977,
+   "saving_bp_per_unit": 2.78,
+   "saving_maker_bp": 5.07,
+   "saving_residue_bp": -93.43,
+   "residue_p10_bp": -158.4,
+   "fill_min_q50_q90": [
+    2.0,
+    10.0
+   ],
+   "day_t": 2.07,
+   "share_days_pos": 0.86
+  },
+  "rest_to_next": {
+   "orders": 524,
+   "days": 14,
+   "maker_share_notional": 0.988,
+   "saving_bp_per_unit": 5.4,
+   "saving_maker_bp": 9.07,
+   "saving_residue_bp": -295.33,
+   "residue_p10_bp": -1648.7,
+   "fill_min_q50_q90": [
+    2.0,
+    16.0
+   ],
+   "day_t": 1.15,
+   "share_days_pos": 0.71
+  },
+  "by_venue": {
+   "bn": {
+    "orders": 393,
+    "days": 14,
+    "maker_share_notional": 0.985,
+    "saving_bp_per_unit": 1.61,
+    "saving_maker_bp": 5.1,
+    "saving_residue_bp": -227.91,
+    "residue_p10_bp": -1618.2,
+    "fill_min_q50_q90": [
+     2.0,
+     10.3
+    ],
+    "day_t": 0.69,
+    "share_days_pos": 0.79
+   },
+   "hl": {
+    "orders": 131,
+    "days": 12,
+    "maker_share_notional": 0.995,
+    "saving_bp_per_unit": 14.54,
+    "saving_maker_bp": 18.53,
+    "saving_residue_bp": -787.79,
+    "residue_p10_bp": null,
+    "fill_min_q50_q90": [
+     2.5,
+     35.1
+    ],
+    "day_t": 1.66,
+    "share_days_pos": 0.92
+   }
+  }
+ },
+ "confirm": {
+  "base_60": {
+   "orders": 402,
+   "days": 9,
+   "maker_share_notional": 0.917,
+   "saving_bp_per_unit": -2.69,
+   "saving_maker_bp": 6.28,
+   "saving_residue_bp": -101.8,
+   "residue_p10_bp": -180.3,
+   "fill_min_q50_q90": [
+    2.0,
+    21.0
+   ],
+   "day_t": -0.97,
+   "share_days_pos": 0.44
+  },
+  "rest_to_next": {
+   "orders": 402,
+   "days": 9,
+   "maker_share_notional": 0.95,
+   "saving_bp_per_unit": -5.71,
+   "saving_maker_bp": 6.24,
+   "saving_residue_bp": -230.47,
+   "residue_p10_bp": -313.6,
+   "fill_min_q50_q90": [
+    2.0,
+    28.0
+   ],
+   "day_t": -1.29,
+   "share_days_pos": 0.44
+  },
+  "by_venue": {
+   "bn": {
+    "orders": 336,
+    "days": 9,
+    "maker_share_notional": 0.946,
+    "saving_bp_per_unit": -7.15,
+    "saving_maker_bp": 5.37,
+    "saving_residue_bp": -225.04,
+    "residue_p10_bp": -278.1,
+    "fill_min_q50_q90": [
+     2.0,
+     23.0
+    ],
+    "day_t": -1.54,
+    "share_days_pos": 0.44
+   },
+   "hl": {
+    "orders": 66,
+    "days": 8,
+    "maker_share_notional": 0.976,
+    "saving_bp_per_unit": 4.11,
+    "saving_maker_bp": 12.0,
+    "saving_residue_bp": -313.64,
+    "residue_p10_bp": null,
+    "fill_min_q50_q90": [
+     2.5,
+     34.2
+    ],
+    "day_t": 3.53,
+    "share_days_pos": 1.0
+   }
+  }
+ },
+ "adopt": false,
+ "run": "2026-12-04T06:49:30+00:00"
+}

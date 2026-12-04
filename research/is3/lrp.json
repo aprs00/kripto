@@ -24,12 +24,12 @@
  ],
  "window": [
   "2026-11-24 13:00:00+00:00",
-  "2026-12-02 06:53:00+00:00"
+  "2026-12-04 06:52:00+00:00"
  ],
- "replay_events": 7,
- "replay_kept": 7,
- "live_fills": 6,
- "matched": 6,
+ "replay_events": 8,
+ "replay_kept": 8,
+ "live_fills": 7,
+ "matched": 7,
  "rows": [
   {
    "time": "2026-11-24 13:50:00+00:00",
@@ -110,11 +110,23 @@
    "live_net_bp": -108.8,
    "px_vs_quote_bp": 0.0,
    "replay_net_bp": -18.8
+  },
+  {
+   "time": "2026-12-03 06:47:00+00:00",
+   "coin": "AKE",
+   "where": "both",
+   "quote": 0.0007367086579007703,
+   "h60_bp": 112.5,
+   "live_px": 0.0007367086579007679,
+   "live_exit_px": 0.000745,
+   "live_net_bp": 105.5,
+   "px_vs_quote_bp": -0.0,
+   "replay_net_bp": 105.5
   }
  ],
  "summary": {
   "undiagnosed": 0,
-  "live_minus_replay_bp_mean": -7.5,
-  "n_compared": 6
+  "live_minus_replay_bp_mean": -6.5,
+  "n_compared": 7
  }
 }

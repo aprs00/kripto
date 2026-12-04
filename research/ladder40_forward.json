@@ -1,11 +1,17 @@
 {
  "registered": "2026-12-02 00:00:00+00:00",
- "through": "2026-12-03 06:44:00+00:00",
- "fills": 0,
- "fills_per_day": 0.0,
- "mean_net_bp": null,
- "median_net_bp": null,
- "book_ret_pct": 0.0,
+ "through": "2026-12-04 06:50:00+00:00",
+ "fills": 1,
+ "fills_per_day": 0.5,
+ "mean_net_bp": 105.5,
+ "median_net_bp": 105.5,
+ "book_ret_pct": 0.03,
  "disaster": false,
- "fills_list": []
+ "fills_list": [
+  [
+   "2026-12-03 06:47:00+00:00",
+   "AKE",
+   105.5
+  ]
+ ]
 }

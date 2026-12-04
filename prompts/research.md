@@ -110,8 +110,11 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
   HL books (T9WH): `.venv/bin/python -m scripts.maker_ledger --venue hl` (main + shadow:blend_nested on HL 1-min paths, T9Q k0/q5) -> research/maker_forward_hl.json;
   history +3.9 bp/unit with ~100 % fills; judge at >= 60 order-days that include a high-vol week (the risk is the rare unfilled runaway, not the mean).
 * Maker BOOKS (F2 build 2026-12-03): `.venv/bin/python -m scripts.maker_book --json research/maker_book.json` and `... --book mk:main --json research/maker_book_hl.json`.
-  Verdict rule written 12-03: at >= 60 resolved orders per book, saving <= 0 bp/unit -> stop; > +2 bp with maker share >= 80 % -> maker becomes the main
-  books' default execution (live_vs_backtest replay updated in the same commit). Below 60: 'accruing'. Also quote equity mk:<main> vs <main> (main_bn has the ladder sleeve).
+  Verdict rule REWRITTEN 12-04 (F2W power: per-order sd ~52 bp, fat left tail; at 60 orders a zero saving reads > +2 bp 43 % of the time): judge per venue at
+  >= 500 resolved orders = the mk book's matched orders + `PYTHONPATH=. python -m research.studies.f2p_pair_maker --books main main_bn shadow:flow@bn shadow:blend_nested
+  shadow:blend_nested@bn --out f2pm` restricted to fills after 2026-12-04 (the same live rule replayed); saving <= 0 -> stop; > max(2, 1.3 x se) -> maker becomes that venue's
+  default execution (live_vs_backtest replay updated in the same commit). Before 500: quote 'accruing n/500' and se, never the mean as a result (maker_book prints both).
+  History 11-09..12-03 under the live rule: HL +4.4 bp/unit, BN -1.0 (F2W); also quote equity mk:<main> vs <main> (main_bn has the ladder sleeve).
 * Squeeze ledger (insilico SQT/SQF 2026-11-30): `.venv/bin/python -m scripts.squeeze_ledger --json research/squeeze_forward.json` (every BN book: 4h checks where a short drifted > 2x its
   rebalance weight, what a trim back would have saved by the next rebalance). Count one coin-squeeze across books as ONE episode. Re-preregister the trim only at >= 10 episodes, net > 0, >= 60 % positive.
 * Ladder live-vs-replay (insilico LRP 2026-12-01): `PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay` (every live shadow:ladder@bn fill vs the research rule

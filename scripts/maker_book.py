@@ -2,6 +2,9 @@
 taker fills of the same step. Per order: kind (maker / maker_residue / cancelled), minutes to fill, and the saving in bp of notional
 against the taker fill main_bn got for the same coin within 30 min of the post (price + fee: positive = the maker book paid less).
 Books start at the same targets, so the book-level line (equity difference) is the whole effect plus the ladder sleeve main_bn carries.
+Verdict (rewritten 2026-12-04 after F2W showed per-order sd ~52 bp with a fat left tail: at 60 orders a zero saving reads > +2 bp 43 % of the time):
+judge only at >= VERDICT_N resolved orders per venue (this book's matched orders + research.studies.f2p_pair_maker's replay of the main books' later
+fills); adopt maker if saving > max(2, 1.3 x se), stop if <= 0. `se_bp` = order-resampled bootstrap se of the notional-weighted saving.
   .venv/bin/python -m scripts.maker_book [--book mk:main_bn] [--json research/maker_book.json]"""
 from __future__ import annotations
 
@@ -15,6 +18,23 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 MAKER, TAKER = 2.0, 5.0
+VERDICT_N = 500
+
+
+def boot_se(save: np.ndarray, w: np.ndarray, reps: int = 2000, seed: int = 0) -> float | None:
+    """Order-resampled bootstrap se of sum(save*w)/sum(w)."""
+    if len(save) < 3:
+        return None
+    i = np.random.default_rng(seed).integers(0, len(save), size=(reps, len(save)))
+    return float(((save[i] * w[i]).sum(1) / w[i].sum(1)).std())
+
+
+def verdict(n: int, mean: float | None, se: float | None) -> str:
+    if n < VERDICT_N or mean is None or se is None:
+        return f"accruing ({n}/{VERDICT_N}; no reading before that)"
+    if mean <= 0:
+        return "stop maker execution"
+    return "adopt maker as default" if mean > max(2.0, 1.3 * se) else "undecided (positive, inside noise)"
 
 
 def pair_orders(orders: pd.DataFrame, taker: pd.DataFrame, tol_min: float = 30) -> pd.DataFrame:
@@ -47,7 +67,9 @@ def summary(p: pd.DataFrame) -> dict:
             "fill_min_q50_q90": [round(float(res.fill_min.quantile(q)), 1) for q in (.5, .9)] if len(res) else None,
             "matched": int(len(m)), "saving_bp_per_unit": w(m), "saving_maker_bp": w(m[m.kind == "maker"]),
             "saving_residue_bp": w(m[m.kind == "maker_residue"]),
-            "saving_usd": round(float((m.saving_bp * m.notional).sum() / 1e4), 3)}
+            "saving_usd": round(float((m.saving_bp * m.notional).sum() / 1e4), 3),
+            "se_bp": (round(se, 2) if (se := boot_se(m.saving_bp.to_numpy(), m.notional.to_numpy())) is not None else None),
+            "verdict": verdict(int(len(m)), w(m), se)}
 
 
 def main():

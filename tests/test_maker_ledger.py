@@ -63,3 +63,15 @@ def test_bn_minutes_from_cache_no_network(tmp_path):
     f = pd.DataFrame({"ts": [t0 + pd.Timedelta("10min")], "coin": ["X"], "size": [1.0], "px": [100.0], "mid": [100.0], "slip_bps": [0.0]})
     d = replay_minutes(f, m, q_bp=3.0)
     assert np.isclose(d["thru_bp"].iloc[0], 10.0) and score(d)["fill_share_notional"] == 1.0
+
+
+def test_maker_book_verdict_needs_500_orders():
+    import numpy as np
+    from scripts.maker_book import boot_se, verdict
+    assert verdict(60, 5.6, 1.0).startswith("accruing")          # the 12-03 rule would have adopted here
+    assert verdict(500, -0.1, 1.0) == "stop maker execution"
+    assert verdict(500, 3.0, 1.0) == "adopt maker as default"
+    assert verdict(500, 3.0, 2.5).startswith("undecided")          # 3.0 < 1.3 x 2.5
+    s = np.array([5.0] * 19 + [-100.0]); w = np.ones(20)
+    assert 3.0 < boot_se(s, w) < 7.0                                # sd 23.5 / sqrt(20) = 5.3
+    assert boot_se(s[:2], w[:2]) is None

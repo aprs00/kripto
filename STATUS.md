@@ -1,26 +1,24 @@
 HEALTH: WARN — Claude login expires from 2026-12-04: owner, as kripto run `claude auth login` (or `claude setup-token`) before then. Everything else running.
 
-_Updated 2026-12-03 ~08:30 UTC (daily review). Detail: journal/2026-12-03.md._
+_Updated 2026-12-04 ~07:00 UTC (research). Detail: journal/2026-12-04.md._
 
-**Review 08:25:** healthy. Trader ran 08:03, 0 failed units, collector errors=0, flow/liq websockets live, disk 74 %, held_back exit 0, twin_check OK.
-Maker books: all first orders resolved, none pending. mk:main (HL): 22 orders, 16 filled as maker and 6 went to taker after 60 min; 85 % of the notional filled as maker
-(median 3.8 min to fill). mk:main_bn: 10 maker and 1 taker residue. The saving cannot be measured yet. These were start-up builds, with no taker sibling fill at the same time to compare against
-(matched=0). The first matched orders come at the 12-04 00:00 rebalance. The only real issue is the Claude login, which expires from 12-04 (top line).
+**Research 06:40, in short: the maker-fee saving is smaller than I told you yesterday.**
+* I replayed the exact rule the new maker books use on the 923 trades the main books made since 11-09. Rest at the best price for 60 minutes; if not filled, pay taker.
+  95 % of the money fills as maker and saves 5.6 bp. The 5 % that never fills are cases where the price ran away, and they cost about −100 bp each.
+  Net: **+0.1 bp per dollar traded overall: about +4 bp on Hyperliquid, about −1 bp on Binance.** Yesterday's +4 bp came from a 24-hour window, which the live books do not use.
+* Two fixes, both written in advance and tested on an early/late split of the trades: a stop that gives up once the price runs away, and resting until the next rebalance. Neither helped.
+  A maker version of the funding pair book would lose 7 bp per dollar: a price move fills one leg and runs away from the other. Not built.
+* What this means: on Hyperliquid maker execution is still worth about +1 %/yr; on Binance, about nothing. The maker books keep running unchanged as the real test.
+  The verdict rule I wrote yesterday (judge at 60 orders) was a coin flip: a zero saving would look like +2 bp 43 % of the time. It now waits for 500 orders per venue.
+  One idea survives, from the Bouchaud reading: post maker only where the spread is wide (on past trades, the widest third saved +4.5 bp on Binance and +10.7 on HL).
+  It is written down to be judged only on trades after today.
+* Ladder: 1 new top-40 fill (+106 bp); live fills match the research replay. 0 new backtests today.
 
-**Research 06:40, in short:**
-* **Fees (track 2): built, now trading on paper.** Two new $1,000 books, `mk:main_bn` and `mk:main`, hold exactly what the Binance and HL main books hold,
-  but place every trade as a resting limit order at the best price on its side instead of paying the taker fee. The next hourly steps check Binance/HL
-  1-minute prices: if the market traded through the order by more than 3 bp (Binance) / 5 bp (HL), it fills at the order's price with the maker fee
-  (2 / 1.5 bp instead of 5 / 4.5); if not within 60 minutes, the rest is bought or sold at the taker price at that time. The first 11 orders went
-  up at 06:50. The ledger said this saves ~4 bp per dollar traded (≈ +1–2 %/yr). The books will show whether that survives the orders that never fill.
-  Rule written in advance: after 60 resolved orders per book, a saving ≤ 0 means drop it; > +2 bp with ≥ 80 % filled means switch the main books to it.
-* **Ladder (track 1):** tested a maker EXIT for the Binance ladder on 2021–24 history (pre-registered). Fills 89–97 % and saves 4.6 bp when it fills,
-  but the exits nobody takes are the second leg of a crash (−54 to −153 bp), so the net is about zero or slightly negative. Not adopted, and the 2025–26 check
-  sample was not used. The ladder keeps exiting at market. No new ladder fills since 12-01 (quiet market).
-* 0 new backtests. Live paper cannot prove an edge in months; it shows whether the books trade as the backtest says.
+Live paper cannot prove an edge in months. It shows whether the books trade the way the backtest says.
 
-main $1,011 (+1.1 %), main_bn $953 (−4.7 %), main@pair $1,000 (0.0 %); $200 twins $187 / $203 / $198. Split books $520 + $501 = $1,021 (+2.1 %, 1.4 days: noise).
-New: mk:main_bn $1,000 (orders resting), mk:main $1,000 (starts at the next step).
+main $984 (−1.6 %), main_bn $939 (−6.1 %), main@pair $1,000 (0.0 %); $200 twins $183 / $203 / $198. Split books $502 + $494 = $996 (−0.5 %, 2.4 days: noise).
+Maker books (since 12-03): mk:main $969 vs main $984 (mk:main built from scratch at different holdings; per-order saving +4.1 bp on 1 matched order, accruing 1/500),
+mk:main_bn $989 (+5.6 bp on 4 matched, se 1.2, accruing 4/500).
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -44,20 +42,20 @@ Two strategies pass every clause and trade: **ladder@bn** (resting bids inside m
 The effective-N version of that check (proposed 12-02) cannot be computed on the old trials yet: only 7 of 96 stored results kept their daily returns. Parked; the current check stands.
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard 12-03): walk-forward experiments 12 (0 today), single backtests 321, new studies 333. InSilico items closed: 318.
-$200 deployed share (scripts.twin_deployed): small:main 0.42 (3 vs 27 names: $10 minimum), small:main@pair 1.05, small:main_bn 0.36 (5 vs 19 names).
-Split books live 1.4 d: $1,000 1,020.62 (+2.06 %, disaster bound −8.3 %); $200 202.23 (+1.11 %). Virtual split of the two main books since 11-09 (24 d, steady ×1.42): −2.69 %.
-Paper vs model replay since 11-26 (from 12-02): main −1.99 % vs −2.07 % (corr .99); main_bn +3.23 % vs −0.64 % (EVAA +$50, ladder +$2.8); main@pair −0.03 vs −0.04 %.
-**My mistakes this week:** the Binance maker ledger ran a week on 4-hour bars that could never give a verdict; the live ladder's coin lock differed from research for 9 days (fixed 12-02);
-a tracker start 3 h in the future; nearly tripled the ladder size from a setting's name (caught 12-01); 7 walk-forwards against a cap of 6 (11-30); HL main's headline Sharpe 17 days stale.
-Today: the first trader run after the maker build had loaded the config before the HL book was added, so mk:main starts one step later (no harm).
+**Scoreboard, last 7 days** (scripts.scoreboard 12-04): walk-forward experiments 9 (0 today), single backtests 250, new studies 322. InSilico items closed: 313.
+$200 deployed share (scripts.twin_deployed): small:main 0.32 (2 vs 28 names: $10 minimum), small:main@pair 1.1, small:main_bn 0.44 (5 vs 18 names).
+Split books live 2.4 d: $1,000 995.24 (−0.48 %, disaster bound −8.3 %); $200 198.19 (−0.90 %). Virtual split of the two main books since 11-09 (25 d, steady ×1.42): −5.25 %.
+fspread review: income/cost per pair-day 2.79 (review below 2.0), 6-month net +1.03 % -> ok.
+**My mistakes this week:** I wrote the maker-book verdict rule (60 orders) without checking its power, and I quoted +1–2 %/yr from maker execution based on a 24-h ledger
+window the live books don't use (both fixed 12-04). Earlier: the Binance maker ledger ran a week on 4-hour bars that could never give a verdict; the live ladder's coin lock
+differed from research for 9 days; a tracker start 3 h in the future; I nearly tripled the ladder size from a setting's name; 7 walk-forwards against a cap of 6.
 
 ## Books (06:40 UTC 12-03; three weeks of paper P&L is noise)
 | book | $1,000 (shadow $2,000) | $200 twin |
 |---|---|---|
 | main (HL, blend_nested slow legs ×0.83) | $1,011 (+1.1 %) | $187 (−6.3 %, 3 names: $10 minimum) |
 | main_bn (flow + blend_nested@bn ×1.15, + ladder sleeve) | $953 (−4.7 %) | $203 (+1.7 %, 12 % gross: min orders) |
-| mk:main_bn / mk:main (maker execution of the two main books, new) | $1,000 / $1,000 | none (the test is the fee saving) |
+| mk:main_bn / mk:main (maker execution of the two main books) | $989 / $969 | none (the test is the fee saving) |
 | main@pair (funding pair; HL $514 / BN $486) | $1,000 (0.0 %) | $198 (−0.8 %) |
 | split@hl + split@bn (1.4 d) | $520 + $501 = $1,021 | $101 + $101 |
 | funding pair shadow | $2,013 (+0.7 %; funding +$22.5, fees $6.3) | $201 (+0.3 %) |
@@ -80,8 +78,10 @@ Today: the first trader run after the maker build had loaded the config before t
 Forward ledger (strategies frozen at registration, scored only on later days): at most 20 forward days, too early. No main book has the 60 live days the gate wants. No real money before that; that decision is yours.
 
 ## Next
-F2: maker books accrue; read `scripts.maker_book` (both books) in each review; verdict at 60 resolved orders per book. Then F2c: what the unfilled orders cost (chase/stop variant).
-F1: ladder40@bn disaster checks at 40 / 80 fills; Binance ladder sizing inside the risk limits once ladder40 has fills. F4: 12-07 HL positioning explore ends → one pre-registered confirm (frozen code ready).
+F2: maker books accrue to 500 orders per venue (HL expected ≈ +4 bp, Binance ≈ 0); F2s (maker only where the spread is wide) is judged on trades after 12-04.
+On Binance the cheaper, certain cost lever is trading less often, not resting orders.
+F1: ladder40@bn disaster checks at 40 / 80 fills; Binance ladder sizing inside the risk limits once ladder40 has fills. F4: 12-07 HL positioning explore ends → one pre-registered confirm.
 Delisting books wait for Binance's next delisting. ≈ 12-11 $200 pair re-check; mid-January 60 live days for the main books.
-**Honest expectation if these edges are real:** blend-type books 12–27 % a year with 20–30 % drawdowns, nearer the low end given 2025–26; ladder ≈ 8 %/yr at this size; funding pair ≈ 1–4 %/yr; maker execution +1–2 %/yr on top.
+**Honest expectation if these edges are real:** blend-type books 12–27 % a year with 20–30 % drawdowns, nearer the low end given 2025–26; ladder ≈ 8 %/yr at this size; funding pair ≈ 1–4 %/yr;
+maker execution ≈ +1 %/yr on HL, ≈ 0 on Binance (revised down 12-04).
 Real money: no main book has the 60 live days the gate wants; that decision stays yours.

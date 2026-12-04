@@ -44,14 +44,29 @@
  ],
  "window": [
   "2026-12-02 06:46:00+00:00",
-  "2026-12-02 06:52:00+00:00"
+  "2026-12-04 06:52:00+00:00"
  ],
- "replay_events": 0,
- "live_fills": 0,
- "rows": [],
+ "replay_events": 1,
+ "replay_kept": 1,
+ "live_fills": 1,
+ "matched": 1,
+ "rows": [
+  {
+   "time": "2026-12-03 06:47:00+00:00",
+   "coin": "AKE",
+   "where": "both",
+   "quote": 0.0007367086579007703,
+   "h60_bp": 112.5,
+   "live_px": 0.0007367086579007679,
+   "live_exit_px": 0.000745,
+   "live_net_bp": 105.5,
+   "px_vs_quote_bp": -0.0,
+   "replay_net_bp": 105.5
+  }
+ ],
  "summary": {
   "undiagnosed": 0,
-  "live_minus_replay_bp_mean": null,
-  "n_compared": 0
+  "live_minus_replay_bp_mean": 0.0,
+  "n_compared": 1
  }
 }
