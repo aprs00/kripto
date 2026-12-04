@@ -142,7 +142,7 @@ def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, sin
                     for c in row.index if np.isfinite(px.get(c, np.nan))}
         else:
             mins = {c: MIN_ORDER[venue] for c in row.index}
-        w.loc[t] = P.round_targets_to_min(row.fillna(0.0), eq0, mins, P.venue_caps(json.loads((P.ROOT / "config" / "risk.json").read_text()), venue, mult)).where(row.notna())
+        w.loc[t] = P.round_targets_to_min(row.fillna(0.0), eq0, mins, P.venue_caps(json.loads((P.ROOT / "config" / "risk.json").read_text()), venue, mult) if t + (close.index[1] - close.index[0]) >= CAPS_FROM else None).where(row.notna())
     return w
 
 
@@ -155,9 +155,15 @@ def static_cap_mult(c, book: str, risk: dict) -> float:
     return 1.0
 
 
+# LE4/LE5 (2026-12-04): single-name caps live from the trader run started 11:13 UTC; a target row decided (bar close) before that traded uncapped.
+CAPS_FROM = pd.Timestamp("2026-12-04 11:13", tz="UTC")
+
+
 def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False, mult: float = 1.0):
-    """mult = paper.cap_mult at the start equities (kill-group members: group / own; LE5)."""
-    w = w.apply(lambda row: P.apply_risk(row, risk, venue if venue in ("hl", "bn") else None, mult) if row.notna().any() else row, axis=1)
+    """mult = paper.cap_mult at the start equities (kill-group members: group / own; LE5). Caps only on rows decided after CAPS_FROM."""
+    bar = panel["close"].index[1] - panel["close"].index[0]
+    v = venue if venue in ("hl", "bn") else None
+    w = w.apply(lambda row: P.apply_risk(row, risk, v if row.name + bar >= CAPS_FROM else None, mult) if row.notna().any() else row, axis=1)
     if small and venue in ("hl", "bn"):
         w = round_rows(w, panel["close"], venue, eq0, mult=mult)
     if venue == "bn":   # each symbol's own MIN_NOTIONAL (BTC $50, ETH $20): a target below it is never opened live (LVB 11-28:
