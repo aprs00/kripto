@@ -19,6 +19,10 @@ Also read research/findings.md before picking: it records what is already DEAD a
    re-run the 97 registry WF configs with a `--no-register --store-daily` path in a transient systemd unit, then cluster.
 4. [ ] F4 T6b HL positioning (explore ends 12-07): one pre-registered confirm, then a verdict.
 5. [x] F5 retire for focus → 12-02: tsmom, xsmom@bn, blend_nested_lam1, listing_short retired (journal 12-02 14:10).
+**12-04 insilico (LE2-LE7) for the NEXT session (review/research), in order:** (1) `scripts.main_scale --write` (due 12-05; LE6 fixed the tool to fit the CLIPPED, name-capped
+book: HL main .83 -> .98, main_bn 1.16, split 1.41). (2) ladder SIZE .029 -> .033 (LE3 b; rule written 12-04, so not applied then; ladder40 <= .032). (3) STATUS: quote the
+split backtest 2.18 / 48 %/yr (LE7, was 2.28) and HL main with caps (LE4: SR 1.48 -> 1.26 2023-26); say a single new-listing short is now capped at 6.8 % (HL) / 4.7 % (BN).
+(4) The next WF of blend_nested / any HL mix runs under the caps (research.live_clip); held_back evidence is pre-cap until then (gate margins are large: no row is near .8).
 Everything below is parked unless it serves F1-F5 or a disaster check fires.
 
 Format: `- [ ] <id> <hypothesis> — why it could pay / data needed` ; when done: `- [x] ... → <one-line result, link to journal>`

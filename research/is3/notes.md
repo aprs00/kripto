@@ -2963,3 +2963,4 @@ LE6 a-c (is3_le6.py, le6.json): main_scale ignored the clip/caps; HL main live-r
 STATUS quotes the split (SPL b confirm SR 2.28) as the owner's funding candidate; LE4 cut HL main's backtest SR 1.48 -> 1.26 standalone. In the split each half is capped in
  group equity (x2), so HL alt shorts may reach 13.6 % of the half (= 6.8 % of the group) vs 35 % before: smaller cut than standalone. Expected split SR -.1 or so. Honest number either way.
 LE7 a-c (is3_le7.py, le7.json): split under caps (group x2): SR 2.28 -> 2.18 (confirm 2.32 -> 2.17), 52 -> 48 %/yr, P(kill) .002 same. Quote 2.18. CLOSED OPEN.
+LE4 note: pair books exempt checked: main@pair legs ~10 % of each venue account (9 pairs, gross ~.9/account); +365 % on one leg = -36.5 % of that account, offset by the other account; no single-leg kill/liquidation path. No change.
