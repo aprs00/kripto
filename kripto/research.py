@@ -142,6 +142,8 @@ def live_clip(w: pd.DataFrame, dataset: str) -> pd.DataFrame:
     except Exception:
         return w
     c = w.clip(-cap, cap)
+    from kripto import paper as _P      # LE4 12-04: the venue's single-name caps, as paper.apply_risk(venue=...)
+    c = _P.name_caps(c, r, "bn" if base_dataset(dataset).startswith("bn") else "hl")
     g = c.abs().sum(axis=1)
     return c.mul((gmax / g).where(g > gmax, 1.0), axis=0).where(w.notna())
 

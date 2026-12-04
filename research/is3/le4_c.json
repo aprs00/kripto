@@ -1,0 +1,57 @@
+{
+ "cap_rule": 0.068,
+ "cap0.35": {
+  "days_binding": 0,
+  "explore": {
+   "SR": 0.41,
+   "ann%": 9.06,
+   "worst_day%": -9.1
+  },
+  "confirm": {
+   "SR": 2.16,
+   "ann%": 50.74,
+   "worst_day%": -5.85
+  },
+  "all": {
+   "SR": 1.48,
+   "ann%": 33.68,
+   "worst_day%": -9.1
+  }
+ },
+ "cap0.1": {
+  "days_binding": 213,
+  "explore": {
+   "SR": 0.35,
+   "ann%": 7.58,
+   "worst_day%": -9.03
+  },
+  "confirm": {
+   "SR": 2.01,
+   "ann%": 44.95,
+   "worst_day%": -3.86
+  },
+  "all": {
+   "SR": 1.37,
+   "ann%": 30.03,
+   "worst_day%": -9.03
+  }
+ },
+ "cap0.068": {
+  "days_binding": 383,
+  "explore": {
+   "SR": 0.27,
+   "ann%": 5.89,
+   "worst_day%": -9.03
+  },
+  "confirm": {
+   "SR": 1.91,
+   "ann%": 41.46,
+   "worst_day%": -3.64
+  },
+  "all": {
+   "SR": 1.26,
+   "ann%": 26.94,
+   "worst_day%": -9.03
+  }
+ }
+}

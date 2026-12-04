@@ -83,5 +83,20 @@
     "main_bn": 1000.0,
     "main": 1000.0
   },
-  "maker_evidence": "F2 (backlog 2026-12-02, MBN/T9Q; kripto/maker.py): mk:main_bn / mk:main = the main book's mix and main_scale, every rebalance trade posted at the touch, filled at the limit + maker fee (BN 2 / HL 1.5 bp) on a 1-min trade-through after the posting minute (BN > 3 bp, HL > 5 bp), else at taker at minute +60 (close + post-time slippage). No ladder sleeve, no small twin. Tracker: scripts.maker_book [--book mk:main]."
+  "maker_evidence": "F2 (backlog 2026-12-02, MBN/T9Q; kripto/maker.py): mk:main_bn / mk:main = the main book's mix and main_scale, every rebalance trade posted at the touch, filled at the limit + maker fee (BN 2 / HL 1.5 bp) on a 1-min trade-through after the posting minute (BN > 3 bp, HL > 5 bp), else at taker at minute +60 (close + post-time slippage). No ladder sleeve, no small twin. Tracker: scripts.maker_book [--book mk:main].",
+  "single_name_caps": {
+    "majors": [
+      "BTC",
+      "ETH"
+    ],
+    "hl": {
+      "short": 0.068,
+      "long": 0.277
+    },
+    "bn": {
+      "short": 0.047,
+      "long": 0.252
+    },
+    "evidence": "LE4 insilico 2026-12-04 (research/is3/le4_b.json, le4_c.json, le4_c_bn.json; design.md 2026-12-04): a single non-major name may not alone take a book to the 25 % kill on the worst observed 1-day move of any coin on that venue: short cap = .25 / worst 1-day up (HL HYPER +365 % -> .068; Binance BLESS +532 % -> .047), long cap = .25 / |worst 1-day drop| (HL SHIA -90 % -> .277; Binance LUNA -99 % -> .252). max_asset_weight .35 let HL main hold single new-listing shorts at 18-35 % (GRAM, CHIP, XTEN in 2026). Backtest cost HL main SR 1.48 -> 1.26 (2023-26; explore .41 -> .27, confirm 2.16 -> 1.91), main_bn 2.26/.92 -> 2.25/.84. Pair books (hedged legs) exempt."
+  }
 }

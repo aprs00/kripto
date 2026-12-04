@@ -308,3 +308,9 @@ See `CLAUDE.md`. Summary: paper only; public data only; respect API rate limits;
   all open ladder fills was -56 % (> the assumed -50 %); a full uncapped ladder@bn book (19 open) at that loss is 30.7 % of equity at 2.9 %/order, above the
   25 % kill. Overlay sleeves must satisfy: (max open positions the rule allows) x (worst observed mean loss of simultaneously open fills) x size <= kill.
   Applied at once because it reduces risk (no promotion): ladder@bn takes <= 5 new fills per minute in volume-rank order (max open 9 -> 14.6 %).
+* 2026-12-04 (insilico LE4; a risk rule, not a gate; it lowers risk). **Single-name caps from the venue's worst observed move.** Same rationale as the
+  E2d correction above: no single non-major position may by itself take a book to the 25 % kill on the worst 1-day move ever observed for a coin on
+  that venue. max_asset_weight .35 allowed single alt shorts of 35 % (HL main held new-listing shorts of 18-35 % in 2026; HL 1-day ups reach +365 %).
+  Caps (risk.json single_name_caps): short = .25 / worst 1-day up, long = .25 / |worst 1-day drop|, per venue (HL .068 / .277, Binance .047 / .252);
+  BTC/ETH keep max_asset_weight; pair books (hedged legs) exempt. Live (paper.apply_risk), research (research.live_clip) and the tracker replay
+  change together. Cost in backtest: HL main SR 1.48 -> 1.26 (2023-26), main_bn ~0. The written rule (adopt unless > .2 SR in BOTH samples) was set before the numbers.

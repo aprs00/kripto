@@ -147,7 +147,7 @@ def round_rows(w: pd.DataFrame, close: pd.DataFrame, venue: str, eq0: float, sin
 
 
 def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False):
-    w = w.apply(lambda row: P.apply_risk(row, risk) if row.notna().any() else row, axis=1)
+    w = w.apply(lambda row: P.apply_risk(row, risk, venue if venue in ("hl", "bn") else None) if row.notna().any() else row, axis=1)
     if small and venue in ("hl", "bn"):
         w = round_rows(w, panel["close"], venue, eq0)
     if venue == "bn":   # each symbol's own MIN_NOTIONAL (BTC $50, ETH $20): a target below it is never opened live (LVB 11-28:

@@ -412,11 +412,31 @@ def apply_transfer(store, group: str, src: str, dst: str, amount: float) -> None
     store.event("INFO", f"group {group}: transfer {amount:.2f} {src} -> {dst} (back to 50/50, SPLM band)")
 
 
-def apply_risk(w: pd.Series, risk: dict) -> pd.Series:
+def apply_risk(w: pd.Series, risk: dict, venue: str | None = None) -> pd.Series:
+    """Clip every asset to max_asset_weight; on a single venue (hl / bn) also clip each non-major name to that venue's single-name caps
+    (LE4 2026-12-04: one name may not alone take the book to the kill on the venue's worst observed 1-day move); then cap gross."""
     w = w.fillna(0.0).clip(-risk["max_asset_weight"], risk["max_asset_weight"])
+    w = name_caps(w, risk, venue)
     g = w.abs().sum()
     if g > risk["max_gross"]:
         w = w * risk["max_gross"] / g
+    return w
+
+
+def name_caps(w, risk: dict, venue: str | None):
+    """LE4: clip non-major names (risk.single_name_caps.majors exempt) to [-short, long] of `venue`; Series or DataFrame (rows = bars)."""
+    sc = risk.get("single_name_caps") or {}
+    caps = sc.get(venue) if venue else None
+    if not caps:
+        return w
+    majors = set(sc.get("majors", []))
+    names = w.index if isinstance(w, pd.Series) else w.columns
+    alts = [c for c in names if c not in majors]
+    w = w.copy()
+    if isinstance(w, pd.Series):
+        w[alts] = w[alts].clip(-caps["short"], caps["long"])
+    else:
+        w[alts] = w[alts].clip(lower=-caps["short"], upper=caps["long"])
     return w
 
 
@@ -626,7 +646,7 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
                 continue
             tgt, due = strat_w[n], True
         if due:
-            reb(book, apply_risk(tgt, risk), f"bar {last_bar}")
+            reb(book, apply_risk(tgt, risk, {"main": "hl", "main_bn": "bn"}.get(main)), f"bar {last_bar}")
             store.x("insert or ignore into rebalances values(?,?)", book, last_bar)
     return list(books)
 

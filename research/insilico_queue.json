@@ -15583,27 +15583,39 @@
    "group": "T",
    "title": "Every written worst-case risk number vs the observed worst (LE2's lesson generalised): kill, max_asset, account guard, short-squeeze exposure",
    "src": "LE2 12-04 (E2d's -50 % breached); config/risk.json, kripto/venue_pair account guard, design.md §5",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-04T11:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: inventory: each numeric risk assumption in config/risk.json, kripto/ (paper.apply_risk, venue_pair guard, ladder, delist bands) and design.md, the loss it implicitly assumes, and which books it binds (table in research/is3/le4_a.json)",
-     "status": "planned"
+     "status": "done",
+     "result": "inventory (le4_a.json): kill .25; max_asset .35 implies <= 71 %/day against one name (breached by alts); max_gross, pair guard .40, DELISTED_BAND, disaster clocks are not single-move bounds; E2d handled by LE2/LE3",
+     "date": "2026-12-04",
+     "evidence": "le4_a"
     },
     {
      "id": "b",
      "what": "b: single-name short tail: per main book replica (HL main hl 1d, main_bn bnall 1d at $1,000 live rules) the largest single-name SHORT weight held and the worst 1-day up-move of a held short; hypothetical max short weight x worst observed 1-day pump in the universe vs the 25 % kill; and the account-level worst day vs kill",
-     "status": "planned"
+     "status": "done",
+     "result": "HL main alt shorts up to .35 (MATIC 2023, GRAM 2026; 213 d > .10; listing_short), HL 1d up p9999 +107 % max +365 % (HYPER, real, $54M); main_bn alt shorts <= .126, BN max up +532 %; realised worst short day -5.2 % (CHIP) / -7.1 % (LIGHT) = luck",
+     "date": "2026-12-04",
+     "evidence": "le4_b"
     },
     {
      "id": "c",
      "what": "c: any assumption the data exceed (as LE2): smallest compliant change, written rule first, build + test; none -> say so with the margin per row",
-     "status": "planned"
+     "status": "done",
+     "result": "rule before numbers: cap x venue worst 1d move <= 25 %: short HL .068 / BN .047, long .277/.252 (never bound). Cost HL main SR .41->.27 / 2.16->1.91 (ann 50.7->41.5), main_bn 2.26/.92->2.25/.84 -> adopted (< .2 in explore). BUILT: risk.json single_name_caps, paper.apply_risk(venue), research.live_clip, live_vs_backtest replay, tests",
+     "date": "2026-12-04",
+     "evidence": "le4_c"
     }
    ],
-   "added": "2026-12-04"
+   "added": "2026-12-04",
+   "verdict": "FEATURE",
+   "reason": "max_asset .35 let one new-listing short alone reach the kill on an observed HL pump (+365 %); per-venue single-name caps from the worst observed move now live/research/tracker; HL main backtest SR -.15..-.25",
+   "closed": "2026-12-04"
   },
   {
    "id": "T6Q",

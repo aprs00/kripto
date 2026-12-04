@@ -1,0 +1,49 @@
+{
+ "item": "LE4",
+ "form": "a",
+ "assumptions": [
+  {
+   "name": "kill_drawdown",
+   "value": 0.25,
+   "implies": "book end; the reference loss for every other bound",
+   "binds": "all books"
+  },
+  {
+   "name": "max_asset_weight",
+   "value": 0.35,
+   "implies": "no single asset moves > 71 % against in a day (.25/.35)",
+   "observed": "HL alt up +365 %, BN +532 %; drop -90/-99 %",
+   "verdict": "breached for alts -> single_name_caps (LE4 c)"
+  },
+  {
+   "name": "max_gross",
+   "value": 3.0,
+   "implies": "diversified book; not a single-move bound",
+   "verdict": "no single-move assumption"
+  },
+  {
+   "name": "E2d ladder -50 %",
+   "value": 0.5,
+   "observed": "-55.8 % mean of open fills 2025-10-10",
+   "verdict": "breached -> LE2/LE3 caps"
+  },
+  {
+   "name": "venue_pair ACCOUNT_GUARD",
+   "value": 0.4,
+   "implies": "one venue account may fall 40 % before flattening; pair legs hedged",
+   "observed": "X1C a: -27..-46 % 7-day per-account swings (book vol .8 %)",
+   "verdict": "a guard, not a bound; hedged legs; unchanged"
+  },
+  {
+   "name": "ladder DELISTED_BAND",
+   "value": 0.15,
+   "implies": "quote-distance band for delisted/unknown coins",
+   "verdict": "not a loss bound"
+  },
+  {
+   "name": "main_bn_disaster / split_disaster",
+   "implies": "statistical review triggers (SPW/PWR)",
+   "verdict": "not worst-case bounds"
+  }
+ ]
+}

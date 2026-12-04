@@ -2944,3 +2944,11 @@ F2H a-c (is3_f2h.py, f2h_a/b.json, f2h_prereg.json): HL 6.2 distinct orders/day 
 From LE2: the -56 % observed loss and the full-book reading apply to every sleeve. Expected: the twin small mode (9 x 5.5 %) breaks; the capped main sleeve has room (9 x 2.9 % x .558 = 14.6 %).
  Unstated: the kill sees the account, and main_bn is net short alts in a cascade, so the sleeve-alone bound may be conservative (c).
 LE3 a-c (is3_le3.py, le3_a/b/c.json): twin N5 27.6 % > 25 -> SMALL_CAP 4 built (24.6 %, SR same); cap5 3.3 % dominates old live (stress 16.6 vs 30.7) -> next research session; main_bn +3.2 % on 10-10. CLOSED FEATURE.
+
+## LE4 risk numbers vs observed worst (think-through 11:1x UTC 12-04, before any run)
+LE2's lesson generalised. Inventory: kill .25, max_gross 3, max_asset .35 (both signs, any coin), pair ACCOUNT_GUARD .40, ladder DELISTED_BAND .15, ladder slots/cap.
+ b found: max_asset .35 lets HL main hold a single ALT short at 35 % (MATIC 2023, GRAM 2026; 213 days > 10 %), mostly listing_short's new listings; HL 1-day up p9999 +107 %, max +365 %.
+ At 35 % a +72 % day on one name alone takes the book to the kill (main_bn alt shorts <= 12.6 %: fine). Realised worst so far -5.2 % (CHIP) = luck, not design.
+ Rule written NOW (before c's numbers): E2d analogue for single names: alt short cap x worst observed 1-day up of an HL coin <= the 25 % kill -> cap = .25 / 3.65 = .068 (round .07 would breach: .068).
+ Adopt as a risk rule regardless of SR unless it costs > .2 SR in BOTH samples (then write the conflict, research session decides). Change my mind: the cap almost never binds outside 2023's tiny universe -> cost ~0, adopt.
+LE4 a-c (is3_le4.py, le4_a/b/c/c_bn.json): HL alt shorts to 35 % (listing_short) vs +365 % pumps -> single_name_caps HL .068/.277, BN .047/.252 (BTC/ETH, pairs exempt); HL main SR 1.48 -> 1.26, main_bn ~0. Built (apply_risk venue, live_clip, replay). CLOSED FEATURE.

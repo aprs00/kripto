@@ -1,0 +1,110 @@
+{
+ "main": {
+  "max_short_w_BTC_ETH": 0.0785,
+  "max_short_w": 0.35,
+  "p99_short_w": 0.0603,
+  "max_short_w_by_year": {
+   "2021": NaN,
+   "2022": NaN,
+   "2023": 0.35,
+   "2024": 0.2712,
+   "2025": 0.2132,
+   "2026": 0.35
+  },
+  "worst_short_day%": -5.18,
+  "worst_short_day": [
+   "2026-05-07",
+   "CHIP",
+   -0.1825,
+   28.4
+  ],
+  "universe_worst_1d_up%": 365.0,
+  "universe_p9999_1d_up%": 107.1,
+  "hyp_max_short_x_worst_up%": 127.7,
+  "hyp_p99_short_x_p9999_up%": 6.5,
+  "alt_short_w_top": [
+   [
+    "2023-03-27",
+    "MATIC",
+    -0.35
+   ],
+   [
+    "2023-03-28",
+    "MATIC",
+    -0.35
+   ],
+   [
+    "2023-03-29",
+    "MATIC",
+    -0.35
+   ],
+   [
+    "2023-03-30",
+    "MATIC",
+    -0.35
+   ],
+   [
+    "2023-03-31",
+    "MATIC",
+    -0.35
+   ]
+  ],
+  "n_alt_short_days_w>.10": 213,
+  "book_worst_day%": -8.49,
+  "book_worst_day": "2024-11-05"
+ },
+ "main_bn": {
+  "max_short_w_BTC_ETH": 0.35,
+  "max_short_w": 0.1259,
+  "p99_short_w": 0.0749,
+  "max_short_w_by_year": {
+   "2021": 0.0799,
+   "2022": 0.1103,
+   "2023": 0.1114,
+   "2024": 0.0956,
+   "2025": 0.1259,
+   "2026": 0.0471
+  },
+  "worst_short_day%": -7.14,
+  "worst_short_day": [
+   "2025-12-30",
+   "LIGHT",
+   -0.0297,
+   240.2
+  ],
+  "universe_worst_1d_up%": 531.7,
+  "universe_p9999_1d_up%": 160.2,
+  "hyp_max_short_x_worst_up%": 66.9,
+  "hyp_p99_short_x_p9999_up%": 12.0,
+  "alt_short_w_top": [
+   [
+    "2025-10-09",
+    "HYPE",
+    -0.1259
+   ],
+   [
+    "2025-10-08",
+    "HYPE",
+    -0.115
+   ],
+   [
+    "2023-03-15",
+    "DOGE",
+    -0.1114
+   ],
+   [
+    "2022-08-22",
+    "NEAR",
+    -0.1103
+   ],
+   [
+    "2023-03-15",
+    "1000SHIB",
+    -0.1044
+   ]
+  ],
+  "n_alt_short_days_w>.10": 7,
+  "book_worst_day%": -8.44,
+  "book_worst_day": "2025-12-30"
+ }
+}
