@@ -1562,6 +1562,9 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### LMX maker exit for the Binance ladder (2026-12-03 research, research/studies/lmx.py, prereg in its docstring, not registered) → OPEN (one form failed; unfilled exits are knives)
 - ladder@bn research fills (events_late k30, bands, 5 slots), explore 2021–24 n 1215 (base net +85.3 bp/fill). Ask at c[t+61], fill on a 1-min trade-through > 3 bp within W, else taker at +W.
 - Fill share .89 / .94 / .97 (W 5/15/30); filled saves +4.6 bp (5 − 2 fee + slip 1.5; live exit slip avg ~2 bp, so the model is fair), unfilled lose −54 / −128 / −153 bp.
+  Net mean −2.0 / −3.6 / −0.9 bp, day t −.77 / −.89 / −.26, 2024 −13..−23 -> no pick, confirm 2025–26 unspent.
+- Why: on top-20 coins the taker exit costs only ~7 bp, so the cap on the saving is small, and the 3–11 % of exits nobody lifts are the second legs of cascades.
+- Untried: maker exit with a stop (taker as soon as the price falls X below the ask); exit ask rested at a premium from the fill (a take-profit, changes the rule). Prior low: the ceiling is ~5 bp on ~85.
 
 ### LE2 ladder E2d worst case vs the data (2026-12-04 insilico, research/studies/is3_le2.py, not registered) → FEATURE (live ladder capped 5 new fills/min)
 - E2d assumed -50 % on every open fill; 2025-10-10 21:20 the mean 1-min mark low of all open fills was -56 % (top-20) / -58 % (top-40 cap 5); per fill p1 -32 %, min -83 %. Raw ADA bars hand-checked.
@@ -1578,20 +1581,18 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - LE6 (le6.json): scripts.main_scale fitted vol on the unclipped mix; after the caps HL main's live rule runs 21.2 % vs the 25 % target. Tool fixed (fixed-point step on research.live_clip): next --write main .83 -> .98 (due 12-05).
 - LE7 (le7.json): the \$1,000 split under the caps (group equity x2): backtest SR 2.28 -> 2.18 (confirm 2.32 -> 2.17), 52 -> 48 %/yr, P(kill 1y) .002 unchanged. Quote 2.18.
 - LE8 (le8.json): HL main with caps, with vs without listing_short: SR .27/1.91 vs .50/1.51 (2023H2-24 / 2025-26) -> mixed, kept. listing_short alone capped -.11/1.66 (uncapped .35/1.96).
-  Net mean −2.0 / −3.6 / −0.9 bp, day t −.77 / −.89 / −.26, 2024 −13..−23 -> no pick, confirm 2025–26 unspent.
-- Why: on top-20 coins the taker exit costs only ~7 bp, so the cap on the saving is small, and the 3–11 % of exits nobody lifts are the second legs of cascades.
-- Untried: maker exit with a stop (taker as soon as the price falls X below the ask); exit ask rested at a premium from the fill (a take-profit, changes the rule). Prior low: the ceiling is ~5 bp on ~85.
 
 ### F2W maker at the touch with a 60-min taker residue = the live mk-book rule, replayed on the books' own fills (2026-12-04 research, research/studies/f2p_pair_maker.py, f2c_chase.py) → OPEN (≈ 0 on Binance, +4 on HL; three forms failed on BN pooled, HL-only untested as a rule)
 - Live maker.outcome on every rebalance taker fill 11-09..12-03, limit = mid mirrored by the taker slip, BN q3 / HL q5: **main books + shadows 923 orders: maker 94.8 % of notional at +5.6 bp,
-- F2H (12-04 insilico, research/is3/f2h_prereg.json): HL-only judge on DISTINCT orders (the 12-04 count added mk:main's orders to main's replay = same trades twice). HL sd 22 bp: at 500 P(adopt | +4.45) .96, false .07; ~6.2 orders/day -> 500 ~2027-02-22, early stop at 250 if <= 0.
   residues −101 bp (p10 −180) -> +0.08 bp/unit (day t −.37); HL +4.45 (main +2.5, blend_nested +5.8), BN −1.0.** Pair book (F2P, 190 legs): maker 87 %, residues 13 % at −95 -> −7.2: no build
   (a one-way move fills one leg and runs from the other; high-funding names run). MBN's +4.1 used a 24-h window (100 % fills); the 1-in-20 order not filled in 60 min is a runaway and pays the saving back.
 - F2C stop (taker once the close is > S bp past the limit; prereg, explore < 11-24): S 10/25/50 explore −3.3/−3.8/−5.1 vs base −3.7; confirm pick S10 −3.7 vs base −2.1 -> not adopted (stops turn returning orders into residues). F2R rest to the next rebalance (W 240 BN / 1440 HL, one frozen config): explore +5.4 vs base +2.8, confirm −5.7 vs −2.7 -> not adopted. HL alone positive in every form/sample (+4.5 / +14.5 / +4.1), BN ≈ 0 or below (fast flow signal: the unfilled orders are the ones where it works at once).
 - Power: per-order sd ~52 bp with a fat left tail; at 60 orders false adopt 43 % -> verdict rule moved to >= 500 orders per venue (journal 12-04). Untried: window to the next rebalance (4 h BN / 24 h HL) with residue; HL-only maker; post inside the spread where it is > 1 tick.
+- F2H (12-04 insilico, research/is3/f2h_prereg.json): HL-only judge on DISTINCT orders (the 12-04 count added mk:main's orders to main's replay = same trades twice). HL sd 22 bp: at 500 P(adopt | +4.45) .96, false .07; ~6.2 orders/day -> 500 ~2027-02-22, early stop at 250 if <= 0.
 
 ### BTO main_bn turnover lever: partial rebalance / wider band / one-leg smoothing (2026-12-04 insilico, research/studies/is3_bto.py, not registered) → OPEN (one WF queued)
 - Replica (live_clip, band .01, 5 bp + slippage): SR 2.36 / .68 (2023-24 / 2025-26), fees 8.2 / 5.2 %/yr, turnover 123 / 76x a year.
 - Book partial lam .5/.33 cuts fees 57-84 % but loses .44/.56 SR in 2023-24; band 2x/3x cuts 21-53 %, -.34 SR in 2023-24. All slowdowns win 2025-26 (+.16..+.81, bootstrap se .35-.6): regime, not cost.
 - Only flow-leg EMA .5 passes the written rule (+.11 se .17 / +.39 se .24, fees -31/-36 % = -2.6/-1.9 %/yr): 1 of 7, weak -> backlog BTO-WF, one research-session WF.
-- Why the lever is small: BN costs are ~5-8 %/yr of a 20-55 %/yr gross and the signal's lag cost is the same size. Untried: per-name band scaled by cost (slippage) instead of a flat band.
+- Why the lever is small: BN costs are ~5-8 %/yr of a 20-55 %/yr gross and the lag cost is the same size. Agrees with PRB/PRL/PRN/CPB (BN fast-book turnover = signal; flow lam .33 1.60 -> 1.34),
+  which I read only after the run (my miss): the flow-EMA .5 pass needs a frozen replication on unseen 2021-22 before any WF (queue BTOY).
