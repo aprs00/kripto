@@ -15455,14 +15455,17 @@
    "group": "T",
    "title": "Ladder sizing: is E2d's assumed -50 % on every open fill the right worst case? (F1 NEXT: sizing inside risk limits)",
    "src": "backlog F1 NEXT (12-02 focus); design.md 2026-11-27 overlay rule (E2d -50 % a priori); LCS/LT40 tails",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-04T10:53",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: empirical adverse excursion of ladder fills 2021-26 (e2_paths top-20 + lt40_paths): per-fill worst 1-min low within the hold, and at every minute the MEAN low across all simultaneously open fills; the worst such minute vs the assumed -50 %, by year and by batch size",
-     "status": "planned"
+     "status": "done",
+     "result": "-50 %/fill breached: 2025-10-10 21:20 mean mark low of open fills -55.8 % (live top-20, 6 open) / -57.7 % (cap-5 top-40, 5 open); per-fill p1 -32 %, min -82.5 %; dd in order units 3.48 vs E2d's 9.5 (live), 2.96 vs 4.5 (cap5): headroom only from partly empty books; ADA hand-checked on raw bars",
+     "date": "2026-12-04",
+     "evidence": "le2_a"
     },
     {
      "id": "b",
@@ -15472,7 +15475,16 @@
     {
      "id": "c",
      "what": "c: beyond history: stress = the worst historical batch (2025-10-10) at x1.5 / x2 depth and with exits at the hour's low; size at which the stressed sleeve alone breaches -25 %; written rule for a change: only if a AND c leave >= 1.5x headroom at a bigger size, else E2d stays (one general rationale in design.md, applied next session)",
-     "status": "planned"
+     "status": "done",
+     "result": "full book at the observed loss: live uncapped 19 x 55.8 % = 10.6 units -> 30.7 % at 2.9 % (> 25 % kill; compliant size 2.36 %); cap-5 top-40 9 x 57.7 % -> 15.1 % (x1.5 22.6, x2 26.1). No size increase anywhere; the live sleeve itself is out of E2d -> form d",
+     "date": "2026-12-04",
+     "evidence": "le2_c"
+    },
+    {
+     "id": "d",
+     "what": "d: (from a/c: live top-20 uncapped at 2.9 % breaks E2d at the observed -56 %/fill on a full book: 30.7 % > 25 %) E2d-compliant options for the live sleeve: top-20 cap 5 at 2.9 % vs uncapped at 2.36 %, vs live; ann %, SR, worst day, mark-low per sample; rule written now: the live sleeve must satisfy E2d at the observed loss; pick the compliant option with the higher explore SR, report confirm",
+     "status": "planned",
+     "added": "2026-12-04"
     }
    ],
    "added": "2026-12-04"

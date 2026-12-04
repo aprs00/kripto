@@ -1,0 +1,71 @@
+{
+ "live_top20_uncapped": {
+  "n_max_open": 19,
+  "hist_worst_units": 3.476,
+  "size_at_hist%": 7.19,
+  "full_book_x1.0": {
+   "loss_per_fill%": 55.8,
+   "units": 10.6,
+   "max_size%": 2.36,
+   "loss_at_2.9%": 30.7
+  },
+  "full_book_x1.5": {
+   "loss_per_fill%": 83.7,
+   "units": 15.9,
+   "max_size%": 1.57,
+   "loss_at_2.9%": 46.1
+  },
+  "full_book_x2.0": {
+   "loss_per_fill%": 100.0,
+   "units": 19.0,
+   "max_size%": 1.32,
+   "loss_at_2.9%": 55.1
+  }
+ },
+ "ladder40_top40_cap5": {
+  "n_max_open": 9,
+  "hist_worst_units": 2.956,
+  "size_at_hist%": 8.46,
+  "full_book_x1.0": {
+   "loss_per_fill%": 57.7,
+   "units": 5.19,
+   "max_size%": 4.81,
+   "loss_at_2.9%": 15.1
+  },
+  "full_book_x1.5": {
+   "loss_per_fill%": 86.6,
+   "units": 7.79,
+   "max_size%": 3.21,
+   "loss_at_2.9%": 22.6
+  },
+  "full_book_x2.0": {
+   "loss_per_fill%": 100.0,
+   "units": 9.0,
+   "max_size%": 2.78,
+   "loss_at_2.9%": 26.1
+  }
+ },
+ "top40_uncapped": {
+  "n_max_open": 38,
+  "hist_worst_units": 7.649,
+  "size_at_hist%": 3.27,
+  "full_book_x1.0": {
+   "loss_per_fill%": 62.0,
+   "units": 23.56,
+   "max_size%": 1.06,
+   "loss_at_2.9%": 68.3
+  },
+  "full_book_x1.5": {
+   "loss_per_fill%": 93.0,
+   "units": 35.34,
+   "max_size%": 0.71,
+   "loss_at_2.9%": 102.5
+  },
+  "full_book_x2.0": {
+   "loss_per_fill%": 100.0,
+   "units": 38.0,
+   "max_size%": 0.66,
+   "loss_at_2.9%": 110.2
+  }
+ }
+}

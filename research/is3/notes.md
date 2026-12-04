@@ -2922,3 +2922,13 @@ No chat records (plumbing item). Split books first filled 12-01 ~21 UTC -> 12-02
 SLTL a-c (sltl.json): 1 live fill 12-03 AKE $5.08 = 5.01 % of small:split@bn, same minute as shadow; max 1/min; ladder_replay 0 undiagnosed. CLOSED OPEN.
 SVB7 c (svb7_c.txt): split@hl TE 30 bp (main 31), split@bn 58 (main_bn 104); 12-03 split@bn -.88 % gap = main_bn's -.84 (shared, LVF). CLOSED OPEN.
 SVB7 c (svb7_c.json): split@hl TE 30 bp (main 31), split@bn 58 (main_bn 104); 12-03 UTC-day split@bn -.88 % gap = main_bn's -.84 (shared, LVF). CLOSED OPEN.
+
+## LE2 ladder E2d worst case vs data (think-through 11:0x UTC 12-04, before any run)
+No chat records (refill from F1 NEXT). E2d (design.md 11-27) sizes the ladder so that -50 % on EVERY fill of the largest batch stays inside the 25 % kill; written a priori.
+ Mechanism: the bid is 30 sigma below; a fill means a cascade is in progress; the loss risk is the second leg (LMX: unfilled exits are knives; 2025-10-10 avg -1,770 bp/fill at exit).
+ Unstated by the rule: (i) whether the 50 % is ever approached simultaneously (cascades are short; open fills mark at different depths), (ii) exchange events beyond history (a coin
+ gapping -80 % on a hack/delist while the bid sits), (iii) correlation: the worst minute's mean low across ALL open fills is the real account number, not a per-fill max.
+ Expected: worst simultaneous mean low ~ -15..-25 % (2025-10-10), single fills to -60 % (thin names), so -50 % mean is ~2x headroom; whether that is enough is a judgment (c's stress).
+ Change my mind: worst mean low >= -33 % anywhere (i.e. < 1.5x headroom) -> E2d is tight, no size change. Bias guard: the result can raise size only via a written general rule applied next session.
+LE2 a (le2_a.json): -50 %/fill is NOT conservative: 2025-10-10 21:20 mean mark low of open fills -55.8 % (live top-20) / -57.7 % (cap-5 top-40); per-fill p1 -32 %, min -82.5 % (FARTCOIN); ADA hand-checked on raw 1-min (low .2743 vs entry .733 = -62.6 %). Headroom comes only from fewer open fills (6 of 19).
+LE2 c (le2_c.json): at the observed -56 %/fill a FULL live book (19 open, uncapped) loses 30.7 % at 2.9 % > 25 % kill; cap-5 top-40 15.1 % (x1.5 22.6, x2 26.1). Live breaks E2d's own premise -> d.
