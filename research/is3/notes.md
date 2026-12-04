@@ -2964,3 +2964,8 @@ STATUS quotes the split (SPL b confirm SR 2.28) as the owner's funding candidate
  group equity (x2), so HL alt shorts may reach 13.6 % of the half (= 6.8 % of the group) vs 35 % before: smaller cut than standalone. Expected split SR -.1 or so. Honest number either way.
 LE7 a-c (is3_le7.py, le7.json): split under caps (group x2): SR 2.28 -> 2.18 (confirm 2.32 -> 2.17), 52 -> 48 %/yr, P(kill) .002 same. Quote 2.18. CLOSED OPEN.
 LE4 note: pair books exempt checked: main@pair legs ~10 % of each venue account (9 pairs, gross ~.9/account); +365 % on one leg = -36.5 % of that account, offset by the other account; no single-leg kill/liquidation path. No change.
+
+## LE8 listing_short in HL main under the caps (think-through 11:3x UTC 12-04, before any run)
+LE4 caps hit mostly listing_short (new-listing shorts 18-35 % -> 6.8 %). Its edge is concentrated in few big shorts, so the cap may remove most of it while keeping its costs/turnover.
+ Unstated: the nested selection may already drop it in some months; the cap also cuts its tail (JELLY-type squeezes), which the backtest under-samples. Change my mind: with > without in either sample -> keep.
+LE8 a-c (is3_le8.py, le8.json): HL main with caps: with listing_short .27/1.91 vs without .50/1.51; ls alone capped -.11/1.66 (uncapped .35/1.96). Rule (both samples) fails -> no change. CLOSED OPEN.

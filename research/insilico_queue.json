@@ -15776,6 +15776,46 @@
    "verdict": "OPEN",
    "reason": "split headline restated under the caps: SR 2.28 -> 2.18, 52 -> 48 %/yr backtest; kill odds unchanged",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE8",
+   "prio": 1.2,
+   "group": "T",
+   "title": "HL main under the caps: does listing_short still earn its place in blend_nested? (descriptive precheck; any change = research-session WF)",
+   "src": "LE4 12-04 (caps bind mostly listing_short's new-listing shorts); blend_nested components listing_short/lowvol/tsmom",
+   "status": "closed",
+   "due": "2026-12-04T11:27",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: HL main ($1,000 live rule with caps) blend_nested with vs without listing_short: SR/ann/mdd explore 2023H2-24, confirm 2025-26",
+     "status": "done",
+     "result": "HL main $1,000 with caps: with listing_short SR .27/1.91 (41.5 %/yr confirm), without .50/1.51 (27.0 %/yr); daily corr .77; with = LE4 c exactly (plumbing check)",
+     "date": "2026-12-04",
+     "evidence": "le8"
+    },
+    {
+     "id": "b",
+     "what": "b: listing_short alone under the caps vs uncapped (how much of its edge the cap removes) and its daily corr with the other two legs",
+     "status": "done",
+     "result": "listing_short alone: uncapped .35/1.96 (52.9 %/yr confirm) -> capped -.11/1.66 (36.6): the cap removes the 2023-24 edge (few listings, big single shorts) and ~1/3 of 2025-26's",
+     "date": "2026-12-04",
+     "evidence": "le8"
+    },
+    {
+     "id": "c",
+     "what": "c: rule for the research session written now: propose a WF of blend_nested without listing_short only if (a) without >= with in BOTH samples; else no change",
+     "status": "done",
+     "result": "rule (without >= with in BOTH samples) fails: explore +.23 for without, confirm -.40 -> no WF proposed, listing_short stays in blend_nested",
+     "date": "2026-12-04",
+     "evidence": "le8"
+    }
+   ],
+   "added": "2026-12-04",
+   "verdict": "OPEN",
+   "reason": "listing_short still earns its place in HL main under the caps in 2025-26 (+.40 SR) but not 2023-24 (-.23): mixed by sample, no change",
+   "closed": "2026-12-04"
   }
  ]
 }
