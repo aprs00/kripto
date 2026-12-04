@@ -1318,7 +1318,7 @@
     },
     {
      "id": "e",
-     "what": "his capitulation examples (wa 18.10.55(1), 56, 57) are not just 'all negative': every bucket is −3..−21% of its volume on a day that fell 2.6k-5.6k points; size of the negative share and of the fall as a 2-way dose (the sign-only version is R1); first check what is2_tsize already did",
+     "what": "his capitulation examples (wa 18.10.55(1), 56, 57) are not just 'all negative': every bucket is \u22123..\u221221% of its volume on a day that fell 2.6k-5.6k points; size of the negative share and of the fall as a 2-way dose (the sign-only version is R1); first check what is2_tsize already did",
      "status": "done",
      "added": "2026-11-22",
      "result": "his literal picture (every live adaptive bucket -3..-21% of its volume, day <= -7%), long 3 d: n 55, +105 bp vs matched +256 (diff -151, p .50, MDE 494), 2022 -470; 2-way table fall x selling: U-shape (no selling +989 and extreme selling <= -20% +711 on 16-18 events at <= -8%; his -3..-21% range -30..+278), no monotone dose in either direction. DEAD form",
@@ -1532,7 +1532,7 @@
    "prio": 23,
    "group": "C",
    "title": "Filter harness: does a signal improve a book that already works?",
-   "src": "design.md §4 (filters)",
+   "src": "design.md \u00a74 (filters)",
    "status": "closed",
    "forms": [
     {
@@ -3573,9 +3573,9 @@
     },
     {
      "id": "b",
-     "what": "same bootstrap with the mean removed (zero edge) and with the mean flipped to -0.5 SR: P(kill within 1 / 2 years) and median time to kill = the switch's power to stop a dead or broken book; compare with the design.md §4 demotion rule (live 60-d Sharpe < 0) as the alternative stop",
+     "what": "same bootstrap with the mean removed (zero edge) and with the mean flipped to -0.5 SR: P(kill within 1 / 2 years) and median time to kill = the switch's power to stop a dead or broken book; compare with the design.md \u00a74 demotion rule (live 60-d Sharpe < 0) as the alternative stop",
      "status": "done",
-     "result": "zero edge (demeaned): P(kill) main 37.6 / 71.6 %, main_bn 49.2 / 80.6 % (1 / 2 y; median day 230-340); -0.5 SR: 58-64 / 90-92 % (median day 200-285). Power ~6-7x the false-alarm rate. Design §4 retirement (60-d SR < 0) alone would fire in 24 % of 60-d windows of a GOOD book: it needs its 'backtest-inconsistent' qualifier",
+     "result": "zero edge (demeaned): P(kill) main 37.6 / 71.6 %, main_bn 49.2 / 80.6 % (1 / 2 y; median day 230-340); -0.5 SR: 58-64 / 90-92 % (median day 200-285). Power ~6-7x the false-alarm rate. Design \u00a74 retirement (60-d SR < 0) alone would fire in 24 % of 60-d windows of a GOOD book: it needs its 'backtest-inconsistent' qualifier",
      "date": "2026-11-27",
      "evidence": "ksw_ab"
     },
@@ -3848,16 +3848,16 @@
     },
     {
      "id": "c",
-     "what": "verdict: signal decayed (IC ~0 since 2025 in every tercile) -> flag flow@bn for the §4 retirement check with numbers; still there but costs/turnover -> FEATURE for execution; regime (2025 only) -> keep",
+     "what": "verdict: signal decayed (IC ~0 since 2025 in every tercile) -> flag flow@bn for the \u00a74 retirement check with numbers; still there but costs/turnover -> FEATURE for execution; regime (2025 only) -> keep",
      "status": "done",
-     "result": "verdict: the taker-flow signal has been ~0 at the 1-day horizon since 2022 outside the liquid third (2022, 2024), and ~0 everywhere in 2025-26; flow@bn's 2025-26 backtest return is funding (+10 / +9 %, BNB). Flag for the design §4 live check of flow@bn (retirement needs live numbers: 60-d live SR < 0 with backtest-inconsistent behaviour); no live change here",
+     "result": "verdict: the taker-flow signal has been ~0 at the 1-day horizon since 2022 outside the liquid third (2022, 2024), and ~0 everywhere in 2025-26; flow@bn's 2025-26 backtest return is funding (+10 / +9 %, BNB). Flag for the design \u00a74 live check of flow@bn (retirement needs live numbers: 60-d live SR < 0 with backtest-inconsistent behaviour); no live change here",
      "date": "2026-11-27",
      "evidence": "fld_ab"
     }
    ],
    "sessions": 1,
    "verdict": "OPEN",
-   "reason": "decayed: flow's 1-day IC was .034 (t 2.4) in 2021, ~0 since (2025 -.019), alive only in the liquid third in 2022/2024; its recent return is funding, not flow. Flagged for the §4 live check; not DEAD (one formulation, IC MDE not met in single years)",
+   "reason": "decayed: flow's 1-day IC was .034 (t 2.4) in 2021, ~0 since (2025 -.019), alive only in the liquid third in 2022/2024; its recent return is funding, not flow. Flagged for the \u00a74 live check; not DEAD (one formulation, IC MDE not met in single years)",
    "closed": "2026-11-27"
   },
   {
@@ -3961,9 +3961,9 @@
     },
     {
      "id": "c",
-     "what": "verdict for flow@bn: a liquid-only variant for a research WF, or flow is decayed in every universe -> keep the §4 live-check flag",
+     "what": "verdict for flow@bn: a liquid-only variant for a research WF, or flow is decayed in every universe -> keep the \u00a74 live-check flag",
      "status": "done",
-     "result": "verdict: no liquid-only variant; flow@bn keeps the FLD flag (signal ~0 since 2022, recent return = funding) for the design §4 live check",
+     "result": "verdict: no liquid-only variant; flow@bn keeps the FLD flag (signal ~0 since 2022, recent return = funding) for the design \u00a74 live check",
      "date": "2026-11-27",
      "evidence": "flq_a"
     }
@@ -7743,7 +7743,7 @@
    "prio": 2.8,
    "group": "T",
    "title": "Dead-list audit (A1) of the last two entries: T9 maker execution and the 11-10 minute-bar ideas: forms tested, diagnosis, untried forms",
-   "src": "backlog A1, design.md §4 (2026-11-12 dead-list audit rule)",
+   "src": "backlog A1, design.md \u00a74 (2026-11-12 dead-list audit rule)",
    "status": "closed",
    "due": "2026-11-28T17:25",
    "sessions": 1,
@@ -8088,7 +8088,7 @@
    "forms": [
     {
      "id": "a",
-     "what": "think-through first (why HL front-loads and bnall does not: HL listings = fresh float, perp-only, no spot; bnall listings often spot-first). Explore bnall 2020-23 and HL 2023-24 ONLY: flat 60 d vs linear decay (weight ∝ 60 - age) vs flat 30 d, vol-matched, SR by year, funding, costs, squeeze tail",
+     "what": "think-through first (why HL front-loads and bnall does not: HL listings = fresh float, perp-only, no spot; bnall listings often spot-first). Explore bnall 2020-23 and HL 2023-24 ONLY: flat 60 d vs linear decay (weight \u221d 60 - age) vs flat 30 d, vol-matched, SR by year, funding, costs, squeeze tail",
      "status": "done",
      "result": "null check 0.0 (local copy = registered fn). HL 2023-24 SR flat60 .85 / linear .93 / flat30 .91 (by year .58/1.07, .91/.97, 1.31/.69); bnall 2020-23 .49 / .91 / 1.14 (linear beats flat60 2020-22, loses 2023; flat30 same 3/4); costs equal (1.8-2.0 bnall, 4.7-4.9 HL), worst day/vol equal, flat30 = half the names",
      "date": "2026-11-28",
@@ -8145,7 +8145,7 @@
      "id": "c",
      "what": "restate the X1f clause in backlog (veto vs verdict, horizon with power), written before 12-12; no gate change",
      "status": "done",
-     "result": "backlog X1f restated before 12-12: §4 gate unchanged (DD > 1.6 % = 2x bt MDD .79 %; 60-d SR<0 only WITH inconsistency); inconsistency for this book = 60-d loss worse than bt's worst 60-d (-.39 %) or live/replay-same-days vol >= 2 at >= 30 d; full-sample vol never the yardstick; the test with power = live funding per pair-day vs bt same pairs/days at 12-12 (with X1C c). Disaster veto, no claim of confirmation before ~365 d",
+     "result": "backlog X1f restated before 12-12: \u00a74 gate unchanged (DD > 1.6 % = 2x bt MDD .79 %; 60-d SR<0 only WITH inconsistency); inconsistency for this book = 60-d loss worse than bt's worst 60-d (-.39 %) or live/replay-same-days vol >= 2 at >= 30 d; full-sample vol never the yardstick; the test with power = live funding per pair-day vs bt same pairs/days at 12-12 (with X1C c). Disaster veto, no claim of confirmation before ~365 d",
      "date": "2026-11-28",
      "evidence": "x1p_ab"
     }
@@ -8413,9 +8413,9 @@
     },
     {
      "id": "c",
-     "what": "written: does any §4 clause bind for blend_nested@bn / main_bn; what forward evidence would tell decay from a lull (power, MDE at 180 d) - no gate change",
+     "what": "written: does any \u00a74 clause bind for blend_nested@bn / main_bn; what forward evidence would tell decay from a lull (power, MDE at 180 d) - no gate change",
      "status": "done",
-     "result": "§4: no clause binds (main_bn live 19 d -7 %, funding +$4.1 vs price -$93: too short). Lull vs decay is told by the SOURCE: price edge back -> lull; funding-only -> a different, event-driven book (squeeze funding) whose capacity/fill risk the backtest does not model. Forward test with power = X1F-style live-vs-backtest funding per unit gross on main_bn; backlog line",
+     "result": "\u00a74: no clause binds (main_bn live 19 d -7 %, funding +$4.1 vs price -$93: too short). Lull vs decay is told by the SOURCE: price edge back -> lull; funding-only -> a different, event-driven book (squeeze funding) whose capacity/fill risk the backtest does not model. Forward test with power = X1F-style live-vs-backtest funding per unit gross on main_bn; backlog line",
      "date": "2026-11-28",
      "evidence": "ctd_abc"
     }
@@ -9787,7 +9787,7 @@
    "prio": 1.9,
    "group": "T",
    "title": "Z1 groundwork: triage the 167 OPEN closes by what they wait for (forward data / a WF / more events / dead at costs) and rank the WF candidates",
-   "src": "queue close reasons, pass3 §6, Z1",
+   "src": "queue close reasons, pass3 \u00a76, Z1",
    "status": "closed",
    "due": "2026-11-29T11:17",
    "sessions": 1,
@@ -12942,7 +12942,7 @@
    "prio": 1.03,
    "group": "T",
    "title": "HL other-venue clause of the delist_short WF gate: HL's own delistings as a frozen event file, coverage, daily replay at the spec size, power",
-   "src": "backlog DQW (c), research/studies/is3_dsv.py, dsv_abc.json, design.md §4 'positive on the other venue where testable', research/is3/dqx.json",
+   "src": "backlog DQW (c), research/studies/is3_dsv.py, dsv_abc.json, design.md \u00a74 'positive on the other venue where testable', research/is3/dqx.json",
    "status": "closed",
    "due": "2026-11-30T20:55",
    "sessions": 1,
@@ -14511,14 +14511,14 @@
    "prio": 1.2,
    "group": "T",
    "title": "SVB piece 5: every clause and every book-enumerating script the split books touch, written before the build (lesson: walk every clause against every venue)",
-   "src": "svb_spec.json; CLAUDE.md lifecycle + design.md §4; STK/SVT/SPLM/SVB1-4 12-01",
+   "src": "svb_spec.json; CLAUDE.md lifecycle + design.md \u00a74; STK/SVT/SPLM/SVB1-4 12-01",
    "status": "closed",
    "due": "2026-12-01T19:35",
    "sessions": 2,
    "forms": [
     {
      "id": "a",
-     "what": "a: walk design.md §4 and CLAUDE.md lifecycle clauses against split@hl / split@bn: sum(alloc) per venue, twins, shadow books, kill, main_scale, held_back, promotion/demotion, which book is 'the' main for gates; write each clause's answer into svb_spec.json",
+     "what": "a: walk design.md \u00a74 and CLAUDE.md lifecycle clauses against split@hl / split@bn: sum(alloc) per venue, twins, shadow books, kill, main_scale, held_back, promotion/demotion, which book is 'the' main for gates; write each clause's answer into svb_spec.json",
      "status": "done",
      "result": "svb_spec.json clauses_SVB5: 10 clauses walked (alloc unchanged = alternative home; twins $100+$100; ONE group kill with per-book kills skipped for members in BOTH live.py and run_books; main_scale x split_scale; gates/held_back per strategy unchanged, entries enter/leave all homes together; apply_risk per member; 40-60 rebalancing as paper transfers; main/main_bn stay the gates' books)",
      "date": "2026-12-01",
@@ -14766,7 +14766,7 @@
      "id": "b",
      "what": "b: pre-written rule: round-up SR >= truncation SR - .05 in BOTH samples and deployed higher -> live alloc_books get round_min (research assumption made true); else restate SVT's split numbers at truncation and leave live",
      "status": "done",
-     "result": "pre-written rule walked per venue (it is a per-book execution parameter): HL passes both samples (+.01/+.07) with deployed .90 vs .75 -> split@hl rounds up; BN fails explore (2.60 < 2.74-.05) -> split@bn keeps truncation (= the tracker's BN replay already). Split-level explore also fails (2.03 vs 2.11) — noted, the per-venue reading is the one applied",
+     "result": "pre-written rule walked per venue (it is a per-book execution parameter): HL passes both samples (+.01/+.07) with deployed .90 vs .75 -> split@hl rounds up; BN fails explore (2.60 < 2.74-.05) -> split@bn keeps truncation (= the tracker's BN replay already). Split-level explore also fails (2.03 vs 2.11) \u2014 noted, the per-venue reading is the one applied",
      "date": "2026-12-01",
      "evidence": "sru"
     },
@@ -15577,7 +15577,7 @@
    "prio": 1.1,
    "group": "T",
    "title": "Every written worst-case risk number vs the observed worst (LE2's lesson generalised): kill, max_asset, account guard, short-squeeze exposure",
-   "src": "LE2 12-04 (E2d's -50 % breached); config/risk.json, kripto/venue_pair account guard, design.md §5",
+   "src": "LE2 12-04 (E2d's -50 % breached); config/risk.json, kripto/venue_pair account guard, design.md \u00a75",
    "status": "closed",
    "due": "2026-12-04T11:06",
    "sessions": 1,
@@ -15892,5 +15892,9 @@
    "reason": "BTO's flow-EMA pass did not replicate on unseen 2021-22 (dSR -.12); its year-by-year effect is gross return that flips with the regime, the fee saving (1-3 %/yr) is outweighed in trend years -> no WF, no live change",
    "closed": "2026-12-04"
   }
- ]
+ ],
+ "idle_ok": {
+  "until": "2026-12-07T18:00",
+  "why": "12-04 18:5x insilico: BTO/BTOY closed (BN turnover = signal, not a cost lever). Remaining money work is research-session (ladder SIZE .033, main_scale --write 12-05) or data-accruing judges (F2H/F2s maker, LT40F, HLL1 to 2027-01); T6E due 12-09 is frozen pre-registered. Ladder sizing/cap/exits/breadth all tested (LD1-3, LCS, LMX, LT40, LE2-3). No test with data on disk would move a book's after-cost profit; owner 11-30 money, not studies."
+ }
 }
