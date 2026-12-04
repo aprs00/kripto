@@ -1,0 +1,130 @@
+{
+ "spec": "Live maker rule (kripto/maker.outcome) + stop S bp (research.studies.f2p_pair_maker.outcome_stop), S in {10, 25, 50}, W = 60.",
+ "explore": {
+  "None": {
+   "orders": 618,
+   "days": 14,
+   "maker_share_notional": 0.905,
+   "saving_bp_per_unit": -3.71,
+   "saving_maker_bp": 5.41,
+   "saving_residue_bp": -90.84,
+   "residue_p10_bp": -158.4,
+   "fill_min_q50_q90": [
+    2.0,
+    10.0
+   ],
+   "day_t": 0.02,
+   "share_days_pos": 0.71
+  },
+  "10.0": {
+   "orders": 618,
+   "days": 14,
+   "maker_share_notional": 0.717,
+   "saving_bp_per_unit": -3.3,
+   "saving_maker_bp": 5.29,
+   "saving_residue_bp": -25.06,
+   "residue_p10_bp": -44.8,
+   "fill_min_q50_q90": [
+    2.0,
+    3.0
+   ],
+   "day_t": -2.36,
+   "share_days_pos": 0.29
+  },
+  "25.0": {
+   "orders": 618,
+   "days": 14,
+   "maker_share_notional": 0.782,
+   "saving_bp_per_unit": -3.8,
+   "saving_maker_bp": 5.33,
+   "saving_residue_bp": -36.46,
+   "residue_p10_bp": -59.2,
+   "fill_min_q50_q90": [
+    2.0,
+    4.0
+   ],
+   "day_t": -1.94,
+   "share_days_pos": 0.36
+  },
+  "50.0": {
+   "orders": 618,
+   "days": 14,
+   "maker_share_notional": 0.852,
+   "saving_bp_per_unit": -5.14,
+   "saving_maker_bp": 5.39,
+   "saving_residue_bp": -65.9,
+   "residue_p10_bp": -91.0,
+   "fill_min_q50_q90": [
+    2.0,
+    6.0
+   ],
+   "day_t": -1.65,
+   "share_days_pos": 0.43
+  }
+ },
+ "pick": "10.0",
+ "confirm_baseline": {
+  "orders": 495,
+  "days": 10,
+  "maker_share_notional": 0.927,
+  "saving_bp_per_unit": -2.07,
+  "saving_maker_bp": 6.16,
+  "saving_residue_bp": -106.15,
+  "residue_p10_bp": -180.3,
+  "fill_min_q50_q90": [
+   2.0,
+   20.0
+  ],
+  "day_t": -1.33,
+  "share_days_pos": 0.4
+ },
+ "confirm_pick": {
+  "orders": 495,
+  "days": 10,
+  "maker_share_notional": 0.682,
+  "saving_bp_per_unit": -3.74,
+  "saving_maker_bp": 6.13,
+  "saving_residue_bp": -24.89,
+  "residue_p10_bp": -45.8,
+  "fill_min_q50_q90": [
+   2.0,
+   4.6
+  ],
+  "day_t": -2.84,
+  "share_days_pos": 0.1
+ },
+ "adopt": false,
+ "confirm_others_after_decision": {
+  "25.0": {
+   "orders": 495,
+   "days": 10,
+   "maker_share_notional": 0.741,
+   "saving_bp_per_unit": -4.84,
+   "saving_maker_bp": 6.19,
+   "saving_residue_bp": -36.32,
+   "residue_p10_bp": -54.7,
+   "fill_min_q50_q90": [
+    2.0,
+    7.0
+   ],
+   "day_t": -3.21,
+   "share_days_pos": 0.1
+  },
+  "50.0": {
+   "orders": 495,
+   "days": 10,
+   "maker_share_notional": 0.854,
+   "saving_bp_per_unit": -4.58,
+   "saving_maker_bp": 6.09,
+   "saving_residue_bp": -67.25,
+   "residue_p10_bp": -85.6,
+   "fill_min_q50_q90": [
+    2.0,
+    15.8
+   ],
+   "day_t": -2.36,
+   "share_days_pos": 0.4
+  }
+ },
+ "run": "2026-12-04T06:47:48+00:00"
+}

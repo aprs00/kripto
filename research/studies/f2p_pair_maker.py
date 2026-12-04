@@ -57,7 +57,8 @@ def outcome_stop(side, limit, posted, k, now, thru_bp, stop_bp, window=M.WINDOW_
     return None
 
 
-def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp, stop_bp: float | None = None) -> pd.DataFrame:
+def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp, stop_bp: float | None = None, window: dict | None = None) -> pd.DataFrame:
+    """window: venue -> minutes (default the live 60)."""
     rows = []
     for _, r in f.iterrows():
         k = mins.get((r.venue, r.c))
@@ -67,7 +68,8 @@ def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp, stop_bp: float | None
         slip = max(float(r["slip_bps"] or 0.0), 0.0)
         limit = r["mid"] * (1 - side * slip / 1e4)
         taker, maker, thru = FEES[r.venue]
-        out = M.outcome(side, limit, r["ts"], k, now, thru) if stop_bp is None else outcome_stop(side, limit, r["ts"], k, now, thru, stop_bp)
+        W = (window or {}).get(r.venue, M.WINDOW_MIN)
+        out = M.outcome(side, limit, r["ts"], k, now, thru, W) if stop_bp is None else outcome_stop(side, limit, r["ts"], k, now, thru, stop_bp, W)
         if out is None:
             continue                     # minute data missing / window not complete
         kind, t, px = out
