@@ -39,11 +39,16 @@ def split_scale(r_hl: pd.Series, r_bn: pd.Series, ms_hl: float, ms_bn: float) ->
     return scale_from_returns(0.5 * j.iloc[:, 0] + 0.5 * j.iloc[:, 1]) if len(j) else (1.0, float("nan"))
 
 
-def mix_returns(cfg: dict, venue: str, panel: dict, dataset: str | None = None) -> pd.Series:
+def mix_returns(cfg: dict, venue: str, panel: dict, dataset: str | None = None, scale: float | None = None) -> pd.Series:
+    """Daily net returns of a venue's live mix. scale=None: the raw mix (unclipped). scale=s (LE6 12-04): the book live holds,
+    research.live_clip(s x mix) = paper.apply_risk's asset clip + the venue's single-name caps + gross cap (nonlinear in s)."""
     live = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == venue and sc.get("status") in ("incubation", "active")
             and sc.get("alloc", 0) > 0}
     w = sum(sc["alloc"] * _ffill_targets(P.strategy_fn(n, sc)(panel, **sc.get("params", {})))
             .reindex(columns=panel["close"].columns).fillna(0.0) for n, sc in live.items())
+    if scale is not None:
+        from kripto.research import live_clip
+        w = live_clip(w * scale, dataset or ("bnall" if venue == "bn" else "hl"))
     slip = bt.slippage_model(panel["volume"], bars_per_day(panel["close"].index))
     fee = venue_fee(dataset) if dataset else (0.0005 if venue == "bn" else bt.TAKER_FEE)   # EXP 11-29: the venue's own taker fee
     r = bt.run(w, panel["close"], panel.get("funding"), slip, band=default_band(), fee=fee).returns
@@ -80,11 +85,18 @@ def main():
     cfg, risk = P.load_cfg()
     out, rets = {}, {}
     for book, (venue, ds) in BOOKS.items():
-        r = mix_returns(cfg, venue, data.load_panel(ds, "1d"), ds)
-        rets[book] = r.set_axis(pd.to_datetime(r.index, utc=True).floor("D"))
-        s, vol = scale_from_returns(r)
+        panel = data.load_panel(ds, "1d")
+        r = mix_returns(cfg, venue, panel, ds)
+        s0, vol = scale_from_returns(r)
+        # LE6 (insilico 12-04): live holds the CLIPPED and name-capped book (paper.apply_risk), whose vol at s0 can be well below the
+        # raw mix's (HL main 21.2 % vs 25 % after the LE4 caps). One fixed-point step on the live rule (LE6: lands within 1 pp of target).
+        r1 = mix_returns(cfg, venue, panel, ds, scale=s0)
+        _, vol1 = scale_from_returns(r1)
+        s = float(np.clip(s0 * TARGET / vol1, LO, HI)) if vol1 > 0 else s0
+        rets[book] = (r1 / s0).set_axis(pd.to_datetime(r1.index, utc=True).floor("D"))
         out[book] = round(s, 3)
-        print(f"{book}: mix realised vol {vol:.1%} over the last {min(len(r), DAYS)} days (data to {r.index[-1]:%Y-%m-%d}) -> scale {s:.2f}")
+        print(f"{book}: mix realised vol {vol:.1%} over the last {min(len(r), DAYS)} days (data to {r.index[-1]:%Y-%m-%d}) -> raw scale {s0:.2f}; "
+              f"live rule (clip + name caps) at {s0:.2f}: vol {vol1:.1%} -> scale {s:.2f}")
         try:
             lv, lo, hi, n = live_vol(ledger_returns(book).iloc[-60:])
             print(f"  live ledger vol {lv:.1%} [{lo:.1%}, {hi:.1%}] over {n} days"

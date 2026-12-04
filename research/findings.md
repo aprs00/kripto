@@ -1574,6 +1574,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Cost (live rules, \$1,000): HL main SR explore .41 -> .27, confirm 2.16 -> 1.91, ann 50.7 -> 41.5 %/yr; main_bn 2.26/.92 -> 2.25/.84. Adopted (cost < .2 in explore). HL main's headline drops: quote the capped numbers.
 - Live, research (live_clip) and live_vs_backtest replay changed together; tests/test_live_clip.py known answer.
 - LE5: a twin's round-up to the venue minimum is not made beyond a cap; kill-group members (split halves, their twins) are capped in GROUP equity (x2): every book's short cap >= its venue minimum. Split research via live_clip caps standalone (conservative).
+- LE6 (le6.json): scripts.main_scale fitted vol on the unclipped mix; after the caps HL main's live rule runs 21.2 % vs the 25 % target. Tool fixed (fixed-point step on research.live_clip): next --write main .83 -> .98 (due 12-05).
   Net mean −2.0 / −3.6 / −0.9 bp, day t −.77 / −.89 / −.26, 2024 −13..−23 -> no pick, confirm 2025–26 unspent.
 - Why: on top-20 coins the taker exit costs only ~7 bp, so the cap on the saving is small, and the 3–11 % of exits nobody lifts are the second legs of cascades.
 - Untried: maker exit with a stop (taker as soon as the price falls X below the ask); exit ask rested at a premium from the fill (a take-profit, changes the rule). Prior low: the ceiling is ~5 bp on ~85.

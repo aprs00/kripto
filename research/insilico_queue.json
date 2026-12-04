@@ -15696,6 +15696,46 @@
    "verdict": "FEATURE",
    "reason": "round-up beyond a cap is not made; group members capped in group equity; every book's alt short cap stays >= its venue minimum",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE6",
+   "prio": 1.0,
+   "group": "T",
+   "title": "main_scale fitted on the unclipped mix while live holds the clipped, name-capped book (LE4)",
+   "src": "LE4 12-04; AL2b scripts.main_scale; CLP 12-01 (same fault class in research)",
+   "status": "closed",
+   "due": "2026-12-04T11:23",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: trailing-365-d vol of the raw mix vs the live rule (apply_risk + caps) at the current main_scale, per main book",
+     "status": "done",
+     "result": "HL main at .832: raw 24.9 % vol, clip only 24.7, live rule (clip + LE4 caps) 21.2 % (SR 1.56); scale for 25 % on the live rule .981 (vol 24.4 after one step); main_bn unchanged (24.9 %, 1.158)",
+     "date": "2026-12-04",
+     "evidence": "le6"
+    },
+    {
+     "id": "b",
+     "what": "b: fix scripts.main_scale: one fixed-point step on the live rule (research.live_clip), end-to-end run",
+     "status": "done",
+     "result": "scripts.main_scale: mix_returns(scale=s) = research.live_clip(s x mix); main = raw s0 then one step on the live rule; end-to-end: main .83 -> .98, main_bn 1.15 -> 1.16, split 1.41",
+     "date": "2026-12-04",
+     "evidence": "le6"
+    },
+    {
+     "id": "c",
+     "what": "c: decide the write: rule = the tool's next --write (due date moved to 12-05 so the watchdog flags it for the next session; risk is raised by a session that did not write the caps)",
+     "status": "done",
+     "result": "not written here (the caps were written this session; raising risk waits a session): risk.json main_scale_due 2026-12-05 -> watchdog WARN -> next session runs main_scale --write",
+     "date": "2026-12-04",
+     "evidence": "le6"
+    }
+   ],
+   "added": "2026-12-04",
+   "verdict": "FEATURE",
+   "reason": "main_scale now targets the book live holds (clip + name caps): HL main .83 -> .98 at the next --write (due 12-05); main_bn unchanged",
+   "closed": "2026-12-04"
   }
  ]
 }

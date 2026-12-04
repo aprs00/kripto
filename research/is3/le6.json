@@ -1,0 +1,36 @@
+{
+ "main": {
+  "main_scale": 0.832,
+  "unclipped": {
+   "vol%": 24.9,
+   "SR": 1.95
+  },
+  "clip_only": {
+   "vol%": 24.7,
+   "SR": 2.04
+  },
+  "live_rule": {
+   "vol%": 21.2,
+   "SR": 1.56
+  },
+  "scale_for_target_live_rule": 0.981,
+  "vol_at_that_scale%": 24.4
+ },
+ "main_bn": {
+  "main_scale": 1.153,
+  "unclipped": {
+   "vol%": 25.0,
+   "SR": 0.82
+  },
+  "clip_only": {
+   "vol%": 24.9,
+   "SR": 0.83
+  },
+  "live_rule": {
+   "vol%": 24.9,
+   "SR": 0.83
+  },
+  "scale_for_target_live_rule": 1.158,
+  "vol_at_that_scale%": 25.0
+ }
+}

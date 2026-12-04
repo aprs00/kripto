@@ -2957,3 +2957,4 @@ LE4 a-c (is3_le4.py, le4_a/b/c/c_bn.json): HL alt shorts to 35 % (listing_short)
 Plumbing check for the 12-09 explore run (no IC read). Expected complete (T6P 0 gaps in 453 h). Unstated: a coin in x without an HL close drops silently from the IC.
 T6Q a-c (t6q_a.json, t6b_dry.json, t6q_b.json): 0 missing hours 11-09..12-04, 24/day, ~38 accounts/h, 178 coins/h; dry: x 26 d x 174 coins, dx 25 d x 166; all 179 x coins in the HL panel (172-177/day with a close); spread control 173 coins. Inputs complete. CLOSED OPEN.
 LE5 a-c (le5_a.json): LE4 follow-through: twins' round-up could exceed caps (\$10 = 10 % of \$100 HL); kill-group members now capped in group equity (cap_mult); round-up beyond cap -> 0; live/research/tracker + tests. CLOSED FEATURE.
+LE6 a-c (is3_le6.py, le6.json): main_scale ignored the clip/caps; HL main live-rule vol 21.2 % vs 25 % target -> tool fixed (one step on live_clip), next --write .98 (due 12-05, next session). CLOSED FEATURE.
