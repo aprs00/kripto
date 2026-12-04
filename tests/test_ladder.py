@@ -256,6 +256,12 @@ def test_coin_outside_top20_fills_only_ladder40_and_cap_takes_rank_order(lad, mo
     assert ("small:ladder40@bn", "SOL") in f
 
 
+def test_small_mode_satisfies_corrected_e2d():
+    """LE3 12-04: (4 + SMALL_CAP) open x the observed -55.8 % x SMALL_MAX stays inside the 25 % kill; the main rule's cap likewise at SIZE."""
+    assert (LD.SLOTS - 1 + LD.SMALL_CAP) * 0.558 * LD.SMALL_MAX <= 0.25
+    assert (LD.SLOTS - 1 + LD.RULES[LD.ENTRY]["cap"]) * 0.558 * LD.SIZE <= 0.25
+
+
 def test_ladder_main_rule_caps_new_fills_per_minute_in_rank_order(lad, monkeypatch):
     """LE2 12-04: ladder@bn (and so the main_bn / split sleeves) takes at most RULES cap new fills a minute, best volume rank first."""
     assert LD.RULES[LD.ENTRY]["cap"] == 5

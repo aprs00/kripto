@@ -1564,7 +1564,8 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### LE2 ladder E2d worst case vs the data (2026-12-04 insilico, research/studies/is3_le2.py, not registered) → FEATURE (live ladder capped 5 new fills/min)
 - E2d assumed -50 % on every open fill; 2025-10-10 21:20 the mean 1-min mark low of all open fills was -56 % (top-20) / -58 % (top-40 cap 5); per fill p1 -32 %, min -83 %. Raw ADA bars hand-checked.
 - Uncapped, the rule allows 19 open: at -56 % that is 30.7 % of equity at 2.9 % > the 25 % kill (history's worst was 10 % only because 6 were open). Cap 5/min: max open 9 -> 14.6 % (26 % if all went to zero).
-- Compliant options, explore/confirm: cap5 2.9 % SR 2.36/2.02, 6.6/9.5 %/yr vs uncapped 2.36 % 2.26/2.08, 6.1/8.5 vs live 2.26/2.08, 7.5/10.4. Adopted cap 5 (rank order); no size increase is supported.
+- Compliant options, explore/confirm: cap5 2.9 % SR 2.36/2.02, 6.6/9.5 %/yr vs uncapped 2.36 % 2.26/2.08, 6.1/8.5 vs live 2.26/2.08, 7.5/10.4. Adopted cap 5 (rank order); a size rise only with 1.5x headroom (LE3 b: 3.3 %).
+- LE3 (le3_a/b/c.json): \$200 twin small mode (5.5 %, 9 open) = 27.6 % at -56 % -> SMALL_CAP 4 (24.6 %; twin SR unchanged). Capped main sleeve at 3.3 % (1.5x headroom) earns the old live's 7.5/10.9 %/yr with stress 16.6 vs 30.7 %: for the next research session. main_bn +3.2 % on 10-10 (offsets the sleeve).
   Net mean −2.0 / −3.6 / −0.9 bp, day t −.77 / −.89 / −.26, 2024 −13..−23 -> no pick, confirm 2025–26 unspent.
 - Why: on top-20 coins the taker exit costs only ~7 bp, so the cap on the saving is small, and the 3–11 % of exits nobody lifts are the second legs of cascades.
 - Untried: maker exit with a stop (taker as soon as the price falls X below the ask); exit ask rested at a premium from the fill (a take-profit, changes the rule). Prior low: the ceiling is ~5 bp on ~85.

@@ -2939,3 +2939,8 @@ No chat records (refill from F2's one form left). F2W HL +4.45 bp/unit on 194 or
  Unstated: (i) mk:main's matched orders and the replay of main's fills are the SAME trades -> the written count double-counts (n inflated, se too small); count distinct orders.
  (ii) orders cluster by day (one runaway day moves many orders): se must be day-clustered, not iid. Expected: per-order sd ~50 bp -> iid se at 500 ~2.3 bp, clustered larger; +4.4 vs bar max(2, 1.3 se) borderline.
 F2H a-c (is3_f2h.py, f2h_a/b.json, f2h_prereg.json): HL 6.2 distinct orders/day -> 500 ~02-22; HL sd 22 bp: at 500 P(adopt|+4.45) .96, false .07; 12-04 count double-counted mk:main + main (fixed, prompts/research.md). CLOSED OPEN.
+
+## LE3 corrected E2d on the other sleeves (think-through 11:1x UTC 12-04, before any run)
+From LE2: the -56 % observed loss and the full-book reading apply to every sleeve. Expected: the twin small mode (9 x 5.5 %) breaks; the capped main sleeve has room (9 x 2.9 % x .558 = 14.6 %).
+ Unstated: the kill sees the account, and main_bn is net short alts in a cascade, so the sleeve-alone bound may be conservative (c).
+LE3 a-c (is3_le3.py, le3_a/b/c.json): twin N5 27.6 % > 25 -> SMALL_CAP 4 built (24.6 %, SR same); cap5 3.3 % dominates old live (stress 16.6 vs 30.7) -> next research session; main_bn +3.2 % on 10-10. CLOSED FEATURE.

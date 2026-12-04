@@ -48,7 +48,9 @@ MAKER_FEE_BN = 0.0002
 # 4 + 5 = 9 x 50 % loss x 5 % = 22.5 % < the 25 % kill even standalone (E2d bound). Twin SR 1.39 -> 1.71 (2025-26), P(kill 1y) .23 -> .17.
 # Live detail (found by the test): 5 % of $100 = $5.00 rounds DOWN below the $5 minimum on most steps, so a small-mode order is the larger of 5 % and the
 # symbol minimum, rounded UP to the step, and skipped above SMALL_MAX of equity (9 x .5 x 5.5 % = 24.75 % < 25 %): the sleeve pauses below ~$91.
-SMALL_SIZE, SMALL_CAP, SMALL_MAX, MIN_ORDER = 0.05, 5, 0.055, 5.0
+# LE3 (insilico 12-04, research/is3/le3_a.json): at LE2's observed -55.8 %/fill, 9 open x 5.5 % = 27.6 % > 25 %: SMALL_CAP 5 -> 4 (max open 8 -> 24.6 %);
+# twin SR 2.66 / 1.70 vs 2.64 / 1.71 (explore 2023H2-24 / confirm), P(kill 1y) .171 vs .168: no measurable cost.
+SMALL_SIZE, SMALL_CAP, SMALL_MAX, MIN_ORDER = 0.05, 4, 0.055, 5.0
 WIN, MINP = 1440, 720
 MIN_MS = 60_000
 UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
