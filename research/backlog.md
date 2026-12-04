@@ -10,8 +10,7 @@ Also read research/findings.md before picking: it records what is already DEAD a
    taker residue at +60 min. **12-04 F2W replay of the live rule on 923 past main-book orders: +0.08 bp/unit (HL +4.4, BN −1.0): 95 % fill at +5.6 bp, the 5 % runaways
    at −101 bp pay it back. Stop (F2C) and rest-to-next-rebalance (F2R) not adopted; pair book (F2P) −7.2, no mk:main@pair.** Expected value now ≈ +1 %/yr on HL main, ≈ 0 on BN.
    Verdict rule REWRITTEN 12-04 (60 orders had 43 % false adopt): per venue at >= 500 resolved orders (mk book + replay of later main-book fills, prompts/research.md retro),
-   adopt if > max(2, 1.3 se), stop if <= 0. NEXT (one form left, prior MEDIUM on HL only): pre-register 'HL maker only' on forward HL fills from 12-04 (no new book needed:
-   mk:main IS that book; judge at 500 HL orders). On BN, cheaper certain lever = turnover (no-trade band / slower rebalance of the flow leg), not maker.
+   adopt if > max(2, 1.3 se), stop if <= 0. HL-only maker PRE-REGISTERED 12-04 insilico F2H (research/is3/f2h_prereg.json): distinct-order count, early stop at 250 (~01-13) if <= 0, verdict at 500 (~02-22). On BN, cheaper certain lever = turnover (no-trade band / slower rebalance of the flow leg), not maker.
    F2s (library N17, prereg 12-04, forward only): maker only where half-spread at posting >= 1.5 bp, taker otherwise. Exploration (F2W, 11-09..12-03) top tercile
    BN +4.5 / HL +10.7 vs bottom −4.2 / +1.5. Judge on orders posted after 2026-12-04 (mk books' maker_orders with (mid−limit)/mid as the half-spread + the replay of
    main-book fills with their slip): at >= 250 orders in the >= 1.5 bp class, adopt the filter if that class saves > max(2, 1.3 se) AND beats the < 1.5 class by > 2 bp.

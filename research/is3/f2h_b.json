@@ -1,0 +1,129 @@
+{
+ "n": 194,
+ "days": 21,
+ "orders_per_day_hist": 9.24,
+ "mean_bp": 4.45,
+ "sd_bp": 22.4,
+ "p5_bp": -17.9,
+ "by_book": {
+  "main": {
+   "n": 79,
+   "mean": 2.46
+  },
+  "shadow:blend_nested": {
+   "n": 115,
+   "mean": 5.81
+  }
+ },
+ "days_negative": 4,
+ "sims": {
+  "N250_iid_true4.5": {
+   "se": 1.7,
+   "bar": 2.21,
+   "P_adopt": 0.91,
+   "P_stop": 0.002
+  },
+  "N250_iid_true0.0": {
+   "se": 1.67,
+   "bar": 2.17,
+   "P_adopt": 0.093,
+   "P_stop": 0.531
+  },
+  "N250_iid_true2.0": {
+   "se": 1.63,
+   "bar": 2.12,
+   "P_adopt": 0.428,
+   "P_stop": 0.11
+  },
+  "N250_day_true4.5": {
+   "se": 1.91,
+   "bar": 2.49,
+   "P_adopt": 0.831,
+   "P_stop": 0.013
+  },
+  "N250_day_true0.0": {
+   "se": 1.94,
+   "bar": 2.52,
+   "P_adopt": 0.088,
+   "P_stop": 0.539
+  },
+  "N250_day_true2.0": {
+   "se": 1.84,
+   "bar": 2.39,
+   "P_adopt": 0.381,
+   "P_stop": 0.163
+  },
+  "N500_iid_true4.5": {
+   "se": 1.18,
+   "bar": 2.0,
+   "P_adopt": 0.987,
+   "P_stop": 0.0
+  },
+  "N500_iid_true0.0": {
+   "se": 1.18,
+   "bar": 2.0,
+   "P_adopt": 0.046,
+   "P_stop": 0.519
+  },
+  "N500_iid_true2.0": {
+   "se": 1.19,
+   "bar": 2.0,
+   "P_adopt": 0.495,
+   "P_stop": 0.043
+  },
+  "N500_day_true4.5": {
+   "se": 1.36,
+   "bar": 2.0,
+   "P_adopt": 0.961,
+   "P_stop": 0.0
+  },
+  "N500_day_true0.0": {
+   "se": 1.36,
+   "bar": 2.0,
+   "P_adopt": 0.066,
+   "P_stop": 0.523
+  },
+  "N500_day_true2.0": {
+   "se": 1.4,
+   "bar": 2.0,
+   "P_adopt": 0.493,
+   "P_stop": 0.076
+  },
+  "N1000_iid_true4.5": {
+   "se": 0.86,
+   "bar": 2.0,
+   "P_adopt": 0.999,
+   "P_stop": 0.0
+  },
+  "N1000_iid_true0.0": {
+   "se": 0.86,
+   "bar": 2.0,
+   "P_adopt": 0.013,
+   "P_stop": 0.534
+  },
+  "N1000_iid_true2.0": {
+   "se": 0.85,
+   "bar": 2.0,
+   "P_adopt": 0.492,
+   "P_stop": 0.007
+  },
+  "N1000_day_true4.5": {
+   "se": 0.94,
+   "bar": 2.0,
+   "P_adopt": 0.997,
+   "P_stop": 0.0
+  },
+  "N1000_day_true0.0": {
+   "se": 0.94,
+   "bar": 2.0,
+   "P_adopt": 0.021,
+   "P_stop": 0.526
+  },
+  "N1000_day_true2.0": {
+   "se": 0.93,
+   "bar": 2.0,
+   "P_adopt": 0.458,
+   "P_stop": 0.021
+  }
+ }
+}

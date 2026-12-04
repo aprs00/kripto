@@ -1,0 +1,13 @@
+{
+ "id": "F2H_hl_maker_only",
+ "written": "2026-12-04T11:10Z (insilico), before any forward order after 2026-12-04 was scored",
+ "rule_under_test": "HL main-book rebalance trades posted at the touch (kripto/maker.py live rule: 1-min trade-through > 5 bp fills at the limit + 1.5 bp maker fee, taker residue at +60 min); Binance not included (F2W -1.0 bp, BN stays taker)",
+ "data": "orders after 2026-12-04T11:00Z only",
+ "count": "DISTINCT orders: research.studies.f2p_pair_maker replay of every rebalance fill of `main` and `shadow:blend_nested` (books main's HL money follows) after the start. mk:main's own matched orders are the SAME trades as main's: they are NOT added to n (the 12-04 rule's sum double-counts); they serve as the replay's known-answer check (|mk:main actual - replay| per matched order, report mean and n). split@hl = main's targets x scale: excluded (duplicates).",
+ "eta": "~6.2 distinct orders/day (main 2.8 + blend_nested 3.4, 11-28..12-04) -> 250 at ~2027-01-13, 500 at ~2027-02-22",
+ "early_stop_at_250": "notional-weighted saving <= 0 -> STOP (P = .013 day-clustered if the F2W +4.45 is true; P = .54 if the truth is 0). No early adopt.",
+ "verdict_at_500": "saving > max(2, 1.3 x day-clustered bootstrap se) -> maker becomes HL main's default execution (paper.rebalance HL path + live_vs_backtest replay in the same commit, tests, trader run); saving <= 0 -> stop (retire mk:main); in between -> keep accruing to 1000, then the same rule.",
+ "power_f2h_b": "F2W HL 194 orders 11-09..12-03: mean +4.45 bp, sd 22.4, p5 -17.9; day-clustered at 500: se 1.36, P(adopt|+4.45) .96, P(adopt|0) .066, P(adopt|+2) .49",
+ "caveat": "power from 21 days of history; an unseen runaway regime (fat left tail) is not in the bootstrap; the mean, not the power, is what the forward data decide",
+ "binance": "unchanged: the 12-04 per-venue 500-order rule stays for mk:main_bn with the same distinct-order count (replay of main_bn + shadow:flow@bn + shadow:blend_nested@bn; mk:main_bn = known-answer check)"
+}

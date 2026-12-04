@@ -1,0 +1,31 @@
+{
+ "item": "F2H",
+ "form": "a",
+ "date": "2026-12-04",
+ "mk_main_orders": {
+  "maker": 18,
+  "maker_residue": 6,
+  "first_day_build": 22,
+  "since": "2026-12-03T06:59Z",
+  "matched_to_main": 1
+ },
+ "rebalance_fills_per_day_11_28_12_04": {
+  "main": 2.79,
+  "shadow:blend_nested": 3.41,
+  "split@hl": 4.65
+ },
+ "distinct_per_day": 6.2,
+ "eta_250": "2027-01-13",
+ "eta_500": "2027-02-22",
+ "double_count": "12-04 rule = mk:main matched + replay of main: same trades counted twice; split@hl duplicates main",
+ "equity_since_mk_start": {
+  "main": [
+   1011.9,
+   985.46
+  ],
+  "mk:main": [
+   1000.0,
+   969.98
+  ]
+ }
+}

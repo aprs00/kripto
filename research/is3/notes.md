@@ -2933,3 +2933,9 @@ No chat records (refill from F1 NEXT). E2d (design.md 11-27) sizes the ladder so
 LE2 a (le2_a.json): -50 %/fill is NOT conservative: 2025-10-10 21:20 mean mark low of open fills -55.8 % (live top-20) / -57.7 % (cap-5 top-40); per-fill p1 -32 %, min -82.5 % (FARTCOIN); ADA hand-checked on raw 1-min (low .2743 vs entry .733 = -62.6 %). Headroom comes only from fewer open fills (6 of 19).
 LE2 c (le2_c.json): at the observed -56 %/fill a FULL live book (19 open, uncapped) loses 30.7 % at 2.9 % > 25 % kill; cap-5 top-40 15.1 % (x1.5 22.6, x2 26.1). Live breaks E2d's own premise -> d.
 LE2 d (le2_d.json): compliant options: top-20 cap5 2.9 % SR 2.36/2.02 (stress 14.6 %) vs uncapped 2.36 % 2.26/2.08 (25.0) vs live 2.26/2.08 (30.7). Built: RULES[ladder@bn] cap 5 rank order; design.md 12-04 entry. b skipped (one-event tail). CLOSED FEATURE.
+
+## F2H HL maker-only judge: power and ETA (think-through 11:0x UTC 12-04, before any run)
+No chat records (refill from F2's one form left). F2W HL +4.45 bp/unit on 194 orders (main 79 + blend_nested 115). Questions: when does HL reach 500, and can 500 separate +4.4 from 0?
+ Unstated: (i) mk:main's matched orders and the replay of main's fills are the SAME trades -> the written count double-counts (n inflated, se too small); count distinct orders.
+ (ii) orders cluster by day (one runaway day moves many orders): se must be day-clustered, not iid. Expected: per-order sd ~50 bp -> iid se at 500 ~2.3 bp, clustered larger; +4.4 vs bar max(2, 1.3 se) borderline.
+F2H a-c (is3_f2h.py, f2h_a/b.json, f2h_prereg.json): HL 6.2 distinct orders/day -> 500 ~02-22; HL sd 22 bp: at 500 P(adopt|+4.45) .96, false .07; 12-04 count double-counted mk:main + main (fixed, prompts/research.md). CLOSED OPEN.

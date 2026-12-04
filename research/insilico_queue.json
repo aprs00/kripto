@@ -15503,27 +15503,39 @@
    "group": "T",
    "title": "HL maker-only judge: power and ETA of the 500-order verdict on mk:main (F2 one form left)",
    "src": "backlog F2 (12-04: HL +4.4 bp/unit on F2W replay, BN -1.0); F2 verdict rule 12-04",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-04T10:53",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: count resolved HL maker orders in mk:main since 12-03 + main-book HL fills since 12-04 (replayable), per day -> ETA of 500",
-     "status": "planned"
+     "status": "done",
+     "result": "HL distinct orders ~6.2/day (main 2.8 + shadow:blend_nested 3.4); mk:main 24 orders (22 = its day-1 build), 1 matched; ETA 250 ~01-13, 500 ~02-22. Found: the 12-04 count (mk matched + replay of main) counts the same trades twice; split@hl duplicates main",
+     "date": "2026-12-04",
+     "evidence": "f2h_a"
     },
     {
      "id": "b",
      "what": "b: power: per-order sd from F2W (HL); at 500 orders se and MDE80 vs the +4.4 bp point estimate and the adopt bar max(2, 1.3 se); P(adopt | true +4.4), P(stop | true 0)",
-     "status": "planned"
+     "status": "done",
+     "result": "F2W HL 194 orders: +4.45 bp, sd 22 (pooled 52 was BN's), 4/21 days < 0; day-clustered at 500: se 1.36, P(adopt|+4.45) .96, P(adopt|0) .066, P(stop|0) .52; at 250 P(stop|+4.45) .013 -> a cheap early stop",
+     "date": "2026-12-04",
+     "evidence": "f2h_b"
     },
     {
      "id": "c",
      "what": "c: pre-register in research/is3/f2h_prereg.json: HL-only maker rule, data from 12-04, verdict at 500 orders by the written rule, what changes live if adopted (mk:main -> main execution) and if stopped",
-     "status": "planned"
+     "status": "done",
+     "result": "prereg research/is3/f2h_prereg.json: HL-only maker, orders after 12-04 11:00Z, DISTINCT count (replay of main + blend_nested; mk:main = known-answer check, not added), early STOP at 250 if <= 0, verdict at 500 by the written rule; BN count fixed the same way",
+     "date": "2026-12-04",
+     "evidence": "f2h_prereg"
     }
    ],
-   "added": "2026-12-04"
+   "added": "2026-12-04",
+   "verdict": "OPEN",
+   "reason": "HL maker verdict is powered (P adopt .96 at the history's +4.45, false .07) but ~80 days away (2027-02-22) at 6.2 distinct orders/day; the 12-04 count double-counted mk:main + main, fixed in the prereg; early stop at 250",
+   "closed": "2026-12-04"
   }
  ]
 }
