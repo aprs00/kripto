@@ -8,7 +8,9 @@ collector, 60 coins); BN minutes: data.binance.vision daily 1-min archive (scrip
 No parameter is chosen here (the rule is the frozen live one), so there is no explore/confirm split; this decides only whether to BUILD
 mk:main@pair. Build rule written before the run: notional-weighted saving > +1.5 bp/unit AND maker share >= 70 % of notional AND day-clustered t > 1
 (across rebalance days). The book is then judged by the 12-03 maker-book verdict rule.
-  PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.f2p_pair_maker"""
+Second use (F2PW, same session, after the pair result): --books main main_bn shadow:flow@bn shadow:blend_nested --out f2pm replays the MAIN books'
+taker fills with the same rule (rebalance fills only: reason 'bar ...'), to estimate their saving and the power of the 12-03 maker-book verdict rule.
+  PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.f2p_pair_maker [--books B ...] [--out tag]"""
 from __future__ import annotations
 
 import json
@@ -76,28 +78,52 @@ def summary(d: pd.DataFrame) -> dict:
             "share_days_pos": round(float((pdn > 0).mean()), 2)}
 
 
+def power(d: pd.DataFrame, ns=(60, 120, 250, 500), reps=3000) -> dict:
+    """Order-resampled bootstrap of the notional-weighted saving: se at n orders, false-adopt (> +2 bp when the true mean is 0) and
+    false-stop (<= 0 when the true mean is +4) under this sample's own order distribution, shifted."""
+    rng = np.random.default_rng(0)
+    m = float((d.save_bp * d.notional).sum() / d.notional.sum())
+    s, w = d.save_bp.to_numpy(), d.notional.to_numpy()
+    out = {}
+    for n in ns:
+        i = rng.integers(0, len(d), size=(reps, n))
+        ms = (s[i] * w[i]).sum(1) / w[i].sum(1)
+        out[n] = {"se": round(float(ms.std()), 2), "false_adopt_gt2_if_0": round(float(((ms - m) > 2).mean()), 3),
+                  "false_stop_le0_if_4": round(float(((ms - m + 4) <= 0).mean()), 3)}
+    return out
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--books", nargs="+", default=list(BOOKS))
+    ap.add_argument("--out", default="f2p")
+    a = ap.parse_args()
     con = sqlite3.connect(ROOT / "state" / "paper.db")
-    f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(BOOKS))})", con, params=BOOKS)
+    f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(a.books))})", con, params=a.books)
     f["ts"] = pd.to_datetime(f["ts"], utc=True, format="ISO8601")
-    f = f[~f.reason.isin(["kill_switch", "retired"])].copy()
-    f["c"], f["venue"] = f.coin.str.split("@").str[0], f.coin.str.split("@").str[1]
+    f = f[f.reason.str.startswith("bar")].copy()          # rebalance fills only (no kill switch, close-outs, ladder sleeve, settlements)
+    from kripto import data
+    pair = f.coin.str.contains("@")
+    f["c"] = f.coin.str.split("@").str[0]
+    f["venue"] = np.where(pair, f.coin.str.split("@").str[-1], np.where(f.book.str.endswith("bn"), "bn", "hl"))
+    f.loc[pair & (f.venue == "bn"), "c"] = f.loc[pair & (f.venue == "bn"), "c"].map(data.hl_to_bn)   # Binance symbol base
     now = pd.Timestamp.now(tz="UTC")
     mins = {("hl", c): x for c, x in hl_minutes(sorted(f[f.venue == "hl"].c.unique())).items()}
     bnf = f[f.venue == "bn"]
-    from kripto import data
-    bn = load_bn_minutes(sorted({data.hl_to_bn(c) for c in bnf.c.unique()}), bnf.ts.min(), now)
-    mins.update({("bn", c): bn[data.hl_to_bn(c)] for c in bnf.c.unique() if data.hl_to_bn(c) in bn})
+    if len(bnf):
+        bn = load_bn_minutes(sorted(bnf.c.unique()), bnf.ts.min(), now)
+        mins.update({("bn", c): x for c, x in bn.items()})
     d = replay(f, mins, now)
     out = {"spec": __doc__.split("\n")[1].strip(), "fills": int(len(f)), "replayed": int(len(d)),
            "all": summary(d), "by_venue": {v: summary(x) for v, x in d.groupby("venue")},
            "by_book": {b: summary(x) for b, x in d.groupby("book")},
-           "fees_paid_usd": None, "run": now.isoformat(timespec="seconds")}
+           "power_12_03_rule": power(d) if len(d) > 20 else None, "run": now.isoformat(timespec="seconds")}
     out["build"] = bool(out["all"].get("saving_bp_per_unit", 0) > 1.5 and out["all"].get("maker_share_notional", 0) >= .7
                         and (out["all"].get("day_t") or 0) > 1)
     print(json.dumps(out, indent=1))
-    (ROOT / "research" / "is3" / "f2p.json").write_text(json.dumps(out, indent=1) + "\n")
-    d.to_csv(ROOT / "research" / "is3" / "f2p_orders.csv", index=False)
+    (ROOT / "research" / "is3" / f"{a.out}.json").write_text(json.dumps(out, indent=1) + "\n")
+    d.to_csv(ROOT / "research" / "is3" / f"{a.out}_orders.csv", index=False)
 
 
 if __name__ == "__main__":

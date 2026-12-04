@@ -1,0 +1,153 @@
+{
+ "spec": "Pre-registered before the run (journal 2026-12-04 06:40): replay every live taker fill of shadow:fspread_hold@pair and main@pair since 2026-11-12",
+ "fills": 1013,
+ "replayed": 923,
+ "all": {
+  "orders": 923,
+  "days": 24,
+  "maker_share_notional": 0.948,
+  "saving_bp_per_unit": 0.08,
+  "saving_maker_bp": 5.63,
+  "saving_residue_bp": -100.66,
+  "residue_p10_bp": -180.2,
+  "fill_min_q50_q90": [
+   2.0,
+   16.0
+  ],
+  "day_t": -0.37,
+  "share_days_pos": 0.67
+ },
+ "by_venue": {
+  "bn": {
+   "orders": 729,
+   "days": 23,
+   "maker_share_notional": 0.943,
+   "saving_bp_per_unit": -1.01,
+   "saving_maker_bp": 5.24,
+   "saving_residue_bp": -105.3,
+   "residue_p10_bp": -180.3,
+   "fill_min_q50_q90": [
+    2.0,
+    16.0
+   ],
+   "day_t": -0.32,
+   "share_days_pos": 0.61
+  },
+  "hl": {
+   "orders": 194,
+   "days": 21,
+   "maker_share_notional": 0.965,
+   "saving_bp_per_unit": 4.45,
+   "saving_maker_bp": 7.14,
+   "saving_residue_bp": -70.4,
+   "residue_p10_bp": -166.6,
+   "fill_min_q50_q90": [
+    2.0,
+    13.8
+   ],
+   "day_t": 0.14,
+   "share_days_pos": 0.81
+  }
+ },
+ "by_book": {
+  "main": {
+   "orders": 79,
+   "days": 19,
+   "maker_share_notional": 0.959,
+   "saving_bp_per_unit": 2.46,
+   "saving_maker_bp": 6.37,
+   "saving_residue_bp": -88.31,
+   "residue_p10_bp": -170.5,
+   "fill_min_q50_q90": [
+    2.0,
+    12.8
+   ],
+   "day_t": -0.67,
+   "share_days_pos": 0.79
+  },
+  "main_bn": {
+   "orders": 208,
+   "days": 21,
+   "maker_share_notional": 0.97,
+   "saving_bp_per_unit": -4.64,
+   "saving_maker_bp": 5.33,
+   "saving_residue_bp": -329.9,
+   "residue_p10_bp": -943.3,
+   "fill_min_q50_q90": [
+    2.0,
+    18.8
+   ],
+   "day_t": 0.44,
+   "share_days_pos": 0.81
+  },
+  "shadow:blend_nested": {
+   "orders": 115,
+   "days": 20,
+   "maker_share_notional": 0.97,
+   "saving_bp_per_unit": 5.81,
+   "saving_maker_bp": 7.66,
+   "saving_residue_bp": -53.74,
+   "residue_p10_bp": -95.0,
+   "fill_min_q50_q90": [
+    2.0,
+    20.2
+   ],
+   "day_t": 0.9,
+   "share_days_pos": 0.85
+  },
+  "shadow:blend_nested@bn": {
+   "orders": 77,
+   "days": 7,
+   "maker_share_notional": 0.944,
+   "saving_bp_per_unit": -1.83,
+   "saving_maker_bp": 5.02,
+   "saving_residue_bp": -116.24,
+   "residue_p10_bp": -180.2,
+   "fill_min_q50_q90": [
+    2.0,
+    14.6
+   ],
+   "day_t": -0.92,
+   "share_days_pos": 0.57
+  },
+  "shadow:flow@bn": {
+   "orders": 444,
+   "days": 23,
+   "maker_share_notional": 0.938,
+   "saving_bp_per_unit": -0.0,
+   "saving_maker_bp": 5.29,
+   "saving_residue_bp": -79.55,
+   "residue_p10_bp": -166.4,
+   "fill_min_q50_q90": [
+    2.0,
+    16.0
+   ],
+   "day_t": -0.08,
+   "share_days_pos": 0.65
+  }
+ },
+ "power_12_03_rule": {
+  "60": {
+   "se": 5.2,
+   "false_adopt_gt2_if_0": 0.427,
+   "false_stop_le0_if_4": 0.175
+  },
+  "120": {
+   "se": 3.59,
+   "false_adopt_gt2_if_0": 0.326,
+   "false_stop_le0_if_4": 0.134
+  },
+  "250": {
+   "se": 2.62,
+   "false_adopt_gt2_if_0": 0.223,
+   "false_stop_le0_if_4": 0.08
+  },
+  "500": {
+   "se": 1.82,
+   "false_adopt_gt2_if_0": 0.117,
+   "false_stop_le0_if_4": 0.027
+  }
+ },
+ "run": "2026-12-04T06:45:32+00:00",
+ "build": false
+}
