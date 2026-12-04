@@ -1,14 +1,14 @@
 {
  "mode": "dry",
- "x_days": 23,
- "x_coins_per_day": 173.9,
- "dx_days": 22,
- "dx_coins_per_day": 165.4,
+ "x_days": 26,
+ "x_coins_per_day": 174.2,
+ "dx_days": 25,
+ "dx_coins_per_day": 165.8,
  "window": [
   "2026-11-09 00:00:00+00:00",
-  "2026-12-01 00:00:00+00:00"
+  "2026-12-04 00:00:00+00:00"
  ],
  "spread_coins": 214,
  "x_coins_with_spread": 173,
- "spread_last_day": "2026-12-01 00:00:00+00:00"
+ "spread_last_day": "2026-12-04 00:00:00+00:00"
 }

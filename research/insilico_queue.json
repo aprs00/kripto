@@ -15623,27 +15623,39 @@
    "group": "T",
    "title": "T6b explore input check before the 12-07 cut: HL positions collection coverage, address churn, frozen code runs (no IC read)",
    "src": "T6E due 12-09 (frozen research/studies/is3_t6b.py), T6P power (MDE .096 at 28 d)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-04T11:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: coverage: hourly snapshots per day 11-10..12-04 (expected 24), coins per snapshot, addresses per snapshot; list gaps > 2 h",
-     "status": "planned"
+     "status": "done",
+     "result": "0 missing hours 11-09 17:39..12-04 11:09, 24 snapshots every full day, accounts/h p10/p50/p90 36/38/40, 178 coins/h",
+     "date": "2026-12-04",
+     "evidence": "t6q_a"
     },
     {
      "id": "b",
      "what": "b: dry run of is3_t6b's feature builder on 11-10..12-03: coin-days with x and dx and a next-day return (the n behind T6P's MDE), WITHOUT computing the IC (explore stays for 12-07)",
-     "status": "planned"
+     "status": "done",
+     "result": "frozen is3_t6b dry: x 26 days x 174 coins, dx 25 x 166, 173 coins with the funding-spread control; all 179 x coins in the HL 1d panel, 172-177/day with a close (n behind T6P's MDE intact); no IC computed",
+     "date": "2026-12-04",
+     "evidence": "t6b_dry"
     },
     {
      "id": "c",
      "what": "c: if a gap or n shortfall: write the exclusion rule into the prereg before the IC (or fix the collector); else record 'inputs complete' and the n",
-     "status": "planned"
+     "status": "done",
+     "result": "no gap, no n shortfall: no exclusion rule needed; T6E runs as pre-registered on 12-09 (guard blocks earlier)",
+     "date": "2026-12-04",
+     "evidence": "t6q_b"
     }
    ],
-   "added": "2026-12-04"
+   "added": "2026-12-04",
+   "verdict": "OPEN",
+   "reason": "T6b inputs complete (0 missing hours, 174 coins/day, all with HL closes); explore runs 12-09 unchanged",
+   "closed": "2026-12-04"
   }
  ]
 }

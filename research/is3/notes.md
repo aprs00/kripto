@@ -2952,3 +2952,7 @@ LE2's lesson generalised. Inventory: kill .25, max_gross 3, max_asset .35 (both 
  Rule written NOW (before c's numbers): E2d analogue for single names: alt short cap x worst observed 1-day up of an HL coin <= the 25 % kill -> cap = .25 / 3.65 = .068 (round .07 would breach: .068).
  Adopt as a risk rule regardless of SR unless it costs > .2 SR in BOTH samples (then write the conflict, research session decides). Change my mind: the cap almost never binds outside 2023's tiny universe -> cost ~0, adopt.
 LE4 a-c (is3_le4.py, le4_a/b/c/c_bn.json): HL alt shorts to 35 % (listing_short) vs +365 % pumps -> single_name_caps HL .068/.277, BN .047/.252 (BTC/ETH, pairs exempt); HL main SR 1.48 -> 1.26, main_bn ~0. Built (apply_risk venue, live_clip, replay). CLOSED FEATURE.
+
+## T6Q T6b input check (think-through 11:2x UTC 12-04, before any run)
+Plumbing check for the 12-09 explore run (no IC read). Expected complete (T6P 0 gaps in 453 h). Unstated: a coin in x without an HL close drops silently from the IC.
+T6Q a-c (t6q_a.json, t6b_dry.json, t6q_b.json): 0 missing hours 11-09..12-04, 24/day, ~38 accounts/h, 178 coins/h; dry: x 26 d x 174 coins, dx 25 d x 166; all 179 x coins in the HL panel (172-177/day with a close); spread control 173 coins. Inputs complete. CLOSED OPEN.
