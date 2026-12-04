@@ -15576,6 +15576,62 @@
    "verdict": "FEATURE",
    "reason": "twin small mode broke corrected E2d (27.6 %) -> SMALL_CAP 4 (24.6 %, no SR cost); capped main sleeve can rise to 3.3 % (dominates the old live rule) at the next research session; main_bn offsets cascades (+3.2 % on 10-10)",
    "closed": "2026-12-04"
+  },
+  {
+   "id": "LE4",
+   "prio": 1.1,
+   "group": "T",
+   "title": "Every written worst-case risk number vs the observed worst (LE2's lesson generalised): kill, max_asset, account guard, short-squeeze exposure",
+   "src": "LE2 12-04 (E2d's -50 % breached); config/risk.json, kripto/venue_pair account guard, design.md §5",
+   "status": "todo",
+   "due": "2026-12-04T11:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: inventory: each numeric risk assumption in config/risk.json, kripto/ (paper.apply_risk, venue_pair guard, ladder, delist bands) and design.md, the loss it implicitly assumes, and which books it binds (table in research/is3/le4_a.json)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: single-name short tail: per main book replica (HL main hl 1d, main_bn bnall 1d at $1,000 live rules) the largest single-name SHORT weight held and the worst 1-day up-move of a held short; hypothetical max short weight x worst observed 1-day pump in the universe vs the 25 % kill; and the account-level worst day vs kill",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: any assumption the data exceed (as LE2): smallest compliant change, written rule first, build + test; none -> say so with the margin per row",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-04"
+  },
+  {
+   "id": "T6Q",
+   "prio": 1.4,
+   "group": "T",
+   "title": "T6b explore input check before the 12-07 cut: HL positions collection coverage, address churn, frozen code runs (no IC read)",
+   "src": "T6E due 12-09 (frozen research/studies/is3_t6b.py), T6P power (MDE .096 at 28 d)",
+   "status": "todo",
+   "due": "2026-12-04T11:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: coverage: hourly snapshots per day 11-10..12-04 (expected 24), coins per snapshot, addresses per snapshot; list gaps > 2 h",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: dry run of is3_t6b's feature builder on 11-10..12-03: coin-days with x and dx and a next-day return (the n behind T6P's MDE), WITHOUT computing the IC (explore stays for 12-07)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if a gap or n shortfall: write the exclusion rule into the prereg before the IC (or fix the collector); else record 'inputs complete' and the n",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-04"
   }
  ]
 }
