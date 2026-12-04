@@ -15455,7 +15455,7 @@
    "group": "T",
    "title": "Ladder sizing: is E2d's assumed -50 % on every open fill the right worst case? (F1 NEXT: sizing inside risk limits)",
    "src": "backlog F1 NEXT (12-02 focus); design.md 2026-11-27 overlay rule (E2d -50 % a priori); LCS/LT40 tails",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-04T10:53",
    "sessions": 1,
    "forms": [
@@ -15470,7 +15470,9 @@
     {
      "id": "b",
      "what": "b: probabilistic form: 30-d block bootstrap of the capped top-40 sleeve's mark-low path at 2.9 / 4 / 5.5 %: P(sleeve alone reaches -25 %) and P(adds the kill to main_bn's book) per year; a size is E2d-equivalent if its P is <= the 2.9 % live's P x 1.5",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a/c decide it: the tail is one event (2025-10-10) and a 30-d block bootstrap of a one-event history only restates whether that day is drawn (SKT did this for the split); the full-book stress is the binding bound",
+     "date": "2026-12-04"
     },
     {
      "id": "c",
@@ -15483,11 +15485,17 @@
     {
      "id": "d",
      "what": "d: (from a/c: live top-20 uncapped at 2.9 % breaks E2d at the observed -56 %/fill on a full book: 30.7 % > 25 %) E2d-compliant options for the live sleeve: top-20 cap 5 at 2.9 % vs uncapped at 2.36 %, vs live; ann %, SR, worst day, mark-low per sample; rule written now: the live sleeve must satisfy E2d at the observed loss; pick the compliant option with the higher explore SR, report confirm",
-     "status": "planned",
-     "added": "2026-12-04"
+     "status": "done",
+     "added": "2026-12-04",
+     "result": "E2d-compliant options (rule written before the run: higher explore SR): top-20 cap5 2.9 % SR 2.36/2.02, 6.6/9.5 %/yr, mark-low -6.4/-8.7, stress 14.6 % vs uncapped 2.36 % 2.26/2.08, 6.1/8.5 %/yr, stress 25.0 vs live 2.26/2.08, 7.5/10.4, stress 30.7. ADOPTED: ladder@bn RULES cap 5 (rank order), tests, ladder restarted; top-40 cap5 2.39/3.08 stays LT40S's forward call",
+     "date": "2026-12-04",
+     "evidence": "le2_d"
     }
    ],
-   "added": "2026-12-04"
+   "added": "2026-12-04",
+   "verdict": "FEATURE",
+   "reason": "E2d's -50 % was breached (-56 % mean on 10-10); live uncapped ladder could lose 30.7 % > kill on a full book -> cap 5/min live (stress 14.6 %), SR unchanged within noise, ~1 %/yr less sleeve return; no size increase is supported anywhere",
+   "closed": "2026-12-04"
   },
   {
    "id": "F2H",

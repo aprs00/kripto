@@ -55,7 +55,10 @@ UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
 # LT40S (research 2026-12-02, spec research/is3/lt40s_spec.json): a second ladder rule as its own forward shadow book. Same quote/fill/exit rule;
 # universe = volume ranks 1-40 and at most `cap` new fills per minute bar taken in volume-rank order (LT40's form d / LT40O), counted on the
 # minute's hits as research's groupby(time).head(cap) does (a hit skipped for the minimum order still uses a place). No main-book money.
-RULES = {ENTRY: {"topn": 20, "cap": None}, "ladder40@bn": {"topn": 40, "cap": 5}}
+# LE2 (insilico 12-04, research/is3/le2_*.json): E2d's -50 %/fill was breached on 2025-10-10 (mean mark low of open fills -56 %); uncapped, a full
+# book (19 open) at that loss = 30.7 % of equity at 2.9 % > the 25 % kill. ladder@bn now also takes at most 5 new fills a minute in volume-rank order
+# (max open 9 -> 14.6 % at the observed loss, 26 % if every open fill went to zero); backtest SR 2.36 / 2.02 vs 2.26 / 2.08 uncapped.
+RULES = {ENTRY: {"topn": 20, "cap": 5}, "ladder40@bn": {"topn": 40, "cap": 5}}
 TOPN_MAX = max(r["topn"] for r in RULES.values())
 FEED_WAIT_S = 3.0            # wait at most this long for late websocket closed bars before REST fallback (the step starts 3 s after the minute)
 FEED_STALE_S = 120           # websocket silent this long -> REST only, and only for ladder@bn's top 20 + held coins (keeps its minute on time)

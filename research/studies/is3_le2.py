@@ -81,5 +81,32 @@ def form_c():
     json.dump(out, open("research/is3/le2_c.json", "w"), indent=1)
 
 
+
+
+def form_d():
+    """E2d-compliant options for the live main_bn sleeve: top-20 cap 5 at 2.9 % vs uncapped at 2.36 % vs live (uncapped 2.9 %); top-40 cap 5 for reference."""
+    from kripto import metrics as mx
+    from research.studies import is3_lcs as LC
+    P, t20, t_all = universe()
+    cap = lambda t, n: RK.kept(t.groupby("time", sort=True, group_keys=False).head(n))
+    K = {"top20_u": RK.kept(t20), "top20_c5": cap(t20, 5), "top40_c5": cap(t_all, 5)}
+    a = json.load(open("research/is3/le2_a.json"))
+    worst = {"top20_u": a["live_top20_uncapped"]["worst_mean_of_open%"], "top40_c5": a["ladder40_top40_cap5"]["worst_mean_of_open%"]}
+    arms = {"live_top20_u_2.9": ("top20_u", .029), "top20_u_2.36": ("top20_u", .0236), "top20_c5_2.9": ("top20_c5", .029), "top40_c5_2.9": ("top40_c5", .029)}
+    out = {}
+    for nm, (kn, size) in arms.items():
+        k = K[kn]
+        r = LC.daily(k, size)
+        dd, _, _ = RK.account_path(k, P, size=size)
+        nmax = int(P[(P.m <= 60) & P.fid.isin(k.fid)].groupby("time").size().max())
+        w = abs(worst.get(kn, worst["top20_u"])) / 100
+        out[nm] = {"fills": len(k), "n_max_open": nmax, "full_book_stress%": round(nmax * w * size * 100, 1),
+                   **{s: {"ann%": round(float(r.loc[lo:hi].mean() * 365 * 100), 2), "SR": round(mx.sharpe(r.loc[lo:hi], 365), 2),
+                          "worst_day%": round(float(r.loc[lo:hi].min() * 100), 2), "mark_low_mdd%": round(float(dd.loc[lo:hi].min() * 100), 2)}
+                      for s, (lo, hi) in LC.SMP.items()}}
+        print(nm, json.dumps(out[nm]), flush=True)
+    json.dump(out, open("research/is3/le2_d.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"a": form_a, "c": form_c}[sys.argv[1]](*sys.argv[2:])
+    {"a": form_a, "c": form_c, "d": form_d}[sys.argv[1]](*sys.argv[2:])

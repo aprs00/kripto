@@ -224,7 +224,7 @@ def test_small_book_uses_capped_five_percent(lad, monkeypatch):
     f = store.q("select book, coin, size, px from fills")
     small = [(c, q * px) for b, c, q, px in f if b == "small:ladder@bn"]
     big = [(c, q * px) for b, c, q, px in f if b == "shadow:ladder@bn"]
-    assert len(small) == 1 and small[0][1] == pytest.approx(5.0, rel=0.03)      # 5 % of $100, capped at 1 new fill
+    assert len(small) == 1 and 5.0 <= small[0][1] <= 5.5      # 5 % of $100 rounded up to the step (<= 5.5 %), capped at 1 new fill (LE2: rank order)
     assert len(big) == 2 and all(v == pytest.approx(58.0, rel=0.03) for _, v in big)   # 2.9 % of $2,000, no cap
 
 
@@ -254,6 +254,21 @@ def test_coin_outside_top20_fills_only_ladder40_and_cap_takes_rank_order(lad, mo
     assert ("shadow:ladder@bn", "BTC") in f and ("shadow:ladder@bn", "SOL") not in f      # SOL is not in the top-20 universe
     assert ("shadow:ladder40@bn", "SOL") in f and ("shadow:ladder40@bn", "BTC") not in f  # cap 1 takes the best rank (SOL), not coin order (BTC)
     assert ("small:ladder40@bn", "SOL") in f
+
+
+def test_ladder_main_rule_caps_new_fills_per_minute_in_rank_order(lad, monkeypatch):
+    """LE2 12-04: ladder@bn (and so the main_bn / split sleeves) takes at most RULES cap new fills a minute, best volume rank first."""
+    assert LD.RULES[LD.ENTRY]["cap"] == 5
+    L, bn, store = lad
+    L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
+    L.universes = {LD.ENTRY: ["SOL", "BTC"]}
+    monkeypatch.setitem(LD.RULES, LD.ENTRY, {"topn": 20, "cap": 1})
+    L.step()
+    tick(L, bn)
+    _hit(L, bn, "BTC"); _hit(L, bn, "SOL")
+    tick(L, bn)
+    f = {(b, c) for b, c in store.q("select book, coin from fills")}
+    assert ("shadow:ladder@bn", "SOL") in f and ("shadow:ladder@bn", "BTC") not in f
 
 
 class FakeFeed:

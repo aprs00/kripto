@@ -302,3 +302,9 @@ See `CLAUDE.md`. Summary: paper only; public data only; respect API rate limits;
   series -> N = 1; k independent -> N ≈ k). Until then the current count stands. Not to be applied to promote anything in the session that implements it; the
   owner's 11-30 pressure is recorded so a reader can judge that this change was not made for a result: no current strategy's verdict was computed under it.
   Also recorded: the 60-day live criterion in §6 is a **tracking and disaster** check, not a proof of edge (a true SR 1.0 has t ≈ 0.4 over 60 days).
+* 2026-12-04 (insilico LE2; a risk-rule correction, not a gate; it lowers risk). **E2d is checked against the observed loss, on a full book.** General rationale:
+  a worst-case sizing rule is only as good as its assumed loss; an assumption that the data have exceeded must be replaced by what was observed, and the
+  worst case is the number of positions the rule ALLOWS open at once, not the largest batch that happened to occur. On 2025-10-10 the mean 1-min mark low of
+  all open ladder fills was -56 % (> the assumed -50 %); a full uncapped ladder@bn book (19 open) at that loss is 30.7 % of equity at 2.9 %/order, above the
+  25 % kill. Overlay sleeves must satisfy: (max open positions the rule allows) x (worst observed mean loss of simultaneously open fills) x size <= kill.
+  Applied at once because it reduces risk (no promotion): ladder@bn takes <= 5 new fills per minute in volume-rank order (max open 9 -> 14.6 %).
