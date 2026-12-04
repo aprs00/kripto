@@ -14674,9 +14674,9 @@
    "group": "T",
    "title": "Split books live plumbing check: first fills vs replica x split_scale, twins, group meta",
    "src": "SVB6 c 12-01 (built); CLAUDE.md lesson: a new tracker needs a known-answer check before its verdicts count",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-04T06:00",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",
@@ -15069,24 +15069,33 @@
    "group": "T",
    "title": "Live check of the twin ladder small mode (SLT2P build): first small:split@bn ladder fills vs shadow fills same minute",
    "src": "SLT2P 12-01 built ladder small mode (5 %/min order, cap 5/min)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-04T06:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: first small:split@bn ladder fill(s): same (coin, minute) as shadow:ladder@bn, notional = max(5 % eq, min) rounded up to step and <= 5.5 % eq",
-     "status": "planned"
+     "status": "done",
+     "result": "n=1: 12-03 06:48 AKE, small:split@bn $5.08 = 5.01 % of $101.3 (rule 5-5.5 %), same minute/quote/exit as shadow; split@bn 2.9 %. Small mode works as built",
+     "date": "2026-12-04",
+     "evidence": "sltl"
     },
     {
      "id": "b",
      "what": "b: per-minute count never > 5 for the small book (sql on fills by reason minute)",
-     "status": "planned"
+     "status": "done",
+     "result": "max 1 ladder bid/min in small:split@bn (any small book max 2); cap 5 never reached live, so the cap is only unit-tested so far",
+     "date": "2026-12-04",
+     "evidence": "sltl"
     },
     {
      "id": "c",
      "what": "c: scripts.ladder_replay still 0 undiagnosed; if the small book skipped a fill the shadow took, name the cause (5.5 % cap, min, slots)",
-     "status": "planned"
+     "status": "done",
+     "result": "ladder_replay 0 undiagnosed (ladder 7 compared, -6.5 bp; ladder40 1, 0.0); small book skipped 0 of the shadow's fills since build",
+     "date": "2026-12-04",
+     "evidence": "sltl"
     },
     {
      "id": "a0",
@@ -15099,7 +15108,10 @@
     }
    ],
    "added": "2026-12-01",
-   "defer_why": "needs live ladder fills (~.8/day)"
+   "defer_why": "needs live ladder fills (~.8/day)",
+   "verdict": "OPEN",
+   "reason": "small mode plumbing correct on its 1st live fill (5.01 %, same minute as shadow); cap untested live (no batch > 1); retro ladder_replay keeps watching",
+   "closed": "2026-12-04"
   },
   {
    "id": "LT40",

@@ -1,0 +1,4 @@
+{"item":"SLTL","date":"2026-12-04",
+ "a":{"fill":"2026-12-03T06:48 AKE ladder bid","small_split_bn_notional":5.08,"small_split_bn_equity":101.33,"share":0.0501,"shadow_same_minute":true,"split_bn_notional":14.56,"split_bn_share":0.029,"exit":"07:48 same as shadow","n_fills":1},
+ "b":{"max_ladder_bids_per_minute_small_split_bn":1,"max_any_small_book":2,"cap":5},
+ "c":{"ladder_replay":{"shadow:ladder@bn":{"undiagnosed":0,"live_minus_replay_bp":-6.5,"n":7},"shadow:ladder40@bn":{"undiagnosed":0,"live_minus_replay_bp":0.0,"n":1}},"small_skipped_vs_shadow":0,"window":"2026-12-02..12-04"}}

@@ -2914,3 +2914,9 @@ LT40O a-c (lt40o.json): rank order >= random (2.59 vs 2.48, 3.07 vs 2.87), deepe
 SLTL a0 (sltl_a0.json): small mode tradable on 12/20 coins today; step-blocked coins = 2 % of the sleeve's backtest P&L -> negligible.
 LSLV a-c (lslv.json): sleeves = shadow fills (same quote, 2.9 % x own equity), gaps = minimums / pre-incubation. CLOSED OPEN. Queue fix: start refuses closed items.
 LT40F a-c (scripts/ladder40_ledger.py, lt40f.json): forward ledger from 12-02, known answer 7/7. CLOSED FEATURE.
+
+## SVB7 c split books live vs replay at 3 live days (think-through 10:5x UTC 12-04, before any run)
+No chat records (plumbing item). Split books first filled 12-01 ~21 UTC -> 12-02..12-03 full days (2-3 days). Expected: split@hl/@bn daily P&L corr with replay similar to main/main_bn's own
+ (SVBP c: .90 / TE 80 bp); differences from minimums (17 HL names dropped) are in BOTH the replay (if replay applies min rules) and live. A gap > 2x main's TE = plumbing suspect.
+ Unstated: 3 days give no corr power (n=3); the useful check is per-day |live - replay| in bp vs main's on the same days, plus positions vs replay targets.
+SLTL a-c (sltl.json): 1 live fill 12-03 AKE $5.08 = 5.01 % of small:split@bn, same minute as shadow; max 1/min; ladder_replay 0 undiagnosed. CLOSED OPEN.
