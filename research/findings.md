@@ -1336,6 +1336,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Rounding $2.90 up to $5 = 5 %/order breaks E2d (SLOTS does not bound the batch): live stays; an E2d-safe twin sleeve needs a batch bound (backlog SLT2, LOW).
 - SKT (is3_skt.py, skt.json): P(25 % kill in 1 y) $200 twin .234 (2025-26) / .135 (2023H2+) vs $1,000 split .019 / .006: the $200 option is materially riskier.
 - SLT2P (is3_slt2p.py, slt2p.json) → built: books whose 2.9 % order < $5 order max(5 %, min) rounded up (<= 5.5 %), <= 5 new fills/min (max open 9 x .5 x 5.5 % < 25 %). Twin SR 2.42->2.64 / 1.39->1.71, P(kill 1y) .234->.168 (2025-26).
+- SLTL (sltl.json, 12-04) → OPEN: first live small-mode ladder fill (12-03 AKE) = 5.01 % of small:split@bn, same minute/quote/exit as the shadow; ladder_replay 0 undiagnosed. The 5/min cap has not been hit live yet.
 ### TWB $200 split twin halves' BTC exposure (2026-12-01 insilico, research/studies/is3_twb.py) → OPEN (HL half = mostly BTC)
 - $100 HL half (replica, SVB3 rules x s) 2023H2-24 / 2025-26: BTC 60 / 57 % of gross, beta .36 / .31, SR 1.03 / .89 vs the $500 half's .47 / 2.03 (BTC 36 %, beta ~0).
 - $100 BN half with the SLT2P sleeve: beta .04, BTC never held ($50 min), SR 2.67 / 1.55. The $200 option's edge sits in its Binance account; no rule change (twin = same targets).
