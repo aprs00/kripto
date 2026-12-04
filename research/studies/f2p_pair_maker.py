@@ -38,7 +38,26 @@ def hl_minutes(coins) -> dict[str, pd.DataFrame]:
     return {c: x.drop_duplicates("minute").set_index("minute").sort_index()[["h", "l", "c"]] for c, x in fl.groupby("coin")}
 
 
-def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp) -> pd.DataFrame:
+def outcome_stop(side, limit, posted, k, now, thru_bp, stop_bp, window=M.WINDOW_MIN):
+    """F2C: maker.outcome plus a stop: at the close of the first minute without a trade-through whose close is > stop_bp past the limit
+    (against the order), the order goes to taker at that close. Trade-through checked first within a minute (as the live rule)."""
+    m0 = posted.floor("1min")
+    w = k[(k.index > m0) & (k.index <= m0 + pd.Timedelta(minutes=window)) & (k.index + pd.Timedelta(minutes=1) <= now)]
+    thr = limit * (1 - side * thru_bp / 1e4)
+    hit = (w["l"] < thr) if side > 0 else (w["h"] > thr)
+    run = side * (w["c"] / limit - 1) * 1e4 > stop_bp
+    for t, h, r, c in zip(w.index, hit, run, w["c"]):
+        if h:
+            return "maker", t + pd.Timedelta(minutes=1), limit
+        if r:
+            return "residue", t + pd.Timedelta(minutes=1), float(c)
+    last = m0 + pd.Timedelta(minutes=window)
+    if len(w) and w.index[-1] == last:
+        return "residue", last + pd.Timedelta(minutes=1), float(w["c"].iloc[-1])
+    return None
+
+
+def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp, stop_bp: float | None = None) -> pd.DataFrame:
     rows = []
     for _, r in f.iterrows():
         k = mins.get((r.venue, r.c))
@@ -48,7 +67,7 @@ def replay(f: pd.DataFrame, mins: dict, now: pd.Timestamp) -> pd.DataFrame:
         slip = max(float(r["slip_bps"] or 0.0), 0.0)
         limit = r["mid"] * (1 - side * slip / 1e4)
         taker, maker, thru = FEES[r.venue]
-        out = M.outcome(side, limit, r["ts"], k, now, thru)
+        out = M.outcome(side, limit, r["ts"], k, now, thru) if stop_bp is None else outcome_stop(side, limit, r["ts"], k, now, thru, stop_bp)
         if out is None:
             continue                     # minute data missing / window not complete
         kind, t, px = out
@@ -93,14 +112,9 @@ def power(d: pd.DataFrame, ns=(60, 120, 250, 500), reps=3000) -> dict:
     return out
 
 
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--books", nargs="+", default=list(BOOKS))
-    ap.add_argument("--out", default="f2p")
-    a = ap.parse_args()
+def load(books):
     con = sqlite3.connect(ROOT / "state" / "paper.db")
-    f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(a.books))})", con, params=a.books)
+    f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(books))})", con, params=list(books))
     f["ts"] = pd.to_datetime(f["ts"], utc=True, format="ISO8601")
     f = f[f.reason.str.startswith("bar")].copy()          # rebalance fills only (no kill switch, close-outs, ladder sleeve, settlements)
     from kripto import data
@@ -114,6 +128,16 @@ def main():
     if len(bnf):
         bn = load_bn_minutes(sorted(bnf.c.unique()), bnf.ts.min(), now)
         mins.update({("bn", c): x for c, x in bn.items()})
+    return f, mins, now
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--books", nargs="+", default=list(BOOKS))
+    ap.add_argument("--out", default="f2p")
+    a = ap.parse_args()
+    f, mins, now = load(a.books)
     d = replay(f, mins, now)
     out = {"spec": __doc__.split("\n")[1].strip(), "fills": int(len(f)), "replayed": int(len(d)),
            "all": summary(d), "by_venue": {v: summary(x) for v, x in d.groupby("venue")},
