@@ -1,6 +1,8 @@
 HEALTH: ALERT — Claude login can end any time from today until 2026-12-07: owner, as kripto run `claude auth login` (or `claude setup-token` for unattended jobs). If it lapses, all Claude sessions stop; the trader, watcher, ladder and collectors keep running without it.
 
-_Updated 2026-12-04 23:40 UTC (watchdog-called review; research text below from 07:00). Detail: journal/2026-12-04.md._
+_Updated 2026-12-05 00:50 UTC (watchdog-called review; research text below from 12-04 07:00). Detail: journal/2026-12-05.md._
+
+**Review 00:40 (watchdog: monthly risk scale due):** wrote the new size multipliers. HL main goes from 0.83 to 0.98, because the fixed tool (12-04) showed HL main was running at 21 % volatility against its 25 % target once the per-coin caps are counted; main_bn 1.15 -> 1.16 (unchanged in effect). Next due 2027-01-01. main_bn's live volatility (32 %) is still above target; this was traced on 11-30 to the old mix it traded before 11-26, and will be re-measured on clean data around 12-30. Everything else runs: trader, watcher, ladder, collector (errors 0), no stuck maker orders, held_back clean, tests 345 pass. main $1,006 (+0.6 %), main_bn $928 (−7.2 %), main@pair $1,000.
 
 **Review 23:40 (watchdog: 8 ladder twin mismatches):** not a fault. At 22:48 the $1,000 ladder books filled 5 coins at once and were full (5 slots); the $200 twins had to skip 3 of those coins as below the minimum order, so they still had free slots and bought SUI/AVAX/PUMP/TAO/LIT a minute later. Each book follows its own slot limit, as written. The check now accepts a twin-only ladder coin when the big book is full (test added). Trader, watcher, ladder (ws_age 0 s), maker books all fine, no failed units, held_back clean. main $1,003 (+0.3 %), main_bn $927 (−7.3 %), main@pair $999.
 
