@@ -24,12 +24,12 @@
  ],
  "window": [
   "2026-11-24 13:00:00+00:00",
-  "2026-12-04 10:50:00+00:00"
+  "2026-12-05 06:46:00+00:00"
  ],
- "replay_events": 8,
- "replay_kept": 8,
- "live_fills": 7,
- "matched": 7,
+ "replay_events": 14,
+ "replay_kept": 13,
+ "live_fills": 12,
+ "matched": 12,
  "rows": [
   {
    "time": "2026-11-24 13:50:00+00:00",
@@ -122,11 +122,71 @@
    "live_net_bp": 105.5,
    "px_vs_quote_bp": -0.0,
    "replay_net_bp": 105.5
+  },
+  {
+   "time": "2026-12-04 22:46:00+00:00",
+   "coin": "JCT",
+   "where": "both",
+   "quote": 0.0012310911459223293,
+   "h60_bp": -2405.1,
+   "live_px": 0.00123109114592233,
+   "live_exit_px": 0.000934,
+   "live_net_bp": -2420.2,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -2412.1
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "1000PEPE",
+   "where": "both",
+   "quote": 0.0027764924835419866,
+   "h60_bp": -14.0,
+   "live_px": 0.002776492483541987,
+   "live_exit_px": 0.0027901,
+   "live_net_bp": 42.0,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -21.0
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "BNB",
+   "where": "both",
+   "quote": 432.83285691047007,
+   "h60_bp": -49.5,
+   "live_px": 432.83285691047007,
+   "live_exit_px": 432.55384615384617,
+   "live_net_bp": -13.4,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -56.5
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "DOGE",
+   "where": "both",
+   "quote": 0.04820947863157748,
+   "h60_bp": -300.7,
+   "live_px": 0.04820947863157748,
+   "live_exit_px": 0.04699,
+   "live_net_bp": -260.0,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -307.7
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "UNI",
+   "where": "both",
+   "quote": 3.66429738299699,
+   "h60_bp": 146.6,
+   "live_px": 3.6642973829969896,
+   "live_exit_px": 3.738,
+   "live_net_bp": 194.1,
+   "px_vs_quote_bp": -0.0,
+   "replay_net_bp": 139.6
   }
  ],
  "summary": {
   "undiagnosed": 0,
-  "live_minus_replay_bp_mean": -6.5,
-  "n_compared": 7
+  "live_minus_replay_bp_mean": 12.9,
+  "n_compared": 12
  }
 }

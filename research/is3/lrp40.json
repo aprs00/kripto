@@ -4,7 +4,6 @@
   "1000PEPE",
   "AAVE",
   "ADA",
-  "AGT",
   "AKE",
   "ARIA",
   "AVAX",
@@ -18,6 +17,7 @@
   "ETH",
   "EVAA",
   "FIGHT",
+  "FIL",
   "HYPE",
   "IDOL",
   "INIT",
@@ -27,10 +27,10 @@
   "LIT",
   "MMT",
   "NEAR",
-  "ONE",
   "PAXG",
   "PIEVERSE",
   "PUMP",
+  "RIVER",
   "SOL",
   "SUI",
   "TAO",
@@ -44,13 +44,21 @@
  ],
  "window": [
   "2026-12-02 06:46:00+00:00",
-  "2026-12-04 10:50:00+00:00"
+  "2026-12-05 06:46:00+00:00"
  ],
- "replay_events": 1,
- "replay_kept": 1,
- "live_fills": 1,
- "matched": 1,
+ "replay_events": 13,
+ "replay_kept": 8,
+ "live_fills": 7,
+ "matched": 7,
  "rows": [
+  {
+   "time": "2026-12-03 05:22:00+00:00",
+   "coin": "FIL",
+   "where": "replay_only",
+   "quote": 0.49452062059270296,
+   "h60_bp": 27.9,
+   "cause": "outside that day's universe (expected)"
+  },
   {
    "time": "2026-12-03 06:47:00+00:00",
    "coin": "AKE",
@@ -62,11 +70,83 @@
    "live_net_bp": 105.5,
    "px_vs_quote_bp": -0.0,
    "replay_net_bp": 105.5
+  },
+  {
+   "time": "2026-12-04 22:46:00+00:00",
+   "coin": "JCT",
+   "where": "both",
+   "quote": 0.0012310911459223293,
+   "h60_bp": -2405.1,
+   "live_px": 0.00123109114592233,
+   "live_exit_px": 0.000934,
+   "live_net_bp": -2420.2,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -2412.1
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "1000PEPE",
+   "where": "both",
+   "quote": 0.0027764924835419866,
+   "h60_bp": -14.0,
+   "live_px": 0.002776492483541987,
+   "live_exit_px": 0.0027901,
+   "live_net_bp": 42.0,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -21.0
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "BNB",
+   "where": "both",
+   "quote": 432.83285691047007,
+   "h60_bp": -49.5,
+   "live_px": 432.83285691047007,
+   "live_exit_px": 432.55384615384617,
+   "live_net_bp": -13.4,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -56.5
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "DOGE",
+   "where": "both",
+   "quote": 0.04820947863157748,
+   "h60_bp": -300.7,
+   "live_px": 0.04820947863157748,
+   "live_exit_px": 0.04699,
+   "live_net_bp": -260.0,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": -307.7
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "LINK",
+   "where": "both",
+   "quote": 7.372659949461495,
+   "h60_bp": 210.7,
+   "live_px": 7.372659949461494,
+   "live_exit_px": 7.557,
+   "live_net_bp": 243.0,
+   "px_vs_quote_bp": -0.0,
+   "replay_net_bp": 203.7
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "UNI",
+   "where": "both",
+   "quote": 3.66429738299699,
+   "h60_bp": 146.6,
+   "live_px": 3.6642973829969896,
+   "live_exit_px": 3.738,
+   "live_net_bp": 194.1,
+   "px_vs_quote_bp": -0.0,
+   "replay_net_bp": 139.6
   }
  ],
  "summary": {
   "undiagnosed": 0,
-  "live_minus_replay_bp_mean": 0.0,
-  "n_compared": 1
+  "live_minus_replay_bp_mean": 34.2,
+  "n_compared": 7
  }
 }

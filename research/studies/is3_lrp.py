@@ -12,6 +12,8 @@ from kripto import data
 from kripto import paper as P
 from kripto.bn import BN
 from kripto import ladder as LD
+
+SIZE_FROM = pd.Timestamp("2026-12-05 06:43", tz="UTC")    # per-rule sizes (LE3 b) live from the 12-05 ladder restart
 from kripto import venue_bn as V
 from research.studies import is3_e2 as E
 from research.studies import is3_e2risk as RK
@@ -60,6 +62,27 @@ def replay(x, band):
     return pd.DataFrame(rows)
 
 
+_PIT: dict = {}
+
+
+def pit_universe(day: str, topn: int) -> list:
+    """The ladder universe live on `day` (12-05 fix: the replay used TODAY's list, so a coin that entered the top 40 later showed as an
+    undiagnosed replay-only fill, FIL 12-03 at rank 41). From state/ladder_universe_hist.jsonl when logged, else recomputed like
+    kripto.ladder.compute_universe on bnall through day - 2 (the live data lag: universe of 12-05 = data_end 12-03), without the trading filter."""
+    if day not in _PIT:
+        h = LD.UNI_HIST
+        rows = [json.loads(x) for x in open(h)] if h.exists() else []
+        hit = [u for u in rows if u.get("day") == day]
+        if hit:
+            _PIT[day] = hit[-1].get("coins40") or hit[-1]["coins"]
+        else:
+            v = data.load_panel("bnall", "1d")["volume"].loc[:pd.Timestamp(day, tz="UTC") - pd.Timedelta(days=2)]
+            v = v.loc[:, v.iloc[-1].notna() | v.iloc[-2].notna()]
+            m = v.iloc[-30:].mean()[v.iloc[-30:].notna().sum() >= 20]
+            _PIT[day] = list(m.sort_values(ascending=False).index[:LD.TOPN_MAX])
+    return _PIT[day][:topn]
+
+
 def main(book="shadow:ladder@bn"):
     OUT.mkdir(parents=True, exist_ok=True)
     live0, rule = BOOKS[book], LD.RULES[LD.rule_of(book)]
@@ -104,8 +127,11 @@ def main(book="shadow:ladder@bn"):
         if r._merge == "left_only":            # live shadow ($2,000 x 2.9 %) orders round DOWN to the step and skip below min_notional (kripto/ladder.py)
             f = filt.get(r.coin, {})
             st = f.get("step", 0.0)
-            q = (np.floor(LD.SIZE * EQ / r.quote / st + 1e-9) * st) if st > 0 else LD.SIZE * EQ / r.quote
-            row["cause"] = "below min/step (expected)" if q * r.quote < f.get("min_notional", 5.0) else "UNDIAGNOSED"
+            sz = LD.RULES[LD.rule_of(book)]["size"] if pd.Timestamp(r.time) >= SIZE_FROM else LD.SIZE   # LE3 b: ladder@bn .033 from 12-05
+            q = (np.floor(sz * EQ / r.quote / st + 1e-9) * st) if st > 0 else sz * EQ / r.quote
+            pit = pit_universe(pd.Timestamp(r.time).strftime("%Y-%m-%d"), rule["topn"])
+            row["cause"] = ("outside that day's universe (expected)" if r.coin not in pit else
+                            "below min/step (expected)" if q * r.quote < f.get("min_notional", 5.0) else "UNDIAGNOSED")
         if r._merge != "left_only":
             xo = ex[(ex.coin == r.coin) & (pd.to_datetime(ex.ts, utc=True) > pd.Timestamp(r.ts))].head(1)
             row.update(live_px=float(r.px), live_exit_px=float(xo.px.iloc[0]) if len(xo) else None,

@@ -415,3 +415,8 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   (1-min marks for intraday books, daily for daily books) times the exposure the rule ALLOWS, not the exposure that happened. The F2H double count
   (mk book's orders + its sibling's replay = the same trades) is the same family: a count must be of distinct events.
 * 2026-12-04 23:40 review (TWS): twin_check flagged ladder twins for coins the big book could not take because its slots were full (the twin had free slots after min-order skips). A tracker must encode the rule it tracks: it now skips that case (SLOTS kept in sync by a test).
+* 2026-12-05 research (LPIT): scripts.ladder_replay (is3_lrp) judged ladder40's replay-only fills against TODAY's universe file, so a coin that joined the top 40
+  later (FIL, rank 41 on 12-03, 36 today) showed as an UNDIAGNOSED live miss. Fixed: kripto.ladder appends every daily universe to state/ladder_universe_hist.jsonl;
+  is3_lrp.pit_universe() reads the list live that day (recomputed from bnall through day-2 before history exists) and labels such rows "outside that day's universe".
+  Same family as LVB's point-in-time universe table: a tracker must replay the inputs live had THAT day. Also: ladder sizes are now per rule (RULES[...]['size']),
+  so a size change for one ladder book can no longer silently resize the frozen forward book (ladder40 shared the SIZE constant until today).

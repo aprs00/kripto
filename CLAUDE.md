@@ -269,6 +269,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
 * **An execution parameter research takes from one venue must match every venue's live rule** (11-29 LDD: research band .01 = HL's $10 on Binance data, live BN traded down to $5; the replica never held the micro-caps that cost live 9 %). Live now uses `paper.no_trade_frac()`.
 * **A tracker changes with the rule it tracks** (11-29): any change to live execution (paper.rebalance, venue_pair, min/round rules) updates scripts/live_vs_backtest's
   replay in the same commit; otherwise the next 'fault' it reports is the tool's (SMXB round-up vs a replay that still truncated).
+  It also replays the inputs live had THAT day (12-05: the ladder replay used today's coin list; FIL 'missed' on a day it ranked 41st).
 * **An archive's last bar is not a delisting** (11-28 DLS/DSQ): monthly archives end at the last downloaded month for live coins too. Call a coin delisted by
   exchangeInfo status (`is3_lib.bn_delisted()`); the engine and the live books now settle delisted positions at the last price (bt.run settle_delisted, paper.settle_unmarked).
 * **A connection is not data; a heartbeat is not health.** Check that data arrives and that each source's last bar is recent (`scripts.data_status`);

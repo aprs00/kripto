@@ -79,7 +79,7 @@ def test_quote_judges_only_minutes_opening_after_it(lad):
     f = store.q("select book, px, size, fee, reason from fills order by book")
     assert all(abs(px - q2) < 1e-9 for _, px, *_ in f)
     sh = [r for r in f if r[0].startswith("shadow")][0]
-    assert sh[2] == pytest.approx(round(np.floor(LD.SIZE * 2000 / q2 / 0.01) * 0.01, 2))
+    assert sh[2] == pytest.approx(round(np.floor(LD.RULES[LD.ENTRY]['size'] * 2000 / q2 / 0.01) * 0.01, 2))
     assert sh[3] == pytest.approx(sh[2] * q2 * LD.MAKER_FEE_BN)
     assert sh[4] == f"ladder bid {T0 + (i + 1) * M}"
 
@@ -161,7 +161,7 @@ def test_main_book_sleeve_and_hourly_rebalance_leave_each_other_alone(lad):
     out = tick(L, bn)
     assert out["fills"] == 4 and not out["errors"]                         # shadow, small, main_bn, small:main_bn
     sz = store.positions("main_bn")["SOL"]
-    assert sz == pytest.approx(np.floor(LD.SIZE * 1000.0 / q / 0.01) * 0.01)   # equity 700 cash + 0.1 ETH x 3000
+    assert sz == pytest.approx(np.floor(LD.RULES[LD.ENTRY]['size'] * 1000.0 / q / 0.01) * 0.01)   # equity 700 cash + 0.1 ETH x 3000
     assert P.sleeve(store, "main_bn") == {"SOL": sz}
     marks = {"SOL": q, "ETH": 3000.0}
     fills = []
@@ -225,7 +225,7 @@ def test_small_book_uses_capped_five_percent(lad, monkeypatch):
     small = [(c, q * px) for b, c, q, px in f if b == "small:ladder@bn"]
     big = [(c, q * px) for b, c, q, px in f if b == "shadow:ladder@bn"]
     assert len(small) == 1 and 5.0 <= small[0][1] <= 5.5      # 5 % of $100 rounded up to the step (<= 5.5 %), capped at 1 new fill (LE2: rank order)
-    assert len(big) == 2 and all(v == pytest.approx(58.0, rel=0.03) for _, v in big)   # 2.9 % of $2,000, no cap
+    assert len(big) == 2 and all(v == pytest.approx(66.0, rel=0.03) for _, v in big)   # 3.3 % of $2,000 (LE3 b), no cap
 
 
 # ---- LT40S (research 2026-12-02): per-book universe, rank-ordered cap, websocket bars ------------------------------------------------------------
@@ -245,7 +245,7 @@ def test_coin_outside_top20_fills_only_ladder40_and_cap_takes_rank_order(lad, mo
     L.cfg = {"ladder40@bn": {"status": "candidate", "alloc": 0}}
     L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
     L.universes = {LD.ENTRY: ["BTC"], "ladder40@bn": ["SOL", "BTC"]}    # SOL = rank 1 of the wide book, outside the top-20 book
-    monkeypatch.setitem(LD.RULES, "ladder40@bn", {"topn": 40, "cap": 1})
+    monkeypatch.setitem(LD.RULES, "ladder40@bn", {"topn": 40, "cap": 1, "size": LD.SIZE})
     L.step()
     tick(L, bn)
     _hit(L, bn, "SOL"); _hit(L, bn, "BTC")                                # both crash in the same minute
@@ -259,7 +259,9 @@ def test_coin_outside_top20_fills_only_ladder40_and_cap_takes_rank_order(lad, mo
 def test_small_mode_satisfies_corrected_e2d():
     """LE3 12-04: (4 + SMALL_CAP) open x the observed -55.8 % x SMALL_MAX stays inside the 25 % kill; the main rule's cap likewise at SIZE."""
     assert (LD.SLOTS - 1 + LD.SMALL_CAP) * 0.558 * LD.SMALL_MAX <= 0.25
-    assert (LD.SLOTS - 1 + LD.RULES[LD.ENTRY]["cap"]) * 0.558 * LD.SIZE <= 0.25
+    for r, v in LD.RULES.items():               # LE3 b: every rule at its own size; ladder40's top-40 observed loss is -57.7 %
+        assert (LD.SLOTS - 1 + v["cap"]) * (0.577 if v["topn"] > 20 else 0.558) * v["size"] <= 0.25
+    assert LD.RULES[LD.ENTRY]["size"] <= 0.0332 and LD.RULES["ladder40@bn"]["size"] <= 0.032   # LE3 b 1.5x-headroom limits
 
 
 def test_ladder_main_rule_caps_new_fills_per_minute_in_rank_order(lad, monkeypatch):
@@ -268,7 +270,7 @@ def test_ladder_main_rule_caps_new_fills_per_minute_in_rank_order(lad, monkeypat
     L, bn, store = lad
     L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
     L.universes = {LD.ENTRY: ["SOL", "BTC"]}
-    monkeypatch.setitem(LD.RULES, LD.ENTRY, {"topn": 20, "cap": 1})
+    monkeypatch.setitem(LD.RULES, LD.ENTRY, {"topn": 20, "cap": 1, "size": 0.033})
     L.step()
     tick(L, bn)
     _hit(L, bn, "BTC"); _hit(L, bn, "SOL")
@@ -340,3 +342,16 @@ def test_lock_runs_from_an_unfilled_hit(lad, monkeypatch):
     _hit(L, bn, "SOL")                         # a second SOL hit 31 min later is inside the lock: not an event
     tick(L, bn)
     assert L.hit_at["SOL"] == o
+
+
+def test_universe_refresh_appends_point_in_time_history(tmp_path, monkeypatch):
+    """LPIT 12-05: each daily universe is also appended to UNI_HIST, so trackers can replay the list live had THAT day."""
+    import json, sys
+    monkeypatch.setattr(LD, "UNI_FILE", tmp_path / "u.json")
+    monkeypatch.setattr(LD, "UNI_HIST", tmp_path / "h.jsonl")
+    monkeypatch.setattr(LD, "compute_universe", lambda: {"data_end": "2026-12-01", "coins": ["BTC"], "coins40": ["BTC", "FIL"]})
+    monkeypatch.setattr(sys, "argv", ["ladder", "universe"])
+    LD.main(); LD.main()
+    rows = [json.loads(x) for x in open(tmp_path / "h.jsonl")]
+    assert len(rows) == 2 and rows[0]["coins40"] == ["BTC", "FIL"] and "day" in rows[0]
+    assert json.loads((tmp_path / "u.json").read_text())["coins"] == ["BTC"]

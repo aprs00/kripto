@@ -54,13 +54,17 @@ SMALL_SIZE, SMALL_CAP, SMALL_MAX, MIN_ORDER = 0.05, 4, 0.055, 5.0
 WIN, MINP = 1440, 720
 MIN_MS = 60_000
 UNI_FILE = P.ROOT / "state" / "ladder_universe.json"
+UNI_HIST = P.ROOT / "state" / "ladder_universe_hist.jsonl"
 # LT40S (research 2026-12-02, spec research/is3/lt40s_spec.json): a second ladder rule as its own forward shadow book. Same quote/fill/exit rule;
 # universe = volume ranks 1-40 and at most `cap` new fills per minute bar taken in volume-rank order (LT40's form d / LT40O), counted on the
 # minute's hits as research's groupby(time).head(cap) does (a hit skipped for the minimum order still uses a place). No main-book money.
 # LE2 (insilico 12-04, research/is3/le2_*.json): E2d's -50 %/fill was breached on 2025-10-10 (mean mark low of open fills -56 %); uncapped, a full
 # book (19 open) at that loss = 30.7 % of equity at 2.9 % > the 25 % kill. ladder@bn now also takes at most 5 new fills a minute in volume-rank order
 # (max open 9 -> 14.6 % at the observed loss, 26 % if every open fill went to zero); backtest SR 2.36 / 2.02 vs 2.26 / 2.08 uncapped.
-RULES = {ENTRY: {"topn": 20, "cap": 5}, "ladder40@bn": {"topn": 40, "cap": 5}}
+# LE3 b (insilico 12-04, research/is3/le3_b.json; rule = LE2 c's 1.5x headroom, written before the run, applied by the NEXT research session 12-05):
+# ladder@bn per-order size .029 -> .033 under cap 5 (max open 9 x -55.8 % x 3.3 % = 16.6 % < 25 % kill; backtest SR 2.36/2.02, 7.5/10.9 %/yr = the old
+# uncapped live return at about half its stress). ladder40@bn keeps its frozen LT40S size .029 (top-40 observed loss -57.7 %: limit 3.2 %).
+RULES = {ENTRY: {"topn": 20, "cap": 5, "size": 0.033}, "ladder40@bn": {"topn": 40, "cap": 5, "size": SIZE}}
 TOPN_MAX = max(r["topn"] for r in RULES.values())
 FEED_WAIT_S = 3.0            # wait at most this long for late websocket closed bars before REST fallback (the step starts 3 s after the minute)
 FEED_STALE_S = 120           # websocket silent this long -> REST only, and only for ladder@bn's top 20 + held coins (keeps its minute on time)
@@ -293,8 +297,9 @@ class Ladder:
                         out["errors"].append(f"{b}: no mark for a held coin, no ladder fill")
                         continue
                     eq, _ = P.book_equity(self.store, b, m_all)
-                    size, cap = (SIZE * frac, None) if SIZE * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
                     rule = rule_of(b)
+                    rsize = RULES[rule]["size"]
+                    size, cap = (rsize * frac, None) if rsize * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
                     uni = self.universes.get(rule, self.coins)
                     rank = {c: i for i, c in enumerate(uni)}
                     mine = [(c, bid) for c, bid in hits[o] if c in rank]
@@ -370,6 +375,8 @@ def main():
         u["day"] = time.strftime("%Y-%m-%d", time.gmtime())
         UNI_FILE.parent.mkdir(parents=True, exist_ok=True)
         UNI_FILE.write_text(json.dumps(u))
+        with open(UNI_HIST, "a") as fh:      # point-in-time universe per day (12-05: the replay tracker needs the list that was live that day)
+            fh.write(json.dumps(u) + "\n")
         print(json.dumps(u))
         return
     bn = BN(min_interval=float(os.environ.get("KRIPTO_LADDER_INTERVAL", "1.5")))
@@ -378,7 +385,7 @@ def main():
     L = Ladder(store, bn, risk)
     from . import klws
     L.migrate()
-    print(f"ladder started: k={K} through={THROUGH * 1e4:.0f}bp hold={HOLD_MIN}m size={SIZE} slots={SLOTS}", flush=True)
+    print(f"ladder started: k={K} through={THROUGH * 1e4:.0f}bp hold={HOLD_MIN}m size={ {r: v['size'] for r, v in RULES.items()} } slots={SLOTS}", flush=True)
     last_note = ""
     while True:
         try:
