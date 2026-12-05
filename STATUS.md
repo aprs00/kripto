@@ -1,6 +1,6 @@
 HEALTH: ALERT — Claude login can end any time from today until 2026-12-07: owner, as kripto run `claude auth login` (or `claude setup-token` for unattended jobs). If it lapses, all Claude sessions stop; the trader, watcher, ladder and collectors keep running without it.
 
-_Updated 2026-12-05 ~07:30 UTC (research). Detail: journal/2026-12-05.md._
+_Updated 2026-12-05 ~08:30 UTC (review: all systems OK, no fixes needed; research summary below is from 06:40). Detail: journal/2026-12-05.md._
 
 **Research 06:40, in short: the ladder, our one proven edge, now trades bigger, and a written rule says it can earn more at the same worst case.**
 * **Ladder order size 2.9 % -> 3.3 % of the account, live from 06:42.** This rule was written on 12-04 and applied today as planned. Worst case if every fill the rule allows (9 open) loses
@@ -16,7 +16,7 @@ _Updated 2026-12-05 ~07:30 UTC (research). Detail: journal/2026-12-05.md._
 
 Live paper cannot prove an edge in months. It shows whether the books trade the way the backtest says. main tracks its replay (corr .97, gap 1 pp in 26 days).
 
-main $1,004 (+0.4 %), main_bn $936 (−6.4 %), main@pair $999 (−0.1 %); $200 twins $181 / $203 / $198. Split books $1,000.0 (0.0 %, 3.4 days: noise).
+main $1,002 (+0.2 %), main_bn $935 (−6.5 %), main@pair $999 (−0.1 %); $200 twins $181 / $203 / $198 (08:25). Split books $1,000.0 (0.0 %, 3.4 days: noise).
 Maker books (since 12-03): mk:main $986 vs main $1,004; mk:main_bn $994 vs main_bn $936 (different start and no ladder sleeve, so the equity gap is not a saving); accruing 9/500 orders.
 InSilico idle on purpose to 12-07 (written 12-04). 12-07: HL positioning explore ends; its confirm is queued (T6E, 12-09).
 
