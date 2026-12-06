@@ -42,6 +42,15 @@ def wmean(x, w):
     return float(np.average(x[m], weights=w[m])) if m.any() else float("nan")
 
 
+def day_t(h: pd.DataFrame, col: str) -> tuple[float, int]:
+    """Day-clustered t of a notional-weighted signed cost: one weighted mean per UTC day, then mean/se over days."""
+    h = h[h[col].notna()]
+    d = h.groupby(h["ts"].dt.floor("D")).apply(lambda x: wmean(x[col].to_numpy(), x["ntl"].to_numpy()), include_groups=False).dropna()
+    if len(d) < 3 or d.std(ddof=1) == 0:
+        return float("nan"), len(d)
+    return float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))), len(d)
+
+
 def main():
     since = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv else "2026-11-01"
     c = sqlite3.connect(f"file:{P.DB}?mode=ro", uri=True)
@@ -86,7 +95,14 @@ def main():
         for b, h in g.groupby("bucket", observed=True):
             hn = h["ntl"].to_numpy()
             print(f"   ADV {b:>8s}: fills {len(h):4d}  live slip {wmean(h['slip_bps'].to_numpy(), hn):5.1f}  model {wmean(h['model'].to_numpy(), hn):5.1f}"
-                  f"  p90 live {np.nanpercentile(h['slip_bps'], 90):5.1f}  drift {wmean(h['drift'].to_numpy(), hn):+6.1f}")
+                  f"  p90 live {np.nanpercentile(h['slip_bps'], 90):5.1f}  drift {wmean(h['drift'].to_numpy(), hn):+6.1f}"
+                  f" (day-t {day_t(h, 'drift')[0]:+.1f}, {day_t(h, 'drift')[1]} d)")
+        g["cost_usd"] = (g["slip_bps"] + g["drift"].fillna(0)) * g["ntl"] / 1e4
+        top = g.groupby("coin")["cost_usd"].sum().sort_values(ascending=False)
+        tot = g["cost_usd"].sum()
+        print(f"   slip+drift ${tot:.2f} total (day-t of drift {day_t(g, 'drift')[0]:+.1f}); top coins: "
+              + ", ".join(f"{k} ${x:.2f}" for k, x in top.head(4).items())
+              + f"; without the top 3: {wmean((g['slip_bps'] + g['drift']).where(~g['coin'].isin(top.index[:3])).to_numpy(), g['ntl'].to_numpy()):.1f} bp")
         day = g.groupby(g["ts"].dt.floor("D")).apply(lambda x: pd.Series({"slip": wmean(x["slip_bps"].to_numpy(), x["ntl"].to_numpy()),
                                                                           "model": wmean(x["model"].to_numpy(), x["ntl"].to_numpy())}), include_groups=False)
         print("   by day (live/model): " + " ".join(f"{d:%m-%d} {r.slip:.1f}/{r.model:.1f}" for d, r in day.iterrows()))

@@ -1,8 +1,8 @@
 {
  "registered": "2026-12-02 00:00:00+00:00",
- "through": "2026-12-05 06:43:00+00:00",
+ "through": "2026-12-06 07:12:00+00:00",
  "fills": 7,
- "fills_per_day": 2.33,
+ "fills_per_day": 1.75,
  "mean_net_bp": -335.5,
  "median_net_bp": -21.0,
  "book_ret_pct": -0.68,

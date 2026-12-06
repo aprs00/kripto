@@ -53,6 +53,8 @@ def live_universe(c, venue: str) -> list[str]:
     coin any book of that venue ever traded."""
     traded = set(pd.read_sql("select distinct coin from fills", c)["coin"])
     if venue == "pair":   # LVP 11-28: HL coins with a Binance live file (venue_pair.run's list, before its exchangeInfo filter)
+        # PCS 12-06: live candidates are now the HL universe with a Binance perp (no Binance top-list filter); this replay keeps every coin with both
+        # files (a superset; fspread_hold's own top_n liquidity rank selects). Approximation: the HL universe is per day in live, one set here.
         from kripto import venue_pair
         return sorted(f.stem for f in venue_pair.HL_CANDLES.glob("*.parquet") if (venue_bn.LIVE_DIR / f"{data.hl_to_bn(f.stem)}.parquet").exists())
     if venue == "bn":

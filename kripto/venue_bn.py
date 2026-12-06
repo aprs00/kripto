@@ -81,6 +81,13 @@ def refresh(bn: BN, filters: dict, held: set[str], history_days: int = P.HISTORY
     if "BTC" not in coins:
         coins.append("BTC")  # beta reference for the hedged strategies
     coins = list(dict.fromkeys(coins + sorted(c for c in set(held) | set(extra) if c in filters)))
+    refresh_klines(bn, coins, history_days)
+    return coins
+
+
+def refresh_klines(bn: BN, coins: list[str], history_days: int = P.HISTORY_DAYS) -> None:
+    """Incremental 4h kline cache on disk for `coins` (Binance names). Used by `refresh` (the venue's universe) and, since the
+    2026-12-06 retro (PCS), by venue_pair for pair candidates outside Binance's top-volume list (their files went stale while out of it)."""
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
     floor_ms = int((pd.Timestamp.now("UTC") - pd.Timedelta(days=history_days + 10)).timestamp() * 1000)
     for c in coins:
@@ -108,7 +115,6 @@ def refresh(bn: BN, filters: dict, held: set[str], history_days: int = P.HISTORY
         tmp = f.with_suffix(".tmp")
         d.to_parquet(tmp)
         tmp.replace(f)
-    return coins
 
 
 def funding_cache_refresh(bn: BN, names: list[str], dirpath, to_symbol=None, now_ms: int | None = None,

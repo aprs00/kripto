@@ -262,8 +262,11 @@ def run(store: P.Store, cfg: dict, risk: dict, hl, bn_run: dict, hl_marks: dict,
     entries = {n: sc for n, sc in cfg.items() if P.venue_of(sc) == "pair"}
     bn, filters = bn_run["bn"], bn_run["filters"]
     held = {leg(c)[0] for b, c in store.q("select book, coin from positions where size!=0") if P.book_venue(b) == "pair"}
-    bn_names = set(bn_run["coins"])
-    coins = sorted({c for c in hl_coins if data.hl_to_bn(c) in bn_names and data.hl_to_bn(c) in filters} | held)
+    # PCS (retro 2026-12-06): candidates = every HL-universe coin with a Binance perp, NOT only those also in Binance's top-volume list.
+    # fspread_hold is path-dependent (hysteresis + slots), so a column set that changed with Binance's daily volume ranks re-derived a
+    # different held set each day: live opened STRK for one day (12-04) and kept GRAM 9 days the signal had dropped; main@pair turned over
+    # .73 vs its replay's .16 in 6 days. The strategy's own top_n liquidity rank still selects what trades.
+    coins = sorted({c for c in hl_coins if data.hl_to_bn(c) in filters} | held)
     marks = pair_marks(hl_marks, bn_run["marks"], coins)
     now = now or pd.Timestamp.now("UTC")
     day = str((now - pd.Timedelta(days=1)).floor("1D"))          # the latest closed day
@@ -279,6 +282,12 @@ def run(store: P.Store, cfg: dict, risk: dict, hl, bn_run: dict, hl_marks: dict,
 
     strat_w, last_bar = {}, day
     if due:
+        extra = sorted({data.hl_to_bn(c) for c in coins} - set(bn_run["coins"]))
+        if extra:   # PCS: Binance klines of candidates outside the venue's universe (incremental, one small request each, once a day)
+            try:
+                V.refresh_klines(bn, extra)
+            except Exception as e:
+                store.event("WARN", f"pair venue: kline refresh for {len(extra)} non-universe coins failed: {e!r}")
         panel = live_panel(coins, now)
         if panel and str(panel["close"].index[-1]) == day:
             strat_w = P.compute_targets(store, entries, panel, day)

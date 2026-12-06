@@ -420,3 +420,13 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   is3_lrp.pit_universe() reads the list live that day (recomputed from bnall through day-2 before history exists) and labels such rows "outside that day's universe".
   Same family as LVB's point-in-time universe table: a tracker must replay the inputs live had THAT day. Also: ladder sizes are now per rule (RULES[...]['size']),
   so a size change for one ladder book can no longer silently resize the frozen forward book (ladder40 shared the SIZE constant until today).
+* 2026-12-06 retro (RLS). **One script for the Sunday ledgers** (`scripts/retro_ledgers.sh`, logs/retro/<date>/summary.txt). The retro prompt had grown to ~17 hand-typed
+  ledger commands (maker x6, squeeze, ladder x2, event ledgers x4, split, delisting x2, live_vs_backtest x2, bnall + forward_score); each retro retyped them and any one could
+  be skipped silently. Now one background job runs them in order, one summary line per tool; prompts/research.md says to start it first. Also: scripts/cost_calibration prints a
+  day-clustered t for drift and the top coin contributions (the 11-25 C1 verdict rested on a hand-found XTEN; a bucket mean of +35 bp read alone looked like a model failure, day-t 1.1).
+  Weekly evidence of last week's fixes: idle_ok (12-02) stopped the idle-queue watchdog reviews (5 in 11-30..12-02, 1 since, at its expiry); twin_check sleeve fixes (12-03, 12-04)
+  each cost one watchdog review: a new overlay rule (ladder sleeves) needs its twin_check case written in the same commit as the rule.
+* 2026-12-06 retro (PCS). **A path-dependent rule needs a stable input set.** fspread_hold's hysteresis state was re-derived daily from a panel whose columns followed
+  Binance's top-volume list; live churned pairs the replay never traded (turnover 4.5x replay). Lesson for any stateful rule (hysteresis, slots, holding periods): its live
+  candidate set must not change with an unrelated daily ranking, and data for every candidate must be refreshed whether or not it is in another book's universe.
+  Caught by the retro's live_vs_backtest turnover column, not by returns (te 2.5 bp/day looked fine): read turnover and cost ratios, not only corr and return gap.

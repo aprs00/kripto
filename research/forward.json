@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:18Z",
+ "updated": "2026-12-06T07:04Z",
  "rows": [
   {
    "strategy": "carry",
@@ -11,10 +11,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": 1.349,
    "file": "20261108-1540_carry_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0037,
    "sharpe": null
   },
   {
@@ -29,10 +29,10 @@
    "registered": "2026-11-08 15:43:00+00:00",
    "backtest_oos_sharpe": 0.453,
    "file": "20261108-1543_carry_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0652,
    "sharpe": null
   },
   {
@@ -45,10 +45,10 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": 0.65,
    "file": "20261109-0646_carry_trend_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 130,
+   "days": 21.7,
+   "ret": 0.0129,
    "sharpe": null
   },
   {
@@ -62,10 +62,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": -0.384,
    "file": "20261108-1540_funding_contra_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0424,
    "sharpe": null
   },
   {
@@ -79,10 +79,10 @@
    "registered": "2026-11-09 06:41:00+00:00",
    "backtest_oos_sharpe": -0.416,
    "file": "20261109-0641_funding_contra_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 130,
+   "days": 21.7,
+   "ret": -0.0285,
    "sharpe": null
   },
   {
@@ -95,10 +95,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": -0.023,
    "file": "20261108-1540_lowvol_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0361,
    "sharpe": null
   },
   {
@@ -111,10 +111,10 @@
    "registered": "2026-11-09 19:05:17+00:00",
    "backtest_oos_sharpe": -1.133,
    "file": "20261109-190517_199817_resrev_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 127,
+   "days": 21.2,
+   "ret": 0.0103,
    "sharpe": null
   },
   {
@@ -132,10 +132,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": 1.261,
    "file": "20261108-1540_tsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": 0.1062,
    "sharpe": null
   },
   {
@@ -154,10 +154,10 @@
    "registered": "2026-11-08 15:43:00+00:00",
    "backtest_oos_sharpe": 1.032,
    "file": "20261108-1543_tsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": 0.0924,
    "sharpe": null
   },
   {
@@ -176,10 +176,10 @@
    "registered": "2026-11-08 17:45:00+00:00",
    "backtest_oos_sharpe": 1.311,
    "file": "20261108-1745_tsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 133,
+   "days": 22.2,
+   "ret": 0.1017,
    "sharpe": null
   },
   {
@@ -200,10 +200,10 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": 1.077,
    "file": "20261109-0646_tsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 130,
+   "days": 21.7,
+   "ret": 0.0791,
    "sharpe": null
   },
   {
@@ -216,10 +216,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": 0.631,
    "file": "20261108-1540_xsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0908,
    "sharpe": null
   },
   {
@@ -232,10 +232,10 @@
    "registered": "2026-11-09 06:41:00+00:00",
    "backtest_oos_sharpe": 0.548,
    "file": "20261109-0641_xsmom_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 130,
+   "days": 21.7,
+   "ret": -0.0591,
    "sharpe": null
   },
   {
@@ -248,10 +248,10 @@
    "registered": "2026-11-08 15:40:00+00:00",
    "backtest_oos_sharpe": -1.571,
    "file": "20261108-1540_xsrev_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 134,
+   "days": 22.3,
+   "ret": -0.0455,
    "sharpe": null
   },
   {
@@ -264,10 +264,10 @@
    "registered": "2026-11-09 06:40:00+00:00",
    "backtest_oos_sharpe": -1.811,
    "file": "20261109-0640_xsrev_bn.json",
-   "data_end": "2026-10-31 20:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
-   "ret": 0.0,
+   "data_end": "2026-11-30 20:00:00+00:00",
+   "bars": 130,
+   "days": 21.7,
+   "ret": 0.0095,
    "sharpe": null
   },
   {
@@ -281,9 +281,9 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": -0.183,
    "file": "20261109-0646_listing_short_bn_1d.json",
-   "data_end": "2026-10-31 00:00:00+00:00",
-   "bars": 0,
-   "days": 0.0,
+   "data_end": "2026-11-30 00:00:00+00:00",
+   "bars": 21,
+   "days": 21.0,
    "ret": 0.0,
    "sharpe": null
   },
@@ -296,10 +296,29 @@
    "registered": "2026-11-09 17:28:40+00:00",
    "backtest_oos_sharpe": 1.021,
    "file": "20261109-172840_2979611_blend_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.0077,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.1285,
+   "sharpe": null
+  },
+  {
+   "strategy": "blend",
+   "dataset": "bnall_1d",
+   "params": {
+    "components": {
+     "carry_trend": {},
+     "carry": {},
+     "xsmom": {}
+    }
+   },
+   "registered": "2026-11-30 06:41:39+00:00",
+   "backtest_oos_sharpe": 1.68,
+   "file": "20261130-064139_273350_blend_bnall_1d.json",
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 5,
+   "days": 5.0,
+   "ret": 0.0069,
    "sharpe": null
   },
   {
@@ -311,10 +330,26 @@
    "registered": "2026-11-10 06:43:18+00:00",
    "backtest_oos_sharpe": 1.161,
    "file": "20261110-064318_3366398_blend_nested_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 18,
-   "days": 18.0,
-   "ret": -0.0886,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 25,
+   "days": 25.0,
+   "ret": -0.0892,
+   "sharpe": null
+  },
+  {
+   "strategy": "blend_nested",
+   "dataset": "bnall_1d",
+   "params": {
+    "top": 3,
+    "select": "combo"
+   },
+   "registered": "2026-11-30 06:43:45+00:00",
+   "backtest_oos_sharpe": 1.42,
+   "file": "20261130-064345_274849_blend_nested_bnall_1d.json",
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 5,
+   "days": 5.0,
+   "ret": 0.066,
    "sharpe": null
   },
   {
@@ -327,10 +362,10 @@
    "registered": "2026-11-26 07:04:38+00:00",
    "backtest_oos_sharpe": 1.296,
    "file": "20261126-070438_1724597_carry_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 2,
-   "days": 2.0,
-   "ret": -0.0125,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 9,
+   "days": 9.0,
+   "ret": -0.0136,
    "sharpe": null
   },
   {
@@ -343,10 +378,10 @@
    "registered": "2026-11-26 07:04:20+00:00",
    "backtest_oos_sharpe": 1.443,
    "file": "20261126-070420_1724598_carry_trend_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 2,
-   "days": 2.0,
-   "ret": -0.0103,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 9,
+   "days": 9.0,
+   "ret": -0.0004,
    "sharpe": null
   },
   {
@@ -360,10 +395,10 @@
    "registered": "2026-11-09 19:44:29+00:00",
    "backtest_oos_sharpe": 1.127,
    "file": "20261109-194429_316700_flow_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.018,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.0557,
    "sharpe": null
   },
   {
@@ -377,10 +412,43 @@
    "registered": "2026-11-09 23:29:29+00:00",
    "backtest_oos_sharpe": 1.416,
    "file": "20261109-232929_957832_flow_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.0809,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.0161,
+   "sharpe": null
+  },
+  {
+   "strategy": "flow",
+   "dataset": "bnall_1d",
+   "params": {
+    "lookback": 3,
+    "cap": 0.05
+   },
+   "registered": "2026-11-30 06:41:00+00:00",
+   "backtest_oos_sharpe": 1.32,
+   "file": "20261130-064100_273349_flow_bnall_1d.json",
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 5,
+   "days": 5.0,
+   "ret": 0.0262,
+   "sharpe": null
+  },
+  {
+   "strategy": "flow",
+   "dataset": "bnall_1d",
+   "params": {
+    "lookback": 3,
+    "cap": 0.05,
+    "fund_resid": true
+   },
+   "registered": "2026-11-30 06:42:51+00:00",
+   "backtest_oos_sharpe": 1.055,
+   "file": "20261130-064251_274493_flow_bnall_1d.json",
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 5,
+   "days": 5.0,
+   "ret": 0.024,
    "sharpe": null
   },
   {
@@ -394,10 +462,10 @@
    "registered": "2026-11-09 07:12:50+00:00",
    "backtest_oos_sharpe": 1.076,
    "file": "20261109-071250_2677722_listing_short_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.0438,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.0612,
    "sharpe": null
   },
   {
@@ -410,10 +478,10 @@
    "registered": "2026-11-09 19:44:25+00:00",
    "backtest_oos_sharpe": -0.845,
    "file": "20261109-194425_316701_resrev_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.0411,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.0039,
    "sharpe": null
   },
   {
@@ -427,10 +495,10 @@
    "registered": "2026-11-15 16:38:03+00:00",
    "backtest_oos_sharpe": -0.437,
    "file": "20261115-163803_220302_spike_high_short_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 13,
-   "days": 13.0,
-   "ret": 0.0747,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 20,
+   "days": 20.0,
+   "ret": -0.0928,
    "sharpe": null
   },
   {
@@ -448,10 +516,10 @@
    "registered": "2026-11-09 07:12:51+00:00",
    "backtest_oos_sharpe": 0.968,
    "file": "20261109-071251_2677723_tsmom_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.1233,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.2004,
    "sharpe": null
   },
   {
@@ -469,10 +537,10 @@
    "registered": "2026-11-25 06:42:33+00:00",
    "backtest_oos_sharpe": 0.792,
    "file": "20261125-064233_1080914_tsmom_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 3,
-   "days": 3.0,
-   "ret": 0.0048,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 10,
+   "days": 10.0,
+   "ret": 0.0939,
    "sharpe": null
   },
   {
@@ -485,10 +553,10 @@
    "registered": "2026-11-09 07:12:54+00:00",
    "backtest_oos_sharpe": 1.27,
    "file": "20261109-071254_2677724_xsmom_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.17,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.0863,
    "sharpe": null
   },
   {
@@ -501,10 +569,10 @@
    "registered": "2026-11-09 23:28:54+00:00",
    "backtest_oos_sharpe": 1.343,
    "file": "20261109-232854_955171_xsmom_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.0699,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.023,
    "sharpe": null
   },
   {
@@ -517,10 +585,10 @@
    "registered": "2026-11-25 06:41:55+00:00",
    "backtest_oos_sharpe": 1.271,
    "file": "20261125-064155_1080913_xsmom_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 3,
-   "days": 3.0,
-   "ret": 0.0231,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 10,
+   "days": 10.0,
+   "ret": 0.0776,
    "sharpe": null
   },
   {
@@ -534,10 +602,10 @@
    "registered": "2026-11-09 17:28:45+00:00",
    "backtest_oos_sharpe": 1.365,
    "file": "20261109-172845_2979610_xsmom_k_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": -0.1088,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": -0.0354,
    "sharpe": null
   },
   {
@@ -551,10 +619,10 @@
    "registered": "2026-11-09 23:29:01+00:00",
    "backtest_oos_sharpe": 1.124,
    "file": "20261109-232901_955173_xsmom_k_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.0043,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.0685,
    "sharpe": null
   },
   {
@@ -568,10 +636,10 @@
    "registered": "2026-11-25 06:41:55+00:00",
    "backtest_oos_sharpe": 0.987,
    "file": "20261125-064155_1080914_xsmom_k_bnall_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 3,
-   "days": 3.0,
-   "ret": -0.0249,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 10,
+   "days": 10.0,
+   "ret": 0.0466,
    "sharpe": null
   },
   {
@@ -584,10 +652,10 @@
    "registered": "2026-11-08 15:55:00+00:00",
    "backtest_oos_sharpe": -0.579,
    "file": "20261108-1555_carry_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 124,
-   "days": 20.7,
-   "ret": -0.0092,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 166,
+   "days": 27.7,
+   "ret": -0.0756,
    "sharpe": null
   },
   {
@@ -602,10 +670,10 @@
    "registered": "2026-11-09 06:41:00+00:00",
    "backtest_oos_sharpe": -1.046,
    "file": "20261109-0641_carry_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": -0.0239,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": -0.2884,
    "sharpe": null
   },
   {
@@ -618,10 +686,10 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": -0.876,
    "file": "20261109-0646_carry_trend_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": -0.0634,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": -0.0445,
    "sharpe": null
   },
   {
@@ -635,10 +703,10 @@
    "registered": "2026-11-09 06:41:00+00:00",
    "backtest_oos_sharpe": -0.808,
    "file": "20261109-0641_funding_contra_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": -0.0291,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": 0.015,
    "sharpe": null
   },
   {
@@ -651,10 +719,10 @@
    "registered": "2026-11-09 06:41:00+00:00",
    "backtest_oos_sharpe": -0.243,
    "file": "20261109-0641_lowvol_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": -0.047,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": -0.1019,
    "sharpe": null
   },
   {
@@ -667,10 +735,10 @@
    "registered": "2026-11-09 19:05:17+00:00",
    "backtest_oos_sharpe": -0.182,
    "file": "20261109-190517_199816_resrev_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 117,
-   "days": 19.5,
-   "ret": -0.0349,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 159,
+   "days": 26.5,
+   "ret": -0.1108,
    "sharpe": null
   },
   {
@@ -688,10 +756,10 @@
    "registered": "2026-11-08 15:41:00+00:00",
    "backtest_oos_sharpe": 0.546,
    "file": "20261108-1541_tsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 124,
-   "days": 20.7,
-   "ret": 0.123,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 166,
+   "days": 27.7,
+   "ret": 0.193,
    "sharpe": null
   },
   {
@@ -711,10 +779,10 @@
    "registered": "2026-11-08 15:43:00+00:00",
    "backtest_oos_sharpe": 0.509,
    "file": "20261108-1543_tsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 124,
-   "days": 20.7,
-   "ret": 0.1443,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 166,
+   "days": 27.7,
+   "ret": 0.2214,
    "sharpe": null
   },
   {
@@ -726,10 +794,10 @@
    "registered": "2026-11-08 17:45:00+00:00",
    "backtest_oos_sharpe": 0.617,
    "file": "20261108-1745_tsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 123,
-   "days": 20.5,
-   "ret": 0.1238,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 165,
+   "days": 27.5,
+   "ret": 0.1993,
    "sharpe": null
   },
   {
@@ -748,10 +816,10 @@
    "registered": "2026-11-09 06:40:00+00:00",
    "backtest_oos_sharpe": 0.426,
    "file": "20261109-0640_tsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": 0.1025,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": 0.1744,
    "sharpe": null
   },
   {
@@ -773,10 +841,10 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": 0.571,
    "file": "20261109-0646_tsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": 0.105,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": 0.1952,
    "sharpe": null
   },
   {
@@ -789,10 +857,10 @@
    "registered": "2026-11-08 15:41:00+00:00",
    "backtest_oos_sharpe": 0.708,
    "file": "20261108-1541_xsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 124,
-   "days": 20.7,
-   "ret": -0.0049,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 166,
+   "days": 27.7,
+   "ret": 0.0203,
    "sharpe": null
   },
   {
@@ -805,10 +873,10 @@
    "registered": "2026-11-08 17:45:00+00:00",
    "backtest_oos_sharpe": 1.373,
    "file": "20261108-1745_xsmom_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 123,
-   "days": 20.5,
-   "ret": -0.0094,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 165,
+   "days": 27.5,
+   "ret": 0.0168,
    "sharpe": null
   },
   {
@@ -821,10 +889,10 @@
    "registered": "2026-11-09 06:40:00+00:00",
    "backtest_oos_sharpe": -2.661,
    "file": "20261109-0640_xsrev_hl.json",
-   "data_end": "2026-11-29 04:00:00+00:00",
-   "bars": 120,
-   "days": 20.0,
-   "ret": -0.0558,
+   "data_end": "2026-12-06 04:00:00+00:00",
+   "bars": 162,
+   "days": 27.0,
+   "ret": -0.2197,
    "sharpe": null
   },
   {
@@ -836,10 +904,52 @@
    "registered": "2026-11-09 17:28:18+00:00",
    "backtest_oos_sharpe": 1.566,
    "file": "20261109-172818_2979611_blend_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": 0.0671,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": 0.2119,
+   "sharpe": null
+  },
+  {
+   "strategy": "blend",
+   "dataset": "hl_1d",
+   "params": {
+    "components": {
+     "listing_short": {},
+     "lowvol": {},
+     "tsmom": {}
+    },
+    "slow_lam": 0.33
+   },
+   "registered": "2026-11-30 06:42:14+00:00",
+   "backtest_oos_sharpe": 1.644,
+   "file": "20261130-064214_274126_blend_hl_1d.json",
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 6,
+   "days": 6.0,
+   "ret": 0.0396,
+   "sharpe": null
+  },
+  {
+   "strategy": "blend",
+   "dataset": "hl_1d",
+   "params": {
+    "components": {
+     "listing_short": {},
+     "lowvol": {},
+     "tsmom": {
+      "top_n": 10
+     }
+    },
+    "slow_lam": 0.33
+   },
+   "registered": "2026-11-30 06:44:19+00:00",
+   "backtest_oos_sharpe": 1.596,
+   "file": "20261130-064419_275344_blend_hl_1d.json",
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 6,
+   "days": 6.0,
+   "ret": 0.0573,
    "sharpe": null
   },
   {
@@ -851,10 +961,10 @@
    "registered": "2026-11-10 06:42:40+00:00",
    "backtest_oos_sharpe": 1.874,
    "file": "20261110-064240_3366397_blend_nested_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.041,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.0573,
    "sharpe": null
   },
   {
@@ -867,10 +977,10 @@
    "registered": "2026-11-28 06:43:23+00:00",
    "backtest_oos_sharpe": 1.819,
    "file": "20261128-064323_3063918_blend_nested_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 1,
-   "days": 1.0,
-   "ret": -0.0005,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 8,
+   "days": 8.0,
+   "ret": 0.0145,
    "sharpe": null
   },
   {
@@ -884,10 +994,10 @@
    "registered": "2026-11-09 06:46:00+00:00",
    "backtest_oos_sharpe": 0.753,
    "file": "20261109-0646_listing_short_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": -0.0066,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": 0.0177,
    "sharpe": null
   },
   {
@@ -900,10 +1010,10 @@
    "registered": "2026-11-09 19:44:33+00:00",
    "backtest_oos_sharpe": -0.592,
    "file": "20261109-194433_317825_resrev_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": -0.0102,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": -0.0626,
    "sharpe": null
   },
   {
@@ -917,10 +1027,10 @@
    "registered": "2026-11-15 16:37:51+00:00",
    "backtest_oos_sharpe": -0.263,
    "file": "20261115-163751_220303_spike_high_short_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 14,
-   "days": 14.0,
-   "ret": 0.0659,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 21,
+   "days": 21.0,
+   "ret": -0.0331,
    "sharpe": null
   },
   {
@@ -938,10 +1048,10 @@
    "registered": "2026-11-09 23:28:32+00:00",
    "backtest_oos_sharpe": 0.083,
    "file": "20261109-232832_955171_tsmom_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": 0.1087,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": 0.202,
    "sharpe": null
   },
   {
@@ -954,10 +1064,10 @@
    "registered": "2026-11-09 23:28:33+00:00",
    "backtest_oos_sharpe": -0.086,
    "file": "20261109-232833_955173_xsmom_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": -0.0021,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": 0.0543,
    "sharpe": null
   },
   {
@@ -971,10 +1081,10 @@
    "registered": "2026-11-09 17:28:20+00:00",
    "backtest_oos_sharpe": 0.554,
    "file": "20261109-172820_2979609_xsmom_k_hl_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": 0.0074,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": 0.0817,
    "sharpe": null
   },
   {
@@ -988,10 +1098,10 @@
    "registered": "2026-11-09 23:06:48+00:00",
    "backtest_oos_sharpe": 0.029,
    "file": "20261109-230648_1058070_flow_hlx_1d.json",
-   "data_end": "2026-11-29 00:00:00+00:00",
-   "bars": 20,
-   "days": 20.0,
-   "ret": -0.0442,
+   "data_end": "2026-12-06 00:00:00+00:00",
+   "bars": 27,
+   "days": 27.0,
+   "ret": -0.031,
    "sharpe": null
   },
   {
@@ -1004,10 +1114,10 @@
    "registered": "2026-11-09 23:06:55+00:00",
    "backtest_oos_sharpe": -1.42,
    "file": "20261109-230655_1058504_fspread_pair_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 19,
-   "days": 19.0,
-   "ret": 0.0298,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 26,
+   "days": 26.0,
+   "ret": 0.0264,
    "sharpe": null
   },
   {
@@ -1020,10 +1130,10 @@
    "registered": "2026-11-10 06:52:06+00:00",
    "backtest_oos_sharpe": 1.262,
    "file": "20261110-065206_3371528_fspread_hold_pair_1d.json",
-   "data_end": "2026-11-28 00:00:00+00:00",
-   "bars": 18,
-   "days": 18.0,
-   "ret": 0.0021,
+   "data_end": "2026-12-05 00:00:00+00:00",
+   "bars": 25,
+   "days": 25.0,
+   "ret": 0.0029,
    "sharpe": null
   }
  ]

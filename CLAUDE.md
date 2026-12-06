@@ -207,6 +207,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
+scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday: every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
 ```
 
 ## Venues
@@ -278,6 +279,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
 * **No unwritten hold-backs** (design.md §4): a strategy that passes every written clause trades; run `scripts.held_back`. Write the advocate's case before leaving one out.
 * **A $200 number needs its deployed share:** min orders (HL $10, BN per symbol: BTC $50) leave the $200 twins mostly cash (11-28: small:main = BTC only,
   small:main_bn 3 of 31 names). Quote `small_acct_min` + `small_deployed`, never the one-band `small_acct` alone; check twins with `live_vs_backtest --main`.
+* **A path-dependent rule (hysteresis, slots, holding periods) needs a stable live candidate set** (12-06 PCS: the pair book's coins followed Binance's daily volume list; turnover 4.5x its replay). In live_vs_backtest read the turnover and cost columns, not only corr and the return gap.
 * **Report honestly and completely:** gross, costs, turnover and funding separately; simple-return mean AND median with the funding sign; day-clustered t and
   top-3-day share for events; worst stress and the $200 account next to every Sharpe. Distinguish "dead" from "dead at taker costs".
 * **A forward clause needs its power first** (11-28 PRBF/FJP): before writing 'keep if live X', compute X's chance of failing by luck and its MDE from the backtest's

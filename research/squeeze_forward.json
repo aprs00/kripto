@@ -35,6 +35,15 @@
    ]
   },
   {
+   "book": "mk:main_bn",
+   "events": 0,
+   "coins": 0,
+   "saved_usd": 0,
+   "saved_pct_start_equity": 0.0,
+   "missing_bars": [],
+   "by_coin": []
+  },
+  {
    "book": "shadow:blend@bn",
    "events": 2,
    "coins": 1,
@@ -120,6 +129,15 @@
   },
   {
    "book": "shadow:flow@bn",
+   "events": 0,
+   "coins": 0,
+   "saved_usd": 0,
+   "saved_pct_start_equity": 0.0,
+   "missing_bars": [],
+   "by_coin": []
+  },
+  {
+   "book": "shadow:ladder40@bn",
    "events": 0,
    "coins": 0,
    "saved_usd": 0,
@@ -274,6 +292,15 @@
    "by_coin": []
   },
   {
+   "book": "small:ladder40@bn",
+   "events": 0,
+   "coins": 0,
+   "saved_usd": 0,
+   "saved_pct_start_equity": 0.0,
+   "missing_bars": [],
+   "by_coin": []
+  },
+  {
    "book": "small:ladder@bn",
    "events": 0,
    "coins": 0,
@@ -284,6 +311,15 @@
   },
   {
    "book": "small:main_bn",
+   "events": 0,
+   "coins": 0,
+   "saved_usd": 0,
+   "saved_pct_start_equity": 0.0,
+   "missing_bars": [],
+   "by_coin": []
+  },
+  {
+   "book": "small:split@bn",
    "events": 0,
    "coins": 0,
    "saved_usd": 0,
@@ -335,6 +371,15 @@
   },
   {
    "book": "small:xsmom_k@bn",
+   "events": 0,
+   "coins": 0,
+   "saved_usd": 0,
+   "saved_pct_start_equity": 0.0,
+   "missing_bars": [],
+   "by_coin": []
+  },
+  {
+   "book": "split@bn",
    "events": 0,
    "coins": 0,
    "saved_usd": 0,

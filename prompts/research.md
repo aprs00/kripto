@@ -72,6 +72,9 @@ Time budget: ~90–120 minutes of wall clock. Heavy compute with `nice -n 19`.
    run the trader if you changed kripto/ code, commit, push.
 
 WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
+* **First, start every ledger below in one background job:** `scripts/retro_ledgers.sh --since-shadows <last alloc change> --since-main <last main_scale change>`
+  (runs each ledger, cost_calibration, live_vs_backtest, the bnall download and forward_score in order, ~30-40 min; one line per tool in
+  logs/retro/<date>/summary.txt, full output beside it). Read the outputs from there while you do the audits; the bullets below say how to judge each.
 * Progress: what did we learn this week? Is the main book any closer to having an edge? Look at the trend in
   findings.md and the live shadow books.
 * Direction: are we stuck polishing one idea? What are the 2–3 most promising directions overall, including

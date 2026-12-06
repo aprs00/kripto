@@ -1,6 +1,23 @@
 {
  "registered": "2026-12-01T19:37Z",
  "replay": {
-  "days": 0
+  "days": 5,
+  "from": "2026-12-01",
+  "ret%": 3.17,
+  "SR": 7.54,
+  "dd_now%": 0.0,
+  "kill_fired": false,
+  "transfers": 0,
+  "hl_share": 0.505
+ },
+ "live_virtual": {
+  "days": 4,
+  "from": "2026-12-03",
+  "ret%": -0.34,
+  "SR": -0.74,
+  "dd_now%": -2.1,
+  "kill_fired": false,
+  "transfers": 0,
+  "hl_share": 0.516
  }
 }

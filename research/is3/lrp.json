@@ -13,21 +13,21 @@
   "HYPE",
   "INIT",
   "JCT",
+  "LINK",
   "MMT",
   "NEAR",
   "SOL",
   "SUI",
-  "TRUMP",
   "UNI",
   "XRP",
   "ZEC"
  ],
  "window": [
   "2026-11-24 13:00:00+00:00",
-  "2026-12-05 06:46:00+00:00"
+  "2026-12-06 06:41:00+00:00"
  ],
- "replay_events": 14,
- "replay_kept": 13,
+ "replay_events": 15,
+ "replay_kept": 14,
  "live_fills": 12,
  "matched": 12,
  "rows": [
@@ -170,6 +170,14 @@
    "live_net_bp": -260.0,
    "px_vs_quote_bp": 0.0,
    "replay_net_bp": -307.7
+  },
+  {
+   "time": "2026-12-04 22:47:00+00:00",
+   "coin": "LINK",
+   "where": "replay_only",
+   "quote": 7.372659949461495,
+   "h60_bp": 210.7,
+   "cause": "outside that day's universe (expected)"
   },
   {
    "time": "2026-12-04 22:47:00+00:00",

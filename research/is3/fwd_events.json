@@ -1,15 +1,25 @@
 {
  "from": "2026-12-01",
- "end_excl": "2026-11-30",
+ "end_excl": "2026-12-06",
  "known_answer_mode": false,
  "V1E_thin_fade_h180": {
-  "n": 0,
-  "note": "too few events",
+  "n": 31,
+  "days": 5,
+  "mean_bp": -101.18,
+  "median_bp": -15.34,
+  "p": 0.37362637362637363,
+  "mde80_bp": 294.71,
+  "mean_ex_top3_bp": -200.3,
   "verdict_at_n": 400
  },
  "L2_tail_heavy_fade_5m": {
-  "n": 0,
-  "note": "too few events",
+  "n": 15,
+  "days": 3,
+  "mean_bp": -186.77,
+  "median_bp": -91.58,
+  "p": 0.04095904095904096,
+  "mde80_bp": 299.23,
+  "mean_ex_top3_bp": null,
   "verdict_at_n": 300
  }
 }

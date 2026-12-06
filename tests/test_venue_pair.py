@@ -268,3 +268,17 @@ def test_small_pair_book_rounds_both_legs_up_end_to_end(env):
     pos = {c: s for c, s in store.positions("small:main@pair").items() if abs(s) > 0}
     assert set(pos) == {"AAA@hl", "AAA@bn"} and pos["AAA@hl"] < 0 < pos["AAA@bn"]
     assert pos["AAA@bn"] == pytest.approx(-pos["AAA@hl"], rel=0.05)
+
+
+def test_pair_candidates_do_not_depend_on_binance_top_volume_list(env, monkeypatch):
+    """PCS (retro 2026-12-06): a coin in the HL universe with a Binance perp is a pair candidate even when it is outside Binance's
+    top-volume list that day (fspread_hold is path-dependent; a daily-changing column set churned live main@pair), and its Binance
+    klines are refreshed before the daily panel is built."""
+    store, cfg, risk, bn_run = env
+    bn_run = dict(bn_run, coins=["BBB"])            # AAA and 1000PEPE dropped out of Binance's top list today
+    called = []
+    monkeypatch.setattr(V, "refresh_klines", lambda bn, coins, *a, **k: called.append(sorted(coins)))
+    VP.run(store, cfg, risk, FakeHL(), bn_run, dict(PX), {"AAA": 2, "BBB": 2, "kPEPE": 0}, list(PX), now=NOW)
+    pos = store.positions("shadow:fspread_hold@pair")
+    assert set(pos) == {"AAA@hl", "AAA@bn"} and pos["AAA@hl"] < 0 < pos["AAA@bn"]
+    assert called == [["1000PEPE", "AAA"]]

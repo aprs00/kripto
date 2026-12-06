@@ -2,34 +2,34 @@
  "book": "shadow:flow@bn",
  "since": "2026-11-29",
  "spec": "k0 q3 skip, 24 h, 4h bars",
- "fills_since": 50,
+ "fills_since": 80,
  "conservative_first_bar_excluded": {
-  "orders": 45,
-  "days": 3,
+  "orders": 77,
+  "days": 7,
   "window": [
    "2026-11-29 04:10:24+00:00",
-   "2026-12-01 04:10:33+00:00"
+   "2026-12-05 04:10:03+00:00"
   ],
-  "fill_share_notional": 0.958,
-  "move24_filled_bp": -136.4,
-  "move24_unfilled_bp": 670.3,
-  "net_bp_per_unit": -24.08,
-  "day_t": -2.82,
-  "share_days_pos": 0.0
+  "fill_share_notional": 0.858,
+  "move24_filled_bp": -277.3,
+  "move24_unfilled_bp": 1493.1,
+  "net_bp_per_unit": -207.37,
+  "day_t": -1.42,
+  "share_days_pos": 0.29
  },
  "optimistic_first_bar_included": {
-  "orders": 45,
-  "days": 3,
+  "orders": 77,
+  "days": 7,
   "window": [
    "2026-11-29 04:10:24+00:00",
-   "2026-12-01 04:10:33+00:00"
+   "2026-12-05 04:10:03+00:00"
   ],
   "fill_share_notional": 1.0,
-  "move24_filled_bp": -102.2,
+  "move24_filled_bp": -26.0,
   "move24_unfilled_bp": null,
-  "net_bp_per_unit": 4.26,
-  "day_t": 58.02,
+  "net_bp_per_unit": 4.28,
+  "day_t": 13.83,
   "share_days_pos": 1.0
  },
- "run": "2026-12-02T14:12:35+00:00"
+ "run": "2026-12-06T06:40:31+00:00"
 }
