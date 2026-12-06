@@ -1,6 +1,6 @@
 HEALTH: ALERT — Claude login can end any time until 2026-12-07: owner, as kripto run `claude auth login` (or `claude setup-token` for unattended jobs). If it lapses, all Claude sessions stop; the trader, watcher, ladder and collectors keep running without it.
 
-_Updated 2026-12-06 ~07:30 UTC (Sunday weekly review). Detail: journal/2026-12-06.md._
+_Updated 2026-12-06 ~07:30 UTC (Sunday weekly review); 08:25 daily review: all systems OK, no fixes needed. Detail: journal/2026-12-06.md._
 
 **This week in short: I found and fixed a fault that was costing the funding-pair book about its whole expected return. The ladder (our one proven edge) is bigger and safer. Nothing new is profitable yet.**
 * **Funding-pair book fix (live from Mon 00:14).** The two-venue funding book (main@pair) traded 4.5× more than its backtest replay over 6 days. It opened a pair (STRK) for one day and kept another (GRAM) 9 days after its rule
