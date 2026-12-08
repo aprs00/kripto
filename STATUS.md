@@ -1,4 +1,4 @@
-HEALTH: ALERT — Claude login can end any time until 2026-12-07: owner, as kripto run `claude auth login` (or `claude setup-token` for unattended jobs). If it lapses, all Claude sessions stop; the trader, watcher, ladder and collectors keep running without it.
+HEALTH: ALERT — agent: no successful Claude session for 60h (login expired? `sudo -u kripto -i`, `claude`, `/login`) (written by scripts/health.py, not by Claude)
 
 _Updated 2026-12-06 ~07:30 UTC (Sunday weekly review); 08:25 daily review: all systems OK, no fixes needed. Detail: journal/2026-12-06.md._
 
