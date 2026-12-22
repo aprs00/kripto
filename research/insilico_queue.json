@@ -16200,6 +16200,34 @@
    "verdict": "FEATURE",
    "reason": "delist books match their replica up to the 4-h grid's cover timing (S-24h -0.84 h, 6-h +2 h) and per-bar re-weighting (= the WF); tracker now separates timing from fill faults (6 false faults -> 0)",
    "closed": "2026-12-22"
+  },
+  {
+   "id": "HLLB",
+   "prio": 1.2,
+   "group": "T",
+   "title": "HL ladder build precheck (track 1): data path, E2d sizing at $1,000 / $200 with HL's $10 minimum, and build-now-or-wait",
+   "src": "HLL3 (prereg HLL3_top20_hl_ladder), lt40s_spec.json (the BN build precedent), design.md E2d (kill/1.5 margin)",
+   "status": "todo",
+   "due": "2026-12-22T17:22",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: data path: share of causal-HL-top-20 coin-minutes present in data/hl/flow since 11-12 (gaps, the collector's 6-h universe refresh), minute-bar arrival lag if measurable; can a live book quote off it",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: E2d on HL: worst observed mean mark low of simultaneously open HL top-20 ladder fills (12-04 22:47 flush etc.) vs BN's -56 %; slots x size allowed at $1,000 and $200 (HL $10 minimum: $200 x .033 = $6.6 < $10) under kill/1.5",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the advocate's case and a decision: build an alloc-0 HL ladder shadow now (research session spec) or wait for the HLL3 verdict; if build, a spec file like lt40s_spec.json",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
   }
  ],
  "idle_ok": {
