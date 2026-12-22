@@ -3013,3 +3013,11 @@ HLL3 a/b (is3_hll3.py, hll3_a.json): all-coin HL ladder n 59 mean -69 bp (as HLL
 HLL3 c: prereg HLL3_top20_hl_ladder (forward from 12-23, verdict >= 10 flush days & 30 fills ~2027-03); retro_ledgers.sh runs is3_hll3 -> hll3_fwd.json. CLOSED OPEN.
 FDJ a-c (fdj.json): HL drift after reorder +2.8 bp (27 runs, t .94) < 5 bp rule -> assumption row 20 closed for HL; BN median -1.5. CLOSED OPEN.
 EXPS a-c (exps.json): HL > $200 live/model .93 [.39,1.45] n 43, excess only XTEN day-1; no rescale. CLOSED OPEN.
+
+## W2R W2 pre-registered re-check (think-through 17:2x UTC 12-22, before any run)
+Source: findings W2 first look (11-25): 4h flow -> 24h IC +.07 (t 2.5, 12 days, 1 of 12 cells) with past-return IC +.075 in the same cell; prereg pass = IC > .02, t > 2 on days after 11-25.
+Mechanism if real: HL taker imbalance = informed or persistent demand that the cross-section has not priced (flow@bn's continuation on Binance). Unstated: (i) on HL, flow and the same-window
+ return are nearly the same thing (takers move thin books), so the 11-25 IC may be momentum; the resid IC is the test of 'flow beyond price'; (ii) coins that leave the collected top-60 drop
+ out (ffill limit 2), so the cross-section is the liquid HL set; (iii) the 24-h cell has ~26 independent decision hours after 11-25: t > 2 needs IC ~.06+ at that n.
+Expected: IC ~.02-.04, t < 2 (one lucky cell of 12 at 11-25). Change my mind: both cells pass AND resid IC > .02 AND shuffle placebo q95 below the IC.
+W2R a/b (is3_w2r.py, w2r.json): prereg cells after 11-25: IC +.023 (t .87) / +.030 (t 1.04), resid +.021/+.034, placebo p .18; FAIL prereg, MDE .08. CLOSED OPEN (underpowered).

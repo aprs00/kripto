@@ -1,0 +1,44 @@
+{
+ "data": "2026-11-12 06:00:00+00:00..2026-12-21 23:00:00+00:00",
+ "coins": 135,
+ "L4_H24": {
+  "n_decisions": 25,
+  "coins_med": 53,
+  "ic": 0.0233,
+  "t": 0.87,
+  "ic_1st": 0.033,
+  "ic_2nd": 0.0143,
+  "resid_ic": 0.0206,
+  "resid_t": 0.77,
+  "past_ret_ic": -0.0045,
+  "ic_simple": 0.0233,
+  "q5_q1_simple_bp": 81.0,
+  "placebo_mean_ic_q05_q95": [
+   -0.0508,
+   0.047
+  ],
+  "placebo_p": 0.183,
+  "mde80_ic": 0.0751,
+  "prereg_pass": false
+ },
+ "L72_H24": {
+  "n_decisions": 25,
+  "coins_med": 49,
+  "ic": 0.0297,
+  "t": 1.04,
+  "ic_1st": 0.0236,
+  "ic_2nd": 0.0354,
+  "resid_ic": 0.0343,
+  "resid_t": 1.31,
+  "past_ret_ic": -0.0373,
+  "ic_simple": 0.0297,
+  "q5_q1_simple_bp": -8.3,
+  "placebo_mean_ic_q05_q95": [
+   -0.0468,
+   0.0464
+  ],
+  "placebo_p": 0.167,
+  "mde80_ic": 0.0802,
+  "prereg_pass": false
+ }
+}

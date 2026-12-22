@@ -49,7 +49,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - Empty moves get refilled (InSilico R9, 10 coins 1-min, 2026-11-15) → OPEN (two forms failed, low prior)
 - Stock / commodity perps in `bnall` (2026-11-22 retro, assumptions row 19) → data error fixed; Binance numbers with 2026 in the sample were flattered
 - TF1 clean-data re-run of the Binance walk-forwards (2026-11-25, bnall 1d, same 11-09 grids, data correction) → all survive; no verdict changes
-- W2 first look: Hyperliquid taker flow, our websocket data (2026-11-25, 13 days, 90 coins, research/studies/w2_hl_flow.py) → OPEN (too early)
+- W2 first look: Hyperliquid taker flow, our websocket data (2026-11-25, 13 days, 90 coins, research/studies/w2_hl_flow.py) → OPEN (prereg re-check failed 12-22, underpowe…
 - PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms)
 - AL1 how to mix main_bn's books (2026-11-25, library N12, research/studies/al1_mix.py, nested 60-d refits, bnall 1d) → 1/N is enough; the mix is under-risked
 - Live candidate list = research universe? (2026-11-22, research/studies/live_universe.py; row 19) → yes on both venues
@@ -585,12 +585,13 @@ xsmom_k 1.12/1.23/0.94 → 0.99/1.26/0.83; tsmom 0.65/1.19/0.97 → 0.79/1.22/1.
 blend_nested 1.16/–/0.98 → 1.17/–/0.99. 2026 alone was hit (STATUS 11-22) but 6 years absorb it. $200: flow 1.25, xsmom 1.32, blend 1.03. Grid avg with mixed signs is
 meaningless (flow −15.7 in the result JSON = +1 and −1 configs cancelling): read wf_selection. M1 list re-derived next session by the fixed rule.
 
-### W2 first look: Hyperliquid taker flow, our websocket data (2026-11-25, 13 days, 90 coins, research/studies/w2_hl_flow.py) → OPEN (too early)
+### W2 first look: Hyperliquid taker flow, our websocket data (2026-11-25, 13 days, 90 coins, research/studies/w2_hl_flow.py) → OPEN (prereg re-check failed 12-22, underpowered)
 Cross-sectional rank IC of HL taker imbalance: at 1–4 h horizons nothing (|IC| ≤ 0.02 except 1 h → 1 h −0.017, t −2.1, first half only; Q5–Q1 −6.5 bp, below costs):
 the kill rule holds there. 4 h flow → next 24 h: IC +0.07 (t 2.5, both halves +, Q5–Q1 +99 bp) on only 12 days, one of 12 cells, and the past-return IC is +0.075 in the same cell.
 Pre-registered re-check ≈ 2026-12-23 (6 weeks): cells (4 h, 24 h) and flow@bn's (72 h, 24 h); pass = IC > 0.02 with t > 2 on days after 11-25 only.
 Visible metaorders (w2_metaorders.py; one address taking one side in ≥ 3 minutes of a 4-h window, ≥ $100k; 888 coin-windows): fwd 4 h −0.1 bp, 24 h +31 bp (t 1.1) vs matched
 no-event windows signed by their own move +25 bp (same-size moves +108 bp): no information beyond the move. Bigger (≥ 5 min, ≥ $250k): 4 h −13 bp (t −1.6), a hint of reversal. Same re-check date.
+W2R 12-22 insilico (is3_w2r.py, w2r.json): pre-registered cells on 25 decision days after 11-25: (4h→24h) IC +.023 t .87, (72h→24h) +.030 t 1.04; resid +.021/+.034; placebo p .18. FAIL the prereg (t > 2); MDE .08 → underpowered (~225 days for t 2 at .025), not dead.
 
 ### PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms)
 Block longs when: (a) the 2 best days ≥ the whole 28-d return: dSR +0.11 (100th pct vs random, random median −0.33) but by year −0.07 / +0.77 / −0.23 → fails the per-year rule;

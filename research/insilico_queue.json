@@ -16128,27 +16128,38 @@
    "group": "T",
    "title": "W2 pre-registered re-check on our HL taker-flow data: cells (4h flow -> 24h) and flow@bn's (72h -> 24h), days after 11-25 only (data only we collect)",
    "src": "backlog W2, findings W2 first look (pass = IC > .02 with t > 2 on days after 11-25)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-22T17:15",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: w2_hl_flow unchanged on data to 12-22, the two pre-registered cells restricted to decision hours after 11-25: IC, t, Q5-Q1 bp, both halves",
-     "status": "planned"
+     "status": "done",
+     "result": "w2_hl_flow unchanged, decision hours after 11-25 (25 non-overlapping 24-h decisions, ~50 coins): (4h->24h) IC +.023 t .87 (halves .033/.014), Q5-Q1 +81 bp; (72h->24h) IC +.030 t 1.04 (halves .024/.035), Q5-Q1 -8 bp. Prereg pass (IC > .02 AND t > 2): FAIL both; MDE80 of the IC .075-.080 at n 25. The 11-25 +.07 was the lucky cell (now .023).",
+     "date": "2026-12-22",
+     "evidence": "w2r"
     },
     {
      "id": "b",
      "what": "b: control the confound found 11-25 (past-return IC +.075 in the same cell): partial IC of flow after the same-window HL return, and a placebo with flow shuffled across coins within the hour",
-     "status": "planned"
+     "status": "done",
+     "result": "resid IC (flow net of same-window return) +.021 (t .77) / +.034 (t 1.31); past-return IC -.005/-.037 (the 11-25 momentum confound is gone); coin-shuffle placebo q95 of the mean IC .047, p .18/.17; simple-return IC = log. Positive, continuation sign like flow@bn, not distinguishable from 0 at this n; ~225 decision days for t 2 at IC .025.",
+     "date": "2026-12-22",
+     "evidence": "w2r"
     },
     {
      "id": "c",
      "what": "c: if a cell passes: Q5-Q1 after HL taker costs (13 bp round trip) at the 24-h holding turnover, and correlation with flow@bn's live targets (is it the same signal on a second venue?); else close with the MDE",
-     "status": "planned"
+     "status": "skipped",
+     "result": "no cell passed the prereg (rule: cost/overlap check only for a pass)",
+     "date": "2026-12-22"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "OPEN",
+   "reason": "HL taker-flow IC +.02-.03 at 24 h (continuation, beyond price), t < 1.4 at 25 decisions vs MDE .08: underpowered, not dead (kill rule |IC|<.02 not met); no book; re-check only as a flow@bn second-venue input after ~6 months",
+   "closed": "2026-12-22"
   },
   {
    "id": "DLG",
