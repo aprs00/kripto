@@ -3012,3 +3012,4 @@ HLL3 a/b (is3_hll3.py, hll3_a.json): all-coin HL ladder n 59 mean -69 bp (as HLL
  HL top-20 fill minutes = Binance ladder fill minutes (11-29, 12-04, 12-14, 12-20): same flushes, not independent evidence. Waiting to 01-15 adds ~2 flush days. -> c: prereg the top-20 HL form as a transfer check.
 HLL3 c: prereg HLL3_top20_hl_ladder (forward from 12-23, verdict >= 10 flush days & 30 fills ~2027-03); retro_ledgers.sh runs is3_hll3 -> hll3_fwd.json. CLOSED OPEN.
 FDJ a-c (fdj.json): HL drift after reorder +2.8 bp (27 runs, t .94) < 5 bp rule -> assumption row 20 closed for HL; BN median -1.5. CLOSED OPEN.
+EXPS a-c (exps.json): HL > $200 live/model .93 [.39,1.45] n 43, excess only XTEN day-1; no rescale. CLOSED OPEN.

@@ -16089,27 +16089,38 @@
    "group": "T",
    "title": "HL large-order slippage at n >= 60: live HL fills > $200 vs bt.slippage_model",
    "src": "backlog EXPS, research/is3/exp_b.json",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-22T17:05",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: re-run research.studies.is3_exp_b on all live HL fills to date: ratio live/model for > $200 with CI, n; listing-day fills flagged",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_exp2 rerun (exps.json; exp2_ab.json kept): 1,672 HL live fills; > $200 n 43 / 20 days live 7.9 vs model 8.5 bp, ratio .93 [.39, 1.45] (EXP2 1.02 at n 29); excess only XTEN (9 day-1 listing fills, 32 vs 19 bp); ex-XTEN every coin below the model (BTC .2 vs 1.5). Other buckets live 1.8-2.5 vs model 5.8-5.9 bp (means), medians .5-1.0. L2 decomposition: cost = half-spread, walk 2.8 bp at > $200, never past 10 levels. n 60 not reached (no new large fills since 12-0x: HL shadows shrank); the answer does not depend on it.",
+     "date": "2026-12-22",
+     "evidence": "exps"
     },
     {
      "id": "b",
      "what": "b: if ratio > 1.3x with CI above 1: size of the HL impact-term rescale and its cost effect on HL main's backtest (no change applied here, written rule only)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "condition not met: ratio .93 with CI spanning 1 (< 1.3x rule), no rescale",
+     "date": "2026-12-22"
     },
     {
      "id": "c",
      "what": "c: else close the item; write the ratio into findings EXP",
-     "status": "planned"
+     "status": "done",
+     "result": "closed; ratio written into findings EXP and backlog EXPS. Model stays (it is conservative by ~2-3x on HL small orders; lowering it would flatter backtests, so no change).",
+     "date": "2026-12-22",
+     "evidence": "exps"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "OPEN",
+   "reason": "HL large-order slippage = model (.93x, CI .39-1.45, n 43); only day-1 listing fills exceed it; model conservative elsewhere: no recalibration",
+   "closed": "2026-12-22"
   }
  ],
  "idle_ok": {
