@@ -178,13 +178,14 @@ def test_book_vs_replica_known_answer(tmp_path):
     # S-24h book: short 10 @ 10 at +6 min, cover @ 9 at S-24h; fees 0.1 total; funding +0.2 -> (10 - 0.1 + 0.2) / 100 = +10.1 % vs replica 10 % -> no fault
     ins("shadow:delist_short@bn", fs + 6 * M, -10, 10.0, 0.05); ins("shadow:delist_short@bn", S - 24 * H, 10, 9.0, 0.05)
     st.x("insert into funding values(?,?,?,?,?)", iso(fs + 3 * H), "shadow:delist_short@bn", "X", 0.2, 0.0001)
-    # 6-h book: entry 45 min late, cover 9 h later at 10.5 -> -5 %: three faults
+    # 6-h book: entry 45 min late, cover 9 h later at 10.5 -> -5 %: lag + hold faults; the -10 pt gap with a cover 3.75 h past the rule's exit is judged at 9 pts (DLG 12-22): still a fault
     ins("shadow:delist_short6@bn", fs + 45 * M, -10, 10.0, 0.0); ins("shadow:delist_short6@bn", fs + 45 * M + 9 * H, 10, 10.5, 0.0)
     R = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}
     a = R["shadow:delist_short@bn"]
     assert a["status"] == "closed" and a["entry_lag_min"] == 6 and np.isclose(a["ret"], 0.101) and np.isclose(a["gap"], 0.001) and a["faults"] == []
     b = R["shadow:delist_short6@bn"]
-    assert b["status"] == "closed" and np.isclose(b["ret"], -0.05) and len(b["faults"]) == 3
+    assert b["status"] == "closed" and np.isclose(b["ret"], -0.05) and len(b["faults"]) == 3 and b["gap_note"].startswith("timing")
+    assert a["cover_vs_rule_h"] == 0 and "gap_note" not in a
     c = R["small:delist_short6@bn"]
     assert c["status"] == "no_fills" and c["faults"] == ["replica traded, book has no fill"]
     # still short at the window's end -> 'open', not judged on P&L
@@ -218,3 +219,27 @@ def test_book_vs_replica_topup_first_tranche(tmp_path):
     for k in (b, b6):
         r = R[k]
         assert r["topups"] == 1 and np.isclose(r["ret_first"], 0.5) and np.isclose(r["ret"], 0.375) and np.isclose(r["gap"], 0) and r["faults"] == []
+
+
+def test_book_vs_replica_gap_judged_only_at_rule_time(tmp_path):
+    """DLG 12-22: a 4-pt gap at the rule's exit time is a fault; the same gap from a cover 51 min before S-24h (4-h grid) is judged at 9 pts; 10 pts early is a fault."""
+    from kripto.paper import Store
+    M = 60_000
+    fs = 1_796_000_000_000 // H * H + 5 * M
+    S = fs + 100 * H
+    lp = tmp_path / "l.json"
+    lp.write_text(json.dumps({"events": {"X:1": {"symbol": "XUSDT", "S_ms": S, "first_seen_ms": fs, "scored": True, "step_status": "scored",
+                                                 "step_traded": True, "step_pnl": 0.50, "h6_status": "scored", "h6_pnl": 0.50}}}))
+    st = Store(tmp_path / "p.db")
+    iso = lambda ms: str(np.datetime64(ms, "ms")) + "Z"
+    for b in ("shadow:delist_short@bn", "small:delist_short@bn"):
+        st.x("insert into books(name, cash, start_equity, peak, created) values(?,?,?,?,?)", b, 2000, 2000, 2000, iso(fs - 24 * H))
+    ins = lambda b, ms, sz, px, fee: st.x("insert into fills values(?,?,?,?,?,?,?,?,?)", iso(ms), b, "X", sz, px, px, fee, 0.0, "t")
+    ins("shadow:delist_short@bn", fs + 6 * M, -10, 10.0, 0.0); ins("shadow:delist_short@bn", S - 24 * H, 10, 5.4, 0.0)            # +46 % at the rule's time
+    ins("small:delist_short@bn", fs + 6 * M, -10, 10.0, 0.0); ins("small:delist_short@bn", S - 24 * H - 51 * M, 10, 5.4, 0.0)      # same, 51 min early
+    R = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}
+    assert R["shadow:delist_short@bn"]["faults"] and np.isclose(R["shadow:delist_short@bn"]["gap"], -0.04)
+    assert R["small:delist_short@bn"]["faults"] == [] and R["small:delist_short@bn"]["cover_vs_rule_h"] == -0.85
+    st.x("delete from fills where book='small:delist_short@bn'")
+    ins("small:delist_short@bn", fs + 6 * M, -10, 10.0, 0.0); ins("small:delist_short@bn", S - 24 * H - 51 * M, 10, 6.0, 0.0)      # +40 % vs 50 %: 10 pts
+    assert {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}["small:delist_short@bn"]["faults"]

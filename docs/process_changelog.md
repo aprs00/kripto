@@ -453,3 +453,4 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   on the 6-h cover's 8-h limit. Known-answer test added.
 
 * 2026-12-22 (review): watchdog `should_trigger` compares problem kinds, not exact reason strings (a known fault's count shrinking 8 -> 6 started a needless review).
+- 2026-12-22 (insilico DLG): scripts/delist_ledger.book_vs_replica judges the price gap at 3 pts only when the book covered within 30 min of the rule's exit; off-time covers (4-h grid) at 9 pts with gap_note. Why: 6 false faults from cover timing triggered reviews.

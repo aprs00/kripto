@@ -252,6 +252,8 @@ def score(path: Path = LEDGER, now_ms: int | None = None, bn=None, hl=None) -> i
 DB = ROOT / "state" / "paper.db"
 BOOKS = ("shadow:delist_short@bn", "small:delist_short@bn", "shadow:delist_short6@bn", "small:delist_short6@bn")
 MAX_LAG_MIN, MAX_HOLD6_H, MAX_GAP = 30, 8, 0.03   # DQRB 12-01, written before any live event: DQLAT fill ~10 min; DQXP tails after 8 h; gap = fill/latency fault
+COVER_TOL_H = 0.5      # DLG 12-22: the gap is judged only when the book covered within 30 min of the rule's exit (S-24h / entry + 6 h); the books trade a
+                       # 4-h grid (S-24h book covers at the last step before S-24h, ~-0.9 h; 6-h book at +8 h), so other gaps include 1-2 h of a delisting coin's drift: judged at 3x MAX_GAP (first 3 events: 2-5 pts)
 STEP_LAG_H = 10 / 60   # 12-22: the hourly step fills at ~:09; a cover on the 8-h mark lands seconds past it (GUA 8.0003 h), not a tail
 
 
@@ -259,7 +261,8 @@ def book_vs_replica(db: Path = DB, path: Path = LEDGER, books=BOOKS) -> list[dic
     """DQRB (insilico 12-01): each scored ledger event as the delisting books really traded it, from their own fills, beside the ledger's replica
     (step_pnl for delist_short, h6_pnl for delist_short6). ret = (sum of -size*px over the coin's fills - fees + funding received) / short notional opened,
     window first_seen - 5 min .. cover (S-24h + 2 h, or first_seen + 12 h for the 6-h book); only judged when the position is flat at the window's end.
-    faults: replica traded but the book did not; first fill > MAX_LAG_MIN after first_seen; 6-h cover > MAX_HOLD6_H after the first fill; |ret - replica| > MAX_GAP."""
+    faults: replica traded but the book did not; first fill > MAX_LAG_MIN after first_seen; 6-h cover > MAX_HOLD6_H after the first fill; |ret - replica| > MAX_GAP
+    when the cover was within COVER_TOL_H of the rule's exit (DLG 12-22: otherwise the gap includes the 4-h grid's timing: gap_note, judged at 3 x MAX_GAP)."""
     import sqlite3
     if not db.exists():
         return []
@@ -311,9 +314,15 @@ def book_vs_replica(db: Path = DB, path: Path = LEDGER, books=BOOKS) -> list[dic
                 q, p0, p1 = -opens[0][1], opens[0][2], fl[-1][2]
                 ret1 = (q * (p0 - p1) - opens[0][3] - fl[-1][3] * q / fl[-1][1]) / (q * p0)
                 r["ret_first"] = round(ret1, 5)
+            rule_exit = (pd.Timestamp(e["h6_exit"]) if six and e.get("h6_exit") else
+                         pd.Timestamp(e["first_seen_ms"] + 6 * H, unit="ms", tz="UTC") if six else pd.Timestamp(e["S_ms"] - 24 * H, unit="ms", tz="UTC"))
+            r["cover_vs_rule_h"] = round((ts[-1] - rule_exit).total_seconds() / 3600, 2)
             if ret1 is not None and rep is not None:
                 r["gap"] = round(ret1 - rep, 5)
-                if abs(r["gap"]) > MAX_GAP:
+                timing = abs(r["cover_vs_rule_h"]) > COVER_TOL_H
+                if timing:
+                    r["gap_note"] = f"timing: cover {r['cover_vs_rule_h']:+.1f} h off the rule's exit, judged at {3 * MAX_GAP:.0%}"
+                if abs(r["gap"]) > (3 * MAX_GAP if timing else MAX_GAP):
                     r["faults"].append(f"book {ret1:+.1%} vs replica {rep:+.1%}")
             out.append(r)
     return out

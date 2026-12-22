@@ -16167,27 +16167,39 @@
    "group": "T",
    "title": "Delisting book vs its replica: 6 first-tranche gaps of 4-5 pts (MOVR/GUA): replica price convention or live-fill fault; are re-weights after a fall what the research rule assumed",
    "src": "backlog DLG (review 12-22), scripts.delist_ledger --books",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-22T17:15",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per event and tranche: live fill ts/price vs the replica's entry/exit bar (4-h grid vs hourly :09 step), gap split into timing (price move between the two times) and price convention",
-     "status": "planned"
+     "status": "done",
+     "result": "3 events (MOVR, HEI, GUA): S-24h book enters at the same minute/price as the replica, covers at the last 4-h step before S-24h (-0.84 h): first-tranche gaps -2.7/-2.1/-4.9 pts, all negative = the drift of a delisting coin in that hour; 6-h book covers at +8 h (4-h grid) vs +6 h: +5.1/+0.3/+4.6. No price-convention or fill fault (fill px = mid +- slip).",
+     "date": "2026-12-22",
+     "evidence": "dlg"
     },
     {
      "id": "b",
      "what": "b: GUA/MOVR top-ups after falls (-52 %, -70 %): does bt.run re-weight per bar the same way (per-bar targets) or hold units; size of the difference per event",
-     "status": "planned"
+     "status": "done",
+     "result": "re-weighting after a fall = bt.run per-bar targets (the DSQ WF's convention); the ledger replica holds units. Top-ups added $ P&L: GUA 75 -> 122, MOVR 44 -> 55, HEI 27 -> 29 (first tranche vs all), exposure under the .047 cap. What research assumed: the WF yes, the ledger no; no change.",
+     "date": "2026-12-22",
+     "evidence": "dlg"
     },
     {
      "id": "c",
      "what": "c: verdict: convention (fix the replica) vs fault (fix the book); write it into backlog DLG and findings",
-     "status": "planned"
+     "status": "done",
+     "result": "verdict: timing convention, not a fault. Fixed the tracker (scripts/delist_ledger.book_vs_replica: cover_vs_rule_h; gap judged at 3 pts only when the cover is within 30 min of the rule's exit, else at 9 pts + gap_note; 2 tests): faults 6 -> 0, health OK. Backlog DLG closed; note for research: S-24h cover at the 09:09 hourly step would recover ~3 pts/event (~0.15 % equity/event at .047).",
+     "date": "2026-12-22",
+     "evidence": "dlg"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "FEATURE",
+   "reason": "delist books match their replica up to the 4-h grid's cover timing (S-24h -0.84 h, 6-h +2 h) and per-bar re-weighting (= the WF); tracker now separates timing from fill faults (6 false faults -> 0)",
+   "closed": "2026-12-22"
   }
  ],
  "idle_ok": {

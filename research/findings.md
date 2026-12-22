@@ -1249,6 +1249,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Squeeze tail (~6 % of events < −30 %) unpredictable (no stop/filter/hedge helps); LE4 caps each short at .047 of equity. Lookahead in the volume-spike trigger corrected (DQE: proxy fired before the notice 76 %).
 - Live since 11-30/12-01: shadow:delist_short@bn (S−24h) + delist_short6@bn (6 h), frozen judges in scripts/delist_ledger.py (20 traded: mean & median > 5 %, t > 2; 6-h: n 30, > 3 %).
 - Full detail (DSQ…DQMG, LMP, DQR3, DQX lines as of 12-06): research/is3/dsq_summary.md § 'findings detail'.
+- DLG 12-22 insilico (research/is3/dlg.json): first 3 live events, books vs ledger replica: same entry minute/price; the S-24h book covers at the last 4-h step before S-24h (−0.84 h) = −2..−5 pts of drift per event, the 6-h book at +8 h; re-weights after a fall = bt.run (WF) convention, +7..+62 % $ P&L vs the first tranche. Tracker fixed (timing vs fault).
 
 ### DLX delisting windows in the main books (2026-11-28 insilico, research/studies/is3_dlx.py, not registered) → OPEN (no edge; two single events)
 - Delisted coins' last 30 d: median −30 % (bnall n 168), −11 % (HL 56). Books are slightly net long them; SR without that P&L −.01…+.04.

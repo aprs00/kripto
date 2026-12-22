@@ -3021,3 +3021,4 @@ Mechanism if real: HL taker imbalance = informed or persistent demand that the c
  out (ffill limit 2), so the cross-section is the liquid HL set; (iii) the 24-h cell has ~26 independent decision hours after 11-25: t > 2 needs IC ~.06+ at that n.
 Expected: IC ~.02-.04, t < 2 (one lucky cell of 12 at 11-25). Change my mind: both cells pass AND resid IC > .02 AND shuffle placebo q95 below the IC.
 W2R a/b (is3_w2r.py, w2r.json): prereg cells after 11-25: IC +.023 (t .87) / +.030 (t 1.04), resid +.021/+.034, placebo p .18; FAIL prereg, MDE .08. CLOSED OPEN (underpowered).
+DLG a-c (dlg.json): gaps = 4-h-grid cover timing (S-24h book -0.84 h: -2..-5 pts; 6-h book +2 h: 0..+5), re-weights = bt.run convention; tracker fixed (cover_vs_rule_h, 3x band off-time), faults 6 -> 0. CLOSED FEATURE.
