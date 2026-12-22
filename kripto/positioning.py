@@ -1,3 +1,7 @@
+# MERGE NOTE 2026-12-22 ([pc] session, commit 912d78d): the 13:58 server research session built the same book in parallel. On conflict keep ONE
+# implementation; whichever it is, these two must survive: (1) config "band": 0 -> venue_bn.reb(band=...) -> paper.rebalance: the study had no
+# no-trade band, and the default 1 % of equity ($20) would swallow the $12 thirds of the 3-day hold; (2) config "no_klines" -> held_coins(skip):
+# ~66 small coins must not join the shared Binance panel the other strategies rank (the PCS lesson of 12-06). Then delete this note.
 """T6L (2026-12-22): live weights of the HL top-account positioning signal, traded on Binance (config entry positioning@bn).
 
 Frozen rule (research/studies/is3_t6b.signal_x + is3_t6d.weights form hold3; explore 2026-11-10..12-07 only, confirm = T6C 2027-02-07; do not tune):
