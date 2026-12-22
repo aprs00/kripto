@@ -16002,6 +16002,90 @@
    "verdict": "OPEN",
    "reason": "tradable on Binance at modelled cost on 28 explore days (6 books and 3 forms viewed, so the size is optimistic); one form frozen for forward: hold3, HL ADV < 5M, Binance execution; judged by T6C and by a shadow book",
    "closed": "2026-12-22"
+  },
+  {
+   "id": "HLL3",
+   "prio": 1.1,
+   "group": "T",
+   "title": "HL ladder brought forward (focus track 1): frozen HLL1 rule on all flow data to 12-21, power/ETA, and a pre-registered wider-universe explore/confirm split",
+   "src": "backlog HLL1, findings HLL1/HLL2, CLAUDE.md focus reset 12-02",
+   "status": "todo",
+   "due": "2026-12-22T17:05",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: rerun research.studies.hl_ladder's frozen rule unchanged on flow data 11-13..12-21: fills, gross/net bp per fill, day-clustered t, top-3 share; explore (to 11-27) vs unseen 11-28..12-21",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: power: per-fill sd from the BN ladder (LDF: ~1,180 bp) vs HL's own; fills/day -> n and date at which a +150 bp net mean clears p .05; is 01-15 worth waiting for",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if (b) says HL n is the bottleneck: write a prereg for a wider HL universe (all HL coins with flow minute data, same sigma rule) with explore = first half of the days, confirm = second half; else record why not",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
+  },
+  {
+   "id": "FDJ",
+   "prio": 1.3,
+   "group": "T",
+   "title": "Fill-delay judge (written 11-29, due 12-10): HL after-run drift vs 0 since the 11-25 reorder",
+   "src": "backlog FDJ, research/is3/fdp_abc.json, assumptions row 20",
+   "status": "todo",
+   "due": "2026-12-22T17:05",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: run research.studies.is3_fdp as written: HL after-run mean drift, t, MDE at the current run count; apply the written thresholds (<5 bp & t<2 close row 20; >10 & t>2 cost add; else re-run ~01-20)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: BN descriptive (no judge): run drift and sd, to confirm ~0",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the verdict to assumptions row 20 and backlog FDJ",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
+  },
+  {
+   "id": "EXPS",
+   "prio": 1.4,
+   "group": "T",
+   "title": "HL large-order slippage at n >= 60: live HL fills > $200 vs bt.slippage_model",
+   "src": "backlog EXPS, research/is3/exp_b.json",
+   "status": "todo",
+   "due": "2026-12-22T17:05",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: re-run research.studies.is3_exp_b on all live HL fills to date: ratio live/model for > $200 with CI, n; listing-day fills flagged",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if ratio > 1.3x with CI above 1: size of the HL impact-term rescale and its cost effect on HL main's backtest (no change applied here, written rule only)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: else close the item; write the ratio into findings EXP",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
   }
  ],
  "idle_ok": {
