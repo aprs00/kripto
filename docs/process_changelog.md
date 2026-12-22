@@ -444,3 +444,10 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
 * 2026-12-22 research (RETRO-UNIT). scripts/retro_ledgers.sh ran > 60 min after a 15-day gap (ladder_replay 14 min, delist 17 min, live_vs_backtest --main > 20 min) and was killed by
   the session's background-shell limit during live_vs_backtest --main. Start it as `systemd-run --user --unit kripto-retro-<date> -p Nice=19 -p MemoryMax=2200M --working-directory=$PWD scripts/retro_ledgers.sh ...`
   (prompts/research.md retro bullet updated) so it outlives any one tool call.
+* 2026-12-22 review (AGENT-BRACE). The 13:58 research session edited scripts/agent.sh while bash was executing it; bash reads a script incrementally,
+  so the tail ran at shifted offsets (syntax error line 27), no `end rc=` line was logged and the watchdog kept reporting "no successful Claude session"
+  although the session had worked. agent.sh's body is now one `{ ... }` group (parsed in full before it runs). Also: replace a running script by
+  writing a new file and `mv` it over (new inode), never rewrite it in place. The review fixed it that way for its own running copy.
+* 2026-12-22 review (DLG tracker). delist_ledger book_vs_replica compared return on ALL notional opened with a buy-and-hold replica, but the books
+  re-weight a short after a fall; the gap was definitional. It now judges the first tranche (`ret_first`, `topups`) and allows 10 min of step latency
+  on the 6-h cover's 8-h limit. Known-answer test added.

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Headless Claude session. Usage: scripts/agent.sh review|research|insilico
 set -uo pipefail
+# 12-22: the whole body is one brace group, so bash parses it all before running any of it. A session that edits this file while it
+# runs (12-22 research added the token lines) otherwise makes bash read the rest at shifted offsets: syntax error, no 'end rc=' line,
+# and the watchdog then reports 'no successful Claude session'.
+{
 MODE="${1:?review|research|insilico}"
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$PATH"
@@ -54,4 +58,6 @@ if [ $RC -ne 0 ] && [ -z "${KRIPTO_RETRY:-}" ] && { [ "$MODE" = research ] || [ 
       && echo "$(date -u +%FT%TZ) $MODE: usage limit, retry scheduled for $WHEN" | tee -a "$LOG" >> logs/agent-failures.log
   fi
 fi
+exit 0
+}
 exit 0

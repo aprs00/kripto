@@ -191,3 +191,30 @@ def test_book_vs_replica_known_answer(tmp_path):
     ins("small:delist_short6@bn", fs + 7 * M, -3, 10.0, 0.0)
     c = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}["small:delist_short6@bn"]
     assert c["status"] == "open" and c["faults"] == []
+
+
+def test_book_vs_replica_topup_first_tranche(tmp_path):
+    """12-22 review: a book that re-weights its short after a fall is judged on the first tranche, not on all notional opened;
+    a 6-h cover a few seconds past the 8-h mark (hourly step latency) is not a fault."""
+    from kripto.paper import Store
+    M = 60_000
+    fs = 1_796_000_000_000 // H * H + 5 * M
+    S = fs + 100 * H
+    lp = tmp_path / "l.json"
+    lp.write_text(json.dumps({"events": {"X:1": {"symbol": "XUSDT", "S_ms": S, "first_seen_ms": fs, "scored": True, "step_status": "scored",
+                                                 "step_traded": True, "step_pnl": 0.50, "h6_status": "scored", "h6_pnl": 0.50}}}))
+    st = Store(tmp_path / "p.db")
+    iso = lambda ms: str(np.datetime64(ms, "ms")) + "Z"
+    for b in ("shadow:delist_short@bn", "shadow:delist_short6@bn"):
+        st.x("insert into books(name, cash, start_equity, peak, created) values(?,?,?,?,?)", b, 2000, 2000, 2000, iso(fs - 24 * H))
+    ins = lambda b, ms, sz, px, fee: st.x("insert into fills values(?,?,?,?,?,?,?,?,?)", iso(ms), b, "X", sz, px, px, fee, 0.0, "t")
+    # short 10 @ 10, top up 10 @ 6 after the fall, cover 20 @ 5: first tranche (10 - 5) / 10 = +50 % = replica; blended (160 - 100) / 160 = 37.5 %
+    b = "shadow:delist_short@bn"
+    ins(b, fs + 6 * M, -10, 10.0, 0.0); ins(b, fs + 4 * H, -10, 6.0, 0.0); ins(b, S - 24 * H, 20, 5.0, 0.0)
+    # 6-h book: same prices, cover 8 h + 2 s after entry
+    b6 = "shadow:delist_short6@bn"
+    ins(b6, fs + 6 * M, -10, 10.0, 0.0); ins(b6, fs + 6 * M + 4 * H, -10, 6.0, 0.0); ins(b6, fs + 6 * M + 8 * H + 2000, 20, 5.0, 0.0)
+    R = {r["book"]: r for r in D.book_vs_replica(tmp_path / "p.db", lp)}
+    for k in (b, b6):
+        r = R[k]
+        assert r["topups"] == 1 and np.isclose(r["ret_first"], 0.5) and np.isclose(r["ret"], 0.375) and np.isclose(r["gap"], 0) and r["faults"] == []

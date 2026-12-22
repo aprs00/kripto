@@ -252,6 +252,7 @@ def score(path: Path = LEDGER, now_ms: int | None = None, bn=None, hl=None) -> i
 DB = ROOT / "state" / "paper.db"
 BOOKS = ("shadow:delist_short@bn", "small:delist_short@bn", "shadow:delist_short6@bn", "small:delist_short6@bn")
 MAX_LAG_MIN, MAX_HOLD6_H, MAX_GAP = 30, 8, 0.03   # DQRB 12-01, written before any live event: DQLAT fill ~10 min; DQXP tails after 8 h; gap = fill/latency fault
+STEP_LAG_H = 10 / 60   # 12-22: the hourly step fills at ~:09; a cover on the 8-h mark lands seconds past it (GUA 8.0003 h), not a tail
 
 
 def book_vs_replica(db: Path = DB, path: Path = LEDGER, books=BOOKS) -> list[dict]:
@@ -298,12 +299,22 @@ def book_vs_replica(db: Path = DB, path: Path = LEDGER, books=BOOKS) -> list[dic
             hold = (ts[-1] - ts[0]).total_seconds() / 3600
             ret = (sum(-x[1] * x[2] for x in fl) - sum(x[3] for x in fl) + fund) / notional if notional > 0 else None
             r |= {"status": "closed", "hold_h": round(hold, 2), "ret": None if ret is None else round(ret, 5)}
-            if six and hold > MAX_HOLD6_H:
+            if six and hold > MAX_HOLD6_H + STEP_LAG_H:
                 r["faults"].append(f"6-h cover {hold:.1f} h after entry (> {MAX_HOLD6_H})")
-            if ret is not None and rep is not None:
-                r["gap"] = round(ret - rep, 5)
+            # 12-22 review: the books re-weight a short back to target after the price falls (GUA: more shorted at -52 %), the replica
+            # holds the first entry. Return on all notional opened is then not the replica's quantity: judge the first tranche (first
+            # fill's price -> the final cover's price, both fills' fees) and report the blended number beside it.
+            opens = [x for x in fl if x[1] < 0]
+            r["topups"] = len(opens) - 1
+            ret1 = ret
+            if r["topups"] > 0 and fl[-1][1] > 0:
+                q, p0, p1 = -opens[0][1], opens[0][2], fl[-1][2]
+                ret1 = (q * (p0 - p1) - opens[0][3] - fl[-1][3] * q / fl[-1][1]) / (q * p0)
+                r["ret_first"] = round(ret1, 5)
+            if ret1 is not None and rep is not None:
+                r["gap"] = round(ret1 - rep, 5)
                 if abs(r["gap"]) > MAX_GAP:
-                    r["faults"].append(f"book {ret:+.1%} vs replica {rep:+.1%}")
+                    r["faults"].append(f"book {ret1:+.1%} vs replica {rep:+.1%}")
             out.append(r)
     return out
 

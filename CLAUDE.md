@@ -294,6 +294,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   real fill timing. Compare research inputs with live inputs directly; a check that reuses live's own input cannot see that input is wrong.
 * **Memory before parallelism:** measure one unit (`research_run --probe`, the LARGEST file) before choosing workers; long jobs in a transient systemd unit.
 * **After any WF batch, re-run `scripts.held_back` and check each row's evidence is the config the entry trades** (11-30: a bnall `blend` of other legs became HL blend's DSR .96). `research_run` refuses > 6 WFs a UTC day without `--over-cap '<reason>'`; same-session baselines count.
+* **Never rewrite a running script in place** (12-22: a session edited scripts/agent.sh mid-run; bash read the rest at shifted offsets, no `end rc=` -> a false 'no successful session' ALERT). Write a new file and `mv` it over; agent.sh's body is a brace group for this reason, keep it one.
 * **Never `pkill -f` / `pgrep -f`** (they match your own shell): wait on a PID.
 * **The trader step takes 12–20 min (11-28):** for rule 6 use `systemctl --user start --no-block kripto-trader.service`, then wait in a background shell until
   `systemctl --user show -p ActiveState --value kripto-trader` is `inactive`/`failed` and read `Result`/`ExecMainStatus` (`is-active` is false while `activating`).
