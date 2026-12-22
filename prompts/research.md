@@ -72,7 +72,7 @@ Time budget: ~90–120 minutes of wall clock. Heavy compute with `nice -n 19`.
    run the trader if you changed kripto/ code, commit, push.
 
 WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
-* **First, start every ledger below in one background job:** `scripts/retro_ledgers.sh --since-shadows <last alloc change> --since-main <last main_scale change>`
+* **First, start every ledger below in one transient unit (12-22: a backgrounded shell is killed after 60 min; after a long gap the job takes longer):** `systemd-run --user --unit kripto-retro-$(date -u +%m%d) -p Nice=19 -p MemoryMax=2200M --working-directory=$PWD scripts/retro_ledgers.sh --since-shadows <last alloc change> --since-main <last main_scale change>`
   (runs each ledger, cost_calibration, live_vs_backtest, the bnall download and forward_score in order, ~30-40 min; one line per tool in
   logs/retro/<date>/summary.txt, full output beside it). Read the outputs from there while you do the audits; the bullets below say how to judge each.
 * Progress: what did we learn this week? Is the main book any closer to having an edge? Look at the trend in

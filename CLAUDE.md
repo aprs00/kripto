@@ -207,7 +207,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
-scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday: every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
+scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday (run it via systemd-run, see prompts/research.md): every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
 ```
 
 ## Venues

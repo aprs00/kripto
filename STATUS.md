@@ -15,6 +15,10 @@ signal passed its explore test and now has a shadow book trading it on Binance (
 * **Delisting shorts:** 3 events traded so far, mean +50 %, median +46 % per event (the clause is judged at 20 events). The shadow book is +10.4 %. Too few events to mean anything yet.
 * **Maker execution books:** accruing, Binance 98/500 and HL 50/500 orders. No reading before 500.
 
+**Tracking (live vs backtest replay, 15 days since 12-07):** main corr .97 (−5.0 % vs −5.3 %), main_bn .95 (+1.4 vs +2.5), main@pair .82 (+0.7 vs +0.6), split@hl .99, split@bn .98 (+1.8 vs +4.3, watch);
+every shadow book .96–.99. The books trade as their backtests say. The split's frozen research record (+1.9 % vs live −2.7 %) differs because of its definition (daily bars, full Binance universe), not because of a fault.
+Forward ledger: 65 frozen configs, at most 21.7 forward days: too early.
+
 Live paper cannot prove an edge in months: a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether books trade as the backtest says.
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
@@ -63,7 +67,6 @@ New rule: claim an item before building it. (3) My first T6X liquidity split mul
 | positioning@bn (new) | first trade 12-23 00:xx | |
 
 ## Next
-Review 12-23: positioning@bn's first daily trade (~66 coins, balanced, no ERROR). Research: the split's live-vs-replay gap (live −2.7 % vs frozen replay +1.9 % over ~20 days, LVB_SPLIT below), FOD (held_back shows the
-forward-only route), HLL1 HL ladder confirm 01-15, main_scale due 01-01. Maker books to 500 orders; delisting ledger to 20 events; T6C 02-07.
+Review 12-23: positioning@bn's first daily trade (~66 coins, balanced, no ERROR). Research: FOD (held_back shows the forward-only route), HLL1 HL ladder confirm 01-15, main_scale due 01-01. Maker books to 500 orders; delisting ledger to 20 events; T6C 02-07.
 **Honest expectation if these edges are real:** blend-type books 12–27 %/yr with 20–30 % drawdowns, nearer the low end given 2025–26; ladder sleeve ≈ 9–18 %/yr of its slice (backtest with LFL);
 funding pair ≈ 1–4 %/yr; maker execution ≈ +1 %/yr on HL, ≈ 0 on Binance. No main book has shown an after-cost profit live. Real money is your decision, never mine.

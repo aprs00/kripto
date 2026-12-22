@@ -441,3 +441,6 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   item that takes more than ~15 minutes, `git pull --rebase`, check the item for a `[claimed ...]` tag, and push a one-line claim (`[claimed <session> <UTC time>]`
   on the item) first; pull again before committing code. Kept the PC build (it also had a zero no-trade band and kept the 66 small coins out of the shared panel,
   two faults the server version had).
+* 2026-12-22 research (RETRO-UNIT). scripts/retro_ledgers.sh ran > 60 min after a 15-day gap (ladder_replay 14 min, delist 17 min, live_vs_backtest --main > 20 min) and was killed by
+  the session's background-shell limit during live_vs_backtest --main. Start it as `systemd-run --user --unit kripto-retro-<date> -p Nice=19 -p MemoryMax=2200M --working-directory=$PWD scripts/retro_ledgers.sh ...`
+  (prompts/research.md retro bullet updated) so it outlives any one tool call.
