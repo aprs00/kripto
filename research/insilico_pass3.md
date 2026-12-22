@@ -386,3 +386,19 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * TWB in the $200 version, the $100 Hyperliquid account is mostly a Bitcoin long (60 % of its positions; the exchange minimum removes the small ones), so it follows Bitcoin more than the strategy; the $100 Binance account carries the edge.
 * BTO trading main_bn less often (partial steps, a wider no-trade band) saves 20-84 % of its fees but loses as much return in trending years as it saves; only smoothing the flow leg's targets helped in both periods, weakly, so it gets one proper walk-forward test.
 * BTOY the one slower setting that passed BTO did not hold up on 2021-22, years it had never seen: slowing the Binance book is a bet on choppy markets (it loses in trending years), not a fee saving.
+
+## 7. Final report (Z1 c, 2026-12-22)
+**Count.** 376 items, 1,271 forms (≈1,195 done, 67 skipped with a reason). Verdicts: 1 CONFIRMED, 41 FEATURE, 30 DEAD, 7 UNTESTABLE, ~293 OPEN; 4 items wait for forward data
+(T6C 02-07, FSCM2 01-04, V2 01-07, Z1 itself). False-discovery control over all 26 confirm cards (BH q .10, Z1 a): only the T1 ladder family survives, plus T5e's coin-axis card (its time-axis card fails).
+**What stands (one edge).** T1/E2: resting bids ~30 σ under the price on the causal top-20 Binance perps, filled by forced selling (+178/+250/+194 bp per fill net, explore/2024-25/2026 vault).
+ Live as the ladder sleeve of main_bn (WF OOS 1.94, the only book that passes every gate) and as ladder40 forward record; live fills = research replay (20/20 each, 0 unexplained). Size is set by
+ the observed worst cascade (LE2: −56 % per open fill on 2025-10-10, cap 5 new fills/min), not by the backtest. $1,000: sleeve ≈ 9–18 %/yr of its slice in backtest; $200 twin: SMALL_CAP 4 slots (LE3), same SR, minimums bind.
+ Live proof is weeks, not years: it proves the implementation, not the edge.
+**What was tried and why it failed (the author's chart craft).** Volume profiles, POCs, balance laws, oscillators, round numbers, range/move bars, mousetraps, delta at price, confluence (P1–P3, O1–O2, N1–N4, M1–M7, X1):
+ DEAD with ≥ 3 forms each, mostly "baseline does the same" (placebo levels move price just as much) or "no effect before costs". Liquidation fade after the reversal bar (L1), weekend return (W1), thin-book
+ fade (V1E), heavy-liquidation 5-min fade (L2): real or weak in explore but below taker costs or not confirmed; frozen forward ledgers score them (retro), verdicts at n 300–400.
+**What the programme changed besides signals (FEATUREs).** Mostly risk and plumbing found by testing claims against the live books: single-name caps vs the worst observed pump (LE4), ladder worst case
+ (LE2/LE3), steady-vol split books (SVB), the $200 round-up (SMXB), delisting settlement in the engine (DLS), the live no-trade band (LDD; LVF 12-22: main_bn tracks its replay at corr .95).
+ These cut tail risk and tracking error; none of them is an edge.
+**Honest reading.** The author's claims, translated into falsifiable rules, mostly reduce to generic trend/mean-reversion or die at taker costs. The one claim that survives is the passive one, "be in the book before the
+ dump", which is where small size is the advantage. Everything else open waits for data only we collect (HL positioning T6C, maker books to 500 orders ~02-22, delisting events to 20).

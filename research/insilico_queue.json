@@ -1951,7 +1951,7 @@
    "group": "E",
    "title": "Walk-forwards of whatever survived, and the honest final report",
    "src": "all",
-   "status": "todo",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
@@ -1972,7 +1972,10 @@
     {
      "id": "c",
      "what": "research/insilico_pass3.md final section + STATUS.md: per idea what was tried, why it failed, what stands, $1,000 and $200",
-     "status": "planned"
+     "status": "done",
+     "result": "final section pass3 §7 written (counts, one CONFIRMED edge = T1 ladder, DEAD chart-craft families with reasons, FEATURE list = risk/plumbing, open forward ledgers with dates, $1,000 / $200); STATUS InSilico line",
+     "date": "2026-12-22",
+     "evidence": "z1_ab"
     }
    ],
    "after": [
@@ -1995,9 +1998,12 @@
     "X1",
     "M8"
    ],
-   "sessions": 1,
+   "sessions": 2,
    "due": "2026-12-14T06:00",
-   "defer_why": "form c (final report) after the forward-waiting items resolve: FSCM 12-01, T6E 12-09, X1C 12-12, LVF 12-13, V1E 12-14; V2 (2027-01) may be reported as pending"
+   "defer_why": "form c (final report) after the forward-waiting items resolve: FSCM 12-01, T6E 12-09, X1C 12-12, LVF 12-13, V1E 12-14; V2 (2027-01) may be reported as pending",
+   "verdict": "OPEN",
+   "reason": "report written (pass3 §7); 1 confirmed edge (ladder), the rest DEAD/below costs or waiting for forward data; 7 WF slots unused",
+   "closed": "2026-12-22"
   },
   {
    "id": "B0",
