@@ -16121,6 +16121,62 @@
    "verdict": "OPEN",
    "reason": "HL large-order slippage = model (.93x, CI .39-1.45, n 43); only day-1 listing fills exceed it; model conservative elsewhere: no recalibration",
    "closed": "2026-12-22"
+  },
+  {
+   "id": "W2R",
+   "prio": 1.5,
+   "group": "T",
+   "title": "W2 pre-registered re-check on our HL taker-flow data: cells (4h flow -> 24h) and flow@bn's (72h -> 24h), days after 11-25 only (data only we collect)",
+   "src": "backlog W2, findings W2 first look (pass = IC > .02 with t > 2 on days after 11-25)",
+   "status": "todo",
+   "due": "2026-12-22T17:15",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: w2_hl_flow unchanged on data to 12-22, the two pre-registered cells restricted to decision hours after 11-25: IC, t, Q5-Q1 bp, both halves",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: control the confound found 11-25 (past-return IC +.075 in the same cell): partial IC of flow after the same-window HL return, and a placebo with flow shuffled across coins within the hour",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if a cell passes: Q5-Q1 after HL taker costs (13 bp round trip) at the 24-h holding turnover, and correlation with flow@bn's live targets (is it the same signal on a second venue?); else close with the MDE",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
+  },
+  {
+   "id": "DLG",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Delisting book vs its replica: 6 first-tranche gaps of 4-5 pts (MOVR/GUA): replica price convention or live-fill fault; are re-weights after a fall what the research rule assumed",
+   "src": "backlog DLG (review 12-22), scripts.delist_ledger --books",
+   "status": "todo",
+   "due": "2026-12-22T17:15",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per event and tranche: live fill ts/price vs the replica's entry/exit bar (4-h grid vs hourly :09 step), gap split into timing (price move between the two times) and price convention",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: GUA/MOVR top-ups after falls (-52 %, -70 %): does bt.run re-weight per bar the same way (per-bar targets) or hold units; size of the difference per event",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict: convention (fix the replica) vs fault (fix the book); write it into backlog DLG and findings",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-22"
   }
  ],
  "idle_ok": {
