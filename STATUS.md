@@ -1,4 +1,4 @@
-HEALTH: WARN — Claude sessions run again since 12-22 13:58 after a 15-day outage (login hit its hard time limit 12-07). To stop this recurring: as kripto run `claude setup-token`, then `mkdir -p ~/.config/kripto && umask 077 && echo <token> > ~/.config/kripto/claude_oauth_token` (scripts/agent.sh reads it). Current login ends ~2027-01-20.
+HEALTH: ALERT — agent: no successful Claude session on record (login expired? fix for good: as kripto run `claude setup-token`, then `mkdir -p ~/.config/kripto && umask 077 && echo <token> > ~/.config/kripto/claude_oauth_token`; scripts/agent.sh reads it) (written by scripts/health.py, not by Claude)
 
 _Updated 2026-12-22 ~15:00 UTC (research). Detail: journal/2026-12-22.md (+ journal/2026-12-22-pc.md from the owner's PC session the same afternoon)._
 
