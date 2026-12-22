@@ -1,0 +1,9 @@
+{"name": "shadow:ladder@hl (+ small:ladder@hl)", "status": "SPEC ONLY (insilico HLLB 12-22); build trigger below", "alloc": 0,
+ "rule": "research/studies/hl_ladder.events unchanged (bid = close[m] x (1 - 30 sigma_1440), valid from m+2, fill if low <= bid x (1 - 30 bp), exit close of fill minute + 60, one fill per coin per 60 min) on the causal HL top-20 by notional over the 24 complete hours before the fill hour (research/studies/is3_hll3.py)",
+ "sizes": {"$1,000 / shadow": "LFL schedule as ladder@bn (fills 1-2 .054, 3-9 .027), cap 5 new fills/min in rank order: 9 x worst -56 % (BN 2025-10-10; HL has no cascade-level observation in our data, worst HL flush 12-04 mean -9.4 %, LIT -25 %) = 16.6 % <= kill/1.5",
+           "$200": "HL $10 minimum = 5 % per fill: 5 slots (5 x 5 % x .56 = 14 %)"},
+ "data": "HL websocket candle/trade feed for the top-20 (the flow collector shows 98.3 % minute coverage, 0 collector-down hours in 954 h); never ffill across gaps > 30 min",
+ "cross_venue_E2d": "an HL ladder fills in the SAME flush minutes as ladder@bn (HLL3 b): if both sit in one kill group (split books) or one owner account, E2d counts BOTH venues' open fills (18 slots) -> halve sizes or share one slot budget",
+ "tracker": "a replay on data/hl/flow per fill (as scripts.ladder_replay), known-answer test first",
+ "build_trigger": "a research session builds it when the HLL3_top20_hl_ladder forward record has >= 5 distinct flush days with top-20 median net > 0 and no disaster day (half the verdict; ~2027-02); otherwise not before the verdict",
+ "why_not_now": "same fills as the replay; a new venue for the ladder breeds plumbing (focus reset 12-02) before the transfer is shown; the advocate's case (real-time HL execution: ticks, $10 minimum, liquidation mechanics) is answered at the trigger, ~6 weeks before the verdict"}

@@ -3022,3 +3022,11 @@ Mechanism if real: HL taker imbalance = informed or persistent demand that the c
 Expected: IC ~.02-.04, t < 2 (one lucky cell of 12 at 11-25). Change my mind: both cells pass AND resid IC > .02 AND shuffle placebo q95 below the IC.
 W2R a/b (is3_w2r.py, w2r.json): prereg cells after 11-25: IC +.023 (t .87) / +.030 (t 1.04), resid +.021/+.034, placebo p .18; FAIL prereg, MDE .08. CLOSED OPEN (underpowered).
 DLG a-c (dlg.json): gaps = 4-h-grid cover timing (S-24h book -0.84 h: -2..-5 pts; 6-h book +2 h: 0..+5), re-weights = bt.run convention; tracker fixed (cover_vs_rule_h, 3x band off-time), faults 6 -> 0. CLOSED FEATURE.
+
+## HLLB HL ladder build precheck (think-through 17:3x UTC 12-22, before any run)
+No chat records. HLL3: only the causal HL top-20 works (+123 bp/fill, n 18 / 6 days), same flushes as Binance. A build needs (1) a live minute feed for those coins (flow collector = HL top-60,
+ 6-h universe refresh, websocket; gaps split series), (2) a size that passes E2d on HL: slots x size x worst observed mean loss <= kill/1.5 (16.7 %); HL's own worst may differ from BN's -56 %
+ (HL liquidations hit HL's book; 2025-10-10 HL wicks were deeper on some alts), but we have HL minute data only since 11-12 -> the HL worst is unknown from our data; BN's -56 % is the only
+ observed cascade; (3) $200: $10 HL minimum = 5 % per fill -> at most 16.7/(5 x .56) = 5 slots. Unstated: the BN ladder already fills in the same minutes; an HL sleeve in the same account
+ family doubles exposure to ONE flush (BN + HL fills at once): E2d must count both venues' open fills if they share a kill group (split books) or the owner funds both.
+HLLB a-c (hllb_a/b.json, hllb_spec.json): feed OK (98.3 % top-20 minutes), HL worst flush -9.4 % (no cascade in our data; E2d uses BN -56 %), $200 = 5 slots at $10; cross-venue E2d counts both venues; build trigger = 5 forward flush days positive. CLOSED OPEN.

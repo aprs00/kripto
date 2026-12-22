@@ -16207,27 +16207,39 @@
    "group": "T",
    "title": "HL ladder build precheck (track 1): data path, E2d sizing at $1,000 / $200 with HL's $10 minimum, and build-now-or-wait",
    "src": "HLL3 (prereg HLL3_top20_hl_ladder), lt40s_spec.json (the BN build precedent), design.md E2d (kill/1.5 margin)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-22T17:22",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: data path: share of causal-HL-top-20 coin-minutes present in data/hl/flow since 11-12 (gaps, the collector's 6-h universe refresh), minute-bar arrival lag if measurable; can a live book quote off it",
-     "status": "planned"
+     "status": "done",
+     "result": "data/hl/flow since 11-12 (954 h): collector never fully down (0 empty hours); causal HL top-20 coin-hours 18,600, minute rows present 98.3 % (p01 78 %; missing minutes = no trades, kPEPE/DOGE/TAO), 15 coin-hours < 50 %. A live HL book would quote from HL's own candle/trade websocket like klws on BN; the flow collector proves the feed is stable for these coins. Data path OK.",
+     "date": "2026-12-22",
+     "evidence": "hllb_a"
     },
     {
      "id": "b",
      "what": "b: E2d on HL: worst observed mean mark low of simultaneously open HL top-20 ladder fills (12-04 22:47 flush etc.) vs BN's -56 %; slots x size allowed at $1,000 and $200 (HL $10 minimum: $200 x .033 = $6.6 < $10) under kill/1.5",
-     "status": "planned"
+     "status": "done",
+     "result": "HL top-20 fills' worst mark within the 60-min hold: flush means 12-04 22:4x -9.4 % (8 fills; LIT -25 %), others -0.4..-10 %; our HL data has no cascade-level event (10-10 predates it), so E2d must use BN's observed -56 %: $1,000 LFL schedule (.297 x .56 = 16.6 % <= kill/1.5) works with HL's $10 minimum (.027 x $1,000 = $27); $200: $10 = 5 %/fill -> 5 slots (14 %). Cross-venue: HL fills come in the same minutes as BN's, so one kill group/account must count both venues' fills (18 slots) -> halve or share slots.",
+     "date": "2026-12-22",
+     "evidence": "hllb_b"
     },
     {
      "id": "c",
      "what": "c: write the advocate's case and a decision: build an alloc-0 HL ladder shadow now (research session spec) or wait for the HLL3 verdict; if build, a spec file like lt40s_spec.json",
-     "status": "planned"
+     "status": "done",
+     "result": "decision WAIT with a written trigger: research session builds shadow:ladder@hl (alloc 0, spec research/is3/hllb_spec.json) when the HLL3 forward record has >= 5 flush days with top-20 median > 0 and no disaster (~2027-02). Advocate's case (real-time HL execution: ticks, $10 min, HL liquidation mechanics; alloc 0 = no DSR) recorded in the spec; against: identical fills to the replay, plumbing before the transfer is shown (focus reset).",
+     "date": "2026-12-22",
+     "evidence": "hllb_b"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "OPEN",
+   "reason": "HL ladder build is feasible (feed 98 % covered; LFL sizes fit E2d at $1,000, 5 slots at $200; cross-venue fills share one flush) and waits for a written trigger: 5 forward flush days positive (~2027-02)",
+   "closed": "2026-12-22"
   }
  ],
  "idle_ok": {
