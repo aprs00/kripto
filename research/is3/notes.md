@@ -2988,3 +2988,12 @@ No chat records. BTO's only pass (flow EMA .5) contradicts PRB/PRL (flow lam .33
  2022 = bear/chop. Expected: dSR < 0 in 2021, ~0 in 2022 -> BTO-WF dropped. Rule (written now): flow_ema .5 dSR >= 0 on 2021-22 combined, else drop BTO-WF.
 BTOY a-c (is3_btoy.py, btoy.json): flow-EMA .5 on unseen 2021-22 dSR -.12 (rule fails, BTO-WF dropped). Standalone flow smoothing loses 2021, wins 2022-26 (= PRB c, no conflict).
  By year main_bn: fee saved 1.2-2.6 %/yr steady, gross change -11.5..+9.2 with the regime -> slowing is a regime bet, not a cost lever. CLOSED OPEN; BTO -> DEAD as cost lever.
+
+## X1C c fspread_hold@pair: 40 live days vs replay (think-through 16:5x UTC 12-22, before any run)
+No chat records. Form c = X1V (10 d) + X1F (10 d) repeated at >= 30 d, as the backlog X1f clauses require: (1) live/replay-same-days vol >= 2 -> marks/fills/timing fault;
+ (2) live/replay funding outside .9-1.1 -> plumbing fault; (3) live minus bt per-gross funding < -2.25 bp/d at 30 d -> carry not as modelled (pair selection, X1U).
+ Unstated: the 12-06 PCS lesson (pair book's coins followed BN's daily volume list, turnover 4.5x replay) may have moved live away from the backtest after X1V; read pair overlap and
+ turnover, not just vol. Expected: vol ratio ~1 (X1V .9), funding ratio ~1.0, per-gross funding inside the band. Also main@pair (live 11-27) with the same tools where they apply.
+ Change my mind: any clause fires -> diagnose which leg/coins before closing.
+X1C c (is3_x1v/is3_x1f with X1_BOOK/X1_OUT/X1_CUT, x1cc_v/f/vmain/fmain.json): 40 d live vol 2.43 vs replay 2.36 vs bt-same-days 2.79 (99th pct window); funding prints exact, live/replay .92 = one day
+ (12-21 INIT -39 %, HL funding -4.5 %/d, replay uses start-of-day notional), .984 ex it; per-gross carry 3.02 vs bt 3.65 bp/d. main@pair same picture. No X1f clause fires. CLOSED OPEN.

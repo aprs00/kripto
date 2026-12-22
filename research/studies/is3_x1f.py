@@ -6,7 +6,10 @@ from kripto import backtest as bt, data, paper as P, strategies as S
 from kripto.research import bars_per_day, default_band
 from research.studies.is3_x1v import live_positions
 
-BOOK = "shadow:fspread_hold@pair"
+import os
+BOOK = os.environ.get("X1_BOOK", "shadow:fspread_hold@pair")
+OUT = os.environ.get("X1_OUT", "research/is3/x1f_ab.json")
+CUT = os.environ.get("X1_CUT", "2026-11-22")  # BN funding_all end used for the print match
 store = P.Store()
 f = pd.DataFrame(store.q("select ts, coin, amount, rate from funding where book=?", BOOK), columns=["ts", "coin", "amount", "rate"])
 f["ts"] = pd.to_datetime(f["ts"], utc=True, format="mixed"); f["hour"] = f["ts"].dt.floor("1h"); f["venue"] = f.coin.str[-2:]; f["c"] = f.coin.str[:-3]
@@ -32,7 +35,7 @@ for (c, v), g in f.groupby(["c", "venue"]):
     pr = prints(c, v)
     m = g.hour.map(pr)
     rows.append(pd.DataFrame({"venue": v, "c": c, "hour": g.hour, "live": g.rate, "res": m.values}))
-A = pd.concat(rows); A = A[A.hour < pd.Timestamp("2026-11-22", tz="UTC")]
+A = pd.concat(rows); A = A[A.hour < pd.Timestamp(CUT, tz="UTC")]
 a = {}
 for v, g in A.groupby("venue"):
     mt = g.dropna(subset=["res"])
@@ -70,4 +73,4 @@ out["b"] = {"days": len(b), "live_sum": round(float(b.live.sum()), 3), "replay_s
             "sd_diff_live_minus_bt_per_gross_bp": round(float((b.live_per_gross_bp - b.bt_per_gross_bp).std()), 3),
             "daily": b.round(4).reset_index().astype(str).to_dict("records")}
 print({k: v for k, v in out["b"].items() if k != "daily"})
-json.dump(out, open("research/is3/x1f_ab.json", "w"), indent=1, default=str)
+json.dump(out, open(OUT, "w"), indent=1, default=str)

@@ -17,7 +17,9 @@ from kripto import strategies as S
 from kripto.research import bars_per_day, default_band
 from scripts.ledger_decomp import decompose
 
-BOOK = "shadow:fspread_hold@pair"
+import os
+BOOK = os.environ.get("X1_BOOK", "shadow:fspread_hold@pair")
+OUT = os.environ.get("X1_OUT", "research/is3/x1v_a.json")  # X1C c (12-22): rerun on more days without overwriting
 
 
 def live_positions(store, book=BOOK) -> pd.DataFrame:
@@ -34,7 +36,7 @@ def run_a():
     led = decompose(store, BOOK)
     start = store.q("select start_equity from books where name=?", BOOK)[0][0]
     led.index = led.index.floor("1D")
-    pos = live_positions(store)
+    pos = live_positions(store, BOOK)
     p = data.load_panel("pair", "1d")
     c = p["close"]
     # backtest of the registered function on the research panel (its own path-dependent holdings)
@@ -72,7 +74,7 @@ def run_a():
     for r in rows[:1] + rows[-1:]:
         print(r["day"], "live", r["live_hold"], "| bt", r["bt_hold"])
     print({k_: v for k_, v in out.items() if k_ != "days"})
-    json.dump(out, open("research/is3/x1v_a.json", "w"), indent=1)
+    json.dump(out, open(OUT, "w"), indent=1)
     return out
 
 
@@ -80,7 +82,7 @@ def run_a():
 
 def run_a2():
     """How unusual are the live days for the backtest itself: rolling 10-day vol of the backtest's daily returns, 2023-05.. ."""
-    a = json.load(open("research/is3/x1v_a.json"))
+    a = json.load(open(OUT))
     p = data.load_panel("pair", "1d")
     c = p["close"]
     w = S.REGISTRY["fspread_hold"](p, lookback=14, enter=0.1)
@@ -96,7 +98,7 @@ def run_a2():
            "resid_live_minus_replay_usd_std": round(float(resid.std()), 2), "replay_usd_std": round(float(df.replay_live_pos_research_close.std()), 2)}
     print(out)
     a["a2"] = out
-    json.dump(a, open("research/is3/x1v_a.json", "w"), indent=1)
+    json.dump(a, open(OUT, "w"), indent=1)
 
 
 if __name__ == "__main__":

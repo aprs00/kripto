@@ -2896,7 +2896,7 @@
    "group": "T",
    "title": "fspread_hold@pair robustness: basis excursions, funding-interval mix, live-vs-backtest vol (X1c + X1f b/c)",
    "src": "backlog X1c, X1f",
-   "status": "todo",
+   "status": "closed",
    "forms": [
     {
      "id": "a",
@@ -2917,12 +2917,18 @@
     {
      "id": "c",
      "what": "replay the backtest on the live days (11-12..) day by day vs the shadow book's ledger (scripts.ledger_decomp): which leg/coins carry the 3x excess vol; test marking both legs from same-minute data/hl/flow vs BN klines",
-     "status": "planned"
+     "status": "done",
+     "result": "40 live days 11-12..12-21: shadow live price vol 2.43%/yr vs replay of live positions 2.36 (x1.03, corr .93; resid sd $0.94 vs $2.47) and bt's own 2.79 on the same days (99th pct of 10-d windows; 2026 full 1.38); main@pair 25 d 1.17 vs 1.25. Funding: prints exact both venues (8217 prints to 12-22); live/replay x0.92 (main .85) all from 12-21 INIT (-39% day, -4.5%/d HL funding: replay uses start-of-day notional), ex that day .984/.987; live per-gross 3.02 vs bt 3.65 bp/d (-.6, threshold -2.25). Overlap 4.85 of 7.05 live pairs. Live +216 bp vs bt +149 bp (corr .65). No clause fires: vol is regime, carry as modelled; same-minute marks not needed (vol gap gone). Variants: 2 books.",
+     "date": "2026-12-22",
+     "evidence": "x1cc_v"
     }
    ],
-   "sessions": 1,
+   "sessions": 2,
    "due": "2026-12-12T06:00",
-   "defer_why": "form c needs >= 30 live days of shadow:fspread_hold@pair / main@pair (live since 11-12; X1f)"
+   "defer_why": "form c needs >= 30 live days of shadow:fspread_hold@pair / main@pair (live since 11-12; X1f)",
+   "verdict": "OPEN",
+   "reason": "all three X1f clauses pass at 40 live days (vol x1.03 of replay, funding .98 ex INIT day, per-gross carry -.6 bp/d vs -2.25 bar): live tracks the backtest; edge size cannot be judged before ~365 d (X1P)",
+   "closed": "2026-12-22"
   },
   {
    "id": "T8R",

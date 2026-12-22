@@ -1,0 +1,1059 @@
+{
+ "n_days": 40,
+ "panel_end": "2026-12-21",
+ "vol_live_price_pct": 2.43,
+ "vol_replay_live_pos_pct": 2.36,
+ "vol_bt_ret_pct_same_days": 2.79,
+ "vol_bt_ret_pct_2026": 1.38,
+ "corr_live_vs_replay": 0.93,
+ "mean_overlap_pairs": 4.85,
+ "mean_live_pairs": 7.05,
+ "mean_bt_pairs": 5.75,
+ "days": [
+  {
+   "day": "2026-11-12",
+   "live_price": 4.99,
+   "replay_live_pos_research_close": 1.55,
+   "bt_ret_bp": 18.1,
+   "live_ret_bp": 25.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "TAO",
+    "UNI",
+    "WLD",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "PUMP",
+    "TAO",
+    "VVV",
+    "WLD",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-11-13",
+   "live_price": 4.42,
+   "replay_live_pos_research_close": 4.53,
+   "bt_ret_bp": -8.0,
+   "live_ret_bp": 56.8,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "INIT",
+    "TAO",
+    "UNI",
+    "WLD",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "INIT",
+    "PUMP",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-14",
+   "live_price": -4.97,
+   "replay_live_pos_research_close": -3.17,
+   "bt_ret_bp": 1.8,
+   "live_ret_bp": -12.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "INIT",
+    "PUMP",
+    "TAO",
+    "UNI",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-15",
+   "live_price": 0.18,
+   "replay_live_pos_research_close": -1.86,
+   "bt_ret_bp": 19.7,
+   "live_ret_bp": 30.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "INIT",
+    "TAO",
+    "UNI",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-16",
+   "live_price": -2.9,
+   "replay_live_pos_research_close": -2.02,
+   "bt_ret_bp": 0.7,
+   "live_ret_bp": -2.5,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "INIT",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-17",
+   "live_price": 1.16,
+   "replay_live_pos_research_close": 0.99,
+   "bt_ret_bp": 14.4,
+   "live_ret_bp": 16.6,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "INIT",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-18",
+   "live_price": -2.6,
+   "replay_live_pos_research_close": -3.61,
+   "bt_ret_bp": -27.6,
+   "live_ret_bp": -23.8,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-11-19",
+   "live_price": 2.26,
+   "replay_live_pos_research_close": 3.74,
+   "bt_ret_bp": 20.1,
+   "live_ret_bp": 12.5,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "INIT",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-11-20",
+   "live_price": -2.57,
+   "replay_live_pos_research_close": -3.51,
+   "bt_ret_bp": -15.1,
+   "live_ret_bp": -9.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "STRK",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "TAO",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 4
+  },
+  {
+   "day": "2026-11-21",
+   "live_price": -0.19,
+   "replay_live_pos_research_close": -0.69,
+   "bt_ret_bp": -4.9,
+   "live_ret_bp": -6.7,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "STRK",
+    "TAO",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-22",
+   "live_price": -0.36,
+   "replay_live_pos_research_close": -0.29,
+   "bt_ret_bp": 1.9,
+   "live_ret_bp": -4.8,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "STRK",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-23",
+   "live_price": -0.34,
+   "replay_live_pos_research_close": 0.45,
+   "bt_ret_bp": 2.3,
+   "live_ret_bp": -8.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "STRK",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-24",
+   "live_price": -0.97,
+   "replay_live_pos_research_close": -1.39,
+   "bt_ret_bp": -0.7,
+   "live_ret_bp": -7.0,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-25",
+   "live_price": -0.75,
+   "replay_live_pos_research_close": 0.31,
+   "bt_ret_bp": -0.9,
+   "live_ret_bp": -0.1,
+   "missing": [],
+   "live_hold": [
+    "ARB",
+    "GRAM",
+    "INIT",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-26",
+   "live_price": 8.0,
+   "replay_live_pos_research_close": 7.49,
+   "bt_ret_bp": -0.6,
+   "live_ret_bp": 36.5,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "INIT",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "LIT",
+    "VVV",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-27",
+   "live_price": -2.36,
+   "replay_live_pos_research_close": -2.13,
+   "bt_ret_bp": -2.5,
+   "live_ret_bp": -15.8,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "INIT",
+    "LIT",
+    "XMR",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "GRAM",
+    "LIT",
+    "VVV",
+    "ZEC"
+   ],
+   "overlap": 3
+  },
+  {
+   "day": "2026-11-28",
+   "live_price": -0.15,
+   "replay_live_pos_research_close": 0.62,
+   "bt_ret_bp": -3.0,
+   "live_ret_bp": -2.0,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "INIT",
+    "LIT",
+    "ZEC",
+    "ZRO"
+   ],
+   "bt_hold": [
+    "LIT",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 2
+  },
+  {
+   "day": "2026-11-29",
+   "live_price": -0.3,
+   "replay_live_pos_research_close": -0.78,
+   "bt_ret_bp": -4.0,
+   "live_ret_bp": 0.6,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "INIT",
+    "LIT",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-11-30",
+   "live_price": -0.23,
+   "replay_live_pos_research_close": -0.71,
+   "bt_ret_bp": 0.8,
+   "live_ret_bp": 2.0,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-01",
+   "live_price": 0.66,
+   "replay_live_pos_research_close": 1.04,
+   "bt_ret_bp": 5.2,
+   "live_ret_bp": 2.6,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-02",
+   "live_price": -0.03,
+   "replay_live_pos_research_close": 0.05,
+   "bt_ret_bp": 8.1,
+   "live_ret_bp": 4.4,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-03",
+   "live_price": -1.68,
+   "replay_live_pos_research_close": -1.67,
+   "bt_ret_bp": 1.4,
+   "live_ret_bp": -5.8,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "VVV",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-04",
+   "live_price": 3.17,
+   "replay_live_pos_research_close": 3.81,
+   "bt_ret_bp": -4.8,
+   "live_ret_bp": 15.1,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "LIT",
+    "STRK",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-05",
+   "live_price": 0.28,
+   "replay_live_pos_research_close": 0.11,
+   "bt_ret_bp": 2.9,
+   "live_ret_bp": 1.5,
+   "missing": [],
+   "live_hold": [
+    "GRAM",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-06",
+   "live_price": 0.8,
+   "replay_live_pos_research_close": 0.72,
+   "bt_ret_bp": 9.0,
+   "live_ret_bp": 8.4,
+   "missing": [],
+   "live_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-07",
+   "live_price": -0.46,
+   "replay_live_pos_research_close": -0.36,
+   "bt_ret_bp": 0.5,
+   "live_ret_bp": -0.3,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-08",
+   "live_price": -0.44,
+   "replay_live_pos_research_close": -0.4,
+   "bt_ret_bp": -0.0,
+   "live_ret_bp": 0.1,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-09",
+   "live_price": 1.48,
+   "replay_live_pos_research_close": 1.23,
+   "bt_ret_bp": -2.6,
+   "live_ret_bp": 7.8,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-10",
+   "live_price": -1.0,
+   "replay_live_pos_research_close": -0.77,
+   "bt_ret_bp": 5.1,
+   "live_ret_bp": -1.7,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-11",
+   "live_price": -1.27,
+   "replay_live_pos_research_close": -0.53,
+   "bt_ret_bp": -1.0,
+   "live_ret_bp": -4.7,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-12",
+   "live_price": 1.3,
+   "replay_live_pos_research_close": 0.95,
+   "bt_ret_bp": 4.1,
+   "live_ret_bp": 7.0,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-13",
+   "live_price": -0.76,
+   "replay_live_pos_research_close": -0.94,
+   "bt_ret_bp": 2.5,
+   "live_ret_bp": -0.1,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-14",
+   "live_price": -0.45,
+   "replay_live_pos_research_close": -0.23,
+   "bt_ret_bp": 4.0,
+   "live_ret_bp": 0.0,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-15",
+   "live_price": -0.14,
+   "replay_live_pos_research_close": -0.69,
+   "bt_ret_bp": -4.4,
+   "live_ret_bp": 0.3,
+   "missing": [],
+   "live_hold": [
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 5
+  },
+  {
+   "day": "2026-12-16",
+   "live_price": -1.24,
+   "replay_live_pos_research_close": -1.06,
+   "bt_ret_bp": 1.8,
+   "live_ret_bp": -4.7,
+   "missing": [],
+   "live_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-17",
+   "live_price": 1.32,
+   "replay_live_pos_research_close": 0.62,
+   "bt_ret_bp": 2.0,
+   "live_ret_bp": 8.3,
+   "missing": [],
+   "live_hold": [
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "AAVE",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 6
+  },
+  {
+   "day": "2026-12-18",
+   "live_price": -0.59,
+   "replay_live_pos_research_close": 0.08,
+   "bt_ret_bp": 2.9,
+   "live_ret_bp": -1.6,
+   "missing": [],
+   "live_hold": [
+    "AAVE",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "AAVE",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 7
+  },
+  {
+   "day": "2026-12-19",
+   "live_price": 0.73,
+   "replay_live_pos_research_close": 0.54,
+   "bt_ret_bp": -3.4,
+   "live_ret_bp": 3.6,
+   "missing": [],
+   "live_hold": [
+    "AAVE",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "AAVE",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 7
+  },
+  {
+   "day": "2026-12-20",
+   "live_price": 3.0,
+   "replay_live_pos_research_close": 4.98,
+   "bt_ret_bp": 31.1,
+   "live_ret_bp": 22.3,
+   "missing": [],
+   "live_hold": [
+    "AAVE",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "AAVE",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "kPEPE"
+   ],
+   "overlap": 8
+  },
+  {
+   "day": "2026-12-21",
+   "live_price": 7.35,
+   "replay_live_pos_research_close": 6.85,
+   "bt_ret_bp": 71.7,
+   "live_ret_bp": 64.8,
+   "missing": [],
+   "live_hold": [
+    "AAVE",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC",
+    "ZRO",
+    "kPEPE"
+   ],
+   "bt_hold": [
+    "AAVE",
+    "INIT",
+    "LIT",
+    "TRUMP",
+    "WLFI",
+    "XMR",
+    "ZEC"
+   ],
+   "overlap": 7
+  }
+ ],
+ "a2": {
+  "bt_vol_by_year_pct": {
+   "2023": 1.83,
+   "2024": 1.64,
+   "2025": 1.1,
+   "2026": 1.38
+  },
+  "bt_10d_vol_at_live_window_end_pct": 4.47,
+  "pctile_of_all_10d_windows": 0.992,
+  "bt_10d_vol_median_pct": 1.03,
+  "resid_live_minus_replay_usd_std": 0.94,
+  "replay_usd_std": 2.47
+ }
+}
