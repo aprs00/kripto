@@ -3010,3 +3010,4 @@ Forms: a = frozen rule unchanged to 12-21 (all coins, as registered) + the same 
  b = power in distinct flush days; c = prereg if (b) says waiting is the bottleneck. Change my mind: top-20 HL fills median <= 0 or worse than all-coin -> HL ladder has no route before 2027-01-15.
 HLL3 a/b (is3_hll3.py, hll3_a.json): all-coin HL ladder n 59 mean -69 bp (as HLL1); causal HL top-20 n 18 / 6 days mean +123 median +43, + in every period (unseen 12-03..20 +155, n 12 / 3 d); rank>20 -154.
  HL top-20 fill minutes = Binance ladder fill minutes (11-29, 12-04, 12-14, 12-20): same flushes, not independent evidence. Waiting to 01-15 adds ~2 flush days. -> c: prereg the top-20 HL form as a transfer check.
+HLL3 c: prereg HLL3_top20_hl_ladder (forward from 12-23, verdict >= 10 flush days & 30 fills ~2027-03); retro_ledgers.sh runs is3_hll3 -> hll3_fwd.json. CLOSED OPEN.

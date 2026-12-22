@@ -482,5 +482,17 @@
    "cost_bp": 7
   },
   "at": "2026-12-01T23:30:40+00:00"
+ },
+ "HLL3_top20_hl_ladder": {
+  "claim": "T1's confirmed resting-bid ladder transfers to Hyperliquid fills: on the causal HL top-20 by trailing-24h notional, a bid 30 sigma under the last 1-min close (one bar late, fill 30 bp through) earns a positive net return over 60 min at HL costs",
+  "rule": "research/studies/is3_hll3.py unchanged (events = research/studies/hl_ladder.events, frozen HLL1 rule; rank = HL notional over the 24 complete hours before the fill hour, rank <= 20); period 'forward' = fills at/after 2026-12-23 00:00 UTC; net = gross - 1.5 bp maker in - 4.5 bp taker out - 5 bp exit slip",
+  "params": {
+   "seen": "11-12..12-22 (n 18 top-20 fills / 6 days, mean +123, median +43; all-coin -69)",
+   "judge": "score in the Sunday retro; verdict at >= 10 distinct fill days AND >= 30 fills (~2027-03 at 1 flush day / 6.5 d): PASS = forward top-20 median net > 0 AND mean net > 0 AND day-clustered mean > 0 AND rank>20 not better than top-20; PASS -> a research session builds an HL ladder forward shadow (alloc 0) as a venue option; FAIL -> HL ladder DEAD at HL costs for this rule",
+   "disaster": "any single forward flush day with top-20 sum < -1,500 bp (worse than any BN ladder live day so far) -> write it up in that retro before anything else",
+   "power": "sample day sd 114 bp (6 days, likely understated): 4-10 flush days for +100-150 bp; with BN-like tails (fill sd ~1,180 bp) no test has power within a year: the PASS is a transfer/consistency check, not proof of an HL edge; the edge evidence is T1 on Binance",
+   "why_not_build_now": "a live HL ladder shadow would reproduce the same flow-data fills; until the transfer check passes it adds tracking work, not evidence"
+  },
+  "at": "2026-12-22T17:08:30+00:00"
  }
 }

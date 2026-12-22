@@ -20,9 +20,10 @@ for coin, bars in H.load().items():
 ev = pd.DataFrame(rows)
 ev["ts"] = pd.to_datetime(ev.minute * 60_000, unit="ms", utc=True)
 ev["rank"] = [rank.at[m // 60, c] if (m // 60) in rank.index and c in rank.columns else np.nan for m, c in zip(ev.minute, ev.coin)]
-ev["period"] = np.select([ev.ts < pd.Timestamp("2026-11-28", tz="UTC"), ev.ts < pd.Timestamp("2026-12-03", tz="UTC")], ["explore", "seen_1202"], "unseen")
+ev["period"] = np.select([ev.ts < pd.Timestamp("2026-11-28", tz="UTC"), ev.ts < pd.Timestamp("2026-12-03", tz="UTC"), ev.ts < pd.Timestamp("2026-12-23", tz="UTC")],
+                         ["explore", "seen_1202", "unseen"], "forward")   # forward = HLL3_top20 prereg (12-22), scored in the retro
 out = {"data_last": str(ev.ts.max()), "flow_days": int(hn.shape[0] / 24)}
-for per in ["explore", "seen_1202", "unseen", "all"]:
+for per in ["explore", "seen_1202", "unseen", "forward", "all"]:
     e = ev if per == "all" else ev[ev.period == per]
     out[per] = {"all_coins": H.summarize(e), "top20": H.summarize(e[e["rank"] <= 20]), "rank_gt20": H.summarize(e[e["rank"] > 20])}
 ev["day"] = ev.ts.dt.floor("1D")
@@ -33,4 +34,6 @@ out["worst_all"] = ev.nsmallest(5, "net")[["ts", "coin", "rank", "net"]].assign(
 print(json.dumps({k: v for k, v in out.items() if k != "top20_events"}, indent=1, default=str))
 for r in out["top20_events"]:
     print(r)
-json.dump(out, open("research/is3/hll3_a.json", "w"), indent=1, default=str)
+print("HLL3_top20 forward", json.dumps(out["forward"]["top20"]))
+import sys
+json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "research/is3/hll3_a.json", "w"), indent=1, default=str)

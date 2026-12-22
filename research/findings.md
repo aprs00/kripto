@@ -58,7 +58,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - R1 squeeze tail of the Binance x-sec books + LV1(c) high-vol shorts (bnall 1d; explore ≤ 2023-06, confirm 2023-07+; 2026-11-17) → small fix adopted
 - T2b(e) listing_short liquidity hysteresis (cost fix after live XTEN churn; fixed configs, tag t2be, 2026-11-19) → rejected (pre-registered rule failed on HL)
 - InSilico T1 resting bids 30 σ below the last price, causal top-20 coins, exit 60 min (2026-11-22, is3_ladtop.py) → CONFIRMED; incubation 2026-11-27 (overlay sleeve of ma…
-- HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (too few: 7 fills)
+- HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (HLL3: top-20 only, +123 bp/fill n 18;…
 - T5b Binance positioning metrics as daily cross-sectional signals (2026-11-27, research/studies/t5b_positioning.py + t5b_diag.py, descriptive) → F3 DEAD 2026-11-28 (three…
 - InSilico S1: sources re-read against the rules as coded (2026-11-22) → no verdict, but several older DEADs were verdicts on my translation
 - InSilico S2: every picture and video opened by eye (2026-11-23/24) → no verdict, the stored descriptions hold
@@ -636,12 +636,13 @@ low-volume exit is also a squeeze filter (thin dying coins, volume returning on 
 - Live: kripto/ladder.py since 11-23; incubation 11-27 as an overlay sleeve of main_bn. DSR depends on trial counting (DSP2: .895–.975). Detail: research/is3/t1_ladder_summary.md.
 - LDF (is3_ldf.py): per-fill sd ~1,180 bp → no pass/fail within 100 trips; disaster check at 40 trips (mean ≤ −142 bp → demote). Live 11-29: 5 trips +462 bp mean.
 
-### HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (too few: 7 fills)
+### HLL1 frozen ladder rule on Hyperliquid minute bars (2026-11-27, research/studies/hl_ladder.py, descriptive, not registered) → OPEN (HLL3: top-20 only, +123 bp/fill n 18; prereg forward)
 Our websocket minute bars (data/hl/flow, 60 coins, 11-12..11-27 = explore; confirm = 11-28 onward, accrues). Frozen ladder@bn rule, HL fees + 5 bp exit slip: 7 fills / 15 d (Binance shadow: 2 since 11-23),
 median +13 bp, mean −203 bp (two ASTER fills −14.6%), day t −0.7. 6 of 7 HL fill levels were also reached on Binance the same minute: no sign yet that HL's thinner books wick deeper.
 First run was wrong (ffill across days-long collection gaps when a coin leaves the top-60 = stale-price "crashes" at the 6-hourly universe refresh); fixed by splitting at gaps > 30 min.
 Re-run `--confirm` at ≥ 60 days (≈ 2027-01-15); kill if HL-only fills stay < ⅓ of fills or confirm median ≤ 0.
 12-02 confirm so far (11-28..12-02, --no-bn): 8 fills on 2 days, 6 of them in ONE minute (11-29 08:22 flush), median +23.6 bp, mean −394 (WLFI −33 % in the hour after its fill). Accruing; no verdict.
+HLL3 (12-22 insilico, is3_hll3.py, hll3_a.json): to 12-20 all-coin n 59 mean −69; causal HL top-20 (the T1 form, stated before the run) n 18 / 6 days mean +123 median +43, + in every period (unseen 12-03.. +155, n 12 / 3 d); rank > 20 −154. Fill minutes = the Binance ladder's: transfer check. Prereg HLL3_top20_hl_ladder from 12-23.
 
 ### T5b Binance positioning metrics as daily cross-sectional signals (2026-11-27, research/studies/t5b_positioning.py + t5b_diag.py, descriptive) → F3 DEAD 2026-11-28 (three forms failed: stand-alone, long filter, short filter T5D; noise)
 - Explore 2023 (top 60): retail crowding (F1) and top-minus-retail (F2) |IC| < .02: fail. F3 (OI built against the 3-d move) 1d IC .034, t 3.9: rising OI in losers bounces, in winners fades.
