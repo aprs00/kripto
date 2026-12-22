@@ -16009,19 +16009,25 @@
    "group": "T",
    "title": "HL ladder brought forward (focus track 1): frozen HLL1 rule on all flow data to 12-21, power/ETA, and a pre-registered wider-universe explore/confirm split",
    "src": "backlog HLL1, findings HLL1/HLL2, CLAUDE.md focus reset 12-02",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-22T17:05",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: rerun research.studies.hl_ladder's frozen rule unchanged on flow data 11-13..12-21: fills, gross/net bp per fill, day-clustered t, top-3 share; explore (to 11-27) vs unseen 11-28..12-21",
-     "status": "planned"
+     "status": "done",
+     "result": "frozen HLL1 rule, flow 11-12..12-20 (39 d): all coins n 59 / 13 d, mean -69 median +31 bp net (day t -.98); causal HL top-20 (stated before the run) n 18 / 6 d mean +123 median +43, hit .83, day t 1.3, top-3-day share .99; rank > 20 n 41 mean -154 (WLFI -33 %, XPL -30 %, ASTER x2). Top-20 positive in every period: explore +73 (n 2), seen 11-28..12-02 +52 (n 4), unseen 12-03..12-20 +155 (n 12, 3 days, 8 in the 12-04 22:47 flush). Same split as T1/T1g on Binance: the all-coin form is the refuted one. 2 variants.",
+     "date": "2026-12-22",
+     "evidence": "hll3_a"
     },
     {
      "id": "b",
      "what": "b: power: per-fill sd from the BN ladder (LDF: ~1,180 bp) vs HL's own; fills/day -> n and date at which a +150 bp net mean clears p .05; is 01-15 worth waiting for",
-     "status": "planned"
+     "status": "done",
+     "result": "power: HL top-20 fill days (11-29, 12-04, 12-14, 12-20 since the BN ladder went live) are ALL Binance ladder fill minutes (same minute; 8 of 16 HL fills on a coin the BN ladder also filled, HL net +5 bp mean on those; the 8 HL-only fills +253, but the BN side was capped at 5/min on 12-04 and has a BN-ranked universe, so not a clean venue comparison). So HL is not independent evidence: n = flush days ~1/6.5 d; sample day sd 114 bp (understated vs BN's fat tails) -> 4-10 flush days at +100-150 bp = 30-66 calendar days if tails stay thin, years with BN-like tails. Waiting for 01-15 adds ~2 days: the gate is not the date, the question is transfer of the confirmed BN rule to HL fills.",
+     "date": "2026-12-22",
+     "evidence": "hll3_a"
     },
     {
      "id": "c",

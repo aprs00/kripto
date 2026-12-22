@@ -2999,3 +2999,14 @@ X1C c (is3_x1v/is3_x1f with X1_BOOK/X1_OUT/X1_CUT, x1cc_v/f/vmain/fmain.json): 4
  (12-21 INIT -39 %, HL funding -4.5 %/d, replay uses start-of-day notional), .984 ex it; per-gross carry 3.02 vs bt 3.65 bp/d. main@pair same picture. No X1f clause fires. CLOSED OPEN.
 V1E d (v1e_d.json): forward 12-01..14 thin n 63 -10.5 bp vs thick -20.5 (diff +10 vs explore +73), terciles flat; to 12-21 n 92 +2.4. Explore dose-response gone; descriptive, verdict n 400 (retro fwd_events). CLOSED OPEN.
 LVF a-c (lvf_a.json): live_vs_backtest --main: main_bn since 12-06 corr .95 te 30 bp (pass), since 11-30 .88 = days before the 12-04 caps/12-05 ladder size (replay uses today's config). LDD fix holds. CLOSED OPEN.
+
+## HLL3 HL ladder brought forward (think-through 17:1x UTC 12-22, before any run)
+No chat records (focus track 1 refill). HLL1 = frozen ladder@bn rule on our HL flow minute bars: 7 explore fills (mean -203, median +13), 8 early-confirm fills (6 in one minute). HLL2 (BN-priced bids) failed.
+Mechanism: forced sellers (liquidations) sweep thin books; a resting bid 30 sigma under is paid the liquidity premium if the price snaps back within 60 min.
+Unstated (what HLL1 got wrong vs the CONFIRMED rule): T1 is confirmed for the causal TOP-20 by volume only; the any-coin version was refuted (T1g). HLL1 ran on all ~60 collected HL coins,
+ i.e. the refuted form; its two disasters (ASTER, WLFI) are exactly thin names. Second: on HL, liquidations are executed by the protocol's liquidator/HLP against the book, so a cascade on a
+ top-20 HL coin is the same forced flow; on a micro-cap it is often a lasting repricing (HLL2: ACE/INIT). Third: fills cluster in one flush minute (11-29 08:22), so n is the number of DAYS, not fills.
+Forms: a = frozen rule unchanged to 12-21 (all coins, as registered) + the same rule restricted to the causal HL top-20 by trailing-24h notional (the T1 form, stated now, before seeing it);
+ b = power in distinct flush days; c = prereg if (b) says waiting is the bottleneck. Change my mind: top-20 HL fills median <= 0 or worse than all-coin -> HL ladder has no route before 2027-01-15.
+HLL3 a/b (is3_hll3.py, hll3_a.json): all-coin HL ladder n 59 mean -69 bp (as HLL1); causal HL top-20 n 18 / 6 days mean +123 median +43, + in every period (unseen 12-03..20 +155, n 12 / 3 d); rank>20 -154.
+ HL top-20 fill minutes = Binance ladder fill minutes (11-29, 12-04, 12-14, 12-20): same flushes, not independent evidence. Waiting to 01-15 adds ~2 flush days. -> c: prereg the top-20 HL form as a transfer check.
