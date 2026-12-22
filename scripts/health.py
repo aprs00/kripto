@@ -382,7 +382,14 @@ def should_trigger(level: str, reasons: list[str], prev: dict, now: datetime) ->
     if level == "OK" or not fixable:
         return False
     last = parse_ts(prev.get("triggered"))
-    return not set(fixable) <= set(prev.get("triggered_for") or []) or last is None or (now - last) > timedelta(hours=12)
+    seen = {reason_kind(r) for r in prev.get("triggered_for") or []}
+    return not {reason_kind(r) for r in fixable} <= seen or last is None or (now - last) > timedelta(hours=12)
+
+
+def reason_kind(reason: str) -> str:
+    """The problem a reason names, without its counts and examples (12-22: '8 fault(s), e.g. HEI' -> '6 fault(s), e.g. MOVR'
+    after a review fixed two started a second review for the same known problem). The 12-h re-trigger still catches growth."""
+    return re.sub(r"\d+(\.\d+)?", "#", reason.split(":", 1)[0]).strip()
 
 
 def stamp_status(text: str, alert_line: str) -> str:

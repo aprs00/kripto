@@ -451,3 +451,5 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
 * 2026-12-22 review (DLG tracker). delist_ledger book_vs_replica compared return on ALL notional opened with a buy-and-hold replica, but the books
   re-weight a short after a fall; the gap was definitional. It now judges the first tranche (`ret_first`, `topups`) and allows 10 min of step latency
   on the 6-h cover's 8-h limit. Known-answer test added.
+
+* 2026-12-22 (review): watchdog `should_trigger` compares problem kinds, not exact reason strings (a known fault's count shrinking 8 -> 6 started a needless review).

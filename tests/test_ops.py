@@ -226,3 +226,14 @@ def test_deliberate_idle_insilico_is_a_note_with_a_cap():
     assert any("refill" in r for r in health.assess(f, NOW)[1])
     f["insilico_idle"]["idle_ok"]["until"] = (NOW - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")   # expired
     assert any("refill" in r for r in health.assess(f, NOW)[1])
+
+
+def test_should_trigger_ignores_count_changes_of_a_known_problem():
+    from datetime import datetime, timezone
+    from scripts.health import should_trigger
+    now = datetime(2026, 12, 22, 16, 35, tzinfo=timezone.utc)
+    prev = {"triggered": "2026-12-22T15:35:00Z",
+            "triggered_for": ["delist book vs replica: 8 fault(s), e.g. shadow:delist_short@bn HEIUSDT: book +1% vs replica +9%"]}
+    assert not should_trigger("WARN", ["delist book vs replica: 6 fault(s), e.g. shadow:delist_short6@bn MOVRUSDT: x"], prev, now)
+    assert should_trigger("WARN", ["collector silent for 2.5h (this data cannot be backfilled)"], prev, now)
+    assert should_trigger("WARN", ["delist book vs replica: 6 fault(s)"], prev, datetime(2026, 12, 23, 4, 0, tzinfo=timezone.utc))
