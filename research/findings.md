@@ -1412,6 +1412,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Replica held 0 AKE: research.default_band() = HL $10/$1,000 = .01 on every dataset; live BN skipped only < $5. Main_bn mix at .01 vs .005: SR 1.81 vs 1.64 (2021–26), .99 vs .56 (2025–26); legs alone unchanged (each leg's weights double outside the mix).
 - .01 − .005: +.6..+2.3 %/yr every year 2021–25, +19.6 in 2026, t 2.61; .02 worse (staleness). Kept-out coin-days: vol60 186 % vs 120 %, own P&L −1 %/yr: the band keeps out the most volatile micro-cap targets.
 - Fix (11-29): live no-trade band = max(venue min, .01 × book equity) on every book (paper.no_trade_frac), live_vs_backtest replays it. Every BN number was evaluated at .01: live now executes that config.
+- LVF forward judge (12-22, research/is3/lvf_a.json): after the fix main_bn tracks its replay at corr .95, te 30 bp/d (16 d from 12-06, after the 12-04/05 config changes; 22 d from 11-30 .88 = config drift the replay cannot see), cum −1.3 pp ≈ 1 sd. Fix holds.
 
 ### CRY carry's 2025–26 collapse on bnall (2026-11-29 insilico, research/studies/is3_cry*.py, not registered) → OPEN (squeeze tails, ranking intact; small reach into main_bn)
 - carry by half since 2025 SR .66/−1.85/1.82/−.19, gross 1.0 → .3; long leg funding +9..+19 %/half vs long price −7..−25 %. 2025H2's −15.5 % = worst-5 coins −26.9 % (MYX, AIA, LIGHT squeezes).

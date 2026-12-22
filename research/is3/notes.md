@@ -2998,3 +2998,4 @@ No chat records. Form c = X1V (10 d) + X1F (10 d) repeated at >= 30 d, as the ba
 X1C c (is3_x1v/is3_x1f with X1_BOOK/X1_OUT/X1_CUT, x1cc_v/f/vmain/fmain.json): 40 d live vol 2.43 vs replay 2.36 vs bt-same-days 2.79 (99th pct window); funding prints exact, live/replay .92 = one day
  (12-21 INIT -39 %, HL funding -4.5 %/d, replay uses start-of-day notional), .984 ex it; per-gross carry 3.02 vs bt 3.65 bp/d. main@pair same picture. No X1f clause fires. CLOSED OPEN.
 V1E d (v1e_d.json): forward 12-01..14 thin n 63 -10.5 bp vs thick -20.5 (diff +10 vs explore +73), terciles flat; to 12-21 n 92 +2.4. Explore dose-response gone; descriptive, verdict n 400 (retro fwd_events). CLOSED OPEN.
+LVF a-c (lvf_a.json): live_vs_backtest --main: main_bn since 12-06 corr .95 te 30 bp (pass), since 11-30 .88 = days before the 12-04 caps/12-05 ladder size (replay uses today's config). LDD fix holds. CLOSED OPEN.
