@@ -15926,7 +15926,7 @@
     },
     {
      "id": "c",
-     "what": "SECONDARY: is3_t6e quintile book on the confirm window at size-dependent cost (thin HL names ~50 bp per unit, 10.5 bp otherwise)",
+     "what": "SECONDARY, frozen 12-22 after T6D and before any 12-08+ return was joined: research/studies/is3_t6d.py weights(form hold3), universe HL 30-d ADV < 5M with a Binance perp, Binance close and funding, 10 bp per unit; report net bp/d, NW t, worst day on the confirm window (cannot rescue a primary fail)",
      "status": "planned"
     }
    ],
@@ -15939,27 +15939,39 @@
    "group": "T",
    "title": "Can x be traded cheaply enough? EXPLORE window only (11-10..12-07), never 12-08+ returns",
    "src": "T6E 12-22: break-even 59 bp per unit, thin HL names cost ~50",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-22T14:04",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "same small-coin book executed on the Binance perp of the coin where one exists (live BN slippage 1.2 bp vs thin HL ~50): x from HL, price and funding from BN",
-     "status": "planned"
+     "status": "done",
+     "result": "x from HL executed on the Binance perp (171 of 175 coins): all coins +20.9 bp/d net (t 2.2), HL ADV < 5M +28.2 (t 3.5); same coins on HL at size-dependent cost +5.6 / +10.5. Cost 4.5 vs 21.9 bp/d",
+     "date": "2026-12-22",
+     "evidence": "t6d"
     },
     {
      "id": "b",
      "what": "slower trading: x rank autocorr .91 and lag-2 IC .054, so a no-trade band / 3-day hold at size-dependent HL cost",
-     "status": "planned"
+     "status": "done",
+     "result": "slower helps: 3-day hold turnover .45 -> .28; BN small coins +27.7 bp/d (t 3.1, worst day -93 vs -164 bp); HL all coins only +9.4 (t .9); band similar (+20.5 BN small)",
+     "date": "2026-12-22",
+     "evidence": "t6d"
     },
     {
      "id": "c",
      "what": "why liquid coins fail: x IC and quintile return by ADV tercile, with and without the 12-04/05 crash days",
-     "status": "planned"
+     "status": "done",
+     "result": "IC by HL-ADV tercile .040 / .066 / .047 (t 1.9 / 2.2 / 2.4), little changed without the 12-04/05 crash returns: information in every tercile; the liquid-coin book (ADV >= 5M, ~31 coins) still lost in T6E",
+     "date": "2026-12-22",
+     "evidence": "t6d"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "OPEN",
+   "reason": "tradable on Binance at modelled cost on 28 explore days (6 books and 3 forms viewed, so the size is optimistic); one form frozen for forward: hold3, HL ADV < 5M, Binance execution; judged by T6C and by a shadow book",
+   "closed": "2026-12-22"
   }
  ],
  "idle_ok": {
