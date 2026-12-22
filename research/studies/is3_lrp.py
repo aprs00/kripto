@@ -95,7 +95,8 @@ def main(book="shadow:ladder@bn"):
     u = json.load(open(P.ROOT / "state" / "ladder_universe.json"))
     uni = (u.get("coins40") or u["coins"])[:rule["topn"]]
     rank = {c: i for i, c in enumerate(uni)}
-    coins = sorted(set(uni) | set(ent.coin))
+    days = [d.strftime("%Y-%m-%d") for d in pd.date_range(pd.Timestamp(live0).normalize(), pd.Timestamp.now(tz="UTC").normalize(), freq="D")]
+    coins = sorted(set(uni) | set(ent.coin) | {c for d in days for c in pit_universe(d, rule["topn"])})   # 12-22: every coin some day's universe held
     end_ms = int(time.time() // 60 * 60 * 1000)
     bn = BN(min_interval=1.0)
     bands = E.bands()
@@ -114,8 +115,11 @@ def main(book="shadow:ladder@bn"):
         json.dump(out, open(OUTJ[book], "w"), indent=1)
         return
     rp["slip"] = 0.0
-    if rule["cap"]:
-        rp = rp.assign(rank=rp.coin.map(rank).fillna(999)).sort_values(["time", "rank", "coin"]).groupby("time", group_keys=False).head(rule["cap"])
+    if rule["cap"]:   # 12-22 (LINK 12-04 22:47 'live_only'): live caps the minute's hits AFTER restricting them to that day's universe, in that
+        # day's rank order; the replay capped on TODAY's ranks first, so a coin outside the day's universe (EDEN) took a slot
+        pr = [pit_universe(pd.Timestamp(t).strftime("%Y-%m-%d"), rule["topn"]) for t in rp.time]
+        rp = rp.assign(rank=[u.index(c) if c in u else None for c, u in zip(rp.coin, pr)])
+        rp = rp[rp["rank"].notna()].sort_values(["time", "rank", "coin"]).groupby("time", group_keys=False).head(rule["cap"])
         rp = rp.drop(columns="rank").reset_index(drop=True)
     kp = RK.kept(rp.assign(fid=range(len(rp))))
     m = kp.merge(ent[["time", "coin", "px", "ts"]], on=["time", "coin"], how="outer", indicator=True)

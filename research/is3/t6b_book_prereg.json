@@ -6,9 +6,27 @@
   "book": "each UTC day d: x(coin,d) as is3_t6b.signal_x; equal-weight long top 20 % / short bottom 20 % of coins with x (>= 10 coins), 0.5 gross per side, held close(d)->close(d+1); turnover = sum |w_d - w_{d-1}|",
   "B1": "mean net daily return at 10 bp per unit turnover > 0 over the confirm days",
   "B2": "the same excluding the 3 best days >= 0 (explore top-3 share was .83: concentration veto)",
-  "report_only": ["net at 20 bp per unit (thin-name cost stress)", "IC on the more/less liquid half by 7-d dollar volume", "IC on the live HL top-60 universe", "partial IC on ret_1d, ret_7d"],
+  "report_only": [
+   "net at 20 bp per unit (thin-name cost stress)",
+   "IC on the more/less liquid half by 7-d dollar volume",
+   "IC on the live HL top-60 universe",
+   "partial IC on ret_1d, ret_7d"
+  ],
   "power_note": "explore book net sd ~61 bp/day -> se ~8 bp at 59 days; B1/B2 are vetoes (a zero-edge book passes B1 half the time), not the test"
  },
  "decision": "IC clause PASS and B1 and B2 -> build a daily HL book on the T6b universe (own daily unit, one candle request per coin per day; NOT the hourly trader's top-60 list) as shadow:topx, then main-book entry per design.md (forward-confirmed data-only signal; write the gate route before the build). Any failure -> OPEN (one form failed) with the diagnosed reason; dx stays as reported.",
- "explore_numbers": {"x_ic": 0.0652, "t_nw3": 4.02, "partial_spread": 0.0647, "partial_ret1_ret7": 0.0612, "liquid_half_ic": 0.0336, "illiquid_half_ic": 0.0811, "book_gross_bp_day": 21.5, "book_net10_bp_day": 17.0, "net_t": 1.47, "turnover_day": 0.423, "top3_share": 0.83}
+ "explore_numbers": {
+  "x_ic": 0.0652,
+  "t_nw3": 4.02,
+  "partial_spread": 0.0647,
+  "partial_ret1_ret7": 0.0612,
+  "liquid_half_ic": 0.0336,
+  "illiquid_half_ic": 0.0811,
+  "book_gross_bp_day": 21.5,
+  "book_net10_bp_day": 17.0,
+  "net_t": 1.47,
+  "turnover_day": 0.423,
+  "top3_share": 0.83
+ },
+ "status": "REPORT ONLY (12-22 14:2x): written in parallel with the PC session's T6C/T6D freeze (insilico_queue T6C, research/is3/t6d.json), which decides; kept for the record, never a rescue or an extra veto"
 }

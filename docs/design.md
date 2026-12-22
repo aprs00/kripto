@@ -316,3 +316,14 @@ See `CLAUDE.md`. Summary: paper only; public data only; respect API rate limits;
   change together. Cost in backtest: HL main SR 1.48 -> 1.26 (2023-26), main_bn ~0. The written rule (adopt unless > .2 SR in BOTH samples) was set before the numbers.
   LE5 (same day): the caps are fractions of the equity the 25 % kill is measured on (a risk.kill_groups member: the group's), and a
   round-up to a venue minimum is not made if it would exceed the cap.
+* 2026-12-22 (research; a gate ROUTE for a case the gate could not handle; written before any forward-only signal's confirm result exists; effective
+  from 2026-12-23, never applied in the session that wrote it). **Forward-only data.** General rationale: a signal whose inputs exist only from our own
+  collection start (HL account positioning, L2, trade flow) can never meet the walk-forward clauses (no multi-year history), so under the table above it is
+  held back forever however strong its forward evidence: an unwritten hold-back by construction. Such a signal may go candidate -> incubation when ALL hold:
+  (1) explore/confirm split pre-registered before the explore, confirm untouched until its end date (a code guard refuses early runs);
+  (2) the confirm passes its written clause AND its t-statistic clears the multiplicity bar t >= Phi^-1(1 - .025 / k), k = number of signal forms
+  examined before the freeze (k = 2: t >= 2.24; k = 6: 2.64) -- this replaces DSR, which needs a WF record;
+  (3) the frozen money form, replayed on the confirm window at the venue's modelled cost, is > 0 at 1x AND at 2x cost, and > 0 without its 3 best days;
+  (4) a shadow book of the frozen form has >= 30 live days, live-vs-replay daily corr >= .7 and live cost per unit <= 1.5x modelled (implementation proof);
+  (5) incubation alloc = HALF its equal-risk share until >= 6 months of forward data exist (shorter evidence, one market regime); full share after a
+  second untouched 60-day window passes (1)-(3) again. Retirement uses the table above. held_back shows such entries under this route, not 'missing'.

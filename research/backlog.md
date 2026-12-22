@@ -3,10 +3,8 @@
 Also read research/findings.md before picking: it records what is already DEAD and why.
 
 **FOCUS 2026-12-02 (owner reset; CLAUDE.md "FOCUS RESET" overrides every older "Next priorities" line below). Order:**
-0. [ ] **T6L BUILD NEXT (track 3, first item after the ladder LFL build): shadow book `positioning@bn` ($2,000 + $200 twin, candidate, alloc 0).** Frozen 12-22, no tuning: x = research/studies/is3_t6b.signal_x on the last closed
-   UTC day of data/hl/positions; weights = is3_t6d.weights(form hold3): top/bottom quintile, 3-day overlapping hold, gross 1; universe = HL 30-d ADV < $5M with a trading Binance perp (is3_t6b.bn_symbol); trade daily on Binance.
-   Tests: live weights == study weights on a stored day; stale or missing positions -> hold and WARN, never flatten. The $2,000 book has ~28 names a side at ~$36, the $200 twin falls below the $5 minimum: report its deployed share.
-   Purpose: tracking + forward record. Promotion only through the T6C confirm (2027-02-07) and the design.md gate.
+0. [x] **T6L BUILT 12-22** (PC session 912d78d; the server session built a duplicate in parallel and dropped it for this one, which also has band 0 and no_klines). shadow:positioning@bn + $200 twin created 14:21 UTC, first trade at the 00:xx step of 12-23.
+   **Review 12-23:** the 00:xx step filled ~66 names a side-balanced, no ERROR event from positioning; small twin's deployed share. **Open:** a tracker (live vs the study's replay) before 30 live days (design.md forward-only route clause 4).
 1. [ ] F1 ladder: ladder40 live evidence (running). HL ladder brought forward 12-02: HLL1 confirm 8 fills (6 in one minute, accruing to 2027-01);
    HLL2 (bid off Binance's price on HL) FAILED on explore (HL-only dislocations are lasting HL price breaks, −350 bp/fill; findings HLL2): HL is not where the
    ladder grows. F1 sizing DONE 12-04 insilico LE2: E2d's -50 % was breached on 2025-10-10 (-56 % mean of open fills), so NO size increase; the uncapped live ladder could lose 30.7 % > kill on a full book -> live ladder@bn now capped 5 new fills/min (stress 14.6 %). LE3 12-04: twin SMALL_CAP 5 -> 4 (built). SIZE .029 -> .033 for ladder@bn APPLIED 12-05 research (RULES[...]['size']; ladder40 stays .029). **LFL form C BUILT + live 2026-12-22 14:02 (was due 12-07; login outage): fills 1-2 .054, 3-9 .027 (kripto/ladder.py LFL_SCHED). Check at the next retro: ladder_replay undiagnosed 0 and live fill sizes = schedule by index.** Remaining F1 growth = breadth (LT40S forward).
@@ -22,10 +20,8 @@ Also read research/findings.md before picking: it records what is already DEAD a
 3. [ ] F3 effective-N DSR (design.md 2026-12-02 PROPOSED). 12-03 feasibility: only 7 of 96 result files store `oos_daily`; clustering the real trial set
    needs ~90 WF re-runs (hours, nice) or a new-trials-only N. Parked below F1/F2/F4 (gate bookkeeping, not money). Cheapest honest form when picked up:
    re-run the 97 registry WF configs with a `--no-register --store-daily` path in a transient systemd unit, then cluster.
-4. [ ] F4 T6b HL positioning. **Explore done 12-22: x IC +.065 t 4.0 FOLLOW (partial on funding spread .065, on ret 1d/7d .061; illiquid half .081, liquid .034); dx null.
-   Money version weaker: quintile L/S net 17 bp/day at 10 bp, t 1.47, top-3-day share .83 (research/is3/t6x_explore.json). CONFIRM run on/after 2027-02-06:
-   `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_t6b confirm` (IC clause) + T6BK veto clauses (research/is3/t6b_book_prereg.json; extend t6x_explore to the confirm window).
-   If both pass, build card: daily unit on the ~175-coin T6b universe (not the trader's top-60), one HL candle request per coin per day, shadow:topx@hl, gate route written first.**
+4a. [ ] FOD (design.md 2026-12-22 forward-only route, effective 12-23) before T6C on 02-07: scripts.held_back lists forward-only entries (positioning@bn) under the route's 5 clauses instead of 'missing'; T6C must report k (forms examined before the freeze: x/dx at explore + T6D's forms) and the Phi^-1(1-.025/k) bar.
+4. [ ] F4 T6b HL positioning: explore PASS 12-22 (x IC .065 t 4.0, follow; thin coins); confirm = insilico T6C (2027-02-07, frozen); money form = T6D hold3 / HL ADV < $5M / Binance -> T6L shadow book (item 0 above).
 5a. [ ] PCS-R (retro 12-06) **pair-book fix check**: next review: the 12-07 00:14 pair step traded nothing outside the 7 held pairs unless a spread crossed .10 (fills table); next retro: `live_vs_backtest --main --since 2026-12-07` main@pair turnover live/replay -> ~1 (was .73/.16) and shadow:fspread_hold@pair corr > .7 (was −.29). If not, the remaining gap is the per-day HL universe: seed the hysteresis from held positions.
 5. [x] F5 retire for focus → 12-02: tsmom, xsmom@bn, blend_nested_lam1, listing_short retired (journal 12-02 14:10).
 **12-04 insilico (LE2-LE7) for the NEXT session (review/research), in order:** (1) `scripts.main_scale --write` (due 12-05; LE6 fixed the tool to fit the CLIPPED, name-capped

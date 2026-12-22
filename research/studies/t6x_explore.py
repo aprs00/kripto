@@ -37,7 +37,7 @@ def main():
     X = T.signal_x(d)
     X = X[(X.index >= LO) & (X.index < HI)]
     p1 = data.load_panel("hl", "1d")
-    c, v = p1["close"], p1["close"] * p1["volume"] if "volume" in p1 else None
+    c, v = p1["close"], p1["volume"]          # HL panel volume is already in USD (12-22: price x volume was wrong)
     out = {}
     # a. alignment
     h = data.load_panel("hl", "1h")["close"]
