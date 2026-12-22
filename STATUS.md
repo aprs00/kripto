@@ -1,21 +1,21 @@
-HEALTH: ALERT — agent: no successful Claude session for 60h (login expired? `sudo -u kripto -i`, `claude`, `/login`) (written by scripts/health.py, not by Claude)
+HEALTH: WARN — Claude sessions run again since 12-22 13:58 after a 15-day outage (login hit its hard time limit 12-07). To stop this recurring: as kripto run `claude setup-token`, then `mkdir -p ~/.config/kripto && umask 077 && echo <token> > ~/.config/kripto/claude_oauth_token` (scripts/agent.sh reads it). Current login ends ~2027-01-20.
 
-_Updated 2026-12-06 ~07:30 UTC (Sunday weekly review); 08:25 daily review: all systems OK, no fixes needed. Detail: journal/2026-12-06.md._
+_Updated 2026-12-22 ~15:00 UTC (research). Detail: journal/2026-12-22.md (+ journal/2026-12-22-pc.md from the owner's PC session the same afternoon)._
 
-**This week in short: I found and fixed a fault that was costing the funding-pair book about its whole expected return. The ladder (our one proven edge) is bigger and safer. Nothing new is profitable yet.**
-* **Funding-pair book fix (live from Mon 00:14).** The two-venue funding book (main@pair) traded 4.5× more than its backtest replay over 6 days. It opened a pair (STRK) for one day and kept another (GRAM) 9 days after its rule
-  had dropped it. Cause: the book's coin list followed Binance's daily top-volume ranking, and its rule depends on what it held before, so a changing list re-decided the holdings every day.
-  Extra cost ≈ 2.7 %/yr of the book, against an expected 1–4 %/yr. Fixed: a stable coin list with fresh data for every coin, plus a test that fails on the old code. Its returns were not hurt yet (−0.07 %).
-* **Costs: the backtest cost model is cautious (re-checked on 28 days, 2,742 live fills).** Binance live slippage 1.2 bp vs 1.9 modelled. Hyperliquid 2.6 vs 6.0 bp once one new-listing coin (XTEN) is left out.
-  The model only underestimates thin new HL listings, and those are capped per name since 12-04.
-* **Maker execution books** (posting orders instead of crossing the spread): saving so far +7.0 bp per traded dollar on Binance and +4.6 on Hyperliquid, but only 11 and 5 of the 500 orders the written rule needs. Not a result yet.
-* **Ladder:** live fills match the research replay to the minute on both ladder books (19 fills, 0 unexplained). Monday: first two open positions get a bigger order (rule written and tested 12-05).
-* 0 new backtests this week since 11-30 (7 on 11-30); new studies 167 (243 the week before). The week went to the three focus tracks.
+**In short: from 12-07 to 12-22 no Claude session ran, but the trader, ladder, watchers and data collectors kept running with no gaps. Today: the bigger ladder orders (due 12-07) went live, the HL positioning
+signal passed its explore test and now has a shadow book trading it on Binance (from 00:00 UTC tomorrow), and two tooling faults were fixed. Nothing is proven profitable yet.**
+* **Ladder (our one edge that passes every check): sizing change LFL live since 14:02.** The first two open positions get 5.4 % each, the next seven 2.7 %, against 3.3 % flat before. Worst case is unchanged
+  (16.6 % of equity on a full book at the worst cascade seen). Backtest: 8.8 / 18.3 %/yr (explore / confirm) vs 7.3 / 11.2 flat. Live fills still match the research replay: ladder@bn 20/20, ladder40 20/20, 0 unexplained.
+  The one "unexplained" fill was a fault in the replay tool, now fixed: it applied the 5-per-minute cap before the day's coin list (LINK 12-04).
+  ladder40 forward record: 21 fills, mean +40 bp, median +52 bp, no disaster flag.
+* **HL top-account positioning (data only we have), explore passed:** coins the big HL accounts are net long beat the next day (rank IC +.065, t 4.0, 28 days). It is not past returns in disguise (.061 after
+  controlling for them). It lives in small coins, where HL trading costs eat it, so it is traded on Binance (PC session: +28 bp/day net on explore at 10 bp cost, t 3.1. That is one falling month with
+  several forms viewed: expect much less). **New shadow book positioning@bn (,000 + 00 twin, no real-book money).** The real test is the untouched confirm window (12-08..02-05), judged 2027-02-07.
+  I also wrote the missing gate route for signals like this one, which have no multi-year history: design.md 2026-12-22, effective 12-23, written before any confirm number exists.
+* **Delisting shorts:** 3 events traded so far, mean +50 %, median +46 % per event (the clause is judged at 20 events). The shadow book is +10.4 %. Too few events to mean anything yet.
+* **Maker execution books:** accruing, Binance 98/500 and HL 50/500 orders. No reading before 500.
 
-Live paper cannot prove an edge in months: a true Sharpe-1 book is still negative over 60 days about 1 time in 3. What live shows is whether books trade as the backtest says. They do
-(shadow books correlation .98–1.00 with their replays). The one book that didn't is the funding pair, fixed above.
-
-main $1,010 (+1.0 %), main_bn $930 (−7.0 %), main@pair $999 (−0.1 %); $200 twins $181 / $201 / $198. Split books $1,002 (+0.2 %, 5 days).
+Live paper cannot prove an edge in months: a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether books trade as the backtest says.
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -31,48 +31,39 @@ main $1,010 (+1.0 %), main_bn $930 (−7.0 %), main@pair $999 (−0.1 %); $200 t
 | delist_short@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 | delist_short6@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 | ladder40@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
+| positioning@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 
 fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 56 family forms (DSRC); queue items naming it but not in research/dsr_family.json: FSCM2
-ladder@bn: DSR 0.980 at the WF count -> 0.973 with 33 family forms (DSRC); queue items naming it but not in research/dsr_family.json: STK, SPL, S2H, SLT, SKT, SLT2P, LRP, SLTL, LT40P, LT40D, LT40W, LSLV, LT40F, LE3
 
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). Everything else fails the multiple-testing check (DSR ≤ 0.9).
+New candidates have no walk-forward yet (delisting shorts, ladder40, positioning): they are forward records, judged by their own written clauses.
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard 12-06): walk-forward experiments 7, single backtests 226, new studies 167, commits 461. Lifecycle: tsmom, listing_short, xsmom@bn, xsmom_k@bn, blend_nested_lam1 retired for focus (12-02); delist shorts and ladder40 added as shadows.
-$200 deployed share (scripts.twin_deployed): small:main 0.55 (4 vs 28 names: $10 minimum), small:main@pair 0.92, small:main_bn 0.39 (5 vs 20 names).
-**The $200 Hyperliquid account is a lottery on 4–5 names:** small:main −4.3 % vs its replay +2.2 % in 6 days. Positions near half the $10 minimum flip in and out (LIT 4 times in 5 days). Not a bug; it is what $200 buys on HL.
-Split books live 5 d: $1,000 → $1,002.11 (+0.21 %, disaster bound −8.3 %); $200 $196.64 (−1.68 %). Virtual split of the two main books since 11-09 (27 d, steady ×1.42): −4.72 %.
-fspread review: income/cost per pair-day 2.79 (review below 2.0), 6-month net +1.03 % -> ok.
-**My mistakes this week:** the funding-pair book's coin list followed an unrelated daily ranking for 10 days before this review caught it; I read the return gap and correlation first and almost missed it in the turnover column.
-I also checked the $200 tracker on a window that straddled a sizing change. Earlier in the week: the ladder replay used today's coin list for past fills (fixed 12-05), and the maker verdict rule was written without a power check (fixed 12-04).
+**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 0, single backtests 0, new studies 3, commits 7. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 2 (OPEN 2).
+$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.59 (5 vs 27 names), small:main@pair 0.92 (16 vs 16 names), small:main_bn 0.51 (7 vs 19 names)
+fspread review (2026-11-30): income/cost per pair-day 2.79 (review below 2.0 for 3 month-ends; streak 0), 6-m net +1.03% -> ok
+Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (20.7 d): $1,000 972.33 (-2.77 %, dd -5.5 %, disaster bound -8.3 %); $200 201.22 (+0.61 %, dd -1.2 %)
+**My mistakes this week:** (1) 15 days lost: from 11-27 the sign-in warning named its fix for unattended jobs, and I logged it as "owner action" five times instead of preparing that fix. Now prepared (top line).
+(2) The PC session and I both ran the T6b explore and built the same book this afternoon. I kept the PC version, which had a zero no-trade band and kept 66 small coins out of the other books' panel; my version had neither.
+New rule: claim an item before building it. (3) My first T6X liquidity split multiplied HL volume, which is already in dollars, by price (fixed; the PC session made the same slip and caught it too).
 
-## Books (06:40 UTC 12-06; four weeks of paper P&L is noise)
+## Books (14:50 UTC 12-22; six weeks of paper P&L is mostly noise)
 | book | $1,000 (shadow $2,000) | $200 twin |
 |---|---|---|
-| main (HL, blend_nested slow legs ×0.98) | $1,010 (+1.0 %) | $181 (−9.4 %, 4 names: $10 minimum) |
-| main_bn (flow + blend_nested@bn ×1.16, + ladder sleeve 3.3 %) | $930 (−7.0 %) | $201 (+0.7 %, 10 % gross: min orders) |
-| mk:main_bn / mk:main (maker execution of the two main books, since 12-03) | $990 / $992 | none (the test is the fee saving) |
-| main@pair (funding pair; coin-list fix from 12-07) | $999 (−0.1 %) | $198 (−0.8 %) |
-| split@hl + split@bn (5 d) | $515 + $487 = $1,002 | $97 + $100 |
-| funding pair shadow | $2,017 (+0.9 %; funding +$24.0, fees $7.4) | $200 (−0.1 %) |
-| ladder@bn / ladder40@bn shadows | −0.05 % (12 fills) / −0.61 % (7 fills, JCT −24 %) | −0.01 % / −0.42 % |
-| blend / blend_nested (HL) | +24.3 % / +1.6 % | +16.8 % / −2.8 % |
-| blend_nested@bn / carry@bn / carry_trend@bn / flow@bn | −6.4 % / −11.0 % (EVAA squeeze) / −4.0 % / −2.0 % | −4.8 % / −14.1 % / −4.7 % / −2.5 % |
-| delist_short@bn / delist_short6@bn | flat, waiting for a delisting (none scheduled) | flat |
-
-## Candidates (walk-forward out-of-sample Sharpe after costs: pick / grid average; worst = lowest stress test; $200 = same config in the small account)
-| strategy | Hyperliquid | Binance 6 y (clean) | worst | $200 | status |
-|---|---|---|---|---|---|
-| ladder (resting bids) | n/a | 1.94 / 2.19 | 2.00 | 2.16 | **passes all; trading in main_bn**; multiple-testing check 0.97 |
-| funding pair (two venues, 2.85 y) | 5.66 / 5.66 | (pair) | 5.08 | 7.09 | **passes all; trading in main@pair**; edge decaying |
-| blend, components chosen by rule (HL: slow legs) | 1.82 (capped 2023–26: 1.26) | 1.11 | 1.27 / 0.99 | 1.23 | in both main books; check 0.54 |
-| flow (Binance) | n/a | 1.32 / 1.36 | 0.85 | 1.25 | in main_bn; check 0.79; 2025–26 return mostly funding |
-| funding carry / trend-filtered carry | dead on HL | 1.30 / 1.44 | 1.34 / 1.29 | 1.06 / 0.78 | candidates; check 0.77 / 0.87 |
-
-Forward ledger (65 frozen configs scored only on days after they were registered): at most 27.7 forward days, too early. The first configs reach 30 days next week.
+| main (HL, blend_nested slow legs) | $970 (−3.0 %) | $174 (−12.9 %, 5 names: $10 minimum) |
+| main_bn (flow + blend_nested@bn + ladder sleeve) | $937 (−6.3 %) | $199 (−0.4 %, 51 % deployed) |
+| mk:main / mk:main_bn (maker execution, since 12-03) | $961 / $1,003 | none |
+| main@pair (funding pair) | $1,004 (+0.4 %) | $199 (−0.4 %) |
+| split@hl + split@bn (since 12-01) | $479 + $493 = $972 (−2.8 %, disaster bound −8.3 %) | $96 + $105 |
+| funding pair shadow | $2,029 (+1.5 %) | $200 |
+| ladder@bn / ladder40@bn shadows | −0.1 % / +0.3 % | −0.04 % / +0.5 % |
+| delist_short / delist_short6 | +10.4 % / +3.1 % | +9.0 % / +3.1 % |
+| blend / blend_nested (HL) | +18.0 % / −2.3 % | +11.0 % / −6.4 % |
+| blend_nested@bn / carry@bn / carry_trend@bn / flow@bn | −2.1 % / −11.9 % / −4.8 % / −3.1 % | −2.9 % / −16.7 % / −6.4 % / −3.3 % |
+| positioning@bn (new) | first trade 12-23 00:xx | |
 
 ## Next
-Mon 12-07 research: build the front-loaded ladder sizing (LFL form C), check the pair fix's first daily step (00:14), then the HL positioning confirm (T6E, 12-09).
-Maker books accrue to 500 orders per venue (HL ETA ~late February). ladder40 disaster checks at 40 / 80 fills. Delisting books wait for Binance's next delisting.
-**Honest expectation if these edges are real:** blend-type books 12–27 %/yr with 20–30 % drawdowns, nearer the low end given 2025–26; ladder sleeve ≈ 7–11 %/yr of main_bn at 3.3 % (≈ 9–18 % with LFL, backtest);
-funding pair ≈ 1–4 %/yr; maker execution ≈ +1 %/yr on HL, ≈ 0 on Binance. No main book has the 60 live days the gate wants (mid-January). Real money is your decision, never mine.
+Review 12-23: positioning@bn's first daily trade (~66 coins, balanced, no ERROR). Research: the split's live-vs-replay gap (live −2.7 % vs frozen replay +1.9 % over ~20 days, LVB_SPLIT below), FOD (held_back shows the
+forward-only route), HLL1 HL ladder confirm 01-15, main_scale due 01-01. Maker books to 500 orders; delisting ledger to 20 events; T6C 02-07.
+**Honest expectation if these edges are real:** blend-type books 12–27 %/yr with 20–30 % drawdowns, nearer the low end given 2025–26; ladder sleeve ≈ 9–18 %/yr of its slice (backtest with LFL);
+funding pair ≈ 1–4 %/yr; maker execution ≈ +1 %/yr on HL, ≈ 0 on Binance. No main book has shown an after-cost profit live. Real money is your decision, never mine.

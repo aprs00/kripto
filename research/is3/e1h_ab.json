@@ -1,20 +1,20 @@
 {
- "coins": 119,
- "minutes": 34149,
+ "coins": 135,
+ "minutes": 57189,
  "window": [
   "2026-11-12 06:51:00+00:00",
-  "2026-12-05 23:59:00+00:00"
+  "2026-12-21 23:59:00+00:00"
  ],
  "z8": {
-  "trades": 6,
-  "net_bp_per_trade_mean": 137.4,
-  "median": 156.2,
-  "gross_bp_mean": 158.8,
-  "cost_bp_mean": 21.5,
-  "days_with_trades": 4,
-  "win_share": 0.5,
-  "day_t": 1.58,
-  "top3_day_share": 1.02,
+  "trades": 10,
+  "net_bp_per_trade_mean": 89.9,
+  "median": -11.3,
+  "gross_bp_mean": 113.7,
+  "cost_bp_mean": 23.8,
+  "days_with_trades": 8,
+  "win_share": 0.4,
+  "day_t": 1.44,
+  "top3_day_share": 1.21,
   "trade_list": [
    {
     "coin": "PAXG",
@@ -45,19 +45,39 @@
     "coin": "PONS",
     "time": "2026-12-04 23:10:00+00:00",
     "net_bp": 533.9
+   },
+   {
+    "coin": "FET",
+    "time": "2026-12-09 02:31:00+00:00",
+    "net_bp": -130.0
+   },
+   {
+    "coin": "XTEN",
+    "time": "2026-12-11 04:03:00+00:00",
+    "net_bp": 229.5
+   },
+   {
+    "coin": "CC",
+    "time": "2026-12-13 00:46:00+00:00",
+    "net_bp": -10.1
+   },
+   {
+    "coin": "PAXG",
+    "time": "2026-12-21 00:02:00+00:00",
+    "net_bp": -14.4
    }
   ]
  },
  "z6": {
-  "trades": 14,
-  "net_bp_per_trade_mean": 25.8,
-  "median": -16.5,
-  "gross_bp_mean": 56.0,
-  "cost_bp_mean": 30.3,
-  "days_with_trades": 8,
-  "win_share": 0.36,
-  "day_t": 0.35,
-  "top3_day_share": 3.55,
+  "trades": 23,
+  "net_bp_per_trade_mean": 6.3,
+  "median": -12.4,
+  "gross_bp_mean": 35.3,
+  "cost_bp_mean": 29.0,
+  "days_with_trades": 17,
+  "win_share": 0.35,
+  "day_t": 0.12,
+  "top3_day_share": 8.89,
   "trade_list": [
    {
     "coin": "PAXG",
@@ -128,6 +148,51 @@
     "coin": "INJ",
     "time": "2026-12-04 23:10:00+00:00",
     "net_bp": 249.0
+   },
+   {
+    "coin": "SOPH",
+    "time": "2026-12-07 15:06:00+00:00",
+    "net_bp": 136.1
+   },
+   {
+    "coin": "FET",
+    "time": "2026-12-09 02:31:00+00:00",
+    "net_bp": -130.0
+   },
+   {
+    "coin": "XTEN",
+    "time": "2026-12-11 04:03:00+00:00",
+    "net_bp": 229.5
+   },
+   {
+    "coin": "CC",
+    "time": "2026-12-13 00:46:00+00:00",
+    "net_bp": -10.1
+   },
+   {
+    "coin": "TRUMP",
+    "time": "2026-12-14 10:05:00+00:00",
+    "net_bp": 51.3
+   },
+   {
+    "coin": "MEME",
+    "time": "2026-12-15 09:06:00+00:00",
+    "net_bp": -3.4
+   },
+   {
+    "coin": "INIT",
+    "time": "2026-12-19 17:08:00+00:00",
+    "net_bp": -463.3
+   },
+   {
+    "coin": "ASTER",
+    "time": "2026-12-20 16:59:00+00:00",
+    "net_bp": -12.4
+   },
+   {
+    "coin": "PAXG",
+    "time": "2026-12-21 00:02:00+00:00",
+    "net_bp": -14.4
    }
   ]
  }

@@ -1,27 +1,27 @@
 {
  "book": "mk:main",
  "sibling": "main",
- "orders": 32,
+ "orders": 87,
  "by_kind": {
-  "maker": 26,
-  "maker_residue": 6
+  "maker": 75,
+  "maker_residue": 12
  },
- "maker_share_notional": 0.881,
+ "maker_share_notional": 0.893,
  "fill_min_q50_q90": [
   2.2,
-  60.5
+  60.4
  ],
- "matched": 5,
- "saving_bp_per_unit": 4.62,
- "saving_maker_bp": 4.62,
- "saving_residue_bp": null,
- "saving_usd": 0.048,
- "se_bp": 0.65,
- "verdict": "accruing (5/500; no reading before that)",
+ "matched": 50,
+ "saving_bp_per_unit": -0.71,
+ "saving_maker_bp": 5.16,
+ "saving_residue_bp": -57.89,
+ "saving_usd": -0.048,
+ "se_bp": 3.18,
+ "verdict": "accruing (50/500; no reading before that)",
  "resting_now": 0,
  "equity": {
-  "mk:main": 989.27,
-  "main": 1006.84
+  "mk:main": 963.13,
+  "main": 972.25
  },
- "run": "2026-12-06T07:12:30+00:00"
+ "run": "2026-12-22T14:08:36+00:00"
 }

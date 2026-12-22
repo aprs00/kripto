@@ -1,24 +1,20 @@
 {
  "from": "2026-11-12 06:51:00+00:00",
- "to": "2026-12-05 23:59:00+00:00",
- "universe": 45,
+ "to": "2026-12-21 23:59:00+00:00",
+ "universe": 41,
  "coins": [
   "AAVE",
   "ADA",
   "AERO",
   "ARB",
-  "ASTER",
   "AVAX",
-  "BCH",
   "BNB",
   "BTC",
   "CASHCAT",
   "CRV",
   "DOGE",
-  "DOT",
   "ENA",
   "ETH",
-  "ETHFI",
   "FARTCOIN",
   "GRAM",
   "HYPE",
@@ -30,7 +26,6 @@
   "MON",
   "NEAR",
   "ONDO",
-  "PAXG",
   "PONS",
   "PUMP",
   "SOL",
@@ -42,6 +37,7 @@
   "UNI",
   "VVV",
   "WLD",
+  "WLFI",
   "XMR",
   "XPL",
   "XRP",
@@ -49,60 +45,60 @@
   "ZRO",
   "kPEPE"
  ],
- "events": 377,
- "pool": 7591,
+ "events": 538,
+ "pool": 11063,
  "null_check": {
   "surrogates": 10,
-  "mean_bp": 55.11,
-  "se_bp": 47.92,
-  "q95_bp": 286.61,
+  "mean_bp": 38.01,
+  "se_bp": 33.81,
+  "q95_bp": 193.93,
   "bad": false
  },
  "causal_ok": true,
  "stats": {
-  "n": 377,
-  "days": 20,
-  "coins": 45,
-  "mean_bp": 37.15,
-  "median_bp": -6.71,
-  "win": 0.48,
-  "se_bp": 29.55,
+  "n": 538,
+  "days": 34,
+  "coins": 41,
+  "mean_bp": 8.5,
+  "median_bp": -23.69,
+  "win": 0.413,
+  "se_bp": 24.18,
   "ci95_bp": [
-   -23.23,
-   92.63
+   -40.15,
+   55.92
   ],
-  "p": 0.21989005497251374,
-  "mde80_bp": 82.75,
-  "mean_ex_top3_bp": -17.16,
-  "top3_share": 1.31,
-  "t_day_mean": 0.48,
+  "p": 0.743128435782109,
+  "mde80_bp": 67.71,
+  "mean_ex_top3_bp": -32.93,
+  "top3_share": 4.03,
+  "t_day_mean": -1.32,
   "by_year": {
    "2026": [
-    377,
-    37.15
+    538,
+    8.5
    ]
   },
   "by_side": {
    "1": [
-    377,
-    37.15
+    538,
+    8.5
    ]
   },
-  "coins_positive": 0.8,
+  "coins_positive": 0.56,
   "net_bp": {
-   "free": 37.15,
-   "maker_taker": 29.15,
-   "taker": 24.15,
-   "taker_x2": 11.15,
-   "crash": -42.85
+   "free": 8.5,
+   "maker_taker": 0.5,
+   "taker": -4.5,
+   "taker_x2": -17.5,
+   "crash": -71.5
   },
-  "base_n": 1131,
-  "base_bp": 5.58,
-  "vs_base_bp": 31.56,
-  "p_vs_base": 0.3728135932033983
+  "base_n": 1614,
+  "base_bp": -3.02,
+  "vs_base_bp": 11.52,
+  "p_vs_base": 0.6486756621689156
  },
- "net_bp_13": 24.1,
- "net_bp_hl_fee_slip": 26.9,
+ "net_bp_13": -4.5,
+ "net_bp_hl_fee_slip": -1.7,
  "events_list": [
   {
    "time": "2026-11-13 06:55:00+00:00",
@@ -125,23 +121,15 @@
    "coin": "INJ",
    "side": 1,
    "z": 11.557956502886242,
-   "breadth": 26,
+   "breadth": 25,
    "gross_bp": 46.3
-  },
-  {
-   "time": "2026-11-14 15:41:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 19.62663516320067,
-   "breadth": 19,
-   "gross_bp": 49.0
   },
   {
    "time": "2026-11-14 17:33:00+00:00",
    "coin": "TRX",
    "side": 1,
    "z": 10.169738055063416,
-   "breadth": 16,
+   "breadth": 14,
    "gross_bp": 9.4
   },
   {
@@ -149,16 +137,8 @@
    "coin": "HYPE",
    "side": 1,
    "z": 8.298785497799198,
-   "breadth": 24,
+   "breadth": 22,
    "gross_bp": -106.5
-  },
-  {
-   "time": "2026-11-14 20:57:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 9.347626651413636,
-   "breadth": 11,
-   "gross_bp": -43.7
   },
   {
    "time": "2026-11-14 21:18:00+00:00",
@@ -173,7 +153,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 10.170455127778105,
-   "breadth": 36,
+   "breadth": 34,
    "gross_bp": 2.7
   },
   {
@@ -183,14 +163,6 @@
    "z": 8.837053836153537,
    "breadth": 33,
    "gross_bp": -98.9
-  },
-  {
-   "time": "2026-11-15 23:00:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 11.792562715578367,
-   "breadth": 26,
-   "gross_bp": 54.6
   },
   {
    "time": "2026-11-16 09:43:00+00:00",
@@ -237,7 +209,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.316603836724868,
-   "breadth": 31,
+   "breadth": 28,
    "gross_bp": -52.3
   },
   {
@@ -245,7 +217,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.547056354621917,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -49.5
   },
   {
@@ -253,7 +225,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 9.394263917155307,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -28.2
   },
   {
@@ -261,23 +233,15 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.318086024591285,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -18.6
-  },
-  {
-   "time": "2026-11-17 17:05:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 11.449375166252239,
-   "breadth": 43,
-   "gross_bp": -23.6
   },
   {
    "time": "2026-11-17 17:05:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 11.204011900881463,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -4.8
   },
   {
@@ -285,7 +249,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 9.681119012097644,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -32.3
   },
   {
@@ -293,23 +257,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 11.365214587827126,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": 8.2
-  },
-  {
-   "time": "2026-11-17 17:05:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 8.437525025730505,
-   "breadth": 43,
-   "gross_bp": -15.5
   },
   {
    "time": "2026-11-17 17:05:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 9.257466023029377,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -66.9
   },
   {
@@ -317,7 +273,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 9.503701253796093,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": 5.0
   },
   {
@@ -325,7 +281,7 @@
    "coin": "GRAM",
    "side": 1,
    "z": 9.281693764058371,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -127.1
   },
   {
@@ -333,7 +289,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 8.082483645303183,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -123.0
   },
   {
@@ -341,7 +297,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 9.80393291843234,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -43.0
   },
   {
@@ -349,7 +305,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 9.554737090780804,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -44.5
   },
   {
@@ -357,7 +313,7 @@
    "coin": "NEAR",
    "side": 1,
    "z": 11.511615252984909,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -59.6
   },
   {
@@ -365,7 +321,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 8.134740160446889,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -57.0
   },
   {
@@ -373,7 +329,7 @@
    "coin": "PUMP",
    "side": 1,
    "z": 9.44320085874013,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -131.0
   },
   {
@@ -381,7 +337,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 10.369644363289254,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -6.3
   },
   {
@@ -389,7 +345,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 10.432826033285192,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -55.0
   },
   {
@@ -397,7 +353,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 8.327210075634873,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -49.1
   },
   {
@@ -405,7 +361,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 8.242081662086555,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -145.5
   },
   {
@@ -413,7 +369,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 10.008297207928663,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -79.1
   },
   {
@@ -421,7 +377,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.965451839511537,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -26.9
   },
   {
@@ -429,7 +385,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 9.489686580780996,
-   "breadth": 43,
+   "breadth": 39,
    "gross_bp": -48.2
   },
   {
@@ -437,7 +393,7 @@
    "coin": "STRK",
    "side": 1,
    "z": 11.356419990457473,
-   "breadth": 3,
+   "breadth": 2,
    "gross_bp": 23.6
   },
   {
@@ -445,7 +401,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 8.022356477951307,
-   "breadth": 12,
+   "breadth": 11,
    "gross_bp": 13.9
   },
   {
@@ -453,7 +409,7 @@
    "coin": "XMR",
    "side": 1,
    "z": 8.004184994303083,
-   "breadth": 3,
+   "breadth": 2,
    "gross_bp": 87.3
   },
   {
@@ -469,7 +425,7 @@
    "coin": "STRK",
    "side": 1,
    "z": 9.962526831164727,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -140.2
   },
   {
@@ -477,7 +433,7 @@
    "coin": "TRX",
    "side": 1,
    "z": 9.954367174823703,
-   "breadth": 40,
+   "breadth": 37,
    "gross_bp": -57.3
   },
   {
@@ -485,7 +441,7 @@
    "coin": "VVV",
    "side": 1,
    "z": 9.978221524871325,
-   "breadth": 3,
+   "breadth": 2,
    "gross_bp": -16.9
   },
   {
@@ -493,7 +449,7 @@
    "coin": "LIT",
    "side": 1,
    "z": 8.35684784579528,
-   "breadth": 33,
+   "breadth": 31,
    "gross_bp": 160.7
   },
   {
@@ -509,7 +465,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 8.341657332685795,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -55.9
   },
   {
@@ -517,7 +473,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 9.581267482301357,
-   "breadth": 10,
+   "breadth": 9,
    "gross_bp": 39.3
   },
   {
@@ -525,7 +481,7 @@
    "coin": "TRX",
    "side": 1,
    "z": 9.472453031491478,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -21.2
   },
   {
@@ -537,27 +493,11 @@
    "gross_bp": 48.8
   },
   {
-   "time": "2026-11-22 13:55:00+00:00",
-   "coin": "ETHFI",
-   "side": 1,
-   "z": 9.956472105553882,
-   "breadth": 2,
-   "gross_bp": -66.2
-  },
-  {
-   "time": "2026-11-22 23:00:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 15.199355072374079,
-   "breadth": 23,
-   "gross_bp": 3.1
-  },
-  {
    "time": "2026-11-23 03:20:00+00:00",
    "coin": "AVAX",
    "side": 1,
    "z": 8.153158399433535,
-   "breadth": 41,
+   "breadth": 38,
    "gross_bp": -35.5
   },
   {
@@ -565,7 +505,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 11.374547852625684,
-   "breadth": 41,
+   "breadth": 38,
    "gross_bp": -53.9
   },
   {
@@ -573,7 +513,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.369227069072336,
-   "breadth": 41,
+   "breadth": 38,
    "gross_bp": 6.4
   },
   {
@@ -581,7 +521,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 8.447676132078575,
-   "breadth": 41,
+   "breadth": 38,
    "gross_bp": 36.6
   },
   {
@@ -589,7 +529,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 9.10829921435994,
-   "breadth": 41,
+   "breadth": 38,
    "gross_bp": -13.8
   },
   {
@@ -613,7 +553,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 9.909515115477173,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 374.8
   },
   {
@@ -621,7 +561,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 9.342546337064674,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 460.3
   },
   {
@@ -629,23 +569,15 @@
    "coin": "AVAX",
    "side": 1,
    "z": 12.138615623635904,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 255.9
-  },
-  {
-   "time": "2026-11-23 13:55:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 11.980413806733115,
-   "breadth": 44,
-   "gross_bp": 310.1
   },
   {
    "time": "2026-11-23 13:55:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 12.357292749016949,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 135.5
   },
   {
@@ -653,7 +585,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 11.260752015983185,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 110.6
   },
   {
@@ -661,23 +593,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 14.037645309268225,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 393.0
-  },
-  {
-   "time": "2026-11-23 13:55:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 10.317048321218287,
-   "breadth": 44,
-   "gross_bp": 383.4
   },
   {
    "time": "2026-11-23 13:55:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 10.2662261003381,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 478.0
   },
   {
@@ -685,7 +609,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 13.359157384070246,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 123.2
   },
   {
@@ -693,7 +617,7 @@
    "coin": "FARTCOIN",
    "side": 1,
    "z": 9.71146182783313,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 505.3
   },
   {
@@ -701,7 +625,7 @@
    "coin": "HYPE",
    "side": 1,
    "z": 9.069485001248138,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 364.1
   },
   {
@@ -709,7 +633,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 11.263735258503289,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 209.5
   },
   {
@@ -717,7 +641,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 9.172548294216401,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 388.3
   },
   {
@@ -725,7 +649,7 @@
    "coin": "NEAR",
    "side": 1,
    "z": 11.454719009345709,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 323.1
   },
   {
@@ -733,7 +657,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 12.333067240374548,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 301.7
   },
   {
@@ -741,7 +665,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 13.068545185316118,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 318.4
   },
   {
@@ -749,7 +673,7 @@
    "coin": "STRK",
    "side": 1,
    "z": 8.170912388371486,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 233.7
   },
   {
@@ -757,7 +681,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 13.445739661249782,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 436.7
   },
   {
@@ -765,7 +689,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 9.483851889665905,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 202.5
   },
   {
@@ -773,7 +697,7 @@
    "coin": "TRUMP",
    "side": 1,
    "z": 8.006974136171523,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 368.2
   },
   {
@@ -781,7 +705,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 10.2266979215289,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 655.8
   },
   {
@@ -789,7 +713,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 8.187849007091874,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 489.6
   },
   {
@@ -797,7 +721,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 13.272314887485093,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 331.2
   },
   {
@@ -805,7 +729,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 13.028936744124442,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 493.9
   },
   {
@@ -813,7 +737,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 10.456807258736113,
-   "breadth": 44,
+   "breadth": 40,
    "gross_bp": 548.8
   },
   {
@@ -821,7 +745,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 17.810417810448197,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 188.9
   },
   {
@@ -829,7 +753,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 9.015921969371702,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 223.7
   },
   {
@@ -837,23 +761,15 @@
    "coin": "CRV",
    "side": 1,
    "z": 12.959364206190648,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 263.0
-  },
-  {
-   "time": "2026-11-23 13:56:00+00:00",
-   "coin": "ETHFI",
-   "side": 1,
-   "z": 8.035453652796013,
-   "breadth": 45,
-   "gross_bp": 216.0
   },
   {
    "time": "2026-11-23 13:56:00+00:00",
    "coin": "INJ",
    "side": 1,
    "z": 17.15278637912638,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 352.4
   },
   {
@@ -861,7 +777,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 8.940125510694177,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 46.5
   },
   {
@@ -869,23 +785,15 @@
    "coin": "LIT",
    "side": 1,
    "z": 15.94590236144414,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 650.5
-  },
-  {
-   "time": "2026-11-23 13:56:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 13.02094653588067,
-   "breadth": 45,
-   "gross_bp": 45.3
   },
   {
    "time": "2026-11-23 13:56:00+00:00",
    "coin": "PONS",
    "side": 1,
    "z": 9.682564510914812,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 248.4
   },
   {
@@ -893,7 +801,7 @@
    "coin": "PUMP",
    "side": 1,
    "z": 10.650320815548367,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 301.5
   },
   {
@@ -901,7 +809,7 @@
    "coin": "VVV",
    "side": 1,
    "z": 8.24168136071515,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": -189.4
   },
   {
@@ -909,7 +817,7 @@
    "coin": "XMR",
    "side": 1,
    "z": 12.411978375920611,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": -13.1
   },
   {
@@ -917,7 +825,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 10.231604230837128,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 68.7
   },
   {
@@ -925,7 +833,7 @@
    "coin": "ZRO",
    "side": 1,
    "z": 13.273719996228174,
-   "breadth": 45,
+   "breadth": 41,
    "gross_bp": 100.7
   },
   {
@@ -933,7 +841,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 8.011133745523043,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": 84.9
   },
   {
@@ -941,7 +849,7 @@
    "coin": "TRUMP",
    "side": 1,
    "z": 9.828645317557909,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -31.2
   },
   {
@@ -949,7 +857,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 9.89726400634369,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -189.0
   },
   {
@@ -957,7 +865,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 8.967152187281235,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -34.9
   },
   {
@@ -965,7 +873,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 9.836925471819324,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -168.0
   },
   {
@@ -973,7 +881,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 9.60981130187026,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -126.8
   },
   {
@@ -981,7 +889,7 @@
    "coin": "DOGE",
    "side": 1,
    "z": 9.430567562113415,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -94.9
   },
   {
@@ -989,7 +897,7 @@
    "coin": "ENA",
    "side": 1,
    "z": 8.57188759388284,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -252.1
   },
   {
@@ -997,23 +905,15 @@
    "coin": "ETH",
    "side": 1,
    "z": 9.903425274989123,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -214.1
-  },
-  {
-   "time": "2026-11-23 14:16:00+00:00",
-   "coin": "ETHFI",
-   "side": 1,
-   "z": 8.574578903551863,
-   "breadth": 42,
-   "gross_bp": -209.1
   },
   {
    "time": "2026-11-23 14:16:00+00:00",
    "coin": "HYPE",
    "side": 1,
    "z": 9.687373398699135,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -59.2
   },
   {
@@ -1021,7 +921,7 @@
    "coin": "INJ",
    "side": 1,
    "z": 9.135062058920735,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -75.7
   },
   {
@@ -1029,7 +929,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.1184334541425,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -127.3
   },
   {
@@ -1037,7 +937,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 8.805880444545975,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 15.8
   },
   {
@@ -1045,7 +945,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 8.039711348049607,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -120.5
   },
   {
@@ -1053,7 +953,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 11.213816952875062,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -242.6
   },
   {
@@ -1061,7 +961,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 11.967857716369089,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 6.4
   },
   {
@@ -1069,7 +969,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 15.378300625676903,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -147.5
   },
   {
@@ -1077,7 +977,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 12.437011132770664,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -32.4
   },
   {
@@ -1085,7 +985,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.495483073321633,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -135.7
   },
   {
@@ -1093,23 +993,15 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.976151353905957,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -164.1
-  },
-  {
-   "time": "2026-11-23 14:28:00+00:00",
-   "coin": "MON",
-   "side": 1,
-   "z": 8.266368234998644,
-   "breadth": 2,
-   "gross_bp": -311.9
   },
   {
    "time": "2026-11-25 14:57:00+00:00",
    "coin": "kPEPE",
    "side": 1,
    "z": 9.110404920748147,
-   "breadth": 37,
+   "breadth": 35,
    "gross_bp": -165.7
   },
   {
@@ -1117,7 +1009,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 9.89275669120273,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -101.5
   },
   {
@@ -1125,7 +1017,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 8.061241271186079,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -48.8
   },
   {
@@ -1133,7 +1025,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 8.792055305073871,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -61.4
   },
   {
@@ -1141,7 +1033,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 8.707011770194049,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -147.3
   },
   {
@@ -1149,7 +1041,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.837467771397286,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -73.9
   },
   {
@@ -1157,7 +1049,7 @@
    "coin": "BNB",
    "side": 1,
    "z": 9.950357276487388,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -25.5
   },
   {
@@ -1165,7 +1057,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.657328992360133,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -22.6
   },
   {
@@ -1173,23 +1065,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 10.391213305976386,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -44.1
-  },
-  {
-   "time": "2026-11-25 15:01:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 9.060881888274723,
-   "breadth": 40,
-   "gross_bp": -113.0
   },
   {
    "time": "2026-11-25 15:01:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 8.337391787668162,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -65.5
   },
   {
@@ -1197,7 +1081,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 13.078832027994498,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -71.2
   },
   {
@@ -1205,7 +1089,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 9.391430025909584,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -57.4
   },
   {
@@ -1213,7 +1097,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 8.286868462536203,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -55.7
   },
   {
@@ -1221,7 +1105,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 8.94509843831156,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -69.2
   },
   {
@@ -1229,7 +1113,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 8.600250185740562,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 0.0
   },
   {
@@ -1237,7 +1121,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 9.710844078488313,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -62.6
   },
   {
@@ -1245,7 +1129,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 8.572949393837385,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -88.6
   },
   {
@@ -1253,7 +1137,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 9.497791399069166,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -54.9
   },
   {
@@ -1261,7 +1145,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.226504337236536,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -69.4
   },
   {
@@ -1269,7 +1153,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 8.31921305451041,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 103.2
   },
   {
@@ -1277,7 +1161,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 8.958465502746352,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 90.1
   },
   {
@@ -1285,7 +1169,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 12.171344069585773,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 48.7
   },
   {
@@ -1293,7 +1177,7 @@
    "coin": "BNB",
    "side": 1,
    "z": 10.2576429659305,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 36.8
   },
   {
@@ -1301,7 +1185,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 12.060663632913535,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 35.4
   },
   {
@@ -1309,23 +1193,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 9.845067220736237,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 89.6
-  },
-  {
-   "time": "2026-11-27 02:07:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 9.100539065300275,
-   "breadth": 40,
-   "gross_bp": 73.4
   },
   {
    "time": "2026-11-27 02:07:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 10.256640796243113,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 77.5
   },
   {
@@ -1333,7 +1209,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 12.610108931070641,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 69.9
   },
   {
@@ -1341,7 +1217,7 @@
    "coin": "FARTCOIN",
    "side": 1,
    "z": 8.659267941659682,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 79.8
   },
   {
@@ -1349,7 +1225,7 @@
    "coin": "HYPE",
    "side": 1,
    "z": 8.538014601319286,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 328.1
   },
   {
@@ -1357,7 +1233,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 10.49604498878283,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 65.5
   },
   {
@@ -1365,7 +1241,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 9.014095264001492,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 12.4
   },
   {
@@ -1373,7 +1249,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 9.664514179056772,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 91.9
   },
   {
@@ -1381,7 +1257,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 9.989591586883218,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 81.4
   },
   {
@@ -1389,7 +1265,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 8.557050696230899,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 82.8
   },
   {
@@ -1397,7 +1273,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 10.04797293470291,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 103.7
   },
   {
@@ -1405,7 +1281,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 9.587215255440036,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 186.8
   },
   {
@@ -1413,7 +1289,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 8.23833010097874,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 148.6
   },
   {
@@ -1421,7 +1297,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.439370965096524,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 71.5
   },
   {
@@ -1429,7 +1305,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 8.002626131351754,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 103.8
   },
   {
@@ -1445,7 +1321,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.625186765129822,
-   "breadth": 39,
+   "breadth": 37,
    "gross_bp": -67.8
   },
   {
@@ -1453,8 +1329,24 @@
    "coin": "BNB",
    "side": 1,
    "z": 9.32684855541133,
-   "breadth": 39,
+   "breadth": 37,
    "gross_bp": -97.6
+  },
+  {
+   "time": "2026-11-28 05:46:00+00:00",
+   "coin": "TRUMP",
+   "side": 1,
+   "z": 8.447874939484974,
+   "breadth": 2,
+   "gross_bp": -21.8
+  },
+  {
+   "time": "2026-11-28 05:46:00+00:00",
+   "coin": "WLFI",
+   "side": 1,
+   "z": 12.02041193554916,
+   "breadth": 2,
+   "gross_bp": 3.8
   },
   {
    "time": "2026-11-28 22:09:00+00:00",
@@ -1493,7 +1385,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 8.138026477344477,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 84.9
   },
   {
@@ -1501,7 +1393,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 9.494367107569383,
-   "breadth": 34,
+   "breadth": 30,
    "gross_bp": 98.1
   },
   {
@@ -1509,7 +1401,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 15.444236194737725,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -48.0
   },
   {
@@ -1517,7 +1409,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 13.145238133212859,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -34.0
   },
   {
@@ -1525,7 +1417,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 11.951526059379631,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -12.5
   },
   {
@@ -1533,23 +1425,15 @@
    "coin": "AVAX",
    "side": 1,
    "z": 14.133909370721048,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 7.3
-  },
-  {
-   "time": "2026-11-29 13:22:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 11.009980055028214,
-   "breadth": 40,
-   "gross_bp": 5.3
   },
   {
    "time": "2026-11-29 13:22:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 13.015248431793157,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -25.5
   },
   {
@@ -1557,7 +1441,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 14.35903372177229,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -18.2
   },
   {
@@ -1565,7 +1449,7 @@
    "coin": "CRV",
    "side": 1,
    "z": 9.26940608552263,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -97.9
   },
   {
@@ -1573,23 +1457,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 16.296933098371376,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -9.3
-  },
-  {
-   "time": "2026-11-29 13:22:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 9.978032199357994,
-   "breadth": 40,
-   "gross_bp": -15.3
   },
   {
    "time": "2026-11-29 13:22:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 12.372629985363108,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -66.5
   },
   {
@@ -1597,23 +1473,15 @@
    "coin": "ETH",
    "side": 1,
    "z": 13.785917736670203,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -10.3
-  },
-  {
-   "time": "2026-11-29 13:22:00+00:00",
-   "coin": "ETHFI",
-   "side": 1,
-   "z": 10.498208336152139,
-   "breadth": 40,
-   "gross_bp": -6.7
   },
   {
    "time": "2026-11-29 13:22:00+00:00",
    "coin": "HYPE",
    "side": 1,
    "z": 11.976667443849221,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 6.4
   },
   {
@@ -1621,7 +1489,7 @@
    "coin": "INJ",
    "side": 1,
    "z": 8.843730264909778,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -29.7
   },
   {
@@ -1629,7 +1497,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 12.864781456753985,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -22.0
   },
   {
@@ -1637,7 +1505,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 11.121619264235598,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 1.4
   },
   {
@@ -1645,7 +1513,7 @@
    "coin": "LIT",
    "side": 1,
    "z": 8.95418487991908,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 130.1
   },
   {
@@ -1653,7 +1521,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 12.428167381950672,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 56.8
   },
   {
@@ -1661,7 +1529,7 @@
    "coin": "NEAR",
    "side": 1,
    "z": 15.838453169729043,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -63.1
   },
   {
@@ -1669,7 +1537,7 @@
    "coin": "PUMP",
    "side": 1,
    "z": 11.918577311752921,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 7.7
   },
   {
@@ -1677,7 +1545,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 13.663606675377475,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 10.2
   },
   {
@@ -1685,7 +1553,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 15.3065722204673,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 9.4
   },
   {
@@ -1693,7 +1561,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 12.621858190916045,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 18.6
   },
   {
@@ -1701,7 +1569,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 14.509475178438253,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 7.7
   },
   {
@@ -1709,7 +1577,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 13.543155571529123,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -7.0
   },
   {
@@ -1717,7 +1585,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 9.1114318677446,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -31.1
   },
   {
@@ -1725,7 +1593,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 16.37305801531141,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 5.4
   },
   {
@@ -1733,7 +1601,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 11.963990274675314,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": -113.4
   },
   {
@@ -1741,7 +1609,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 13.089191727698903,
-   "breadth": 40,
+   "breadth": 36,
    "gross_bp": 90.0
   },
   {
@@ -1749,7 +1617,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 8.284022706055275,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -10.0
   },
   {
@@ -1757,7 +1625,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 11.892181190064715,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -21.2
   },
   {
@@ -1765,7 +1633,7 @@
    "coin": "BNB",
    "side": 1,
    "z": 8.72667133608114,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -45.8
   },
   {
@@ -1773,7 +1641,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 8.546589022865389,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -3.0
   },
   {
@@ -1781,7 +1649,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 8.677239969501777,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -32.1
   },
   {
@@ -1789,7 +1657,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 9.279338939322125,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -10.1
   },
   {
@@ -1797,7 +1665,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 9.171161199912866,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": 32.7
   },
   {
@@ -1805,7 +1673,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 8.643236486243435,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -33.9
   },
   {
@@ -1813,7 +1681,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.937437165051856,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -24.2
   },
   {
@@ -1821,7 +1689,7 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 10.905743795498427,
-   "breadth": 36,
+   "breadth": 33,
    "gross_bp": -42.7
   },
   {
@@ -1829,7 +1697,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 11.643956384195272,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -130.2
   },
   {
@@ -1837,7 +1705,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 8.076582253555022,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -108.2
   },
   {
@@ -1845,7 +1713,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 12.889770233716968,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": 43.2
   },
   {
@@ -1853,7 +1721,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 9.633168053565127,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -61.1
   },
   {
@@ -1861,7 +1729,7 @@
    "coin": "BNB",
    "side": 1,
    "z": 11.074728282477318,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -46.4
   },
   {
@@ -1869,7 +1737,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 15.147999034162542,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -62.0
   },
   {
@@ -1877,7 +1745,7 @@
    "coin": "CRV",
    "side": 1,
    "z": 8.446229218796661,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -44.4
   },
   {
@@ -1885,23 +1753,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 12.250415955760328,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -63.5
-  },
-  {
-   "time": "2026-11-29 18:28:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 10.556889231796243,
-   "breadth": 38,
-   "gross_bp": -86.1
   },
   {
    "time": "2026-11-29 18:28:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 8.999707701688182,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -84.2
   },
   {
@@ -1909,7 +1769,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 8.545113702813559,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -25.1
   },
   {
@@ -1917,7 +1777,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 8.961178285115098,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -28.1
   },
   {
@@ -1925,7 +1785,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.727008139833728,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -55.6
   },
   {
@@ -1933,7 +1793,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 9.394140448376172,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -93.3
   },
   {
@@ -1941,7 +1801,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 9.920209488055537,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -41.4
   },
   {
@@ -1949,7 +1809,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 9.368086051822008,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -78.6
   },
   {
@@ -1957,7 +1817,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 10.45666716624534,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -49.1
   },
   {
@@ -1965,7 +1825,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 10.851855253318538,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -66.9
   },
   {
@@ -1973,7 +1833,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 9.061801832130797,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -63.6
   },
   {
@@ -1981,39 +1841,15 @@
    "coin": "XRP",
    "side": 1,
    "z": 10.798525845750527,
-   "breadth": 38,
+   "breadth": 35,
    "gross_bp": -49.3
-  },
-  {
-   "time": "2026-11-30 02:29:00+00:00",
-   "coin": "GRAM",
-   "side": 1,
-   "z": 15.055184221256889,
-   "breadth": 2,
-   "gross_bp": 13.0
-  },
-  {
-   "time": "2026-11-30 02:29:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 79337716.71413478,
-   "breadth": 2,
-   "gross_bp": 8.5
-  },
-  {
-   "time": "2026-11-30 02:50:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 17.267243296813223,
-   "breadth": 17,
-   "gross_bp": -6.3
   },
   {
    "time": "2026-11-30 14:30:00+00:00",
    "coin": "GRAM",
    "side": 1,
    "z": 8.079152194201793,
-   "breadth": 39,
+   "breadth": 35,
    "gross_bp": -130.6
   },
   {
@@ -2021,7 +1857,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.026715262192464,
-   "breadth": 39,
+   "breadth": 35,
    "gross_bp": -145.3
   },
   {
@@ -2029,7 +1865,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 9.231383006371892,
-   "breadth": 39,
+   "breadth": 35,
    "gross_bp": -139.4
   },
   {
@@ -2037,16 +1873,8 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.730607400510312,
-   "breadth": 14,
+   "breadth": 13,
    "gross_bp": -17.6
-  },
-  {
-   "time": "2026-11-30 14:56:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 12.48818675448286,
-   "breadth": 3,
-   "gross_bp": -13.2
   },
   {
    "time": "2026-11-30 18:48:00+00:00",
@@ -2093,7 +1921,7 @@
    "coin": "TRUMP",
    "side": 1,
    "z": 8.075469869520132,
-   "breadth": 30,
+   "breadth": 28,
    "gross_bp": 1740.0
   },
   {
@@ -2117,7 +1945,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.344697928445589,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -66.7
   },
   {
@@ -2125,7 +1953,7 @@
    "coin": "DOGE",
    "side": 1,
    "z": 9.66466859110344,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -84.3
   },
   {
@@ -2133,7 +1961,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 8.85656972727839,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -93.2
   },
   {
@@ -2141,7 +1969,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 8.06323468089031,
-   "breadth": 38,
+   "breadth": 34,
    "gross_bp": -71.6
   },
   {
@@ -2157,7 +1985,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 10.161813438895292,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -90.9
   },
   {
@@ -2165,7 +1993,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 8.026093616095427,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -2.6
   },
   {
@@ -2173,7 +2001,7 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.143292566623971,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -87.0
   },
   {
@@ -2181,7 +2009,7 @@
    "coin": "BNB",
    "side": 1,
    "z": 8.66448288714246,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -105.2
   },
   {
@@ -2189,7 +2017,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.933594419765548,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -109.8
   },
   {
@@ -2197,23 +2025,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 8.285414173969388,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -106.6
-  },
-  {
-   "time": "2026-12-03 06:20:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 8.2701848952604,
-   "breadth": 39,
-   "gross_bp": 2.8
   },
   {
    "time": "2026-12-03 06:20:00+00:00",
    "coin": "HYPE",
    "side": 1,
    "z": 9.507061707960807,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -84.4
   },
   {
@@ -2221,7 +2041,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 8.624369070200533,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -48.4
   },
   {
@@ -2229,7 +2049,7 @@
    "coin": "NEAR",
    "side": 1,
    "z": 9.83699545539631,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": 61.8
   },
   {
@@ -2237,7 +2057,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 8.924878020011432,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -176.4
   },
   {
@@ -2245,7 +2065,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 9.68885995867119,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -168.2
   },
   {
@@ -2253,7 +2073,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 9.428332815343731,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -103.0
   },
   {
@@ -2261,7 +2081,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 8.813350316078125,
-   "breadth": 39,
+   "breadth": 36,
    "gross_bp": -265.1
   },
   {
@@ -2269,7 +2089,7 @@
    "coin": "STRK",
    "side": 1,
    "z": 11.39468856057459,
-   "breadth": 3,
+   "breadth": 2,
    "gross_bp": 860.0
   },
   {
@@ -2277,7 +2097,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 8.848642627621084,
-   "breadth": 3,
+   "breadth": 2,
    "gross_bp": -39.1
   },
   {
@@ -2289,19 +2109,11 @@
    "gross_bp": -51.1
   },
   {
-   "time": "2026-12-03 11:10:00+00:00",
-   "coin": "XPL",
-   "side": 1,
-   "z": 10.827491013925258,
-   "breadth": 2,
-   "gross_bp": 12.4
-  },
-  {
    "time": "2026-12-03 12:16:00+00:00",
    "coin": "AAVE",
    "side": 1,
    "z": 8.128820952918822,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 68.5
   },
   {
@@ -2309,7 +2121,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 9.541640680616615,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 104.1
   },
   {
@@ -2317,23 +2129,15 @@
    "coin": "AVAX",
    "side": 1,
    "z": 8.281995112414354,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 96.5
-  },
-  {
-   "time": "2026-12-03 12:16:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 8.362308947507255,
-   "breadth": 40,
-   "gross_bp": 194.8
   },
   {
    "time": "2026-12-03 12:16:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 11.220714834331456,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -21.0
   },
   {
@@ -2341,7 +2145,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 11.446482959140253,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -52.9
   },
   {
@@ -2349,7 +2153,7 @@
    "coin": "CRV",
    "side": 1,
    "z": 8.606096240814743,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 164.2
   },
   {
@@ -2357,7 +2161,7 @@
    "coin": "DOGE",
    "side": 1,
    "z": 10.567267809965779,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 47.3
   },
   {
@@ -2365,7 +2169,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 9.55999696711185,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 65.2
   },
   {
@@ -2373,7 +2177,7 @@
    "coin": "INJ",
    "side": 1,
    "z": 10.010481925578253,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 309.6
   },
   {
@@ -2381,7 +2185,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.27548675128326,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 86.7
   },
   {
@@ -2389,7 +2193,7 @@
    "coin": "LIT",
    "side": 1,
    "z": 9.296687555360158,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -130.2
   },
   {
@@ -2397,7 +2201,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 9.521112549175973,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 51.9
   },
   {
@@ -2405,7 +2209,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 9.764888658033394,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 122.9
   },
   {
@@ -2413,7 +2217,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 9.737095168017941,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": 176.7
   },
   {
@@ -2421,7 +2225,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 11.066216449465827,
-   "breadth": 40,
+   "breadth": 38,
    "gross_bp": -64.3
   },
   {
@@ -2437,7 +2241,7 @@
    "coin": "ZEC",
    "side": 1,
    "z": 10.068125349780566,
-   "breadth": 17,
+   "breadth": 15,
    "gross_bp": -198.2
   },
   {
@@ -2445,7 +2249,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 10.42846633599354,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 40.0
   },
   {
@@ -2453,7 +2257,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 10.702654479907139,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 20.9
   },
   {
@@ -2461,7 +2265,7 @@
    "coin": "AERO",
    "side": 1,
    "z": 8.410140602308998,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 47.8
   },
   {
@@ -2469,7 +2273,7 @@
    "coin": "ARB",
    "side": 1,
    "z": 9.391225699588563,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 45.1
   },
   {
@@ -2477,23 +2281,15 @@
    "coin": "AVAX",
    "side": 1,
    "z": 9.704041260620214,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 6.3
-  },
-  {
-   "time": "2026-12-03 20:10:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 11.488345848206933,
-   "breadth": 43,
-   "gross_bp": 68.8
   },
   {
    "time": "2026-12-03 20:10:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 11.533312930478635,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -11.7
   },
   {
@@ -2501,7 +2297,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 10.976276800912807,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -96.1
   },
   {
@@ -2509,7 +2305,7 @@
    "coin": "CRV",
    "side": 1,
    "z": 9.289183309650198,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 114.7
   },
   {
@@ -2517,23 +2313,15 @@
    "coin": "DOGE",
    "side": 1,
    "z": 11.925543393869365,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 20.9
-  },
-  {
-   "time": "2026-12-03 20:10:00+00:00",
-   "coin": "DOT",
-   "side": 1,
-   "z": 9.053098558680587,
-   "breadth": 43,
-   "gross_bp": 79.1
   },
   {
    "time": "2026-12-03 20:10:00+00:00",
    "coin": "ENA",
    "side": 1,
    "z": 10.867064132598774,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 58.9
   },
   {
@@ -2541,23 +2329,15 @@
    "coin": "ETH",
    "side": 1,
    "z": 10.790769841875477,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 28.7
-  },
-  {
-   "time": "2026-12-03 20:10:00+00:00",
-   "coin": "ETHFI",
-   "side": 1,
-   "z": 8.632886456347173,
-   "breadth": 43,
-   "gross_bp": -5.8
   },
   {
    "time": "2026-12-03 20:10:00+00:00",
    "coin": "FARTCOIN",
    "side": 1,
    "z": 9.451359108767537,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 22.5
   },
   {
@@ -2565,7 +2345,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 8.219892900000211,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 136.5
   },
   {
@@ -2573,7 +2353,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 10.731277941543858,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -23.9
   },
   {
@@ -2581,7 +2361,7 @@
    "coin": "LIT",
    "side": 1,
    "z": 8.114394089975015,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -141.3
   },
   {
@@ -2589,7 +2369,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 10.03036521311384,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -29.7
   },
   {
@@ -2597,7 +2377,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 10.885934360955616,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 17.5
   },
   {
@@ -2605,7 +2385,7 @@
    "coin": "PUMP",
    "side": 1,
    "z": 8.62940521233954,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 3.9
   },
   {
@@ -2613,7 +2393,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 11.247812637204767,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 50.6
   },
   {
@@ -2621,7 +2401,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 11.340333078043319,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 42.3
   },
   {
@@ -2629,7 +2409,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 10.47011742216981,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 69.5
   },
   {
@@ -2637,7 +2417,7 @@
    "coin": "TRX",
    "side": 1,
    "z": 14.334200299832501,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -25.9
   },
   {
@@ -2645,7 +2425,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 9.739931039173891,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -68.4
   },
   {
@@ -2653,7 +2433,7 @@
    "coin": "WLD",
    "side": 1,
    "z": 9.210544518991881,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 33.7
   },
   {
@@ -2661,7 +2441,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 13.339486178060257,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": -57.0
   },
   {
@@ -2669,23 +2449,15 @@
    "coin": "kPEPE",
    "side": 1,
    "z": 9.40814922082181,
-   "breadth": 43,
+   "breadth": 40,
    "gross_bp": 21.3
-  },
-  {
-   "time": "2026-12-04 13:30:00+00:00",
-   "coin": "PAXG",
-   "side": 1,
-   "z": 27.472399653268113,
-   "breadth": 38,
-   "gross_bp": 63.3
   },
   {
    "time": "2026-12-04 22:49:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 8.060160502529046,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -12.1
   },
   {
@@ -2693,7 +2465,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 9.073309613134297,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -96.5
   },
   {
@@ -2701,7 +2473,7 @@
    "coin": "DOGE",
    "side": 1,
    "z": 13.261075213919192,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -72.0
   },
   {
@@ -2709,7 +2481,7 @@
    "coin": "ETH",
    "side": 1,
    "z": 15.469561715000493,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 132.9
   },
   {
@@ -2717,7 +2489,7 @@
    "coin": "GRAM",
    "side": 1,
    "z": 9.58660936633485,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 76.2
   },
   {
@@ -2725,7 +2497,7 @@
    "coin": "HYPE",
    "side": 1,
    "z": 11.37055973100808,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 171.6
   },
   {
@@ -2733,7 +2505,7 @@
    "coin": "LIT",
    "side": 1,
    "z": 8.751659480268104,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 340.2
   },
   {
@@ -2741,7 +2513,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 8.063088936884826,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -71.4
   },
   {
@@ -2749,7 +2521,7 @@
    "coin": "PONS",
    "side": 1,
    "z": 13.669838941203007,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -130.4
   },
   {
@@ -2757,7 +2529,7 @@
    "coin": "PUMP",
    "side": 1,
    "z": 12.44712596985368,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 18.4
   },
   {
@@ -2765,7 +2537,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 8.758014072662059,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 276.3
   },
   {
@@ -2773,7 +2545,7 @@
    "coin": "UNI",
    "side": 1,
    "z": 9.010983045285219,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 168.4
   },
   {
@@ -2781,7 +2553,7 @@
    "coin": "XPL",
    "side": 1,
    "z": 11.032856868131272,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": -1648.9
   },
   {
@@ -2789,7 +2561,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 12.900771586482765,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 199.0
   },
   {
@@ -2797,7 +2569,7 @@
    "coin": "ZRO",
    "side": 1,
    "z": 15.7272371343301,
-   "breadth": 34,
+   "breadth": 32,
    "gross_bp": 70.0
   },
   {
@@ -2805,7 +2577,7 @@
    "coin": "ADA",
    "side": 1,
    "z": 8.27063408869296,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -201.5
   },
   {
@@ -2813,39 +2585,23 @@
    "coin": "AERO",
    "side": 1,
    "z": 8.181307273479405,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -40.5
-  },
-  {
-   "time": "2026-12-04 22:50:00+00:00",
-   "coin": "ASTER",
-   "side": 1,
-   "z": 8.345108441993423,
-   "breadth": 33,
-   "gross_bp": -524.1
   },
   {
    "time": "2026-12-04 22:50:00+00:00",
    "coin": "AVAX",
    "side": 1,
    "z": 8.07645082768242,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": 26.7
-  },
-  {
-   "time": "2026-12-04 22:50:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 9.91172920610867,
-   "breadth": 33,
-   "gross_bp": -279.4
   },
   {
    "time": "2026-12-04 22:50:00+00:00",
    "coin": "CASHCAT",
    "side": 1,
    "z": 8.4423287693065,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": 535.9
   },
   {
@@ -2853,7 +2609,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 8.329256011947534,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -74.8
   },
   {
@@ -2861,7 +2617,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 8.073093733073653,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -9.3
   },
   {
@@ -2869,7 +2625,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 9.826574570755023,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -301.6
   },
   {
@@ -2877,7 +2633,7 @@
    "coin": "TRX",
    "side": 1,
    "z": 8.42186830710038,
-   "breadth": 33,
+   "breadth": 30,
    "gross_bp": -83.7
   },
   {
@@ -2901,7 +2657,7 @@
    "coin": "AAVE",
    "side": 1,
    "z": 8.794973370039036,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 125.7
   },
   {
@@ -2909,39 +2665,23 @@
    "coin": "ADA",
    "side": 1,
    "z": 10.74846628505775,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 142.8
-  },
-  {
-   "time": "2026-12-04 23:10:00+00:00",
-   "coin": "ASTER",
-   "side": 1,
-   "z": 9.201047889070834,
-   "breadth": 42,
-   "gross_bp": 9.7
   },
   {
    "time": "2026-12-04 23:10:00+00:00",
    "coin": "AVAX",
    "side": 1,
    "z": 9.921407329381177,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 227.8
-  },
-  {
-   "time": "2026-12-04 23:10:00+00:00",
-   "coin": "BCH",
-   "side": 1,
-   "z": 10.007174382816089,
-   "breadth": 42,
-   "gross_bp": 133.3
   },
   {
    "time": "2026-12-04 23:10:00+00:00",
    "coin": "BNB",
    "side": 1,
    "z": 9.614142378686408,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 143.9
   },
   {
@@ -2949,7 +2689,7 @@
    "coin": "CASHCAT",
    "side": 1,
    "z": 11.9426623230127,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 871.8
   },
   {
@@ -2957,7 +2697,7 @@
    "coin": "CRV",
    "side": 1,
    "z": 10.467234919235148,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 156.8
   },
   {
@@ -2965,7 +2705,7 @@
    "coin": "FARTCOIN",
    "side": 1,
    "z": 17.885995402417752,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 40.4
   },
   {
@@ -2973,7 +2713,7 @@
    "coin": "HYPE",
    "side": 1,
    "z": 10.496790323295752,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 112.9
   },
   {
@@ -2981,7 +2721,7 @@
    "coin": "INJ",
    "side": 1,
    "z": 8.421878886762508,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": -170.2
   },
   {
@@ -2989,7 +2729,7 @@
    "coin": "LINK",
    "side": 1,
    "z": 8.188277381461653,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 290.9
   },
   {
@@ -2997,7 +2737,7 @@
    "coin": "LTC",
    "side": 1,
    "z": 10.428354081543048,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 149.0
   },
   {
@@ -3005,7 +2745,7 @@
    "coin": "MON",
    "side": 1,
    "z": 8.166862616928064,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 587.7
   },
   {
@@ -3013,7 +2753,7 @@
    "coin": "PONS",
    "side": 1,
    "z": 9.644087511345305,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 448.8
   },
   {
@@ -3021,7 +2761,7 @@
    "coin": "SOL",
    "side": 1,
    "z": 9.959183361577018,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 229.2
   },
   {
@@ -3029,7 +2769,7 @@
    "coin": "SUI",
    "side": 1,
    "z": 9.405154660965097,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 267.5
   },
   {
@@ -3037,7 +2777,7 @@
    "coin": "TAO",
    "side": 1,
    "z": 8.928946517816666,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 196.9
   },
   {
@@ -3045,7 +2785,7 @@
    "coin": "TRX",
    "side": 1,
    "z": 15.70320667263149,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 11.7
   },
   {
@@ -3053,7 +2793,7 @@
    "coin": "XRP",
    "side": 1,
    "z": 8.031650734020442,
-   "breadth": 42,
+   "breadth": 39,
    "gross_bp": 387.5
   },
   {
@@ -3061,7 +2801,7 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.625931787453974,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": 57.3
   },
   {
@@ -3069,7 +2809,7 @@
    "coin": "JUP",
    "side": 1,
    "z": 8.801900576901076,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": 25.2
   },
   {
@@ -3077,7 +2817,7 @@
    "coin": "NEAR",
    "side": 1,
    "z": 8.70205258892882,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": -34.0
   },
   {
@@ -3085,7 +2825,7 @@
    "coin": "ONDO",
    "side": 1,
    "z": 8.676375508519934,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": 111.7
   },
   {
@@ -3093,7 +2833,7 @@
    "coin": "TRUMP",
    "side": 1,
    "z": 8.176313264350599,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": -154.6
   },
   {
@@ -3101,7 +2841,7 @@
    "coin": "XMR",
    "side": 1,
    "z": 9.16233293152152,
-   "breadth": 42,
+   "breadth": 38,
    "gross_bp": -92.7
   },
   {
@@ -3117,8 +2857,1552 @@
    "coin": "BTC",
    "side": 1,
    "z": 8.725818819547724,
-   "breadth": 41,
+   "breadth": 39,
    "gross_bp": -96.4
+  },
+  {
+   "time": "2026-12-06 01:16:00+00:00",
+   "coin": "STRK",
+   "side": 1,
+   "z": 8.587930639441455,
+   "breadth": 2,
+   "gross_bp": -1356.9
+  },
+  {
+   "time": "2026-12-06 10:52:00+00:00",
+   "coin": "WLFI",
+   "side": 1,
+   "z": 9.322305562998887,
+   "breadth": 2,
+   "gross_bp": -591.7
+  },
+  {
+   "time": "2026-12-08 13:12:00+00:00",
+   "coin": "ENA",
+   "side": 1,
+   "z": 9.813883075068151,
+   "breadth": 2,
+   "gross_bp": -147.8
+  },
+  {
+   "time": "2026-12-08 18:36:00+00:00",
+   "coin": "ENA",
+   "side": 1,
+   "z": 9.556341114725612,
+   "breadth": 3,
+   "gross_bp": 337.4
+  },
+  {
+   "time": "2026-12-08 19:38:00+00:00",
+   "coin": "ENA",
+   "side": 1,
+   "z": 13.217472134797665,
+   "breadth": 10,
+   "gross_bp": 65.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 8.898435574068102,
+   "breadth": 40,
+   "gross_bp": -43.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 14.948063158606677,
+   "breadth": 40,
+   "gross_bp": -74.4
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "AERO",
+   "side": 1,
+   "z": 11.437916641980518,
+   "breadth": 40,
+   "gross_bp": -36.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ARB",
+   "side": 1,
+   "z": 13.333425430654918,
+   "breadth": 40,
+   "gross_bp": -57.6
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 14.862379473653021,
+   "breadth": 40,
+   "gross_bp": -51.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 14.483132893285983,
+   "breadth": 40,
+   "gross_bp": -23.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 15.80489374931148,
+   "breadth": 40,
+   "gross_bp": -36.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "CRV",
+   "side": 1,
+   "z": 10.900661497585148,
+   "breadth": 40,
+   "gross_bp": -141.6
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 17.536497929193796,
+   "breadth": 40,
+   "gross_bp": -64.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 16.82547417438342,
+   "breadth": 40,
+   "gross_bp": -23.6
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "FARTCOIN",
+   "side": 1,
+   "z": 9.89645242870503,
+   "breadth": 40,
+   "gross_bp": -99.1
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "GRAM",
+   "side": 1,
+   "z": 8.705945639830613,
+   "breadth": 40,
+   "gross_bp": -19.5
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "HYPE",
+   "side": 1,
+   "z": 10.525007912973383,
+   "breadth": 40,
+   "gross_bp": 76.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 9.917739531202445,
+   "breadth": 40,
+   "gross_bp": -104.9
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "JUP",
+   "side": 1,
+   "z": 12.188526420395212,
+   "breadth": 40,
+   "gross_bp": -32.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 15.17120971991342,
+   "breadth": 40,
+   "gross_bp": -36.6
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "LTC",
+   "side": 1,
+   "z": 12.67948604144214,
+   "breadth": 40,
+   "gross_bp": 9.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "NEAR",
+   "side": 1,
+   "z": 10.85895498121285,
+   "breadth": 40,
+   "gross_bp": -113.2
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ONDO",
+   "side": 1,
+   "z": 13.419513030602351,
+   "breadth": 40,
+   "gross_bp": -9.2
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "PUMP",
+   "side": 1,
+   "z": 10.721536524706872,
+   "breadth": 40,
+   "gross_bp": -37.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 16.607648742469298,
+   "breadth": 40,
+   "gross_bp": -69.4
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 15.232402747176334,
+   "breadth": 40,
+   "gross_bp": -86.5
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 15.230550218612846,
+   "breadth": 40,
+   "gross_bp": -63.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "TRUMP",
+   "side": 1,
+   "z": 9.078548362529204,
+   "breadth": 40,
+   "gross_bp": -11.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "TRX",
+   "side": 1,
+   "z": 12.466557509187147,
+   "breadth": 40,
+   "gross_bp": 4.8
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 15.557695756026387,
+   "breadth": 40,
+   "gross_bp": -30.5
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "VVV",
+   "side": 1,
+   "z": 9.82268696725533,
+   "breadth": 40,
+   "gross_bp": 74.9
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "WLD",
+   "side": 1,
+   "z": 13.8580909925349,
+   "breadth": 40,
+   "gross_bp": -34.5
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "WLFI",
+   "side": 1,
+   "z": 8.66166563300178,
+   "breadth": 40,
+   "gross_bp": 13.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "XPL",
+   "side": 1,
+   "z": 9.549874025401108,
+   "breadth": 40,
+   "gross_bp": -0.4
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 17.31541527867703,
+   "breadth": 40,
+   "gross_bp": -14.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ZEC",
+   "side": 1,
+   "z": 11.185309398540964,
+   "breadth": 40,
+   "gross_bp": -51.1
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "ZRO",
+   "side": 1,
+   "z": 11.204813218628413,
+   "breadth": 40,
+   "gross_bp": 33.7
+  },
+  {
+   "time": "2026-12-09 07:08:00+00:00",
+   "coin": "kPEPE",
+   "side": 1,
+   "z": 12.109887013295165,
+   "breadth": 40,
+   "gross_bp": -80.5
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 8.295427029474839,
+   "breadth": 38,
+   "gross_bp": -95.1
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 9.701024885641582,
+   "breadth": 38,
+   "gross_bp": -77.4
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 8.84836928949562,
+   "breadth": 38,
+   "gross_bp": -67.1
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 9.920419538996569,
+   "breadth": 38,
+   "gross_bp": -68.8
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 8.514486285555938,
+   "breadth": 38,
+   "gross_bp": -83.3
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 8.315052713431067,
+   "breadth": 38,
+   "gross_bp": -65.8
+  },
+  {
+   "time": "2026-12-09 10:21:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 8.075576358872087,
+   "breadth": 38,
+   "gross_bp": -89.1
+  },
+  {
+   "time": "2026-12-09 13:24:00+00:00",
+   "coin": "HYPE",
+   "side": 1,
+   "z": 10.968798332958984,
+   "breadth": 6,
+   "gross_bp": -68.9
+  },
+  {
+   "time": "2026-12-09 19:08:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 8.176966491086977,
+   "breadth": 30,
+   "gross_bp": 37.3
+  },
+  {
+   "time": "2026-12-09 19:08:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 8.007056058945988,
+   "breadth": 30,
+   "gross_bp": 6.7
+  },
+  {
+   "time": "2026-12-10 14:38:00+00:00",
+   "coin": "PONS",
+   "side": 1,
+   "z": 10.137272301698594,
+   "breadth": 2,
+   "gross_bp": -2199.4
+  },
+  {
+   "time": "2026-12-10 22:16:00+00:00",
+   "coin": "AERO",
+   "side": 1,
+   "z": 10.160983463008948,
+   "breadth": 2,
+   "gross_bp": 35.4
+  },
+  {
+   "time": "2026-12-11 15:53:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 8.76479863508728,
+   "breadth": 33,
+   "gross_bp": -62.1
+  },
+  {
+   "time": "2026-12-11 15:53:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 9.51181935501619,
+   "breadth": 33,
+   "gross_bp": -84.3
+  },
+  {
+   "time": "2026-12-12 04:07:00+00:00",
+   "coin": "ENA",
+   "side": 1,
+   "z": 12.493110361727892,
+   "breadth": 2,
+   "gross_bp": -446.4
+  },
+  {
+   "time": "2026-12-12 04:45:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 9.681169183248095,
+   "breadth": 15,
+   "gross_bp": 40.5
+  },
+  {
+   "time": "2026-12-12 18:01:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 8.278188497439263,
+   "breadth": 7,
+   "gross_bp": -130.1
+  },
+  {
+   "time": "2026-12-12 19:48:00+00:00",
+   "coin": "MON",
+   "side": 1,
+   "z": 11.131701121850632,
+   "breadth": 2,
+   "gross_bp": -382.4
+  },
+  {
+   "time": "2026-12-12 21:24:00+00:00",
+   "coin": "TRX",
+   "side": 1,
+   "z": 12.181919176603177,
+   "breadth": 2,
+   "gross_bp": -5.1
+  },
+  {
+   "time": "2026-12-13 00:10:00+00:00",
+   "coin": "JUP",
+   "side": 1,
+   "z": 8.709588970935469,
+   "breadth": 2,
+   "gross_bp": -55.7
+  },
+  {
+   "time": "2026-12-13 00:18:00+00:00",
+   "coin": "XMR",
+   "side": 1,
+   "z": 8.59245971046994,
+   "breadth": 7,
+   "gross_bp": -83.1
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 10.825645597423112,
+   "breadth": 37,
+   "gross_bp": 205.8
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 10.690540199645922,
+   "breadth": 37,
+   "gross_bp": -3.2
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 11.733464407328437,
+   "breadth": 37,
+   "gross_bp": -30.1
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 13.19189097816981,
+   "breadth": 37,
+   "gross_bp": -33.0
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 17.83294282683616,
+   "breadth": 37,
+   "gross_bp": -11.3
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "CRV",
+   "side": 1,
+   "z": 8.978794539316706,
+   "breadth": 37,
+   "gross_bp": 40.2
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 15.981939651922056,
+   "breadth": 37,
+   "gross_bp": -23.8
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "ENA",
+   "side": 1,
+   "z": 8.505293065155069,
+   "breadth": 37,
+   "gross_bp": 85.6
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 22.658989665338773,
+   "breadth": 37,
+   "gross_bp": 6.7
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "FARTCOIN",
+   "side": 1,
+   "z": 8.148315839736073,
+   "breadth": 37,
+   "gross_bp": 25.5
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 8.290231334229535,
+   "breadth": 37,
+   "gross_bp": 92.0
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 9.577707617569365,
+   "breadth": 37,
+   "gross_bp": -12.5
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "NEAR",
+   "side": 1,
+   "z": 8.872679894931686,
+   "breadth": 37,
+   "gross_bp": 68.3
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "ONDO",
+   "side": 1,
+   "z": 12.268846880937165,
+   "breadth": 37,
+   "gross_bp": 12.9
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "PUMP",
+   "side": 1,
+   "z": 10.753633036976124,
+   "breadth": 37,
+   "gross_bp": 123.8
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 13.002136771942464,
+   "breadth": 37,
+   "gross_bp": -60.9
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 13.587132992493812,
+   "breadth": 37,
+   "gross_bp": 5.6
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 10.437015689565799,
+   "breadth": 37,
+   "gross_bp": 29.9
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 12.014310690777602,
+   "breadth": 37,
+   "gross_bp": 183.7
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "WLD",
+   "side": 1,
+   "z": 11.824263526288673,
+   "breadth": 37,
+   "gross_bp": 59.9
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 15.521737572321308,
+   "breadth": 37,
+   "gross_bp": -4.3
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "ZEC",
+   "side": 1,
+   "z": 12.294798525621095,
+   "breadth": 37,
+   "gross_bp": 15.2
+  },
+  {
+   "time": "2026-12-13 05:00:00+00:00",
+   "coin": "kPEPE",
+   "side": 1,
+   "z": 9.448976615184277,
+   "breadth": 37,
+   "gross_bp": -2.8
+  },
+  {
+   "time": "2026-12-13 05:15:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 11.89179254003608,
+   "breadth": 3,
+   "gross_bp": -12.3
+  },
+  {
+   "time": "2026-12-14 00:22:00+00:00",
+   "coin": "XMR",
+   "side": 1,
+   "z": 10.877842343864335,
+   "breadth": 2,
+   "gross_bp": -169.4
+  },
+  {
+   "time": "2026-12-14 02:20:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 8.378758528616327,
+   "breadth": 12,
+   "gross_bp": 79.5
+  },
+  {
+   "time": "2026-12-14 10:00:00+00:00",
+   "coin": "TRUMP",
+   "side": 1,
+   "z": 11.176663225987795,
+   "breadth": 3,
+   "gross_bp": 245.5
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 9.962223560752712,
+   "breadth": 36,
+   "gross_bp": -74.0
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 10.81871411387287,
+   "breadth": 36,
+   "gross_bp": -35.9
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 11.342179074292954,
+   "breadth": 36,
+   "gross_bp": -73.4
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 9.120077007377809,
+   "breadth": 36,
+   "gross_bp": 20.4
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 8.628541562056444,
+   "breadth": 36,
+   "gross_bp": -37.0
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 9.834618555143487,
+   "breadth": 36,
+   "gross_bp": -13.1
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 9.371862397285945,
+   "breadth": 36,
+   "gross_bp": -52.7
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 8.961459194056896,
+   "breadth": 36,
+   "gross_bp": -84.5
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 9.29698384245693,
+   "breadth": 36,
+   "gross_bp": -32.8
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 10.222144352973919,
+   "breadth": 36,
+   "gross_bp": -64.7
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 8.386634826810635,
+   "breadth": 36,
+   "gross_bp": -55.2
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "WLD",
+   "side": 1,
+   "z": 8.862102514768663,
+   "breadth": 36,
+   "gross_bp": -158.7
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 13.998522026372195,
+   "breadth": 36,
+   "gross_bp": -76.2
+  },
+  {
+   "time": "2026-12-15 12:33:00+00:00",
+   "coin": "kPEPE",
+   "side": 1,
+   "z": 10.266054529672909,
+   "breadth": 36,
+   "gross_bp": -56.3
+  },
+  {
+   "time": "2026-12-16 02:46:00+00:00",
+   "coin": "FARTCOIN",
+   "side": 1,
+   "z": 11.55890790657099,
+   "breadth": 2,
+   "gross_bp": 51.8
+  },
+  {
+   "time": "2026-12-16 15:27:00+00:00",
+   "coin": "GRAM",
+   "side": 1,
+   "z": 10.06392367882954,
+   "breadth": 23,
+   "gross_bp": -13.9
+  },
+  {
+   "time": "2026-12-17 10:31:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 8.192227647192798,
+   "breadth": 24,
+   "gross_bp": 3.1
+  },
+  {
+   "time": "2026-12-17 10:31:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 8.876301177087342,
+   "breadth": 24,
+   "gross_bp": -30.7
+  },
+  {
+   "time": "2026-12-17 14:53:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 8.580410933144924,
+   "breadth": 35,
+   "gross_bp": -55.2
+  },
+  {
+   "time": "2026-12-17 14:53:00+00:00",
+   "coin": "CASHCAT",
+   "side": 1,
+   "z": 8.432563648775,
+   "breadth": 35,
+   "gross_bp": -134.4
+  },
+  {
+   "time": "2026-12-17 14:53:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 12.680812404617056,
+   "breadth": 35,
+   "gross_bp": -93.3
+  },
+  {
+   "time": "2026-12-17 14:53:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 10.001326321437643,
+   "breadth": 35,
+   "gross_bp": -97.8
+  },
+  {
+   "time": "2026-12-17 14:53:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 8.045232456690714,
+   "breadth": 35,
+   "gross_bp": -26.1
+  },
+  {
+   "time": "2026-12-17 14:54:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 8.774984087985782,
+   "breadth": 23,
+   "gross_bp": -79.8
+  },
+  {
+   "time": "2026-12-17 14:54:00+00:00",
+   "coin": "TRX",
+   "side": 1,
+   "z": 8.817880758823659,
+   "breadth": 23,
+   "gross_bp": -3.9
+  },
+  {
+   "time": "2026-12-17 15:01:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 8.025187786245159,
+   "breadth": 19,
+   "gross_bp": -72.8
+  },
+  {
+   "time": "2026-12-17 17:05:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 8.616932334899012,
+   "breadth": 24,
+   "gross_bp": -76.0
+  },
+  {
+   "time": "2026-12-17 19:15:00+00:00",
+   "coin": "AERO",
+   "side": 1,
+   "z": 9.570404061092322,
+   "breadth": 3,
+   "gross_bp": -145.3
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 10.469773980135479,
+   "breadth": 39,
+   "gross_bp": -83.0
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 10.729563229544976,
+   "breadth": 39,
+   "gross_bp": -18.9
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 12.123597246228364,
+   "breadth": 39,
+   "gross_bp": 3.9
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 11.837663691078362,
+   "breadth": 39,
+   "gross_bp": -31.4
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 10.403584758401108,
+   "breadth": 39,
+   "gross_bp": -29.4
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 13.81327535887354,
+   "breadth": 39,
+   "gross_bp": 41.4
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 8.515337512293868,
+   "breadth": 39,
+   "gross_bp": -68.5
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "JUP",
+   "side": 1,
+   "z": 9.3630129330597,
+   "breadth": 39,
+   "gross_bp": 21.5
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 11.484430224357217,
+   "breadth": 39,
+   "gross_bp": 41.5
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "NEAR",
+   "side": 1,
+   "z": 8.241104181336201,
+   "breadth": 39,
+   "gross_bp": 51.3
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "ONDO",
+   "side": 1,
+   "z": 8.676134197179714,
+   "breadth": 39,
+   "gross_bp": -31.8
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 11.959135061602671,
+   "breadth": 39,
+   "gross_bp": -5.9
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 9.044249845446801,
+   "breadth": 39,
+   "gross_bp": -46.2
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 10.165977838869038,
+   "breadth": 39,
+   "gross_bp": -28.0
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 10.674199463423202,
+   "breadth": 39,
+   "gross_bp": 0.7
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "VVV",
+   "side": 1,
+   "z": 10.8083633574758,
+   "breadth": 39,
+   "gross_bp": -93.6
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 9.350999295285844,
+   "breadth": 39,
+   "gross_bp": -65.0
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "ZEC",
+   "side": 1,
+   "z": 12.32977535139637,
+   "breadth": 39,
+   "gross_bp": -95.4
+  },
+  {
+   "time": "2026-12-18 14:44:00+00:00",
+   "coin": "kPEPE",
+   "side": 1,
+   "z": 9.222606284011617,
+   "breadth": 39,
+   "gross_bp": -149.0
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 8.687282421192482,
+   "breadth": 37,
+   "gross_bp": -72.8
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 8.832223143732909,
+   "breadth": 37,
+   "gross_bp": -39.5
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "CRV",
+   "side": 1,
+   "z": 8.064602498736013,
+   "breadth": 37,
+   "gross_bp": -92.1
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 9.986748226802604,
+   "breadth": 37,
+   "gross_bp": -65.3
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 8.820107162910963,
+   "breadth": 37,
+   "gross_bp": -80.6
+  },
+  {
+   "time": "2026-12-18 21:54:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 8.008124031287375,
+   "breadth": 37,
+   "gross_bp": -94.5
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 9.68866201705942,
+   "breadth": 36,
+   "gross_bp": -31.2
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 9.816102018626047,
+   "breadth": 36,
+   "gross_bp": 26.2
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 12.818236218943033,
+   "breadth": 36,
+   "gross_bp": 56.8
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 8.321813374481968,
+   "breadth": 36,
+   "gross_bp": 231.0
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 9.45755167130507,
+   "breadth": 36,
+   "gross_bp": 43.3
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 10.207485665769756,
+   "breadth": 36,
+   "gross_bp": 38.6
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 8.64623187561056,
+   "breadth": 36,
+   "gross_bp": 142.7
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 8.046749150347779,
+   "breadth": 36,
+   "gross_bp": 113.3
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "TRX",
+   "side": 1,
+   "z": 8.341604738576155,
+   "breadth": 36,
+   "gross_bp": 9.3
+  },
+  {
+   "time": "2026-12-19 00:34:00+00:00",
+   "coin": "ZEC",
+   "side": 1,
+   "z": 11.101884605980075,
+   "breadth": 36,
+   "gross_bp": -12.6
+  },
+  {
+   "time": "2026-12-19 01:29:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 8.114646275235256,
+   "breadth": 29,
+   "gross_bp": 42.2
+  },
+  {
+   "time": "2026-12-19 01:29:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 8.8509353993486,
+   "breadth": 29,
+   "gross_bp": 65.2
+  },
+  {
+   "time": "2026-12-19 06:43:00+00:00",
+   "coin": "CASHCAT",
+   "side": 1,
+   "z": 42.97925765027014,
+   "breadth": 2,
+   "gross_bp": 73.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "AAVE",
+   "side": 1,
+   "z": 25.332418693974827,
+   "breadth": 39,
+   "gross_bp": -104.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 22.946058257419025,
+   "breadth": 39,
+   "gross_bp": -62.0
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "AERO",
+   "side": 1,
+   "z": 8.063799278258104,
+   "breadth": 39,
+   "gross_bp": -111.4
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ARB",
+   "side": 1,
+   "z": 8.680417228229445,
+   "breadth": 39,
+   "gross_bp": 32.3
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "AVAX",
+   "side": 1,
+   "z": 25.546595623639526,
+   "breadth": 39,
+   "gross_bp": -105.3
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "BNB",
+   "side": 1,
+   "z": 24.33513496664075,
+   "breadth": 39,
+   "gross_bp": -81.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "BTC",
+   "side": 1,
+   "z": 28.997598943272635,
+   "breadth": 39,
+   "gross_bp": -121.9
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "CASHCAT",
+   "side": 1,
+   "z": 13.868954649897617,
+   "breadth": 39,
+   "gross_bp": 302.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "CRV",
+   "side": 1,
+   "z": 19.77046666298325,
+   "breadth": 39,
+   "gross_bp": -34.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "DOGE",
+   "side": 1,
+   "z": 24.463456497838532,
+   "breadth": 39,
+   "gross_bp": -129.5
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ETH",
+   "side": 1,
+   "z": 20.460930946457253,
+   "breadth": 39,
+   "gross_bp": -207.3
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "FARTCOIN",
+   "side": 1,
+   "z": 12.906773073818139,
+   "breadth": 39,
+   "gross_bp": 17.9
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "INJ",
+   "side": 1,
+   "z": 16.445318249015138,
+   "breadth": 39,
+   "gross_bp": -36.3
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "JUP",
+   "side": 1,
+   "z": 20.208530506437373,
+   "breadth": 39,
+   "gross_bp": 10.5
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "LINK",
+   "side": 1,
+   "z": 26.531693876035295,
+   "breadth": 39,
+   "gross_bp": -132.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "LIT",
+   "side": 1,
+   "z": 9.991730298728244,
+   "breadth": 39,
+   "gross_bp": 32.1
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "LTC",
+   "side": 1,
+   "z": 12.956951180206314,
+   "breadth": 39,
+   "gross_bp": 72.0
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "MON",
+   "side": 1,
+   "z": 10.113401204472686,
+   "breadth": 39,
+   "gross_bp": -40.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "NEAR",
+   "side": 1,
+   "z": 15.304612323011963,
+   "breadth": 39,
+   "gross_bp": -106.6
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ONDO",
+   "side": 1,
+   "z": 24.22288325757585,
+   "breadth": 39,
+   "gross_bp": -29.6
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "PONS",
+   "side": 1,
+   "z": 8.65702508373667,
+   "breadth": 39,
+   "gross_bp": 233.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "PUMP",
+   "side": 1,
+   "z": 13.291452940832547,
+   "breadth": 39,
+   "gross_bp": -86.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "SOL",
+   "side": 1,
+   "z": 25.951944626597733,
+   "breadth": 39,
+   "gross_bp": -78.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "SUI",
+   "side": 1,
+   "z": 22.163768702166923,
+   "breadth": 39,
+   "gross_bp": -103.0
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "TAO",
+   "side": 1,
+   "z": 16.51222237168353,
+   "breadth": 39,
+   "gross_bp": -98.5
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "TRUMP",
+   "side": 1,
+   "z": 13.018673061498466,
+   "breadth": 39,
+   "gross_bp": 38.5
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "UNI",
+   "side": 1,
+   "z": 15.191699884620641,
+   "breadth": 39,
+   "gross_bp": -58.6
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "WLD",
+   "side": 1,
+   "z": 8.1334659723012,
+   "breadth": 39,
+   "gross_bp": -163.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "WLFI",
+   "side": 1,
+   "z": 9.13017351724774,
+   "breadth": 39,
+   "gross_bp": -59.3
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "XMR",
+   "side": 1,
+   "z": 10.035195154333605,
+   "breadth": 39,
+   "gross_bp": 12.8
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "XPL",
+   "side": 1,
+   "z": 13.618820573947668,
+   "breadth": 39,
+   "gross_bp": -85.6
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "XRP",
+   "side": 1,
+   "z": 21.171689159406117,
+   "breadth": 39,
+   "gross_bp": -121.1
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ZEC",
+   "side": 1,
+   "z": 18.495127024750364,
+   "breadth": 39,
+   "gross_bp": 123.9
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "ZRO",
+   "side": 1,
+   "z": 14.328402262901829,
+   "breadth": 39,
+   "gross_bp": -14.2
+  },
+  {
+   "time": "2026-12-20 13:09:00+00:00",
+   "coin": "kPEPE",
+   "side": 1,
+   "z": 17.201039585985257,
+   "breadth": 39,
+   "gross_bp": -106.7
+  },
+  {
+   "time": "2026-12-20 21:38:00+00:00",
+   "coin": "ADA",
+   "side": 1,
+   "z": 8.250255440344993,
+   "breadth": 32,
+   "gross_bp": -95.8
+  },
+  {
+   "time": "2026-12-20 21:38:00+00:00",
+   "coin": "FARTCOIN",
+   "side": 1,
+   "z": 10.050854030727391,
+   "breadth": 32,
+   "gross_bp": -54.8
+  },
+  {
+   "time": "2026-12-20 21:38:00+00:00",
+   "coin": "TRUMP",
+   "side": 1,
+   "z": 8.606862788951618,
+   "breadth": 32,
+   "gross_bp": -64.2
+  },
+  {
+   "time": "2026-12-21 02:16:00+00:00",
+   "coin": "HYPE",
+   "side": 1,
+   "z": 8.193699629569954,
+   "breadth": 2,
+   "gross_bp": -65.0
+  },
+  {
+   "time": "2026-12-21 22:39:00+00:00",
+   "coin": "WLD",
+   "side": 1,
+   "z": 8.364948021105409,
+   "breadth": 6,
+   "gross_bp": 35.8
   }
  ]
 }

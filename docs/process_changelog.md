@@ -435,3 +435,9 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   and moved on. Result: 15 days with no Claude session (12-07..12-22), two retros, the LFL build and the T6b explore missed. Fix: scripts/agent.sh exports
   CLAUDE_CODE_OAUTH_TOKEN from ~/.config/kripto/claude_oauth_token (outside the repo, owner creates it once); health.py's ALERT/WARN now print the exact commands.
   Lesson: when a fault needs the owner, make the owner's action one copy-paste line and put it at the top of STATUS, and prepare everything on our side first.
+* 2026-12-22 research (CLAIM). **Two sessions did the same work twice in one afternoon.** The owner's PC session and the 13:58 server research session both ran
+  the T6b explore and both built the T6L book (kripto/positioning.py add/add conflict at push). Neither pulled before starting a >15-min item, and the PC session's
+  note "not built here: the server session is editing kripto/" was overtaken by its own later build. Fix (CLAUDE.md standing lesson): before starting any backlog
+  item that takes more than ~15 minutes, `git pull --rebase`, check the item for a `[claimed ...]` tag, and push a one-line claim (`[claimed <session> <UTC time>]`
+  on the item) first; pull again before committing code. Kept the PC build (it also had a zero no-trade band and kept the 66 small coins out of the shared panel,
+  two faults the server version had).
