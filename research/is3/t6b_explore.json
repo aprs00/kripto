@@ -1,0 +1,31 @@
+{
+ "mode": "explore",
+ "x_days": 44,
+ "x_coins_per_day": 174.7,
+ "dx_days": 43,
+ "dx_coins_per_day": 167.8,
+ "window": [
+  "2026-11-09 00:00:00+00:00",
+  "2026-12-22 00:00:00+00:00"
+ ],
+ "x": {
+  "days": 28,
+  "ic": 0.0652,
+  "t_nw3": 4.02,
+  "placebo_mean_ic": 0.0012,
+  "placebo_sd_ic": 0.0145,
+  "partial_ic_spread": 0.0647,
+  "partial_t_nw3": 3.75,
+  "partial_days": 28
+ },
+ "dx": {
+  "days": 28,
+  "ic": 0.0071,
+  "t_nw3": 0.74,
+  "placebo_mean_ic": -0.0004,
+  "placebo_sd_ic": 0.0152,
+  "partial_ic_spread": -0.0033,
+  "partial_t_nw3": -0.19,
+  "partial_days": 28
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "adv_btc_musd": 4765,
+ "x": {
+  "ic": 0.0652,
+  "t": 4.02,
+  "days": 28
+ },
+ "x_same_coins_as_controls": {
+  "ic": 0.0652,
+  "t": 4.02,
+  "days": 28
+ },
+ "resid": {
+  "ret1": {
+   "ic": 0.0632,
+   "t": 4.0,
+   "days": 28
+  },
+  "ret7": {
+   "ic": 0.0612,
+   "t": 4.03,
+   "days": 28
+  },
+  "ret30": {
+   "ic": 0.0633,
+   "t": 4.18,
+   "days": 28
+  },
+  "vol30": {
+   "ic": 0.0577,
+   "t": 3.46,
+   "days": 28
+  },
+  "beta30": {
+   "ic": 0.0576,
+   "t": 4.0,
+   "days": 28
+  },
+  "adv": {
+   "ic": 0.0587,
+   "t": 4.03,
+   "days": 28
+  },
+  "all": {
+   "ic": 0.0493,
+   "t": 3.92,
+   "days": 28
+  }
+ },
+ "control_ic": {
+  "ret1": {
+   "ic": 0.0078,
+   "t": 0.68,
+   "days": 28
+  },
+  "ret7": {
+   "ic": -0.0043,
+   "t": -0.21,
+   "days": 28
+  },
+  "ret30": {
+   "ic": 0.015,
+   "t": 0.49,
+   "days": 28
+  },
+  "vol30": {
+   "ic": -0.0786,
+   "t": -4.38,
+   "days": 28
+  },
+  "beta30": {
+   "ic": -0.041,
+   "t": -1.33,
+   "days": 28
+  },
+  "adv": {
+   "ic": -0.0486,
+   "t": -1.81,
+   "days": 28
+  }
+ },
+ "lag2": {
+  "ic": 0.0543,
+  "t": 3.03,
+  "days": 27
+ },
+ "weekly_ic": {
+  "2026-11-10": 0.053,
+  "2026-11-17": 0.129,
+  "2026-11-24": 0.0,
+  "2026-12-01": 0.079
+ },
+ "pos_days": 0.71,
+ "ic_wo_best3": 0.0476,
+ "x_rank_autocorr1": 0.911,
+ "btc_ret_window": -0.359,
+ "book_all": {
+  "price": 21.5,
+  "long": -47.3,
+  "short": 68.8,
+  "funding": 4.6,
+  "cost": -4.7,
+  "net_bp_day": 21.4,
+  "median_net": 31.9,
+  "t_net": 1.9,
+  "turnover_day": 0.44,
+  "top3_share": 0.68,
+  "btc_beta": -0.03,
+  "alpha_bp_day": 17.3,
+  "coins": 175
+ },
+ "book_adv5m": {
+  "price": -33.4,
+  "long": -79.7,
+  "short": 46.3,
+  "funding": 3.4,
+  "cost": -4.7,
+  "net_bp_day": -34.7,
+  "median_net": -47.9,
+  "t_net": -1.58,
+  "turnover_day": 0.44,
+  "top3_share": -0.64,
+  "btc_beta": 0.07,
+  "alpha_bp_day": -24.8,
+  "coins": 31
+ },
+ "book_resid_all": {
+  "price": 20.3,
+  "long": -49.8,
+  "short": 70.1,
+  "funding": 4.9,
+  "cost": -5.0,
+  "net_bp_day": 20.1,
+  "median_net": 24.2,
+  "t_net": 2.92,
+  "turnover_day": 0.48,
+  "top3_share": 0.48,
+  "btc_beta": -0.02,
+  "alpha_bp_day": 16.6,
+  "coins": 175
+ },
+ "book_resid_adv5m": {
+  "price": -21.7,
+  "long": -90.2,
+  "short": 68.5,
+  "funding": 3.4,
+  "cost": -6.3,
+  "net_bp_day": -24.6,
+  "median_net": -27.7,
+  "t_net": -1.12,
+  "turnover_day": 0.6,
+  "top3_share": -1.05,
+  "btc_beta": -0.06,
+  "alpha_bp_day": -33.9,
+  "coins": 31
+ }
+}
