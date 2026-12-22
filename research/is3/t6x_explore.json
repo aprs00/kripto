@@ -1,0 +1,35 @@
+{
+ "a_align_maxrel": 0.0,
+ "b_ic": {
+  "days": 28,
+  "ic": 0.0652,
+  "t": 4.02
+ },
+ "b_partial_ret1_ret7": {
+  "ic": 0.0612,
+  "t": 4.16
+ },
+ "c_liquid_half": {
+  "days": 28,
+  "ic": 0.0336,
+  "t": 1.71
+ },
+ "c_illiquid_half": {
+  "days": 28,
+  "ic": 0.0811,
+  "t": 4.24
+ },
+ "d_book": {
+  "days": 28,
+  "gross_bp_day": 21.5,
+  "median_gross_bp": 28.4,
+  "turnover_day": 0.423,
+  "net_bp_day": 17.0,
+  "net_t": 1.47,
+  "pos_days": 0.64,
+  "top3_share": 0.83,
+  "long_leg_minus_all_bp": 21.9,
+  "short_leg_plus_all_bp": 21.1,
+  "ann_sr_net": 4.4
+ }
+}
