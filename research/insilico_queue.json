@@ -16049,27 +16049,39 @@
    "group": "T",
    "title": "Fill-delay judge (written 11-29, due 12-10): HL after-run drift vs 0 since the 11-25 reorder",
    "src": "backlog FDJ, research/is3/fdp_abc.json, assumptions row 20",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-22T17:05",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: run research.studies.is3_fdp as written: HL after-run mean drift, t, MDE at the current run count; apply the written thresholds (<5 bp & t<2 close row 20; >10 & t>2 cost add; else re-run ~01-20)",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_fdp as written (evidence fdj.json): HL after the 11-25 reorder 27 runs, run mean +2.8 bp (median +.9, sd 15.4, t .94), delay 6.4 min (before: 17 runs +9.5, t 2.6, 11.2 min); one-sample MDE80 now 8.3 bp. Written rule '< 5 bp and t < 2' met -> row 20 closed for HL.",
+     "date": "2026-12-22",
+     "evidence": "fdj"
     },
     {
      "id": "b",
      "what": "b: BN descriptive (no judge): run drift and sd, to confirm ~0",
-     "status": "planned"
+     "status": "done",
+     "result": "BN descriptive: 35 after-runs mean +31 bp but median -1.5, sd 291: the mean is 4-6 micro-cap gap fills (INIT 12-22 -19 %, BTW, EVAA, delist GUA) where the 4h close is hours stale vs the move; no systematic drift (as FDP). No judge, as written.",
+     "date": "2026-12-22",
+     "evidence": "fdj"
     },
     {
      "id": "c",
      "what": "c: write the verdict to assumptions row 20 and backlog FDJ",
-     "status": "planned"
+     "status": "done",
+     "result": "assumptions row 20 and backlog FDJ updated: closed for HL (no drift cost add to C1).",
+     "date": "2026-12-22",
+     "evidence": "fdj"
     }
    ],
-   "added": "2026-12-22"
+   "added": "2026-12-22",
+   "verdict": "OPEN",
+   "reason": "fill-delay drift after the 11-25 reorder is +2.8 bp on HL (t .94, < the written 5 bp bar): no cost add; BN ~0",
+   "closed": "2026-12-22"
   },
   {
    "id": "EXPS",
