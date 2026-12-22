@@ -1,0 +1,56 @@
+{
+ "d_1201_1214": {
+  "thin": {
+   "n": 63,
+   "days": 14,
+   "mean_bp": -10.5,
+   "median_bp": 0.21,
+   "p": 0.9010989010989011,
+   "mde80_bp": 197.18,
+   "mean_ex_top3_bp": -69.11
+  },
+  "thick": {
+   "n": 79,
+   "days": 14,
+   "mean_bp": -20.46,
+   "median_bp": 15.2,
+   "p": 0.7092907092907093,
+   "mde80_bp": 148.66,
+   "mean_ex_top3_bp": -65.06
+  },
+  "terciles_bp": {
+   "thin": -15.2,
+   "mid": -15.4,
+   "thick": -17.6
+  },
+  "diff_thin_minus_thick_bp": 10.0,
+  "coins_pos_thin": "6/12"
+ },
+ "to_1221": {
+  "thin": {
+   "n": 92,
+   "days": 21,
+   "mean_bp": 2.39,
+   "median_bp": 4.27,
+   "p": 0.9600399600399601,
+   "mde80_bp": 140.44,
+   "mean_ex_top3_bp": -40.07
+  },
+  "thick": {
+   "n": 109,
+   "days": 21,
+   "mean_bp": -2.98,
+   "median_bp": 29.94,
+   "p": 0.945054945054945,
+   "mde80_bp": 112.26,
+   "mean_ex_top3_bp": -32.79
+  },
+  "terciles_bp": {
+   "thin": 1.6,
+   "mid": -4.7,
+   "thick": 1.5
+  },
+  "diff_thin_minus_thick_bp": 5.4,
+  "coins_pos_thin": "7/13"
+ }
+}
