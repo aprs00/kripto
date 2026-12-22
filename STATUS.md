@@ -45,6 +45,7 @@ fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 56 family forms (DSRC
 
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). Everything else fails the multiple-testing check (DSR ≤ 0.9).
 New candidates have no walk-forward yet (delisting shorts, ladder40, positioning): they are forward records, judged by their own written clauses.
+InSilico pass 3: 1,211 of 1,289 forms done (69 skipped with a reason), 379 of 382 items closed (3 wait for forward data) (12-22 17:xx: final report written, research/insilico_pass3.md §7). Best finding: the resting-bid ladder is the one edge that holds up, on Hyperliquid too but only on the 20 most traded coins (+123 bp per fill after costs, 18 fills; same flushes as Binance, scored forward from 12-23). Today: fspread pair, main_bn and costs all track their backtests; delisting-book 'faults' were timing, checker fixed.
 
 ## Scoreboard
 **Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 0, single backtests 0, new studies 3, commits 7. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 2 (OPEN 2).
