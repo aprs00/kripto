@@ -64,7 +64,24 @@ UNI_HIST = P.ROOT / "state" / "ladder_universe_hist.jsonl"
 # LE3 b (insilico 12-04, research/is3/le3_b.json; rule = LE2 c's 1.5x headroom, written before the run, applied by the NEXT research session 12-05):
 # ladder@bn per-order size .029 -> .033 under cap 5 (max open 9 x -55.8 % x 3.3 % = 16.6 % < 25 % kill; backtest SR 2.36/2.02, 7.5/10.9 %/yr = the old
 # uncapped live return at about half its stress). ladder40@bn keeps its frozen LT40S size .029 (top-40 observed loss -57.7 %: limit 3.2 %).
-RULES = {ENTRY: {"topn": 20, "cap": 5, "size": 0.033}, "ladder40@bn": {"topn": 40, "cap": 5, "size": SIZE}}
+# LFL form C (research 12-05, research/is3/lfl.json, prereg in research/studies/lfl.py; built 2026-12-22 after the 12-07..12-22 login outage):
+# ladder@bn sizes each fill by its index = open ladder positions at entry + 1 (rank order within a minute): fills 1-2 at .054, 3-9 at .027.
+# sum .297 = 9 x .033, so the full-book stress is unchanged (9 open x -55.8 % = 16.6 % < 25 % kill); explore/confirm 8.8/18.3 vs 7.3/11.2 %/yr.
+# Normal vs small mode is judged on the SMALLEST scheduled size. "size" stays the flat equivalent (docs, research replays before 12-22).
+LFL_SCHED = (0.054, 0.054) + (0.027,) * 7
+RULES = {ENTRY: {"topn": 20, "cap": 5, "size": 0.033, "sched": LFL_SCHED}, "ladder40@bn": {"topn": 40, "cap": 5, "size": SIZE}}
+
+
+def rule_size(rule: str, idx: int) -> float:
+    """Per-order size fraction of the idx-th open ladder position (0-based) under `rule`."""
+    r = RULES[rule]
+    sch = r.get("sched")
+    return r["size"] if not sch else sch[min(idx, len(sch) - 1)]
+
+
+def rule_min_size(rule: str) -> float:
+    r = RULES[rule]
+    return min(r["sched"]) if r.get("sched") else r["size"]
 TOPN_MAX = max(r["topn"] for r in RULES.values())
 FEED_WAIT_S = 3.0            # wait at most this long for late websocket closed bars before REST fallback (the step starts 3 s after the minute)
 FEED_STALE_S = 120           # websocket silent this long -> REST only, and only for ladder@bn's top 20 + held coins (keeps its minute on time)
@@ -298,8 +315,7 @@ class Ladder:
                         continue
                     eq, _ = P.book_equity(self.store, b, m_all)
                     rule = rule_of(b)
-                    rsize = RULES[rule]["size"]
-                    size, cap = (rsize * frac, None) if rsize * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
+                    size, cap = (None, None) if rule_min_size(rule) * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
                     uni = self.universes.get(rule, self.coins)
                     rank = {c: i for i, c in enumerate(uni)}
                     mine = [(c, bid) for c, bid in hits[o] if c in rank]
@@ -313,8 +329,8 @@ class Ladder:
                         if cap is not None and n_new >= cap:
                             break                 # SLT2P: arrival order within the minute (hits[o] is filled in coin order, as research's row order)
                         f = self.filters.get(c, {})
-                        if cap is None:
-                            d = V.round_step(size * eq / bid, f.get("step", 0.0))
+                        if cap is None:            # LFL: index = open ladder positions before this fill (held + new this minute)
+                            d = V.round_step(rule_size(rule, len(held) + n_new) * frac * eq / bid, f.get("step", 0.0))
                         else:
                             st = f.get("step", 0.0)
                             want = max(size * eq, f.get("min_notional", 5.0)) / bid
@@ -385,7 +401,7 @@ def main():
     L = Ladder(store, bn, risk)
     from . import klws
     L.migrate()
-    print(f"ladder started: k={K} through={THROUGH * 1e4:.0f}bp hold={HOLD_MIN}m size={ {r: v['size'] for r, v in RULES.items()} } slots={SLOTS}", flush=True)
+    print(f"ladder started: k={K} through={THROUGH * 1e4:.0f}bp hold={HOLD_MIN}m size={ {r: v.get('sched', v['size']) for r, v in RULES.items()} } slots={SLOTS}", flush=True)
     last_note = ""
     while True:
         try:

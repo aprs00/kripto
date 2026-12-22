@@ -79,7 +79,7 @@ def test_quote_judges_only_minutes_opening_after_it(lad):
     f = store.q("select book, px, size, fee, reason from fills order by book")
     assert all(abs(px - q2) < 1e-9 for _, px, *_ in f)
     sh = [r for r in f if r[0].startswith("shadow")][0]
-    assert sh[2] == pytest.approx(round(np.floor(LD.RULES[LD.ENTRY]['size'] * 2000 / q2 / 0.01) * 0.01, 2))
+    assert sh[2] == pytest.approx(round(np.floor(LD.rule_size(LD.ENTRY, 0) * 2000 / q2 / 0.01) * 0.01, 2))
     assert sh[3] == pytest.approx(sh[2] * q2 * LD.MAKER_FEE_BN)
     assert sh[4] == f"ladder bid {T0 + (i + 1) * M}"
 
@@ -161,7 +161,7 @@ def test_main_book_sleeve_and_hourly_rebalance_leave_each_other_alone(lad):
     out = tick(L, bn)
     assert out["fills"] == 4 and not out["errors"]                         # shadow, small, main_bn, small:main_bn
     sz = store.positions("main_bn")["SOL"]
-    assert sz == pytest.approx(np.floor(LD.RULES[LD.ENTRY]['size'] * 1000.0 / q / 0.01) * 0.01)   # equity 700 cash + 0.1 ETH x 3000
+    assert sz == pytest.approx(np.floor(LD.rule_size(LD.ENTRY, 0) * 1000.0 / q / 0.01) * 0.01)   # equity 700 cash + 0.1 ETH x 3000
     assert P.sleeve(store, "main_bn") == {"SOL": sz}
     marks = {"SOL": q, "ETH": 3000.0}
     fills = []
@@ -225,7 +225,7 @@ def test_small_book_uses_capped_five_percent(lad, monkeypatch):
     small = [(c, q * px) for b, c, q, px in f if b == "small:ladder@bn"]
     big = [(c, q * px) for b, c, q, px in f if b == "shadow:ladder@bn"]
     assert len(small) == 1 and 5.0 <= small[0][1] <= 5.5      # 5 % of $100 rounded up to the step (<= 5.5 %), capped at 1 new fill (LE2: rank order)
-    assert len(big) == 2 and all(v == pytest.approx(66.0, rel=0.03) for _, v in big)   # 3.3 % of $2,000 (LE3 b), no cap
+    assert len(big) == 2 and all(v == pytest.approx(108.0, rel=0.03) for _, v in big)   # LFL: fills 1-2 at 5.4 % of $2,000, no cap
 
 
 # ---- LT40S (research 2026-12-02): per-book universe, rank-ordered cap, websocket bars ------------------------------------------------------------
@@ -355,3 +355,27 @@ def test_universe_refresh_appends_point_in_time_history(tmp_path, monkeypatch):
     rows = [json.loads(x) for x in open(tmp_path / "h.jsonl")]
     assert len(rows) == 2 and rows[0]["coins40"] == ["BTC", "FIL"] and "day" in rows[0]
     assert json.loads((tmp_path / "u.json").read_text())["coins"] == ["BTC"]
+
+
+def test_lfl_schedule_keeps_the_full_book_stress_and_sizes_by_index(lad):
+    """LFL form C (12-05 prereg, built 12-22): fills 1-2 at .054, 3-9 at .027; the sum over the max open book equals 9 x .033 (same E2d stress)."""
+    sch = LD.RULES[LD.ENTRY]["sched"]
+    n_max = LD.SLOTS - 1 + LD.RULES[LD.ENTRY]["cap"]
+    assert len(sch) == n_max and sum(sch) == pytest.approx(n_max * 0.033)
+    assert sum(sch) * 0.558 <= 0.25 / 1.5
+    assert [LD.rule_size(LD.ENTRY, i) for i in range(n_max + 2)] == list(sch) + [sch[-1]] * 2
+    assert LD.rule_size("ladder40@bn", 0) == LD.RULES["ladder40@bn"]["size"]   # frozen LT40S: flat
+    L, bn, store = lad
+    L.filters["BTC"] = {"step": 1e-6, "min_notional": 5.0}
+    L.universes = {LD.ENTRY: ["SOL", "BTC"]}
+    L.step()
+    tick(L, bn)
+    b = "shadow:ladder@bn"
+    store.x(f"insert into positions values('{b}','ETH',1e-9)")             # one open ladder position already (index 1 is taken)
+    store.x(f"insert into sleeve values('{b}','ETH',1e-9,{bn.now})")
+    qb, qs = _hit(L, bn, "BTC"), _hit(L, bn, "SOL")
+    tick(L, bn)
+    f = {c: sz for bk, c, sz in store.q("select book, coin, size from fills") if bk == b}
+    eq = 2000.0
+    assert f["SOL"] == pytest.approx(np.floor(LD.LFL_SCHED[1] * eq / qs / 0.01 + 1e-9) * 0.01, rel=1e-6)    # rank 1 -> 2nd open: .054
+    assert f["BTC"] == pytest.approx(np.floor(LD.LFL_SCHED[2] * eq / qb / 1e-6 + 1e-9) * 1e-6, rel=1e-3)   # rank 2 -> 3rd open: .027

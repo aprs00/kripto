@@ -355,14 +355,15 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
         last_ok = age(max(ok)) if ok else None
         if last_ok is None or last_ok > 60:    # reviews are daily: 60h = two missed in a row
             alert.append("agent: no successful Claude session " + ("on record" if last_ok is None else f"for {last_ok:.0f}h")
-                         + " (login expired? `sudo -u kripto -i`, `claude`, `/login`)")
+                         + " (login expired? fix for good: as kripto run `claude setup-token`, then `mkdir -p ~/.config/kripto && "
+                         "umask 077 && echo <token> > ~/.config/kripto/claude_oauth_token`; scripts/agent.sh reads it)")
         elif s[-1][2] != 0:
             why = (f.get("session_why") or {}).get(s[-1][0])
             warn.append(f"agent: last {s[-1][1]} session ended rc={s[-1][2]}" + (f" ({why})" if why else ""))
     le = parse_ts(f"{f['login_ends']} 00:00") if f.get("login_ends") else None
     if le is not None and (le - now).days < 10:
-        msg = (f"agent: Claude login expires from {f['login_ends']}; owner: as kripto run `claude auth login` "
-               "(or `claude setup-token` for unattended jobs)")
+        msg = (f"agent: Claude login expires from {f['login_ends']}; owner: as kripto run `claude setup-token` and save the token in "
+               "~/.config/kripto/claude_oauth_token (umask 077; scripts/agent.sh reads it; `claude auth login` only lasts until the next limit)")
         (alert if (le - now).total_seconds() < 2 * 86400 else warn).append(msg)
     # de-duplicate, keep order
     alert, warn = list(dict.fromkeys(alert)), list(dict.fromkeys(warn))

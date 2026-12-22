@@ -14,6 +14,7 @@ from kripto.bn import BN
 from kripto import ladder as LD
 
 SIZE_FROM = pd.Timestamp("2026-12-05 06:43", tz="UTC")    # per-rule sizes (LE3 b) live from the 12-05 ladder restart
+LFL_FROM = pd.Timestamp("2026-12-22 14:02", tz="UTC")     # LFL index schedule (ladder@bn) live from the 12-22 ladder restart
 from kripto import venue_bn as V
 from research.studies import is3_e2 as E
 from research.studies import is3_e2risk as RK
@@ -128,6 +129,8 @@ def main(book="shadow:ladder@bn"):
             f = filt.get(r.coin, {})
             st = f.get("step", 0.0)
             sz = LD.RULES[LD.rule_of(book)]["size"] if pd.Timestamp(r.time) >= SIZE_FROM else LD.SIZE   # LE3 b: ladder@bn .033 from 12-05
+            if pd.Timestamp(r.time) >= LFL_FROM:   # LFL: the index is live state; diagnose with the smallest scheduled size (the one most likely below min)
+                sz = LD.rule_min_size(LD.rule_of(book))
             q = (np.floor(sz * EQ / r.quote / st + 1e-9) * st) if st > 0 else sz * EQ / r.quote
             pit = pit_universe(pd.Timestamp(r.time).strftime("%Y-%m-%d"), rule["topn"])
             row["cause"] = ("outside that day's universe (expected)" if r.coin not in pit else

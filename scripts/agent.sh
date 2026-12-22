@@ -4,6 +4,10 @@ set -uo pipefail
 MODE="${1:?review|research|insilico}"
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$PATH"
+# 12-22 (15-day outage 12-07..12-22: the interactive sign-in hit its hard time limit, which renewing cannot move): if the owner has made a
+# long-lived token with `claude setup-token`, it lives in this file (outside the repo, chmod 600) and the headless sessions use it instead.
+TOKF="$HOME/.config/kripto/claude_oauth_token"
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -s "$TOKF" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '[:space:]' < "$TOKF")"; fi
 mkdir -p logs
 LOG="logs/agent-$(date -u +%F)-$MODE.log"
 exec 9>"$HOME/.kripto-agent.lock"

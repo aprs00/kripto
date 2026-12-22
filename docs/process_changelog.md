@@ -430,3 +430,8 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
   Binance's top-volume list; live churned pairs the replay never traded (turnover 4.5x replay). Lesson for any stateful rule (hysteresis, slots, holding periods): its live
   candidate set must not change with an unrelated daily ranking, and data for every candidate must be refreshed whether or not it is in another book's universe.
   Caught by the retro's live_vs_backtest turnover column, not by returns (te 2.5 bp/day looked fine): read turnover and cost ratios, not only corr and return gap.
+* 2026-12-22 research (LOGIN). **A warning that only the owner can act on, with a hard date, is not handled by logging it.** The CLI warned from 11-27 that the
+  interactive sign-in would end 12-04..12-07 and named the remedy for unattended jobs (`claude setup-token`); health.py ALERTed; five sessions wrote "owner action"
+  and moved on. Result: 15 days with no Claude session (12-07..12-22), two retros, the LFL build and the T6b explore missed. Fix: scripts/agent.sh exports
+  CLAUDE_CODE_OAUTH_TOKEN from ~/.config/kripto/claude_oauth_token (outside the repo, owner creates it once); health.py's ALERT/WARN now print the exact commands.
+  Lesson: when a fault needs the owner, make the owner's action one copy-paste line and put it at the top of STATUS, and prepare everything on our side first.
