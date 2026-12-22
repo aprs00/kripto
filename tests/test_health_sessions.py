@@ -58,3 +58,17 @@ def test_group_disaster_clock_sums_members_per_tick(tmp_path):
     assert r["breach"][0] == "2026-12-04T00:00:00Z" and abs(r["breach"][1] + 0.11) < 1e-9
     lvl, reasons = health.assess({**f, "last_run": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, datetime.now(timezone.utc))
     assert any(x.startswith("split disaster bound breached") for x in reasons)
+
+
+def test_flow_side_window_sums_last_hour(tmp_path: Path):
+    """12-22 20:35: one minute at 5.6 % bad tripped the WARN; the check now sums the last 60 minutes of the flow file."""
+    d = tmp_path / "flow"
+    d.mkdir()
+    rows = [{"coin": "BTC", "minute": m, "chk_ok": 100, "chk_bad": 1} for m in range(1000, 1100)]
+    rows[-1]["chk_bad"] = 50          # one noisy minute
+    (d / "2026-12-22.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (d / "gaps.jsonl").write_text('{"x": 1}\n')
+    ok, bad = health.flow_side_window(d)
+    assert ok == 6000 and bad == 59 + 50
+    f = {"flow": {"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "side_ok": ok, "side_bad": bad}}
+    assert not any("taker side" in w for w in health.assess(f, datetime.now(timezone.utc))[1])

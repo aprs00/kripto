@@ -16240,10 +16240,38 @@
    "verdict": "OPEN",
    "reason": "HL ladder build is feasible (feed 98 % covered; LFL sizes fit E2d at $1,000, 5 slots at $200; cross-venue fills share one flush) and waits for a written trigger: 5 forward flush days positive (~2027-02)",
    "closed": "2026-12-22"
+  },
+  {
+   "id": "POSR",
+   "prio": 1.3,
+   "group": "T",
+   "title": "positioning@bn live-vs-replay tracker (backlog item 0: needed before 30 live days; the book starts trading 12-23 00:xx)",
+   "src": "T6L build 12-22 (912d78d), research/studies/is3_t6d.py, standing lesson 'a tracker needs its own known-answer check'",
+   "status": "todo",
+   "due": "2026-12-24T00:30",
+   "sessions": 0,
+   "added": "2026-12-22",
+   "forms": [
+    {
+     "id": "a",
+     "what": "first live day: fills of shadow:/small:positioning@bn (names, long/short notional balance, fees, any ERROR event), the $200 twin's deployed share (scripts.twin_deployed)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "replay: recompute is3_t6d weights(form hold3) from the positions snapshot live had at the decision bar (point-in-time universe, not today's list) and compare with the book's stored targets per coin (corr, max |diff|, names missing on either side); every mismatch diagnosed",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "make it repeatable: a scripts/ entry (or a live_vs_backtest mode) that runs (b) for every live day, with a known-answer test on a toy snapshot; retro_ledgers.sh runs it",
+     "status": "planned"
+    }
+   ]
   }
  ],
  "idle_ok": {
-  "until": "2026-12-07T18:00",
-  "why": "12-04 18:5x insilico: BTO/BTOY closed (BN turnover = signal, not a cost lever). Remaining money work is research-session (ladder SIZE .033, main_scale --write 12-05) or data-accruing judges (F2H/F2s maker, LT40F, HLL1 to 2027-01); T6E due 12-09 is frozen pre-registered. Ladder sizing/cap/exits/breadth all tested (LD1-3, LCS, LMX, LT40, LE2-3). No test with data on disk would move a book's after-cost profit; owner 11-30 money, not studies."
+  "until": "2026-12-24T00:30",
+  "why": "12-22 21:xx review: today's insilico sessions closed every item with data on disk (HLL3, HLLB, DLG, W2R, EXPS, FDJ, LVF, X1C); the next money-relevant item, POSR, needs the positioning book's first live day (12-23 00:xx). Queued POSR due 12-24 00:30."
  }
 }

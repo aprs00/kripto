@@ -56,6 +56,32 @@ def parse_ts(s) -> datetime | None:
     return datetime.fromisoformat(f"{m.group(1)}T{t}+00:00")
 
 
+def flow_side_window(flow_dir: Path, minutes: int = 60) -> tuple[int, int] | None:
+    """Side-vs-bbo check summed over the last `minutes` minutes of the newest flow jsonl (12-22: the heartbeat holds ONE
+    minute, and ~3 % of single minutes exceed 5 % bad while the hourly share is 1-3 %, so the WARN fired on noise)."""
+    files = sorted(flow_dir.glob("*.jsonl")) if flow_dir.exists() else []
+    files = [p for p in files if p.name[:4].isdigit()]
+    if not files:
+        return None
+    with open(files[-1], "rb") as fh:
+        fh.seek(0, 2)
+        start = max(0, fh.tell() - 3_000_000)
+        fh.seek(start)
+        lines = fh.read().decode("utf-8", "replace").splitlines()[1 if start else 0:]
+    rows = []
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+            rows.append((int(r["minute"]), int(r.get("chk_ok", 0)), int(r.get("chk_bad", 0))))
+        except Exception:
+            continue
+    if not rows:
+        return None
+    last = max(m for m, _, _ in rows)
+    win = [(o, b) for m, o, b in rows if m > last - minutes]
+    return sum(o for o, _ in win), sum(b for _, b in win)
+
+
 def gather(root: Path = ROOT, db: Path = DB) -> dict:
     """Raw facts. Missing pieces are simply absent; assess() treats absence of the trader's heartbeat as a problem."""
     f: dict = {"disk_free_gb": shutil.disk_usage(root).free / 1e9, "events": [], "halted": [], "sessions": []}
@@ -76,6 +102,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
             f["flow"] = json.loads(meta["flow_tick"]) if meta.get("flow_tick") else None
         except Exception:
             f["flow"] = None
+        try:
+            w = flow_side_window(root / "data" / "hl" / "flow")
+            if f.get("flow") and w:
+                f["flow"]["side_ok"], f["flow"]["side_bad"] = w
+        except Exception:
+            pass
         try:
             f["liq"] = json.loads(meta["liq_tick"]) if meta.get("liq_tick") else None
         except Exception:
@@ -270,7 +302,7 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
             alert.append(f"flow collector silent for {fh * 60:.0f} min: HL trade flow is being lost "
                          "(systemctl --user restart kripto-flow)")
         elif fl.get("side_bad", 0) > max(5, 0.05 * fl.get("side_ok", 0)):
-            warn.append(f"flow collector: taker side disagrees with bbo ({fl['side_bad']} vs {fl['side_ok']})")
+            warn.append(f"flow collector: taker side disagrees with bbo ({fl['side_bad']} vs {fl['side_ok']} in the last hour)")
     ld = f.get("ladder")
     if ld:      # E2 resting-ladder paper book (kripto-ladder.service) writes a heartbeat every minute
         dh = age(parse_ts(ld.get("ts")))
