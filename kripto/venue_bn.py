@@ -274,7 +274,8 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
     except Exception as e:
         store.event("WARN", f"delist ledger record failed: {e!r}")
     dl = delisting_coins(filters)
-    coins = refresh(bn, filters, P.held_coins(store, "bn"), extra=dl)
+    own = tuple(n for n, sc in entries.items() if sc.get("no_klines"))      # T6L: their coins stay out of the shared panel
+    coins = refresh(bn, filters, P.held_coins(store, "bn", own), extra=dl)
     try:
         miss = [c for c in dl if not (FUND_DIR / f"{c}.parquet").exists()]
         if miss:
@@ -304,7 +305,8 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
                     min_notional=lambda c: filters.get(c, {}).get("min_notional", 5.0),
                     step=lambda c: filters.get(c, {}).get("step", 0.0),
                     fee_rate=TAKER_FEE_BN, round_min=P.rounds_to_min(book, risk), caps=P.venue_caps(risk, "bn", P.cap_mult(store, book, risk)),
-                    post=(lambda c, d: post_maker(bn, store, book, c, d, depth)) if mk else None)
+                    post=(lambda c, d: post_maker(bn, store, book, c, d, depth)) if mk else None,
+                    band=entries.get(book.split(":", 1)[-1], {}).get("band"))
 
     with P.trade_lock():
         P.settle_unmarked(store, "bn", marks, TAKER_FEE_BN)
@@ -322,7 +324,7 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
     if store.get_meta("bn_funding_cache_bar") != last_bar:      # after the trades: never delays a fill
         try:
             live = panel["close"].iloc[-1].dropna().index      # coins still quoted (the panel keeps delisted/dropped columns)
-            funding_cache_refresh(bn, sorted(set(live) | set(P.held_coins(store, "bn"))), FUND_DIR)
+            funding_cache_refresh(bn, sorted(set(live) | set(P.held_coins(store, "bn", own))), FUND_DIR)
             store.set_meta("bn_funding_cache_bar", last_bar)
         except Exception as e:                                   # a stale cache only ages the carry signal
             store.event("WARN", f"bn funding cache refresh failed: {e!r}")

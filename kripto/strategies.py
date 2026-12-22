@@ -970,3 +970,17 @@ def delist_short(panel, events=None, size=0.075, young_size=0.0375, lo=-10.0, hi
         open_until.append(j)
         w.iloc[i:j, w.columns.get_loc(e["coin"])] -= young_size if e["young"] else size
     return w
+
+
+@register
+def positioning(panel):
+    """T6L 2026-12-22: HL top-account positioning traded on Binance (kripto/positioning.py, frozen rule). Live only: one row, for the last
+    closed bar; real targets when that bar closes a UTC day, else all-NaN (= no rebalance). Columns are the rule's coins, not the panel's:
+    fills and marks need no kline history, so these coins never enter the other strategies' panel."""
+    from . import data, positioning as PO
+    idx = panel["close"].index
+    close_t = idx[-1] + (idx[-1] - idx[-2])
+    if close_t != close_t.floor("D"):
+        return pd.DataFrame(np.nan, index=idx[-1:], columns=["BTC"])
+    w = PO.targets(close_t - pd.Timedelta(days=1), data.load_panel("hl", "1d")["volume"], PO.tradable_bn())
+    return pd.DataFrame([w.to_numpy()], index=idx[-1:], columns=w.index)

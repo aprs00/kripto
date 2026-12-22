@@ -60,7 +60,8 @@ def test_no_lookahead_perfect_foresight_signal_is_not_rewarded():
     assert abs(tstat) < 3         # ...and a signal from the present earns nothing on a random walk
 
 
-@pytest.mark.parametrize("name", list(st.REGISTRY))
+# positioning (T6L) reads the collector's day files, not the panel: its own look-ahead test is tests/test_positioning.py
+@pytest.mark.parametrize("name", [n for n in st.REGISTRY if n != "positioning"])
 def test_strategies_do_not_use_future_data(name):
     """Weights at time t must be identical whether or not data after t exists."""
     p = _panel(T=6 * 150)

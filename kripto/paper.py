@@ -159,11 +159,14 @@ def strategy_fn(name: str, sc: dict):
     return REGISTRY.get(sc.get("strategy", name))
 
 
-def held_coins(store: Store, venue: str) -> set[str]:
+def held_coins(store: Store, venue: str, skip: tuple = ()) -> set[str]:
     """Coins (venue names) held by any book on `venue`, including the `venue` legs of two-venue (pair) books, so each
-    venue's data refresh keeps every held coin fresh."""
+    venue's data refresh keeps every held coin fresh. skip = entries whose books are ignored (T6L: a strategy that needs no klines
+    must not widen the panel the other strategies rank)."""
     out = set()
     for b, c in store.q("select book, coin from positions where size!=0"):
+        if b.split(":", 1)[-1] in skip:
+            continue
         if book_venue(b) == venue:
             out.add(c)
         elif book_venue(b) == "pair" and c.endswith("@" + venue):
@@ -503,7 +506,8 @@ def rounds_to_min(book: str, risk: dict) -> bool:
 
 def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[str, float],
               meta_sz: dict[str, int], reason: str, *, round_size=None, fill=None,
-              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False, post=None, caps: dict | None = None):
+              min_notional=None, fee_rate=TAKER_FEE, step=None, round_min: bool = False, post=None, caps: dict | None = None,
+              band: float | None = None):
     """Trade `book` to target weights. HL defaults; another venue passes round_size(coin, d), fill(coin, d),
     min_notional(coin) and step(coin) (size increment). `fee_rate` is a number or fee_rate(coin) (two-venue books pay each
     leg its venue's fee). round_min (the small: twins, SMX): targets are first rounded with round_targets_to_min.
@@ -514,7 +518,8 @@ def rebalance(hl: HL, store: Store, book: str, target_w: pd.Series, marks: dict[
     min_notional = min_notional or (lambda c: MIN_NOTIONAL)
     step = step or (lambda c: 10.0 ** -meta_sz.get(c, 4))
     eq, _ = book_equity(store, book, marks)
-    band_usd = no_trade_frac() * eq        # LDD: research's band, live (see no_trade_frac)
+    # LDD: research's band, live (see no_trade_frac); band (T6L) = an entry whose evidence was computed at another band (config "band")
+    band_usd = (no_trade_frac() if band is None else band) * eq
     if round_min and reason not in ("kill_switch", "retired"):
         target_w = round_targets_to_min(target_w, eq, {c: effective_min(min_notional(c), step(c), marks[c])
                                                        for c in target_w.index if c in marks}, caps)

@@ -213,7 +213,7 @@ def main(only: list[str], since: str | None = None, daily: bool = False, mains: 
     if not mains:
         for name, sc in cfg.items():
             venue = P.venue_of(sc)
-            if sc.get("status") == "retired" or venue not in ("hl", "bn", "pair"):
+            if sc.get("status") == "retired" or venue not in ("hl", "bn", "pair") or sc.get("no_klines"):   # no_klines (T6L): not a function of the panel; tracker = backlog T6L
                 continue
             if only and f"shadow:{name}" not in only and name not in only:
                 continue
