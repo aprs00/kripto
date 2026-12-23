@@ -15958,6 +15958,11 @@
      "id": "c",
      "what": "SECONDARY, frozen 12-22 after T6D and before any 12-08+ return was joined: research/studies/is3_t6d.py weights(form hold3), universe HL 30-d ADV < 5M with a Binance perp, Binance close and funding, 10 bp per unit; report net bp/d, NW t, worst day on the confirm window (cannot rescue a primary fail)",
      "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "FOD 12-23: write the results into research/gate_evidence.json positioning@bn: confirm_pass + confirm_t (form a, k=2 -> bar 2.24), money_1x / money_2x / money_ex3 (form c at 10 and 20 bp per unit and without its 3 best days, net bp/d); then run scripts.held_back: the forward-only route decides (half equal-risk share if every clause passes)",
+     "status": "planned"
     }
    ],
    "added": "2026-12-22",
@@ -16265,6 +16270,11 @@
     {
      "id": "c",
      "what": "make it repeatable: a scripts/ entry (or a live_vs_backtest mode) that runs (b) for every live day, with a known-answer test on a toy snapshot; retro_ledgers.sh runs it",
+     "status": "planned"
+    },
+    {
+     "id": "d",
+     "what": "FOD 12-23: write the tracker's daily corr (live vs replay) and live cost per unit / modelled into research/gate_evidence.json positioning@bn live_corr / cost_ratio (clause 4); held_back reads them",
      "status": "planned"
     }
    ]

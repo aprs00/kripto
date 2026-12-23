@@ -1,10 +1,12 @@
-HEALTH: OK — everything runs; the 20:35 flow 'side disagrees' WARN was one noisy minute (fixed: judged over the last hour); InSilico idle on purpose until 12-24 00:30 (POSR queued)
+HEALTH: OK — everything runs; positioning@bn made its first trade cleanly at 00:09; split books at −4.5 % vs their −8.3 % disaster bound (watch)
+
+**Research 06:40 (12-23):** no walk-forward (none of the focus work needed one). (1) **positioning@bn first trade**: 65 names, long $984 / short $986, fees $0.98, slippage 2.6 bp, no errors; the $200 twin holds 44 names. (2) **The forward-only gate route is now code** (FOD): `scripts.held_back` judges positioning@bn by the five clauses written on 12-22 (confirm by 02-05 with t ≥ 2.24, money form > 0 at 1× and 2× costs and without its 3 best days, 30 live days that track the replay), not by walk-forward clauses it can never meet. If it passes, it gets half its equal-risk share. (3) **Split books** ($1,000 owner option) are −4.5 % after 21 days (drawdown −7.2 %), mostly the HL half; the disaster bound is −8.3 % to 12-31. Not breached; no action. (4) Ladder: no fills since the bigger sizes went live; maker books accruing (BN 98/500, HL 50/500). Nothing is proven profitable yet.
 
 **Review ~21:00 (watchdog-started):** the flow collector's side-vs-quote check fired at 96 bad of 1,711 prints (5.6 %, limit 5 %). This was one minute: the heartbeat holds only the last minute, and about 3 % of single minutes exceed 5 % while the hourly share is 1–3 % (12-21 1.4 %, 12-22 1.6 %; the worst 60-min window today was 3.1 %). The data is fine. Fixed: scripts/health.py now sums the last 60 minutes of the flow file (test added, 357 pass). The InSilico queue had nothing due (today's sessions closed every item with data on disk). Queued POSR, a live-vs-replay tracker for the new positioning@bn book, due 12-24 after its first live day, with idle_ok until then. Trader ran 20:07, no failed units, 0 pending maker orders, nothing held back, disk 37 GB free.
 
 **Review 16:35 (watchdog-started):** no new problem. The watchdog re-triggered because the known delisting WARN went from '8 faults' to '6 faults' after the 15:35 fix, and it compared reasons as exact text. Fixed: scripts/health.py now compares the kind of problem (counts and examples stripped); the 12-h re-trigger still catches a persisting one. Test added, 355 pass. Also seen: the live watcher skipped two 20-s ticks at 14:28 (a config file read mid-edit by the research session); harmless, nothing else wrong. Trader hourly, data fresh, collector errors 0, no pending maker orders, nothing held back, InSilico has work.
 
-_Updated 2026-12-22 ~16:45 UTC (review; the research summary below is from ~15:00). Detail: journal/2026-12-22.md._
+_Updated 2026-12-23 ~07:30 UTC (research); older lines below from 12-22 ~16:45 UTC (review; the research summary below is from ~15:00). Detail: journal/2026-12-22.md._
 
 **Review 15:35:** (1) The 13:58 research session worked and committed, but it edited `scripts/agent.sh` while that script was running it. Bash then read the rest at shifted offsets, hit a syntax error and never logged `end rc=0`, so the watchdog still saw no successful session. Fixed: the script body is now one block that bash parses before running it. (2) The delisting books' 'faults' were mostly the tracker's: the books add to a short when the price falls (GUA: re-shorted after −52 %), but the replica holds the first entry. The tracker now judges the first tranche (HEI cleared). Six real gaps of 4–5 pts remain, in both directions (MOVR/GUA, 6-h book +5, S-24h book −5): backlog DLG. (3) Everything else is healthy: trader hourly, data fresh, no ERROR events, 354 tests pass, nothing held back, InSilico has work due. The headless sessions still depend on the interactive login. A `claude setup-token` token in ~/.config/kripto/claude_oauth_token would stop the next expiry from repeating the 15-day outage.
 
@@ -41,19 +43,21 @@ Live paper cannot prove an edge in months: a true Sharpe-1 book is still negativ
 | delist_short@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 | delist_short6@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
 | ladder40@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
-| positioning@bn | – | – | – | – | – | – | candidate 0.0 | pick>0.8 (missing), grid avg>0.8 (missing), DSR>0.9 (missing), worst>0 (missing), grid med>0 (missing) |
+| positioning@bn | fwd-only | – | – | – | – | – | candidate 0.0 | confirm ends 2027-02-05, confirm clause (missing), t>=2.24 (missing), money 1x>0 (missing), money 2x>0 (missing), money ex-top3>0 (missing), live days>=30 (0), live corr>=.7 (missing), cost<=1.5x (missing) |
 
-fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 56 family forms (DSRC); queue items naming it but not in research/dsr_family.json: FSCM2
+fspread_hold@pair: DSR 1.000 at the WF count -> 1.000 with 57 family forms (DSRC); queue items naming it but not in research/dsr_family.json: FSCM2
+ladder@bn: DSR 0.980 at the WF count -> 0.973 with 33 family forms (DSRC); queue items naming it but not in research/dsr_family.json: STK, SPL, S2H, SLT, SKT, SLT2P, LRP, SLTL, LT40P, LT40D, LT40W, LSLV, LT40F, LE3, HLL3, HLLB
+positioning@bn: forward-only route (design.md 2026-12-22): confirm ends 2027-02-05, bar t >= 2.24 (k=2), live 0/30 days; if it passes, alloc = HALF its equal-risk share until 6 months of forward data
 
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). Everything else fails the multiple-testing check (DSR ≤ 0.9).
 New candidates have no walk-forward yet (delisting shorts, ladder40, positioning): they are forward records, judged by their own written clauses.
 InSilico pass 3: 1,211 of 1,289 forms done (69 skipped with a reason), 379 of 382 items closed (3 wait for forward data) (12-22 17:xx: final report written, research/insilico_pass3.md §7). Best finding: the resting-bid ladder is the one edge that holds up, on Hyperliquid too but only on the 20 most traded coins (+123 bp per fill after costs, 18 fills; same flushes as Binance, scored forward from 12-23). Today: fspread pair, main_bn and costs all track their backtests; delisting-book 'faults' were timing, checker fixed.
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 0, single backtests 0, new studies 3, commits 7. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 2 (OPEN 2).
-$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.59 (5 vs 27 names), small:main@pair 0.92 (16 vs 16 names), small:main_bn 0.51 (7 vs 19 names)
+**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 0, single backtests 65, new studies 5, commits 28. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 12 (OPEN 11, FEATURE 1).
+$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.58 (5 vs 27 names), small:main@pair 0.93 (16 vs 16 names), small:main_bn 0.52 (7 vs 18 names)
 fspread review (2026-11-30): income/cost per pair-day 2.79 (review below 2.0 for 3 month-ends; streak 0), 6-m net +1.03% -> ok
-Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (20.7 d): $1,000 972.33 (-2.77 %, dd -5.5 %, disaster bound -8.3 %); $200 201.22 (+0.61 %, dd -1.2 %)
+Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (21.4 d): $1,000 954.47 (-4.55 %, dd -7.2 %, disaster bound -8.3 %); $200 196.61 (-1.69 %, dd -3.4 %)
 **My mistakes this week:** (1) 15 days lost: from 11-27 the sign-in warning named its fix for unattended jobs, and I logged it as "owner action" five times instead of preparing that fix. Now prepared (top line).
 (2) The PC session and I both ran the T6b explore and built the same book this afternoon. I kept the PC version, which had a zero no-trade band and kept 66 small coins out of the other books' panel; my version had neither.
 New rule: claim an item before building it. (3) My first T6X liquidity split multiplied HL volume, which is already in dollars, by price (fixed; the PC session made the same slip and caught it too).
@@ -74,6 +78,6 @@ New rule: claim an item before building it. (3) My first T6X liquidity split mul
 | positioning@bn (new) | first trade 12-23 00:xx | |
 
 ## Next
-Review 12-23: positioning@bn's first daily trade (~66 coins, balanced, no ERROR). Research: FOD (held_back shows the forward-only route), HLL1 HL ladder confirm 01-15, main_scale due 01-01. Maker books to 500 orders; delisting ledger to 20 events; T6C 02-07.
+InSilico 12-24: POSR (positioning@bn replay tracker). Research: HLL1 HL ladder confirm 01-15, main_scale due 01-01. Maker books to 500 orders; delisting ledger to 20 events; T6C 02-07.
 **Honest expectation if these edges are real:** blend-type books 12–27 %/yr with 20–30 % drawdowns, nearer the low end given 2025–26; ladder sleeve ≈ 9–18 %/yr of its slice (backtest with LFL);
 funding pair ≈ 1–4 %/yr; maker execution ≈ +1 %/yr on HL, ≈ 0 on Binance. No main book has shown an after-cost profit live. Real money is your decision, never mine.

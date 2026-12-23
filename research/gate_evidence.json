@@ -14,5 +14,20 @@
  "flow@bn": {
   "grid_avg": 1.36,
   "source": "journal 2026-11-25 TF1: the stored oos_grid_avg (-15.7) averages sign +1 and -1 configs (two hypotheses); wf_selection continuation half = 1.36"
+ },
+ "positioning@bn": {
+  "route": "forward_only",
+  "prereg": "research/is3/t6b_book_prereg.json + insilico T6P/T6C (confirm frozen 12-22 before any 12-08+ return was joined)",
+  "confirm_end": "2027-02-05",
+  "k": 2,
+  "confirm_pass": null,
+  "confirm_t": null,
+  "money_1x": null,
+  "money_2x": null,
+  "money_ex3": null,
+  "live_corr": null,
+  "cost_ratio": null,
+  "k_source": "FOD 2026-12-23, written before any confirm number: T6P pre-registered two signal forms (x and dx) before the explore; the confirm test is x's IC t, so k=2 (t >= 2.24). The money form (T6D hold3, ADV < 5M, Binance) was picked among ~20 viewed book cells: clause 3 is only a > 0 veto, so report its confirm t next to the k=22 bar (3.06) as information, never as the test.",
+  "source": "T6C fills confirm_pass/confirm_t (form a) and money_1x/2x/ex3 (form c at 10 and 20 bp per unit, ex 3 best days); POSR tracker fills live_corr / cost_ratio; live days from the shadow book's first fill"
  }
 }

@@ -65,3 +65,28 @@ def test_components_must_match(tmp_path):
         {"oos": {"sharpe": 1.7, "dsr": 0.96}, "robust": {"worst": 1.0, "params": {"components": {"carry": {}}}}, "grid": [{"sharpe": 1.7}]}))
     r = hb.table(tmp_path)[0]
     assert r["dsr"] == 0.8 and r["other"] == 1.3
+
+
+def test_forward_only_route(tmp_path):
+    """FOD: an entry with route forward_only is judged by the design.md 2026-12-22 clauses, never by the (impossible) WF clauses."""
+    import sqlite3
+    (tmp_path / "config").mkdir()
+    (tmp_path / "research").mkdir()
+    (tmp_path / "state").mkdir()
+    (tmp_path / "config" / "strategies.json").write_text(json.dumps({
+        "fwd@bn": {"strategy": "fwd", "venue": "bn", "status": "candidate", "alloc": 0.0}}))
+    con = sqlite3.connect(tmp_path / "state" / "paper.db")
+    con.execute("create table fills(ts text, book text, coin text, size real, px real, mid real, fee real, slip_bps real, reason text)")
+    con.execute("insert into fills values('2020-01-01T00:00:00Z','shadow:fwd@bn','X',1,1,1,0,0,'')")
+    con.commit(); con.close()
+    ev = {"route": "forward_only", "prereg": "x", "confirm_end": "2021-01-01", "k": 2, "confirm_pass": True, "confirm_t": 2.3,
+          "money_1x": 1.0, "money_2x": 0.5, "money_ex3": 0.2, "live_corr": 0.9, "cost_ratio": 1.2}
+    (tmp_path / "research" / "gate_evidence.json").write_text(json.dumps({"fwd@bn": ev}))
+    r = hb.table(tmp_path)[0]
+    assert r["fails"] == [] and r["held_back_unwritten"] and r["live_days"] > 30
+    assert abs(hb.t_bar(2) - 2.2414) < 1e-3 and abs(hb.t_bar(6) - 2.638) < 1e-3
+    assert hb.forward_fails({**ev, "confirm_t": 2.2}, 40) == ["t>=2.24"]
+    assert hb.forward_fails({**ev, "confirm_end": "2027-02-05"}, 40, today="2026-12-23") == ["confirm ends 2027-02-05"]
+    f = hb.forward_fails({**ev, "confirm_pass": None, "money_2x": -0.1, "live_corr": None}, 3)
+    assert f == ["confirm clause (missing)", "money 2x>0", "live days>=30 (3)", "live corr>=.7 (missing)"]
+    assert "fwd-only" in hb.render([r])

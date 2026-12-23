@@ -167,6 +167,71 @@ CLAUSES = [
 ]
 
 
+FWD_KEYS = ("confirm_end", "k", "confirm_pass", "confirm_t", "money_1x", "money_2x", "money_ex3", "live_corr", "cost_ratio")
+
+
+def t_bar(k: int) -> float:
+    """design.md 2026-12-22 clause (2): t >= Phi^-1(1 - .025 / k), k = signal forms examined before the freeze (k=2 -> 2.24, k=6 -> 2.64)."""
+    from statistics import NormalDist
+    return NormalDist().inv_cdf(1 - 0.025 / max(int(k), 1))
+
+
+def live_days(name: str, root: Path = ROOT) -> float | None:
+    """Days since the shadow book's first fill (clause 4's >= 30 live days); None if the ledger or the book is absent."""
+    import sqlite3
+    from datetime import datetime, timezone
+    db = root / "state" / "paper.db"
+    if not db.exists():
+        return None
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        t0 = con.execute("select min(ts) from fills where book = ?", (f"shadow:{name}",)).fetchone()[0]
+    finally:
+        con.close()
+    if not t0:
+        return None
+    t0 = datetime.fromisoformat(t0.replace("Z", "+00:00"))
+    t0 = t0 if t0.tzinfo else t0.replace(tzinfo=timezone.utc)
+    return round((datetime.now(timezone.utc) - t0).total_seconds() / 86400, 1)
+
+
+def forward_fails(f: dict, days: float | None, today: str | None = None) -> list[str]:
+    """FOD (2026-12-23): the five clauses of the forward-only route (design.md 2026-12-22) for an entry whose gate_evidence has
+    route = forward_only. A clause whose number does not exist yet is listed as '(missing)', exactly like the WF clauses."""
+    from datetime import date
+    today = today or date.today().isoformat()
+    m = lambda key: f.get(key) is None
+    out = []
+    if not f.get("prereg") or not f.get("confirm_end"):
+        out.append("prereg split (missing)")
+    elif today <= f["confirm_end"]:
+        out.append(f"confirm ends {f['confirm_end']}")
+    if m("confirm_pass"):
+        out.append("confirm clause (missing)")
+    elif not f["confirm_pass"]:
+        out.append("confirm clause")
+    if m("confirm_t") or m("k"):
+        out.append(f"t>={t_bar(f.get('k') or 1):.2f} (missing)")
+    elif f["confirm_t"] < t_bar(f["k"]):
+        out.append(f"t>={t_bar(f['k']):.2f}")
+    for key, lab in (("money_1x", "money 1x>0"), ("money_2x", "money 2x>0"), ("money_ex3", "money ex-top3>0")):
+        if m(key):
+            out.append(lab + " (missing)")
+        elif not f[key] > 0:
+            out.append(lab)
+    if days is None or days < 30:
+        out.append(f"live days>=30 ({0 if days is None else days:.0f})")
+    if m("live_corr"):
+        out.append("live corr>=.7 (missing)")
+    elif f["live_corr"] < 0.7:
+        out.append("live corr>=.7")
+    if m("cost_ratio"):
+        out.append("cost<=1.5x (missing)")
+    elif f["cost_ratio"] > 1.5:
+        out.append("cost<=1.5x")
+    return out
+
+
 def table(root: Path = ROOT) -> list[dict]:
     cfg = json.loads((root / "config" / "strategies.json").read_text())
     ov = json.loads((root / "research" / "gate_evidence.json").read_text()) if (root / "research" / "gate_evidence.json").exists() else {}
@@ -176,9 +241,15 @@ def table(root: Path = ROOT) -> list[dict]:
     for name, sc in cfg.items():
         if sc.get("status") == "retired":
             continue
-        e = apply_family(evidence(name, sc, root, ov), name, families, root)
-        key = {"pick>0.8": "pick", "grid avg>0.8": "grid_avg", "DSR>0.9": "dsr", "worst>0": "worst", "grid med>0": "grid_med"}
-        fails = [(c + " (missing)") if c in key and e.get(key[c]) is None else c for c, ok in CLAUSES if not ok(e)]
+        fwd = ov.get(name) or {}
+        if fwd.get("route") == "forward_only":            # FOD: design.md 2026-12-22 route replaces the WF clauses
+            e = {"fn": _fn(name, sc), "venue": sc.get("venue", "hl"), "route": "forward_only", "live_days": live_days(name, root),
+                 **{k: fwd.get(k) for k in FWD_KEYS}}
+            fails = forward_fails(fwd, e["live_days"])
+        else:
+            e = apply_family(evidence(name, sc, root, ov), name, families, root)
+            key = {"pick>0.8": "pick", "grid avg>0.8": "grid_avg", "DSR>0.9": "dsr", "worst>0": "worst", "grid med>0": "grid_med"}
+            fails = [(c + " (missing)") if c in key and e.get(key[c]) is None else c for c, ok in CLAUSES if not ok(e)]
         trading = sc.get("status") in ("incubation", "active") and (sc.get("alloc") or 0) > 0
         rows.append({"name": name, **e, "status": sc.get("status"), "alloc": sc.get("alloc", 0), "fails": fails,
                      "trading": trading, "held_back_unwritten": not fails and not trading})
@@ -197,7 +268,13 @@ def render(rows: list[dict]) -> str:
         if r.get("family_forms") is not None:
             notes.append(f"{r['name']}: DSR {r['dsr_wf']:.3f} at the WF count -> {r['dsr']:.3f} with {r['family_forms']} family forms (DSRC)"
                          + (f"; queue items naming it but not in research/dsr_family.json: {', '.join(r['family_unlisted'])}" if r.get("family_unlisted") else ""))
+        if r.get("route") == "forward_only":
+            notes.append(f"{r['name']}: forward-only route (design.md 2026-12-22): confirm ends {r.get('confirm_end')}, bar t >= {t_bar(r.get('k') or 1):.2f} "
+                         f"(k={r.get('k')}), live {r.get('live_days') or 0:.0f}/30 days; if it passes, alloc = HALF its equal-risk share until 6 months of forward data")
         why = ", ".join(r["fails"]) if r["fails"] else ("**none: HELD BACK WITHOUT A WRITTEN CLAUSE**" if r["held_back_unwritten"] else "none (trading)")
+        if r.get("route") == "forward_only":
+            out.append(f"| {r['name']} | fwd-only | – | – | – | – | – | {r['status']} {r['alloc']} | {why} |")
+            continue
         out.append(f"| {r['name']} | {_f(r.get('pick'))} | {_f(r.get('grid_avg'))} | {_f(r.get('dsr'))} | {_f(r.get('worst'))} | "
                    f"{_f(r.get('grid_med'))} | {_f(r.get('other'))} | {r['status']} {r['alloc']} | {why} |")
     return "\n".join(out + ([""] + notes if notes else []))
