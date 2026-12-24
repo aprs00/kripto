@@ -16293,6 +16293,34 @@
    "verdict": "FEATURE",
    "reason": "tracker built and known-answer tested; first 2 live days match the frozen rule (corr .9999, 0 one-sided names), cost .76x model; $200 twin = 39/70 names at BN minimums",
    "closed": "2026-12-24"
+  },
+  {
+   "id": "F2HI",
+   "prio": 1.5,
+   "group": "T",
+   "title": "F2H/BN maker ledgers: can they reach their verdicts on time? (distinct-order pace vs prereg ETA, known-answer check; counts only, no peek at the mean before 250)",
+   "src": "research/is3/f2h_prereg.json, backlog F2, standing lesson 'a ledger that cannot reach a verdict at its data resolution is a fault'",
+   "status": "todo",
+   "due": "2026-12-24T00:52",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "HL: distinct resolved orders since 2026-12-04T11:00Z (replay of main + shadow:blend_nested rebalance fills, f2p_pair_maker), per day, vs the 6.2/day ETA (250 at ~01-13); include the 12-07..12-22 window",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "known-answer: mk:main matched orders, |actual - replay| per order (mean, n); same for mk:main_bn vs main_bn+flow@bn+blend_nested@bn replay; any mismatch diagnosed",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "if either pace < 70 % of its ETA or the known-answer check fails: cause (fewer rebalances, band, missing fills in replay) and the corrected dates written into f2h_prereg.json eta_check + backlog F2; else one line 'on track'",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-24"
   }
  ],
  "idle_ok": {
