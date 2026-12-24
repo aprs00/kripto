@@ -16336,7 +16336,7 @@
   }
  ],
  "idle_ok": {
-  "until": "2026-12-24T00:30",
-  "why": "12-22 21:xx review: today's insilico sessions closed every item with data on disk (HLL3, HLLB, DLG, W2R, EXPS, FDJ, LVF, X1C); the next money-relevant item, POSR, needs the positioning book's first live day (12-23 00:xx). Queued POSR due 12-24 00:30."
+  "until": "2026-12-27T00:40",
+  "why": "insilico 12-24 00:47: POSR + F2HI (refill) closed FEATURE; every open money question waits on accruing data with written dates (ladder flush days / LFL first fill, F2H 250 ~01-10, BN maker 500 ~01-01, T6C 02-07, FSCM2 01-04); the Sunday 12-27 retro runs every ledger. No new study is worth the budget before then (owner 11-30: money, not studies)."
  }
 }
