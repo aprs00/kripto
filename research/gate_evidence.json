@@ -25,8 +25,8 @@
   "money_1x": null,
   "money_2x": null,
   "money_ex3": null,
-  "live_corr": null,
-  "cost_ratio": null,
+  "live_corr": 0.9999,
+  "cost_ratio": 0.764,
   "k_source": "FOD 2026-12-23, written before any confirm number: T6P pre-registered two signal forms (x and dx) before the explore; the confirm test is x's IC t, so k=2 (t >= 2.24). The money form (T6D hold3, ADV < 5M, Binance) was picked among ~20 viewed book cells: clause 3 is only a > 0 veto, so report its confirm t next to the k=22 bar (3.06) as information, never as the test.",
   "source": "T6C fills confirm_pass/confirm_t (form a) and money_1x/2x/ex3 (form c at 10 and 20 bp per unit, ex 3 best days); POSR tracker fills live_corr / cost_ratio; live days from the shadow book's first fill"
  }

@@ -27,6 +27,7 @@ run ladder40          $PY -m scripts.ladder40_ledger
 run e1h               $PY -m research.studies.is3_e1h
 run fwd_events        $PY -m research.studies.is3_fwd_events
 run hll3              $PY -m research.studies.is3_hll3 research/is3/hll3_fwd.json   # HLL3_top20_hl_ladder prereg (12-22): HL ladder transfer check
+run posr              $PY -m scripts.positioning_replay --gate   # POSR (12-24): positioning@bn live vs replay + FOD clause 4 into gate_evidence.json
 run ft5e              $PY -m research.studies.is3_ft5e
 run spf               $PY -m research.studies.is3_spf score
 run delist            $PY -m scripts.delist_ledger --score

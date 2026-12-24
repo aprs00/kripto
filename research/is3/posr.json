@@ -1,0 +1,145 @@
+{
+ "summary": {
+  "days": 2,
+  "corr_min": 0.9999,
+  "corr_mean": 0.9999,
+  "max_diff": 0.0017,
+  "one_sided_names": 0,
+  "cost_bp_per_unit": 7.64,
+  "cost_ratio": 0.764,
+  "verdict": "match"
+ },
+ "model_bp_per_unit": 10.0,
+ "books": {
+  "shadow:positioning@bn": {
+   "2026-12-23": {
+    "n_rep": 65,
+    "n_live": 65,
+    "corr": 0.9999,
+    "max_diff": 0.0017,
+    "worst": [
+     "PAXG",
+     "PENDLE",
+     "CAKE"
+    ],
+    "missing_live": [],
+    "missing_rep": [],
+    "gross_rep": 0.988,
+    "gross_live": 0.985,
+    "net_live": -0.001,
+    "cost_bp_per_unit": 7.57,
+    "turnover": 0.985
+   },
+   "2026-12-24": {
+    "n_rep": 70,
+    "n_live": 70,
+    "corr": 0.9999,
+    "max_diff": 0.0016,
+    "worst": [
+     "PAXG",
+     "ICP",
+     "PENDLE"
+    ],
+    "missing_live": [],
+    "missing_rep": [],
+    "gross_rep": 1.0,
+    "gross_live": 1.003,
+    "net_live": -0.001,
+    "cost_bp_per_unit": 8.03,
+    "turnover": 0.184
+   }
+  },
+  "small:positioning@bn": {
+   "2026-12-23": {
+    "n_rep": 65,
+    "n_live": 44,
+    "corr": 0.9294,
+    "max_diff": 0.0179,
+    "worst": [
+     "PAXG",
+     "CELO",
+     "PROVE"
+    ],
+    "missing_live": [
+     "1000FLOKI",
+     "ACE",
+     "ALGO",
+     "APT",
+     "ARB",
+     "BRETT",
+     "CELO",
+     "DASH",
+     "FET",
+     "FOGO",
+     "GOAT",
+     "GRAM",
+     "HYPER",
+     "ICP",
+     "IO",
+     "NEO",
+     "NOT",
+     "PAXG",
+     "PROVE",
+     "TNSR",
+     "XLM"
+    ],
+    "missing_rep": [],
+    "gross_rep": 0.988,
+    "gross_live": 1.116,
+    "net_live": -0.009,
+    "cost_bp_per_unit": 7.39,
+    "turnover": 1.116
+   },
+   "2026-12-24": {
+    "n_rep": 70,
+    "n_live": 39,
+    "corr": 0.8894,
+    "max_diff": 0.0179,
+    "worst": [
+     "PAXG",
+     "LDO",
+     "PROVE"
+    ],
+    "missing_live": [
+     "1000FLOKI",
+     "1000LUNC",
+     "ALGO",
+     "APE",
+     "APT",
+     "AZTEC",
+     "BANANA",
+     "BRETT",
+     "CC",
+     "CELO",
+     "DASH",
+     "FOGO",
+     "GALA",
+     "GOAT",
+     "GRAM",
+     "ICP",
+     "IO",
+     "LDO",
+     "MELANIA",
+     "MOODENG",
+     "NEO",
+     "NOT",
+     "ORDI",
+     "PAXG",
+     "PENDLE",
+     "POL",
+     "PROVE",
+     "PYTH",
+     "SKY",
+     "WIF",
+     "XAI"
+    ],
+    "missing_rep": [],
+    "gross_rep": 1.0,
+    "gross_live": 0.999,
+    "net_live": 0.071,
+    "cost_bp_per_unit": 7.29,
+    "turnover": 0.333
+   }
+  }
+ }
+}

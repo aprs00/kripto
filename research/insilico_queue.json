@@ -16252,32 +16252,47 @@
    "group": "T",
    "title": "positioning@bn live-vs-replay tracker (backlog item 0: needed before 30 live days; the book starts trading 12-23 00:xx)",
    "src": "T6L build 12-22 (912d78d), research/studies/is3_t6d.py, standing lesson 'a tracker needs its own known-answer check'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-24T00:30",
-   "sessions": 0,
+   "sessions": 1,
    "added": "2026-12-22",
    "forms": [
     {
      "id": "a",
      "what": "first live day: fills of shadow:/small:positioning@bn (names, long/short notional balance, fees, any ERROR event), the $200 twin's deployed share (scripts.twin_deployed)",
-     "status": "planned"
+     "status": "done",
+     "result": "12-23 shadow 65 fills $1970 balanced (984/986), fee 5.0 bp slip 2.6 bp; 12-24 turnover 18 %; small 44/13 fills, deployed .99, 39/70 names; no ERROR events",
+     "date": "2026-12-24",
+     "evidence": "posr"
     },
     {
      "id": "b",
      "what": "replay: recompute is3_t6d weights(form hold3) from the positions snapshot live had at the decision bar (point-in-time universe, not today's list) and compare with the book's stored targets per coin (corr, max |diff|, names missing on either side); every mismatch diagnosed",
-     "status": "planned"
+     "status": "done",
+     "result": "replay PO.targets on stored snapshots: shadow corr .9999 both days, max|diff| .0017 (fill-px drift), 0 one-sided names; small corr .93/.89 = 21/31 names dropped at BN minimums, net +7 % long 12-24 (SMXB round-up). No fault",
+     "date": "2026-12-24",
+     "evidence": "posr"
     },
     {
      "id": "c",
      "what": "make it repeatable: a scripts/ entry (or a live_vs_backtest mode) that runs (b) for every live day, with a known-answer test on a toy snapshot; retro_ledgers.sh runs it",
-     "status": "planned"
+     "status": "done",
+     "result": "scripts/positioning_replay.py + 2 known-answer tests; retro_ledgers.sh runs it --gate; verdict match (2 days)",
+     "date": "2026-12-24",
+     "evidence": "posr"
     },
     {
      "id": "d",
      "what": "FOD 12-23: write the tracker's daily corr (live vs replay) and live cost per unit / modelled into research/gate_evidence.json positioning@bn live_corr / cost_ratio (clause 4); held_back reads them",
-     "status": "planned"
+     "status": "done",
+     "result": "gate_evidence positioning@bn live_corr .9999 (min over days), cost_ratio .764 (7.64 bp/unit live incl. paper slip model vs 10 modelled); held_back reads them",
+     "date": "2026-12-24",
+     "evidence": "posr"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "tracker built and known-answer tested; first 2 live days match the frozen rule (corr .9999, 0 one-sided names), cost .76x model; $200 twin = 39/70 names at BN minimums",
+   "closed": "2026-12-24"
   }
  ],
  "idle_ok": {

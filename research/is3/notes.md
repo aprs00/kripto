@@ -3030,3 +3030,15 @@ No chat records. HLL3: only the causal HL top-20 works (+123 bp/fill, n 18 / 6 d
  observed cascade; (3) $200: $10 HL minimum = 5 % per fill -> at most 16.7/(5 x .56) = 5 slots. Unstated: the BN ladder already fills in the same minutes; an HL sleeve in the same account
  family doubles exposure to ONE flush (BN + HL fills at once): E2d must count both venues' open fills if they share a kill group (split books) or the owner funds both.
 HLLB a-c (hllb_a/b.json, hllb_spec.json): feed OK (98.3 % top-20 minutes), HL worst flush -9.4 % (no cascade in our data; E2d uses BN -56 %), $200 = 5 slots at $10; cross-venue E2d counts both venues; build trigger = 5 forward flush days positive. CLOSED OPEN.
+
+## POSR positioning@bn live-vs-replay tracker (think-through 00:5x UTC 12-24, before any run)
+No chat records (T6L build item). Book trades daily 00:xx from kripto/positioning.targets (frozen T6D hold3). A tracker must replay the SAME inputs live had: that day's snapshot files,
+ HL daily volume through D-1, the Binance tradable set (point-in-time: live_exchange_info.json is today's; a later delisting would show as 'missing live' and must be read as such).
+ Unstated: targets table keeps only the latest bar, so live weights per day = cumulative fills x fill px / start equity; $200 twin drops/rounds at BN per-symbol minimums (SMXB), so its
+ corr is a deployed-share number, not a fault. Expected shadow corr > .99. Change my mind: any name on one side only in the shadow book, or max |diff| > .005.
+POSR a (sql fills): 12-23 shadow 65 fills $1,970 (buy 984 / sell 986), fee 5.0 bp, slip 2.6 bp; 12-24 30 fills $364 (turnover 18 %); small 44 then 13 fills, gross 1.12x day 1, no ERROR events.
+ twin_deployed: small .99 gross, 39 of 70 names. b (/tmp replay of PO.targets on the stored snapshots): shadow corr .9999 both days, max |diff| .0017 (= drift of fill px), 0 names one-sided.
+ small corr .93/.89: 21/31 names dropped at BN minimums, net +7 % long on 12-24 (round-up asymmetry, SMXB). No fault.
+POSR c: scripts/positioning_replay.py (compare + live_days, known-answer tests tests/test_positioning_replay.py), research/is3/posr.json, runs in retro_ledgers.sh with --gate.
+ Live cost 7.64 bp per unit (fee 5.0 + paper slip model 2.6) vs study 10 -> ratio .76. d: gate_evidence positioning@bn live_corr .9999 (min over days), cost_ratio .764; held_back reads them (no longer 'missing').
+ Caveat: slip is the paper model, not a real fill; corr is the min over days, so one bad day fails clause 4. CLOSED FEATURE.
