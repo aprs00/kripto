@@ -298,6 +298,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
 * **Never `pkill -f` / `pgrep -f`** (they match your own shell): wait on a PID.
 * **The trader step takes 12–20 min (11-28):** for rule 6 use `systemctl --user start --no-block kripto-trader.service`, then wait in a background shell until
   `systemctl --user show -p ActiveState --value kripto-trader` is `inactive`/`failed` and read `Result`/`ExecMainStatus` (`is-active` is false while `activating`).
+* **A dated read goes in research/due.json** (12-24): scripts.health WARNs once it is past; delete the line in the commit that writes the verdict. Do not keep dates only in backlog prose.
 * **Pin what the owner decided** (model, schedule); inherited defaults drift. Data a result depends on must be on the server or rebuildable by one command.
 * **Claim before you build (12-22: PC and server both built T6L):** before an item that takes > ~15 min, `git pull --rebase`, look for `[claimed ...]` on it, push a
   `[claimed <session> <UTC time>]` tag first; pull again before committing code. A duplicate build is wasted budget and a merge risk on live code.

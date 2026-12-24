@@ -1,0 +1,12 @@
+{
+  "_note": "Dated verdicts and checks that live in backlog prose (12-24 research, process fix). scripts.health WARNs once a date has passed (same path as config 'due'). When an item is done, delete its line here in the same commit and write the verdict in findings.md. Count-based clauses (delist 20 events, ladder40 40 fills, E1H/V1E/FT5E n) stay in the retro ledgers.",
+  "items": [
+    {"id": "split_disaster_30d", "due": "2026-12-31", "what": "split@hl+split@bn vs -8.3 % bound at 30 d (risk.json split_disaster); next bound -9.1 % to 01-30"},
+    {"id": "f2_maker_bn_500", "due": "2027-01-02", "what": "BN maker verdict at 500 distinct orders (retro f2hi_bn; adopt > max(2,1.3se), stop <= 0)"},
+    {"id": "f2h_maker_hl_250", "due": "2027-01-11", "what": "HL maker early stop at 250 orders if saving <= 0 (research/is3/f2h_prereg.json)"},
+    {"id": "hll1_confirm", "due": "2027-01-15", "what": "HL ladder HLL1/HLL3 top-20 confirm read (research/is3/hll3_a.json prereg)"},
+    {"id": "positioning_live30", "due": "2027-01-22", "what": "positioning@bn 30 live days: FOD clause 4 (corr >= .7, cost <= 1.5x) via scripts.positioning_replay --gate"},
+    {"id": "t6c_confirm", "due": "2027-02-07", "what": "T6C positioning confirm (window ends 02-05, t >= 2.24): held_back forward-only route"},
+    {"id": "f2h_maker_hl_500", "due": "2027-02-17", "what": "HL maker verdict at 500 distinct orders"}
+  ]
+}

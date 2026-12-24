@@ -126,6 +126,9 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
         risk = json.loads((root / "config" / "risk.json").read_text())   # AL2b monthly main-book scale (scripts.main_scale)
         if risk.get("main_scale_due"):
             f["due"].append(("main_scale", risk["main_scale_due"], "run `python -m scripts.main_scale --write`"))
+        dj = root / "research" / "due.json"   # dated forward verdicts from backlog prose (12-24 research)
+        if dj.exists():
+            f["due"] += [(it["id"], it["due"], it.get("what", "")) for it in json.loads(dj.read_text())["items"]]
     except Exception:
         f["due"] = []
     for p in sorted((root / "logs").glob("agent-*-*.log"))[-12:]:
