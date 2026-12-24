@@ -1,11 +1,11 @@
-HEALTH: OK — trader hourly (last 06:07, bars 00:00 HL+BN), live watcher clean, nothing held back; split books −4.9 % vs −8.3 % disaster bound to 12-31 (watch)
+HEALTH: OK — review 08:25: trader hourly (last 08:07 exit 0, bars 04:00 HL+BN), live watcher clean, collectors errors=0, nothing held back, no pending maker orders; brief HL 502 outage 07:54 recovered; InSilico idle on purpose to 12-27
 
 **Research 06:40 (12-24):** no walk-forward (0 of 6). (1) **Tested the obvious way to grow the ladder: the mirror image** (resting offers far above the price, selling into short squeezes).
 It loses on the exploration sample in every form tried (5: plain at four depths, by breadth, with stops, as a hedge, as a filter): −52 to −113 bp per fill, while the bid ladder on the same data makes +170.
 Upward spikes keep going; downward flushes snap back. **DEAD, so the ladder grows only on the bid side.** (2) Process: the dated verdicts (maker at 500 orders, HL ladder confirm, positioning 30 days and its
 confirm, split bounds) are now in research/due.json, so the watchdog warns when one is overdue instead of relying on my reading the backlog. Nothing is proven profitable yet.
 
-_Updated 2026-12-24 ~07:45 UTC (research). Detail: journal/2026-12-24.md. Earlier: InSilico 00:47 (POSR: positioning@bn live = its frozen rule, corr .9999; maker verdict counts on pace)._
+_Updated 2026-12-24 ~08:30 UTC (review: all healthy, no changes). Research 07:45 text below unchanged. Detail: journal/2026-12-24.md._
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-22: corr .82–.99 on every book).
 
