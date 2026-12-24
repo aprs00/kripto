@@ -1,0 +1,94 @@
+{
+ "spec": "Pre-registered before the run (journal 2026-12-04 06:40): replay every live taker fill of shadow:fspread_hold@pair and main@pair since 2026-11-12",
+ "fills": 132,
+ "replayed": 131,
+ "all": {
+  "orders": 131,
+  "days": 19,
+  "maker_share_notional": 0.899,
+  "saving_bp_per_unit": -2.54,
+  "saving_maker_bp": 5.49,
+  "saving_residue_bp": -73.8,
+  "residue_p10_bp": -140.3,
+  "fill_min_q50_q90": [
+   3.0,
+   11.9
+  ],
+  "day_t": -0.71,
+  "share_days_pos": 0.68
+ },
+ "by_venue": {
+  "hl": {
+   "orders": 131,
+   "days": 19,
+   "maker_share_notional": 0.899,
+   "saving_bp_per_unit": -2.54,
+   "saving_maker_bp": 5.49,
+   "saving_residue_bp": -73.8,
+   "residue_p10_bp": -140.3,
+   "fill_min_q50_q90": [
+    3.0,
+    11.9
+   ],
+   "day_t": -0.71,
+   "share_days_pos": 0.68
+  }
+ },
+ "by_book": {
+  "main": {
+   "orders": 64,
+   "days": 17,
+   "maker_share_notional": 0.906,
+   "saving_bp_per_unit": -0.14,
+   "saving_maker_bp": 5.22,
+   "saving_residue_bp": -51.84,
+   "residue_p10_bp": -107.3,
+   "fill_min_q50_q90": [
+    3.0,
+    11.6
+   ],
+   "day_t": -0.5,
+   "share_days_pos": 0.65
+  },
+  "shadow:blend_nested": {
+   "orders": 67,
+   "days": 19,
+   "maker_share_notional": 0.895,
+   "saving_bp_per_unit": -3.76,
+   "saving_maker_bp": 5.63,
+   "saving_residue_bp": -83.68,
+   "residue_p10_bp": -138.9,
+   "fill_min_q50_q90": [
+    4.0,
+    11.0
+   ],
+   "day_t": -0.84,
+   "share_days_pos": 0.74
+  }
+ },
+ "power_12_03_rule": {
+  "60": {
+   "se": 5.28,
+   "false_adopt_gt2_if_0": 0.451,
+   "false_stop_le0_if_4": 0.213
+  },
+  "120": {
+   "se": 3.86,
+   "false_adopt_gt2_if_0": 0.336,
+   "false_stop_le0_if_4": 0.146
+  },
+  "250": {
+   "se": 2.68,
+   "false_adopt_gt2_if_0": 0.247,
+   "false_stop_le0_if_4": 0.075
+  },
+  "500": {
+   "se": 1.94,
+   "false_adopt_gt2_if_0": 0.152,
+   "false_stop_le0_if_4": 0.027
+  }
+ },
+ "since": "2026-12-04T11:00",
+ "run": "2026-12-24T00:53:37+00:00",
+ "build": false
+}

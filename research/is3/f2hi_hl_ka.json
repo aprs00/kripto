@@ -1,0 +1,11 @@
+{
+ "mk_orders": 63,
+ "matched": 49,
+ "unmatched_kinds": {
+  "maker": 14
+ },
+ "kind_agree": 1.0,
+ "disagree": [],
+ "fill_min_absdiff_median": 0.0,
+ "lag_s_median": -6.0
+}

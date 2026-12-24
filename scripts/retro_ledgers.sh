@@ -12,7 +12,7 @@ D=logs/retro/$(date -u +%F); mkdir -p "$D"; S=$D/summary.txt; : > "$S"
 PY=.venv/bin/python
 run(){ local name=$1; shift; local t0=$(date -u +%H:%M)
   timeout 2400 nice -n 19 "$@" > "$D/$name.txt" 2>&1; local rc=$?
-  local key; key=$(grep -E '"verdict"|undiagnosed|"disaster"|net_bp_per_unit|scheduled,|frozen configs|notional-weighted|ret_live|"n":|"trades":' "$D/$name.txt" | tail -2 | tr -s ' ' | tr '\n' ' ' | cut -c1-200)
+  local key; key=$(grep -E '"verdict"|undiagnosed|"disaster"|net_bp_per_unit|scheduled,|frozen configs|notional-weighted|ret_live|"n":|"trades":|"replayed":' "$D/$name.txt" | tail -2 | tr -s ' ' | tr '\n' ' ' | cut -c1-200)
   [ -z "$key" ] && key=$(grep '[A-Za-z]' "$D/$name.txt" | grep -v '^WARN' | tail -1 | cut -c1-160)
   echo "$name rc=$rc $t0-$(date -u +%H:%M) | $key" >> "$S"; }
 run maker_ledger      $PY -m scripts.maker_ledger
@@ -21,6 +21,8 @@ run maker_ledger_bn1m $PY -m scripts.maker_ledger --minutes --book main_bn --sin
 run maker_ledger_hl   $PY -m scripts.maker_ledger --venue hl
 run maker_book        $PY -m scripts.maker_book --json research/maker_book.json
 run maker_book_hl     $PY -m scripts.maker_book --book mk:main --json research/maker_book_hl.json
+run f2hi_hl           $PY -m research.studies.f2p_pair_maker --books main shadow:blend_nested --since 2026-12-04T11:00 --out f2hi_hl   # F2H verdict n (HL): stop at 250 if <= 0, verdict 500
+run f2hi_bn           $PY -m research.studies.f2p_pair_maker --books main_bn shadow:flow@bn shadow:blend_nested@bn --since 2026-12-04T11:00 --out f2hi_bn   # BN per-venue 500 rule
 run squeeze           $PY -m scripts.squeeze_ledger --json research/squeeze_forward.json
 run ladder_replay     $PY -m scripts.ladder_replay
 run ladder40          $PY -m scripts.ladder40_ledger

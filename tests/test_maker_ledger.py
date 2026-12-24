@@ -75,3 +75,21 @@ def test_maker_book_verdict_needs_500_orders():
     s = np.array([5.0] * 19 + [-100.0]); w = np.ones(20)
     assert 3.0 < boot_se(s, w) < 7.0                                # sd 23.5 / sqrt(20) = 5.3
     assert boot_se(s[:2], w[:2]) is None
+
+
+def test_early_missing_marker_is_retried(tmp_path, monkeypatch):
+    """F2HI 12-24: a .missing marker written before the day's archive was published (day + 1) is retried later; one written >= 3 days after is final."""
+    import io, os, urllib.request, zipfile
+    import pandas as pd
+    from scripts import maker_ledger as ML
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("x.csv", "open_time,o,h,l,c\n1764892800000,1,2,0.5,1.5\n")
+    calls = []
+    monkeypatch.setattr(urllib.request, "urlopen", lambda url, timeout=30: (calls.append(url), io.BytesIO(buf.getvalue()))[1])
+    day = pd.Timestamp("2026-12-05", tz="UTC")
+    early, final = tmp_path / "AUSDT-2026-12-05.missing", tmp_path / "BUSDT-2026-12-05.missing"
+    early.touch(); os.utime(early, ((day + pd.Timedelta("1D")).timestamp(),) * 2)
+    final.touch(); os.utime(final, ((day + pd.Timedelta("4D")).timestamp(),) * 2)
+    out = ML.load_bn_minutes(["A", "B"], day, day, cache=tmp_path)
+    assert "A" in out and float(out["A"]["c"].iloc[0]) == 1.5 and "B" not in out and len(calls) == 1

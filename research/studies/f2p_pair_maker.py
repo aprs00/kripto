@@ -114,11 +114,13 @@ def power(d: pd.DataFrame, ns=(60, 120, 250, 500), reps=3000) -> dict:
     return out
 
 
-def load(books):
+def load(books, since=None):
     con = sqlite3.connect(ROOT / "state" / "paper.db")
     f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(books))})", con, params=list(books))
     f["ts"] = pd.to_datetime(f["ts"], utc=True, format="ISO8601")
     f = f[f.reason.str.startswith("bar")].copy()          # rebalance fills only (no kill switch, close-outs, ladder sleeve, settlements)
+    if since is not None:                                 # F2HI 12-24: the F2H verdict counts only fills after its 2026-12-04T11:00Z freeze
+        f = f[f.ts >= pd.Timestamp(since, tz="UTC")].copy()
     from kripto import data
     pair = f.coin.str.contains("@")
     f["c"] = f.coin.str.split("@").str[0]
@@ -138,13 +140,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--books", nargs="+", default=list(BOOKS))
     ap.add_argument("--out", default="f2p")
+    ap.add_argument("--since", default=None, help="only fills at/after this UTC time (F2H verdict: 2026-12-04T11:00)")
     a = ap.parse_args()
-    f, mins, now = load(a.books)
+    f, mins, now = load(a.books, a.since)
     d = replay(f, mins, now)
     out = {"spec": __doc__.split("\n")[1].strip(), "fills": int(len(f)), "replayed": int(len(d)),
            "all": summary(d), "by_venue": {v: summary(x) for v, x in d.groupby("venue")},
            "by_book": {b: summary(x) for b, x in d.groupby("book")},
-           "power_12_03_rule": power(d) if len(d) > 20 else None, "run": now.isoformat(timespec="seconds")}
+           "power_12_03_rule": power(d) if len(d) > 20 else None, "since": a.since, "run": now.isoformat(timespec="seconds")}
     out["build"] = bool(out["all"].get("saving_bp_per_unit", 0) > 1.5 and out["all"].get("maker_share_notional", 0) >= .7
                         and (out["all"].get("day_t") or 0) > 1)
     print(json.dumps(out, indent=1))

@@ -3042,3 +3042,10 @@ POSR a (sql fills): 12-23 shadow 65 fills $1,970 (buy 984 / sell 986), fee 5.0 b
 POSR c: scripts/positioning_replay.py (compare + live_days, known-answer tests tests/test_positioning_replay.py), research/is3/posr.json, runs in retro_ledgers.sh with --gate.
  Live cost 7.64 bp per unit (fee 5.0 + paper slip model 2.6) vs study 10 -> ratio .76. d: gate_evidence positioning@bn live_corr .9999 (min over days), cost_ratio .764; held_back reads them (no longer 'missing').
  Caveat: slip is the paper model, not a real fill; corr is the min over days, so one bad day fails clause 4. CLOSED FEATURE.
+
+## F2HI maker ledgers' pace (think-through 01:0x UTC 12-24, before any run)
+No chat records (refill). F2H prereg: HL verdict on DISTINCT replayed orders of main + shadow:blend_nested after 12-04 11:00 (6.2/day -> 250 ~01-13); BN the same 500 rule.
+ Unstated: nothing in the retro produced that count (maker_book = mk book's own 50/98 matched orders; f2p_pair_maker had no --since) -> the verdict could silently never be read.
+ Second: BN minutes come from the daily archive (1-day lag); a day missing at fetch time may stay missing. Counts only; no mean read (F2H: no early adopt, stop only at 250).
+F2HI a-c (f2hi*.json): HL 131/132 orders replayed (6.7/day) -> 250 ~01-10, 500 ~02-16; BN 345/364 (19.2/day) -> 500 ~01-01. Known answer: mk:main 49/49, mk:main_bn 94/94 same kind
+ and fill minute. BUG fixed: load_bn_minutes' early .missing markers (12-05/06) were never retried -> 26 BN orders lost (319 -> 345); test added. retro_ledgers.sh runs f2hi_hl/bn. CLOSED FEATURE.

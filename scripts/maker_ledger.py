@@ -135,7 +135,9 @@ def load_bn_minutes(coins, start: pd.Timestamp, end: pd.Timestamp, cache: Path |
         for d in pd.date_range(start.normalize(), end.normalize(), freq="D").strftime("%Y-%m-%d"):
             fp, miss = cache / f"{c}USDT-{d}.parquet", cache / f"{c}USDT-{d}.missing"
             if not fp.exists():
-                if miss.exists() and pd.Timestamp(d, tz="UTC") < pd.Timestamp.now(tz="UTC") - pd.Timedelta("3D"):
+                # F2HI 12-24: a marker is final only if written >= 3 days after the day (the archive was really absent then); one written
+                # while the day was not yet published (12-05/12-06, marked 12-06) must be retried, else the day is a permanent hole.
+                if miss.exists() and pd.Timestamp(miss.stat().st_mtime, unit="s", tz="UTC") >= pd.Timestamp(d, tz="UTC") + pd.Timedelta("3D"):
                     continue
                 try:
                     b = urllib.request.urlopen(BN_1M_URL.format(s=f"{c}USDT", d=d), timeout=30).read()

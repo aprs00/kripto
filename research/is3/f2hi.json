@@ -1,0 +1,49 @@
+{
+ "item": "F2HI",
+ "date": "2026-12-24",
+ "since": "2026-12-04T11:00Z",
+ "hl": {
+  "distinct_replayed": 131,
+  "fills": 132,
+  "days": 19,
+  "per_day": 6.72,
+  "prereg_per_day": 6.2,
+  "eta_250": "~2027-01-10",
+  "eta_500": "~2027-02-16",
+  "known_answer": {
+   "mk_orders": 63,
+   "matched": 49,
+   "unmatched_kinds": {
+    "maker": 14
+   },
+   "kind_agree": 1.0,
+   "disagree": [],
+   "fill_min_absdiff_median": 0.0,
+   "lag_s_median": -6.0
+  }
+ },
+ "bn": {
+  "distinct_replayed": 345,
+  "fills": 364,
+  "days": 18,
+  "per_day": 19.17,
+  "eta_500": "~2027-01-01",
+  "unreplayed": "19 fills of 12-23: daily archive not yet published",
+  "known_answer": {
+   "mk_orders": 108,
+   "matched": 94,
+   "unmatched_kinds": {
+    "maker": 13,
+    "maker_residue": 1
+   },
+   "kind_agree": 1.0,
+   "disagree": [],
+   "fill_min_absdiff_median": 0.0,
+   "lag_s_median": -2.0
+  }
+ },
+ "bug_fixed": "scripts/maker_ledger.load_bn_minutes: .missing marker written before a day's archive was published (12-05/12-06 marked 12-06) was never retried after 3 days -> 26 BN orders were permanent holes; now a marker is final only if written >= 3 days after the day (test_early_missing_marker_is_retried). Before the fix BN replayed 319 of 364.",
+ "unmatched_mk": "mk:main 14 / mk:main_bn 14 orders with no sibling fill within 30 min: ~$0-20 trades where the mk book and its sibling round differently at minimums (equity drifted apart: mk:main_bn 1002 vs main_bn 936). Not a fault.",
+ "process_gap_fixed": "the F2H verdict count had no tool path (f2p_pair_maker had no --since, retro_ledgers.sh did not run it): --since added, retro runs f2hi_hl / f2hi_bn",
+ "mean_not_read": "counts only; no saving read before 250 (HL) / 500 (BN) by the F2H rule"
+}

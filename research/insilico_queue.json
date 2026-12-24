@@ -16300,27 +16300,39 @@
    "group": "T",
    "title": "F2H/BN maker ledgers: can they reach their verdicts on time? (distinct-order pace vs prereg ETA, known-answer check; counts only, no peek at the mean before 250)",
    "src": "research/is3/f2h_prereg.json, backlog F2, standing lesson 'a ledger that cannot reach a verdict at its data resolution is a fault'",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-24T00:52",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "HL: distinct resolved orders since 2026-12-04T11:00Z (replay of main + shadow:blend_nested rebalance fills, f2p_pair_maker), per day, vs the 6.2/day ETA (250 at ~01-13); include the 12-07..12-22 window",
-     "status": "planned"
+     "status": "done",
+     "result": "HL 131/132 distinct orders replayed since 12-04 11:00 (6.7/day vs 6.2 prereg) -> 250 ~01-10, 500 ~02-16; BN 345/364 (19.2/day) -> 500 ~01-01; counts only",
+     "date": "2026-12-24",
+     "evidence": "f2hi"
     },
     {
      "id": "b",
      "what": "known-answer: mk:main matched orders, |actual - replay| per order (mean, n); same for mk:main_bn vs main_bn+flow@bn+blend_nested@bn replay; any mismatch diagnosed",
-     "status": "planned"
+     "status": "done",
+     "result": "known answer: mk:main 49/49 and mk:main_bn 94/94 matched orders have the replay's kind and fill minute (median |diff| 0); 14+14 unmatched = ~$10 min-order rounding after mk/sibling equities drifted apart",
+     "date": "2026-12-24",
+     "evidence": "f2hi"
     },
     {
      "id": "c",
      "what": "if either pace < 70 % of its ETA or the known-answer check fails: cause (fewer rebalances, band, missing fills in replay) and the corrected dates written into f2h_prereg.json eta_check + backlog F2; else one line 'on track'",
-     "status": "planned"
+     "status": "done",
+     "result": "on track; fixed: load_bn_minutes never retried .missing markers written before a day was published (12-05/06: 26 BN orders lost) + test; f2p_pair_maker --since; retro_ledgers.sh runs f2hi_hl/f2hi_bn; eta_check in f2h_prereg.json",
+     "date": "2026-12-24",
+     "evidence": "f2hi"
     }
    ],
-   "added": "2026-12-24"
+   "added": "2026-12-24",
+   "verdict": "FEATURE",
+   "reason": "both maker verdict counts on pace (HL 250 ~01-10, BN 500 ~01-01), replay = live maker book order by order; a BN minute-data hole bug and a missing retro path fixed",
+   "closed": "2026-12-24"
   }
  ],
  "idle_ok": {

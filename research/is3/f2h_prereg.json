@@ -9,5 +9,6 @@
  "verdict_at_500": "saving > max(2, 1.3 x day-clustered bootstrap se) -> maker becomes HL main's default execution (paper.rebalance HL path + live_vs_backtest replay in the same commit, tests, trader run); saving <= 0 -> stop (retire mk:main); in between -> keep accruing to 1000, then the same rule.",
  "power_f2h_b": "F2W HL 194 orders 11-09..12-03: mean +4.45 bp, sd 22.4, p5 -17.9; day-clustered at 500: se 1.36, P(adopt|+4.45) .96, P(adopt|0) .066, P(adopt|+2) .49",
  "caveat": "power from 21 days of history; an unseen runaway regime (fat left tail) is not in the bootstrap; the mean, not the power, is what the forward data decide",
- "binance": "unchanged: the 12-04 per-venue 500-order rule stays for mk:main_bn with the same distinct-order count (replay of main_bn + shadow:flow@bn + shadow:blend_nested@bn; mk:main_bn = known-answer check)"
+ "binance": "unchanged: the 12-04 per-venue 500-order rule stays for mk:main_bn with the same distinct-order count (replay of main_bn + shadow:flow@bn + shadow:blend_nested@bn; mk:main_bn = known-answer check)",
+ "eta_check_2026_12_24": "F2HI: HL 131 distinct orders by 12-23 (6.7/day >= 6.2 ETA) -> 250 ~2027-01-10, 500 ~2027-02-16; BN 345 (+19 pending archive) -> 500 ~2027-01-01. Known-answer: mk:main 49/49, mk:main_bn 94/94 same kind + fill minute. Tool: retro_ledgers.sh f2hi_hl / f2hi_bn (f2p_pair_maker --since 2026-12-04T11:00)."
 }

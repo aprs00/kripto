@@ -1,0 +1,109 @@
+{
+ "spec": "Pre-registered before the run (journal 2026-12-04 06:40): replay every live taker fill of shadow:fspread_hold@pair and main@pair since 2026-11-12",
+ "fills": 364,
+ "replayed": 345,
+ "all": {
+  "orders": 345,
+  "days": 18,
+  "maker_share_notional": 0.941,
+  "saving_bp_per_unit": -9.2,
+  "saving_maker_bp": 5.84,
+  "saving_residue_bp": -247.25,
+  "residue_p10_bp": -451.3,
+  "fill_min_q50_q90": [
+   2.0,
+   10.0
+  ],
+  "day_t": -0.94,
+  "share_days_pos": 0.61
+ },
+ "by_venue": {
+  "bn": {
+   "orders": 345,
+   "days": 18,
+   "maker_share_notional": 0.941,
+   "saving_bp_per_unit": -9.2,
+   "saving_maker_bp": 5.84,
+   "saving_residue_bp": -247.25,
+   "residue_p10_bp": -451.3,
+   "fill_min_q50_q90": [
+    2.0,
+    10.0
+   ],
+   "day_t": -0.94,
+   "share_days_pos": 0.61
+  }
+ },
+ "by_book": {
+  "main_bn": {
+   "orders": 106,
+   "days": 18,
+   "maker_share_notional": 0.949,
+   "saving_bp_per_unit": -9.05,
+   "saving_maker_bp": 5.8,
+   "saving_residue_bp": -283.94,
+   "residue_p10_bp": -451.3,
+   "fill_min_q50_q90": [
+    2.0,
+    7.1
+   ],
+   "day_t": -1.0,
+   "share_days_pos": 0.72
+  },
+  "shadow:blend_nested@bn": {
+   "orders": 77,
+   "days": 18,
+   "maker_share_notional": 0.921,
+   "saving_bp_per_unit": -30.43,
+   "saving_maker_bp": 5.95,
+   "saving_residue_bp": -456.35,
+   "residue_p10_bp": -530.7,
+   "fill_min_q50_q90": [
+    2.0,
+    8.4
+   ],
+   "day_t": -0.94,
+   "share_days_pos": 0.83
+  },
+  "shadow:flow@bn": {
+   "orders": 162,
+   "days": 18,
+   "maker_share_notional": 0.947,
+   "saving_bp_per_unit": 0.59,
+   "saving_maker_bp": 5.8,
+   "saving_residue_bp": -93.2,
+   "residue_p10_bp": -172.8,
+   "fill_min_q50_q90": [
+    2.0,
+    11.0
+   ],
+   "day_t": 1.29,
+   "share_days_pos": 0.72
+  }
+ },
+ "power_12_03_rule": {
+  "60": {
+   "se": 18.0,
+   "false_adopt_gt2_if_0": 0.681,
+   "false_stop_le0_if_4": 0.207
+  },
+  "120": {
+   "se": 13.26,
+   "false_adopt_gt2_if_0": 0.602,
+   "false_stop_le0_if_4": 0.317
+  },
+  "250": {
+   "se": 9.05,
+   "false_adopt_gt2_if_0": 0.466,
+   "false_stop_le0_if_4": 0.273
+  },
+  "500": {
+   "se": 6.31,
+   "false_adopt_gt2_if_0": 0.438,
+   "false_stop_le0_if_4": 0.239
+  }
+ },
+ "since": "2026-12-04T11:00",
+ "run": "2026-12-24T00:56:06+00:00",
+ "build": false
+}

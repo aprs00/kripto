@@ -1,0 +1,12 @@
+{
+ "mk_orders": 108,
+ "matched": 94,
+ "unmatched_kinds": {
+  "maker": 13,
+  "maker_residue": 1
+ },
+ "kind_agree": 1.0,
+ "disagree": [],
+ "fill_min_absdiff_median": 0.0,
+ "lag_s_median": -2.0
+}

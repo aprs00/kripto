@@ -115,7 +115,7 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
 * Maker BOOKS (F2 build 2026-12-03): `.venv/bin/python -m scripts.maker_book --json research/maker_book.json` and `... --book mk:main --json research/maker_book_hl.json`.
   Verdict rule REWRITTEN 12-04 (F2W power: per-order sd ~52 bp, fat left tail; at 60 orders a zero saving reads > +2 bp 43 % of the time): judge per venue at
   >= 500 DISTINCT resolved orders = `PYTHONPATH=. python -m research.studies.f2p_pair_maker --books main main_bn shadow:flow@bn shadow:blend_nested
-  shadow:blend_nested@bn --out f2pm` restricted to fills after 2026-12-04 (the same live rule replayed); the mk book's matched orders are the SAME trades as its sibling's,
+  shadow:blend_nested@bn --since 2026-12-04T11:00` per venue (retro_ledgers.sh runs it as f2hi_hl / f2hi_bn since F2HI 12-24) (the same live rule replayed); the mk book's matched orders are the SAME trades as its sibling's,
   so they are the replay's known-answer check, NOT added to n (F2H 12-04, research/is3/f2h_prereg.json: HL ETA 500 ~2027-02-22, early STOP at 250 if <= 0); saving <= 0 -> stop; > max(2, 1.3 x se) -> maker becomes that venue's
   default execution (live_vs_backtest replay updated in the same commit). Before 500: quote 'accruing n/500' and se, never the mean as a result (maker_book prints both).
   History 11-09..12-03 under the live rule: HL +4.4 bp/unit, BN -1.0 (F2W); also quote equity mk:<main> vs <main> (main_bn has the ladder sleeve).
