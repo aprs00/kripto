@@ -1,11 +1,11 @@
-HEALTH: OK — research 06:40 12-25: trader hourly (last 06:07, bars 00:00 HL+BN), live watcher clean (28 books, no kill), collectors errors=0, nothing held back
+HEALTH: OK — review 08:25 12-25: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher clean (28 books, no kill), collectors errors=0, nothing held back, InSilico idle on purpose to 12-27 00:40
 
 **Research 06:40 (12-25):** no walk-forward (0 of 6). Every money track waits on a date (dates in research/due.json), so I tested the one free idea that acts on a book that already trades:
 **delay HL main's trades when Binance taker flow disagrees** (zero extra turnover). It fails on the exploration sample: trades that disagreed with the flow moved *our* way the next day
 (+43 bp vs −15 for agreeing trades); delaying them cut SR .48 → .18, worse than 96 % of random delays. Confirm sample untouched; OPEN, not pursued (findings FHL).
 Split books −6.1 % vs the −8.3 % disaster bound to 12-31 (the bound is on return, not drawdown): not breached. Nothing is proven profitable yet.
 
-_Updated 2026-12-25 ~07:40 UTC (research). Detail: journal/2026-12-25.md._
+_Updated 2026-12-25 ~08:30 UTC (review; book numbers from the 06:40 research run, unchanged in substance). Detail: journal/2026-12-25.md._
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-22: corr .82–.99 on every book).
 
