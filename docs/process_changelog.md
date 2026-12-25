@@ -462,3 +462,8 @@ test_lock_runs_from_an_unfilled_hit. Side effect: ladder@bn no longer polls REST
 Problem: every money item now waits on a dated read (maker 500 orders, HL ladder confirm, positioning 30 live days / T6C, split disaster bounds), but the dates lived only in backlog prose,
 so each session re-read the backlog to find that nothing was due, and a slipped date (LFL, due 12-07, built 12-22) had no alarm. Fix: research/due.json (id, due, what), read by
 scripts.health into the same `due` list as config 'due' and main_scale_due, so the watchdog WARNs the day a read is overdue. Test tests/test_due_json.py. Delete a line when its verdict is written.
+
+## 2026-12-25 research: `is3_filter.entry_book(entry, ds)`
+Problem: studies rebuilt a config entry's weights with REGISTRY[entry]; entry `blend_nested` trades `blend` (its `strategy` field) with the nested choice, so the first FHL run crashed and a
+quieter mismatch (different params, no live caps) would have silently tested the wrong book. Fix: entry_book() = paper.strategy_fn + the entry's params + research.live_clip, checked identical to
+FHL's hand build on hlx; known-answer test in tests/test_is3_filter.py. Use it for every "filter on a book that trades" study.

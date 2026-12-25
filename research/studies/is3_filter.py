@@ -32,6 +32,19 @@ def book(name: str, ds: str, params: dict, interval: str = "1d") -> tuple[pd.Dat
     return w, panel, slip
 
 
+def entry_book(entry: str, ds: str, interval: str = "1d") -> tuple[pd.DataFrame, dict, pd.DataFrame]:
+    """A config/strategies.json ENTRY's weights as live builds them: its `strategy` field (FHL 12-25: entry blend_nested trades
+    `blend` with the nested choice, not blend_nested), its params, then research.live_clip (live caps). Use this, not REGISTRY[entry]."""
+    import json
+    from kripto import paper
+    from kripto.research import live_clip
+    sc = json.loads((L.ROOT / "config" / "strategies.json").read_text())[entry]
+    panel = data.load_panel(ds, interval)
+    w = live_clip(paper.strategy_fn(entry, sc)(panel, **sc.get("params", {})), ds)
+    slip = bt.slippage_model(panel["volume"], bars_per_day(panel["close"].index))
+    return w, panel, slip
+
+
 def apply(w: pd.DataFrame, mask, side: int | None = None) -> pd.DataFrame:
     m = mask.reindex(index=w.index, columns=w.columns).fillna(True).astype(bool) if isinstance(mask, pd.DataFrame) \
         else pd.DataFrame(np.repeat(mask.reindex(w.index).fillna(True).astype(bool).to_numpy()[:, None], w.shape[1], 1), w.index, w.columns)

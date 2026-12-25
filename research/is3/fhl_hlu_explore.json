@@ -1,0 +1,152 @@
+{
+ "sample": "hlu_explore",
+ "lookback": 3,
+ "descriptive": {
+  "disagree": {
+   "n_trades": 7431,
+   "notional": 12.87,
+   "wmean_bp": 43.2,
+   "median_bp": -11.4,
+   "day_t": 1.49,
+   "days": 613
+  },
+  "agree": {
+   "n_trades": 10473,
+   "notional": 20.62,
+   "wmean_bp": -15.1,
+   "median_bp": 21.7,
+   "day_t": -0.52,
+   "days": 627
+  },
+  "no_flow": {
+   "n_trades": 808,
+   "notional": 4.7,
+   "wmean_bp": 9.0,
+   "median_bp": 112.2,
+   "day_t": 0.79,
+   "days": 390
+  }
+ },
+ "descriptive_strong": {
+  "disagree": {
+   "n_trades": 1885,
+   "notional": 2.5,
+   "wmean_bp": 54.5,
+   "median_bp": -4.4,
+   "day_t": 1.87,
+   "days": 463
+  },
+  "agree": {
+   "n_trades": 3545,
+   "notional": 6.32,
+   "wmean_bp": 7.8,
+   "median_bp": 28.5,
+   "day_t": -0.04,
+   "days": 554
+  },
+  "no_flow": {
+   "n_trades": 13282,
+   "notional": 29.37,
+   "wmean_bp": 3.5,
+   "median_bp": 4.5,
+   "day_t": -0.61,
+   "days": 634
+  }
+ },
+ "FHL1_delay": {
+  "name": "FHL1_delay",
+  "sample": "hlu_explore",
+  "base": {
+   "sr": 0.475838625705072,
+   "ann": 0.1270897356391838,
+   "mdd": -0.2878283607210038,
+   "days": 641
+  },
+  "filtered": {
+   "sr": 0.1846140878484241,
+   "ann": 0.05269165921952308,
+   "mdd": -0.32761717799228607,
+   "days": 641
+  },
+  "dSR": -0.291,
+  "pct_vs_random": 0.035,
+  "random_q05_50_95": [
+   -0.256,
+   -0.087,
+   0.064
+  ],
+  "p_daily_diff": 0.36231884057971014,
+  "turnover_base_filt": [
+   56.0,
+   48.6
+  ],
+  "costs_base_filt": [
+   0.099,
+   0.0866
+  ]
+ },
+ "FHL2_delay_strong": {
+  "name": "FHL2_delay_strong",
+  "sample": "hlu_explore",
+  "base": {
+   "sr": 0.475838625705072,
+   "ann": 0.1270897356391838,
+   "mdd": -0.2878283607210038,
+   "days": 641
+  },
+  "filtered": {
+   "sr": 0.45837912903287564,
+   "ann": 0.12305468749121903,
+   "mdd": -0.294514194548649,
+   "days": 641
+  },
+  "dSR": -0.017,
+  "pct_vs_random": 0.245,
+  "random_q05_50_95": [
+   -0.053,
+   0.017,
+   0.085
+  ],
+  "p_daily_diff": 0.8220889555222389,
+  "turnover_base_filt": [
+   56.0,
+   55.6
+  ],
+  "costs_base_filt": [
+   0.099,
+   0.0981
+  ]
+ },
+ "FHL3_tilt_half": {
+  "name": "FHL3_tilt_half",
+  "sample": "hlu_explore",
+  "base": {
+   "sr": 0.475838625705072,
+   "ann": 0.1270897356391838,
+   "mdd": -0.2878283607210038,
+   "days": 641
+  },
+  "filtered": {
+   "sr": 0.5540440024765718,
+   "ann": 0.1506213288873609,
+   "mdd": -0.2698137125488129,
+   "days": 641
+  },
+  "dSR": 0.078,
+  "pct_vs_random": 0.89,
+  "random_q05_50_95": [
+   -0.05,
+   0.03,
+   0.093
+  ],
+  "p_daily_diff": 0.22788605697151423,
+  "turnover_base_filt": [
+   56.0,
+   53.5
+  ],
+  "costs_base_filt": [
+   0.099,
+   0.0951
+  ]
+ }
+}

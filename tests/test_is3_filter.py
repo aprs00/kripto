@@ -78,3 +78,26 @@ def test_noadd_delays_new_shorts_only():
     assert out["C"].tolist() == [-0.2, -0.1, -0.1, -0.1]        # shrinking a short is always allowed
     out2 = F.noadd(w, m, side=1)
     assert np.allclose(out2.to_numpy(), w.to_numpy())            # nothing to block on the long side here
+
+
+def test_entry_book_uses_the_strategy_field_and_params(tmp_path, monkeypatch):
+    """FHL 12-25: entry `blend_nested` trades `blend`; entry_book must call the entry's `strategy` fn with its params, then live_clip."""
+    import json
+    from kripto import data, research, strategies
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "strategies.json").write_text(json.dumps({"alias": {"strategy": "fake_fn", "params": {"k": 0.5}}}))
+    monkeypatch.setattr(L, "ROOT", tmp_path)
+    w0, panel, _ = synth()
+    panel["volume"] = panel["close"] * 0 + 1e7
+    monkeypatch.setattr(data, "load_panel", lambda ds, interval="1d": panel)
+    seen = {}
+
+    def fake_fn(p, k):
+        seen["k"] = k
+        return w0 * k
+    monkeypatch.setitem(strategies.REGISTRY, "fake_fn", fake_fn)
+    monkeypatch.setattr(research, "live_clip", lambda w, ds: w.clip(upper=0.05))
+    w, p, slip = F.entry_book("alias", "hl")
+    assert seen["k"] == 0.5
+    assert np.allclose(w.to_numpy(), np.minimum(w0.to_numpy() * 0.5, 0.05))
+    assert slip.shape == panel["close"].shape
