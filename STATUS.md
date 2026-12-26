@@ -1,4 +1,4 @@
-HEALTH: OK — research 06:40 12-26: trader hourly (last 06:07, bars 00:00 HL+BN), live watcher clean (28 books, no kill), nothing held back, InSilico idle on purpose to 12-27 00:40
+HEALTH: OK — review 08:25 12-26: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher clean (28 books, no kill), collectors errors=0, nothing held back, InSilico idle on purpose to 12-27 00:40
 
 **Research 06:40 (12-26):** no walk-forward (0 of 6). Tested one idea on the ladder, the strategy that passes every check: **are ladder fills on "hot" coins (just entered the top 20, volume surge) knives?**
 Live losses pointed that way (JCT −24 %, MMT −9.5 %). History says the **opposite**: volume-surge fills are the ladder's *best* (+211 vs +99 bp per fill on the held-out 2024–26, every explore year),
@@ -6,7 +6,7 @@ so the live losses are the fat tail of the best class. No filter. A rule that on
 the crash days decide it. No change to live (findings LTN). Also: main_bn looked 2 pp worse than its maker twin since 12-03; it is the ladder sleeve (−$7) + noise, not the maker rule. The tool now prints that line like-for-like.
 Nothing is proven profitable yet.
 
-_Updated 2026-12-26 ~07:55 UTC (research). Detail: journal/2026-12-26.md._
+_Updated 2026-12-26 ~08:35 UTC (review; books table from the 06:40 research). Detail: journal/2026-12-26.md._
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-22: corr .82–.99 on every book).
 
