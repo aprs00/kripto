@@ -1,0 +1,56 @@
+{
+ "sample": "confirm",
+ "top20": {
+  "fills": 709,
+  "hot": 225,
+  "hot_mean_bp": 210.9,
+  "rest_mean_bp": 98.5,
+  "hot_minus_rest_day_t": 1.76,
+  "rank_first": {
+   "ann%": 14.65,
+   "SR": 2.12,
+   "worst_day%": -2.56
+  },
+  "surge_first": {
+   "ann%": 14.64,
+   "SR": 2.11,
+   "worst_day%": -2.65
+  },
+  "diff_days": 26,
+  "diff_sum%": -0.035,
+  "diff_day_t": -0.05,
+  "diff_sum_ex_best%": -0.264,
+  "by_year_diff%": {
+   "2024": 0.101,
+   "2025": -0.255,
+   "2026": 0.119
+  }
+ },
+ "top40": {
+  "fills": 1429,
+  "hot": 430,
+  "hot_mean_bp": 207.4,
+  "rest_mean_bp": 70.3,
+  "hot_minus_rest_day_t": 2.5,
+  "rank_first": {
+   "ann%": 19.71,
+   "SR": 2.81,
+   "worst_day%": -2.25
+  },
+  "surge_first": {
+   "ann%": 19.81,
+   "SR": 2.72,
+   "worst_day%": -3.67
+  },
+  "diff_days": 27,
+  "diff_sum%": 0.279,
+  "diff_day_t": 0.17,
+  "diff_sum_ex_best%": -0.095,
+  "by_year_diff%": {
+   "2024": 1.104,
+   "2025": -1.466,
+   "2026": 0.642
+  }
+ },
+ "pass": false
+}

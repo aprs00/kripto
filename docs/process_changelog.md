@@ -467,3 +467,8 @@ scripts.health into the same `due` list as config 'due' and main_scale_due, so t
 Problem: studies rebuilt a config entry's weights with REGISTRY[entry]; entry `blend_nested` trades `blend` (its `strategy` field) with the nested choice, so the first FHL run crashed and a
 quieter mismatch (different params, no live caps) would have silently tested the wrong book. Fix: entry_book() = paper.strategy_fn + the entry's params + research.live_clip, checked identical to
 FHL's hand build on hlx; known-answer test in tests/test_is3_filter.py. Use it for every "filter on a book that trades" study.
+
+## 2026-12-26 research: maker_book like-for-like line
+What was weak: `scripts.maker_book` printed mk:main_bn and main_bn equity side by side; main_bn carries the ladder sleeve, mk:main_bn does not, so a sleeve loss (JCT −24 % on 12-04) read as a ~2 pp maker effect
+(the mk books' real per-order saving is ~0 ± 3 bp). Fix: `like_for_like` block (returns since the mk book's start, sibling's closed sleeve trips after that time removed; test tests/test_maker_book_lfl.py).
+Quote `gap_ex_sleeve_pp`, never the raw equity pair, and only next to the per-order saving and its se.

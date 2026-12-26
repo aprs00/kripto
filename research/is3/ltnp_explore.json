@@ -1,0 +1,55 @@
+{
+ "sample": "explore",
+ "top20": {
+  "fills": 1057,
+  "hot": 231,
+  "hot_mean_bp": 220.7,
+  "rest_mean_bp": 53.1,
+  "hot_minus_rest_day_t": 3.64,
+  "rank_first": {
+   "ann%": 9.12,
+   "SR": 2.45,
+   "worst_day%": -1.8
+  },
+  "surge_first": {
+   "ann%": 9.6,
+   "SR": 2.55,
+   "worst_day%": -1.8
+  },
+  "diff_days": 34,
+  "diff_sum%": 1.45,
+  "diff_day_t": 2.89,
+  "diff_sum_ex_best%": 1.238,
+  "by_year_diff%": {
+   "2021": 0.33,
+   "2022": 0.38,
+   "2023": 0.74
+  }
+ },
+ "top40": {
+  "fills": 2072,
+  "hot": 400,
+  "hot_mean_bp": 217.4,
+  "rest_mean_bp": 58.5,
+  "hot_minus_rest_day_t": 3.83,
+  "rank_first": {
+   "ann%": 12.46,
+   "SR": 2.87,
+   "worst_day%": -2.78
+  },
+  "surge_first": {
+   "ann%": 13.38,
+   "SR": 3.05,
+   "worst_day%": -2.78
+  },
+  "diff_days": 49,
+  "diff_sum%": 2.761,
+  "diff_day_t": 3.15,
+  "diff_sum_ex_best%": 2.251,
+  "by_year_diff%": {
+   "2021": 0.181,
+   "2022": 0.691,
+   "2023": 1.889
+  }
+ }
+}

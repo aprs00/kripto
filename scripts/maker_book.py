@@ -72,6 +72,37 @@ def summary(p: pd.DataFrame) -> dict:
             "verdict": verdict(int(len(m)), w(m), se)}
 
 
+def like_for_like(con, book: str, sib: str) -> dict | None:
+    """Return since the mk book's first equity row, for it and its sibling, with the sibling's ladder-sleeve P&L (closed sleeve
+    trips: fills 'ladder%' after that time; their cash flow minus fees) taken out. 12-26: main_bn -2.2 % vs mk:main_bn -0.1 % looked
+    like a 2-pp maker effect; $7 of the $15 gap was the sleeve the mk book does not carry (JCT -24 % on 12-04), the rest path noise."""
+    first = con.execute("select ts, equity from equity where book=? order by ts limit 1", (book,)).fetchone()
+    if not first:
+        return None
+    t0, e0 = first
+    s0 = con.execute("select equity from equity where book=? and ts<=? order by ts desc limit 1", (sib, t0)).fetchone()
+    e1 = con.execute("select equity from equity where book=? order by ts desc limit 1", (book,)).fetchone()[0]
+    s1 = con.execute("select equity from equity where book=? order by ts desc limit 1", (sib,)).fetchone()[0]
+    if not s0:
+        return None
+    rows = con.execute("select coin, size, px, fee, ts from fills where book=? and reason like 'ladder%' and ts>? order by ts", (sib, t0)).fetchall()
+    held, sleeve = {}, 0.0
+    for coin, size, px, fee, _ in rows:          # only trips opened after t0 count; an exit of a pre-t0 entry is not P&L since t0
+        if size > 0:
+            held[coin] = held.get(coin, 0.0) + size
+            sleeve -= size * px + fee
+        elif held.get(coin, 0.0) > 1e-12:
+            q = min(-size, held[coin])
+            held[coin] -= q
+            sleeve += q * px - fee * q / -size
+    sleeve_open = any(v > 1e-12 for v in held.values())
+    r_mk, r_sib = e1 / e0 - 1, s1 / s0[0] - 1
+    r_ex = (s1 - sleeve) / s0[0] - 1
+    return {"since": t0, "mk_ret%": round(r_mk * 100, 2), "sibling_ret%": round(r_sib * 100, 2), "sibling_sleeve_usd": round(sleeve, 2),
+            "sibling_ex_sleeve_ret%": round(r_ex * 100, 2), "gap_ex_sleeve_pp": round((r_mk - r_ex) * 100, 2),
+            "sleeve_open_now": sleeve_open}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", default="mk:main_bn")
@@ -88,6 +119,7 @@ def main():
     out = {"book": a.book, "sibling": sib, **summary(pair_orders(o, f)),
            "resting_now": con.execute("select count(*) from pending where book=?", (a.book,)).fetchone()[0],
            "equity": {b: (round(v[0], 2) if v else None) for b, v in eq.items()},
+           "like_for_like": like_for_like(con, a.book, sib),
            "run": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")}
     print(json.dumps(out, indent=1))
     if a.json:
