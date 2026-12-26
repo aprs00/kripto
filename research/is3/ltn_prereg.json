@@ -1,0 +1,10 @@
+{
+ "id": "LTNP_surge_first_priority",
+ "written": "2026-12-26T07:35Z, before any confirm-sample number of this split was computed",
+ "origin": "LTN explore (research/is3/ltn_explore.json): the 'hot coin = knife' hypothesis was REFUTED in 4 forms; volume-surge fills earn MORE (top-20 +221 vs +53 bp, day-t 3.6; ranks 21-40 +213 vs +64, t 2.8; every explore year). Priority form explored on 2021-23 only: top-20 ann 9.12 -> 9.60 %, SR 2.45 -> 2.55, 34 differing days, day-t 2.89, top-3 share .40.",
+ "rule": "Within one minute, the ladder's candidate fills are taken in order (surge > 2 first, then 30-d volume rank) instead of volume rank alone; surge = 30-d mean $volume / 180-d mean $volume of bnall 1d through the previous day's close (NaN = not surge). Everything else frozen: k30 one-bar-late fills, PERCENT_PRICE band, cap 5 new fills/min, slots 5, LFL schedule .054/.054/.027x7, 60-min exit, cost 7 bp + slip.",
+ "sample": "CONFIRM 2024-01-01 .. 2026-10-31, one run: research/studies/ltn_priority.py confirm",
+ "pass": "top-20 universe (the money book): sum of daily differences (surge-first - rank-first) > 0 AND day-t on the differing days >= 1.5 AND sum without the best day > 0. Top-40 (ladder40) reported, not gating.",
+ "if_pass": "live ladder@bn (and its sleeves) and ladder40@bn order same-minute fills surge-first; kripto/ladder.py + scripts/ladder_replay in the same commit; same E2d bound (count and sizes unchanged).",
+ "if_fail": "no change; LTNP OPEN with the confirm numbers."
+}

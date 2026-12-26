@@ -1,0 +1,176 @@
+{
+ "sample": "explore",
+ "fills": 1057,
+ "base_mean_bp": 89.7,
+ "base_day_t": 4.67,
+ "nan_tenure": 0,
+ "nan_surge": 79,
+ "F1_tenure": {
+  "n_hot": 257,
+  "share": 0.243,
+  "hot_mean_bp": 129.5,
+  "hot_median_bp": 113.4,
+  "rest_mean_bp": 77.0,
+  "rest_median_bp": 65.3,
+  "diff_bp": 52.5,
+  "diff_day_t": 1.65,
+  "hot_worst%": -12.4,
+  "hot_coins": {
+   "DYDX": 12,
+   "1000SHIB": 10,
+   "APT": 9,
+   "1000PEPE": 9,
+   "AXS": 8,
+   "LINK": 8,
+   "AVAX": 7,
+   "ETC": 6
+  },
+  "by_year_diff_bp": {
+   "2021": 163.7,
+   "2022": 23.7,
+   "2023": 38.4
+  },
+  "acct_base_.05": {
+   "ann%": 13.16,
+   "SR": 2.34,
+   "worst_day%": -2.36
+  },
+  "acct_skip_hot": {
+   "ann%": 9.14,
+   "SR": 2.2,
+   "worst_day%": -1.88
+  },
+  "acct_half_hot": {
+   "ann%": 10.68,
+   "SR": 2.25,
+   "worst_day%": -2.08
+  },
+  "go_confirm": false
+ },
+ "F2_age": {
+  "n_hot": 185,
+  "share": 0.175,
+  "hot_mean_bp": 135.2,
+  "hot_median_bp": 97.9,
+  "rest_mean_bp": 80.1,
+  "rest_median_bp": 69.5,
+  "diff_bp": 55.1,
+  "diff_day_t": 1.22,
+  "hot_worst%": -12.4,
+  "hot_coins": {
+   "1000PEPE": 26,
+   "APT": 18,
+   "SUI": 15,
+   "ARB": 13,
+   "CFX": 12,
+   "CHZ": 7,
+   "1000SHIB": 5,
+   "DYDX": 5
+  },
+  "by_year_diff_bp": {
+   "2021": 275.3,
+   "2022": -109.5,
+   "2023": 15.1
+  },
+  "acct_base_.05": {
+   "ann%": 13.16,
+   "SR": 2.34,
+   "worst_day%": -2.36
+  },
+  "acct_skip_hot": {
+   "ann%": 9.33,
+   "SR": 2.26,
+   "worst_day%": -1.97
+  },
+  "acct_half_hot": {
+   "ann%": 11.03,
+   "SR": 2.33,
+   "worst_day%": -2.21
+  },
+  "go_confirm": false
+ },
+ "F3_surge": {
+  "n_hot": 231,
+  "share": 0.219,
+  "hot_mean_bp": 220.7,
+  "hot_median_bp": 155.4,
+  "rest_mean_bp": 53.1,
+  "rest_median_bp": 59.2,
+  "diff_bp": 167.6,
+  "diff_day_t": 3.64,
+  "hot_worst%": -10.8,
+  "hot_coins": {
+   "XRP": 13,
+   "CHZ": 12,
+   "AVAX": 8,
+   "1000SHIB": 8,
+   "DYDX": 8,
+   "EOS": 7,
+   "FTM": 7,
+   "LINK": 6
+  },
+  "by_year_diff_bp": {
+   "2021": 327.8,
+   "2022": 82.5,
+   "2023": 43.3
+  },
+  "acct_base_.05": {
+   "ann%": 13.16,
+   "SR": 2.34,
+   "worst_day%": -2.36
+  },
+  "acct_skip_hot": {
+   "ann%": 6.34,
+   "SR": 1.74,
+   "worst_day%": -1.69
+  },
+  "acct_half_hot": {
+   "ann%": 9.59,
+   "SR": 2.18,
+   "worst_day%": -1.98
+  },
+  "go_confirm": false
+ },
+ "F4_tenure_or_surge": {
+  "n_hot": 363,
+  "share": 0.343,
+  "hot_mean_bp": 169.3,
+  "hot_median_bp": 122.2,
+  "rest_mean_bp": 48.1,
+  "rest_median_bp": 57.0,
+  "diff_bp": 121.2,
+  "diff_day_t": 3.27,
+  "hot_worst%": -12.4,
+  "hot_coins": {
+   "LINK": 14,
+   "XRP": 13,
+   "DYDX": 13,
+   "AVAX": 12,
+   "CHZ": 12,
+   "1000SHIB": 12,
+   "AXS": 12,
+   "APT": 12
+  },
+  "by_year_diff_bp": {
+   "2021": 339.3,
+   "2022": 44.7,
+   "2023": 38.0
+  },
+  "acct_base_.05": {
+   "ann%": 13.16,
+   "SR": 2.34,
+   "worst_day%": -2.36
+  },
+  "acct_skip_hot": {
+   "ann%": 5.1,
+   "SR": 1.59,
+   "worst_day%": -1.52
+  },
+  "acct_half_hot": {
+   "ann%": 8.84,
+   "SR": 2.18,
+   "worst_day%": -1.94
+  },
+  "go_confirm": false
+ }
+}
