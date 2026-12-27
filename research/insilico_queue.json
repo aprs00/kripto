@@ -16333,10 +16333,34 @@
    "verdict": "FEATURE",
    "reason": "both maker verdict counts on pace (HL 250 ~01-10, BN 500 ~01-01), replay = live maker book order by order; a BN minute-data hole bug and a missing retro path fixed",
    "closed": "2026-12-24"
+  },
+  {
+   "id": "SPDP",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Split disaster pre-read (due 12-31, -8.3 % bound): live split@hl+split@bn -5.4 % at 25 d, dd -8.1 %: where the loss is, and is it inside the replica's spread",
+   "src": "risk.json split_disaster (SPW 12-01, research/is3/spw.json), research/due.json split_disaster_30d, scripts.ledger_decomp, scripts.live_vs_backtest --main",
+   "status": "todo",
+   "due": "2026-12-27T01:36",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: scripts.ledger_decomp on split@hl and split@bn since 12-01 20:55Z: funding / fees / price per leg and per strategy component (listing_short, carry, flow, ladder sleeve); top-5 losing names and days; share of the loss from the 3 worst days",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: live_vs_backtest --main --since 2026-12-01 for split@hl/split@bn: corr, return gap, turnover and cost ratio; if corr >= .9 and |gap| < 3 pp the loss is the market (replica would have lost the same), else name the fault and fix it",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: percentile of the live 25-d return and dd in the SPW replica's 20-d-block distribution (2025-26 and 2023H2+); P(crossing -8.3 % by 12-31 given the current -5.4 % and the replica's 5-d vol); write the pre-read into research/is3/spdp.json for the 12-31 review: what the bound means (review sizing/legs, not an automatic stop) and the decision rule if crossed",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
   }
- ],
- "idle_ok": {
-  "until": "2026-12-27T00:40",
-  "why": "insilico 12-24 00:47: POSR + F2HI (refill) closed FEATURE; every open money question waits on accruing data with written dates (ladder flush days / LFL first fill, F2H 250 ~01-10, BN maker 500 ~01-01, T6C 02-07, FSCM2 01-04); the Sunday 12-27 retro runs every ledger. No new study is worth the budget before then (owner 11-30: money, not studies)."
- }
+ ]
 }

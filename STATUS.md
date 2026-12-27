@@ -1,4 +1,4 @@
-HEALTH: OK — review 08:25 12-26: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher clean (28 books, no kill), collectors errors=0, nothing held back, InSilico idle on purpose to 12-27 00:40
+HEALTH: OK — review 01:40 12-27 (watchdog call: InSilico idle, idle_ok expired 00:40): refilled SPDP (split disaster pre-read for 12-31); trader hourly (last 01:03), live watcher clean (28 books, no kill, worst dd -15.7 %), collectors errors=0, nothing held back
 
 **Research 06:40 (12-26):** no walk-forward (0 of 6). Tested one idea on the ladder, the strategy that passes every check: **are ladder fills on "hot" coins (just entered the top 20, volume surge) knives?**
 Live losses pointed that way (JCT −24 %, MMT −9.5 %). History says the **opposite**: volume-surge fills are the ladder's *best* (+211 vs +99 bp per fill on the held-out 2024–26, every explore year),
@@ -6,7 +6,9 @@ so the live losses are the fat tail of the best class. No filter. A rule that on
 the crash days decide it. No change to live (findings LTN). Also: main_bn looked 2 pp worse than its maker twin since 12-03; it is the ladder sleeve (−$7) + noise, not the maker rule. The tool now prints that line like-for-like.
 Nothing is proven profitable yet.
 
-_Updated 2026-12-26 ~08:35 UTC (review; books table from the 06:40 research). Detail: journal/2026-12-26.md._
+_Updated 2026-12-27 ~01:45 UTC (review called by the watchdog; books table from the 12-26 06:40 research). Detail: journal/2026-12-27.md._
+
+**Watch:** the \$1,000 split (split@hl + split@bn) is -5.4 % after 25 days against its -8.3 % disaster bound on 12-31 (a review trigger, not a stop). InSilico item SPDP prepares that read: where the loss came from and whether the replica would have lost the same.
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-22: corr .82–.99 on every book).
 
