@@ -180,8 +180,31 @@ def wf(universe="top20", dry=False, train_days=240, test_days=60):
     print("\n".join(f"{f['from']} k{f['k']} h{f['hold']} s{f['slots']} is {f['is_sr']} oos {f['oos_sr']}" for f in folds))
 
 
+def robust(universe="top40", k=30, hold=60, slots=5):
+    """E2b robustness block of one frozen config (design.md robust.worst): base, 2x cost, one bar late (fills(-k)), first 6 / 12 months dropped, $200 (no BTC/ETH).
+    Written as code in LT40Q (E2b 11-23 was run by hand: base 2.14, 2x 2.04, late 2.14, drop6 2.11, drop12 2.00 -> worst 2.00 for top20 k30 h60 s5)."""
+    U, bd = UNIV[universe], bands()
+    k, hold, slots = int(k), int(hold), int(slots)
+
+    def prep(kk):
+        t = fills(kk, universe)
+        return capped(t[t.depth <= t.coin.map(bd).fillna(0.15)], U["cap"])
+    F, L = prep(k), prep(-k)
+    sr = lambda r: round(mx.sharpe(r, 365), 2)
+    base, n = daily(F, hold, slots, size=U["size"])
+    out = {"base": sr(base), "cost2x": sr(daily(F, hold, slots, cost=2.0, size=U["size"])[0]), "late": sr(daily(L, hold, slots, size=U["size"])[0]),
+           "drop6": sr(base[base.index >= LO + pd.DateOffset(months=6)]), "drop12": sr(base[base.index >= LO + pd.DateOffset(months=12)]),
+           "small200": sr(daily(F, hold, slots, drop=("BTC", "ETH"), size=U["size"])[0]), "n_fills": n}
+    out["worst"] = min(out[x] for x in ("base", "cost2x", "late", "drop6", "drop12"))
+    out = {"universe": universe, "params": {"k": k, "hold": hold, "slots": slots, "cap": U["cap"], "size": U["size"]}, **out}
+    print(json.dumps(out))
+    return out
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "build":
+    if sys.argv[1] == "robust":
+        robust(*sys.argv[2:])
+    elif sys.argv[1] == "build":
         build(*sys.argv[2:])
     elif sys.argv[1] == "wf":
         wf(*sys.argv[2:3])
