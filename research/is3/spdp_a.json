@@ -1,0 +1,116 @@
+{
+ "split@hl": {
+  "equity": 460.28467670068585,
+  "trade_pnl": -39.83,
+  "funding": 0.08,
+  "ladder_pnl": 0.0,
+  "gross_losses": -75.71,
+  "top5_loss_share_of_net": 1.36,
+  "top5": [
+   [
+    "BTC",
+    -25.76
+   ],
+   [
+    "XTEN",
+    -15.28
+   ],
+   [
+    "STRK",
+    -7.1
+   ],
+   [
+    "ENA",
+    -3.25
+   ],
+   [
+    "VVV",
+    -2.75
+   ]
+  ],
+  "best3": [
+   [
+    "XPL",
+    7.19
+   ],
+   [
+    "ZRO",
+    8.18
+   ],
+   [
+    "WLFI",
+    8.27
+   ]
+  ],
+  "n_names": 34
+ },
+ "split@bn": {
+  "equity": 490.8453655764248,
+  "trade_pnl": -26.99,
+  "funding": 17.87,
+  "ladder_pnl": -1.7,
+  "gross_losses": -60.33,
+  "top5_loss_share_of_net": 1.54,
+  "top5": [
+   [
+    "EVAA",
+    -15.61
+   ],
+   [
+    "BTC",
+    -11.17
+   ],
+   [
+    "BTW",
+    -5.74
+   ],
+   [
+    "RIVER",
+    -5.03
+   ],
+   [
+    "STRK",
+    -4.01
+   ]
+  ],
+  "best3": [
+   [
+    "EDEN",
+    3.4
+   ],
+   [
+    "JCT",
+    3.92
+   ],
+   [
+    "AKE",
+    8.42
+   ]
+  ],
+  "n_names": 37
+ },
+ "components": {
+  "shadow:blend_nested": -3.4,
+  "shadow:blend_nested@bn": 0.9,
+  "shadow:flow@bn": -1.2,
+  "shadow:ladder@bn": -0.5,
+  "main": -3.6,
+  "main_bn": -2.2,
+  "main@pair": 4.0,
+  "split@hl": -7.9,
+  "split@bn": -1.8,
+  "note": "% return 12-01 21Z -> 12-27 02Z, equity table"
+ },
+ "btc": {
+  "hl_fill_12_01": 60520,
+  "mark_12_27": 49267,
+  "move_pct": -18.6,
+  "btc_pnl_both_legs": -36.93,
+  "share_of_net": 0.76
+ },
+ "worst3_days_combined": [
+  -20.2,
+  -17.9,
+  -17.5
+ ]
+}

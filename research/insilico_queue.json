@@ -16340,14 +16340,17 @@
    "group": "T",
    "title": "Split disaster pre-read (due 12-31, -8.3 % bound): live split@hl+split@bn -5.4 % at 25 d, dd -8.1 %: where the loss is, and is it inside the replica's spread",
    "src": "risk.json split_disaster (SPW 12-01, research/is3/spw.json), research/due.json split_disaster_30d, scripts.ledger_decomp, scripts.live_vs_backtest --main",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T01:36",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: scripts.ledger_decomp on split@hl and split@bn since 12-01 20:55Z: funding / fees / price per leg and per strategy component (listing_short, carry, flow, ladder sleeve); top-5 losing names and days; share of the loss from the 3 worst days",
-     "status": "planned"
+     "status": "done",
+     "result": "split pair -$48.9 (-4.9 %) at 12-27 02Z: HL leg -39.7 (price -40.0, funding +.08, fees .63), BN -9.1 (price -27.0, funding +17.9). Per-name reconciles to the cent. BTC long = -36.9 (76 % of net) while BTC -18.6 % (60.5k -> 49.3k, low 44k 12-05); next XTEN short -15.3 (HL), EVAA short -15.6 (BN). Ladder fills ~0. Loss spread: worst-3 days -55.6 > net. Components same window: blend_nested -3.4 %, blend_nested@bn +.9, flow@bn -1.2, ladder -.5; split@hl -7.9 = main -3.6 x scale. Verdict: market beta (BTC long in an 18 % drop) + two listing-short squeezes, no single-fault leg",
+     "date": "2026-12-27",
+     "evidence": "spdp_a"
     },
     {
      "id": "b",

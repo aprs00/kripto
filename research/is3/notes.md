@@ -3049,3 +3049,12 @@ No chat records (refill). F2H prereg: HL verdict on DISTINCT replayed orders of 
  Second: BN minutes come from the daily archive (1-day lag); a day missing at fetch time may stay missing. Counts only; no mean read (F2H: no early adopt, stop only at 250).
 F2HI a-c (f2hi*.json): HL 131/132 orders replayed (6.7/day) -> 250 ~01-10, 500 ~02-16; BN 345/364 (19.2/day) -> 500 ~01-01. Known answer: mk:main 49/49, mk:main_bn 94/94 same kind
  and fill minute. BUG fixed: load_bn_minutes' early .missing markers (12-05/06) were never retried -> 26 BN orders lost (319 -> 345); test added. retro_ledgers.sh runs f2hi_hl/bn. CLOSED FEATURE.
+
+## SPDP split disaster pre-read (think-through 02:5x UTC 12-27, before any run)
+No chat records (refill; due.json split_disaster_30d 12-31). SPW bound -8.3 % = 2.5 % lower quantile of the x1.41 replica's 30-d cum return (2025-26 20-d blocks): a disaster check, power .29 at 90 d.
+ Live -5.4 % at 25 d is ~ the replica's 10 % quantile if its 30-d sd ~ 23.5 %*sqrt(30/365) = 6.7 % around +4.4 % mean: unusual, not yet a breach. Unstated: (i) the two books share one
+ kill group, so the sum of both legs is the number; (ii) a loss concentrated in one component (listing shorts squeezed / ladder fills) is a sizing question, a loss spread over all legs is
+ the market; (iii) the replica is daily, live is hourly + sleeve: tracking (corr, turnover, cost ratio) decides 'market vs fault'. Expected: corr >= .9, gap < 3 pp, loss = BTC/alt drawdown.
+ Change my mind: one leg/name > 50 % of the loss, or live cost ratio > 1.5, or corr < .8.
+SPDP a (spdp_a.json): pair -$48.9 (-4.9 %); HL -39.7 (price), BN -9.1 (price -27, funding +17.9). BTC long -36.9 = 76 % of net in an 18.6 % BTC drop (60.5k -> 49.3k);
+ XTEN (HL) / EVAA (BN) listing shorts -15 each; ladder ~0; worst-3 days -55.6 > net (spread). split@hl -7.9 % = main -3.6 % x scale. Market, not a leg fault.
