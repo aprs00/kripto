@@ -8,11 +8,9 @@ Read research/findings.md (Index) before picking anything.
 **FOCUS (owner reset 2026-12-02, CLAUDE.md): only these three tracks, in this order.** Everything below "Parked" waits until a track result changes the order.
 
 ## Track 1: ladder (resting bids that buy forced selling), the only strategy that passes every check
-1. [ ] [claimed insilico 2026-12-27 15:20Z: WF + robust + gate evidence; sleeve switch left to research] **LT40-WF (NEXT RESEARCH SESSION, top item; retro 12-27).** The top-40 capped ladder at the live .029 size beat the live top-20 rule on BOTH samples (LT40O: SR 2.59/3.07 vs
-   2.26/2.08, mark-low −5.6/−8.1 % vs −9.8/−10.1 %) but has no registered WF, so held_back shows it 'missing' and it cannot replace the sleeve. Its live 80-fill clause has no power
-   (sd ~1,180 bp/fill: a disaster check only), so waiting adds nothing. Do: `ladder` WF on a bntop40_1m dataset with cap 5/min (same grid as E2a, 18 configs, family forms counted
-   by DSRC; 1 WF), E2d stress at the WF's pick; if every clause passes, main_bn's sleeve moves to ladder40 by the no-unwritten-hold-back rule. LT40S forward stays the disaster check
-   (24 fills, +85 bp mean, +91 median, 12-27). Claim it first (build > 15 min). PREP DONE (LT40Q 12-27): run the commands in research/is3/lt40wf_prereg.json (data built, known answers pass, DSR family entry written; ~5 min).
+1. [ ] **LT40 after its WF (LT40R 12-27: gate FAIL on DSR only).** Registered ladder/bntop40_1m: pick 1.75, grid avg 2.60 (top-20 2.19), DSR .84 < .9 (top-20 .97 at the
+   same N 99), worst 2.45. Cause: max-in-sample refit picks s10/h240 that under-deliver (pick-avg gap .86). No re-run (RULE 5). LT40S forward = disaster check. Open GENERAL question for
+   a retro (not for ladder40 in that session): is 'pick = max IS SR' a worse selector than a fixed pre-registered config when every grid member passes? Write it in design.md only with a rule-free rationale.
 2. [ ] **HLL3 HL top-20 ladder confirm** (prereg research/is3/hll3_a.json, due.json hll1_confirm 2027-01-15; build spec HLLB). Pass -> build the HL ladder sleeve for main.
 3. [ ] **LFL check** (form C sizes live since 12-22): each retro, ladder_replay undiagnosed 0 and live fill sizes = LFL_SCHED by fill index.
 4. [ ] LDF-CLAUSE: live ladder fills are a disaster check, not a test (per-fill sd ~1,180 bp); keep the disaster wording in STATUS. Closed ideas: LAK (ask side) DEAD,

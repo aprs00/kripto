@@ -16756,9 +16756,9 @@
    "group": "T",
    "title": "small:main_bn sleeve if ladder40 replaces ladder@bn: E2d bound of the $200 twin's top-40 capped ladder at its small-mode size (BN per-symbol minimums, SMALL_CAP), marks only",
    "src": "LE3 (SMALL_CAP 4 at 5.5 %), SMXB round-up rule, LT40E table, lt40e_paths",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T15:19",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
