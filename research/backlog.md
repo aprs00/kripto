@@ -8,7 +8,7 @@ Read research/findings.md (Index) before picking anything.
 **FOCUS (owner reset 2026-12-02, CLAUDE.md): only these three tracks, in this order.** Everything below "Parked" waits until a track result changes the order.
 
 ## Track 1: ladder (resting bids that buy forced selling), the only strategy that passes every check
-1. [ ] **LT40-WF (NEXT RESEARCH SESSION, top item; retro 12-27).** The top-40 capped ladder at the live .029 size beat the live top-20 rule on BOTH samples (LT40O: SR 2.59/3.07 vs
+1. [ ] [claimed insilico 2026-12-27 15:20Z: WF + robust + gate evidence; sleeve switch left to research] **LT40-WF (NEXT RESEARCH SESSION, top item; retro 12-27).** The top-40 capped ladder at the live .029 size beat the live top-20 rule on BOTH samples (LT40O: SR 2.59/3.07 vs
    2.26/2.08, mark-low −5.6/−8.1 % vs −9.8/−10.1 %) but has no registered WF, so held_back shows it 'missing' and it cannot replace the sleeve. Its live 80-fill clause has no power
    (sd ~1,180 bp/fill: a disaster check only), so waiting adds nothing. Do: `ladder` WF on a bntop40_1m dataset with cap 5/min (same grid as E2a, 18 configs, family forms counted
    by DSRC; 1 WF), E2d stress at the WF's pick; if every clause passes, main_bn's sleeve moves to ladder40 by the no-unwritten-hold-back rule. LT40S forward stays the disaster check

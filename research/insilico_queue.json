@@ -16709,6 +16709,62 @@
    "verdict": "DEAD",
    "reason": "audit: both ideas and their mirrors/maker forms were tested with held-out samples (friday_follow FF1/FF2, W3, M5); ladder filter forms have no power (MDE ~180 bp)",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "LT40R",
+   "prio": 1.05,
+   "group": "T",
+   "title": "Run the pre-registered LT40-WF (research/is3/lt40wf_prereg.json): one registered walk_forward ladder/bntop40_1m, robust block and E2d row at the pick, gate evidence; the live sleeve switch is the research session's",
+   "src": "backlog 1 LT40-WF (claimed 12-27 15:20Z), lt40wf_prereg.json, LT40Q, LT40E",
+   "status": "todo",
+   "due": "2026-12-27T15:19",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: known answers first (dry top20, counts top40 = lt40q_b), then is3_e2 wf top40 ONCE (registers); no re-run with any other grid/size/cap",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: robust top40 at chosen_today (late fills for its k: build -k if k != 30), E2d row from the prereg table, dsr at N = stored n_trials + ladder40 family forms (held_back)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: gate_evidence.json ladder40@bn + scripts.held_back; write the decision per the prereg (pass -> research session moves main_bn's sleeve; fail -> candidate stays, reason)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "LT40T",
+   "prio": 1.2,
+   "group": "T",
+   "title": "small:main_bn sleeve if ladder40 replaces ladder@bn: E2d bound of the $200 twin's top-40 capped ladder at its small-mode size (BN per-symbol minimums, SMALL_CAP), marks only",
+   "src": "LE3 (SMALL_CAP 4 at 5.5 %), SMXB round-up rule, LT40E table, lt40e_paths",
+   "status": "todo",
+   "due": "2026-12-27T15:19",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: which top-40 symbols the $200 twin can hold at 2.9 % ($5.80 vs each symbol's MIN_NOTIONAL; round-up rule: >= half the minimum -> rounded up) and its effective size per coin",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: E2d bound of the twin at the prereg pick's slots/hold with its effective sizes and the SMALL_CAP rule; pass <= 25 %",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the small-twin rule into lt40wf_prereg.json for the sleeve switch",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
   }
  ]
 }
