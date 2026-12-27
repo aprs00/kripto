@@ -16461,9 +16461,9 @@
    "group": "T",
    "title": "BN tracker fidelity: live per-symbol MIN_NOTIONAL + step rounding vs live_vs_backtest's flat $5 band (split@bn / main_bn turnover live .57-.66 x replay)",
    "src": "SPDP b (research/is3/spdp_b.json), scripts/live_vs_backtest.py MIN_ORDER, kripto/paper.py rebalance (effective_min, step), kripto/venue_bn.py filters",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T04:40",
-   "sessions": 1,
+   "sessions": 2,
    "forms": [
     {
      "id": "a",

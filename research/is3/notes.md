@@ -3100,3 +3100,9 @@ LTNB c (ltnb_c.json): shared queue keeps n_max open 9 and the worst open SUM (-2
  PROTOCOL SLIP: a diagnostic per-year print included 2025-26 (confirm). The rule was frozen since b, so I ran the frozen confirm card as THE confirm (a peek can only favour a pass):
  surge 41-100 n 270 +9.8 bp (median +212, t .09; 2025-10-10 -2.5 units, TRADOOR -.65; ex worst 3 days +147) vs surge 21-40 +178 (t 3.1). FAIL. Diagnosis: beyond rank 40 a crash fill is a knife
  (depth gone, real repricing); the median edge exists but the mean belongs to the tail. Inside top 40 the LTN surge effect confirms again. No change to ladder40. Closed OPEN.
+SPBN b (05:0x UTC 12-27): the replay's BN path now applies paper.rebalance's per-trade rule (live_rule_targets: units rounded toward zero to the step, skip < max(symbol min, .01 x eq)
+ unless closing, close in full; equity held at start) and bt.run at band 0; replaces LVB's zeroing of sub-minimum targets. Known-answer tests tests/test_lvb_live_rule.py.
+ Before (old code, --main --since 12-02): turn live/replay main_bn 1.86/2.83, split@bn 2.81/4.95, small:main_bn 2.43/3.03; corr .89/.89/.88; cost .117/.200, .183/.347.
+ Expect: turn ratio -> ~.9-1.1 and cost ratio -> ~1; corr may rise (BTC now held at 1 step as live).
+SPBN b result: turn ratio main_bn .66 -> .83, split@bn .57 -> .85; wcorr .64/.60 -> .95/.99; replay cost .200/.347 -> .161/.240 (live .117/.183). Rest ~15 %: equity held at start, 04:xx prices.
+ c skipped (book rule change, no disagreement left). CLOSED FEATURE.

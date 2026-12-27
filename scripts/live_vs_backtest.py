@@ -161,6 +161,32 @@ def static_cap_mult(c, book: str, risk: dict) -> float:
 CAPS_FROM = pd.Timestamp("2026-12-04 11:13", tz="UTC")
 
 
+def live_rule_targets(w: pd.DataFrame, close: pd.DataFrame, eq: float, mins: dict, steps: dict, band: float) -> pd.DataFrame:
+    """Held weights after paper.rebalance's per-trade rule on each target row: units d = target - held, rounded toward zero to the
+    step; skipped if |d| x mark < max(min, band x eq) unless the target is 0 (close in full). Equity is held at eq (start equity;
+    the replay's books are weeks old, so the error is the book's return x the band). Rows of NaN stay NaN (no rebalance)."""
+    px = close.reindex(index=w.index, columns=w.columns).ffill()
+    u = dict.fromkeys(w.columns, 0.0)
+    out = w.copy()
+    for t in w.index:
+        row = w.loc[t]
+        if not row.notna().any():
+            continue
+        for c in w.columns:
+            m = float(px.at[t, c]) if pd.notna(px.at[t, c]) else np.nan
+            if not np.isfinite(m) or m <= 0:
+                continue
+            tgt = 0.0 if pd.isna(row[c]) else float(row[c]) * eq / m
+            cur = u[c]
+            closing = abs(cur) > 1e-12 and (abs(tgt) < 1e-12 or (tgt * cur < 0 and abs(tgt) * m < mins.get(c, 5.0)))
+            d = -cur if closing else venue_bn.round_step(tgt - cur, steps.get(c, 0.0))
+            if d == 0 or (abs(d) * m < max(mins.get(c, 5.0), band * eq) and not closing):
+                continue
+            u[c] = cur + d
+        out.loc[t] = pd.Series({c: u[c] * float(px.at[t, c]) / eq if pd.notna(px.at[t, c]) else 0.0 for c in w.columns})
+    return out
+
+
 def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp, risk: dict, eq0: float, small: bool = False, mult: float = 1.0):
     """mult = paper.cap_mult at the start equities (kill-group members: group / own; LE5). Caps only on rows decided after CAPS_FROM."""
     bar = panel["close"].index[1] - panel["close"].index[0]
@@ -168,16 +194,17 @@ def run_replay(w: pd.DataFrame, panel: dict, venue: str, start_bar: pd.Timestamp
     w = w.apply(lambda row: P.apply_risk(row, risk, v if row.name + bar >= CAPS_FROM else None, mult) if row.notna().any() else row, axis=1)
     if small and venue in ("hl", "bn"):
         w = round_rows(w, panel["close"], venue, eq0, mult=mult)
-    if venue == "bn":   # each symbol's own MIN_NOTIONAL (BTC $50, ETH $20): a target below it is never opened live (LVB 11-28:
-        # without this small:main_bn's replay held BTC at $36 and tracked live at corr -.02; with it .79). Zeroing approximates live,
-        # which can keep an older, bigger position; disk cache only, no request.
-        mins = pd.Series({k: v["min_notional"] for k, v in venue_bn.symbol_filters(None, max_age_h=1e9).items()}).reindex(w.columns).fillna(5.0)
-        w = w.where((w.abs() * eq0 >= mins.to_numpy()) | (w == 0) | w.isna(), 0.0)
     w.loc[w.index < start_bar] = np.nan                   # flat until the live book's first rebalance bar
+    if venue == "bn":   # SPBN b (12-27): live's per-trade rule (paper.rebalance with venue_bn filters): size rounded toward zero to the
+        # symbol's step, skipped when < max(symbol MIN_NOTIONAL, band) unless closing. Replaces LVB 11-28's zeroing of sub-minimum
+        # targets, which missed the step (BTC $49 on a $500 book: 54 % of split@bn's turnover gap) and the band trims. Disk cache only.
+        filt = venue_bn.symbol_filters(None, max_age_h=1e9)
+        w = live_rule_targets(w, panel["close"], eq0, {c: filt.get(c, {}).get("min_notional", 5.0) for c in w.columns},
+                              {c: filt.get(c, {}).get("step", 0.0) for c in w.columns}, P.no_trade_frac())
     bpd = bars_per_day(panel["close"].index)
     slip = bt.slippage_model(panel["volume"], bpd)
     fee = {"bn": 0.0005, "pair": (0.0005 + bt.TAKER_FEE) / 2}.get(venue, bt.TAKER_FEE)   # pair: the two legs' mean taker fee
-    res = bt.run(w, panel["close"], panel.get("funding"), slip, band=max(MIN_ORDER[venue] / eq0, P.no_trade_frac()), fee=fee)   # LDD 11-29: live skips trades < max(min, .01 x equity)
+    res = bt.run(w, panel["close"], panel.get("funding"), slip, band=0.0 if venue == "bn" else max(MIN_ORDER[venue] / eq0, P.no_trade_frac()), fee=fee)   # LDD 11-29: live skips trades < max(min, .01 x equity)
     res.target = w   # targets incl. the last bar's rebalance (res.weights = held DURING a bar, i.e. before it)
     return res, panel
 
