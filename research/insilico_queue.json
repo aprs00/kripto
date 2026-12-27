@@ -16519,7 +16519,7 @@
    "group": "T",
    "title": "Split disaster bounds as the 2.5 % quantile of the RUNNING MIN (what health.py checks), prepared now for the 01-02 apply (due.json split_bounds_recompute)",
    "src": "SPDP c (research/is3/spdp.json, data/is3/spdp_replica.parquet), config/risk.json split_disaster, scripts/health.py, due.json",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T05:30",
    "sessions": 1,
    "added": "2026-12-27",
@@ -16551,10 +16551,16 @@
     {
      "id": "d",
      "what": "d: main_bn_disaster (base 949.78 from 11-30, bounds -10.3/-12.9/-15.4 to 12-29/01-28/02-27): how was it estimated (MBD in findings/journal); fire rate as a barrier on its replica; proposed running-min bounds for the steps after 12-29 under the same rule",
-     "status": "planned",
-     "added": "2026-12-27"
+     "status": "done",
+     "added": "2026-12-27",
+     "result": "main_bn replica (PWR config, 2025-01..2026-11-27, ann 17.8 %, vol 24.1 %): endpoint q025 -10.2/-13.0/-15.4 reproduces the in-force bounds; running-min q025 -11.3/-14.9/-17.6; 90-d staircase fire rate replica 9.3 -> 5.1 %, zero edge 16.1 -> 10.1 %, SR -1 31.1 -> 21.6 %. Added to spbr_prereg (01-28/02-27 steps -14.9/-17.6; the 12-29 step stays)",
+     "date": "2026-12-27",
+     "evidence": "spbr_d"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "both disaster clocks were estimated as 30/60/90-d endpoint quantiles but health checks them as barriers: over 90 d they fire 12-16 % (split) / 9 % (main_bn) on their own replicas instead of ~2.5-5 %. Running-min bounds pre-registered (spbr_prereg.json) under a general rule, applied by the first session on/after 01-02 (due.json); a disaster check with ~.1-.25 power vs zero edge, never a pass test",
+   "closed": "2026-12-27"
   },
   {
    "id": "S2HC",

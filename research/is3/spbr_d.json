@@ -1,0 +1,33 @@
+{
+ "n_days": 696,
+ "ann%": 17.8,
+ "vol%": 24.1,
+ "in_force": [
+  -0.103,
+  -0.129,
+  -0.154
+ ],
+ "d30": {
+  "endpoint_q025%": -10.2,
+  "runmin_q025%": -11.3
+ },
+ "d60": {
+  "endpoint_q025%": -13.0,
+  "runmin_q025%": -14.9
+ },
+ "d90": {
+  "endpoint_q025%": -15.4,
+  "runmin_q025%": -17.6
+ },
+ "proposed": [
+  -0.113,
+  -0.149,
+  -0.17600000000000002
+ ],
+ "replica_in_force_fire90%": 9.3,
+ "replica_proposed_fire90%": 5.1,
+ "zero_edge_in_force_fire90%": 16.1,
+ "zero_edge_proposed_fire90%": 10.1,
+ "sr_minus1_in_force_fire90%": 31.1,
+ "sr_minus1_proposed_fire90%": 21.6
+}

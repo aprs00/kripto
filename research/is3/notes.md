@@ -3115,3 +3115,5 @@ No chat records (refill; due.json split_bounds_recompute 01-02). SPDP c: the bou
  writes the proposal, the first session on/after 01-02 applies it (from the 60-d bound). Change my mind: if the running-min q025 is within 1 pp of the endpoint one, no change.
 SPBR a/b (spbr_a/b.json): running-min q025 d30/60/90 -10.9/-13.1/-14.7 (2023H2, the tighter window) vs in force -8.3/-9.1/-9.4 (endpoint, older replica). Over 90 d the in-force staircase fires
  12-16 % on the replica itself (zero edge 43 %, SR -1 61 %); proposed 4.5-7.3 % (zero edge 22-26 %, SR -1 38-40 %). Live now -4.9 % (min -6.4 %): far from both; apply from 01-02 (c).
+SPBR c/d: prereg spbr_prereg.json (general rule: a barrier-checked disaster bound = running-min q025). split 60/90-d -13.1/-14.7; main_bn (PWR replica reproduced) 01-28/02-27 steps -14.9/-17.6;
+ the next steps (12-29 main_bn, 12-31 split) stay. In force, the clocks fire 9-16 % by 90 d on their own replicas. CLOSED FEATURE; apply on/after 01-02 (due.json).

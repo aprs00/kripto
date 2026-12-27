@@ -66,5 +66,34 @@ def form_b():
     json.dump(out, open("research/is3/spbr_b.json", "w"), indent=1)
 
 
+def form_d():
+    """main_bn_disaster: in-force endpoint bounds (PWR 11-29) as a barrier vs running-min q025 on the same replica (PWR's rets, 2025-01..2026-11-27)."""
+    from kripto import backtest as bt, data
+    from kripto.research import default_band, venue_fee
+    from kripto.strategies import REGISTRY, _ffill_targets
+    cfg = json.load(open("config/strategies.json"))
+    p = data.load_panel("bnall", "1d"); cols = p["close"].columns
+    w = sum(a * _ffill_targets(REGISTRY[cfg[n].get("strategy", n.split("@")[0])](p, **cfg[n].get("params", {}))).reindex(columns=cols).fillna(0.0)
+            for n, a in {"flow@bn": .5, "blend_nested@bn": .5}.items()) * 1.156
+    r = bt.run(w, p["close"], p.get("funding"), bt.slippage_model(p["volume"], 1), band=default_band(), fee=venue_fee("bnall")).returns
+    x = r.loc["2025-01-01":"2026-11-27"].to_numpy()
+    rk = json.load(open("config/risk.json"))["main_bn_disaster"]
+    inforce = [float(b) for _, b in sorted(rk["bounds"])]
+    P_ = paths(x); rm = np.minimum.accumulate(P_, axis=1)
+    out = {"n_days": len(x), "ann%": round(float(x.mean() * 365 * 100), 1), "vol%": round(float(x.std() * np.sqrt(365) * 100), 1), "in_force": inforce,
+           **{f"d{h}": {"endpoint_q025%": round(float(np.quantile(P_[:, h - 1], .025)) * 100, 1), "runmin_q025%": round(float(np.quantile(rm[:, h - 1], .025)) * 100, 1)} for h in H}}
+    prop = [out[f"d{h}"]["runmin_q025%"] / 100 for h in H]
+    out["proposed"] = prop
+    for an, y in {"replica": x, "zero_edge": x - x.mean(), "sr_minus1": x - x.mean() - x.std() / np.sqrt(365)}.items():
+        pp = paths(y)
+        for bn, b in (("in_force", inforce), ("proposed", prop)):
+            fire = np.zeros(len(pp), bool)
+            for i, h in enumerate(H):
+                fire |= pp[:, (0 if i == 0 else H[i - 1]):h].min(axis=1) < b[i]
+            out[f"{an}_{bn}_fire90%"] = round(float(fire.mean()) * 100, 1)
+    print(json.dumps(out), flush=True)
+    json.dump(out, open("research/is3/spbr_d.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"a": form_a, "b": form_b}[sys.argv[1]]()
+    {"a": form_a, "b": form_b, "d": form_d}[sys.argv[1]]()

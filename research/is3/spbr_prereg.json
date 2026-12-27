@@ -14,7 +14,18 @@
     -0.147
    ]
   ],
-  "note": "the 30-d step (12-31, -8.3 %) stays as written; the replacements are the 60-/90-d steps. evidence: research/is3/spbr_a.json, spbr_b.json"
+  "note": "the 30-d step (12-31, -8.3 %) stays as written; the replacements are the 60-/90-d steps. evidence: research/is3/spbr_a.json, spbr_b.json",
+  "main_bn_disaster.bounds": [
+   [
+    "2027-01-28",
+    -0.149
+   ],
+   [
+    "2027-02-27",
+    -0.176
+   ]
+  ],
+  "main_bn_note": "SPBR d (spbr_d.json): PWR's endpoint bounds reproduced (-10.2/-13.0/-15.4 vs in force -10.3/-12.9/-15.4); running-min q025 -11.3/-14.9/-17.6; over 90 d the in-force staircase fires 9.3 % on the replica (proposed 5.1 %; zero edge 16 -> 10 %, SR -1 31 -> 22 %). The 12-29 step stays; replace the later two by the same rule, same session as the split."
  },
  "numbers": {
   "runmin_q025_2023H2": [
