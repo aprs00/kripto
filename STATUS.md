@@ -1,4 +1,4 @@
-HEALTH: OK — retro 12-27: trader hourly (last 06:07), live watcher clean (28 books, no kill, worst dd -15.7 % small:main), every ledger ran, ladder replay undiagnosed 0, nothing held back without a clause
+HEALTH: OK — review 12-27 08:25: trader hourly (last 08:03), data/collector/websockets fresh, 245 fills in 25 h, no ERROR/ALERT, live watcher 28 books no kill (worst dd -15.7 % small:main), nothing held back
 
 **Sunday retro 12-27 (no new tests, by the schedule).** Main conclusion: **no main book is closer to an edge this week**. main −5.9 %, main_bn −6.6 %, and both trade exactly as their backtests say (live vs replay corr .98/.96),
 so the losses come from the strategies in a falling month, not from bugs. The money in paper comes from three places: the funding pair (+4.1 % in 30 days, mostly funding), the delisting shorts (3 events, +50 % mean) and the ladder (resting bids, +85 bp per fill on the top-40 version).
@@ -9,7 +9,7 @@ Process: the backlog had grown to 86 KB and was cut off on read. It is now 6 KB 
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-27: corr .94–1.00 on every book since 12-07).
 
-_Updated 2026-12-27 ~07:35 UTC (Sunday retro). Detail: journal/2026-12-27.md, logs/retro/2026-12-27/summary.txt._
+_Updated 2026-12-27 ~08:35 UTC (review; body from the 07:35 Sunday retro). Detail: journal/2026-12-27.md, logs/retro/2026-12-27/summary.txt._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
