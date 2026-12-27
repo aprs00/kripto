@@ -16643,7 +16643,10 @@
     {
      "id": "a",
      "what": "a: allowed max open per slots (cap 5 + slots - 1) and the worst observed open-set mean 1-min mark low W for k30 late fills at slots 5 and 10 (paths exist), all years (a bound is not an outcome); known answer: slots 5 reproduces LE2 -58 %",
-     "status": "planned"
+     "status": "done",
+     "result": "k30 late, cap 5 rank order, marks only: W/bound h15s5 54.9/14.3, h15s10 44.2/17.9, h60s5 54.5/14.2, h60s10 61.4/24.9 % (pass by .1 pp, 2025-10-10 21:20); LE2 known answer 57.7 ok; s10 -> 1.5x headroom size 1.94 % at h60 (LE3 rule), written before any return",
+     "date": "2026-12-27",
+     "evidence": "lt40e_a"
     },
     {
      "id": "b",

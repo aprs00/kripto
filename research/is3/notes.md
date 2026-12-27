@@ -3139,3 +3139,6 @@ No chat records (refill from LT40Q c). The prereg's E2d clause = allowed n_max x
  = paths end at m 61, so W at 240 is not measurable from them: a 4-h hold through a cascade can only be bounded by a per-fill tail (LE2 per-fill min -83 %) or by new paths.
  k20 = shallower bids, more fills per crash minute (cap binds more), maybe smaller per-fill loss; k40 = deeper, fewer, bigger rebound. Marks only: never print returns (LT40Q rule).
  Expected: s5 rows pass at W <= .95 (9 x .029 x W <= .25 -> W <= .958); s10 rows pass only at W <= .616: the s10 rows are the knife-edge ones. Change my mind: W > .616 at s10.
+LT40E a (lt40e_a.json, marks only): known answer LE2 coin order h60 s5 W 57.7 % ok. Rank order (live): h15 s5 W 54.9 bound 14.3 %; h15 s10 44.2 / 17.9; h60 s5 54.5 / 14.2;
+ h60 s10 61.4 / 24.9 % (passes the 25 % kill by .1 pp, on 2025-10-10 21:20 alone; real worst simultaneous loss 17.8 %). All on that minute. s10 = no headroom: the LE3 rule (a rise in
+ exposure over live needs 1.5x headroom) applies -> if the WF picks s10, trade it at .25/(14 x W x 1.5) (h60: 1.94 %), written now, before any top-40 return exists.

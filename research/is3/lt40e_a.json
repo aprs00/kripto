@@ -1,0 +1,73 @@
+{
+ "known_answer_LE2_coin_order_h60_s5": {
+  "fills": 1839,
+  "n_max_open_seen": 9,
+  "n_max_allowed": 9,
+  "W%": 57.7,
+  "worst_minute": "2025-10-10 21:20:00+00:00",
+  "n_open_then": 5,
+  "worst_sum_units": -2.886,
+  "worst_sum_minute": "2025-10-10 21:20:00+00:00",
+  "bound%": 15.1,
+  "pass": true,
+  "W_max_to_pass%": 95.8,
+  "seen_loss%": 8.4
+ },
+ "k30_h15_s5": {
+  "fills": 1877,
+  "n_max_open_seen": 9,
+  "n_max_allowed": 9,
+  "W%": 54.9,
+  "worst_minute": "2025-10-10 21:21:00+00:00",
+  "n_open_then": 6,
+  "worst_sum_units": -3.294,
+  "worst_sum_minute": "2025-10-10 21:21:00+00:00",
+  "bound%": 14.3,
+  "pass": true,
+  "W_max_to_pass%": 95.8,
+  "seen_loss%": 9.6
+ },
+ "k30_h15_s10": {
+  "fills": 2167,
+  "n_max_open_seen": 14,
+  "n_max_allowed": 14,
+  "W%": 44.2,
+  "worst_minute": "2025-10-10 21:21:00+00:00",
+  "n_open_then": 10,
+  "worst_sum_units": -4.415,
+  "worst_sum_minute": "2025-10-10 21:21:00+00:00",
+  "bound%": 17.9,
+  "pass": true,
+  "W_max_to_pass%": 61.6,
+  "seen_loss%": 12.8
+ },
+ "k30_h60_s5": {
+  "fills": 1839,
+  "n_max_open_seen": 9,
+  "n_max_allowed": 9,
+  "W%": 54.5,
+  "worst_minute": "2025-10-10 21:20:00+00:00",
+  "n_open_then": 5,
+  "worst_sum_units": -2.725,
+  "worst_sum_minute": "2025-10-10 21:20:00+00:00",
+  "bound%": 14.2,
+  "pass": true,
+  "W_max_to_pass%": 95.8,
+  "seen_loss%": 7.9
+ },
+ "k30_h60_s10": {
+  "fills": 2142,
+  "n_max_open_seen": 14,
+  "n_max_allowed": 14,
+  "W%": 61.4,
+  "worst_minute": "2025-10-10 21:20:00+00:00",
+  "n_open_then": 10,
+  "worst_sum_units": -6.14,
+  "worst_sum_minute": "2025-10-10 21:20:00+00:00",
+  "bound%": 24.9,
+  "pass": true,
+  "W_max_to_pass%": 61.6,
+  "seen_loss%": 17.8
+ },
+ "note": "late k30 fills (e2_k-30 + lt40_fills, paths to m 61): h240 not measurable from these paths (form b)"
+}
