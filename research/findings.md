@@ -30,12 +30,12 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - fspread_hold: funding capture with hysteresis (X1b, 2026-11-10) → ALIVE (incubation 2026-11-27, main@pair; edge decaying)
 - L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs (audited 2026-12-27: holds)
 - Minute-bar ideas from the library: flow, absorption, sweeps, BTC leader-lag, breadth, activity spikes, extreme-move fades (event study, 2026-11-10) → DEAD at taker costs…
-- weekend_revert: fade the weekend move back to Friday's CME close (InSilico R21, bn 1h BTC+ETH, 2026-11-11) → DEAD (see second pass: three fade formulations)
+- weekend_revert: fade the weekend move back to Friday's CME close (InSilico R21, bn 1h BTC+ETH, 2026-11-11) → DEAD (see second pass: three fade formulations) (audited 202…
 - range_retest: bid the old range high after a breakout, target one average candle (InSilico R19, bnm 1m, 10 coins, 2026-11-11) → DEAD (three forms: trade-through fills be…
 - lshock: liquidation fade on 1-minute bars (InSilico R5, bnm 1m, 2026-11-11/12) → OPEN (tail-event effect; not a candidate)
 - Calendar claims (InSilico R22–R24, descriptive, BTC+ETH 1h 2020–26, 2026-11-11) → nothing tradable at taker costs
-- tsize_capit: daily trade-size capitulation, all size buckets net negative → long (InSilico R1, bnts 1d BTC/ETH/SOL, 2026-11-12) → DEAD on Binance (see second pass)
-- mousetrap: failed break of the range low, small trades sold / large bought (InSilico R4, bnts 5m BTC/ETH/SOL, 2026-11-12) → DEAD (see second pass: three formulations)
+- tsize_capit: daily trade-size capitulation, all size buckets net negative → long (InSilico R1, bnts 1d BTC/ETH/SOL, 2026-11-12) → DEAD on Binance (see second pass) (audi…
+- mousetrap: failed break of the range low, small trades sold / large bought (InSilico R4, bnts 5m BTC/ETH/SOL, 2026-11-12) → DEAD (see second pass: three formulations) (a…
 - Profile / auction levels: prior POC, value area, single prints, 80% rule (InSilico R15–R17, 2026-11-15) → DEAD as mechanical level rules; R14 relabelled OPEN 2026-11-22
 - Trade-size buckets as capitulation / exhaustion (InSilico R1–R2, 2026-11-15) → DEAD on Binance; OPEN (weak) on the author's venue type; R3 relabelled OPEN 2026-11-22
 - One-voiced buying at a 1-day high continues (opposite of R3; BTC/ETH/SOL 5-min, 2026-11-15) → real, below costs (a feature, not a book)
@@ -487,12 +487,12 @@ Not tested: order-book imbalance (needs the L2 stream, W1) and thin coins (bigge
 > research/insilico_rules.md (definitions, sources, data map). Five were pre-registered (batch 2026-11-11-insilico.json) and tested on
 > Binance with Binance VIP0 costs (taker 5 bp + slippage, maker 2 bp); intraday ones in the order engine kripto/events.py.
 
-### weekend_revert: fade the weekend move back to Friday's CME close (InSilico R21, bn 1h BTC+ETH, 2026-11-11) → DEAD (see second pass: three fade formulations)
+### weekend_revert: fade the weekend move back to Friday's CME close (InSilico R21, bn 1h BTC+ETH, 2026-11-11) → DEAD (see second pass: three fade formulations) (audited 2026-12-27: holds)
 WF OOS −0.46 / 6.2y, grid med −0.43, 0/6 >0, worst −0.42. Negative BEFORE costs in both eras (to 2022 −0.31, 2023+ −0.41); only 2021,
 the year the author wrote it, was positive (+20–56%). Price touches Friday's level by Monday's close in just 42% of ≥1% gaps. Since 2023
 BTC weekend moves CONTINUE into Monday (fade −88 bp/trade, t −3.4, n=128; ETH −10, n.s.): seen after the fact on one coin, not a strategy.
 
-### range_retest: bid the old range high after a breakout, target one average candle (InSilico R19, bnm 1m, 10 coins, 2026-11-11) → DEAD (three forms: trade-through fills below; the touch itself is followed by ±1 bp; at profile levels real = placebo, second pass)
+### range_retest: bid the old range high after a breakout, target one average candle (InSilico R19, bnm 1m, 10 coins, 2026-11-11) → DEAD (three forms: trade-through fills below; the touch itself is followed by ±1 bp; at profile levels real = placebo, second pass) (audited 2026-12-27: holds)
 WF OOS −34, 0/8 >0. 91,782 trades: 57.5% winners, gross −1.9 bp, cost 5.9 bp, net −7.8 bp per trade, the same in both eras and all coins.
 84% of breakouts do come back to the level, but the candle after the touch closes ±1 bp from it and reaches +1 ATR only 23–26% of the
 time. With trade-through fills the bid is hit when price is going through. A touch-fill version would be unverifiable on paper.
@@ -509,14 +509,14 @@ Friday after the US close (R22): +7–19 bp/4h, t ≤ 1.5, no different from Mon
 volatility, but a drift of +5–9 bp/h, t 2.3–3.6 in BOTH eras on both coins; below a taker round trip (≈ 13 bp). Use: timing of buys
 the books make anyway (backlog E2), not a book. September / Santa / lunar claims: ≤ 6 observations each, untestable.
 
-### tsize_capit: daily trade-size capitulation, all size buckets net negative → long (InSilico R1, bnts 1d BTC/ETH/SOL, 2026-11-12) → DEAD on Binance (see second pass)
+### tsize_capit: daily trade-size capitulation, all size buckets net negative → long (InSilico R1, bnts 1d BTC/ETH/SOL, 2026-11-12) → DEAD on Binance (see second pass) (audited 2026-12-27: holds)
 WF OOS 0.18 / 6.2y (grid med 0.58, 12/12 >0, worst 0.47), but the grid is long-only crypto: holding the three coins is 0.96. Chosen config
 (12 bins, hold 1d): to 2022 +1.25, **2023+ +0.24**; 2021 alone made +138%. Forward returns after all-negative days never beat all days with
 t > 2 in both eras; with the author's 7 buckets "all negative" is 17–30% of days on Binance and BTC did WORSE after them (−84 bp/3d to 2022).
 The claimed asymmetry is real the other way: all-POSITIVE days are followed by gains (BTC +68 bp/3d excess; shorting them −0.94) = flow
 continuation, already traded as `flow`. Binance USDT-M ≠ BitMEX (author: "exchange sensitive"); HL version waits for `tsz` data (TSZ-HL).
 
-### mousetrap: failed break of the range low, small trades sold / large bought (InSilico R4, bnts 5m BTC/ETH/SOL, 2026-11-12) → DEAD (see second pass: three formulations)
+### mousetrap: failed break of the range low, small trades sold / large bought (InSilico R4, bnts 5m BTC/ETH/SOL, 2026-11-12) → DEAD (see second pass: three formulations) (audited 2026-12-27: holds)
 WF OOS −2.92 / 5.2y, 0/12 >0. Chosen (8h low, 2× volume): 916 trades, 22% winners, gross −3.5 bp, cost 13 bp, net −16.5 bp (t −4.4), same
 in both eras. Without the size condition (control): 12,240 trades, gross −1.2 bp: the small/large split adds nothing. Shorts mirror: −2.4 bp.
 Agrees with the 11-10 minute study (sweeps of the 4h range: ≈ 0). Not tested: range bars and resting-order absorption (need ticks / L2).

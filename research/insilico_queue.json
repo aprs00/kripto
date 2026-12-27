@@ -16866,6 +16866,46 @@
    "verdict": "OPEN",
    "reason": "descriptive: the max-in-sample refit pick under-delivers its grid average in 9/9 good grids (median -.16, correlated); a general DSR-on-the-traded-record rule is for a retro to weigh, not applied here",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "DLA3",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16) next pair: tsize_capit (R1) and mousetrap (R4), read in full incl. second passes",
+   "src": "findings tsize_capit, Trade-size buckets second pass, mousetrap, Mousetrap at real levels; backlog 16",
+   "status": "closed",
+   "due": "2026-12-27T15:27",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: tsize_capit: idea vs translation; the opposite sign (one-voiced flow continues) is traded as flow; author's venue (Bybit literal rule +77 bp t 1.6) and HL tsz status",
+     "status": "done",
+     "result": "tsize_capit: literal rule on his venue (Bybit +77 bp t 1.6, n 92) + 5 Binance forms opposite sign = flow continuation (flow@bn live); HL tsz waits 2027-06 -> HOLD DEAD on BN",
+     "date": "2026-12-27",
+     "evidence": "dla3"
+    },
+    {
+     "id": "b",
+     "what": "b: mousetrap: three formulations incl. real vs placebo levels; is the residual (generic dip bounce after reclaiming a low) the ladder's mechanism already",
+     "status": "done",
+     "result": "mousetrap: 3 forms, real level = placebo (+34 vs +23 bp): generic dip bounce, which the ladder takes in its extreme form -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla3"
+    },
+    {
+     "id": "c",
+     "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
+     "status": "done",
+     "result": "audit marks in 4 findings headers, backlog 16 next pair = profile levels R15-17, spike_high_short",
+     "date": "2026-12-27",
+     "evidence": "dla3"
+    }
+   ],
+   "added": "2026-12-27",
+   "verdict": "DEAD",
+   "reason": "audit: tsize_capit tested literally on the author's venue type and 5 ways on Binance (mirror = flow, live); mousetrap real = placebo levels (generic dip bounce, the ladder's mechanism in stronger form)",
+   "closed": "2026-12-27"
   }
  ]
 }

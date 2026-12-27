@@ -1,0 +1,10 @@
+{"item": "DLA3 dead-list audit 2026-12-27",
+ "tsize_capit": {"read": "findings tsize_capit (R1 11-12) + 'Trade-size buckets as capitulation' second pass (11-15, 5 formulations + Bybit literal rule) + TSZ-HL backlog 10",
+   "idea_vs_translation": "tested as the author's literal rule on his venue type (Bybit inverse BTCUSD: fires 4.5 % of days, next 3 d +130 vs +54 bp, excess +77, t 1.6, n 92, never significant) and five Binance formulations, all with the opposite sign",
+   "mirror": "one-voiced flow continues = the flow@bn book (live); nothing untested on Binance",
+   "open_angle": "HL native trade sizes (tsz, our collection): W2R 12-22 MDE .08, next look ~2027-06 (backlog 10)",
+   "verdict": "HOLD DEAD on Binance; OPEN (weak) on the author's venue type stays as written"},
+ "mousetrap": {"read": "findings mousetrap (R4 11-12) + 'Mousetrap at real levels' (11-15) + M5 range bars (11-25)",
+   "formulations": "rolling n-bar low with and without the size split (WF -2.92), yesterday's low (real +34 bp/24 h vs placebo +23), failed breaks of highs: three",
+   "residual": "reclaiming ANY broken low -> generic dip bounce; the ladder buys the extreme version of that bounce (30 sigma, forced selling) and is live: covered, in its stronger form",
+   "verdict": "HOLD DEAD"}}

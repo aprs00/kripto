@@ -3156,3 +3156,4 @@ No chat records (from LT40R: pick 1.75 vs grid avg 2.60). Every WF refits by max
  'winner's curse' of WF refits). Unstated: re-runs of the same strategy/dataset are not independent (dedupe by strategy x dataset, newest); mixed-sign grids average to ~0 by construction (exclude);
  grids with 1 config have gap 0. This is descriptive evidence about our tooling, no decision for any strategy in this session (HARD RULE 5). Change my mind: median gap >= 0 -> no case.
 SELX (selx.json): good grids 9/9 pick < grid avg (median -.16); ladder40 -.86 largest. Reading for a retro: DSR on the traded rule's record (ladder@bn trades frozen k30h60s5). No gate change.
+DLA3 (dla3.json): tsize_capit and mousetrap HOLD DEAD (literal rule on his venue t 1.6; mirror = flow; mousetrap = generic dip bounce, placebo-equal).
