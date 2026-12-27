@@ -16636,7 +16636,7 @@
    "group": "T",
    "title": "E2d stress table for every config the LT40-WF may pick (top-40 cap 5, .029): allowed max open, worst observed mean mark low of the open set, bound vs the 25 % kill; marks only, NO returns",
    "src": "research/is3/lt40wf_prereg.json E2d_stress_at_pick; findings LE2/LE3/LT40O; is3_e2risk.account_path, e2_paths + lt40_paths (late k30)",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T15:11",
    "sessions": 1,
    "forms": [
@@ -16651,15 +16651,24 @@
     {
      "id": "b",
      "what": "b: k20 and k40: build minute paths for the late fills (ranks 1-40) or bound W by the k30 per-fill p1 / min with the batch sizes those k allow; table of 18 configs: n_max, W, bound, pass at 25 %",
-     "status": "planned"
+     "status": "done",
+     "result": "18-config table on the WF's non-late fills (241-min paths): s5 all pass at 2.9 % (11.9-18.8 %); s10 15.4-29.2 %, k20h60/h240s10 and k30h240s10 fail at 2.9 %; size_if_picked (LE3 1.5x for s10) 1.65-2.75 %; LAB 06-02 single-fill W 72 % kept (conservative convention); marks only",
+     "date": "2026-12-27",
+     "evidence": "lt40e_b"
     },
     {
      "id": "c",
      "what": "c: write the table into lt40wf_prereg.json (E2d_table) so the research session reads its pick's row; no top-40 return printed anywhere",
-     "status": "planned"
+     "status": "done",
+     "result": "E2d_table + size rule written into lt40wf_prereg.json before any top-40 return",
+     "date": "2026-12-27",
+     "evidence": "lt40wf_prereg"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "FEATURE",
+   "reason": "E2d stress for every possible LT40-WF pick precomputed (marks only): s5 configs pass at the live 2.9 %, s10 configs need 1.65-2.75 % (LE3 headroom); research session reads its pick's row",
+   "closed": "2026-12-27"
   },
   {
    "id": "DLA2",

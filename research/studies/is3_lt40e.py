@@ -24,10 +24,11 @@ def row(t, P, hold, slots, order):
     x = x.groupby("time", sort=True, group_keys=False).head(CAP)
     k = RK.kept(x, slots=slots, hold=hold)
     s = open_marks(k, P, hold)
-    n_allowed = slots - 1 + CAP
+    n_allowed = max(slots - 1 + CAP, int(s.n.max()))     # a position is still marked in its exit minute while new fills arrive: seen can exceed slots - 1 + cap
     W = abs(float(s["mean"].min()))
     return {"fills": int(len(k)), "n_max_open_seen": int(s.n.max()), "n_max_allowed": n_allowed, "W%": round(W * 100, 1),
             "worst_minute": str(s["mean"].idxmin()), "n_open_then": int(s.loc[s["mean"].idxmin(), "n"]),
+            "W_n>=5%": round(abs(float(s.loc[s.n >= 5, "mean"].min())) * 100, 1) if (s.n >= 5).any() else None,
             "worst_sum_units": round(float(s["sum"].min()), 3), "worst_sum_minute": str(s["sum"].idxmin()),
             "bound%": round(n_allowed * SIZE * W * 100, 1), "pass": n_allowed * SIZE * W <= KILL,
             "W_max_to_pass%": round(KILL / (n_allowed * SIZE) * 100, 1), "seen_loss%": round(abs(float(s["sum"].min())) * SIZE * 100, 1)}
@@ -79,7 +80,30 @@ def build_paths():
 OUT_P = RK.OUT / "lt40e_paths.parquet"
 
 
+def form_b():
+    """18-config table on the WF's own (non-late) fills: cap 5 rank order, slot rule with the config's hold, W over minutes 0..hold. Marks only."""
+    from research.studies import is3_e2 as E
+    bd, P = E.bands(), pd.read_parquet(OUT_P)
+    out = {}
+    for k in (20, 30, 40):
+        t = E.fills(k, "top40")
+        t = t[t.depth <= t.coin.map(bd).fillna(0.15)].reset_index(drop=True).reset_index(names="fid")
+        Pk = P[P.k == k]
+        t = t[t.fid.isin(set(Pk.fid.unique()))]
+        for hold in (15, 60, 240):
+            for slots in (5, 10):
+                r = row(t, Pk, hold, slots, "rank")
+                out[f"k{k}_h{hold}_s{slots}"] = r
+                print(k, hold, slots, r["n_max_open_seen"], r["W%"], r["bound%"], r["pass"], r["worst_minute"], flush=True)
+    worst = max(out.values(), key=lambda r: r["bound%"])
+    res = {"table": out, "n_pass": sum(r["pass"] for r in out.values()), "worst_row_bound%": worst["bound%"],
+           "rule": "pass if n_max_allowed x .029 x W <= 25 %; LE3: a config allowing more exposure than live (s10) trades at .25 / (n_max x W x 1.5) if picked"}
+    for r in out.values():
+        r["size_if_picked%"] = round(min(2.9, 25 / (r["n_max_allowed"] * r["W%"] / 100 * (1.5 if r["n_max_allowed"] > 9 else 1.0))), 2)
+    json.dump(res, open("research/is3/lt40e_b.json", "w"), indent=1)
+
+
 if __name__ == "__main__" and sys.argv[1] == "paths":
     build_paths()
 elif __name__ == "__main__":
-    {"a": form_a}[sys.argv[1]](*sys.argv[2:])
+    {"a": form_a, "b": form_b}[sys.argv[1]](*sys.argv[2:])

@@ -25,10 +25,143 @@
   "other venue": "none: no HL minute history (as ladder@bn)",
   "evidence_file": "research/gate_evidence.json 'ladder40@bn' with source = the registry line"
  },
- "E2d_stress_at_pick": "allowed max open = slots - 1 + cap 5 (s5 -> 9, s10 -> 14). Bound = max_open x 0.029 x W, W = worst observed mean 1-min mark low of an open set = 0.58 (LE2 top-40 cap 5, 2025-10-10); if the pick has slots 10, recompute W on the late-k30 paths (e2_paths + lt40_paths, is3_lt40.form_d machinery with slots 10) and use the worse. PASS if bound <= 25 % (the kill). s5: 15.1 %; s10: 23.5 % at W .58 (no headroom: a W above .616 fails)",
+ "E2d_stress_at_pick": "read the pick's row in E2d_table (supersedes the W .58 estimate; LT40E). Gate decision unchanged; live size = the row's size_if_picked",
  "decision": "every clause passes + E2d pass -> ladder40@bn to incubation and main_bn's ladder sleeve moves from ladder@bn to ladder40@bn at the pick's config (no-unwritten-hold-back rule); ladder@bn keeps its shadow. Any clause fails -> ladder40 stays a candidate shadow (LT40S forward disaster check continues), reason in findings. No re-run with another grid, size or cap (HARD RULE 5).",
  "not_a_reason_to_hold": "LT40S's 80-fill forward clause has no power (sd ~1,180 bp/fill): it is a disaster veto only",
  "never": "do NOT run `is3_e2 dry top40` before the registered wf: it prints the OOS numbers unregistered (a peek)",
  "dsr_family_written": "research/dsr_family.json 'ladder40@bn' written in LT40Q c BEFORE any top-40 WF number (30 queue items naming ladder/LT40; HLL* on HL data counted to stay conservative)",
- "data_hole": "2026-10-28 missing in the minute archives (17 coin-days): accepted, can only drop fills"
+ "data_hole": "2026-10-28 missing in the minute archives (17 coin-days): accepted, can only drop fills",
+ "E2d_table": {
+  "source": "LT40E b 2026-12-27 (research/is3/lt40e_b.json, marks only, the WF's own non-late fills, cap 5 rank order, paths 0..hold, all years)",
+  "rule": "bound = n_max (max of slots-1+cap and seen) x .029 x W (worst open-set mean mark low) <= 25 %. A pick with slots 10 (more exposure than live s5) trades at size_if_picked = .25/(n_max x W x 1.5) (LE3 headroom rule); s5 picks trade at .029",
+  "rows": {
+   "k20_h15_s5": {
+    "n_max": 10,
+    "W%": 41.1,
+    "bound%": 11.9,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k20_h15_s10": {
+    "n_max": 16,
+    "W%": 37.9,
+    "bound%": 17.6,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.75
+   },
+   "k20_h60_s5": {
+    "n_max": 9,
+    "W%": 72.0,
+    "bound%": 18.8,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k20_h60_s10": {
+    "n_max": 14,
+    "W%": 72.0,
+    "bound%": 29.2,
+    "pass_at_2.9": false,
+    "size_if_picked%": 1.65
+   },
+   "k20_h240_s5": {
+    "n_max": 9,
+    "W%": 72.0,
+    "bound%": 18.8,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k20_h240_s10": {
+    "n_max": 14,
+    "W%": 72.0,
+    "bound%": 29.2,
+    "pass_at_2.9": false,
+    "size_if_picked%": 1.65
+   },
+   "k30_h15_s5": {
+    "n_max": 10,
+    "W%": 47.9,
+    "bound%": 13.9,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k30_h15_s10": {
+    "n_max": 15,
+    "W%": 45.9,
+    "bound%": 20.0,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.42
+   },
+   "k30_h60_s5": {
+    "n_max": 9,
+    "W%": 67.1,
+    "bound%": 17.5,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k30_h60_s10": {
+    "n_max": 14,
+    "W%": 58.8,
+    "bound%": 23.9,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.02
+   },
+   "k30_h240_s5": {
+    "n_max": 9,
+    "W%": 66.8,
+    "bound%": 17.4,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k30_h240_s10": {
+    "n_max": 14,
+    "W%": 67.0,
+    "bound%": 27.2,
+    "pass_at_2.9": false,
+    "size_if_picked%": 1.78
+   },
+   "k40_h15_s5": {
+    "n_max": 9,
+    "W%": 48.8,
+    "bound%": 12.7,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k40_h15_s10": {
+    "n_max": 14,
+    "W%": 54.3,
+    "bound%": 22.1,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.19
+   },
+   "k40_h60_s5": {
+    "n_max": 9,
+    "W%": 68.2,
+    "bound%": 17.8,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k40_h60_s10": {
+    "n_max": 14,
+    "W%": 58.1,
+    "bound%": 23.6,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.05
+   },
+   "k40_h240_s5": {
+    "n_max": 9,
+    "W%": 67.9,
+    "bound%": 17.7,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.9
+   },
+   "k40_h240_s10": {
+    "n_max": 14,
+    "W%": 58.8,
+    "bound%": 23.9,
+    "pass_at_2.9": true,
+    "size_if_picked%": 2.02
+   }
+  },
+  "summary": "all 9 s5 rows pass at 2.9 % (bound 11.9-18.8 %); s10 rows trade at 1.65-2.75 %; k20 h60/h240 s10 and k30 h240 s10 fail at 2.9 % (29.2/27.2 %)"
+ }
 }

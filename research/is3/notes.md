@@ -3143,3 +3143,7 @@ LT40E a (lt40e_a.json, marks only): known answer LE2 coin order h60 s5 W 57.7 % 
  h60 s10 61.4 / 24.9 % (passes the 25 % kill by .1 pp, on 2025-10-10 21:20 alone; real worst simultaneous loss 17.8 %). All on that minute. s10 = no headroom: the LE3 rule (a rise in
  exposure over live needs 1.5x headroom) applies -> if the WF picks s10, trade it at .25/(14 x W x 1.5) (h60: 1.94 %), written now, before any top-40 return exists.
 DLA2 (dla2.json): weekend_revert mirror = friday_follow (failed FF1/FF2), Sunday fade W3 failed; range_retest = adverse selection (M5), not the ladder's mechanism. Both HOLD DEAD.
+LT40E b (lt40e_b.json): 241-min paths for the WF's own non-late fills (k20/30/40: 5,347/2,097/997, 282 s, 1.35 GB). Seen open can exceed slots-1+cap by the exit minute -> n_max = max(both).
+ All s5 rows pass at 2.9 % (11.9-18.8 %); s10 rows 15.4-29.2 %, three fail (k20 h60/h240 29.2: LAB 2026-06-02 single fill -72 % mark sets W, W n>=5 54 %; k30 h240 27.2). Every worst minute = 2025-10-10 21:20/21 except LAB.
+ Non-late k30 h60 s5 (the live config) W 67.1 vs late 54.5: on 10-10 the on-time fills sat deeper into the crash. size_if_picked per row (LE3 1.5x for s10) 1.65-2.75 %.
+LT40E c: E2d_table written into lt40wf_prereg.json; the research session reads its pick's row. No top-40 return computed anywhere in LT40Q/LT40E.
