@@ -16421,7 +16421,7 @@
    "title": "Ladder breadth: surge coins (30d/180d $vol > 2) beyond rank 40 as extra ladder quotes (LTN untried use) - precheck, data, explore",
    "src": "findings LTN (12-26), LT40 (12-01), research/studies/ltn.py, is3_lt40.py, data/is3/k1m_top, backlog F1 LTNB",
    "status": "todo",
-   "due": "2026-12-27T04:50",
+   "due": "2026-12-27T04:40",
    "sessions": 0,
    "forms": [
     {
@@ -16456,7 +16456,7 @@
    "title": "BN tracker fidelity: live per-symbol MIN_NOTIONAL + step rounding vs live_vs_backtest's flat $5 band (split@bn / main_bn turnover live .57-.66 x replay)",
    "src": "SPDP b (research/is3/spdp_b.json), scripts/live_vs_backtest.py MIN_ORDER, kripto/paper.py rebalance (effective_min, step), kripto/venue_bn.py filters",
    "status": "todo",
-   "due": "2026-12-27T04:50",
+   "due": "2026-12-27T04:40",
    "sessions": 1,
    "forms": [
     {
@@ -16497,7 +16497,7 @@
     }
    ],
    "added": "2026-12-27",
-   "defer_why": "a3 next session (budget); b (step rounding in replay) waits for a3"
+   "defer_why": "b: replay rounds to step + skips < max(min, band) like paper.rebalance (+ known-answer test); c research side"
   }
  ]
 }

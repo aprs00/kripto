@@ -9,6 +9,7 @@ Nothing is proven profitable yet.
 _Updated 2026-12-27 ~01:45 UTC (review called by the watchdog; books table from the 12-26 06:40 research). Detail: journal/2026-12-27.md._
 
 **Watch:** the \$1,000 split (split@hl + split@bn) is -5.4 % after 25 days against its -8.3 % disaster bound on 12-31 (a review trigger, not a stop). InSilico item SPDP prepares that read: where the loss came from and whether the replica would have lost the same.
+InSilico pass 3: 1,229 of 1,311 forms done, 383 of 388 items closed. 12-27 SPDP: the split's -4.9 % is the market (a BTC long through an 18.6 % BTC fall = 3/4 of it; the replay lost -4.2 %), a 1-in-8 chance of touching the 12-31 bound, decision rule written. The bound fires 6-9 % of the time by luck (checked daily, estimated for day 30): it gets recomputed after 12-31. Best new lead: ladder fills on volume-surge coins ranked 41-100 earn +244 bp (t 4.0, 2021-24 explore) vs +56 for non-surge coins of the same ranks; crash-day risk check next, then a frozen confirm.
 
 **Live paper cannot prove an edge in months:** a true Sharpe-1 book is still negative over 60 days about 1 time in 3. Live shows whether the books trade as their backtests say (12-22: corr .82–.99 on every book).
 

@@ -3089,3 +3089,4 @@ SPBN a3: where both trade, sizes match (.99 / .93); replay-only = 302 small trim
 LTNB b (ltnb_b_explore.json): surge 41-100 +244 bp n 426 (t 4.0, top-3 .31, 3 of 4 years +; 2022 n 3) vs non-surge 41-100 +56 (t 1.9) and surge 21-40 +224: surge = the
  ladder's best class at every rank band. No within-surge dose. Next (c): E2d with the extra quotes sharing the 5/min cap on crash minutes (2021-05-19, 2024-01-03, 2025-10-10 style) BEFORE any prereg.
  Unchecked: one fill printed bar by bar (frozen code, same as LT40; do it in c).
+ LTNB hand-check: EGLD 2024-01-03 12:01 (rank 60, surge 3.1): bid 63.66 = 12:00 close x (1-.0376), low 60.54 through by > 30 bp, close +60 60.26 -> -5.34 % vs stored -5.44 (10 bp ref convention). A crash-day fill: exactly E2d's case.
