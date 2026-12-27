@@ -16383,7 +16383,10 @@
     {
      "id": "b",
      "what": "b: pace -> date the 250-order class count is reached per venue; if no tool counts it, add it to the F2HI script (retro_ledgers.sh) and research/due.json; if > 2027-06, say the clause is unreachable and write the shortest reachable rule (power from F2W's class se)",
-     "status": "planned"
+     "status": "done",
+     "result": "f2p_pair_maker now writes f2s_class_counts (counts only, known-answer test tests/test_f2s_counts.py); HL run 03:13: 34 ge / 111 lt, 1.5/day -> 250 at 2027-05-20 (reachable, < 2027-06); BN (form a pace 5.9/day) ~2027-01-18; prereg written to research/is3/f2s_prereg.json (rule unchanged from 12-04 text); due.json f2s_bn_250 / f2s_hl_250; retro_ledgers.sh already runs both ledgers",
+     "date": "2026-12-27",
+     "evidence": "f2sp_b"
     },
     {
      "id": "c",

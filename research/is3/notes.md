@@ -3058,3 +3058,10 @@ No chat records (refill; due.json split_disaster_30d 12-31). SPW bound -8.3 % = 
  Change my mind: one leg/name > 50 % of the loss, or live cost ratio > 1.5, or corr < .8.
 SPDP a (spdp_a.json): pair -$48.9 (-4.9 %); HL -39.7 (price), BN -9.1 (price -27, funding +17.9). BTC long -36.9 = 76 % of net in an 18.6 % BTC drop (60.5k -> 49.3k);
  XTEN (HL) / EVAA (BN) listing shorts -15 each; ladder ~0; worst-3 days -55.6 > net (spread). split@hl -7.9 % = main -3.6 % x scale. Market, not a leg fault.
+
+## F2SP maker half-spread filter pace (think-through 03:1x UTC 12-27, before any run)
+No chat records (refill). F2s prereg (backlog F2, 12-04; library N17): judge on orders posted after 12-04, half-spread = (mid-limit)/mid for mk books, main-book fills' slip for the replay;
+ at >= 250 orders in the >= 1.5 bp class adopt if class saves > max(2, 1.3 se) AND beats < 1.5 by > 2 bp. No file holds the prereg and no retro line counts it (F2HI's fault again).
+ Unstated: (i) slip_bps of a paper fill is the MODEL's half-spread estimate (book at fill), not the post-time spread: two definitions in one class; (ii) BTC/ETH sit at ~0.01 bp -> the
+ >= 1.5 class is the thin names only, maybe 30 % of orders -> 250 may be months away; (iii) counts only, no mean read (prereg). Expected: BN class share ~35 %, HL ~50 %; 250 at BN ~02, HL ~04.
+F2SP b: f2s_class_counts in f2p_pair_maker (+test); HL 34 ge, ETA 2027-05-20; BN ~01-18; prereg file f2s_prereg.json; due.json lines.

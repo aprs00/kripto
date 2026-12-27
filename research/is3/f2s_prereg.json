@@ -1,0 +1,14 @@
+{
+ "id": "F2s",
+ "frozen": "2026-12-04 (backlog F2 text, library N17); file written 2026-12-27 F2SP, rule unchanged",
+ "sample": "orders posted after 2026-12-04T11:00Z: distinct replayed orders of the main books + their shadow components (F2H distinct-order rule; mk books = same trades, not added)",
+ "half_spread": "fill slip_bps (paper model) of the replayed order; mk books' (mid-limit)/mid agrees (corr .96, F2SP a)",
+ "classes": {
+  "ge": ">= 1.5 bp",
+  "lt": "< 1.5 bp"
+ },
+ "verdict_at": "per venue >= 250 orders in the ge class",
+ "adopt_if": "ge-class notional-weighted saving > max(2, 1.3 se) AND ge-class saving - lt-class saving > 2 bp",
+ "otherwise": "no filter (maker everywhere stays judged by F2H's 500 rule)",
+ "no_early_read": "counts only before the verdict count (scripts: f2p_pair_maker f2s_class_counts)"
+}

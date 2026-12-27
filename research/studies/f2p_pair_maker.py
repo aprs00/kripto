@@ -114,6 +114,21 @@ def power(d: pd.DataFrame, ns=(60, 120, 250, 500), reps=3000) -> dict:
     return out
 
 
+def f2s_counts(d: pd.DataFrame, f: pd.DataFrame, since, now, cut=1.5, n_need=250) -> dict:
+    """F2SP (insilico 12-27): COUNTS ONLY of the F2s prereg classes (research/is3/f2s_prereg.json): the half-spread at the order = the
+    fill's paper slip_bps (corr .96 with the mk books' (mid-limit)/mid); per venue n >= cut and < cut, pace per day, ETA of n_need. No means."""
+    m = d.merge(f[["ts", "book", "coin", "slip_bps"]], on=["ts", "book", "coin"], how="left")
+    t0 = pd.Timestamp(since, tz="UTC") if since else f.ts.min()
+    days = max((now - t0).total_seconds() / 86400, 1e-9)
+    out = {}
+    for v, x in m.groupby("venue"):
+        n = int((x.slip_bps >= cut).sum())
+        pace = n / days
+        out[v] = {"ge": n, "lt": int((x.slip_bps < cut).sum()), "no_slip": int(x.slip_bps.isna().sum()), "per_day": round(pace, 2),
+                  "eta": (now + pd.Timedelta(days=(n_need - n) / pace)).date().isoformat() if 0 < pace and n < n_need else (None if n < n_need else "reached")}
+    return out
+
+
 def load(books, since=None):
     con = sqlite3.connect(ROOT / "state" / "paper.db")
     f = pd.read_sql(f"select ts, book, coin, size, px, mid, slip_bps, reason from fills where book in ({','.join('?' * len(books))})", con, params=list(books))
@@ -147,7 +162,8 @@ def main():
     out = {"spec": __doc__.split("\n")[1].strip(), "fills": int(len(f)), "replayed": int(len(d)),
            "all": summary(d), "by_venue": {v: summary(x) for v, x in d.groupby("venue")},
            "by_book": {b: summary(x) for b, x in d.groupby("book")},
-           "power_12_03_rule": power(d) if len(d) > 20 else None, "since": a.since, "run": now.isoformat(timespec="seconds")}
+           "power_12_03_rule": power(d) if len(d) > 20 else None, "since": a.since,
+           "f2s_class_counts": f2s_counts(d, f, a.since, now) if len(d) else None, "run": now.isoformat(timespec="seconds")}
     out["build"] = bool(out["all"].get("saving_bp_per_unit", 0) > 1.5 and out["all"].get("maker_share_notional", 0) >= .7
                         and (out["all"].get("day_t") or 0) > 1)
     print(json.dumps(out, indent=1))
