@@ -16716,27 +16716,39 @@
    "group": "T",
    "title": "Run the pre-registered LT40-WF (research/is3/lt40wf_prereg.json): one registered walk_forward ladder/bntop40_1m, robust block and E2d row at the pick, gate evidence; the live sleeve switch is the research session's",
    "src": "backlog 1 LT40-WF (claimed 12-27 15:20Z), lt40wf_prereg.json, LT40Q, LT40E",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-27T15:19",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: known answers first (dry top20, counts top40 = lt40q_b), then is3_e2 wf top40 ONCE (registers); no re-run with any other grid/size/cap",
-     "status": "planned"
+     "status": "done",
+     "result": "known answers ok (E2a 1.939/1.88, counts = lt40q_b); ONE registered WF ladder/bntop40_1m 15:20:03Z: pick OOS 1.749, +7.9 %/yr at 2.9 %, mdd -6.0 %, all years +, grid avg 2.60, median 2.25, 18/18 > 0, DSR .84 (N 98); stress cost2x 1.63",
+     "date": "2026-12-27",
+     "evidence": "lt40r"
     },
     {
      "id": "b",
      "what": "b: robust top40 at chosen_today (late fills for its k: build -k if k != 30), E2d row from the prereg table, dsr at N = stored n_trials + ladder40 family forms (held_back)",
-     "status": "planned"
+     "status": "done",
+     "result": "robust at pick k30 h240 s10: base 2.62, 2x 2.49, late 2.57, drop6/12 2.54/2.45 -> worst 2.45; E2d row 27.2 % at 2.9 % (size_if_picked 1.78); same-N check: top-20 DSR .97 vs top-40 .84",
+     "date": "2026-12-27",
+     "evidence": "lt40r"
     },
     {
      "id": "c",
      "what": "c: gate_evidence.json ladder40@bn + scripts.held_back; write the decision per the prereg (pass -> research session moves main_bn's sleeve; fail -> candidate stays, reason)",
-     "status": "planned"
+     "status": "done",
+     "result": "gate_evidence ladder40@bn; held_back: fails DSR>0.9 only -> stays candidate shadow, sleeve stays ladder@bn; diagnosis = WF selection (pick < grid avg by .86) not edge; no re-run",
+     "date": "2026-12-27",
+     "evidence": "lt40r"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "OPEN",
+   "reason": "registered top-40 WF fails only DSR (.84 < .9 at N 98; top-20 .97 at the same N): every config beats top-20's grid (avg 2.60 vs 2.19) but the max-in-sample refit picked s10/h240 configs that under-delivered (pick 1.75); ladder40 stays a forward shadow, no re-run",
+   "closed": "2026-12-27"
   },
   {
    "id": "LT40T",

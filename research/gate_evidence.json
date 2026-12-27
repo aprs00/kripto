@@ -29,5 +29,16 @@
   "cost_ratio": 0.757,
   "k_source": "FOD 2026-12-23, written before any confirm number: T6P pre-registered two signal forms (x and dx) before the explore; the confirm test is x's IC t, so k=2 (t >= 2.24). The money form (T6D hold3, ADV < 5M, Binance) was picked among ~20 viewed book cells: clause 3 is only a > 0 veto, so report its confirm t next to the k=22 bar (3.06) as information, never as the test.",
   "source": "T6C fills confirm_pass/confirm_t (form a) and money_1x/2x/ex3 (form c at 10 and 20 bp per unit, ex 3 best days); POSR tracker fills live_corr / cost_ratio; live days from the shadow book's first fill"
+ },
+ "ladder40@bn": {
+  "pick": 1.75,
+  "grid_avg": 2.6,
+  "dsr": 0.84,
+  "worst": 2.45,
+  "grid_med": 2.25,
+  "other": null,
+  "source": "registry.jsonl 2026-12-27T15:20:03Z walk_forward ladder/bntop40_1m (LT40R insilico 12-27, prereg research/is3/lt40wf_prereg.json): pick 1.749, oos_grid_avg 2.604, grid median 2.25, 18/18 > 0, dsr 0.8415 at n_trials 98; worst 2.45 = is3_e2 robust top40 30 240 10 (research/is3/lt40r_robust.json); years/n_trials from the same line (DSRC recount)",
+  "years": 5.18,
+  "n_trials": 98
  }
 }

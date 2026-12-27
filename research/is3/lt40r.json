@@ -1,0 +1,68 @@
+{
+ "item": "LT40R",
+ "registry_ts": "2026-12-27T15:20:03Z",
+ "oos": {
+  "sharpe": 1.749,
+  "cagr": 0.0793,
+  "vol": 0.0442,
+  "max_dd": -0.0596,
+  "dsr": 0.8415,
+  "n_trials": 98,
+  "years": 5.18
+ },
+ "grid_avg": 2.604,
+ "grid_median": 2.25,
+ "grid_frac_positive": 1.0,
+ "oos_by_year": {
+  "2021": 0.0055,
+  "2022": 0.043,
+  "2023": 0.0971,
+  "2024": 0.0719,
+  "2025": 0.0746,
+  "2026": 0.1085
+ },
+ "stress_sr": {
+  "cost2x": 1.63,
+  "small200": 1.78,
+  "small200_cost2x": 1.66
+ },
+ "chosen_today": {
+  "from": "2026-10-02",
+  "k": 30,
+  "hold": 240,
+  "slots": 10,
+  "is_sr": 2.66,
+  "oos_sr": -2.78
+ },
+ "robust": {
+  "universe": "top40",
+  "params": {
+   "k": 30,
+   "hold": 240,
+   "slots": 10,
+   "cap": 5,
+   "size": 0.029
+  },
+  "base": 2.62,
+  "cost2x": 2.49,
+  "late": 2.57,
+  "drop6": 2.54,
+  "drop12": 2.45,
+  "small200": 2.68,
+  "n_fills": 1389,
+  "worst": 2.45
+ },
+ "top20_same_N": {
+  "sharpe": 1.939,
+  "dsr": 0.9735,
+  "n_trials": 99
+ },
+ "top40_same_N_dry": {
+  "sharpe": 1.749,
+  "dsr": 0.8409
+ },
+ "E2d_pick_row": "k30_h240_s10: bound 27.2 % at 2.9 % (fails), size_if_picked 1.78 %",
+ "held_back": "ladder40@bn fails DSR>0.9 only (pick 1.75, grid avg 2.60, DSR .84, worst 2.45, grid med 2.25)",
+ "verdict": "gate FAIL on DSR; ladder40@bn stays a candidate shadow (LT40S); main_bn sleeve stays ladder@bn. No re-run (HARD RULE 5).",
+ "diagnosis": "selection, not edge: all 18 top-40 configs (1.69-2.62 full sample) beat or match top-20's grid, grid avg 2.60 vs 2.19, but the max-in-sample-SR refit chose s10/h240 configs in 18 of 32 folds that delivered less OOS; pick < grid avg by .86 (top-20 by .25). Same N: top-20 .97 vs top-40 .84"
+}
