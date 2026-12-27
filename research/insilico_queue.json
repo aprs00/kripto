@@ -16589,6 +16589,34 @@
      "status": "planned"
     }
    ]
+  },
+  {
+   "id": "LT40Q",
+   "prio": 1.1,
+   "group": "T",
+   "title": "LT40-WF prep (backlog 1, Track 1 top item): make is3_e2 run the top-40 capped ladder at .029 size, known-answer + data coverage + frozen prereg, so the research session only runs the WF",
+   "src": "backlog item 1 LT40-WF, findings LT40/LT40O, research/studies/is3_e2.py (E2a WF bntop20_1m, registry line 1666), is3_lt40.py, data/is3/top40_universe.parquet, data/is3/k1m_top",
+   "status": "todo",
+   "due": "2026-12-27T13:30",
+   "sessions": 0,
+   "added": "2026-12-27",
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: parametrize is3_e2 (universe top20|top40, cap/min 5, per-order size .029 as LT40O) WITHOUT changing top20 output: known-answer = top20 mode reproduces the 11-23 E2a OOS SR 1.939 / grid median 1.88 in a dry-run that does NOT log_trial; add a test or an assert",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: coverage of data/is3/k1m_top for every point-in-time top-40 coin-day 2021-08..2026-12 (missing share per year; >= 95 % or name the holes and fetch via the existing downloader), plus peak RAM / wall time of one config (nice 19, < 2 GB)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write research/is3/lt40wf_prereg.json: dataset name bntop40_1m, the E2a 18-config grid unchanged, cap 5/min, size .029, the held_back clauses it must pass, E2d stress at the pick; command line for the research session. Do NOT run the WF here (it is the research session's 1 WF, claim tag on backlog item 1)",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
