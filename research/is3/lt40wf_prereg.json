@@ -1,0 +1,28 @@
+{
+ "item": "LT40Q c (insilico 2026-12-27), for backlog 1 LT40-WF; written before any top-40 WF number exists",
+ "hypothesis": "the live ladder rule on Binance volume ranks 1-40 with <= 5 new fills per minute (volume-rank order) passes the design.md 4 incubation gate as a walk-forward, so it can replace ladder@bn as main_bn's sleeve",
+ "dataset": "bntop40_1m = is3_e2 universe mode top40: top_universe (ranks 1-20) + top40_universe (ranks 21-40), causal 30-d volume rank, 1-min klines (klines_1m, is3/k1m, is3/k1m_top)",
+ "fills": "is3_e2 events (non-late, the code E2a used) per k: top-20 = ladtop_x/c/v (k30), e2_k20, e2_k40; ranks 21-40 = e2t40_k20/k30/k40 (built LT40Q b). One bar late (robust): e2_k-30 + e2t40_k-30 (= lt40_fills, same function); other k: `is3_e2 build -<k> 1` and `build -<k> 1 top40` first",
+ "rule_order": "PERCENT_PRICE band filter, then cap 5 new fills per minute in (time, rank, coin) order, then the slot rule (fills of a minute taken while open < slots)",
+ "grid": "E2a's 18 configs UNCHANGED: k 20/30/40 x hold 15/60/240 x slots 5/10",
+ "size_per_order": 0.029,
+ "cost": "7 bp round trip (2 maker + 5 taker) + per-day slip (events.slip_per_day), as E2a",
+ "window": "2021-01-01 .. 2026-11-01, train 240 d, test 60 d, pick = max in-sample SR (E2a); P&L booked on the fill day",
+ "commands": [
+  "git pull --rebase; claim backlog 1 ([claimed ...]) and push",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 dry top40      # unregistered sanity print (counts per k; must show cap drops > 0)",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 wf top40       # THE one WF; registers walk_forward ladder/bntop40_1m -> data/is3/e2_wf_top40.json",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 robust top40 <k> <hold> <slots>   # at chosen_today (the WF's pick); worst of base/2x/late/drop6/drop12"
+ ],
+ "clauses_held_back": {
+  "pick>0.8": "min(oos sharpe, oos_grid_avg) > 0.8",
+  "DSR>0.9": "DSR of the OOS record with N = the WF's stored n_trials + every DONE form of the ladder family (DSRC). Write research/dsr_family.json 'ladder40@bn' = ladder@bn's items + the queue items naming ladder/LT40 (30 ids at 12-27 incl. LT40, LT40O, LTNB, LT40Q)",
+  "worst>0": "robust.worst of the pick (command 4) > 0",
+  "grid med>0": "median of the 18 full-sample SRs > 0",
+  "other venue": "none: no HL minute history (as ladder@bn)",
+  "evidence_file": "research/gate_evidence.json 'ladder40@bn' with source = the registry line"
+ },
+ "E2d_stress_at_pick": "allowed max open = slots - 1 + cap 5 (s5 -> 9, s10 -> 14). Bound = max_open x 0.029 x W, W = worst observed mean 1-min mark low of an open set = 0.58 (LE2 top-40 cap 5, 2025-10-10); if the pick has slots 10, recompute W on the late-k30 paths (e2_paths + lt40_paths, is3_lt40.form_d machinery with slots 10) and use the worse. PASS if bound <= 25 % (the kill). s5: 15.1 %; s10: 23.5 % at W .58 (no headroom: a W above .616 fails)",
+ "decision": "every clause passes + E2d pass -> ladder40@bn to incubation and main_bn's ladder sleeve moves from ladder@bn to ladder40@bn at the pick's config (no-unwritten-hold-back rule); ladder@bn keeps its shadow. Any clause fails -> ladder40 stays a candidate shadow (LT40S forward disaster check continues), reason in findings. No re-run with another grid, size or cap (HARD RULE 5).",
+ "not_a_reason_to_hold": "LT40S's 80-fill forward clause has no power (sd ~1,180 bp/fill): it is a disaster veto only"
+}
