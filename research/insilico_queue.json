@@ -16906,6 +16906,46 @@
    "verdict": "DEAD",
    "reason": "audit: tsize_capit tested literally on the author's venue type and 5 ways on Binance (mirror = flow, live); mousetrap real = placebo levels (generic dip bounce, the ladder's mechanism in stronger form)",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "DLA4",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16) next pair: profile / auction levels (R15-R17) and spike_high_short (R8), read in full",
+   "src": "findings Profile / auction levels, P1/R14, M7, spike_high_short, standing lesson log returns flatter shorts; backlog 16",
+   "status": "closed",
+   "due": "2026-12-27T15:29",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: profile levels: three formulations on held-out samples + P1 (R14) + M7; the never-coded P5 (levels as a filter for slow books): worth a form?",
+     "status": "done",
+     "result": "profile levels: 3 forms x 4 samples + P1 + M7 all placebo-equal; P5 filter never coded, prior low (levels = placebo everywhere) -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla4"
+    },
+    {
+     "id": "b",
+     "what": "b: spike_high_short: median real, simple mean ~0, funding; untested filter use (exclude spike-high coins from main books' long legs): prior and focus",
+     "status": "done",
+     "result": "spike_high_short: median real, simple mean -80/-4 bp, funding; filter use untested but ~0 expected today and a momentum variant (focus) -> HOLD DEAD, not queued",
+     "date": "2026-12-27",
+     "evidence": "dla4"
+    },
+    {
+     "id": "c",
+     "what": "c: verdicts, audit marks, backlog 16 next pair",
+     "status": "done",
+     "result": "audit marks, findings entry, backlog 16 next pair",
+     "date": "2026-12-27",
+     "evidence": "dla4"
+    }
+   ],
+   "added": "2026-12-27",
+   "verdict": "DEAD",
+   "reason": "audit: profile levels placebo-equal in every form/sample (P5 filter prior low); spike_high_short mean ~0 in simple returns after funding, filter use ~0 expected",
+   "closed": "2026-12-27"
   }
  ]
 }

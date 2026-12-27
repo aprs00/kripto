@@ -421,3 +421,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DSRL ladder@bn's deflated-Sharpe trial count made complete: FEATURE. Counting every related experiment honestly, the live ladder still clears the bar comfortably (0.967 vs 0.9; it would take ~590 more such experiments to fall below).
 * SELX walk-forward selector: OPEN. When every config in a grid is good, re-picking the in-sample best every 60 days scored below simply averaging the grid in 9 of 9 cases. Whether the gate should judge the rule a book actually trades is a question for a Sunday retro.
 * DLA3 dead-list audit (tsize_capit, mousetrap): both stay DEAD. The trade-size rule was tested exactly as written on the author's own kind of venue, and the mousetrap is just the ordinary dip bounce, which the ladder already trades better.
+* DLA4 dead-list audit (profile levels, spike_high_short): both stay DEAD.

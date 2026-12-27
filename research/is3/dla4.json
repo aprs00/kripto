@@ -1,0 +1,9 @@
+{"item": "DLA4 dead-list audit 2026-12-27",
+ "profile_levels": {"read": "findings Profile / auction levels (R15-17, 11-15, P2d correction 11-24), P1/R14 gap fill (11-24, reverse holds: volume memory), M7 delta at price + exact profiles (11-25)",
+   "formulations": "single prints (48-49 % vs placebo 51-52 %), first touch of POC/VAH/VAL (= fake level), 80 % rule (resolved-only 37.2 vs 38.9 %, random walk), each on explore + 3 held-out samples; plus P1 and M7",
+   "untested": "P5 levels as a filter for the slow books: never coded; prior low because levels react like placebo levels at every distance and bar type (M5, M7)",
+   "verdict": "HOLD DEAD"},
+ "spike_high_short": {"read": "findings spike_high_short (R8, 11-15), standing lesson 'event studies in log returns flatter shorts'",
+   "why_dead": "median lag real (log -170/-374 bp per 10 d) but simple-return excess -80 / -4 bp (right tail), shorts pay funding -34..-90 %/yr, costs 7 %/yr; WF bnall -.44, HL -.26",
+   "untested": "as a filter: drop volume-spike-high coins from main books' long legs. Expected effect = the simple mean, -80 bp (2020-23) / -4 bp (2024-26) per 10 d on a few names: near zero today; also a momentum-book variant (focus reset stops those). Not queued",
+   "verdict": "HOLD DEAD as a trade; filter use noted, prior low"}}
