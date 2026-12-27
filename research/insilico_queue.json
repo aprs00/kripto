@@ -16512,6 +16512,62 @@
    "verdict": "FEATURE",
    "reason": "BN turnover gap = BTC step rounding (54 %) + band trims the replay made and live skips; no live fault. live_vs_backtest now replays live's per-trade rule: wcorr .60-.64 -> .95-.99, turnover ratio .57-.66 -> .83-.85, replay cost no longer overstated 2x",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "SPBR",
+   "prio": 1.2,
+   "group": "T",
+   "title": "Split disaster bounds as the 2.5 % quantile of the RUNNING MIN (what health.py checks), prepared now for the 01-02 apply (due.json split_bounds_recompute)",
+   "src": "SPDP c (research/is3/spdp.json, data/is3/spdp_replica.parquet), config/risk.json split_disaster, scripts/health.py, due.json",
+   "status": "todo",
+   "due": "2026-12-27T05:30",
+   "sessions": 0,
+   "added": "2026-12-27",
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: on the stored replica (spdp_replica.parquet; 2025-26 and 2023H2 windows, overlapping start days), the 2.5 % quantile of the running min of cum return by day 30/60/90 vs the endpoint quantile now in force (-8.3/-9.1/-9.4); also with today's replica vol (25.7 %) scaled",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: power of the barrier bounds: P(fire by d90) if the true edge is 0 and if it is -1 SR (replica mean shifted), vs false alarm 2.5 % at the true edge; a bound with no power is a disaster check only (write so)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the proposed risk.json bounds + a general rationale (any running-barrier disaster bound is estimated as a barrier quantile; not strategy-specific) into research/is3/spbr_prereg.json, to be applied by the first session on/after 01-02 (never while live is near it, SPDP rule); test that health.py reads the same structure",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "S2HC",
+   "prio": 1.5,
+   "group": "T",
+   "title": "small:main_bn deployed share vs replica at >= 30 live days (S2H 12-01 first 4 days .52 < replica p10 .57)",
+   "src": "backlog S2HC, research/is3/s2h_ac.json, research/studies/is3_s2h.py, scripts/twin_deployed.py, BNY step x price",
+   "status": "todo",
+   "due": "2026-12-28T08:00",
+   "sessions": 0,
+   "added": "2026-12-27",
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: rerun is3_s2h on >= 30 live days: small:main_bn and small:main daily deployed share vs the replica's 2025-26 p10/p50; median and share of days below p10",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if below p10: replica minimum = live step x price (effective_min, BNY) instead of MIN_NOTIONAL; does live fall inside the corrected band? (a tool fault, not a live one, if yes)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: since SPBN b the tracker replays the per-trade rule: live_vs_backtest --main small:main_bn row (corr, turn, cost) as the cross-check; one hand-checked day of positions vs minimums",
+     "status": "planned"
+    }
+   ]
   }
  ]
 }
