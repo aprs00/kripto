@@ -16472,6 +16472,12 @@
      "id": "c",
      "what": "c: the research side of the same gap: at $500 / $1,000 the BN books cannot hold BTC/ETH finely (step $49 / $20+): tracking error vs the WF in return terms (weight error x asset vol), and whether split@bn should round BTC like round_min_books (SMXB) instead of skipping",
      "status": "planned"
+    },
+    {
+     "id": "a2",
+     "what": "a2: alts' remaining ~45 % of the gap: per-coin replay vs live trade count and size by day for UNI/HYPE/EVAA (hourly live steps vs 4-h replay bars; caps; group band transfers) - name the second cause before any fix",
+     "status": "planned",
+     "added": "2026-12-27"
     }
    ],
    "added": "2026-12-27"
