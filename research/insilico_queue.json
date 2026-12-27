@@ -16833,27 +16833,39 @@
    "group": "T",
    "title": "WF selector: across every stored walk-forward result, pick OOS SR minus grid-average OOS SR (is max-in-sample selection systematically worse than the grid?); general evidence only, no strategy decision",
    "src": "research/results/*.json (oos, oos_grid_avg, n_configs), data/is3/e2_wf*.json, LT40R (pick 1.75 vs avg 2.60), design.md 4 min(pick, grid avg) clause",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-27T15:23",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: table of all WF results with n_configs > 1 and oos_grid_avg: gap = pick - avg, share < 0, median, by dataset; dedupe re-runs of the same config",
-     "status": "planned"
+     "status": "done",
+     "result": "15 deduped WFs with a grid avg (27 of 98 log it): median gap pick-avg -.01, 60 % < 0; good grids (avg > .8) 9/9 < 0, median -.16 (correlated bnall books); ladder40 -.86 largest",
+     "date": "2026-12-27",
+     "evidence": "selx"
     },
     {
      "id": "b",
      "what": "b: is the gap larger where the whole grid is positive (selection noise among good configs) vs mixed grids; dose: gap vs grid SR dispersion",
-     "status": "planned"
+     "status": "done",
+     "result": "all-positive grids median -.08 (82 % < 0) vs others +.32 (n 4, sign flips with mixed grids, as expected); dose by grid size only suggestive (two 18-config ladder WFs have the biggest gaps)",
+     "date": "2026-12-27",
+     "evidence": "selx"
     },
     {
      "id": "c",
      "what": "c: write the general reading (no gate change in this session; HARD RULE 5): either 'no systematic gap' or a rule-free rationale for a retro to consider",
-     "status": "planned"
+     "status": "done",
+     "result": "reading written (selx.json): refit winner's curse among good grids; DSR clause is on the pick, but ladder@bn trades a frozen config; rule-free option for a retro = DSR on the record of the rule live trades, same N; no gate change, no promotion by it this session",
+     "date": "2026-12-27",
+     "evidence": "selx"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "OPEN",
+   "reason": "descriptive: the max-in-sample refit pick under-delivers its grid average in 9/9 good grids (median -.16, correlated); a general DSR-on-the-traded-record rule is for a retro to weigh, not applied here",
+   "closed": "2026-12-27"
   }
  ]
 }

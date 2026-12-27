@@ -1,0 +1,190 @@
+{
+ "item": "SELX",
+ "source": "registry walk_forward lines with oos_grid_avg (27 of 98; field logged since ~11-15), n_configs >= 2, deduped newest per strategy x dataset (15)",
+ "all": {
+  "n": 15,
+  "median_gap": -0.014,
+  "share_neg": 0.6
+ },
+ "all_positive_grids": {
+  "n": 11,
+  "median_gap": -0.083,
+  "share_neg": 0.82
+ },
+ "good_grids_avg_gt_0.8": {
+  "n": 9,
+  "median_gap": -0.159,
+  "share_neg": 1.0,
+  "note": "9/9 pick < grid avg; not independent (tsmom/xsmom/xsmom_k/carry/carry_trend share bnall 2021-26)"
+ },
+ "largest_gap": "ladder bntop40_1m -0.855 (LT40R); ladder bntop20_1m -0.248",
+ "dose": "gap grows with grid size/dispersion in the two ladder WFs (18 configs) more than in the 4-6-config grids; too few rows for a curve",
+ "reading": "Among grids where every config is good, max-in-sample refitting costs OOS Sharpe (winner's curse), so the DSR clause computed on the pick penalises strategies with uniformly good grids. Also: ladder@bn live trades a FROZEN config (k30 h60 s5), not the WF's refits, so the pick's DSR is not the record of what trades. A rule-free option for a retro: compute the DSR clause on the OOS record of the rule the live book trades (the refit pick, or the grid-average ensemble if that is what trades), with the same N. No gate change here (HARD RULE 5); no strategy may be promoted by it in the session that writes it.",
+ "rows": [
+  [
+   "2026-11-15",
+   "spike_high_short",
+   "hl_1d",
+   8,
+   -0.263,
+   -0.27,
+   0.007,
+   0.0,
+   -0.428
+  ],
+  [
+   "2026-11-15",
+   "spike_high_short",
+   "bnall_1d",
+   8,
+   -0.437,
+   -0.859,
+   0.422,
+   0.0,
+   -0.752
+  ],
+  [
+   "2026-11-15",
+   "friday_follow",
+   "bn_1h",
+   4,
+   1.064,
+   1.147,
+   -0.083,
+   1.0,
+   0.977
+  ],
+  [
+   "2026-11-19",
+   "friday_follow",
+   "bn100_1h",
+   4,
+   0.776,
+   0.611,
+   0.165,
+   1.0,
+   0.471
+  ],
+  [
+   "2026-11-23",
+   "ladder",
+   "bntop20_1m",
+   18,
+   1.939,
+   2.187,
+   -0.248,
+   1.0,
+   1.88
+  ],
+  [
+   "2026-11-25",
+   "xsmom_k",
+   "bnall_1d",
+   8,
+   0.987,
+   1.264,
+   -0.277,
+   1.0,
+   1.03
+  ],
+  [
+   "2026-11-25",
+   "xsmom",
+   "bnall_1d",
+   12,
+   1.271,
+   1.43,
+   -0.159,
+   1.0,
+   1.159
+  ],
+  [
+   "2026-11-25",
+   "flow",
+   "bnall_1d",
+   12,
+   1.448,
+   -15.673,
+   17.121,
+   0.5,
+   -0.429
+  ],
+  [
+   "2026-11-25",
+   "listing_short",
+   "bnall_1d",
+   9,
+   0.809,
+   0.638,
+   0.171,
+   1.0,
+   0.387
+  ],
+  [
+   "2026-11-25",
+   "tsmom",
+   "bnall_1d",
+   12,
+   0.792,
+   1.222,
+   -0.43,
+   1.0,
+   0.943
+  ],
+  [
+   "2026-11-25",
+   "sunday_fade",
+   "bn100_1h",
+   4,
+   0.438,
+   0.225,
+   0.213,
+   0.75,
+   0.281
+  ],
+  [
+   "2026-11-26",
+   "carry_trend",
+   "bnall_1d",
+   6,
+   1.443,
+   1.458,
+   -0.015,
+   1.0,
+   1.337
+  ],
+  [
+   "2026-11-26",
+   "carry",
+   "bnall_1d",
+   12,
+   1.296,
+   1.31,
+   -0.014,
+   1.0,
+   1.26
+  ],
+  [
+   "2026-11-27",
+   "fspread_hold",
+   "pair_1d",
+   6,
+   5.662,
+   5.664,
+   -0.002,
+   1.0,
+   7.174
+  ],
+  [
+   "2026-12-27",
+   "ladder",
+   "bntop40_1m",
+   18,
+   1.749,
+   2.604,
+   -0.855,
+   1.0,
+   2.25
+  ]
+ ]
+}

@@ -3149,3 +3149,10 @@ LT40E b (lt40e_b.json): 241-min paths for the WF's own non-late fills (k20/30/40
 LT40E c: E2d_table written into lt40wf_prereg.json; the research session reads its pick's row. No top-40 return computed anywhere in LT40Q/LT40E.
 LT40R (lt40r.json): ONE registered WF ladder/bntop40_1m: pick 1.749 (+7.9 %/yr at 2.9 %, mdd -6.0 %), grid avg 2.60, median 2.25, 18/18 +, robust worst 2.45; DSR .84 < .9 -> gate FAIL. Same N: top-20 .97. Cause: refit selection (pick-avg gap .86 vs .25), not edge. Candidate shadow stays.
 DSRL (dsrl.json): ladder@bn family +10 items (32 forms) -> 65 forms, DSR .967; all-in .948; bar at N ~729. Excluded list written in dsr_family.json.
+
+## SELX WF selector gap (think-through 15:2x UTC 12-27, before any run)
+No chat records (from LT40R: pick 1.75 vs grid avg 2.60). Every WF refits by max in-sample SR every 60 d; the gate uses min(pick, grid avg) for one clause but DSR on the pick only.
+ If the selector is noise among good configs, pick - avg < 0 on average (selection costs return: chasing the hot config, mean reversion of config rank). The prior is that it does (a known
+ 'winner's curse' of WF refits). Unstated: re-runs of the same strategy/dataset are not independent (dedupe by strategy x dataset, newest); mixed-sign grids average to ~0 by construction (exclude);
+ grids with 1 config have gap 0. This is descriptive evidence about our tooling, no decision for any strategy in this session (HARD RULE 5). Change my mind: median gap >= 0 -> no case.
+SELX (selx.json): good grids 9/9 pick < grid avg (median -.16); ladder40 -.86 largest. Reading for a retro: DSR on the traded rule's record (ladder@bn trades frozen k30h60s5). No gate change.
