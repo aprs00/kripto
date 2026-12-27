@@ -16340,7 +16340,7 @@
    "group": "T",
    "title": "Split disaster pre-read (due 12-31, -8.3 % bound): live split@hl+split@bn -5.4 % at 25 d, dd -8.1 %: where the loss is, and is it inside the replica's spread",
    "src": "risk.json split_disaster (SPW 12-01, research/is3/spw.json), research/due.json split_disaster_30d, scripts.ledger_decomp, scripts.live_vs_backtest --main",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T01:36",
    "sessions": 1,
    "forms": [
@@ -16355,7 +16355,10 @@
     {
      "id": "b",
      "what": "b: live_vs_backtest --main --since 2026-12-01 for split@hl/split@bn: corr, return gap, turnover and cost ratio; if corr >= .9 and |gap| < 3 pp the loss is the market (replica would have lost the same), else name the fault and fix it",
-     "status": "planned"
+     "status": "done",
+     "result": "since 12-02: split@hl corr .99 (live -8.72 vs replay -7.94, cost .126 vs .202 %, turn 2.11/1.84); split@bn corr .89 (-1.77 vs -.54), turn 2.77 vs 4.86, wcorr .57. Pair -5.2 vs replay -4.2: the market. BN corr < .9 = 12-04..06 crash at the 00:00 boundary booked a day apart (diffs -.88/+2.89/-1.88); BN turnover gap = live per-symbol MIN_NOTIONAL + step (BTC step 9 = 10 % of 00: 1 BTC fill vs 11 on HL) vs replay's flat $5: tracker overtrades, favourable to live -> item SPBN",
+     "date": "2026-12-27",
+     "evidence": "spdp_b"
     },
     {
      "id": "c",
@@ -16366,7 +16369,10 @@
      "evidence": "spdp"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "OPEN",
+   "reason": "split -4.9 % at 25 d is the market (BTC long -36.9 of -48.9 in an 18.6 % fall; replica -4.2 %), percentile 8-9, P(cross -8.3 by 12-31) ~12 %; bound is a barrier estimated as an endpoint (false alarm 6-9 %) and tighter than today's replica: decision rule for 12-31 in spdp.json, recompute bounds as running-min quantiles from the 60-d bound; BN tracker per-symbol minimum gap -> SPBN",
+   "closed": "2026-12-27"
   },
   {
    "id": "F2SP",
@@ -16434,6 +16440,34 @@
     {
      "id": "c",
      "what": "c: E2d with the extra quotes counted together with the live ladder's open fills (worst observed -56 % mean on 2025-10-10, cap 5/min shared): what share of slots they take on crash minutes; if explore passes, prereg the confirm 2024-26 as a ladder40-style forward shadow, never a size increase",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "SPBN",
+   "prio": 1.4,
+   "group": "T",
+   "title": "BN tracker fidelity: live per-symbol MIN_NOTIONAL + step rounding vs live_vs_backtest's flat $5 band (split@bn / main_bn turnover live .57-.66 x replay)",
+   "src": "SPDP b (research/is3/spdp_b.json), scripts/live_vs_backtest.py MIN_ORDER, kripto/paper.py rebalance (effective_min, step), kripto/venue_bn.py filters",
+   "status": "todo",
+   "due": "2026-12-27T03:30",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: from fills + targets: per symbol, live trades skipped or rounded vs the replay's trades since 12-02 (BTC/ETH/step-heavy names); share of the replay's turnover and cost that comes from trades live could not make; hand-check one BTC day",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if > 50 % of the gap: make the replay use venue_bn filters (min_notional + step, effective_min) as live does, in the same commit as a known-answer test; rerun --main split@bn/main_bn: turn ratio -> ~1, corr",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: the research side of the same gap: at $500 / $1,000 the BN books cannot hold BTC/ETH finely (step $49 / $20+): tracking error vs the WF in return terms (weight error x asset vol), and whether split@bn should round BTC like round_min_books (SMXB) instead of skipping",
      "status": "planned"
     }
    ],

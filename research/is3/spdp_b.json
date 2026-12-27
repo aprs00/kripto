@@ -1,0 +1,37 @@
+{
+ "since": "2026-12-02",
+ "split@hl": {
+  "corr": 0.99,
+  "ret_live": -8.72,
+  "ret_bt": -7.94,
+  "turn": [
+   2.11,
+   1.84
+  ],
+  "cost": [
+   0.126,
+   0.202
+  ]
+ },
+ "split@bn": {
+  "corr": 0.89,
+  "ret_live": -1.77,
+  "ret_bt": -0.54,
+  "turn": [
+   2.77,
+   4.86
+  ],
+  "cost": [
+   0.181,
+   0.341
+  ],
+  "wcorr": 0.57
+ },
+ "pair_live_vs_replay": [
+  -5.2,
+  -4.2
+ ],
+ "bn_corr_cause": "12-04..12-06 crash at the 00:00 boundary: daily diffs -0.88/+2.89/-1.88 pp, same fall booked a day apart; other days |diff| < .7",
+ "bn_turnover_cause": "live skips trades < symbol MIN_NOTIONAL and rounds to step (BTC .001 = $49 = 10 % of a $500 book: 1 BTC fill live vs 11 on HL); replay uses a flat $5 band -> replay overtrades (cost .341 vs .181). Tracker fidelity gap, favourable to live; not the loss",
+ "verdict": "loss = market (replica would have lost ~the same)"
+}

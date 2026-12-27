@@ -110,5 +110,44 @@ def fetch(which, dry="0"):
     print("FETCH DONE", which, flush=True)
 
 
+def build(which):
+    """Fills with the frozen LT40/E2 rule (k=30 one-bar-late, 30 bp through, h60) on the coin-days of `which`, exchange band filter as lt40_fills."""
+    from research.studies import is3_e2 as E
+    u = pd.read_parquet(UNI)
+    u = u[u["rank"] > 40]
+    x = u[u.surge > 2] if which == "surge" else base_sample(u)
+    jobs = [(c, E.LO, E.HI, g[["day", "rank", "age"]], -30) for c, g in x.groupby("coin")]
+    out = []
+    for j in jobs:
+        try:
+            out.append(E.one_k(j))
+        except Exception as e:                                       # coin with no minute file
+            print("skip", j[0], type(e).__name__, flush=True)
+    t = pd.concat([o for o in out if len(o)]).sort_values(["time", "coin"]).reset_index(drop=True)
+    lim = t.coin.map(E.bands()).fillna(0.15)
+    t = t[t.depth <= lim].reset_index(drop=True)
+    t = t.merge(u[["day", "coin", "surge"]], on=["day", "coin"], how="left")
+    t.to_parquet(OUT / f"ltnb_fills_{which}.parquet")
+    print(which, len(t), "fills", t.coin.nunique(), "coins", flush=True)
+
+
+def form_b(sample="explore"):
+    from research.studies import is3_lt40 as L4
+    lo, hi = {"explore": ("2021-01-01", "2024-12-31"), "confirm": ("2025-01-01", "2026-10-31")}[sample]
+    s = pd.read_parquet(OUT / "ltnb_fills_surge.parquet")
+    u = pd.read_parquet(UNI)
+    b40 = L4.lt40_fills().merge(u[["day", "coin", "surge"]], on=["day", "coin"], how="left")
+    out = {"sample": sample, "surge_41_100": L4.per_fill(s, lo, hi),
+           "base_i_surge_21_40": L4.per_fill(b40[b40.surge > 2], lo, hi),
+           "ref_nonsurge_21_40": L4.per_fill(b40[~(b40.surge > 2)], lo, hi)}
+    if sample == "explore":
+        b = pd.read_parquet(OUT / "ltnb_fills_base.parquet")
+        out["base_ii_nonsurge_41_100_30pct"] = L4.per_fill(b, lo, hi)
+        dose = pd.cut(s.surge, [2, 3, 5, 1e9])
+        out["dose_surge"] = {str(k): L4.per_fill(g, lo, hi) for k, g in s.groupby(dose, observed=True)}
+    json.dump(out, open(f"research/is3/ltnb_b_{sample}.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"a": form_a, "fetch": fetch}[sys.argv[1]](*sys.argv[2:])
+    {"a": form_a, "fetch": fetch, "build": build, "b": form_b}[sys.argv[1]](*sys.argv[2:])
