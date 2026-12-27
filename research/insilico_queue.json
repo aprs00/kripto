@@ -16421,7 +16421,7 @@
    "title": "Ladder breadth: surge coins (30d/180d $vol > 2) beyond rank 40 as extra ladder quotes (LTN untried use) - precheck, data, explore",
    "src": "findings LTN (12-26), LT40 (12-01), research/studies/ltn.py, is3_lt40.py, data/is3/k1m_top, backlog F1 LTNB",
    "status": "todo",
-   "due": "2026-12-27T03:11",
+   "due": "2026-12-27T04:20",
    "sessions": 0,
    "forms": [
     {
@@ -16443,7 +16443,8 @@
      "status": "planned"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "defer_why": "is3-ltnb unit builds fills (338 coins ~20 min) then explore b -> research/is3/ltnb_b_explore.json"
   },
   {
    "id": "SPBN",
