@@ -16629,6 +16629,62 @@
    "verdict": "FEATURE",
    "reason": "LT40-WF reduced to one pre-registered command: is3_e2 top40 mode + counts/robust/dry, E2a and E2b known answers reproduced exactly, ranks 21-40 fills built (coverage 99.98 %), prereg + DSR family written before any top-40 return",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "LT40E",
+   "prio": 1.15,
+   "group": "T",
+   "title": "E2d stress table for every config the LT40-WF may pick (top-40 cap 5, .029): allowed max open, worst observed mean mark low of the open set, bound vs the 25 % kill; marks only, NO returns",
+   "src": "research/is3/lt40wf_prereg.json E2d_stress_at_pick; findings LE2/LE3/LT40O; is3_e2risk.account_path, e2_paths + lt40_paths (late k30)",
+   "status": "todo",
+   "due": "2026-12-27T15:11",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: allowed max open per slots (cap 5 + slots - 1) and the worst observed open-set mean 1-min mark low W for k30 late fills at slots 5 and 10 (paths exist), all years (a bound is not an outcome); known answer: slots 5 reproduces LE2 -58 %",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: k20 and k40: build minute paths for the late fills (ranks 1-40) or bound W by the k30 per-fill p1 / min with the batch sizes those k allow; table of 18 configs: n_max, W, bound, pass at 25 %",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the table into lt40wf_prereg.json (E2d_table) so the research session reads its pick's row; no top-40 return printed anywhere",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "DLA2",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16): weekend_revert and range_retest, read in full; was the idea or only a translation tested, and does either survive as a filter / maker form for the ladder or a main book",
+   "src": "findings weekend_revert (R21) and range_retest (R19) entries + second-pass lines; backlog 16",
+   "status": "todo",
+   "due": "2026-12-27T15:11",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: weekend_revert: read the finding, second pass and study script; the opposite sign (2023+ BTC weekend continuation, -88 bp fade t -3.4, after the fact) - was it ever tested as its own pre-registered hypothesis? If not, write why it is or is not worth one (mixed-sign grid rule)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: range_retest: read in full; is the touch-fill version the same mechanism as the ladder (resting bid into a move) and is it covered by T1/LT40 findings, or a distinct untested maker form",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdict per idea: HOLD DEAD (reason) or REOPEN (one pre-registered form, due date); write the audit line in findings and backlog 16 next pair",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
   }
  ]
 }
