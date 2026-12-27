@@ -3129,3 +3129,6 @@ No chat records (refill from backlog 1). The research session must run ONE regis
  Known answer: top20 mode with no cap and 5 % must give OOS 1.939 / median 1.88 exactly, without log_trial.
 LT40Q a: is3_e2 has universe modes (UNIV: top20 = E2a, top40 = + e2t40_k<k> ranks 21-40, cap 5/min by rank after the band filter, size .029), `dry` = unregistered run.
  Known answer `is3_e2 dry top20`: OOS SR 1.939, grid median 1.88 = E2a exactly (asserted; 14 s, 0.22 GB); cap known-answer inline (rank order 1,2,3,5,7). Registry unchanged (2360 lines).
+LT40Q b (lt40q_b.json): minute coverage of 85,200 universe coin-days 99.98 % (every year x tier >= 99.8 %); one hole 2026-10-28 (17 coin-days, archive day missing; named).
+ Ranks 21-40 non-late builds k30/k20/k40 = 1,075/2,584/543 fills, ~330 s and 1.2 GB each; hand-checked OP 2023-01-12 exactly. `is3_e2 counts top40` (NO returns printed):
+ cap 5/min drops 31 % of k30 fills (crash minutes), k30 h60 s5 keeps 1,273 (top-20 1,005), 37 % ranks 21-40. Also `is3_e2 robust` = E2b as code (top20 reproduces worst 2.00).

@@ -4,6 +4,7 @@
   .venv/bin/python -m research.studies.is3_e2 wf             # walk-forward (18 configs), registered as one walk_forward line
   .venv/bin/python -m research.studies.is3_e2 build <k> 1 top40   # LT40Q: ranks 21-40 fills (same events) -> data/is3/e2t40_k<k>.parquet
   .venv/bin/python -m research.studies.is3_e2 wf top40       # LT40-WF: top-40, <= 5 new fills/min by volume rank, 2.9 % per order (research/is3/lt40wf_prereg.json)
+  .venv/bin/python -m research.studies.is3_e2 counts top40   # fills / band / cap drops / kept per config, NO returns (sanity before the one WF)
   .venv/bin/python -m research.studies.is3_e2 dry top20      # known answer, NOT registered: must print OOS SR 1.939, grid median 1.88 (E2a)
 
 Mechanics as is3_ladtop.events: bid k*sigma (24-h std of 1-min log returns) below the previous close, fill if the low is 30 bp through, exit at market
@@ -180,6 +181,23 @@ def wf(universe="top20", dry=False, train_days=240, test_days=60):
     print("\n".join(f"{f['from']} k{f['k']} h{f['hold']} s{f['slots']} is {f['is_sr']} oos {f['oos_sr']}" for f in folds))
 
 
+def counts(universe="top40"):
+    """Sanity numbers for a universe WITHOUT any return (LT40Q: the top-40 WF's numbers belong to its one registered run): fills, band and cap drops,
+    kept fills per config, wall time of one config."""
+    import time
+    U, bd, out = UNIV[universe], bands(), {}
+    for k in KS:
+        t = fills(k, universe)
+        b = t[t.depth <= t.coin.map(bd).fillna(0.15)]
+        c = capped(b, U["cap"])
+        t0 = time.time()
+        kept = {f"h{h}s{s}": daily(c, h, s, size=U["size"])[1] for h in HOLDS for s in SLOTS}
+        out[f"k{k}"] = {"fills": len(t), "band_dropped": len(t) - len(b), "cap_dropped": len(b) - len(c), "share_21_40": round(float((c["rank"] > 20).mean()), 3),
+                        "kept": kept, "s_per_config": round((time.time() - t0) / 6, 2)}
+    print(json.dumps(out, indent=1))
+    return out
+
+
 def robust(universe="top40", k=30, hold=60, slots=5):
     """E2b robustness block of one frozen config (design.md robust.worst): base, 2x cost, one bar late (fills(-k)), first 6 / 12 months dropped, $200 (no BTC/ETH).
     Written as code in LT40Q (E2b 11-23 was run by hand: base 2.14, 2x 2.04, late 2.14, drop6 2.11, drop12 2.00 -> worst 2.00 for top20 k30 h60 s5)."""
@@ -202,7 +220,9 @@ def robust(universe="top40", k=30, hold=60, slots=5):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "robust":
+    if sys.argv[1] == "counts":
+        counts(*sys.argv[2:])
+    elif sys.argv[1] == "robust":
         robust(*sys.argv[2:])
     elif sys.argv[1] == "build":
         build(*sys.argv[2:])

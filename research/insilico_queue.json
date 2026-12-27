@@ -16612,7 +16612,10 @@
     {
      "id": "b",
      "what": "b: coverage of data/is3/k1m_top for every point-in-time top-40 coin-day 2021-08..2026-12 (missing share per year; >= 95 % or name the holes and fetch via the existing downloader), plus peak RAM / wall time of one config (nice 19, < 2 GB)",
-     "status": "planned"
+     "status": "done",
+     "result": "coverage 99.98 % of 85.2k coin-days (hole 2026-10-28, 17 coin-days, named); 21-40 builds k20/30/40 2584/1075/543 fills, ~330 s 1.2 GB each, hand-check exact; counts (no returns): cap drops 31 % k30, kept 1273 at k30h60s5; WF < 2 min, < .5 GB; robust() = E2b known answer",
+     "date": "2026-12-27",
+     "evidence": "lt40q_b"
     },
     {
      "id": "c",

@@ -1,0 +1,147 @@
+{
+ "item": "LT40Q b",
+ "coverage": {
+  "coin_days": 85200,
+  "full_share": 0.9998,
+  "by_year_tier": {
+   "2021 1-20": [
+    7300,
+    1.0
+   ],
+   "2021 21-40": [
+    7300,
+    1.0
+   ],
+   "2022 1-20": [
+    7300,
+    1.0
+   ],
+   "2022 21-40": [
+    7300,
+    1.0
+   ],
+   "2023 1-20": [
+    7300,
+    1.0
+   ],
+   "2023 21-40": [
+    7300,
+    1.0
+   ],
+   "2024 1-20": [
+    7320,
+    1.0
+   ],
+   "2024 21-40": [
+    7320,
+    1.0
+   ],
+   "2025 1-20": [
+    7300,
+    1.0
+   ],
+   "2025 21-40": [
+    7300,
+    0.9999
+   ],
+   "2026 1-20": [
+    6080,
+    0.9979
+   ],
+   "2026 21-40": [
+    6080,
+    0.9993
+   ]
+  },
+  "holes": {
+   "1000PEPE": 1,
+   "ADA": 1,
+   "WLD": 1,
+   "TIA": 1,
+   "TAO": 1,
+   "SUI": 1,
+   "SOL": 1,
+   "NEAR": 1,
+   "LINK": 1,
+   "HYPE": 1,
+   "ETH": 1,
+   "EOS": 1,
+   "ENA": 1,
+   "DOGE": 1,
+   "BTC": 1,
+   "BNB": 1,
+   "AVAX": 1,
+   "XRP": 1
+  },
+  "holes_zero_minutes": 17,
+  "rule": "coin-day full if >= 1380 of 1440 minutes in klines_1m | is3/k1m | is3/k1m_top",
+  "hole": "2026-10-28 has zero minutes for 17 coin-days (all top-20 majors + 1): one missing archive day; 1 of ~2,130 WF days, can only drop fills -> named, not fetched"
+ },
+ "builds": {
+  "e2t40_k30": [
+   1075,
+   "325 s",
+   "1.15 GB"
+  ],
+  "e2t40_k20": [
+   2584,
+   "337 s",
+   "1.22 GB"
+  ],
+  "e2t40_k40": [
+   543,
+   "327 s",
+   "1.21 GB"
+  ],
+  "e2t40_k-30": "= lt40_fills (same E.one_k call, 1788)"
+ },
+ "hand_check": "OP 2023-01-12 13:30 rank 29: prev close 1.2906, sigma .0018733, limit 1.21807, low 1.2142 (30 bp through), c[t+60] 1.2977 -> h60 +6.537 % = stored",
+ "counts_no_returns": {
+  "k20": {
+   "fills": 5473,
+   "band_dropped": 126,
+   "cap_dropped": 1824,
+   "share_21_40": 0.353,
+   "kept": {
+    "h15s5": 3100,
+    "h15s10": 3452,
+    "h60s5": 3032,
+    "h60s10": 3393,
+    "h240s5": 2924,
+    "h240s10": 3356
+   },
+   "s_per_config": 0.34
+  },
+  "k30": {
+   "fills": 2217,
+   "band_dropped": 120,
+   "cap_dropped": 655,
+   "share_21_40": 0.371,
+   "kept": {
+    "h15s5": 1283,
+    "h15s10": 1409,
+    "h60s5": 1273,
+    "h60s10": 1403,
+    "h240s5": 1250,
+    "h240s10": 1389
+   },
+   "s_per_config": 0.14
+  },
+  "k40": {
+   "fills": 1094,
+   "band_dropped": 97,
+   "cap_dropped": 252,
+   "share_21_40": 0.409,
+   "kept": {
+    "h15s5": 678,
+    "h15s10": 735,
+    "h60s5": 668,
+    "h60s10": 723,
+    "h240s5": 661,
+    "h240s10": 718
+   },
+   "s_per_config": 0.06
+  }
+ },
+ "wf_cost": "one config 0.06-0.34 s, counts run 5.7 s 0.24 GB: the full WF + stress is < 2 min, < 0.5 GB"
+}
