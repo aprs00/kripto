@@ -3077,3 +3077,8 @@ LTNB a (ltnb_a.json): ranks 41-100 surge coin-days 18.2k (2022 only .6/day); exp
  Decision (power, no outcome seen): explore = LT40's split 2021-24 (~424 expected), confirm 2025-26 (~280). Baselines: (i) top-40 surge fills (lt40/top fills), (ii) non-surge 41-100 fills.
 SPDP c (spdp_c.json, spdp.json): live -4.93 % = replica pct 8-9; P(cross by d30 | now) 10-12 %. Bound is checked as a barrier but was estimated as an endpoint: false alarm 6-9 % (not 2.5);
  replica re-run today vol 25.7 % / q025 -10.2 (SPW 23.5 / -8.3). Pre-read + decision rule written; no bound change while near it (recompute from the 60-d bound after 12-31).
+
+## SPBN BN tracker per-symbol minimum (think-through 03:3x UTC 12-27, before any run)
+From SPDP b: split@bn turnover live 2.77 vs replay 4.86, main_bn 1.85 vs 2.79. The replay already zeroes targets below a symbol's MIN_NOTIONAL (LVB 11-28) but bt.run's band is a flat
+ max($5/eq, .01); live skips any trade < max(symbol min, .01 x eq) unless closing. BTC ($50 min, $49 step) on a $500 book: every adjustment < 10 % of equity is skipped live.
+ Expected: most of the gap = sub-minimum BTC/ETH adjustments. Change my mind: < 30 % of the gap below the minimum -> another cause (hourly vs daily steps, sleeve, caps).
