@@ -418,3 +418,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DLA2 dead-list audit (weekend_revert, range_retest): both stay DEAD. Each idea, its mirror image and its maker version had already failed on held-out data.
 * LT40E E2d table for the top-40 WF's possible picks: FEATURE. Every slots-5 config stays inside the 25 % kill at today's 2.9 % size; slots-10 configs would need 1.7-2.8 %.
 * LT40R the top-40 ladder walk-forward: OPEN. All 18 configs are profitable and beat the top-20 versions on average (Sharpe 2.60 vs 2.19), but the config the refit actually picks scores 1.75, too low for the deflated-Sharpe bar (0.84 < 0.9). The live book stays on top-20; top-40 keeps running as a forward shadow.
+* DSRL ladder@bn's deflated-Sharpe trial count made complete: FEATURE. Counting every related experiment honestly, the live ladder still clears the bar comfortably (0.967 vs 0.9; it would take ~590 more such experiments to fall below).

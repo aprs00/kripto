@@ -1,0 +1,12 @@
+{
+ "honest_forms": 65,
+ "dsr_honest": 0.9647,
+ "allin_forms": 163,
+ "dsr_allin": 0.9484,
+ "dsr_at_N300": 0.9403,
+ "dsr_at_N500": 0.9186,
+ "dsr_at_N1000": 0.8826,
+ "dsr_at_N2000": 0.8391,
+ "dsr_at_N5000": 0.7715,
+ "N_where_dsr_hits_0.9": 729
+}

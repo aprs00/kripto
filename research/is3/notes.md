@@ -3148,3 +3148,4 @@ LT40E b (lt40e_b.json): 241-min paths for the WF's own non-late fills (k20/30/40
  Non-late k30 h60 s5 (the live config) W 67.1 vs late 54.5: on 10-10 the on-time fills sat deeper into the crash. size_if_picked per row (LE3 1.5x for s10) 1.65-2.75 %.
 LT40E c: E2d_table written into lt40wf_prereg.json; the research session reads its pick's row. No top-40 return computed anywhere in LT40Q/LT40E.
 LT40R (lt40r.json): ONE registered WF ladder/bntop40_1m: pick 1.749 (+7.9 %/yr at 2.9 %, mdd -6.0 %), grid avg 2.60, median 2.25, 18/18 +, robust worst 2.45; DSR .84 < .9 -> gate FAIL. Same N: top-20 .97. Cause: refit selection (pick-avg gap .86 vs .25), not edge. Candidate shadow stays.
+DSRL (dsrl.json): ladder@bn family +10 items (32 forms) -> 65 forms, DSR .967; all-in .948; bar at N ~729. Excluded list written in dsr_family.json.

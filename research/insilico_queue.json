@@ -16793,27 +16793,39 @@
    "group": "T",
    "title": "ladder@bn DSR family completeness: 21 queue items naming the ladder are not in research/dsr_family.json (held_back flags them); does ladder@bn's DSR stay > .9 at the honest count",
    "src": "scripts/held_back.py DSRC recount, research/dsr_family.json ladder@bn, design.md 2026-11-30 DSRC rule",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T15:23",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: per item (STK SPL S2H SLT SKT SLT2P LRP SLTL LT40P LT40D LT40W LSLV LT40F LE3 HLL3 HLLB LTNB LT40Q DLA2 LT40R LT40T): in the family (tested a variant / rule / execution of ladder@bn on its WF history) or excluded with a reason; count their DONE forms",
-     "status": "planned"
+     "status": "done",
+     "result": "of 41 ladder-touching items: 10 in family (T4 LCS LT40 LT40D LT40O LTNB LE2 LE3 SLT SLT2P, 32 done forms: each tested a ladder variant with returns on the 2021-26 BN history); 31 excluded with reasons (live data, HL data, account combos, marks only, tooling, LT40R = registry trial)",
+     "date": "2026-12-27",
+     "evidence": "dsrl"
     },
     {
      "id": "b",
      "what": "b: write dsr_family.json ladder@bn items + excluded, rerun held_back: DSR at the new count vs .9; also the all-in count (every listed item) as the conservative bound",
-     "status": "planned"
+     "status": "done",
+     "result": "dsr_family.json updated; held_back ladder@bn DSR .980 -> .967 at 65 family forms (N 142); all-in bound 163 forms -> .948; still trading",
+     "date": "2026-12-27",
+     "evidence": "dsrl"
     },
     {
      "id": "c",
      "what": "c: if DSR < .9 at the honest count: apply design.md's written consequence and record; else record the margin (forms left before the bar)",
-     "status": "planned"
+     "status": "done",
+     "result": "no consequence: margin to the .9 bar = N 729 (~590 more family forms); DSR .94 at N 300, .92 at 500",
+     "date": "2026-12-27",
+     "evidence": "dsrl"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "FEATURE",
+   "reason": "ladder@bn's DSR family is complete (10 items added, 31 excluded with reasons): DSR .967 at the honest count, .948 all-in, bar reached only at N ~729",
+   "closed": "2026-12-27"
   },
   {
    "id": "SELX",
