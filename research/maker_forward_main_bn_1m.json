@@ -2,24 +2,24 @@
  "book": "main_bn",
  "since": "2026-12-02",
  "spec": "MBN: k0 q3, rest at the close of the order's minute, fill on a trade-through > 3 bp from the next minute within 24 h, Binance 1-min archive, fees 5/2",
- "fills_since": 150,
+ "fills_since": 172,
  "minutes": {
-  "orders": 108,
-  "days": 16,
+  "orders": 158,
+  "days": 23,
   "window": [
    "2026-12-02 04:10:56+00:00",
-   "2026-12-20 15:01:07+00:00"
+   "2026-12-24 04:11:45+00:00"
   ],
   "fill_share_notional": 1.0,
-  "move24_filled_bp": 25.5,
+  "move24_filled_bp": 31.2,
   "move24_unfilled_bp": null,
-  "net_bp_per_unit": 4.0,
+  "net_bp_per_unit": 4.12,
   "fill_min_q50_q90": [
    1.0,
-   6.0
+   4.3
   ],
-  "day_t": 34.53,
+  "day_t": 21.92,
   "share_days_pos": 1.0
  },
- "run": "2026-12-22T14:08:17+00:00"
+ "run": "2026-12-27T06:43:38+00:00"
 }

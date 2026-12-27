@@ -7,62 +7,62 @@
  "since": "2026-11-29",
  "until": null,
  "spec": "k0 q5 skip, 24 h, HL 1-min, fees 4.5/1.5",
- "fills_since": 162,
+ "fills_since": 182,
  "all": {
-  "orders": 141,
-  "days": 21,
+  "orders": 169,
+  "days": 26,
   "window": [
    "2026-11-29 04:07:03+00:00",
-   "2026-12-20 04:07:15+00:00"
+   "2026-12-25 04:06:51+00:00"
   ],
-  "fill_share_notional": 0.99,
-  "move24_filled_bp": 61.6,
+  "fill_share_notional": 0.992,
+  "move24_filled_bp": 42.0,
   "move24_unfilled_bp": 309.1,
-  "net_bp_per_unit": 2.64,
+  "net_bp_per_unit": 2.8,
   "fill_min_q50_q90": [
    2.0,
-   28.0
+   29.0
   ],
-  "day_t": 6.94,
-  "share_days_pos": 0.95
+  "day_t": 8.43,
+  "share_days_pos": 0.96
  },
  "by_book": {
   "main": {
-   "orders": 67,
-   "days": 19,
+   "orders": 81,
+   "days": 22,
    "window": [
     "2026-12-01 00:43:47+00:00",
-    "2026-12-20 04:07:15+00:00"
+    "2026-12-25 04:06:51+00:00"
    ],
-   "fill_share_notional": 0.99,
-   "move24_filled_bp": 50.2,
+   "fill_share_notional": 0.992,
+   "move24_filled_bp": 22.9,
    "move24_unfilled_bp": 309.1,
-   "net_bp_per_unit": 2.3,
+   "net_bp_per_unit": 2.53,
    "fill_min_q50_q90": [
-    1.5,
-    26.5
+    2.0,
+    58.4
    ],
-   "day_t": 6.24,
+   "day_t": 7.27,
    "share_days_pos": 0.95
   },
   "shadow:blend_nested": {
-   "orders": 74,
-   "days": 21,
+   "orders": 88,
+   "days": 26,
    "window": [
     "2026-11-29 04:07:03+00:00",
-    "2026-12-20 04:07:12+00:00"
+    "2026-12-25 04:06:51+00:00"
    ],
-   "fill_share_notional": 0.99,
-   "move24_filled_bp": 67.1,
+   "fill_share_notional": 0.992,
+   "move24_filled_bp": 51.3,
    "move24_unfilled_bp": 309.1,
-   "net_bp_per_unit": 2.81,
+   "net_bp_per_unit": 2.93,
    "fill_min_q50_q90": [
     2.0,
-    25.2
+    20.0
    ],
-   "day_t": 6.75,
-   "share_days_pos": 0.95
+   "day_t": 8.13,
+   "share_days_pos": 0.96
   }
  },
- "run": "2026-12-22T14:08:32+00:00"
+ "run": "2026-12-27T06:44:11+00:00"
 }

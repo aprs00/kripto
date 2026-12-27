@@ -1,12 +1,12 @@
 {
  "summary": {
-  "days": 2,
+  "days": 5,
   "corr_min": 0.9999,
   "corr_mean": 0.9999,
   "max_diff": 0.0017,
   "one_sided_names": 0,
-  "cost_bp_per_unit": 7.64,
-  "cost_ratio": 0.764,
+  "cost_bp_per_unit": 7.57,
+  "cost_ratio": 0.757,
   "verdict": "match"
  },
  "model_bp_per_unit": 10.0,
@@ -47,6 +47,60 @@
     "net_live": -0.001,
     "cost_bp_per_unit": 8.03,
     "turnover": 0.184
+   },
+   "2026-12-25": {
+    "n_rep": 71,
+    "n_live": 71,
+    "corr": 0.9999,
+    "max_diff": 0.0015,
+    "worst": [
+     "PAXG",
+     "GMT",
+     "SAGA"
+    ],
+    "missing_live": [],
+    "missing_rep": [],
+    "gross_rep": 0.976,
+    "gross_live": 0.982,
+    "net_live": 0.0,
+    "cost_bp_per_unit": 7.55,
+    "turnover": 0.23
+   },
+   "2026-12-26": {
+    "n_rep": 68,
+    "n_live": 68,
+    "corr": 0.9999,
+    "max_diff": 0.0015,
+    "worst": [
+     "PAXG",
+     "ICP",
+     "INJ"
+    ],
+    "missing_live": [],
+    "missing_rep": [],
+    "gross_rep": 0.988,
+    "gross_live": 0.99,
+    "net_live": -0.0,
+    "cost_bp_per_unit": 7.47,
+    "turnover": 0.217
+   },
+   "2026-12-27": {
+    "n_rep": 64,
+    "n_live": 64,
+    "corr": 0.9999,
+    "max_diff": 0.0016,
+    "worst": [
+     "PAXG",
+     "TRB",
+     "ICP"
+    ],
+    "missing_live": [],
+    "missing_rep": [],
+    "gross_rep": 1.0,
+    "gross_live": 0.998,
+    "net_live": 0.0,
+    "cost_bp_per_unit": 7.17,
+    "turnover": 0.144
    }
   },
   "small:positioning@bn": {
@@ -139,6 +193,138 @@
     "net_live": 0.071,
     "cost_bp_per_unit": 7.29,
     "turnover": 0.333
+   },
+   "2026-12-25": {
+    "n_rep": 71,
+    "n_live": 37,
+    "corr": 0.8836,
+    "max_diff": 0.0179,
+    "worst": [
+     "PAXG",
+     "CAKE",
+     "1000LUNC"
+    ],
+    "missing_live": [
+     "1000FLOKI",
+     "1000LUNC",
+     "AERO",
+     "AR",
+     "AZTEC",
+     "BANANA",
+     "CC",
+     "CELO",
+     "DYM",
+     "FET",
+     "FIL",
+     "GALA",
+     "GOAT",
+     "GRAM",
+     "HYPER",
+     "INIT",
+     "INJ",
+     "IO",
+     "LDO",
+     "MELANIA",
+     "MON",
+     "MOODENG",
+     "NOT",
+     "ORDI",
+     "PAXG",
+     "POL",
+     "PYTH",
+     "SKY",
+     "STBL",
+     "TNSR",
+     "WIF",
+     "XAI",
+     "YGG",
+     "ZETA"
+    ],
+    "missing_rep": [],
+    "gross_rep": 0.976,
+    "gross_live": 0.959,
+    "net_live": 0.016,
+    "cost_bp_per_unit": 8.58,
+    "turnover": 0.312
+   },
+   "2026-12-26": {
+    "n_rep": 68,
+    "n_live": 43,
+    "corr": 0.9269,
+    "max_diff": 0.0179,
+    "worst": [
+     "PAXG",
+     "ACE",
+     "MON"
+    ],
+    "missing_live": [
+     "1000FLOKI",
+     "ACE",
+     "AERO",
+     "ALGO",
+     "APT",
+     "AR",
+     "CRV",
+     "DYM",
+     "FET",
+     "FIL",
+     "HYPER",
+     "INIT",
+     "INJ",
+     "MON",
+     "MOODENG",
+     "MOVE",
+     "NOT",
+     "ORDI",
+     "PAXG",
+     "PENDLE",
+     "SAND",
+     "SKY",
+     "STBL",
+     "YGG",
+     "ZETA"
+    ],
+    "missing_rep": [],
+    "gross_rep": 0.988,
+    "gross_live": 1.11,
+    "net_live": -0.035,
+    "cost_bp_per_unit": 8.06,
+    "turnover": 0.257
+   },
+   "2026-12-27": {
+    "n_rep": 64,
+    "n_live": 48,
+    "corr": 0.954,
+    "max_diff": 0.0179,
+    "worst": [
+     "PAXG",
+     "MOVE",
+     "SAND"
+    ],
+    "missing_live": [
+     "2Z",
+     "ACE",
+     "AERO",
+     "ALGO",
+     "APT",
+     "CRV",
+     "FIL",
+     "INJ",
+     "MOODENG",
+     "MORPHO",
+     "MOVE",
+     "PAXG",
+     "RENDER",
+     "SAND",
+     "TNSR",
+     "TRB"
+    ],
+    "missing_rep": [],
+    "gross_rep": 1.0,
+    "gross_live": 1.235,
+    "net_live": -0.006,
+    "cost_bp_per_unit": 6.66,
+    "turnover": 0.181
    }
   }
  }

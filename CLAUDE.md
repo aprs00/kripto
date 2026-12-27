@@ -123,7 +123,7 @@ in the **steady** risk mode (25–30% volatility target, no extra leverage). So:
 |---|---|---|
 | `STATUS.md` | current state, one page | read first; overwrite at end of every session |
 | `research/findings.md` | **every hypothesis ever tested → verdict, key numbers, why, date** | read its generated Index (top) EVERY session and grep the details before testing anything; run `scripts.findings_index` after editing; update whenever a test concludes. Check it before testing anything so you never repeat a dead idea unknowingly. Revisit a dead idea only with a stated new angle. |
-| `research/backlog.md` | open work only, prioritized | keep it ordered by expected value; move done items to `research/backlog_done.md` |
+| `research/backlog.md` | open work only, prioritized | keep it ordered by expected value, ≤ 3 lines per item (history: grep `research/backlog_archive_2026-12.md`); move done items to `research/backlog_done.md`; a dated read goes in research/due.json |
 | `journal/YYYY-MM-DD.md` | detailed log per session | append; terse, numbers, decisions + reasons |
 | `research/registry.jsonl` | every backtest config ever run (append-only) | query with scripts, never read whole; its size sets the deflated-Sharpe bar |
 | `research/results/*.json` | full walk-forward outputs | reference |

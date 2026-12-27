@@ -1,6 +1,6 @@
 {
  "spec": "Pre-registered before the run (journal 2026-12-04 06:40): replay every live taker fill of shadow:fspread_hold@pair and main@pair since 2026-11-12",
- "fills": 146,
+ "fills": 151,
  "replayed": 145,
  "all": {
   "orders": 145,
@@ -94,10 +94,10 @@
    "ge": 34,
    "lt": 111,
    "no_slip": 0,
-   "per_day": 1.5,
-   "eta": "2027-05-20"
+   "per_day": 1.49,
+   "eta": "2027-05-21"
   }
  },
- "run": "2026-12-27T03:12:55+00:00",
+ "run": "2026-12-27T06:44:15+00:00",
  "build": false
 }

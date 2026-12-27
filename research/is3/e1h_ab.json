@@ -1,20 +1,20 @@
 {
- "coins": 135,
- "minutes": 57189,
+ "coins": 137,
+ "minutes": 64389,
  "window": [
   "2026-11-12 06:51:00+00:00",
-  "2026-12-21 23:59:00+00:00"
+  "2026-12-26 23:59:00+00:00"
  ],
  "z8": {
-  "trades": 10,
-  "net_bp_per_trade_mean": 89.9,
-  "median": -11.3,
-  "gross_bp_mean": 113.7,
-  "cost_bp_mean": 23.8,
-  "days_with_trades": 8,
-  "win_share": 0.4,
-  "day_t": 1.44,
-  "top3_day_share": 1.21,
+  "trades": 11,
+  "net_bp_per_trade_mean": 71.8,
+  "median": -12.5,
+  "gross_bp_mean": 98.9,
+  "cost_bp_mean": 27.1,
+  "days_with_trades": 9,
+  "win_share": 0.36,
+  "day_t": 1.2,
+  "top3_day_share": 1.38,
   "trade_list": [
    {
     "coin": "PAXG",
@@ -65,19 +65,24 @@
     "coin": "PAXG",
     "time": "2026-12-21 00:02:00+00:00",
     "net_bp": -14.4
+   },
+   {
+    "coin": "SKY",
+    "time": "2026-12-23 13:52:00+00:00",
+    "net_bp": -109.2
    }
   ]
  },
  "z6": {
-  "trades": 23,
-  "net_bp_per_trade_mean": 6.3,
+  "trades": 24,
+  "net_bp_per_trade_mean": 1.5,
   "median": -12.4,
-  "gross_bp_mean": 35.3,
-  "cost_bp_mean": 29.0,
-  "days_with_trades": 17,
-  "win_share": 0.35,
-  "day_t": 0.12,
-  "top3_day_share": 8.89,
+  "gross_bp_mean": 31.8,
+  "cost_bp_mean": 30.3,
+  "days_with_trades": 18,
+  "win_share": 0.33,
+  "day_t": 0.03,
+  "top3_day_share": 36.52,
   "trade_list": [
    {
     "coin": "PAXG",
@@ -193,6 +198,11 @@
     "coin": "PAXG",
     "time": "2026-12-21 00:02:00+00:00",
     "net_bp": -14.4
+   },
+   {
+    "coin": "SKY",
+    "time": "2026-12-23 13:52:00+00:00",
+    "net_bp": -109.2
    }
   ]
  }

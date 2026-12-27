@@ -28,8 +28,8 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - blend_nested: blend with component SELECTION out-of-sample (H4, 2026-11-10) → ALIVE (candidate, shadow blend_nested)
 - T9 passive (maker) execution for the daily books (2026-11-10, exec_study r1+r2, config-level) → DEAD as a general fix (r1/r2 forms; family audited A1T 2026-11-28: maker …
 - fspread_hold: funding capture with hysteresis (X1b, 2026-11-10) → ALIVE (incubation 2026-11-27, main@pair; edge decaying)
-- L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs
-- Minute-bar ideas from the library: flow, absorption, sweeps, BTC leader-lag, breadth, activity spikes, extreme-move fades (event study, 2026-11-10) → DEAD at taker costs
+- L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs (audited 2026-12-27: holds)
+- Minute-bar ideas from the library: flow, absorption, sweeps, BTC leader-lag, breadth, activity spikes, extreme-move fades (event study, 2026-11-10) → DEAD at taker costs…
 - weekend_revert: fade the weekend move back to Friday's CME close (InSilico R21, bn 1h BTC+ETH, 2026-11-11) → DEAD (see second pass: three fade formulations)
 - range_retest: bid the old range high after a breakout, target one average candle (InSilico R19, bnm 1m, 10 coins, 2026-11-11) → DEAD (three forms: trade-through fills be…
 - lshock: liquidation fade on 1-minute bars (InSilico R5, bnm 1m, 2026-11-11/12) → OPEN (tail-event effect; not a candidate)
@@ -464,19 +464,19 @@ for non-directional books (fspread) or once HL 1h history (kept nightly; HL serv
 - Two accounts, not one (X1c/X1d): gross 2.0 gets liquidated in cascades; deployable gross 1.0 ≈ +4–5 %/yr before costs (~$40/yr on $1,000); trades in main@pair at alloc 0.5.
 - Full detail: research/is3/fspread_summary.md.
 
-### L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs
+### L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs (audited 2026-12-27: holds)
 45 coins on both venues, 4,821 hours (2026-04-14 → 10-31), HL names > $5M/day. Rank IC with HL's next-hour return: Binance return
 this hour −0.038 (t −8.7), HL's own −0.039 (t −8.8), "HL lagged Binance this hour" +0.031 (t +7.9), HL last 4h −0.043. Top-minus-bottom
 fifth, next hour: −3 / −3 / +5.4 / −2 bp. Statistically real, economically 5–10× smaller than the ~25–40 bp a taker long-short
 switch costs; part is bid-ask bounce and stale last-trade closes. Harvesting it means near-free passive fills = market making
-(T9: adverse selection; paper cannot validate queue position). Slow horizons stay the right place for this system.
+(T9: adverse selection; paper cannot validate queue position). Slow horizons stay the right place for this system. **Audit 2026-12-27 (retro):** forms tried: 4 hourly signals as a stand-alone long-short (IC t 8, 3–5 bp vs 25–40 bp switch cost), the minute battery's BTC→alt leader-lag (≤ 2 bp), passive harvesting (T9 r1/r2: adverse selection) and a zero-turnover timing filter on HL main (FHL 12-25, with Binance flow). Diagnosis numeric (size ≪ cost). Untried: the hourly RETURN lead-lag as a timing filter on HL main's trades; ceiling ≈ 5 bp × HL main turnover ≈ < 0.3 %/yr, not worth a session.
 
-### Minute-bar ideas from the library: flow, absorption, sweeps, BTC leader-lag, breadth, activity spikes, extreme-move fades (event study, 2026-11-10) → DEAD at taker costs
+### Minute-bar ideas from the library: flow, absorption, sweeps, BTC leader-lag, breadth, activity spikes, extreme-move fades (event study, 2026-11-10) → DEAD at taker costs (audited 2026-12-27: holds)
 20 liquid Binance perps, 1-min bars, 2026-05 → 10 (263,520 min), rules fixed before download, two halves must agree with |t| > 3 and
 clear 15 bp (round trip ≈ 12 bp). Nothing does. Largest signed forward returns: fade a 4-sigma 5-min move +6.7 bp @15 min in half 1,
 −0.5 in half 2; volume-spike reversal −9.3 / +0.4; close beyond the 4h high reverses −1 to −6 bp (t −8) in half 1, ≈ 0 in half 2;
 flow continuation and BTC → alts ≤ 2 bp. Only one sign is stable: breakouts of the 4h range give a little back within minutes (< 2 bp).
-Not tested: order-book imbalance (needs the L2 stream, W1) and thin coins (bigger moves, bigger costs). research/minute_study.json.
+Not tested: order-book imbalance (needs the L2 stream, W1) and thin coins (bigger moves, bigger costs). research/minute_study.json. **Audit 2026-12-27 (retro):** 7 signal families, rules fixed before the data, two halves must agree; none clears 15 bp and most flip sign between halves (diagnosed: below taker cost and unstable). Later passes re-tested the fades on more coins and venues (is2 liquidation fade, E1H, V1E/L2 forward ledgers, accruing). The idea that DID survive is its passive form: the ladder (resting bids into forced selling) is the maker formulation of "fade extreme moves", so this entry is dead only at taker costs.
 
 > **InSilico rules (2026-11-11/12).** One discretionary trader's public posts (BitMEX/Bybit era) mined into 32 falsifiable rules:
 > research/insilico_rules.md (definitions, sources, data map). Five were pre-registered (batch 2026-11-11-insilico.json) and tested on
@@ -1571,6 +1571,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - Same k0/q3 rule as T9G, but on data.binance.vision 1-min archive bars instead of 4h bars: flow@bn 11-10..30 431 orders, main_bn 11-12..30 206 orders: **fill 100 % of notional, median 1 min, q90 15 / 4.5 min, net +4.1 bp/unit vs live taker, 21/21 and 19/19 days positive.**
 - The 4h conservative bound (−24 / −32 bp) was the bar-resolution artefact T9P suspected; Binance now agrees with HL (T9Q +3.9). Size: ~+3.4 %/yr on flow@bn's turnover (~84x/yr), ~+1.6 %/yr on main_bn (~40x), ~+1.2 %/yr HL main (~29x).
 - Untested: queue position (a 3 bp trade-through is the proxy) and the rare runaway (no unfilled order in 3 falling weeks). **12-04 F2W: with the live 60-min window + taker residue the runaways cost it all back on BN (+0.08 bp/unit pooled, HL +4.4).** Forward record from 12-02: `maker_ledger --minutes --book main_bn --since 2026-12-02`.
+- **Retro 12-27: the frozen flow@bn 24-h form now reads −27.0 bp/unit (251 orders 11-29..12-24, fill 97.9 % of notional, 92 % of days positive, day t −.93).** The 12-22 +4.3 was missing the 12-03/04 1-min archive days (load_bn_minutes hole fix 12-24); 3 unfilled orders carry it: BTC sell 12-03 resting into the 12-04 crash (−12.5 % in 24 h, $119) and EVAA (+39 %). The runaway tail is real and decides the mean, which is why the live rule takes the residue at +60 min; judge only the live-rule ledgers (F2H/f2hi, 500 orders), never this 24-h form's mean.
 
 ### LMX maker exit for the Binance ladder (2026-12-03 research, research/studies/lmx.py, prereg in its docstring, not registered) → OPEN (one form failed; unfilled exits are knives)
 - ladder@bn research fills (events_late k30, bands, 5 slots), explore 2021–24 n 1215 (base net +85.3 bp/fill). Ask at c[t+61], fill on a 1-min trade-through > 3 bp within W, else taker at +W.

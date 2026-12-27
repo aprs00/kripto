@@ -22,7 +22,8 @@ ev["ts"] = pd.to_datetime(ev.minute * 60_000, unit="ms", utc=True)
 ev["rank"] = [rank.at[m // 60, c] if (m // 60) in rank.index and c in rank.columns else np.nan for m, c in zip(ev.minute, ev.coin)]
 ev["period"] = np.select([ev.ts < pd.Timestamp("2026-11-28", tz="UTC"), ev.ts < pd.Timestamp("2026-12-03", tz="UTC"), ev.ts < pd.Timestamp("2026-12-23", tz="UTC")],
                          ["explore", "seen_1202", "unseen"], "forward")   # forward = HLL3_top20 prereg (12-22), scored in the retro
-out = {"data_last": str(ev.ts.max()), "flow_days": int(hn.shape[0] / 24)}
+out = {"last_event": str(ev.ts.max()), "data_last": str(pd.Timestamp(int(hn.index.max()) * 3600, unit="s", tz="UTC")),   # retro 12-27: was one key "data_last" = last EVENT, read as stale data
+       "flow_days": int(hn.shape[0] / 24)}
 for per in ["explore", "seen_1202", "unseen", "forward", "all"]:
     e = ev if per == "all" else ev[ev.period == per]
     out[per] = {"all_coins": H.summarize(e), "top20": H.summarize(e[e["rank"] <= 20]), "rank_gt20": H.summarize(e[e["rank"] > 20])}

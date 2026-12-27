@@ -22,7 +22,9 @@
   "MMT",
   "NEAR",
   "PIEVERSE",
+  "POWER",
   "RIVER",
+  "SKYAI",
   "SOL",
   "STRK",
   "SUI",
@@ -34,12 +36,12 @@
  ],
  "window": [
   "2026-11-24 13:00:00+00:00",
-  "2026-12-22 14:30:00+00:00"
+  "2026-12-27 06:47:00+00:00"
  ],
- "replay_events": 23,
- "replay_kept": 22,
- "live_fills": 20,
- "matched": 20,
+ "replay_events": 25,
+ "replay_kept": 24,
+ "live_fills": 22,
+ "matched": 22,
  "rows": [
   {
    "time": "2026-11-24 13:50:00+00:00",
@@ -296,11 +298,35 @@
    "live_net_bp": 619.4,
    "px_vs_quote_bp": -0.0,
    "replay_net_bp": 490.6
+  },
+  {
+   "time": "2026-12-26 23:06:00+00:00",
+   "coin": "BTW",
+   "where": "both",
+   "quote": 0.6949944361753527,
+   "h60_bp": 460.5,
+   "live_px": 0.6949944361753544,
+   "live_exit_px": 0.728838064516129,
+   "live_net_bp": 480.0,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": 453.5
+  },
+  {
+   "time": "2026-12-27 02:10:00+00:00",
+   "coin": "1000PEPE",
+   "where": "both",
+   "quote": 0.0037307238340161457,
+   "h60_bp": 83.3,
+   "live_px": 0.003730723834016148,
+   "live_exit_px": 0.003761,
+   "live_net_bp": 74.2,
+   "px_vs_quote_bp": 0.0,
+   "replay_net_bp": 76.3
   }
  ],
  "summary": {
   "undiagnosed": 0,
-  "live_minus_replay_bp_mean": 3.4,
-  "n_compared": 20
+  "live_minus_replay_bp_mean": 4.2,
+  "n_compared": 22
  }
 }

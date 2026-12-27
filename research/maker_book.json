@@ -1,27 +1,36 @@
 {
  "book": "mk:main_bn",
  "sibling": "main_bn",
- "orders": 119,
+ "orders": 139,
  "by_kind": {
-  "maker": 113,
-  "maker_residue": 6
+  "maker": 132,
+  "maker_residue": 7
  },
- "maker_share_notional": 0.946,
+ "maker_share_notional": 0.948,
  "fill_min_q50_q90": [
   1.7,
   11.9
  ],
- "matched": 98,
- "saving_bp_per_unit": -9.19,
- "saving_maker_bp": 5.56,
- "saving_residue_bp": -304.77,
- "saving_usd": -1.273,
- "se_bp": 8.68,
- "verdict": "accruing (98/500; no reading before that)",
+ "matched": 116,
+ "saving_bp_per_unit": -7.68,
+ "saving_maker_bp": 5.5,
+ "saving_residue_bp": -273.44,
+ "saving_usd": -1.208,
+ "se_bp": 7.51,
+ "verdict": "accruing (116/500; no reading before that)",
  "resting_now": 0,
  "equity": {
-  "mk:main_bn": 1002.52,
-  "main_bn": 936.16
+  "mk:main_bn": 997.34,
+  "main_bn": 934.27
  },
- "run": "2026-12-22T14:08:35+00:00"
+ "like_for_like": {
+  "since": "2026-12-03T06:50:28Z",
+  "mk_ret%": -0.27,
+  "sibling_ret%": -2.05,
+  "sibling_sleeve_usd": -4.38,
+  "sibling_ex_sleeve_ret%": -1.59,
+  "gap_ex_sleeve_pp": 1.32,
+  "sleeve_open_now": false
+ },
+ "run": "2026-12-27T06:44:14+00:00"
 }

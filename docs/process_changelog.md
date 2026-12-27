@@ -473,3 +473,10 @@ What was weak: `scripts.maker_book` printed mk:main_bn and main_bn equity side b
 (the mk books' real per-order saving is ~0 ± 3 bp). Fix: `like_for_like` block (returns since the mk book's start, sibling's closed sleeve trips after that time removed; test tests/test_maker_book_lfl.py).
 Quote `gap_ex_sleeve_pp`, never the raw equity pair, and only next to the per-order saving and its se.
 - 2026-12-27 insilico (LTNB c): a quick diagnostic `groupby(year)` on a full fills table printed the 2025-26 confirm outcome before any prereg. The rule had been frozen since form b, so the frozen confirm was run as THE confirm and the result (FAIL) stands; a peek can only make a pass likelier, so a fail survives it. Fix: a standing lesson that ad-hoc diagnostics first cut the table to the explore window.
+
+## 2026-12-27 retro: backlog rewrite (memory hygiene)
+What was weak: research/backlog.md had grown to 86 KB (230 open-section lines, single items up to 7 KB of appended history, nine `[x]` items still at the top, four
+superseded "Next priorities" blocks). A session's Read of it truncated at ~40 KB, so the lower half (parked items, their clauses) was effectively invisible, and the
+priority order had to be re-derived from prose every session. Fix: the file is now a 3-track list (focus reset order), ≤ 3 lines per item, a "running, judged by
+dated or counted clauses" block and a one-paragraph "Parked" list; the old file is frozen verbatim in research/backlog_archive_2026-12.md (grep an id there), its
+Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 3-lines rule. Check next retro: did any session need the archive, and has the file stayed < 15 KB?
