@@ -1,0 +1,40 @@
+{
+ "id": "SPBR",
+ "written": "2026-12-27 insilico, before any live day past the first bound (live -4.93 %, min -6.41 % on 12-25)",
+ "rule_general": "Any risk.json '<name>_disaster' clock is checked by scripts.health as a BARRIER (first mark below the bound in force on its date). Such a bound is therefore estimated as the 2.5 % quantile of the RUNNING MINIMUM of the replica's cumulative return up to each bound date (20-d block bootstrap, the tighter of the long and the recent window), not of the endpoint. Reason: an endpoint quantile checked as a barrier fires several times more often than its stated 2.5 % (SPDP c: 6-9 % at 30 d; SPBR b: 12-16 % by 90 d on the split replica). Not strategy-specific; it makes every disaster clock mean what it says.",
+ "apply": {
+  "when": "first session on/after 2027-01-02 (after the 12-31 bound date passes, SPDP rule: never move a bound while live is near it; if live is below -8.3 % on 12-31 the in-force review happens first and this waits)",
+  "split_disaster.bounds": [
+   [
+    "2027-01-30",
+    -0.131
+   ],
+   [
+    "2027-03-01",
+    -0.147
+   ]
+  ],
+  "note": "the 30-d step (12-31, -8.3 %) stays as written; the replacements are the 60-/90-d steps. evidence: research/is3/spbr_a.json, spbr_b.json"
+ },
+ "numbers": {
+  "runmin_q025_2023H2": [
+   -10.9,
+   -13.1,
+   -14.7
+  ],
+  "runmin_q025_2025_26": [
+   -12.4,
+   -15.4,
+   -16.8
+  ],
+  "fire90_replica_inforce_vs_proposed": [
+   11.9,
+   4.5
+  ],
+  "fire90_zero_edge_inforce_vs_proposed": [
+   42.8,
+   22.4
+  ]
+ },
+ "what_it_is": "a disaster check (power vs zero edge ~ .22-.26 by 90 d), never a pass test; a breach = review the split's sizing/legs, never an automatic stop"
+}

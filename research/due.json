@@ -3,7 +3,7 @@
   "items": [
     {"id": "split_disaster_30d", "due": "2026-12-31", "what": "split@hl+split@bn vs -8.3 % bound at 30 d (risk.json split_disaster); next bound -9.1 % to 01-30"},
     {"id": "f2_maker_bn_500", "due": "2027-01-02", "what": "BN maker verdict at 500 distinct orders (retro f2hi_bn; adopt > max(2,1.3se), stop <= 0)"},
-    {"id": "split_bounds_recompute", "due": "2027-01-02", "what": "recompute risk.json split_disaster bounds as the 2.5 % quantile of the RUNNING MIN (what health.py checks) on today's replica (research/is3/spdp.json: endpoint-estimated bound = 6-9 % false alarm; replica vol 25.7 vs 23.5); apply from the 60-d bound, design.md-style general rationale"},
+    {"id": "split_bounds_recompute", "due": "2027-01-02", "what": "APPLY research/is3/spbr_prereg.json (SPBR 12-27: running-min q025 60-/90-d bounds -13.1/-14.7 % replace -9.1/-9.4; general rule for every *_disaster clock) unless live < -8.3 % on 12-31; also check main_bn_disaster by the same rule"},
     {"id": "f2h_maker_hl_250", "due": "2027-01-11", "what": "HL maker early stop at 250 orders if saving <= 0 (research/is3/f2h_prereg.json)"},
     {"id": "hll1_confirm", "due": "2027-01-15", "what": "HL ladder HLL1/HLL3 top-20 confirm read (research/is3/hll3_a.json prereg)"},
     {"id": "f2s_bn_250", "due": "2027-01-18", "what": "F2s maker half-spread filter, BN: >= 250 orders in the >= 1.5 bp class (retro f2hi_bn.json f2s_class_counts; research/is3/f2s_prereg.json rule)"},

@@ -16543,7 +16543,16 @@
     {
      "id": "c",
      "what": "c: write the proposed risk.json bounds + a general rationale (any running-barrier disaster bound is estimated as a barrier quantile; not strategy-specific) into research/is3/spbr_prereg.json, to be applied by the first session on/after 01-02 (never while live is near it, SPDP rule); test that health.py reads the same structure",
-     "status": "planned"
+     "status": "done",
+     "result": "prereg research/is3/spbr_prereg.json: general rule (every *_disaster clock checked as a barrier is estimated as the running-min q025, tighter window); apply on/after 01-02: split 60-/90-d bounds -9.1/-9.4 -> -13.1/-14.7 % (30-d step -8.3 stays, SPDP 'no move near it'); health reads the same [date, bound] list (disaster_check unchanged, run OK); due.json split_bounds_recompute points to it and adds main_bn_disaster",
+     "date": "2026-12-27",
+     "evidence": "spbr_prereg"
+    },
+    {
+     "id": "d",
+     "what": "d: main_bn_disaster (base 949.78 from 11-30, bounds -10.3/-12.9/-15.4 to 12-29/01-28/02-27): how was it estimated (MBD in findings/journal); fire rate as a barrier on its replica; proposed running-min bounds for the steps after 12-29 under the same rule",
+     "status": "planned",
+     "added": "2026-12-27"
     }
    ]
   },
