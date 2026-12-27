@@ -3082,3 +3082,5 @@ SPDP c (spdp_c.json, spdp.json): live -4.93 % = replica pct 8-9; P(cross by d30 
 From SPDP b: split@bn turnover live 2.77 vs replay 4.86, main_bn 1.85 vs 2.79. The replay already zeroes targets below a symbol's MIN_NOTIONAL (LVB 11-28) but bt.run's band is a flat
  max($5/eq, .01); live skips any trade < max(symbol min, .01 x eq) unless closing. BTC ($50 min, $49 step) on a $500 book: every adjustment < 10 % of equity is skipped live.
  Expected: most of the gap = sub-minimum BTC/ETH adjustments. Change my mind: < 30 % of the gap below the minimum -> another cause (hourly vs daily steps, sleeve, caps).
+SPBN a (spbn_a.json): after fixing my drift bug (diff of held weights counted price drift), sub-minimum trades are only 16 / 28 % of the BN turnover gap. BTC = 54 % (split) / 61 % (main_bn):
+ live holds BTC at one $49 step and never trades it (step rounding); replay trades it finely. Rest = alts at 1.5-2x: second cause unnamed (a2). Form b = replay with step rounding, after a2.

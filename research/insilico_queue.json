@@ -16458,7 +16458,10 @@
     {
      "id": "a",
      "what": "a: from fills + targets: per symbol, live trades skipped or rounded vs the replay's trades since 12-02 (BTC/ETH/step-heavy names); share of the replay's turnover and cost that comes from trades live could not make; hand-check one BTC day",
-     "status": "planned"
+     "status": "done",
+     "result": "replay trades = held[t+1] - drifted held[t] (first run counted drift, fixed). Since 12-02: split@bn replay $2,439 vs live $1,376 (gap 1,063), main_bn 2,793 vs 1,755; trades below symbol min only 16 / 28 % of the gap (< 30 %: not the cause). BTC alone = 570 of split's gap (54 %; live 0 BTC trades since 12-02, holds 1 step = .001 = $49) and 630 of main_bn's (61 %): STEP rounding, not the minimum. Rest spread over alts at ~1.5-2x (UNI, HYPE, EVAA, PEPE, NEAR)",
+     "date": "2026-12-27",
+     "evidence": "spbn_a"
     },
     {
      "id": "b",
