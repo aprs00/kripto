@@ -16596,9 +16596,9 @@
    "group": "T",
    "title": "LT40-WF prep (backlog 1, Track 1 top item): make is3_e2 run the top-40 capped ladder at .029 size, known-answer + data coverage + frozen prereg, so the research session only runs the WF",
    "src": "backlog item 1 LT40-WF, findings LT40/LT40O, research/studies/is3_e2.py (E2a WF bntop20_1m, registry line 1666), is3_lt40.py, data/is3/top40_universe.parquet, data/is3/k1m_top",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T13:30",
-   "sessions": 0,
+   "sessions": 1,
    "added": "2026-12-27",
    "forms": [
     {

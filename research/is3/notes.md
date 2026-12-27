@@ -3117,3 +3117,13 @@ SPBR a/b (spbr_a/b.json): running-min q025 d30/60/90 -10.9/-13.1/-14.7 (2023H2, 
  12-16 % on the replica itself (zero edge 43 %, SR -1 61 %); proposed 4.5-7.3 % (zero edge 22-26 %, SR -1 38-40 %). Live now -4.9 % (min -6.4 %): far from both; apply from 01-02 (c).
 SPBR c/d: prereg spbr_prereg.json (general rule: a barrier-checked disaster bound = running-min q025). split 60/90-d -13.1/-14.7; main_bn (PWR replica reproduced) 01-28/02-27 steps -14.9/-17.6;
  the next steps (12-29 main_bn, 12-31 split) stay. In force, the clocks fire 9-16 % by 90 d on their own replicas. CLOSED FEATURE; apply on/after 01-02 (due.json).
+
+## LT40Q LT40-WF prep (think-through 14:5x UTC 12-27, before any run)
+No chat records (refill from backlog 1). The research session must run ONE registered WF of the top-40 capped ladder; this item makes that a single command.
+ E2a (registry, e2_wf.json): top-20, NON-late `events` fills (k30 = ladtop_x/c/v), grid k 20/30/40 x hold 15/60/240 x slots 5/10, 5 % size, OOS SR 1.939, grid median 1.88.
+ LT40 used the one-bar-LATE k30 fills for ranks 21-40 (lt40_fills); a WF that mixes late 21-40 with non-late 1-20 would bias the tier mix. Decision: ranks 21-40 get their own
+ non-late builds at k 20/30/40 (same code path as E2a's top-20), so top40 = E2a's universe extended, nothing else changed; the late (-30) build stays a stress (it is what live can do).
+ Cap: <= 5 new fills per minute in volume-rank order (LT40O), applied BEFORE the slot rule, in every config. Size .029 (SR is size-free; size moves cagr/mdd only).
+ Unstated risk: (i) E2a's 18-config grid was picked on top-20 history: re-using it unchanged is the protection, not tuning; (ii) slots 10 with cap 5 -> up to 14 open
+ at .029 = 41 % gross: E2d stress at the pick must be re-done (LE2 rule: worst observed loss x exposure the rule ALLOWS); (iii) data holes in k1m_top would silently drop 21-40 fills (b).
+ Known answer: top20 mode with no cap and 5 % must give OOS 1.939 / median 1.88 exactly, without log_trial.
