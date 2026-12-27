@@ -66,5 +66,62 @@ def form_a():
     json.dump(out, open("research/is3/spdp_a.json", "w"), indent=1)
 
 
+def live_path(store):
+    """Combined split equity (both legs, hourly, ffilled on a common clock) / base - 1."""
+    risk = json.load(open("config/risk.json"))["split_disaster"]
+    ss = []
+    for b in risk["books"]:
+        e = pd.DataFrame(store.q("select ts, equity from equity where book=? and ts>=? order by ts", b, risk["start"]),
+                         columns=["ts", "eq"])
+        e["ts"] = pd.to_datetime(e.ts, utc=True, format="mixed")
+        ss.append(e.set_index("ts")["eq"].resample("1h").last().ffill())
+    c = pd.concat(ss, axis=1).ffill().dropna().sum(axis=1)
+    return c / risk["base"] - 1, risk
+
+
+def form_c():
+    import numpy as np
+    from research.studies import is3_spw as SW
+    from research.studies import is3_svt as SV
+    s = P.Store()
+    path, risk = live_path(s)
+    days = (path.index[-1] - pd.Timestamp(risk["start"])).total_seconds() / 86400
+    live = dict(days=round(days, 1), ret=round(float(path.iloc[-1]) * 100, 2), min_ret=round(float(path.min()) * 100, 2),
+                min_ts=str(path.idxmin()), dd_from_peak=round(float((((1 + path) / (1 + path).cummax()) - 1).min()) * 100, 2))
+    print("live", live, flush=True)
+    R, _, _ = SV.legs500()
+    R = R.dropna(subset=["main", "main_bn"]).fillna({"lad": 0.0})
+    split = SW.S * (.5 * R["main"] + .5 * (R["main_bn"] + R["lad"]))
+    split.to_frame("split").to_parquet("data/is3/spdp_replica.parquet")
+    rng = np.random.default_rng(7)
+    out = {"live": live, "bounds": risk["bounds"]}
+    d_now, d_end = int(round(days)), 30
+    for nm, lo in (("edge_2025_26", "2025-01-01"), ("full_2023H2", "2023-07-01")):
+        x = split.loc[lo:"2026-10-31"].to_numpy()
+        T, L, n = len(x), 20, 20000
+        st = rng.integers(0, T - L + 1, (n, 5))
+        paths = np.cumprod(1 + x[(st[:, :, None] + np.arange(L)).reshape(n, -1)[:, :90]], axis=1) - 1
+        o = {}
+        o["pct_ret_at_now"] = round(float((paths[:, d_now - 1] <= live["ret"] / 100).mean()) * 100, 1)
+        o["pct_min_to_now"] = round(float((paths[:, :d_now].min(axis=1) <= live["min_ret"] / 100).mean()) * 100, 1)
+        # false-alarm rate of the barrier as health.py applies it (any day <= bound date), not only the end point
+        for (dd, b), h in zip(risk["bounds"], (30, 60, 90)):
+            o[f"p_barrier_{h}d_{b}"] = round(float((paths[:, :h].min(axis=1) < b).mean()) * 100, 1)
+            o[f"p_endpoint_{h}d_{b}"] = round(float((paths[:, h - 1] < b).mean()) * 100, 1)
+        # conditional: paths at the live return at d_now (+-1 pp), P(hit -8.3 % by day 30)
+        sel = np.abs(paths[:, d_now - 1] - live["ret"] / 100) < .01
+        o["n_cond"] = int(sel.sum())
+        o["p_cross_by_30_given_now"] = round(float((paths[sel, d_now:d_end].min(axis=1) < risk["bounds"][0][1]).mean()) * 100, 1) if sel.sum() > 50 else None
+        # zero-edge version of the same conditional (the sceptic's case)
+        z = x - x.mean()
+        pz = np.cumprod(1 + z[(st[:, :, None] + np.arange(L)).reshape(n, -1)[:, :90]], axis=1) - 1
+        sz = np.abs(pz[:, d_now - 1] - live["ret"] / 100) < .01
+        o["p_cross_by_30_given_now_zero_edge"] = round(float((pz[sz, d_now:d_end].min(axis=1) < risk["bounds"][0][1]).mean()) * 100, 1) if sz.sum() > 50 else None
+        o["zero_edge_p_barrier_30d"] = round(float((pz[:, :30].min(axis=1) < risk["bounds"][0][1]).mean()) * 100, 1)
+        out[nm] = o
+        print(nm, o, flush=True)
+    json.dump(out, open("research/is3/spdp_c.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"a": form_a}[sys.argv[1]]()
+    {"a": form_a, "c": form_c}[sys.argv[1]]()
