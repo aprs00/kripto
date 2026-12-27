@@ -3065,3 +3065,13 @@ No chat records (refill). F2s prereg (backlog F2, 12-04; library N17): judge on 
  Unstated: (i) slip_bps of a paper fill is the MODEL's half-spread estimate (book at fill), not the post-time spread: two definitions in one class; (ii) BTC/ETH sit at ~0.01 bp -> the
  >= 1.5 class is the thin names only, maybe 30 % of orders -> 250 may be months away; (iii) counts only, no mean read (prereg). Expected: BN class share ~35 %, HL ~50 %; 250 at BN ~02, HL ~04.
 F2SP b: f2s_class_counts in f2p_pair_maker (+test); HL 34 ge, ETA 2027-05-20; BN ~01-18; prereg file f2s_prereg.json; due.json lines.
+
+## LTNB ladder breadth beyond rank 40 (think-through 03:1x UTC 12-27, before any run)
+No chat records (refill from LTN 'untried use'). LTN: surge coins (30d/180d $vol > 2) are the best ladder fills inside the top 40 (+211 vs +99 bp confirm). Mechanism: a surge = new
+ leveraged crowd -> forced selling overshoots more and the bid gets paid for providing liquidity into it. Beyond rank 40 the crowd is smaller, books thinner: overshoot can be bigger (good)
+ or a real repricing (knife; T1g's 'any coin' refutation). Unstated: (i) the refuted 'any coin' class was dominated by fresh listings, not surges; (ii) surge beyond 40 might be the
+ coins that will enter the top 40 next week (rank momentum) = the LT40 effect early; (iii) E2d: crash minutes fire every coin at once, so extra quotes take slots from top-40 fills unless
+ the 5/min cap is shared by priority; (iv) BN minimum $5 is fine, but depth at 30 sigma under on rank 60-100 may not hold our $29. Expected: daily count ~3-8 coins; fills/yr ~50-150.
+ Go needs >= 300 explore fills (2021-23) and a fetch < 10 GB.
+LTNB a (ltnb_a.json): ranks 41-100 surge coin-days 18.2k (2022 only .6/day); expected explore fills 2021-23 = 267 < 300 go bar; fetch 190 coin-months (0.06 GB).
+ Decision (power, no outcome seen): explore = LT40's split 2021-24 (~424 expected), confirm 2025-26 (~280). Baselines: (i) top-40 surge fills (lt40/top fills), (ii) non-surge 41-100 fills.

@@ -16418,7 +16418,10 @@
     {
      "id": "a",
      "what": "a: precheck on bnall 1d (outside 01:15-04:15): point-in-time count per day of ranks 41-100 with surge > 2 (causal, D-1 volumes), 2021-23 vs 2024-26; minute-data coverage on disk for those coin-days (klines_1m, is3/k1m, is3/k1m_top); coin-months to fetch, GB, hours; go if >= 300 explore fills expected and fetch < 10 GB",
-     "status": "planned"
+     "status": "done",
+     "result": "ranks 41-100 surge coin-days 18,211 (2021 12.2/day, 2022 .6, 2023 6.1, 2024 11.1, 2025 7.8, 2026 14.6); rank 21-40 fill rate surge .039 vs not .043/coin-day -> expected fills 2021-23 267 (< 300 go bar), 2024-26 439; fetch 190 coin-months 0.06 GB. Decision on POWER before any outcome: use LT40's split (explore 2021-24 ~424 fills, confirm 2025-26), written in notes before fetch",
+     "date": "2026-12-27",
+     "evidence": "ltnb_a"
     },
     {
      "id": "b",

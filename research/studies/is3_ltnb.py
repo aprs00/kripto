@@ -1,0 +1,77 @@
+"""LTNB (insilico 12-27): ladder breadth = surge coins (30d/180d $vol > 2, through D-1) at volume ranks 41-100.
+a: precheck: point-in-time coin-days, minute coverage on disk, months to fetch + size, expected fills (top-40 surge fill rate per coin-day).
+    PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_ltnb a      # -> research/is3/ltnb_a.json, data/is3/ltnb_universe.parquet"""
+import json
+import sys
+
+import numpy as np
+import pandas as pd
+
+from kripto import data
+from research.studies import is3_ladtop as T
+
+OUT = T.OUT
+UNI = OUT / "ltnb_universe.parquet"
+
+
+def universe(lo=41, hi=100):
+    P = data.load_panel("bnall", "1d")
+    v = P["volume"]
+    dv = v * P["close"]
+    d30 = v.rolling(30, min_periods=20).mean().shift(1)            # same rank rule as is3_ladtop (base volume, D-1)
+    age = v.notna().cumsum().shift(1)
+    rk = d30.where(v.notna()).rank(axis=1, ascending=False, method="first")
+    surge = (dv.rolling(30, min_periods=20).mean() / dv.rolling(180, min_periods=60).mean()).shift(1)   # = ltn.features
+    st = lambda x, n: x.stack().rename(n)
+    r = pd.concat([st(rk, "rank"), st(age, "age"), st(surge, "surge")], axis=1).reset_index()
+    r.columns = ["day", "coin", "rank", "age", "surge"]
+    r = r[(r.day >= "2021-01-01") & (r.day < "2026-11-01") & r["rank"].between(1, hi)]
+    return r.reset_index(drop=True)
+
+
+def form_a():
+    r = universe()
+    r.to_parquet(UNI)
+    r["yr"] = r.day.dt.year
+    r["band"] = np.where(r["rank"] <= 40, "top40", "41_100")
+    r["hot"] = r.surge > 2
+    out = {"coin_days": r.groupby(["band", "hot"]).size().rename(index=str).to_dict()}
+    out["coin_days"] = {f"{b}_{'surge' if h else 'not'}": int(n) for (b, h), n in r.groupby(["band", "hot"]).size().items()}
+    x = r[(r.band == "41_100") & r.hot]
+    out["per_day_41_100_surge_by_year"] = (x.groupby("yr").size() / r.groupby("yr").day.nunique()).round(2).to_dict()
+    # expected fills from LTN's top-40 surge fill rate per coin-day (lt40_fills + top-20 fills carry 'day','coin')
+    f = pd.concat([pd.read_parquet(OUT / n) for n in ("lt40_fills.parquet",) if (OUT / n).exists()])
+    f["day"] = pd.to_datetime(f["time"], utc=True).dt.floor("D") if "day" not in f else f["day"]
+    k = r[(r.band == "top40") & (r["rank"] > 20)][["day", "coin", "hot"]]
+    fk = f.merge(k, on=["day", "coin"])
+    rate = {str(h): float(len(fk[fk.hot == h]) / max(len(k[k.hot == h]), 1)) for h in (True, False)}
+    out["fill_rate_per_coin_day_ranks21_40"] = {kk: round(v, 4) for kk, v in rate.items()}
+    exp = x[x.day < "2024-01-01"]
+    out["explore_coin_days_2021_23"] = int(len(exp))
+    out["expected_explore_fills"] = round(len(exp) * rate["True"], 0)
+    out["expected_confirm_fills_2024_26"] = round(len(x[x.day >= "2024-01-01"]) * rate["True"], 0)
+    # coverage: months needed (day +-2 d) vs months on disk
+    need = {}
+    for c, g in exp.groupby("coin"):
+        ms = set(g.day.dt.strftime("%Y-%m")) | set((g.day - pd.Timedelta("2D")).dt.strftime("%Y-%m")) | set((g.day + pd.Timedelta("2D")).dt.strftime("%Y-%m"))
+        have = T.have_months(c)
+        need[c] = sorted(m for m in ms if m not in have and m < "2024-01")
+    n_need = sum(len(v) for v in need.values())
+    sizes = [f.stat().st_size for d in T.DIRS for f in d.glob("*.parquet")]
+    mo_on_disk = 0
+    out["coins_explore"] = int(exp.coin.nunique())
+    out["coin_months_to_fetch"] = n_need
+    out["coins_to_fetch"] = int(sum(1 for v in need.values() if v))
+    # size per coin-month on disk: k1m_top bytes / its coin-months
+    tb = sum(f.stat().st_size for f in (OUT / "k1m_top").glob("*.parquet"))
+    cm = sum(len(T.have_months(f.stem.replace("USDT", ""))) for f in list((OUT / "k1m_top").glob("*.parquet"))[:40])
+    per = tb / len(list((OUT / "k1m_top").glob("*.parquet"))) / max(cm / 40, 1)
+    out["mb_per_coin_month"] = round(per / 1e6, 2)
+    out["fetch_gb"] = round(n_need * per / 1e9, 2)
+    out["go"] = bool(out["expected_explore_fills"] >= 300 and out["fetch_gb"] < 10)
+    json.dump({"out": out, "need": need}, open("research/is3/ltnb_a.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    {"a": form_a}[sys.argv[1]]()
