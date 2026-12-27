@@ -35,6 +35,7 @@ Two strategies pass every clause and trade: **ladder@bn** (resting bids inside m
 
 ## Scoreboard
 **Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 0, single backtests 65, new studies 13, commits 69. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 19 (OPEN 13, FEATURE 6).
+InSilico pass 3: 1,262 / 1,348 forms done (73 skipped), 396 / 400 items closed. 12-27 15:20: the top-40 ladder walk-forward ran once (registered): every config profitable and better on average than top-20 (grid Sharpe 2.60 vs 2.19), but the config the refit picks scores 1.75 and misses the deflated-Sharpe bar (0.84 < 0.9), so the live ladder stays top-20 and top-40 keeps running as a forward shadow. Best finding so far unchanged: resting bids that buy forced selling (the ladder), DSR 0.967 at the honest trial count.
 $200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.61 (5 vs 28 names), small:main@pair 0.99 (16 vs 16 names), small:main_bn 0.5 (6 vs 18 names)
 fspread review (2026-11-30): income/cost per pair-day 2.79 (review below 2.0 for 3 month-ends; streak 0), 6-m net +1.03% -> ok
 Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (25.4 d): $1,000 949.47 (-5.05 %, dd -7.7 %, disaster bound -8.3 %); $200 196.36 (-1.82 %, dd -3.6 %)
