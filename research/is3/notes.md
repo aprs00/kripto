@@ -3086,3 +3086,6 @@ SPBN a (spbn_a.json): after fixing my drift bug (diff of held weights counted pr
  live holds BTC at one $49 step and never trades it (step rounding); replay trades it finely. Rest = alts at 1.5-2x: second cause unnamed (a2). Form b = replay with step rounding, after a2.
 SPBN a2: cadence refuted (92 % of replay turnover at the daily 00:00 bar); ex-BTC replay 1.36x live, cause unnamed -> a3 (targets per coin-day). Deferred.
 SPBN a3: where both trade, sizes match (.99 / .93); replay-only = 302 small trims (< 2x min) $587, live-only $210. BN gap = BTC step rounding + band trims; no live fault. b next: replay rounds to step + skips < max(min, band) like paper.rebalance (+ known-answer test).
+LTNB b (ltnb_b_explore.json): surge 41-100 +244 bp n 426 (t 4.0, top-3 .31, 3 of 4 years +; 2022 n 3) vs non-surge 41-100 +56 (t 1.9) and surge 21-40 +224: surge = the
+ ladder's best class at every rank band. No within-surge dose. Next (c): E2d with the extra quotes sharing the 5/min cap on crash minutes (2021-05-19, 2024-01-03, 2025-10-10 style) BEFORE any prereg.
+ Unchecked: one fill printed bar by bar (frozen code, same as LT40; do it in c).

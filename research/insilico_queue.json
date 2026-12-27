@@ -16421,7 +16421,7 @@
    "title": "Ladder breadth: surge coins (30d/180d $vol > 2) beyond rank 40 as extra ladder quotes (LTN untried use) - precheck, data, explore",
    "src": "findings LTN (12-26), LT40 (12-01), research/studies/ltn.py, is3_lt40.py, data/is3/k1m_top, backlog F1 LTNB",
    "status": "todo",
-   "due": "2026-12-27T04:20",
+   "due": "2026-12-27T04:50",
    "sessions": 0,
    "forms": [
     {
@@ -16435,7 +16435,10 @@
     {
      "id": "b",
      "what": "b: fetch the missing 2021-23 coin-months (is3_lt40 fetch, unit, resumable) and explore with LTN's frozen fill rule: surge 41-100 fills vs (i) surge top-40 fills, (ii) non-surge 41-100 fills (the 'any coin' refutation's class); day-clustered t, top-3-day share, per year",
-     "status": "planned"
+     "status": "done",
+     "result": "explore 2021-24 (LT40 split, chosen on power), frozen LT40/E2 fill rule, net of costs: surge 41-100 n 426 +244 bp (median +193, day t 4.04, top-3 days .31; 2021 +512 / 2022 n3 -166 / 2023 +189 / 2024 +162) vs (ii) non-surge 41-100 (30 % coin sample) n 906 +56 (t 1.86) and (i) surge 21-40 n 245 +224 (t 5.0). Surge effect replicates beyond rank 40 (+188 bp vs its own band); no dose within surge (2-3 +257, 3-5 +218, >5 +249 n17). PASS explore; confirm untouched; E2d (c) before prereg",
+     "date": "2026-12-27",
+     "evidence": "ltnb_b_explore"
     },
     {
      "id": "c",
@@ -16444,7 +16447,7 @@
     }
    ],
    "added": "2026-12-27",
-   "defer_why": "is3-ltnb unit builds fills (338 coins ~20 min) then explore b -> research/is3/ltnb_b_explore.json"
+   "defer_why": "c (E2d with shared cap) + prereg next session"
   },
   {
    "id": "SPBN",
