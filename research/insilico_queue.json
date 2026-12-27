@@ -16371,14 +16371,17 @@
    "group": "T",
    "title": "F2s maker half-spread filter: is its pre-registered verdict (>= 250 orders in the >= 1.5 bp class) being counted, and when does it arrive",
    "src": "backlog F2 (F2s prereg 12-04, library N17), maker_orders table, scripts.maker_book, research/is3/f2hi*.json",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-27T03:11",
    "sessions": 0,
    "forms": [
     {
      "id": "a",
      "what": "a: count orders posted after 2026-12-04 per venue in the >= 1.5 bp half-spread class (mk books' maker_orders (mid-limit)/mid + replay of main-book fills with their slip, F2HI distinct-order rule), and the < 1.5 class; known-answer: 5 orders by hand",
-     "status": "planned"
+     "status": "done",
+     "result": "distinct replayed orders after 12-04 11:00 to 12-23 joined to fills slip (0 unmatched): HL 32/131 >= 1.5 bp (24 %), BN 104/345 (30 %); mk books' (mid-limit)/mid vs slip corr .96. Counts only",
+     "date": "2026-12-27",
+     "evidence": "f2sp_a"
     },
     {
      "id": "b",
@@ -16391,10 +16394,16 @@
     {
      "id": "c",
      "what": "c: counts only, no early read of means (prereg); unstated condition: does the half-spread at posting persist to the fill minute (posted at a 2-bp spread that closes = a taker fill in disguise)? descriptive share of >= 1.5 bp posts filled within 5 min, explore window 11-09..12-03 only",
-     "status": "planned"
+     "status": "done",
+     "result": "explore window (F2W 923 orders <= 12-03, slip joined 0 unmatched): >= 1.5 bp posts fill as fast (q50 2 min both classes; <= 5 min BN .80 vs .78, HL .82 vs .66) and leave FEWER residues (BN 2.4 vs 5.2 %, HL 3.7 vs 6.4 %; dose: residue falls with spread bucket). Not taker-in-disguise; the class's edge is fewer runaways, which is the costly 5 %. No post-12-04 means read",
+     "date": "2026-12-27",
+     "evidence": "f2sp_c"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "FEATURE",
+   "reason": "F2s prereg had no file and no counter (verdict could never be read): prereg written (f2s_prereg.json), f2p_pair_maker counts the classes each retro (+test), due BN ~2027-01-18 / HL 2027-05-20; explore: wide-spread posts have fewer runaway residues, not disguised taker fills",
+   "closed": "2026-12-27"
   },
   {
    "id": "LTNB",

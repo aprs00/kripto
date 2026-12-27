@@ -1,0 +1,38 @@
+{
+ "bn_ge": {
+  "n": 250,
+  "maker_share": 0.976,
+  "filled_le1min": 0.0,
+  "filled_le5min": 0.804,
+  "fill_min_q50": 2.0,
+  "residue_share": 0.024,
+  "save_w": 4.54
+ },
+ "bn_lt": {
+  "n": 479,
+  "maker_share": 0.948,
+  "filled_le1min": 0.0,
+  "filled_le5min": 0.779,
+  "fill_min_q50": 2.0,
+  "residue_share": 0.052,
+  "save_w": -3.36
+ },
+ "hl_ge": {
+  "n": 54,
+  "maker_share": 0.963,
+  "filled_le1min": 0.0,
+  "filled_le5min": 0.815,
+  "fill_min_q50": 2.0,
+  "residue_share": 0.037,
+  "save_w": 11.46
+ },
+ "hl_lt": {
+  "n": 140,
+  "maker_share": 0.936,
+  "filled_le1min": 0.0,
+  "filled_le5min": 0.664,
+  "fill_min_q50": 2.0,
+  "residue_share": 0.064,
+  "save_w": 1.84
+ }
+}

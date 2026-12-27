@@ -1,0 +1,1 @@
+{"hl":{"ge":32,"orders":131,"per_day":1.71},"bn":{"ge":104,"orders":345,"per_day":5.87},"window":"2026-12-04T11:00 .. F2HI csv end 12-23","hs_vs_slip_corr_mk_books":0.96,"orders_csv":["f2sp_hl_orders.csv","f2sp_bn_orders.csv"]}
