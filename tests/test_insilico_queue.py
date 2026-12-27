@@ -136,3 +136,14 @@ def test_start_refuses_a_closed_item(env):
     with pytest.raises(SystemExit):
         q.start("A1")
     assert q.load()["items"][0]["status"] == "closed"
+
+
+def test_similar_findings_searches_assumptions(tmp_path, monkeypatch):
+    """12-27 SELX: the earlier selector study lived only in docs/assumptions.md row 9."""
+    (tmp_path / "research").mkdir()
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "research" / "findings.md").write_text("- XYZ funding carry on thin names → DEAD\n")
+    (tmp_path / "docs" / "assumptions.md").write_text("| # | assumption |\n|---|---|\n| 9 | Walk-forward pick by in-sample Sharpe | wf_selection: grid average beat the pick |\n")
+    monkeypatch.setattr(q, "ROOT", tmp_path)
+    hits = q.similar_findings("walk-forward selector: in-sample pick versus the grid average")
+    assert hits and hits[0].startswith("assumptions | 9 |")

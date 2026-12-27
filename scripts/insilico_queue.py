@@ -113,6 +113,9 @@ def similar_findings(text: str, k: int = 5) -> list[str]:
     ids = set(ident.findall(text))
     import math
     lines = [ln for ln in f.read_text().splitlines() if ln.startswith("- ") and ("→" in ln or "->" in ln)]
+    af = ROOT / "docs" / "assumptions.md"          # 12-27: SELX re-derived assumptions row 9 (wf_selection 11-15), which findings' Index does not carry
+    if af.exists():
+        lines += ["assumptions " + ln[:400] for ln in af.read_text().splitlines() if ln.startswith("| ") and ln[2:3].isdigit()]
     lw = [{w.lower() for w in re.findall(r"[A-Za-z]{5,}", ln)} | {"#" + x for x in ident.findall(ln)} for ln in lines]
     df: dict[str, int] = {}
     for ws in lw:
