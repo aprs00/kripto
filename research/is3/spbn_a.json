@@ -92,6 +92,25 @@
   "live_usd_by_fill_hour": {
    "0": 27.0,
    "4": 1728.0
+  },
+  "a3": {
+   "coin_days": 413,
+   "both": [
+    103,
+    1366.0,
+    1419.0
+   ],
+   "replay_only": [
+    276,
+    546.0,
+    0.0
+   ],
+   "live_only": [
+    34,
+    258.0
+   ],
+   "replay_only_lt_2x_min": 276,
+   "both_size_ratio_median": 0.93
   }
  },
  "split@bn": {
@@ -187,6 +206,25 @@
   "live_usd_by_fill_hour": {
    "0": 20.0,
    "4": 1356.0
+  },
+  "a3": {
+   "coin_days": 489,
+   "both": [
+    138,
+    1108.0,
+    1146.0
+   ],
+   "replay_only": [
+    302,
+    587.0,
+    0.0
+   ],
+   "live_only": [
+    49,
+    210.0
+   ],
+   "replay_only_lt_2x_min": 294,
+   "both_size_ratio_median": 0.99
   }
  }
 }

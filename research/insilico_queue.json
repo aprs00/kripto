@@ -16486,8 +16486,11 @@
     {
      "id": "a3",
      "what": "a3: per coin x day at the 00:00 bar: replay target weight vs live target (targets/rebalances table, or cumulative fills x px / equity) for the ex-BTC names; which of (target differs / live skipped / sizes differ) carries the 1.36x",
-     "status": "planned",
-     "added": "2026-12-27"
+     "status": "done",
+     "added": "2026-12-27",
+     "result": "per coin x day at the 00:00 bar, ex BTC, since 12-02: both trade 138 coin-days, replay $1,108 vs live $1,146 (size ratio median .99; main_bn .93); replay-only 302 coin-days $587, 294 of them < 2x symbol min (median ~$0: trims at the band that live skips after step rounding / at 04:xx prices); live-only 49 ($210). Gap = BTC step (54 %) + small trims (~35 %). Not a live fault: replay overstates BN costs (.341 vs .181 % in 25 d)",
+     "date": "2026-12-27",
+     "evidence": "spbn_a3"
     }
    ],
    "added": "2026-12-27",

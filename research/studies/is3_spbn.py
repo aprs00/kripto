@@ -59,6 +59,21 @@ def main():
                   "replay_usd_by_hour": dw.sum(axis=1).groupby(dw.index.hour).sum().round(0).to_dict(),
                   "replay_usd_by_hour_ex_btc": dw.drop(columns=[x for x in ("BTC",) if x in dw]).sum(axis=1).groupby(dw.index.hour).sum().round(0).to_dict(),
                   "live_usd_by_fill_hour": (f["size"].abs() * f["px"]).groupby(pd.to_datetime(f.ts, utc=True, format="mixed").dt.hour).sum().round(0).to_dict()}
+        # a3: per coin x day at the daily 00:00 bar, replay trade vs live 'bar D 00:00' fills (ex BTC)
+        rt = dw[dw.index.hour == 0].stack().rename("rep").reset_index()
+        rt.columns = ["bar", "coin", "rep"]
+        rt = rt[rt.rep > 0]
+        f2 = f[f.reason.str.contains("00:00:00")].copy()
+        f2["bar"] = pd.to_datetime(f2.reason.str.slice(4), utc=True)
+        lt = (f2["size"].abs() * f2["px"]).groupby([f2.bar, f2.coin]).sum().rename("live").reset_index()
+        m = rt.merge(lt, on=["bar", "coin"], how="outer").fillna(0.0)
+        m = m[(m.coin != "BTC") & (m.bar >= SINCE)]
+        both, ronly, lonly = m[(m.rep > 0) & (m.live > 0)], m[(m.rep > 0) & (m.live == 0)], m[(m.rep == 0) & (m.live > 0)]
+        out[b]["a3"] = {"coin_days": int(len(m)), "both": [int(len(both)), round(float(both.rep.sum()), 0), round(float(both.live.sum()), 0)],
+                        "replay_only": [int(len(ronly)), round(float(ronly.rep.sum()), 0), round(float(ronly.rep.median()), 1) if len(ronly) else None],
+                        "live_only": [int(len(lonly)), round(float(lonly.live.sum()), 0)],
+                        "replay_only_lt_2x_min": int((ronly.rep < 2 * mins.reindex(ronly.coin).to_numpy()).sum()),
+                        "both_size_ratio_median": round(float((both.live / both.rep).median()), 2) if len(both) else None}
         print(b, json.dumps(out[b]), flush=True)
     json.dump(out, open("research/is3/spbn_a.json", "w"), indent=1)
 

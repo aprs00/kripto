@@ -3085,3 +3085,4 @@ From SPDP b: split@bn turnover live 2.77 vs replay 4.86, main_bn 1.85 vs 2.79. T
 SPBN a (spbn_a.json): after fixing my drift bug (diff of held weights counted price drift), sub-minimum trades are only 16 / 28 % of the BN turnover gap. BTC = 54 % (split) / 61 % (main_bn):
  live holds BTC at one $49 step and never trades it (step rounding); replay trades it finely. Rest = alts at 1.5-2x: second cause unnamed (a2). Form b = replay with step rounding, after a2.
 SPBN a2: cadence refuted (92 % of replay turnover at the daily 00:00 bar); ex-BTC replay 1.36x live, cause unnamed -> a3 (targets per coin-day). Deferred.
+SPBN a3: where both trade, sizes match (.99 / .93); replay-only = 302 small trims (< 2x min) $587, live-only $210. BN gap = BTC step rounding + band trims; no live fault. b next: replay rounds to step + skips < max(min, band) like paper.rebalance (+ known-answer test).
