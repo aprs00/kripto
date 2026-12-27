@@ -16596,7 +16596,7 @@
    "group": "T",
    "title": "LT40-WF prep (backlog 1, Track 1 top item): make is3_e2 run the top-40 capped ladder at .029 size, known-answer + data coverage + frozen prereg, so the research session only runs the WF",
    "src": "backlog item 1 LT40-WF, findings LT40/LT40O, research/studies/is3_e2.py (E2a WF bntop20_1m, registry line 1666), is3_lt40.py, data/is3/top40_universe.parquet, data/is3/k1m_top",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T13:30",
    "sessions": 1,
    "added": "2026-12-27",
@@ -16620,9 +16620,15 @@
     {
      "id": "c",
      "what": "c: write research/is3/lt40wf_prereg.json: dataset name bntop40_1m, the E2a 18-config grid unchanged, cap 5/min, size .029, the held_back clauses it must pass, E2d stress at the pick; command line for the research session. Do NOT run the WF here (it is the research session's 1 WF, claim tag on backlog item 1)",
-     "status": "planned"
+     "status": "done",
+     "result": "prereg research/is3/lt40wf_prereg.json (E2a grid unchanged, cap 5 rank order after band, .029, clauses, E2d s5 15.1 % / s10 23.5 % at W .58, decision, never-dry-top40); dsr_family ladder40@bn (30 items) written before any WF number; backlog 1 points to it. WF NOT run (research session)",
+     "date": "2026-12-27",
+     "evidence": "lt40wf_prereg"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "LT40-WF reduced to one pre-registered command: is3_e2 top40 mode + counts/robust/dry, E2a and E2b known answers reproduced exactly, ranks 21-40 fills built (coverage 99.98 %), prereg + DSR family written before any top-40 return",
+   "closed": "2026-12-27"
   }
  ]
 }

@@ -37,5 +37,41 @@
   ],
   "excluded": {},
   "source": "DSP2 11-29 family_all (47 forms) + FSC/FSCP (DSR3 11-29); + FSCM (11-30)"
+ },
+ "ladder40@bn": {
+  "items": [
+   "T1",
+   "E2",
+   "LD2",
+   "LD3",
+   "DLP",
+   "LDF",
+   "LDD",
+   "DSR3",
+   "STK",
+   "SPL",
+   "S2H",
+   "SLT",
+   "SKT",
+   "SLT2P",
+   "LCS",
+   "LRP",
+   "SLTL",
+   "LT40",
+   "LT40P",
+   "LT40D",
+   "LT40W",
+   "LT40O",
+   "LSLV",
+   "LT40F",
+   "LE2",
+   "LE3",
+   "HLL3",
+   "HLLB",
+   "LTNB",
+   "LT40Q"
+  ],
+  "excluded": {},
+  "source": "LT40Q c 2026-12-27 insilico, written before the top-40 WF ran: every queue item whose title/src names ladder or LT40 (conservative: HLL3/HLLB use HL flow data, DSR3 is a count convention item; both counted)"
  }
 }

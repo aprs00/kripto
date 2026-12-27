@@ -414,3 +414,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
  These cut tail risk and tracking error; none of them is an edge.
 **Honest reading.** The author's claims, translated into falsifiable rules, mostly reduce to generic trend/mean-reversion or die at taker costs. The one claim that survives is the passive one, "be in the book before the
  dump", which is where small size is the advantage. Everything else open waits for data only we collect (HL positioning T6C, maker books to 500 orders ~02-22, delisting events to 20).
+* LT40Q top-40 ladder walk-forward prep: FEATURE. The research session's one WF of the top-40 capped ladder is now one command (research/is3/lt40wf_prereg.json); the old top-20 numbers reproduce exactly, data are 99.98 % complete, and no top-40 return was looked at in advance.

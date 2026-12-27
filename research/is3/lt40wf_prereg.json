@@ -10,9 +10,12 @@
  "window": "2021-01-01 .. 2026-11-01, train 240 d, test 60 d, pick = max in-sample SR (E2a); P&L booked on the fill day",
  "commands": [
   "git pull --rebase; claim backlog 1 ([claimed ...]) and push",
-  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 dry top40      # unregistered sanity print (counts per k; must show cap drops > 0)",
-  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 wf top40       # THE one WF; registers walk_forward ladder/bntop40_1m -> data/is3/e2_wf_top40.json",
-  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 robust top40 <k> <hold> <slots>   # at chosen_today (the WF's pick); worst of base/2x/late/drop6/drop12"
+  "data on the server: data/is3/e2t40_k20|k30|k40|k-30.parquet (built LT40Q b 12-27; rebuild: is3_e2 build <k> 1 top40, ~6 min each; k-30 = cp lt40_fills.parquet)",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 dry top20        # known answer: must print E2a KNOWN ANSWER OK (1.939 / 1.88)",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 counts top40      # no returns; must match lt40q_b.json counts_no_returns",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 wf top40          # THE one WF (registers walk_forward ladder/bntop40_1m) -> data/is3/e2_wf_top40.json",
+  "PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_e2 robust top40 <k> <hold> <slots>   # at chosen_today; robust.worst",
+  "E2d stress at the pick (below), gate_evidence.json 'ladder40@bn', scripts.held_back, decision"
  ],
  "clauses_held_back": {
   "pick>0.8": "min(oos sharpe, oos_grid_avg) > 0.8",
@@ -24,5 +27,8 @@
  },
  "E2d_stress_at_pick": "allowed max open = slots - 1 + cap 5 (s5 -> 9, s10 -> 14). Bound = max_open x 0.029 x W, W = worst observed mean 1-min mark low of an open set = 0.58 (LE2 top-40 cap 5, 2025-10-10); if the pick has slots 10, recompute W on the late-k30 paths (e2_paths + lt40_paths, is3_lt40.form_d machinery with slots 10) and use the worse. PASS if bound <= 25 % (the kill). s5: 15.1 %; s10: 23.5 % at W .58 (no headroom: a W above .616 fails)",
  "decision": "every clause passes + E2d pass -> ladder40@bn to incubation and main_bn's ladder sleeve moves from ladder@bn to ladder40@bn at the pick's config (no-unwritten-hold-back rule); ladder@bn keeps its shadow. Any clause fails -> ladder40 stays a candidate shadow (LT40S forward disaster check continues), reason in findings. No re-run with another grid, size or cap (HARD RULE 5).",
- "not_a_reason_to_hold": "LT40S's 80-fill forward clause has no power (sd ~1,180 bp/fill): it is a disaster veto only"
+ "not_a_reason_to_hold": "LT40S's 80-fill forward clause has no power (sd ~1,180 bp/fill): it is a disaster veto only",
+ "never": "do NOT run `is3_e2 dry top40` before the registered wf: it prints the OOS numbers unregistered (a peek)",
+ "dsr_family_written": "research/dsr_family.json 'ladder40@bn' written in LT40Q c BEFORE any top-40 WF number (30 queue items naming ladder/LT40; HLL* on HL data counted to stay conservative)",
+ "data_hole": "2026-10-28 missing in the minute archives (17 coin-days): accepted, can only drop fills"
 }
