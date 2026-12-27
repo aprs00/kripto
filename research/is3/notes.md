@@ -3075,3 +3075,5 @@ No chat records (refill from LTN 'untried use'). LTN: surge coins (30d/180d $vol
  Go needs >= 300 explore fills (2021-23) and a fetch < 10 GB.
 LTNB a (ltnb_a.json): ranks 41-100 surge coin-days 18.2k (2022 only .6/day); expected explore fills 2021-23 = 267 < 300 go bar; fetch 190 coin-months (0.06 GB).
  Decision (power, no outcome seen): explore = LT40's split 2021-24 (~424 expected), confirm 2025-26 (~280). Baselines: (i) top-40 surge fills (lt40/top fills), (ii) non-surge 41-100 fills.
+SPDP c (spdp_c.json, spdp.json): live -4.93 % = replica pct 8-9; P(cross by d30 | now) 10-12 %. Bound is checked as a barrier but was estimated as an endpoint: false alarm 6-9 % (not 2.5);
+ replica re-run today vol 25.7 % / q025 -10.2 (SPW 23.5 / -8.3). Pre-read + decision rule written; no bound change while near it (recompute from the 60-d bound after 12-31).

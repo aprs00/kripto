@@ -73,5 +73,42 @@ def form_a():
     print(json.dumps(out, indent=1))
 
 
+def months_needed(u, end="2026-11"):
+    need = {}
+    for c, g in u.groupby("coin"):
+        ms = set(g.day.dt.strftime("%Y-%m")) | set((g.day - pd.Timedelta("2D")).dt.strftime("%Y-%m")) | set((g.day + pd.Timedelta("2D")).dt.strftime("%Y-%m"))
+        have = T.have_months(c)
+        n = sorted(m for m in ms if m not in have and m < end)
+        if n:
+            need[c] = n
+    return need
+
+
+def base_sample(u):
+    """Baseline (ii): non-surge ranks 41-100 coin-days on a seeded 30 % of their coins (bounds the fetch; fixed before any fill is seen)."""
+    x = u[(u["rank"] > 40) & ~(u.surge > 2)]
+    coins = np.array(sorted(x.coin.unique()))
+    keep = set(np.random.default_rng(1227).choice(coins, int(round(.3 * len(coins))), replace=False))
+    return x[x.coin.isin(keep)]
+
+
+def fetch(which, dry="0"):
+    from scripts import minute_study as ms
+    u = pd.read_parquet(UNI)
+    u = u[u["rank"] > 40]
+    x = u[u.surge > 2] if which == "surge" else base_sample(u)
+    if which == "base":
+        x = x[x.day < "2025-01-01"]                                   # explore only for the baseline
+    need = months_needed(x)
+    print(which, sum(map(len, need.values())), "coin-months", len(need), "coins", flush=True)
+    if dry == "1":
+        return
+    ms.DIR = OUT / "k1m_top"
+    for i, (c, m) in enumerate(sorted(need.items())):
+        ms.download([c], m, log=lambda x: None)
+        print(i, c, len(m), "months", flush=True)
+    print("FETCH DONE", which, flush=True)
+
+
 if __name__ == "__main__":
-    {"a": form_a}[sys.argv[1]]()
+    {"a": form_a, "fetch": fetch}[sys.argv[1]](*sys.argv[2:])

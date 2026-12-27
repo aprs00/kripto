@@ -16360,7 +16360,10 @@
     {
      "id": "c",
      "what": "c: percentile of the live 25-d return and dd in the SPW replica's 20-d-block distribution (2025-26 and 2023H2+); P(crossing -8.3 % by 12-31 given the current -5.4 % and the replica's 5-d vol); write the pre-read into research/is3/spdp.json for the 12-31 review: what the bound means (review sizing/legs, not an automatic stop) and the decision rule if crossed",
-     "status": "planned"
+     "status": "done",
+     "result": "live -4.93 % at 25.2 d (low -6.41 % 12-25, dd from peak -8.65 %) = replica pct 9 (2025-26) / 8 (2023H2+); P(cross -8.3 % by day 30 | now) 12 / 10 % (zero edge 15 / 13). Found: health.py applies the bound as a BARRIER (any mark) but SPW estimated an ENDPOINT quantile -> false alarm 9.1 / 6.1 % by 30 d (zero edge 21 %), not 2.5 %; and today's replica vol 25.7 % (q025 30 d -10.2) vs SPW 23.5 (-8.3): bound tighter than its own estimator. Pre-read + decision rule in spdp.json; bounds NOT changed now (near the bound = goalpost risk), recompute as running-min quantile from the 60-d bound after 12-31",
+     "date": "2026-12-27",
+     "evidence": "spdp"
     }
    ],
    "added": "2026-12-27"
