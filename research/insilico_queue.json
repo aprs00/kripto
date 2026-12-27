@@ -16420,7 +16420,7 @@
    "group": "T",
    "title": "Ladder breadth: surge coins (30d/180d $vol > 2) beyond rank 40 as extra ladder quotes (LTN untried use) - precheck, data, explore",
    "src": "findings LTN (12-26), LT40 (12-01), research/studies/ltn.py, is3_lt40.py, data/is3/k1m_top, backlog F1 LTNB",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T04:40",
    "sessions": 1,
    "forms": [
@@ -16450,7 +16450,10 @@
     }
    ],
    "added": "2026-12-27",
-   "defer_why": "c (E2d with shared cap) + prereg next session"
+   "defer_why": "c (E2d with shared cap) + prereg next session",
+   "verdict": "OPEN",
+   "reason": "explore PASS (surge 41-100 +244 bp, t 4.0) and the shared-cap E2d fits (limit 3.97 % > .029), but the frozen confirm 2025-26 is +10 bp (t .09; median +212): beyond rank 40 crash fills are knives (2025-10-10 -2.5 units, TRADOOR -64 %); confirm was opened by a diagnostic peek, run frozen; no ladder change",
+   "closed": "2026-12-27"
   },
   {
    "id": "SPBN",

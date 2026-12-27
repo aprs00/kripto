@@ -1660,3 +1660,5 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
   surge 30d/180d $vol >2 +221 vs +53 bp, day-t 3.6, every year; ranks 21–40 +213 vs +64). Confirm 2024–26: surge +211 vs +99 (t 1.8), top-40 +207 vs +70 (t 2.5): a replicated fact. Skipping hot coins halves ann%.
 - LTNP (surge-first order in a minute, same cap/slots/LFL sizes = same E2d bound): explore +0.5 pp/yr (t 2.9, 34 days); confirm −0.04 % (t −.05, 26 days, 2025 −.26 %) → FAIL as pre-registered.
 - Why: the order only moves money on batch minutes (~9 days/yr), and those are the crash days (2024-01-03, 2025-10-10) where the double-size hot fills lost. Untried use: breadth (surge-only quotes beyond rank 40; needs minute data, backlog LTNB).
+- LTNB (insilico 12-27, is3_ltnb.py, ltnb_a/b/c.json) breadth tested → OPEN: surge 41-100 explore 2021-24 +244 bp n 426 (t 4.0) vs non-surge 41-100 +56; shared-cap E2d fine (limit 3.97 % > .029);
+  frozen confirm 2025-26 +10 bp n 270 (t .09, median +212; opened early by a diagnostic print, run unchanged) FAIL: beyond rank 40 crash fills are knives (10-10 -2.5 units, TRADOOR -64 %). No ladder change.
