@@ -16953,27 +16953,39 @@
    "group": "T",
    "title": "Dead-list audit (backlog 16) next pair: Unit-price bias (R28) and US-session momentum (R24), read in full",
    "src": "findings Unit-price bias (R28, 11-15), US-session momentum (R24, 11-15); backlog 16",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-27T15:29",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: unit-price bias: 'an alt-season effect' - how many formulations, which samples, and is a regime-conditioned form untested (state the regime test, not a fit)",
-     "status": "planned"
+     "status": "done",
+     "result": "unit-price: 3 forms incl. the alt-season-conditioned one, all reversed OOS (+71 -> -47 bp/wk) -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla5"
     },
     {
      "id": "b",
      "what": "b: US-session momentum: 'a bull-phase effect' - same questions; any use as a filter for a live book (flow@bn intraday timing) with power",
-     "status": "planned"
+     "status": "done",
+     "result": "US-session momentum: 3 variants fail held-out (2025 -105..-178 bp); no filter use for the daily flow book (trade at the close) -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla5"
     },
     {
      "id": "c",
      "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
-     "status": "planned"
+     "status": "done",
+     "result": "audit marks, backlog 16 next pair",
+     "date": "2026-12-27",
+     "evidence": "dla5"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "DEAD",
+   "reason": "audit: both had three formulations reversed on held-out samples, the regime-conditioned one included; no filter use with power",
+   "closed": "2026-12-27"
   }
  ]
 }

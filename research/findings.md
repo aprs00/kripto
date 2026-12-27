@@ -44,8 +44,8 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - spike_high_short: short a new 20-day high made on a volume spike (InSilico R8, bnall + hl 1d, 2026-11-15) → DEAD as a trade (median effect real) (audited 2026-12-27: hol…
 - friday_follow: Friday's move continues into Saturday (opposite of InSilico R21; bn 1h, 2026-11-15) → OPEN (passes the walk-forward; survivorship check before candidate)
 - Weekend fades, second pass (InSilico R21, 82 coins 1h, 2026-11-15) → gap fade DEAD; Sunday-move fade OPEN
-- Unit-price bias (InSilico R28, bnall top-100, 2026-11-15) → DEAD (an alt-season effect)
-- US-session momentum (InSilico R24, 30 coins 1-min, 2026-11-15) → DEAD (a bull-phase effect)
+- Unit-price bias (InSilico R28, bnall top-100, 2026-11-15) → DEAD (an alt-season effect) (audited 2026-12-27: holds)
+- US-session momentum (InSilico R24, 30 coins 1-min, 2026-11-15) → DEAD (a bull-phase effect) (audited 2026-12-27: holds)
 - Empty moves get refilled (InSilico R9, 10 coins 1-min, 2026-11-15) → OPEN (two forms failed, low prior)
 - Stock / commodity perps in `bnall` (2026-11-22 retro, assumptions row 19) → data error fixed; Binance numbers with 2026 in the sample were flattered
 - TF1 clean-data re-run of the Binance walk-forwards (2026-11-25, bnall 1d, same 11-09 grids, data correction) → all survive; no verdict changes
@@ -576,11 +576,11 @@ mean ≈ 0). High-volume new LOWS also keep falling (−143 / −297 bp over 10 
 - W3B BTC+ETH-only overlay: −13 bp per Sunday (t −0.3): the fade is an alt / 2024+ effect.
 - Full detail: research/is3/weekend_fades_summary.md.
 
-### Unit-price bias (InSilico R28, bnall top-100, 2026-11-15) → DEAD (an alt-season effect)
+### Unit-price bias (InSilico R28, bnall top-100, 2026-11-15) → DEAD (an alt-season effect) (audited 2026-12-27: holds)
 Cheapest fifth by price per unit vs the universe: +52 bp/week in 2020–23 (t 2.1), −52 bp/week in 2024–26 (t −1.3); vs the dearest fifth
 +59 → −200 bp/week (t −3.4); alt-season-only +71 → −47. Three formulations, reversed out of sample: it was the 2021 alt season.
 
-### US-session momentum (InSilico R24, 30 coins 1-min, 2026-11-15) → DEAD (a bull-phase effect)
+### US-session momentum (InSilico R24, 30 coins 1-min, 2026-11-15) → DEAD (a bull-phase effect) (audited 2026-12-27: holds)
 After a US-session (13:30–19:15 UTC) up-move ≥ 1.5%: +102 bp excess over 72 h in 2021–23 (t 2.1), then −6 bp on the same coins in 2024–26 and
 +26 / +71 bp on unseen coins, with 2025 −105 to −178 and 2026 −57 to −106. Three variants (plain, with a single-print band, ≥ 3%) fail held-out.
 

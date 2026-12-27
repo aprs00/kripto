@@ -3158,3 +3158,4 @@ No chat records (from LT40R: pick 1.75 vs grid avg 2.60). Every WF refits by max
 SELX (selx.json): good grids 9/9 pick < grid avg (median -.16); ladder40 -.86 largest. Reading for a retro: DSR on the traded rule's record (ladder@bn trades frozen k30h60s5). No gate change.
 DLA3 (dla3.json): tsize_capit and mousetrap HOLD DEAD (literal rule on his venue t 1.6; mirror = flow; mousetrap = generic dip bounce, placebo-equal).
 DLA4 (dla4.json): profile levels + spike_high_short HOLD DEAD (placebo-equal; simple mean ~0 + funding).
+DLA5 (dla5.json): unit-price bias + US-session momentum HOLD DEAD (3 forms each reversed held-out).

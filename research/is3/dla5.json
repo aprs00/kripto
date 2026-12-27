@@ -1,0 +1,5 @@
+{"item": "DLA5 dead-list audit 2026-12-27",
+ "unit_price_bias": {"read": "findings Unit-price bias (R28, 11-15)", "formulations": "cheapest fifth vs universe (+52 -> -52 bp/wk), vs dearest fifth (+59 -> -200, t -3.4), alt-season-only (+71 -> -47): three, all reversed out of sample",
+   "regime_form": "the regime-conditioned form (alt season) WAS one of the three and reversed: no untested regime angle", "verdict": "HOLD DEAD"},
+ "us_session_momentum": {"read": "findings US-session momentum (R24, 11-15)", "formulations": "plain >= 1.5 %, with a single-print band, >= 3 %: all fail held-out (same coins 2024-26 -6 bp; 2025 -105..-178, 2026 -57..-106)",
+   "filter_use": "flow@bn is a daily book traded at the close (execution-hour study: trade at the close, never later); an intraday-session timing filter has no mechanism there and no power at daily n", "verdict": "HOLD DEAD"}}
