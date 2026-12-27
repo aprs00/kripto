@@ -45,5 +45,41 @@ def form_a():
     json.dump(out, open("research/is3/lt40e_a.json", "w"), indent=1)
 
 
-if __name__ == "__main__":
+def build_paths():
+    """Minute mark lows 0..241 after every NON-late fill (the WF's own fills, is3_e2.fills(k, 'top40'), band-filtered) at k 20/30/40 -> data/is3/lt40e_paths.parquet.
+    Fill price p = c[t + 60] / (1 + h60) (events: h60 = c[t + 60] / p - 1). Columns k, fid (row in that k's band-filtered fills), m, time, lo (float32)."""
+    import numpy as np
+    from research.studies import is3_e2 as E
+    from research.studies import is3_ladtop as T
+    bd = E.bands()
+    F = {}
+    for k in (20, 30, 40):
+        t = E.fills(k, "top40")
+        F[k] = t[t.depth <= t.coin.map(bd).fillna(0.15)].reset_index(drop=True).assign(k=k)
+    allf = pd.concat([f.reset_index(names="fid") for f in F.values()])
+    rows, bad = [], 0
+    for coin, g in allf.groupby("coin"):
+        for x in T.series(coin, E.LO, E.HI):
+            gg = g[(g.time >= x.index[0]) & (g.time <= x.index[-1])]
+            if not len(gg):
+                continue
+            i0 = x.index.get_indexer(gg.time)
+            for (_, f), i in zip(gg.iterrows(), i0):
+                if i < 0 or i + 241 >= len(x):
+                    bad += 1
+                    continue
+                p = x.c.iloc[i + 60] / (1 + f.h60)
+                seg = x.l.to_numpy()[i:i + 242] / p - 1
+                rows.append(pd.DataFrame({"k": np.int8(f.k), "fid": np.int32(f.fid), "m": np.arange(242, dtype=np.int16), "time": x.index[i:i + 242], "lo": seg.astype("float32")}))
+    P = pd.concat(rows, ignore_index=True)
+    P.to_parquet(OUT_P)
+    print(len(allf), "fills,", P.groupby("k").fid.nunique().to_dict(), "with paths,", bad, "skipped", flush=True)
+
+
+OUT_P = RK.OUT / "lt40e_paths.parquet"
+
+
+if __name__ == "__main__" and sys.argv[1] == "paths":
+    build_paths()
+elif __name__ == "__main__":
     {"a": form_a}[sys.argv[1]](*sys.argv[2:])

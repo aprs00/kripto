@@ -16667,27 +16667,39 @@
    "group": "T",
    "title": "Dead-list audit (backlog 16): weekend_revert and range_retest, read in full; was the idea or only a translation tested, and does either survive as a filter / maker form for the ladder or a main book",
    "src": "findings weekend_revert (R21) and range_retest (R19) entries + second-pass lines; backlog 16",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-27T15:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: weekend_revert: read the finding, second pass and study script; the opposite sign (2023+ BTC weekend continuation, -88 bp fade t -3.4, after the fact) - was it ever tested as its own pre-registered hypothesis? If not, write why it is or is not worth one (mixed-sign grid rule)",
-     "status": "planned"
+     "status": "done",
+     "result": "weekend_revert: mirror tested as friday_follow (FF1 DSR .30, FF2 confirm t 1.2 fail), Sunday fade W3 DSR .08; ladder weekend split MDE ~180 bp vs ~100 mean: no power -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla2"
     },
     {
      "id": "b",
      "what": "b: range_retest: read in full; is the touch-fill version the same mechanism as the ladder (resting bid into a move) and is it covered by T1/LT40 findings, or a distinct untested maker form",
-     "status": "planned"
+     "status": "done",
+     "result": "range_retest: retest bid = adverse selection in ordinary flow (M5 queue fills, placebo = real at every distance); ladder edge = depth in forced selling, distinct and covered; no untested maker form -> HOLD DEAD",
+     "date": "2026-12-27",
+     "evidence": "dla2"
     },
     {
      "id": "c",
      "what": "c: verdict per idea: HOLD DEAD (reason) or REOPEN (one pre-registered form, due date); write the audit line in findings and backlog 16 next pair",
-     "status": "planned"
+     "status": "done",
+     "result": "verdicts HOLD DEAD x2 written (dla2.json), findings audit line, backlog 16 next pair",
+     "date": "2026-12-27",
+     "evidence": "dla2"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "DEAD",
+   "reason": "audit: both ideas and their mirrors/maker forms were tested with held-out samples (friday_follow FF1/FF2, W3, M5); ladder filter forms have no power (MDE ~180 bp)",
+   "closed": "2026-12-27"
   }
  ]
 }

@@ -1,0 +1,11 @@
+{"item": "DLA2 dead-list audit 2026-12-27",
+ "weekend_revert": {"read": "findings weekend_revert (R21 11-11), Weekend fades second pass (11-15, W3/W3B), friday_follow + FF1/FF2, research/is3/weekend_fades_summary.md line 5",
+   "opposite_sign_tested": "yes: friday_follow = the continuation as its own hypothesis; FF1 survivorship WF pick .78 / avg .61 / DSR .30 (fail), FF2 pre-registered confirm 2024-26 +32 bp t 1.2 (fail); it was 'be long what survived'",
+   "sunday_fade": "W3 WF pick .44, DSR .08, 2024+ alt effect, market-wide (excess +10 bp t 1.0): failed as written",
+   "ladder_filter_angle": "weekend vs weekday ladder fills: ~30 % of ~1,270 fills -> MDE ~2.8 x 1,180 / sqrt(380) ~ 170-190 bp vs a ~100 bp mean: no power, not queued",
+   "verdict": "HOLD DEAD (idea and its mirror both tested with held-out samples; no filter form with power)"},
+ "range_retest": {"read": "findings range_retest (R19 11-11), M5 (11-25, range bars, queue fills, placebo levels), standing lesson 'conservative fill model decides passive strategies'",
+   "vs_ladder": "different mechanism: a retest bid sits at a level inside ordinary flow (filled when informed flow goes through it: q250k -6..-46 bp gross, placebo levels the same); the ladder sits 30 sigma under in forced selling, where depth itself (k dose) is the edge. M5: levels add nothing over placebo at any distance",
+   "untested_maker_form": "none: M5 ran queue (maker) fills and maker exits",
+   "verdict": "HOLD DEAD (three forms + M5's six; adverse selection, not levels)"},
+ "next_pair": "next oldest unaudited DEAD for backlog 16 (retro): grep findings Index for DEAD entries of 11-11..11-13 not yet marked audited"}
