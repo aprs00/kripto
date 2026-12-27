@@ -16461,7 +16461,7 @@
    "group": "T",
    "title": "BN tracker fidelity: live per-symbol MIN_NOTIONAL + step rounding vs live_vs_backtest's flat $5 band (split@bn / main_bn turnover live .57-.66 x replay)",
    "src": "SPDP b (research/is3/spdp_b.json), scripts/live_vs_backtest.py MIN_ORDER, kripto/paper.py rebalance (effective_min, step), kripto/venue_bn.py filters",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T04:40",
    "sessions": 2,
    "forms": [
@@ -16476,12 +16476,17 @@
     {
      "id": "b",
      "what": "b: if > 50 % of the gap: make the replay use venue_bn filters (min_notional + step, effective_min) as live does, in the same commit as a known-answer test; rerun --main split@bn/main_bn: turn ratio -> ~1, corr",
-     "status": "planned"
+     "status": "done",
+     "result": "replay BN path = paper.rebalance per-trade rule (step toward zero, skip < max(min, .01 eq) unless closing; live_rule_targets + 2 known-answer tests). --main since 12-02: turn live/replay main_bn 1.86/2.83 -> 1.86/2.23 (ratio .66 -> .83), split@bn 2.81/4.95 -> 2.81/3.32 (.57 -> .85); cost bt .200 -> .161 (live .117), .347 -> .240 (live .183); wcorr .64 -> .95, .60 -> .99; ret gap main_bn 1.9 -> .15 pp, split@bn 1.2 -> 1.6 pp (other side). HL rows unchanged. Rest: equity held at start + 04:xx fill prices",
+     "date": "2026-12-27",
+     "evidence": "spbn_b"
     },
     {
      "id": "c",
      "what": "c: the research side of the same gap: at $500 / $1,000 the BN books cannot hold BTC/ETH finely (step $49 / $20+): tracking error vs the WF in return terms (weight error x asset vol), and whether split@bn should round BTC like round_min_books (SMXB) instead of skipping",
-     "status": "planned"
+     "status": "skipped",
+     "result": "the step error is now inside the tracker (b), so tracking shows it; rounding BTC up on split@bn would be a book rule change on a 25-day book with no live/replay disagreement left: not worth a session under the 12-02 focus",
+     "date": "2026-12-27"
     },
     {
      "id": "a2",
@@ -16503,7 +16508,10 @@
     }
    ],
    "added": "2026-12-27",
-   "defer_why": "b: replay rounds to step + skips < max(min, band) like paper.rebalance (+ known-answer test); c research side"
+   "defer_why": "b: replay rounds to step + skips < max(min, band) like paper.rebalance (+ known-answer test); c research side",
+   "verdict": "FEATURE",
+   "reason": "BN turnover gap = BTC step rounding (54 %) + band trims the replay made and live skips; no live fault. live_vs_backtest now replays live's per-trade rule: wcorr .60-.64 -> .95-.99, turnover ratio .57-.66 -> .83-.85, replay cost no longer overstated 2x",
+   "closed": "2026-12-27"
   }
  ]
 }
