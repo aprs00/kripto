@@ -16756,27 +16756,36 @@
    "group": "T",
    "title": "small:main_bn sleeve if ladder40 replaces ladder@bn: E2d bound of the $200 twin's top-40 capped ladder at its small-mode size (BN per-symbol minimums, SMALL_CAP), marks only",
    "src": "LE3 (SMALL_CAP 4 at 5.5 %), SMXB round-up rule, LT40E table, lt40e_paths",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-27T15:19",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: which top-40 symbols the $200 twin can hold at 2.9 % ($5.80 vs each symbol's MIN_NOTIONAL; round-up rule: >= half the minimum -> rounded up) and its effective size per coin",
-     "status": "planned"
+     "status": "skipped",
+     "result": "moot: LT40R gate FAIL (DSR .84), main_bn's sleeve stays ladder@bn; small:ladder40 twin already runs at live rules",
+     "date": "2026-12-27"
     },
     {
      "id": "b",
      "what": "b: E2d bound of the twin at the prereg pick's slots/hold with its effective sizes and the SMALL_CAP rule; pass <= 25 %",
-     "status": "planned"
+     "status": "skipped",
+     "result": "moot: LT40R gate FAIL (DSR .84), main_bn's sleeve stays ladder@bn; small:ladder40 twin already runs at live rules",
+     "date": "2026-12-27"
     },
     {
      "id": "c",
      "what": "c: write the small-twin rule into lt40wf_prereg.json for the sleeve switch",
-     "status": "planned"
+     "status": "skipped",
+     "result": "moot: LT40R gate FAIL (DSR .84), main_bn's sleeve stays ladder@bn; small:ladder40 twin already runs at live rules",
+     "date": "2026-12-27"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "verdict": "UNTESTABLE",
+   "reason": "moot after LT40R: the sleeve switch it prepared will not happen (gate FAIL on DSR)",
+   "closed": "2026-12-27"
   }
  ]
 }
