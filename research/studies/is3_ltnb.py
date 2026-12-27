@@ -149,5 +149,69 @@ def form_b(sample="explore"):
     print(json.dumps(out, indent=1))
 
 
+def paths_surge():
+    """Minute paths of the surge 41-100 fills (fid = row in ltnb_fills_surge + 2*10**6), layout as is3_e2risk.paths."""
+    from research.studies import is3_e2 as E
+    t = pd.read_parquet(OUT / "ltnb_fills_surge.parquet")
+    rows = []
+    for coin, g in t.groupby("coin"):
+        for x in T.series(coin, E.LO, E.HI):
+            for i, f in g[(g.time >= x.index[0]) & (g.time <= x.index[-1])].iterrows():
+                seg = x.loc[f.time: f.time + pd.Timedelta(minutes=61)]
+                if len(seg) < 62:
+                    continue
+                p = seg.c.iloc[61] / (1 + f.h60)
+                rows.append(pd.DataFrame({"fid": 2 * 10 ** 6 + i, "m": np.arange(62), "time": seg.index[:62],
+                                          "lo": seg.l.to_numpy()[:62] / p - 1, "cl": seg.c.to_numpy()[:62] / p - 1}))
+    P = pd.concat(rows, ignore_index=True)
+    P.to_parquet(OUT / "ltnb_paths.parquet")
+    chk = P[P.m == 61].set_index("fid").cl - t.h60.reindex(P[P.m == 61].fid - 2 * 10 ** 6).to_numpy()
+    print(len(t), "fills,", P.fid.nunique(), "with paths; max |exit - h60|", float(chk.abs().max()), flush=True)
+
+
+def form_c(size=0.029):
+    """E2d with the surge 41-100 quotes sharing ladder40's queue (slots 5 open, cap 5 new/min, volume-rank priority)."""
+    from kripto import metrics as mx
+    from research.studies import is3_e2risk as RK
+    from research.studies import is3_le2 as LE
+    from research.studies import is3_lcs as LC
+    size = float(size)
+    P0, t20, t_all = LE.universe()
+    P = pd.concat([P0, pd.read_parquet(OUT / "ltnb_paths.parquet")], ignore_index=True)
+    s = pd.read_parquet(OUT / "ltnb_fills_surge.parquet").reset_index(names="fid").assign(fid=lambda d: d.fid + 2 * 10 ** 6)
+    s = s[s.fid.isin(set(P.fid.unique()))].drop(columns="surge")
+    base = t_all.sort_values(["time", "rank"])
+    plus = pd.concat([t_all, s]).sort_values(["time", "rank"]).reset_index(drop=True)
+    cap = lambda t, n: RK.kept(t.groupby("time", sort=True, group_keys=False).head(n))
+    K = {"ladder40_cap5": cap(base, 5), "plus_surge_cap5": cap(plus, 5), "plus_surge_uncapped": RK.kept(plus)}
+    out = {"size": size}
+    op_all = P[P.m <= 60]
+    for nm, k in K.items():
+        q = op_all[op_all.fid.isin(k.fid)]
+        g = q.groupby("time").lo
+        st = pd.DataFrame({"n": g.size(), "mean": g.mean(), "sum": g.sum()})
+        dd, _, _ = RK.account_path(k, P, size=1.0)
+        nmax, wm = int(st.n.max()), float(st["mean"].min())
+        r = LC.daily(k, size)
+        out[nm] = {"fills": int(len(k)), "extra_fills": int((k.fid >= 2 * 10 ** 6).sum()), "n_max_open": nmax,
+                   "worst_mean_of_open%": round(wm * 100, 1), "worst_minute": str(st["mean"].idxmin()),
+                   "worst_sum_units": round(float(st["sum"].min()), 3), "mark_low_dd_units": round(float(dd.min()), 3),
+                   "full_book_stress%": round(nmax * abs(wm) * size * 100, 1), "e2d_size_limit%": round(25 / (nmax * abs(wm)), 2),
+                   "explore": {"ann%": round(float(r.loc[LC.SMP["explore"][0]:LC.SMP["explore"][1]].mean() * 365 * 100), 2),
+                               "SR": round(mx.sharpe(r.loc[LC.SMP["explore"][0]:LC.SMP["explore"][1]], 365), 2),
+                               "worst_day%": round(float(r.loc[LC.SMP["explore"][0]:LC.SMP["explore"][1]].min() * 100), 2)}}
+        print(nm, json.dumps(out[nm]), flush=True)
+    a, b = K["ladder40_cap5"], K["plus_surge_cap5"]
+    lost = a[~a.fid.isin(b.fid)]
+    big = plus.groupby("time").size()
+    crash = big[big >= 5].index                                   # minutes with >= 5 candidate hits = cascades
+    bc = b[b.time.isin(crash)]
+    out["displaced_top40_fills"] = {"n": int(len(lost)), "mean_net_bp": round(float(((lost.h60 - (RK.COST + lost.slip)) * 1e4).mean()), 1) if len(lost) else None,
+                                    "explore_n": int((lost.time < "2025-01-01").sum())}
+    out["crash_minutes"] = {"n": int(len(crash)), "fills_taken": int(len(bc)), "extra_share": round(float((bc.fid >= 2 * 10 ** 6).mean()), 3) if len(bc) else None}
+    print(json.dumps({k_: out[k_] for k_ in ("displaced_top40_fills", "crash_minutes")}), flush=True)
+    json.dump(out, open("research/is3/ltnb_c.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"a": form_a, "fetch": fetch, "build": build, "b": form_b}[sys.argv[1]](*sys.argv[2:])
+    {"a": form_a, "fetch": fetch, "build": build, "b": form_b, "paths": paths_surge, "c": form_c}[sys.argv[1]](*sys.argv[2:])

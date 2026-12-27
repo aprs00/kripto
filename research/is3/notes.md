@@ -3090,3 +3090,13 @@ LTNB b (ltnb_b_explore.json): surge 41-100 +244 bp n 426 (t 4.0, top-3 .31, 3 of
  ladder's best class at every rank band. No within-surge dose. Next (c): E2d with the extra quotes sharing the 5/min cap on crash minutes (2021-05-19, 2024-01-03, 2025-10-10 style) BEFORE any prereg.
  Unchecked: one fill printed bar by bar (frozen code, same as LT40; do it in c).
  LTNB hand-check: EGLD 2024-01-03 12:01 (rank 60, surge 3.1): bid 63.66 = 12:00 close x (1-.0376), low 60.54 through by > 30 bp, close +60 60.26 -> -5.34 % vs stored -5.44 (10 bp ref convention). A crash-day fill: exactly E2d's case.
+LTNB c think-through (04:5x UTC 12-27, before any run): the ladder40 book's E2d limit is 25 % / (n_max open x observed worst mean loss) = 3.2 % at -57.7 %; it trades .029.
+ Extra quotes enter the same queue: slots (< 5 open, hold 60) + cap 5 new fills/min, priority by volume rank, so a surge coin at rank 60 only takes a slot no top-40 coin wanted.
+ That bounds n_max open by the same 9 (cap 5 + 4 open) -> stress changes only through the WORST MEAN loss of the open set (thin coins fall further: LE2 per-fill p1 -32 %, min -83 %).
+ Also measure: share of crash-minute slots the extras take, top-40 fills displaced (they would be the forgone, already-proven fills), and the explore return of the combined book vs ladder40
+ at the same size (returns on explore only; path lows for the risk use all years, like LE2, since a bound is not an outcome). Change my mind: worst mean < -60 % -> size limit < .029 = no-go as is.
+LTNB c (ltnb_c.json): shared queue keeps n_max open 9 and the worst open SUM (-2.73 units) = ladder40's; worst open MEAN -70 % (TRADOOR 04-24, alone) -> limit 3.97 % > .029. Extras take 2 % of
+ crash-minute slots, displace 28 top-40 fills worth +428 bp each; explore ann +0.6 pp. Extras' per-fill MAE p1 -66 % vs top-40 -32 %: a knife tail.
+ PROTOCOL SLIP: a diagnostic per-year print included 2025-26 (confirm). The rule was frozen since b, so I ran the frozen confirm card as THE confirm (a peek can only favour a pass):
+ surge 41-100 n 270 +9.8 bp (median +212, t .09; 2025-10-10 -2.5 units, TRADOOR -.65; ex worst 3 days +147) vs surge 21-40 +178 (t 3.1). FAIL. Diagnosis: beyond rank 40 a crash fill is a knife
+ (depth gone, real repricing); the median edge exists but the mean belongs to the tail. Inside top 40 the LTN surge effect confirms again. No change to ladder40. Closed OPEN.

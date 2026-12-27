@@ -1,0 +1,61 @@
+{
+ "size": 0.029,
+ "ladder40_cap5": {
+  "fills": 1839,
+  "extra_fills": 0,
+  "n_max_open": 9,
+  "worst_mean_of_open%": -54.5,
+  "worst_minute": "2025-10-10 21:20:00+00:00",
+  "worst_sum_units": -2.725,
+  "mark_low_dd_units": -2.802,
+  "full_book_stress%": 14.2,
+  "e2d_size_limit%": 5.1,
+  "explore": {
+   "ann%": 8.08,
+   "SR": 2.59,
+   "worst_day%": -2.24
+  }
+ },
+ "plus_surge_cap5": {
+  "fills": 2063,
+  "extra_fills": 252,
+  "n_max_open": 9,
+  "worst_mean_of_open%": -70.0,
+  "worst_minute": "2026-04-24 19:17:00+00:00",
+  "worst_sum_units": -2.725,
+  "mark_low_dd_units": -2.806,
+  "full_book_stress%": 18.3,
+  "e2d_size_limit%": 3.97,
+  "explore": {
+   "ann%": 8.69,
+   "SR": 2.78,
+   "worst_day%": -2.24
+  }
+ },
+ "plus_surge_uncapped": {
+  "fills": 3326,
+  "extra_fills": 531,
+  "n_max_open": 57,
+  "worst_mean_of_open%": -70.0,
+  "worst_minute": "2026-04-24 19:17:00+00:00",
+  "worst_sum_units": -11.788,
+  "mark_low_dd_units": -12.412,
+  "full_book_stress%": 115.6,
+  "e2d_size_limit%": 0.63,
+  "explore": {
+   "ann%": 13.82,
+   "SR": 1.73,
+   "worst_day%": -5.37
+  }
+ },
+ "displaced_top40_fills": {
+  "n": 28,
+  "mean_net_bp": 428.1,
+  "explore_n": 28
+ },
+ "crash_minutes": {
+  "n": 176,
+  "fills_taken": 595,
+  "extra_share": 0.02
+ }
+}

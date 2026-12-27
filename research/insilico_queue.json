@@ -16420,9 +16420,9 @@
    "group": "T",
    "title": "Ladder breadth: surge coins (30d/180d $vol > 2) beyond rank 40 as extra ladder quotes (LTN untried use) - precheck, data, explore",
    "src": "findings LTN (12-26), LT40 (12-01), research/studies/ltn.py, is3_lt40.py, data/is3/k1m_top, backlog F1 LTNB",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T04:40",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
@@ -16443,7 +16443,10 @@
     {
      "id": "c",
      "what": "c: E2d with the extra quotes counted together with the live ladder's open fills (worst observed -56 % mean on 2025-10-10, cap 5/min shared): what share of slots they take on crash minutes; if explore passes, prereg the confirm 2024-26 as a ladder40-style forward shadow, never a size increase",
-     "status": "planned"
+     "status": "done",
+     "result": "E2d shared queue (slots 5, cap 5/min, rank priority): n_max open 9 unchanged, worst sum units -2.73 = ladder40's; worst MEAN of open -70 % (TRADOOR 2026-04-24, rank 62, -64 % h60, 1 open) vs -54.5 -> limit 3.97 % > .029 ok; extras take 2 % of crash-minute slots, displace 28 top-40 fills (+428 bp each); explore ann 8.08 -> 8.69 %, SR 2.59 -> 2.78. Extras' per-fill MAE p1 -66 % (top-40 -32). PEEK: a per-year print showed 2025-26 -> ran the frozen confirm card as the one confirm: surge 41-100 n 270 mean +9.8 bp (median +212, day t .09, 10-10 alone -2.5 units) vs surge 21-40 +178 (t 3.1). CONFIRM FAIL: knife tail on thin coins in crashes",
+     "date": "2026-12-27",
+     "evidence": "ltnb_c"
     }
    ],
    "added": "2026-12-27",
