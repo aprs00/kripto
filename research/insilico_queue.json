@@ -16451,8 +16451,8 @@
    "group": "T",
    "title": "BN tracker fidelity: live per-symbol MIN_NOTIONAL + step rounding vs live_vs_backtest's flat $5 band (split@bn / main_bn turnover live .57-.66 x replay)",
    "src": "SPDP b (research/is3/spdp_b.json), scripts/live_vs_backtest.py MIN_ORDER, kripto/paper.py rebalance (effective_min, step), kripto/venue_bn.py filters",
-   "status": "wip",
-   "due": "2026-12-27T03:30",
+   "status": "todo",
+   "due": "2026-12-27T04:50",
    "sessions": 1,
    "forms": [
     {
@@ -16476,11 +16476,21 @@
     {
      "id": "a2",
      "what": "a2: alts' remaining ~45 % of the gap: per-coin replay vs live trade count and size by day for UNI/HYPE/EVAA (hourly live steps vs 4-h replay bars; caps; group band transfers) - name the second cause before any fix",
+     "status": "done",
+     "added": "2026-12-27",
+     "result": "cadence REFUTED: replay is 4-h bars but 92 % of its turnover is at the daily 00:00 bar (split 2,252 of 2,439; main_bn 2,560 of 2,793), live fills the same bar at 04:xx. Ex-BTC: replay 1,694 at 00:00 + ~180 intraday vs live 1,376 (1.36x). Second cause still unnamed; next suspects: the target itself (live's hourly-step panel vs replay's panel / point-in-time universe on that day), price move 00:00 -> 04:xx fill, group-band transfers. Partial",
+     "date": "2026-12-27",
+     "evidence": "spbn_a2"
+    },
+    {
+     "id": "a3",
+     "what": "a3: per coin x day at the 00:00 bar: replay target weight vs live target (targets/rebalances table, or cumulative fills x px / equity) for the ex-BTC names; which of (target differs / live skipped / sizes differ) carries the 1.36x",
      "status": "planned",
      "added": "2026-12-27"
     }
    ],
-   "added": "2026-12-27"
+   "added": "2026-12-27",
+   "defer_why": "a3 next session (budget); b (step rounding in replay) waits for a3"
   }
  ]
 }

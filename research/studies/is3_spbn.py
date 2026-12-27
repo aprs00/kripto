@@ -54,7 +54,11 @@ def main():
         out[b] = {"eq0": eq0, "replay_traded_usd": round(tot, 0), "live_traded_usd": round(float(per.live_usd.sum()), 0),
                   "replay_below_symbol_min_usd": round(below, 0), "share_of_gap_below_min": round(below / max(tot - per.live_usd.sum(), 1e-9), 2),
                   "n_trades_below_min": int(small.sum().sum()),
-                  "top_gap_coins": per.head(8).round(1).reset_index().values.tolist()}
+                  "top_gap_coins": per.head(8).round(1).reset_index().values.tolist(),
+                  "bar": str(H.index[1] - H.index[0]),
+                  "replay_usd_by_hour": dw.sum(axis=1).groupby(dw.index.hour).sum().round(0).to_dict(),
+                  "replay_usd_by_hour_ex_btc": dw.drop(columns=[x for x in ("BTC",) if x in dw]).sum(axis=1).groupby(dw.index.hour).sum().round(0).to_dict(),
+                  "live_usd_by_fill_hour": (f["size"].abs() * f["px"]).groupby(pd.to_datetime(f.ts, utc=True, format="mixed").dt.hour).sum().round(0).to_dict()}
         print(b, json.dumps(out[b]), flush=True)
     json.dump(out, open("research/is3/spbn_a.json", "w"), indent=1)
 
