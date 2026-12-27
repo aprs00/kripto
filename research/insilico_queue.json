@@ -16519,20 +16519,26 @@
    "group": "T",
    "title": "Split disaster bounds as the 2.5 % quantile of the RUNNING MIN (what health.py checks), prepared now for the 01-02 apply (due.json split_bounds_recompute)",
    "src": "SPDP c (research/is3/spdp.json, data/is3/spdp_replica.parquet), config/risk.json split_disaster, scripts/health.py, due.json",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T05:30",
-   "sessions": 0,
+   "sessions": 1,
    "added": "2026-12-27",
    "forms": [
     {
      "id": "a",
      "what": "a: on the stored replica (spdp_replica.parquet; 2025-26 and 2023H2 windows, overlapping start days), the 2.5 % quantile of the running min of cum return by day 30/60/90 vs the endpoint quantile now in force (-8.3/-9.1/-9.4); also with today's replica vol (25.7 %) scaled",
-     "status": "planned"
+     "status": "done",
+     "result": "stored replica (ann 57.8 %, vol 25.3-25.7 %), 20-d blocks, 20k paths: running-min q025 d30/60/90 = -12.4/-15.4/-16.8 (2025-26) and -10.9/-13.1/-14.7 (2023H2) vs endpoint q025 -10.1/-11.1/-11.7 and -8.7/-9.4/-9.7; in force -8.3/-9.1/-9.4 = endpoint-type and from an older, lower-vol replica. A staircase of per-date running-min q025 fires 4.4-4.5 % jointly by d90 (each step 2.5 %)",
+     "date": "2026-12-27",
+     "evidence": "spbr_a"
     },
     {
      "id": "b",
      "what": "b: power of the barrier bounds: P(fire by d90) if the true edge is 0 and if it is -1 SR (replica mean shifted), vs false alarm 2.5 % at the true edge; a bound with no power is a disaster check only (write so)",
-     "status": "planned"
+     "status": "done",
+     "result": "fire by d90 (staircase barrier): in force replica 12-16 % / zero edge 43-44 % / SR -1 61 %; proposed (tighter window: -10.9/-13.1/-14.7) replica 4.5-7.3 % / zero edge 22-26 % / SR -1 38-40 %. The in-force bound is a 1-in-7 false alarm; the proposal halves power vs zero edge: either way a disaster check, not a test (as SPW wrote)",
+     "date": "2026-12-27",
+     "evidence": "spbr_b"
     },
     {
      "id": "c",

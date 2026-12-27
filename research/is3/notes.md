@@ -3106,3 +3106,12 @@ SPBN b (05:0x UTC 12-27): the replay's BN path now applies paper.rebalance's per
  Expect: turn ratio -> ~.9-1.1 and cost ratio -> ~1; corr may rise (BTC now held at 1 step as live).
 SPBN b result: turn ratio main_bn .66 -> .83, split@bn .57 -> .85; wcorr .64/.60 -> .95/.99; replay cost .200/.347 -> .161/.240 (live .117/.183). Rest ~15 %: equity held at start, 04:xx prices.
  c skipped (book rule change, no disagreement left). CLOSED FEATURE.
+
+## SPBR split disaster bounds as a running-min quantile (think-through 05:4x UTC 12-27, before any run)
+No chat records (refill; due.json split_bounds_recompute 01-02). SPDP c: the bounds in force (-8.3/-9.1/-9.4 %) are 2.5 % ENDPOINT quantiles at d30/60/90, but health checks them as a
+ barrier (any day's mark below the bound in force until its date) -> false alarm 6-9 %, not 2.5. A barrier bound must be the 2.5 % quantile of the running MIN to its date; it will be
+ lower (looser), e.g. ~ -10..-12 % at 30 d. Unstated: (i) the replica drifted (vol 23.5 -> 25.7 %): use today's stored replica, both windows, and take the tighter (less negative) of the two
+ so the check keeps its bite; (ii) the bound's job is a disaster check, so state its power vs zero edge and vs SR -1; (iii) never move a bound while live sits near it (SPDP rule): this item
+ writes the proposal, the first session on/after 01-02 applies it (from the 60-d bound). Change my mind: if the running-min q025 is within 1 pp of the endpoint one, no change.
+SPBR a/b (spbr_a/b.json): running-min q025 d30/60/90 -10.9/-13.1/-14.7 (2023H2, the tighter window) vs in force -8.3/-9.1/-9.4 (endpoint, older replica). Over 90 d the in-force staircase fires
+ 12-16 % on the replica itself (zero edge 43 %, SR -1 61 %); proposed 4.5-7.3 % (zero edge 22-26 %, SR -1 38-40 %). Live now -4.9 % (min -6.4 %): far from both; apply from 01-02 (c).

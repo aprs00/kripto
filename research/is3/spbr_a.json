@@ -1,0 +1,38 @@
+{
+ "edge_2025_26": {
+  "n_days": 669,
+  "ann%": 57.8,
+  "vol%": 25.7,
+  "d30": {
+   "endpoint_q025%": -10.1,
+   "runmin_q025%": -12.4
+  },
+  "d60": {
+   "endpoint_q025%": -11.1,
+   "runmin_q025%": -15.4
+  },
+  "d90": {
+   "endpoint_q025%": -11.7,
+   "runmin_q025%": -16.8
+  },
+  "staircase_false_alarm_90d%": 4.4
+ },
+ "full_2023H2": {
+  "n_days": 1219,
+  "ann%": 57.8,
+  "vol%": 25.3,
+  "d30": {
+   "endpoint_q025%": -8.7,
+   "runmin_q025%": -10.9
+  },
+  "d60": {
+   "endpoint_q025%": -9.4,
+   "runmin_q025%": -13.1
+  },
+  "d90": {
+   "endpoint_q025%": -9.7,
+   "runmin_q025%": -14.7
+  },
+  "staircase_false_alarm_90d%": 4.5
+ }
+}

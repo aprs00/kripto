@@ -1,0 +1,28 @@
+{
+ "edge_2025_26": {
+  "proposed_bounds": [
+   -0.109,
+   -0.131,
+   -0.147
+  ],
+  "replica_in_force_fire90%": 16.1,
+  "replica_proposed_fire90%": 7.3,
+  "zero_edge_in_force_fire90%": 44.4,
+  "zero_edge_proposed_fire90%": 25.6,
+  "sr_minus1_in_force_fire90%": 61.2,
+  "sr_minus1_proposed_fire90%": 40.4
+ },
+ "full_2023H2": {
+  "proposed_bounds": [
+   -0.109,
+   -0.131,
+   -0.147
+  ],
+  "replica_in_force_fire90%": 11.9,
+  "replica_proposed_fire90%": 4.5,
+  "zero_edge_in_force_fire90%": 42.8,
+  "zero_edge_proposed_fire90%": 22.4,
+  "sr_minus1_in_force_fire90%": 60.8,
+  "sr_minus1_proposed_fire90%": 38.4
+ }
+}
