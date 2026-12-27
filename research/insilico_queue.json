@@ -16786,6 +16786,62 @@
    "verdict": "UNTESTABLE",
    "reason": "moot after LT40R: the sleeve switch it prepared will not happen (gate FAIL on DSR)",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "DSRL",
+   "prio": 1.0,
+   "group": "T",
+   "title": "ladder@bn DSR family completeness: 21 queue items naming the ladder are not in research/dsr_family.json (held_back flags them); does ladder@bn's DSR stay > .9 at the honest count",
+   "src": "scripts/held_back.py DSRC recount, research/dsr_family.json ladder@bn, design.md 2026-11-30 DSRC rule",
+   "status": "wip",
+   "due": "2026-12-27T15:23",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: per item (STK SPL S2H SLT SKT SLT2P LRP SLTL LT40P LT40D LT40W LSLV LT40F LE3 HLL3 HLLB LTNB LT40Q DLA2 LT40R LT40T): in the family (tested a variant / rule / execution of ladder@bn on its WF history) or excluded with a reason; count their DONE forms",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: write dsr_family.json ladder@bn items + excluded, rerun held_back: DSR at the new count vs .9; also the all-in count (every listed item) as the conservative bound",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if DSR < .9 at the honest count: apply design.md's written consequence and record; else record the margin (forms left before the bar)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "SELX",
+   "prio": 2.0,
+   "group": "T",
+   "title": "WF selector: across every stored walk-forward result, pick OOS SR minus grid-average OOS SR (is max-in-sample selection systematically worse than the grid?); general evidence only, no strategy decision",
+   "src": "research/results/*.json (oos, oos_grid_avg, n_configs), data/is3/e2_wf*.json, LT40R (pick 1.75 vs avg 2.60), design.md 4 min(pick, grid avg) clause",
+   "status": "todo",
+   "due": "2026-12-27T15:23",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: table of all WF results with n_configs > 1 and oos_grid_avg: gap = pick - avg, share < 0, median, by dataset; dedupe re-runs of the same config",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: is the gap larger where the whole grid is positive (selection noise among good configs) vs mixed grids; dose: gap vs grid SR dispersion",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: write the general reading (no gate change in this session; HARD RULE 5): either 'no systematic gap' or a rule-free rationale for a retro to consider",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-27"
   }
  ]
 }
