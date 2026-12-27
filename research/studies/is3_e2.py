@@ -2,6 +2,9 @@
 
   .venv/bin/python -m research.studies.is3_e2 build <k>      # fills for k sigma, 2021-01..2026-10 -> data/is3/e2_k<k>.parquet (k=30 reuses ladtop_x/c/v)
   .venv/bin/python -m research.studies.is3_e2 wf             # walk-forward (18 configs), registered as one walk_forward line
+  .venv/bin/python -m research.studies.is3_e2 build <k> 1 top40   # LT40Q: ranks 21-40 fills (same events) -> data/is3/e2t40_k<k>.parquet
+  .venv/bin/python -m research.studies.is3_e2 wf top40       # LT40-WF: top-40, <= 5 new fills/min by volume rank, 2.9 % per order (research/is3/lt40wf_prereg.json)
+  .venv/bin/python -m research.studies.is3_e2 dry top20      # known answer, NOT registered: must print OOS SR 1.939, grid median 1.88 (E2a)
 
 Mechanics as is3_ladtop.events: bid k*sigma (24-h std of 1-min log returns) below the previous close, fill if the low is 30 bp through, exit at market
 `hold` minutes later, one position per coin per hour. Account: 5% per order, all same-minute fills taken while fewer than `slots` are open.
@@ -24,6 +27,9 @@ from research.studies import is3_ladtop as T
 OUT = T.OUT
 LO, HI = pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2026-11-01", tz="UTC")
 KS, HOLDS, SLOTS, SIZE = (20, 30, 40), (15, 60, 240), (5, 10), 0.05
+# universe modes (LT40Q 12-27): top20 = E2a exactly; top40 = top20 fills + ranks 21-40 fills from the same event code, capped per minute in volume-rank order
+UNIV = {"top20": {"dataset": "bntop20_1m", "cap": None, "size": 0.05, "out": "e2_wf.json"},
+        "top40": {"dataset": "bntop40_1m", "cap": 5, "size": 0.029, "out": "e2_wf_top40.json"}}
 
 
 def events_late(c, h, l, v, idx, k=30, through=T.THROUGH, lock=60):
@@ -61,23 +67,32 @@ def one_k(a):
     return e[(e.time >= lo) & (e.time < hi)].drop(columns="t")
 
 
-def build(k, workers=2):
+def build(k, workers=2, universe="top20"):
     k, workers = int(k), int(workers)
-    u = pd.read_parquet(OUT / "top_universe.parquet")
+    u = pd.read_parquet(OUT / ("top_universe.parquet" if universe == "top20" else "top40_universe.parquet"))   # top40_universe = ranks 21-40 only
     u = u[(u.day >= LO) & (u.day < HI)]
     jobs = [(c, LO, HI, g[["day", "rank", "age"]], k) for c, g in u.groupby("coin")]
     with ProcessPoolExecutor(workers) as ex:
         t = pd.concat([x for x in ex.map(one_k, jobs) if len(x)]).sort_values(["time", "coin"]).reset_index(drop=True)
-    t.to_parquet(OUT / f"e2_k{k}.parquet")      # k < 0: the one-bar-late version of |k| (events_late)
+    t.to_parquet(OUT / (f"e2_k{k}.parquet" if universe == "top20" else f"e2t40_k{k}.parquet"))      # k < 0: the one-bar-late version of |k| (events_late)
     print(k, len(t), "fills", t.coin.nunique(), "coins", t.time.min(), t.time.max(), flush=True)
 
 
-def fills(k) -> pd.DataFrame:
+def fills(k, universe="top20") -> pd.DataFrame:
     if k == 30:
         t = pd.concat([pd.read_parquet(OUT / f"ladtop_{s}.parquet") for s in "xcv"])
     else:
         t = pd.read_parquet(OUT / f"e2_k{k}.parquet")
+    if universe == "top40":
+        t = pd.concat([t, pd.read_parquet(OUT / f"e2t40_k{k}.parquet")])
     return t[(t.time >= LO) & (t.time < HI)].sort_values(["time", "coin"]).reset_index(drop=True)
+
+
+def capped(t, cap):
+    """At most `cap` new fills per minute, most liquid first (volume rank), as kripto.ladder's ladder_caps and LT40O."""
+    if not cap:
+        return t
+    return t.sort_values(["time", "rank", "coin"]).groupby("time", sort=True, group_keys=False).head(cap).reset_index(drop=True)
 
 
 def bands() -> dict:
@@ -93,7 +108,7 @@ def bands() -> dict:
     return out
 
 
-def daily(t, hold, slots, cost=1.0, drop=()):
+def daily(t, hold, slots, cost=1.0, drop=(), size=SIZE):
     """Daily account returns (P&L booked on the fill day), as is3_ladtop.account but 5% per order and a cost multiplier."""
     t = t[~t.coin.isin(drop)]
     until, keep = [], []
@@ -105,22 +120,25 @@ def daily(t, hold, slots, cost=1.0, drop=()):
     g = pd.concat(keep)
     net = g[f"h{hold}"] - cost * (7e-4 + g.slip)
     idx = pd.date_range(LO, HI, tz="UTC", inclusive="left")
-    return (net * SIZE).groupby(g.time.dt.floor("D")).sum().reindex(idx, fill_value=0.0), len(g)
+    return (net * size).groupby(g.time.dt.floor("D")).sum().reindex(idx, fill_value=0.0), len(g)
 
 
-def wf(train_days=240, test_days=60):
+def wf(universe="top20", dry=False, train_days=240, test_days=60):
+    U = UNIV[universe]
     bd = bands()
     configs = [{"k": k, "hold": h, "slots": s} for k in KS for h in HOLDS for s in SLOTS]
     F = {}
     for k in KS:
-        t = fills(k)
+        t = fills(k, universe)
         lim = t.coin.map(bd).fillna(0.15)
         n0 = len(t)
         F[k] = t[t.depth <= lim]
-        print(f"k{k}: {n0} fills, {n0 - len(F[k])} beyond the PERCENT_PRICE band dropped", flush=True)
+        n1 = len(F[k])
+        F[k] = capped(F[k], U["cap"])                      # band first (a bid outside the band never rests), then the per-minute cap
+        print(f"k{k}: {n0} fills, {n0 - n1} beyond the PERCENT_PRICE band dropped, {n1 - len(F[k])} over the per-minute cap", flush=True)
     R, sums, n = {}, [], {}
     for i, p in enumerate(configs):
-        R[i], n[i] = daily(F[p["k"]], p["hold"], p["slots"])
+        R[i], n[i] = daily(F[p["k"]], p["hold"], p["slots"], size=U["size"])
         sums.append({"i": i, **p, "n": n[i], "sharpe": round(mx.sharpe(R[i], 365), 2), "cagr": round(float((1 + R[i]).prod() ** (365 / len(R[i])) - 1), 4)})
     R = pd.DataFrame(R)
     folds, oos, avg, start = [], [], [], LO + pd.Timedelta(days=train_days)
@@ -140,21 +158,24 @@ def wf(train_days=240, test_days=60):
     for lab, kw in (("cost2x", {"cost": 2.0}), ("small200", {"drop": ("BTC", "ETH")}), ("small200_cost2x", {"cost": 2.0, "drop": ("BTC", "ETH")})):
         stress[lab] = []
         for f in folds:                                    # the same causal choices, re-priced
-            r, _ = daily(F[f["k"]], f["hold"], f["slots"], **kw)
+            r, _ = daily(F[f["k"]], f["hold"], f["slots"], size=U["size"], **kw)
             fr = pd.Timestamp(f["from"], tz="UTC")
             stress[lab].append(r[(r.index >= fr) & (r.index < fr + pd.Timedelta(days=test_days))])
         stress[lab] = round(mx.sharpe(pd.concat(stress[lab]), 365), 2)
     eq = (1 + o).cumprod()
-    out = {"strategy": "ladder", "dataset": "bntop20_1m", "n_configs": len(configs),
+    out = {"strategy": "ladder", "dataset": U["dataset"], "n_configs": len(configs),
            "grid_median_sharpe": float(pd.DataFrame(sums).sharpe.median()), "grid_frac_positive": float((pd.DataFrame(sums).sharpe > 0).mean()),
            "oos": mx.summary(o, n_trials=research.n_trials("walk_forward") + 1), "oos_grid_avg": round(mx.sharpe(a, 365), 3),
            "oos_by_year": {str(y): round(float(x.sum()), 4) for y, x in o.groupby(o.index.year)},
            "oos_mdd": round(float((eq / eq.cummax() - 1).min()), 4), "oos_worst_day": round(float(o.min()), 4),
-           "stress_sr": stress, "chosen_today": last, "size_per_order": SIZE, "band_rule": "PERCENT_PRICE multiplierDown, delisted 0.15",
+           "stress_sr": stress, "chosen_today": last, "size_per_order": U["size"], "cap_per_min": U["cap"], "band_rule": "PERCENT_PRICE multiplierDown, delisted 0.15",
            "note": "InSilico E2a; fills from research/studies/is3_e2.py; P&L booked on fill day; 2026 = vault year (spent for T1k30 h60)"}
-    research.log_trial({"kind": "walk_forward", **out})
     res = {**out, "folds": folds, "grid": sorted(sums, key=lambda d: -d["sharpe"])}
-    (OUT / "e2_wf.json").write_text(json.dumps(res, indent=1, default=str))
+    if dry:                                                # known-answer run: not registered, not written over the registered result
+        print(json.dumps({"dry": universe, "oos_sr": out["oos"].get("sharpe"), "grid_median": out["grid_median_sharpe"], "n_fills": n}, default=str))
+        return res
+    research.log_trial({"kind": "walk_forward", **out})
+    (OUT / U["out"]).write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps({k: v for k, v in res.items() if k != "folds"}, indent=1, default=str))
     print("\n".join(f"{f['from']} k{f['k']} h{f['hold']} s{f['slots']} is {f['is_sr']} oos {f['oos_sr']}" for f in folds))
 
@@ -163,4 +184,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "build":
         build(*sys.argv[2:])
     elif sys.argv[1] == "wf":
-        wf()
+        wf(*sys.argv[2:3])
+    elif sys.argv[1] == "dry":
+        r = wf(sys.argv[2] if len(sys.argv) > 2 else "top20", dry=True)
+        if (sys.argv[2:3] or ["top20"])[0] == "top20":
+            assert abs(r["oos"]["sharpe"] - 1.939) < 0.0015 and r["grid_median_sharpe"] == 1.88, "E2a known answer broken"
+            print("E2a KNOWN ANSWER OK")

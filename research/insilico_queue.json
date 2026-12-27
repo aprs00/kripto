@@ -16604,7 +16604,10 @@
     {
      "id": "a",
      "what": "a: parametrize is3_e2 (universe top20|top40, cap/min 5, per-order size .029 as LT40O) WITHOUT changing top20 output: known-answer = top20 mode reproduces the 11-23 E2a OOS SR 1.939 / grid median 1.88 in a dry-run that does NOT log_trial; add a test or an assert",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_e2 universe modes top20|top40 (cap 5/min by rank, .029), dry mode unregistered; dry top20 reproduces E2a OOS 1.939 / median 1.88 exactly (assert), registry untouched",
+     "date": "2026-12-27",
+     "evidence": "lt40q_a"
     },
     {
      "id": "b",

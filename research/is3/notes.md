@@ -3127,3 +3127,5 @@ No chat records (refill from backlog 1). The research session must run ONE regis
  Unstated risk: (i) E2a's 18-config grid was picked on top-20 history: re-using it unchanged is the protection, not tuning; (ii) slots 10 with cap 5 -> up to 14 open
  at .029 = 41 % gross: E2d stress at the pick must be re-done (LE2 rule: worst observed loss x exposure the rule ALLOWS); (iii) data holes in k1m_top would silently drop 21-40 fills (b).
  Known answer: top20 mode with no cap and 5 % must give OOS 1.939 / median 1.88 exactly, without log_trial.
+LT40Q a: is3_e2 has universe modes (UNIV: top20 = E2a, top40 = + e2t40_k<k> ranks 21-40, cap 5/min by rank after the band filter, size .029), `dry` = unregistered run.
+ Known answer `is3_e2 dry top20`: OOS SR 1.939, grid median 1.88 = E2a exactly (asserted; 14 s, 0.22 GB); cap known-answer inline (rank order 1,2,3,5,7). Registry unchanged (2360 lines).

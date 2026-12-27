@@ -1,0 +1,1 @@
+{"item":"LT40Q a","code":"research/studies/is3_e2.py UNIV/capped/dry","known_answer":{"cmd":"is3_e2 dry top20","oos_sr":1.939,"grid_median":1.88,"expected":[1.939,1.88],"ok":true,"wall_s":14,"rss_gb":0.22},"cap_check":"ranks [7,3,1,40,2,9,5] -> [1,2,3,5,7]","registry_lines_before_after":[2360,2360]}
