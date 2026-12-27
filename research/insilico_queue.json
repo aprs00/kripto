@@ -16636,9 +16636,9 @@
    "group": "T",
    "title": "E2d stress table for every config the LT40-WF may pick (top-40 cap 5, .029): allowed max open, worst observed mean mark low of the open set, bound vs the 25 % kill; marks only, NO returns",
    "src": "research/is3/lt40wf_prereg.json E2d_stress_at_pick; findings LE2/LE3/LT40O; is3_e2risk.account_path, e2_paths + lt40_paths (late k30)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-27T15:11",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",

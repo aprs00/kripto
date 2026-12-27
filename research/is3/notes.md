@@ -3132,3 +3132,10 @@ LT40Q a: is3_e2 has universe modes (UNIV: top20 = E2a, top40 = + e2t40_k<k> rank
 LT40Q b (lt40q_b.json): minute coverage of 85,200 universe coin-days 99.98 % (every year x tier >= 99.8 %); one hole 2026-10-28 (17 coin-days, archive day missing; named).
  Ranks 21-40 non-late builds k30/k20/k40 = 1,075/2,584/543 fills, ~330 s and 1.2 GB each; hand-checked OP 2023-01-12 exactly. `is3_e2 counts top40` (NO returns printed):
  cap 5/min drops 31 % of k30 fills (crash minutes), k30 h60 s5 keeps 1,273 (top-20 1,005), 37 % ranks 21-40. Also `is3_e2 robust` = E2b as code (top20 reproduces worst 2.00).
+
+## LT40E E2d table for the LT40-WF's possible picks (think-through 15:1x UTC 12-27, before any run)
+No chat records (refill from LT40Q c). The prereg's E2d clause = allowed n_max x .029 x W <= 25 %; W was only measured for k30 h60 s5 (LE2: -58 %). The WF may pick any of 18 configs.
+ Allowed n_max = slots - 1 + cap 5 (9 / 14), independent of k and hold. W depends on the open set: hold 15 = fewer simultaneous fills (W from paths truncated at m 15); hold 240
+ = paths end at m 61, so W at 240 is not measurable from them: a 4-h hold through a cascade can only be bounded by a per-fill tail (LE2 per-fill min -83 %) or by new paths.
+ k20 = shallower bids, more fills per crash minute (cap binds more), maybe smaller per-fill loss; k40 = deeper, fewer, bigger rebound. Marks only: never print returns (LT40Q rule).
+ Expected: s5 rows pass at W <= .95 (9 x .029 x W <= .25 -> W <= .958); s10 rows pass only at W <= .616: the s10 rows are the knife-edge ones. Change my mind: W > .616 at s10.
