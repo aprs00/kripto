@@ -16568,15 +16568,18 @@
    "group": "T",
    "title": "small:main_bn deployed share vs replica at >= 30 live days (S2H 12-01 first 4 days .52 < replica p10 .57)",
    "src": "backlog S2HC, research/is3/s2h_ac.json, research/studies/is3_s2h.py, scripts/twin_deployed.py, BNY step x price",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T08:00",
-   "sessions": 0,
+   "sessions": 1,
    "added": "2026-12-27",
    "forms": [
     {
      "id": "a",
      "what": "a: rerun is3_s2h on >= 30 live days: small:main_bn and small:main daily deployed share vs the replica's 2025-26 p10/p50; median and share of days below p10",
-     "status": "planned"
+     "status": "done",
+     "result": "31 live days: small:main_bn deployed median .55 vs replica 2025-26 p10/p50 .57/.85, 52 % of days < p10 (last 8 d .38-.67); small:main .59 inside (p10 .53, 16 % days < p10). main_bn twin sits at the band floor -> form b",
+     "date": "2026-12-28",
+     "evidence": "s2h_ac"
     },
     {
      "id": "b",

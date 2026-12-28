@@ -3159,3 +3159,9 @@ SELX (selx.json): good grids 9/9 pick < grid avg (median -.16); ladder40 -.86 la
 DLA3 (dla3.json): tsize_capit and mousetrap HOLD DEAD (literal rule on his venue t 1.6; mirror = flow; mousetrap = generic dip bounce, placebo-equal).
 DLA4 (dla4.json): profile levels + spike_high_short HOLD DEAD (placebo-equal; simple mean ~0 + funding).
 DLA5 (dla5.json): unit-price bias + US-session momentum HOLD DEAD (3 forms each reversed held-out).
+
+## S2HC small:main_bn deployed share at >= 30 live days (think-through 10:5x UTC 12-28, before any run)
+No chat records (backlog 15). S2H c 12-01: small:main_bn deployed .52 (4 d) < replica 2025-26 p10 .57. Live days since SMXB 11-28 now ~30. Question: is the $200 twin's
+ deployed share (twin gross/eq over sibling gross/eq) inside the replica band? Unstated: (i) the replica used MIN_NOTIONAL while live uses step x price (BNY effective_min),
+ and live rounds targets >= half min UP (SMXB): both move share in opposite directions; (ii) main_scale changes and the 12-02 ladder sleeve change sibling gross, not only twin;
+ (iii) days with sibling gross ~0 blow up the ratio (dropped). Change my mind: live median inside [p10,p90] -> no fault, close; below p10 for >50 % of days -> form b.
