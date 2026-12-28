@@ -1,0 +1,164 @@
+{
+ "days": 1219,
+ "from": "2023-07-01",
+ "to": "2026-10-31",
+ "all": {
+  "A_main@pair": {
+   "SR": 2.42,
+   "ann%": 5.4,
+   "vol": 0.022,
+   "mdd%": -2.1,
+   "worst1d%": -0.7,
+   "worst7d%": -0.9
+  },
+  "B_pair+ladder": {
+   "SR": 3.1,
+   "ann%": 12.4,
+   "vol": 0.04,
+   "mdd%": -2.2,
+   "worst1d%": -2.0,
+   "worst7d%": -2.0
+  },
+  "A_bn_acct": {
+   "SR": 0.39,
+   "ann%": 29.2,
+   "vol": 0.741,
+   "mdd%": -86.8,
+   "worst1d%": -25.9,
+   "worst7d%": -36.0
+  },
+  "B_bn_acct": {
+   "SR": 0.58,
+   "ann%": 43.2,
+   "vol": 0.746,
+   "mdd%": -84.1,
+   "worst1d%": -28.5,
+   "worst7d%": -37.9
+  },
+  "ladder_on_acct": {
+   "SR": 2.18,
+   "ann%": 14.1,
+   "vol": 0.065,
+   "mdd%": -2.6,
+   "worst1d%": -2.6,
+   "worst7d%": -2.2
+  }
+ },
+ "explore": {
+  "A_main@pair": {
+   "SR": 5.33,
+   "ann%": 11.0,
+   "vol": 0.021,
+   "mdd%": -1.4,
+   "worst1d%": -0.5,
+   "worst7d%": -0.8
+  },
+  "B_pair+ladder": {
+   "SR": 5.95,
+   "ann%": 15.5,
+   "vol": 0.026,
+   "mdd%": -1.1,
+   "worst1d%": -0.6,
+   "worst7d%": -0.7
+  },
+  "A_bn_acct": {
+   "SR": 1.48,
+   "ann%": 106.7,
+   "vol": 0.719,
+   "mdd%": -48.3,
+   "worst1d%": -14.4,
+   "worst7d%": -27.4
+  },
+  "B_bn_acct": {
+   "SR": 1.61,
+   "ann%": 115.7,
+   "vol": 0.72,
+   "mdd%": -47.5,
+   "worst1d%": -14.0,
+   "worst7d%": -28.3
+  },
+  "ladder_on_acct": {
+   "SR": 2.85,
+   "ann%": 8.9,
+   "vol": 0.031,
+   "mdd%": -1.5,
+   "worst1d%": -1.5,
+   "worst7d%": -1.5
+  }
+ },
+ "confirm": {
+  "A_main@pair": {
+   "SR": 0.34,
+   "ann%": 0.8,
+   "vol": 0.023,
+   "mdd%": -2.1,
+   "worst1d%": -0.7,
+   "worst7d%": -0.9
+  },
+  "B_pair+ladder": {
+   "SR": 2.04,
+   "ann%": 9.9,
+   "vol": 0.049,
+   "mdd%": -2.2,
+   "worst1d%": -2.0,
+   "worst7d%": -2.0
+  },
+  "A_bn_acct": {
+   "SR": -0.46,
+   "ann%": -34.6,
+   "vol": 0.758,
+   "mdd%": -84.3,
+   "worst1d%": -25.9,
+   "worst7d%": -36.0
+  },
+  "B_bn_acct": {
+   "SR": -0.21,
+   "ann%": -16.3,
+   "vol": 0.766,
+   "mdd%": -81.1,
+   "worst1d%": -28.5,
+   "worst7d%": -37.9
+  },
+  "ladder_on_acct": {
+   "SR": 2.22,
+   "ann%": 18.3,
+   "vol": 0.082,
+   "mdd%": -2.6,
+   "worst1d%": -2.6,
+   "worst7d%": -2.2
+  }
+ },
+ "ruin_2y": {
+  "A": {
+   "P_account_-50%": 0.0003,
+   "P_total_-50%": 0.0,
+   "transfers_per_2y_median": 24.0
+  },
+  "B": {
+   "P_account_-50%": 0.0023,
+   "P_total_-50%": 0.0,
+   "transfers_per_2y_median": 25.0
+  }
+ },
+ "corr_lad_pair_bn": 0.027,
+ "day_2025_10_10": {
+  "bn_legs": 10,
+  "bn_acct_gross": 1.0,
+  "pair_bn_acct_adverse_loss": -0.688,
+  "pair_remaining_notional": 0.312,
+  "ladder_worst_minute_on_day": -0.096,
+  "eq_A": 0.312,
+  "eq_B_history": 0.216,
+  "eq_B_E2d_bound": 0.146,
+  "buffer_A": 10.0,
+  "buffer_B_history": 4.86,
+  "buffer_B_bound": 3.3
+ },
+ "verdict": {
+  "c1": true,
+  "c2": true,
+  "c3": false,
+  "pair_alone_breaches_guard": true,
+  "ADOPT": false
+ }
+}

@@ -482,3 +482,6 @@ dated or counted clauses" block and a one-paragraph "Parked" list; the old file 
 Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 3-lines rule. Check next retro: did any session need the archive, and has the file stayed < 15 KB?
 - 2026-12-27 (review 13:35): the 08:25 review saw "nothing due, next 12-28 08:00" and judged it fine ("not idle > 24 h"), but the watchdog WARNs at 8 h idle and started an extra review. prompts/review.md step 3b now says a next due > 8 h away counts as empty. Also: hand-added queue ids must be checked against closed items (LT40P, LT40W were taken; tests/test_insilico_queue.py caught it) — prefer `scripts.insilico_queue add`.
 - 2026-12-27 insilico: `insilico_queue add` similar-findings check now also searches docs/assumptions.md rows (SELX re-derived assumptions row 9's 11-15 selector study, which the findings Index did not carry). Test: tests/test_insilico_queue.py::test_similar_findings_searches_assumptions.
+
+* 2026-12-28 (research): STATUS 'Next research session: LT40-WF' survived 16 h after an InSilico session ran LT40-WF, so the research session started on a finished task. Rule: the session that closes an item
+  named in STATUS 'Next' rewrites that line in the same commit (CLAUDE.md standing lessons, under "A dated read goes in research/due.json").

@@ -11,7 +11,8 @@ Read research/findings.md (Index) before picking anything.
 1. [ ] **LT40 after its WF (LT40R 12-27: gate FAIL on DSR only).** Registered ladder/bntop40_1m: pick 1.75, grid avg 2.60 (top-20 2.19), DSR .84 < .9 (top-20 .97 at the
    same N 99), worst 2.45. Cause: max-in-sample refit picks s10/h240 that under-deliver (pick-avg gap .86). No re-run (RULE 5). LT40S forward = disaster check. Open GENERAL question for
    a retro (not for ladder40 in that session): SELX 12-27 (selx.json) pick < grid avg in 9/9 good grids; weigh "DSR on the record of the rule live trades" in design.md only with a rule-free rationale.
-2. [ ] **HLL3 HL top-20 ladder confirm** (prereg research/is3/hll3_a.json, due.json hll1_confirm 2027-01-15; build spec HLLB). Pass -> build the HL ladder sleeve for main.
+2. [ ] **HLL3 HL top-20 ladder confirm** (prereg research/is3/hll3_a.json, due.json hll1_confirm 2027-01-15; build spec HLLB). Pass -> build the HL ladder sleeve for main, AND pre-register PLD-H: the HL ladder in main@pair's HL account
+   (pair HL legs are short alts = a hedge in cascades; PLD 12-28 failed only because the BN account is long alts. Pair alone earns 0.8 %/yr in 2025-26.)
 3. [ ] **LFL check** (form C sizes live since 12-22): each retro, ladder_replay undiagnosed 0 and live fill sizes = LFL_SCHED by fill index.
 4. [ ] LDF-CLAUSE: live ladder fills are a disaster check, not a test (per-fill sd ~1,180 bp); keep the disaster wording in STATUS. Closed ideas: LAK (ask side) DEAD,
    LTN/LTNP/LTNB no filter, no surge priority, no coins beyond 40 except via LT40S (findings).
