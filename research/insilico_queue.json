@@ -17042,7 +17042,10 @@
     {
      "id": "b",
      "what": "b: if reachable by 2027-06: freeze the rule (7-d spread rank vs next 7-d HL return, follow sign, partial after funding + 7-d return) with L.prereg, dated read in due.json",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a: not reachable by 2027-06 (MDE .063 vs .021); the filter use goes to c (prereg T3P_hlmain_long_filter)",
+     "date": "2026-12-28",
+     "evidence": "t3s_explore"
     },
     {
      "id": "c",
