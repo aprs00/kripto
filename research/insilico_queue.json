@@ -17132,12 +17132,18 @@
     {
      "id": "a",
      "what": "a: prereg (in the study docstring, before any run): PLD's clauses (1)-(3) with the ladder in the HL account; proxy = BN top-20 LFL-C fills restricted to coins with an HL close that day, HL fee 4.5 bp; c3 = HL-account adverse extreme on 2025-10-10 + ladder worst minute",
-     "status": "planned"
+     "status": "done",
+     "result": "prereg in research/studies/pldh.py docstring (commit before run): PLD clauses with the ladder proxy (BN top-20 LFL-C fills on coins with an HL close that day, 6 bp) in the HL account",
+     "date": "2026-12-28",
+     "evidence": "pldh"
     },
     {
      "id": "b",
      "what": "b: run explore/confirm and the 10-10 clause; verdict by the prereg (adoption still waits on HLL3's confirm: HL fills are a proxy)",
-     "status": "planned"
+     "status": "done",
+     "result": "FAIL c1 only: confirm B 2.3 vs A 0.8 %/yr (+1.5 < 2 pp; SR .84 vs .34), explore 15.5 vs 11.0 pass; c2 pass (HL acct worst7d -30.1 vs -30.7, ruin 0); c3 PASS wide (10-10: HL short legs -3.4 % at daily highs, ladder worst minute -9.3 %, eq .87, buffer 7.5 vs PLD's BN-account fail). Cause: proxy ladder on HL-listed coins earns 3.1 %/yr in confirm (SR 1.42) vs 18.3 % all-coin: 82 % of the BN ladder's 2025-26 net is BN-only coins (137 fills, mean 20 bp vs 3 bp on 203 HL-listed; LIGHT alone 27 %)",
+     "date": "2026-12-28",
+     "evidence": "pldh"
     },
     {
      "id": "c",
