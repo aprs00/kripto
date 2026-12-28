@@ -16992,6 +16992,62 @@
    "verdict": "DEAD",
    "reason": "audit: both had three formulations reversed on held-out samples, the regime-conditioned one included; no filter use with power",
    "closed": "2026-12-27"
+  },
+  {
+   "id": "SMEF",
+   "prio": 1.6,
+   "group": "T",
+   "title": "Research small_minima -> live effective minimum (step x price) for Binance small_acct (from S2HC b: replica min was MIN_NOTIONAL)",
+   "src": "S2HC b research/is3/s2hc_b.json, kripto/research.py small_minima/round_to_min, paper.effective_min",
+   "status": "todo",
+   "due": "2026-12-28T10:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: known-answer test of a time-varying minimum weight (step x close, today's steps; BTC 90k x .001 = 90) in kripto.research round_to_min, behind the existing Series path (Series callers unchanged)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: wire it into the BN small_acct path (research.evaluate small_acct / small_acct_min for bn datasets) and re-quote main_bn's flow@bn+blend_nested@bn $200 numbers old vs new (no new registry line: evaluation-only, same configs)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: point is3_s2h's replica (twin_deployed band) at the new path; check the band now contains live (.55) and record the new p10/p50 for the retro",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
+  },
+  {
+   "id": "T3P",
+   "prio": 1.7,
+   "group": "T",
+   "title": "T3 HL-BN funding spread as a signal: ONE pre-registered forward test or close (CLAUDE.md track 3: one test each, then decide)",
+   "src": "findings T3S (is3_t3s.py, IC +.021 at 7 d, t 1.43, MDE .039; 2025-04+ not unseen), FC1C",
+   "status": "todo",
+   "due": "2026-12-28T10:53",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: power: days of unseen data (post 2026-11-28, pair 1d live coins) needed for the frozen 7-d rank IC +.021 to reach t 2 at the explore's per-day IC sd (NW); and the date that implies",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if reachable by 2027-06: freeze the rule (7-d spread rank vs next 7-d HL return, follow sign, partial after funding + 7-d return) with L.prereg, dated read in due.json",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if not reachable (or b's IC sd says MDE > .021 at 6 months): close T3 as UNTESTABLE-at-power with the numbers, so track 3 = T6C only; also test the funding-spread as a FILTER for HL main longs (the +16.5 vs +0.8 bp split) once on 2025-04+ labelled not-unseen",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
   }
  ]
 }
