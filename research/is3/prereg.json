@@ -494,5 +494,15 @@
    "why_not_build_now": "a live HL ladder shadow would reproduce the same flow-data fills; until the transfer check passes it adds tracking work, not evidence"
   },
   "at": "2026-12-22T17:08:30+00:00"
+ },
+ "T3P_hlmain_long_filter": {
+  "claim": "HL main (blend_nested, as shipped) longs earn more when the HL-BN 7-d funding spread is above the day's median (T3S c on the old blend: +16.5 vs +0.8 bp/unit/day)",
+  "rule": "step 1 explore 2023-05-15..2025-03-31 on blend_nested: diff = long_hi - long_lo bp/unit/day, day-paired NW t (L3). Only if diff > 0 and t >= 1.5: step 2 confirm 2025-04-01..2026-11-22 ONCE, pass = diff > 0 and t >= 2.0. Fail at either step -> T3 closed for focus (no further forms). Pass -> a WF candidate (research session), not a live change.",
+  "params": {
+   "book": "blend_nested hl 1d, bt.run band .005",
+   "spread": "is3_t3s.spread shifted 1 bar",
+   "split": "cross-sectional median of coins with spread"
+  },
+  "at": "2026-12-28T10:53:51+00:00"
  }
 }

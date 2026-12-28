@@ -17034,7 +17034,10 @@
     {
      "id": "a",
      "what": "a: power: days of unseen data (post 2026-11-28, pair 1d live coins) needed for the frozen 7-d rank IC +.021 to reach t 2 at the explore's per-day IC sd (NW); and the date that implies",
-     "status": "planned"
+     "status": "done",
+     "result": "power: t2 at explore IC .021 (sd from 553 d, NW) needs ~1,082 unseen days (3 y); by 2027-06-30 214 d -> expected t .89, MDE .063 = 3x effect. Standalone forward test cannot reach a verdict",
+     "date": "2026-12-28",
+     "evidence": "t3s_explore"
     },
     {
      "id": "b",

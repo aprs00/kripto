@@ -3165,3 +3165,9 @@ No chat records (backlog 15). S2H c 12-01: small:main_bn deployed .52 (4 d) < re
  deployed share (twin gross/eq over sibling gross/eq) inside the replica band? Unstated: (i) the replica used MIN_NOTIONAL while live uses step x price (BNY effective_min),
  and live rounds targets >= half min UP (SMXB): both move share in opposite directions; (ii) main_scale changes and the 12-02 ladder sleeve change sibling gross, not only twin;
  (iii) days with sibling gross ~0 blow up the ratio (dropped). Change my mind: live median inside [p10,p90] -> no fault, close; below p10 for >50 % of days -> form b.
+
+## T3P funding spread as a signal: one prereg or close (think-through 11:2x UTC 12-28, before any run)
+No chat records (refill, CLAUDE.md track 3 "one pre-registered test each, then decide"). T3S explore IC +.021 at 7 d (t 1.43, 553 d); its 2025-04+ sample was never opened for the IC.
+ Unstated: (i) a standalone signal must clear t 2 on UNSEEN days; (ii) the only cheap use is a filter on the book that already trades (HL main longs: hi spread +16.5 vs lo +0.8 bp/unit/day,
+ t 1.58, measured on the OLD blend); the shipped HL main is blend_nested, so the split must be re-done on it in explore before a confirm is spent.
+T3P a: t 2 at IC .021 needs ~1,082 unseen days (3 y); by 2027-06-30 214 d -> expected t .89, MDE .063 (3x the effect). Standalone signal: no route to a verdict in 6 months.
