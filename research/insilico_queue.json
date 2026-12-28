@@ -16584,7 +16584,10 @@
     {
      "id": "b",
      "what": "b: if below p10: replica minimum = live step x price (effective_min, BNY) instead of MIN_NOTIONAL; does live fall inside the corrected band? (a tool fault, not a live one, if yes)",
-     "status": "planned"
+     "status": "done",
+     "result": "replica min = live step x price (BNY effective_min, today's steps): 2025-26 band p10/p50/p90 .54/.84/1.08 -> .42/.66/1.09, last-60-d replica median .55 = live median .55 (31 d). BTC/BNB/AAVE/UNI eff-min 1.8-2x MIN_NOTIONAL drop more names. Tool fault (replica min), not live. 31 s, .57 GB",
+     "date": "2026-12-28",
+     "evidence": "s2hc_b"
     },
     {
      "id": "c",
