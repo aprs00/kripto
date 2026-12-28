@@ -17125,9 +17125,9 @@
    "group": "T",
    "title": "PLD-H: the ladder in main@pair's HL account (HL legs short alts = cascade hedge), BN top-20 fill proxy on HL-listed coins; prereg before any run",
    "src": "research/studies/pld.py, research/is3/pld.json (c3 failed in the BN account), backlog track 1 item 2, HLL3 same flushes as Binance",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T11:02",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",

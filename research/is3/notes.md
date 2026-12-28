@@ -3183,3 +3183,9 @@ No chat records (refill, track 1 #2). HLL3 prereg: forward from 12-23, verdict >
  Rate so far: top-20 6 flush days in ~39 data days -> ~1/6.5 d, so 5 forward days ~ 32 d after 12-23 (~01-24) unless December is busier. Unstated: a quiet tape gives
  0 fills, which must be told from a dead feed (c); a single cascade day can carry 5 coins but counts as 1 day. Change my mind: >= 3 forward flush days already -> earlier build.
 HLLF (hll3_fwd.json): forward top-20 1 flush day (12-27, 4 fills, +124 bp mean, 4/4 +); trigger 5 days -> ~01-23 at 7 days/45 d. Feed: 75 reconnects, 12.5 min down, 7198/7200 minutes. CLOSED OPEN.
+
+## PLDH ladder in main@pair's HL account (think-through 11:1x UTC 12-28, before any run; rule in research/studies/pldh.py docstring)
+No chat records (refill, backlog track 1 #2 "pre-register PLD-H"). PLD failed only c3: BN account long alts + ladder in the same cascade. HL account = short alts: on 10-10 the shorts
+ gain in the very minutes the ladder marks down. Unstated: (i) no HL ladder history -> BN top-20 fills on HL-listed coins as proxy (HLL3: same flushes); (ii) the HL short legs'
+ adverse extreme is the DAILY HIGH, which on 10-10 came before the crash, so c3 at daily extremes is pessimistic for the hedge; (iii) HL $10 min: a $500 HL account holds .027 x 500 = $13.5 OK.
+ Change my mind: c3 fails even here -> the ladder's tail is too big for any pair account at LFL sizes.
