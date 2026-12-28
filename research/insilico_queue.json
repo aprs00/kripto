@@ -17319,5 +17319,9 @@
    "reason": "the top-40 ladder's extra breadth is real, not a windfall: ranks 21-40 old coins earn +64/+145 bp per fill (t 2.1/3.3) in both samples, ex-top-3-coin SR 2.0/3.2; tails per fill heavier for young 21-40 (-3,027 bp) but small on the account at .029. No rule change (LT40's gate is DSR on the refit, LT40R); supports the forward LT40S",
    "closed": "2026-12-28"
   }
- ]
+ ],
+ "idle_ok": {
+  "until": "2026-12-29T08:00",
+  "why": "insilico 12-28 11:2x: 8 refills done and closed this session; tracks 1-3 date/count-gated (FSCM2 01-04, HLL3 01-15, F2 500 01-02, T6C 02-07); research 12-29 refills"
+ }
 }
