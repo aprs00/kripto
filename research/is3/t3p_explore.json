@@ -1,0 +1,40 @@
+{
+ "sample": "explore",
+ "lo": "2023-05-15",
+ "hi": "2025-04-01",
+ "coverage_of_long_gross": 0.998,
+ "long_hi": {
+  "bp": 16.53,
+  "median_bp": 7.81,
+  "t_nw": 1.58,
+  "days": 685,
+  "gross_share": 0.433
+ },
+ "long_lo": {
+  "bp": -0.02,
+  "median_bp": -0.96,
+  "t_nw": -0.0,
+  "days": 683,
+  "gross_share": 0.154
+ },
+ "short_hi": {
+  "bp": 0.21,
+  "median_bp": 17.58,
+  "t_nw": 0.01,
+  "days": 685,
+  "gross_share": 0.2
+ },
+ "short_lo": {
+  "bp": 1.87,
+  "median_bp": 2.88,
+  "t_nw": 0.09,
+  "days": 685,
+  "gross_share": 0.186
+ },
+ "diff": {
+  "bp": 16.87,
+  "t_nw": 2.11,
+  "days": 683,
+  "mde_bp": 15.4
+ }
+}
