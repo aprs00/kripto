@@ -426,3 +426,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * T3P funding-spread one-shot test: as a stand-alone signal it cannot reach a verdict in 6 months; as a filter on HL main's longs it kept the same sign and size on held-out data but missed the bar (t 1.81 < 2). Closed for focus.
 * S2HC: the $200 Binance twin's lower-than-expected deployment is a fault of the research replica (it ignored size-step rounding), not of the live book.
 * SMEF: research now applies the same size-step rounding as the live $200 books; the $200 Binance numbers barely move, the deployed share drops toward what live shows.
+* PLDH: putting the ladder in the pair book's Hyperliquid account fixes the crash-day risk that sank PLD, but on coins Hyperliquid lists the 2025-26 ladder earned too little in the proxy; re-test with real HL data later. Side fact: most of the Binance ladder's 2025-26 profit came from Binance-only coins.

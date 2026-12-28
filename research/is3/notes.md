@@ -3189,3 +3189,5 @@ No chat records (refill, backlog track 1 #2 "pre-register PLD-H"). PLD failed on
  gain in the very minutes the ladder marks down. Unstated: (i) no HL ladder history -> BN top-20 fills on HL-listed coins as proxy (HLL3: same flushes); (ii) the HL short legs'
  adverse extreme is the DAILY HIGH, which on 10-10 came before the crash, so c3 at daily extremes is pessimistic for the hedge; (iii) HL $10 min: a $500 HL account holds .027 x 500 = $13.5 OK.
  Change my mind: c3 fails even here -> the ladder's tail is too big for any pair account at LFL sizes.
+PLDH (pldh.py, pldh.json): c1 FAIL (confirm +1.5 pp < 2), c2 pass, c3 PASS wide (10-10 HL shorts -3.4 % at highs + ladder -9.3 % -> eq .87, buffer 7.5). Proxy ladder on HL-listed coins: 9.1 %/yr explore,
+ 3.1 % confirm: 82 % of the BN ladder's 2025-26 net is BN-only coins (LIGHT 27 %). Live overlap: HL events +123 vs BN-proxy +51 bp on the same flushes. CLOSED OPEN; rerun on real HL history after HLL3.

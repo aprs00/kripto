@@ -17125,7 +17125,7 @@
    "group": "T",
    "title": "PLD-H: the ladder in main@pair's HL account (HL legs short alts = cascade hedge), BN top-20 fill proxy on HL-listed coins; prereg before any run",
    "src": "research/studies/pld.py, research/is3/pld.json (c3 failed in the BN account), backlog track 1 item 2, HLL3 same flushes as Binance",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T11:02",
    "sessions": 1,
    "forms": [
@@ -17148,10 +17148,16 @@
     {
      "id": "c",
      "what": "c: proxy check: daily P&L of the BN-proxy vs real HL ladder events (is3_hll3 top-20) on the flow-data days; and the HL min order ($10) vs LFL sizes on a $500 account",
-     "status": "planned"
+     "status": "done",
+     "result": "live overlap 11-13..12-27: BN ladder@bn 26 fills, 17 on HL-listed coins (gross +51 bp mean) vs BN-only 9 (+15, AKE +1303/JCT -2413 tails). Real HL top-20 events 22 (+123 net); all 5 BN flush days on HL coins are HL flush days, 11/17 fills have the same coin's HL event within 10 min; HL had more fills per flush (12-04: 8 vs 4). Proxy = conservative, n tiny. HL $10 min vs .027 x $500 = $13.5 OK; $100 account cannot trade it",
+     "date": "2026-12-28",
+     "evidence": "pldh"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "OPEN",
+   "reason": "ladder in the pair's HL account: tail clause passes widely (short HL legs hedge the cascade: 10-10 eq .87 vs PLD's BN-account breach) but +1.5 < 2 pp in confirm, because the BN proxy on HL-listed coins earns 3 %/yr in 2025-26 (82 % of the BN ladder's confirm net is BN-only coins). Live overlap says HL fills beat the proxy (+123 vs +51 bp, n 22/17): re-run on real HL ladder history after HLL3 confirms",
+   "closed": "2026-12-28"
   }
  ]
 }
