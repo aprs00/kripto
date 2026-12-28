@@ -1,4 +1,4 @@
-HEALTH: OK — research 12-28 06:40: trader hourly (last 06:08), live watcher 28 books, no kill, held_back --check 0; InSilico idle on purpose until 08:00 (all tracks wait on dates or counts)
+HEALTH: OK — review 12-28 08:25: trader hourly (last 08:07, bars 04:00), live watcher 28 books, no kill, held_back --check 0; InSilico has work due again (S2HC)
 
 **Research 12-28 (Monday).** No walk-forward today: every track item waits on a date or a count (split read 12-31, Binance maker verdict 01-02, HL ladder confirm 01-15, positioning confirm 02-07), and each extra walk-forward raises the bar for all of them.
 One pre-registered descriptive test: **could the two strategies that pass every check share one $1,000?** I added the ladder (resting bids) to the funding pair book's Binance account (PLD).
@@ -7,7 +7,7 @@ Returns rise a lot: 2025-26 from **0.8 %/yr to 9.9 %/yr**, drawdown still −2.2
 Side fact: the funding pair alone earned only 0.8 %/yr on 2025-26 history. Its edge is closing, so on its own it does not justify funding.
 (12-27 retro, still true: main −5.1 %, main_bn −6.7 %, both trading as their backtests say. Live paper cannot prove a Sharpe-1 edge in months: such a book is still negative over 60 days about 1 time in 3. Live paper shows tracking and catches disasters.)
 
-_Updated 2026-12-28 ~07:25 UTC (research). Detail: journal/2026-12-28.md, research/is3/pld.json._
+_Updated 2026-12-28 ~08:35 UTC (review; research text from 07:25). Detail: journal/2026-12-28.md, research/is3/pld.json._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
