@@ -1,0 +1,21 @@
+{
+ "young": {
+  "fills": 414,
+  "W_worst_mean_n>=3%": -21.6,
+  "at": "2021-09-07 15:09:00+00:00",
+  "n_then": 6,
+  "max_open": 6,
+  "mae_p1%": -30.1,
+  "mae_min%": -79.8
+ },
+ "old": {
+  "fills": 884,
+  "W_worst_mean_n>=3%": -49.4,
+  "at": "2025-10-10 21:20:00+00:00",
+  "n_then": 4,
+  "max_open": 9,
+  "mae_p1%": -27.4,
+  "mae_min%": -72.7
+ },
+ "max_mult_old_at_same_bound": 1.13
+}

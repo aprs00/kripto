@@ -17205,24 +17205,33 @@
    "group": "T",
    "title": "ladder sizing by listing age at the same E2d bound (LCON: old coins steady +60-82 bp/fill, young-coin tails -3,491 bp); precheck decides if any gain is possible",
    "src": "research/is3/lcon.json, lfl.py (E2d sum s_i x .558 x 1.5 <= .25), is3_le2.form_a",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T11:10",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: precheck (no returns): per age bin (>365 d vs <=365 d) the worst-minute mean mark of open fills (W_bin, n open >= 3) and per-fill MAE p1/min; the bound allows 9 of the WORST bin, so a gain needs W_old < .558 AND young sized down: compute the max size multiplier on old fills at the same bound",
-     "status": "planned"
+     "status": "done",
+     "result": "marks only: worst-minute mean of open fills (n >= 3) old (> 365 d) -49.4 % (2025-10-10 21:20, 884 fills, max open 9), young -21.6 % (2021-09-07, 414 fills, max open 6); per-fill MAE min old -72.7, young -79.8 %. Old-up room at the same bound .558/.494 = 1.13x < 1.15 -> no gain. Young-up would fit the bound (W .22) but hits the single-fill clause near 1.85x and both samples were seen in LCON (young > old per fill in explore AND confirm): no clean held-out, forward young fills ~2 per 6 weeks = no power",
+     "date": "2026-12-28",
+     "evidence": "lage_a"
     },
     {
      "id": "b",
      "what": "b: if the multiplier >= 1.15: prereg (explore 2021-24 / confirm 2025-26, LFL's split and clauses: ann% >= 1.1x C, SR >= C - .05, mdd not > 25 % deeper) and run explore",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a: old-coin multiplier 1.13 < 1.15 (the 10-10 cascade was in old coins); the young-up direction has no unseen sample",
+     "date": "2026-12-28",
+     "evidence": "lage_a"
     },
     {
      "id": "c",
      "what": "c: confirm once if b passes; else close with the reason (bound binds on the old bin too / young carry the return)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "b skipped",
+     "date": "2026-12-28",
+     "evidence": "lage_a"
     }
    ],
    "added": "2026-12-28"

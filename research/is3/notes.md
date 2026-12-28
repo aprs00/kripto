@@ -3200,3 +3200,8 @@ No chat records (from PLDH). Fact found: in 2025-26 the live-rule ladder's net i
  coins SR > 1.5 every year -> concentration is noise, no implication.
 LCON (is3_lcon.py, lcon.json): ex-top-3-coin SR explore/confirm 2.05/2.72 (ex-top5 1.88/2.42); 2025 alone concentrated (LIGHT 56 %, ex-top3 1.30). Old coins >365 d +60/+82 bp/fill t 3.1/3.9 both samples
  (HL-listed the same, t 4); 90-365 d BN-only = 2025-26 windfall (+478 bp, worst -3,491). Correction: PLDH's "20 vs 3 bp" was account units; size-weighted +388 vs +63 bp. CLOSED OPEN.
+
+## LAGE ladder size by listing age at the same E2d bound (think-through 11:1x UTC 12-28, before any run)
+No chat records (from LCON). The binding limit is E2d: 9 allowed open x W (-55.8 %, 10-10-2025) x size x 1.5 <= 25 %. A rule that sizes old coins up and young down keeps the bound only if
+ the worst case for EVERY mix the rule allows stays inside: 9 old fills x s_old x W_old <= .25/1.5. So a gain needs W_old well below .558. On 10-10 everything crashed together, so
+ my prior is W_old ~ W_all -> no room. Unstated: young coins carry the 2025-26 return, so sizing them down costs return even if the bound allowed. Change my mind: W_old <= .48 (x1.15 room).
