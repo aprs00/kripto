@@ -3171,3 +3171,7 @@ No chat records (refill, CLAUDE.md track 3 "one pre-registered test each, then d
  Unstated: (i) a standalone signal must clear t 2 on UNSEEN days; (ii) the only cheap use is a filter on the book that already trades (HL main longs: hi spread +16.5 vs lo +0.8 bp/unit/day,
  t 1.58, measured on the OLD blend); the shipped HL main is blend_nested, so the split must be re-done on it in explore before a confirm is spent.
 T3P a: t 2 at IC .021 needs ~1,082 unseen days (3 y); by 2027-06-30 214 d -> expected t .89, MDE .063 (3x the effect). Standalone signal: no route to a verdict in 6 months.
+T3P c (is3_t3p.py, t3p_explore/confirm.json): shipped HL main longs, hi minus lo HL-BN spread: explore +16.9 bp/unit/day t 2.11 -> confirm once +14.3 t 1.81 < 2.0 FAIL by the bar
+ (same sign and size; long_lo 13 % of gross). Closed OPEN for focus per prereg; T3 standalone no power. Track 3 = T6C only.
+S2HC (is3_s2hc.py, s2hc_b.json): live small:main_bn deployed .55 (31 d) = replica with step x price minimum (.55 last 60 d; band .42/.66/1.09). The S2H p10 .57 was MIN_NOTIONAL. LVB 26 d corr .89,
+ cost .155 vs .223. CLOSED FEATURE -> SMEF (research small_minima).

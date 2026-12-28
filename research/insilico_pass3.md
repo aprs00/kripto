@@ -423,3 +423,5 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DLA3 dead-list audit (tsize_capit, mousetrap): both stay DEAD. The trade-size rule was tested exactly as written on the author's own kind of venue, and the mousetrap is just the ordinary dip bounce, which the ladder already trades better.
 * DLA4 dead-list audit (profile levels, spike_high_short): both stay DEAD.
 * DLA5 dead-list audit (unit-price bias, US-session momentum): both stay DEAD.
+* T3P funding-spread one-shot test: as a stand-alone signal it cannot reach a verdict in 6 months; as a filter on HL main's longs it kept the same sign and size on held-out data but missed the bar (t 1.81 < 2). Closed for focus.
+* S2HC: the $200 Binance twin's lower-than-expected deployment is a fault of the research replica (it ignored size-step rounding), not of the live book.

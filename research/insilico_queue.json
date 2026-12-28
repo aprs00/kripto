@@ -16568,7 +16568,7 @@
    "group": "T",
    "title": "small:main_bn deployed share vs replica at >= 30 live days (S2H 12-01 first 4 days .52 < replica p10 .57)",
    "src": "backlog S2HC, research/is3/s2h_ac.json, research/studies/is3_s2h.py, scripts/twin_deployed.py, BNY step x price",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T08:00",
    "sessions": 1,
    "added": "2026-12-27",
@@ -16592,9 +16592,15 @@
     {
      "id": "c",
      "what": "c: since SPBN b the tracker replays the per-trade rule: live_vs_backtest --main small:main_bn row (corr, turn, cost) as the cross-check; one hand-checked day of positions vs minimums",
-     "status": "planned"
+     "status": "done",
+     "result": "live_vs_backtest --main --since 12-02 (26 d): small:main_bn corr .89 wcorr 1.00, turn live/replay 2.54/3.21, cost .155/.223 %, ret -0.77 vs +2.53 % (te 51 bp/d -> gap ~1.3 sd). Hand check 12-28 positions vs effective min: 17 names, live = rule except names at ~half-minimum after drift (HOME/POWER/SKYAI $5 held, targets $1.8-2.1). Deployed today .66",
+     "date": "2026-12-28",
+     "evidence": "s2hc_b"
     }
-   ]
+   ],
+   "verdict": "FEATURE",
+   "reason": "small:main_bn deployed .55 at 31 d sat below the S2H replica p10 .57 because the replica used MIN_NOTIONAL; with live's step x price minimum the replica's last-60-d median is .55 = live (band p10/p50 .42/.66). Tool fault in research small_minima -> SMEF; live is right",
+   "closed": "2026-12-28"
   },
   {
    "id": "LT40Q",
@@ -17027,7 +17033,7 @@
    "group": "T",
    "title": "T3 HL-BN funding spread as a signal: ONE pre-registered forward test or close (CLAUDE.md track 3: one test each, then decide)",
    "src": "findings T3S (is3_t3s.py, IC +.021 at 7 d, t 1.43, MDE .039; 2025-04+ not unseen), FC1C",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-28T10:53",
    "sessions": 0,
    "forms": [
@@ -17050,10 +17056,16 @@
     {
      "id": "c",
      "what": "c: if not reachable (or b's IC sd says MDE > .021 at 6 months): close T3 as UNTESTABLE-at-power with the numbers, so track 3 = T6C only; also test the funding-spread as a FILTER for HL main longs (the +16.5 vs +0.8 bp split) once on 2025-04+ labelled not-unseen",
-     "status": "planned"
+     "status": "done",
+     "result": "prereg T3P_hlmain_long_filter: shipped HL main longs hi-spread minus lo-spread explore +16.9 bp/unit/day t 2.11 (683 d) -> confirm 2025-04..2026-11 ONCE +14.3 t 1.81 (600 d) < 2.0: FAIL by the bar (same sign, same size; long_lo = 13 % of gross). Standalone IC unreachable (a)",
+     "date": "2026-12-28",
+     "evidence": "t3p_confirm"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "OPEN",
+   "reason": "standalone signal: no power (MDE .063 vs IC .021 by 2027-06); as a filter on HL main longs the held-out split kept sign and size (+14.3 bp/unit/day) but t 1.81 < the pre-registered 2.0. Not dead (consistent), not usable: closed for focus per prereg; revisit only with a new angle",
+   "closed": "2026-12-28"
   }
  ]
 }

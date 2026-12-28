@@ -27,8 +27,8 @@ Read research/findings.md (Index) before picking anything.
 ## Track 3: data only we have
 8. [ ] **T6C positioning confirm** (frozen T6D money form, window ends 2027-02-05, t >= 2.24; held_back forward-only route). positioning@bn live-30 check 2027-01-22
    (`scripts.positioning_replay --gate`, corr >= .7, cost <= 1.5x). If both pass: incubation at HALF its equal-risk share (design.md 2026-12-22).
-9. [ ] **T3 HL-vs-Binance funding spread as a signal** (beyond the fspread pair, which is running): T3S explore IC +.021 at 7 d (t 1.43), weak. One pre-registered
-   form only if T6C frees attention; prior LOW. fspread pair itself: FSCR retire-review trigger (income/cost < 2.0 for 3 month-ends) runs in the scoreboard.
+9. [x] T3 funding spread as a signal: T3P 12-28 closed OPEN for focus (standalone no power; filter on HL main longs confirm t 1.81 < 2). Revisit only with a new angle.
+   fspread pair itself: FSCR retire-review trigger (income/cost < 2.0 for 3 month-ends) runs in the scoreboard.
 10. [ ] W2 / TSZ-HL (HL taker flow and trade sizes, our collection): underpowered (W2R 12-22, MDE .08); next look ~2027-06 as a flow@bn input, not before.
 
 ## Running, judged by dated or counted clauses (no work until the clause is due)
@@ -36,7 +36,7 @@ Read research/findings.md (Index) before picking anything.
 12. [ ] main_scale refit due 2027-01-01 (`scripts.main_scale --write`); LDR (HL main in the listing drought) is read in that session.
 13. [ ] Delisting shorts: delist_ledger judged once at 20 traded events (CONFIRMED if mean AND median > +5 %, t > 2); 6-h book on its own fills (DQSC n 30).
 14. [ ] Event ledgers (E1H, V1E, L2_tail, FT5E): verdict only at their written n; E1 build trigger in research/is3/e1_decision.json.
-15. [ ] S2HC small:main_bn deployed share vs replica (on/after 12-28, review). SMBH: small:main_bn is mostly a rounded-up BTC hedge; quote it so in STATUS.
+15. [ ] SMEF (from S2HC 12-28, insilico queue): research small_minima -> step x price effective minimum; S2HC itself closed FEATURE (live .55 = corrected replica). SMBH: quote small:main_bn as mostly a rounded-up hedge.
 16. [ ] Dead-list audit, two per retro. L1 hourly lead-lag and the minute-bar battery audited 12-27 (hold, see findings). weekend_revert, range_retest, tsize_capit, mousetrap audited 12-27 (DLA2/DLA3, hold). + profile levels, spike_high_short (DLA4). + unit-price, US-session momentum (DLA5). Next: PL1 pump tail and the next unaudited DEAD in the Index.
 
 ## Parked (do not start without a written reason that beats tracks 1-3; full text in the archive)
