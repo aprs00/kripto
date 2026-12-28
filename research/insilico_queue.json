@@ -17158,6 +17158,34 @@
    "verdict": "OPEN",
    "reason": "ladder in the pair's HL account: tail clause passes widely (short HL legs hedge the cascade: 10-10 eq .87 vs PLD's BN-account breach) but +1.5 < 2 pp in confirm, because the BN proxy on HL-listed coins earns 3 %/yr in 2025-26 (82 % of the BN ladder's confirm net is BN-only coins). Live overlap says HL fills beat the proxy (+123 vs +51 bp, n 22/17): re-run on real HL ladder history after HLL3 confirms",
    "closed": "2026-12-28"
+  },
+  {
+   "id": "LCON",
+   "prio": 1.1,
+   "group": "T",
+   "title": "ladder@bn edge concentration: by coin, listing age and HL-listed vs BN-only (PLDH: 82 % of 2025-26 net from BN-only coins, LIGHT 27 %)",
+   "src": "research/studies/pldh.py, research/is3/pldh.json, lfl.py kept_idx, is3_le2.universe",
+   "status": "todo",
+   "due": "2026-12-28T11:07",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: live rule (top-20, cap 5, slots 5, LFL-C sizes) net per coin per sample/year: top-1/3/5 share, leave-top-1/3-coins-out SR and ann% per year, coin count with net > 0 (descriptive, no rule change)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: dose-response by listing age at the fill (days since the coin's first Binance bar: < 30, 30-90, 90-365, > 365), per sample: n, mean/median net bp, day-clustered t; and HL-listed vs BN-only inside each age bin (is it age or venue?)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: tail by bin (worst fill, E2d-style worst minute per bin) and what live holds now: share of live ladder@bn fills since 11-13 per bin; implication written for HLL (HL-listed coins = older bins)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
   }
  ]
 }
