@@ -17078,6 +17078,62 @@
    "verdict": "OPEN",
    "reason": "standalone signal: no power (MDE .063 vs IC .021 by 2027-06); as a filter on HL main longs the held-out split kept sign and size (+14.3 bp/unit/day) but t 1.81 < the pre-registered 2.0. Not dead (consistent), not usable: closed for focus per prereg; revisit only with a new angle",
    "closed": "2026-12-28"
+  },
+  {
+   "id": "HLLF",
+   "prio": 1.3,
+   "group": "T",
+   "title": "HL top-20 ladder forward (HLL3 prereg, from 12-23): count vs HLLB build trigger (5 forward flush days positive) and data coverage",
+   "src": "research/is3/hll3_a.json hll3_fwd.json hllb_spec.json, research/studies/is3_hll3.py, CLAUDE.md track 1 (bring HLL forward)",
+   "status": "todo",
+   "due": "2026-12-28T11:02",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: rerun is3_hll3 -> hll3_fwd.json: forward (>= 12-23) top-20 fills, distinct flush days, mean/median net, worst; data_last must be < 2 h old",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: HLLB build trigger (5 forward flush days, positive) met? If yes write the build step for the next research session; if no, project the date from the explore/unseen flush-day rate",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: flow collector coverage of top-20 coin-minutes since 12-23 (holes would silently drop fills), restarts of kripto-flow since 12-23",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
+  },
+  {
+   "id": "PLDH",
+   "prio": 1.2,
+   "group": "T",
+   "title": "PLD-H: the ladder in main@pair's HL account (HL legs short alts = cascade hedge), BN top-20 fill proxy on HL-listed coins; prereg before any run",
+   "src": "research/studies/pld.py, research/is3/pld.json (c3 failed in the BN account), backlog track 1 item 2, HLL3 same flushes as Binance",
+   "status": "todo",
+   "due": "2026-12-28T11:02",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: prereg (in the study docstring, before any run): PLD's clauses (1)-(3) with the ladder in the HL account; proxy = BN top-20 LFL-C fills restricted to coins with an HL close that day, HL fee 4.5 bp; c3 = HL-account adverse extreme on 2025-10-10 + ladder worst minute",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: run explore/confirm and the 10-10 clause; verdict by the prereg (adoption still waits on HLL3's confirm: HL fills are a proxy)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: proxy check: daily P&L of the BN-proxy vs real HL ladder events (is3_hll3 top-20) on the flow-data days; and the HL min order ($10) vs LFL sizes on a $500 account",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
   }
  ]
 }
