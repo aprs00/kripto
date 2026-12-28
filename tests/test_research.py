@@ -161,3 +161,20 @@ def test_wf_today_counts_only_todays_walk_forwards(tmp_path):
                  '{"ts": "2026-11-30T06:42:00Z", "git": "x", "kind": "evaluate", "strategy": "a"}\n'
                  '{"ts": "2026-11-29T06:41:00Z", "git": "x", "kind": "walk_forward", "strategy": "b"}\n')
     assert wf_today(r, "2026-11-30") == 1 and wf_today(r, "2026-11-29") == 1 and wf_today(r, "2026-12-01") == 0
+
+
+def test_effective_minima_rounds_up_to_whole_steps_per_bar(monkeypatch):
+    """SMEF 12-28 known answers: BN BTC step .001 at $90k -> $90 (> $50 min), at $40k -> 2 steps = $80;
+    DOGE without a cached step keeps $5; HL columns keep $10; pair columns by suffix; a DataFrame minimum works in round_to_min."""
+    from kripto import venue_bn, paper
+    monkeypatch.setattr(venue_bn, "symbol_filters", lambda bn, max_age_h=24: {"BTC": {"step": .001, "min_notional": 50.0}})
+    close = pd.DataFrame({"BTC": [90000.0, 40000.0], "DOGE": [0.1, 0.2]})
+    em = research.effective_minima(close, "bnall")
+    assert em["BTC"].round(9).tolist() == [90.0, 80.0] and em["DOGE"].tolist() == [5.0, 5.0]
+    assert em["BTC"].iloc[0] == pytest.approx(paper.effective_min(50.0, .001, 90000.0))
+    assert (research.effective_minima(close, "hl") == 10.0).all().all()
+    pc = pd.DataFrame({"BTC@bn": [90000.0], "BTC@hl": [90000.0]})
+    assert research.effective_minima(pc, "pair").iloc[0].round(9).to_dict() == {"BTC@bn": 90.0, "BTC@hl": 10.0}
+    w = pd.DataFrame({"BTC": [0.30, 0.30], "DOGE": [0.02, 0.01]})
+    out = research.round_to_min(w, em / 200.0)            # BTC min weight .45 / .40; DOGE .025
+    assert out["BTC"].round(9).tolist() == [0.45, 0.40] and out["DOGE"].tolist() == [0.025, 0.0]

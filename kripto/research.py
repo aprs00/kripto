@@ -121,10 +121,41 @@ def small_minima(columns, dataset: str) -> pd.Series:
     return pd.Series({c: one(c) for c in columns}, dtype=float)
 
 
-def round_to_min(w: pd.DataFrame, minw: pd.Series, caps: dict | None = None) -> pd.DataFrame:
+def effective_minima(close: pd.DataFrame, dataset: str) -> pd.DataFrame:
+    """SMEF 2026-12-28: the $ minimum live can really hold per column AND bar = small_minima rounded UP to whole size steps at that
+    bar's close (paper.effective_min; Binance BTC step .001 x $90k = $90 > the $50 minimum). Steps are today's (venue_bn disk cache,
+    no step history); a Binance column with no cached step, or HL (szDecimals not cached here), keeps small_minima. S2HC: with the
+    plain minimum the replica's $200 deployed share ran .84 vs live .55; with this one .55. Never sends a request."""
+    base = small_minima(close.columns, dataset)
+    st: dict = {}
+    try:
+        from .venue_bn import symbol_filters
+        st = {k: float(v.get("step", 0.0)) for k, v in symbol_filters(None, max_age_h=1e9).items()}
+    except Exception:
+        pass
+
+    def step(c: str) -> float:
+        b, _, ven = str(c).partition("@")
+        ven = ven or ("bn" if base_dataset(dataset) in BN_DATASETS else "hl")
+        return st.get(b, 0.0) if ven == "bn" else 0.0
+    steps = pd.Series({c: step(c) for c in close.columns}, dtype=float)
+    unit = close * steps                                           # $ per size step at each bar
+    n = np.ceil(base / unit.where(unit > 0) - 1e-9).clip(lower=1)
+    em = n * unit
+    return em.where(em.notna(), pd.DataFrame(np.broadcast_to(base.to_numpy(), close.shape), index=close.index, columns=close.columns))
+
+
+def _min_array(minw, w: pd.DataFrame) -> np.ndarray:
+    """A per-column (Series) or per-column-and-bar (DataFrame) minimum weight aligned to w; missing -> 0."""
+    if isinstance(minw, pd.DataFrame):
+        return minw.reindex(index=w.index, columns=w.columns).fillna(0.0).to_numpy()
+    return minw.reindex(w.columns).fillna(0.0).to_numpy()
+
+
+def round_to_min(w: pd.DataFrame, minw: pd.Series | pd.DataFrame, caps: dict | None = None) -> pd.DataFrame:
     """SMD/SMX rule: a target with |w| >= half the column's minimum weight is placed AT the minimum (sign kept), below half -> 0,
     at or above the minimum unchanged; NaN stays NaN."""
-    rm = minw.reindex(w.columns).fillna(0.0).to_numpy()
+    rm = _min_array(minw, w)
     a = w.abs()
     up = a >= rm / 2
     if caps:   # LE5 12-04 (paper.round_targets_to_min caps): no round-up of a non-major name beyond its single-name cap
@@ -180,7 +211,7 @@ def evaluate(name: str, panel: dict, params: dict, dataset: str, cost_mult: floa
     else:
         w = live_clip(REGISTRY[name](panel, **params), dataset)
         if min_weight is not None:
-            mw = min_weight.reindex(w.columns).fillna(0.0).to_numpy()
+            mw = _min_array(min_weight, w)
             w = w.where((w.abs() >= mw) | (w == 0) | w.isna(), 0.0)
         if round_min is not None:
             w = round_to_min(w, round_min, dataset_caps(dataset))
@@ -234,7 +265,7 @@ def robustness(name: str, panel: dict, params: dict, dataset: str) -> dict:
     if sb:
         out["small_acct"] = ev(band=sb)[1].get("sharpe")
         if name not in EVENTS:   # SMR 2026-11-28: what a small account can PLACE (per-symbol minimum orders), and how much of the book that is
-            mw = small_minima(panel["close"].columns, dataset) / small_equity()
+            mw = effective_minima(panel["close"], dataset) / small_equity()   # SMEF 12-28: step x price, as live
             rm, sm = ev(band=sb, min_weight=mw)
             out["small_acct_min"] = sm.get("sharpe")
             inv = res.gross > 0

@@ -17005,14 +17005,17 @@
    "group": "T",
    "title": "Research small_minima -> live effective minimum (step x price) for Binance small_acct (from S2HC b: replica min was MIN_NOTIONAL)",
    "src": "S2HC b research/is3/s2hc_b.json, kripto/research.py small_minima/round_to_min, paper.effective_min",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T10:53",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: known-answer test of a time-varying minimum weight (step x close, today's steps; BTC 90k x .001 = 90) in kripto.research round_to_min, behind the existing Series path (Series callers unchanged)",
-     "status": "planned"
+     "status": "done",
+     "result": "research.effective_minima(close, dataset): small_minima rounded up to whole steps at each bar's close (today's BN steps; HL $10); round_to_min / min_weight accept a per-bar DataFrame; robust small_acct_min/round use it. Known answers tests/test_research.py (BTC 90k -> $90, 40k -> $80, DOGE no step $5, pair by suffix). 369 passed",
+     "date": "2026-12-28",
+     "evidence": "s2hc_b"
     },
     {
      "id": "b",
