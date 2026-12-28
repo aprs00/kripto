@@ -3191,3 +3191,10 @@ No chat records (refill, backlog track 1 #2 "pre-register PLD-H"). PLD failed on
  Change my mind: c3 fails even here -> the ladder's tail is too big for any pair account at LFL sizes.
 PLDH (pldh.py, pldh.json): c1 FAIL (confirm +1.5 pp < 2), c2 pass, c3 PASS wide (10-10 HL shorts -3.4 % at highs + ladder -9.3 % -> eq .87, buffer 7.5). Proxy ladder on HL-listed coins: 9.1 %/yr explore,
  3.1 % confirm: 82 % of the BN ladder's 2025-26 net is BN-only coins (LIGHT 27 %). Live overlap: HL events +123 vs BN-proxy +51 bp on the same flushes. CLOSED OPEN; rerun on real HL history after HLL3.
+
+## LCON ladder@bn edge concentration (think-through 11:1x UTC 12-28, before any run)
+No chat records (from PLDH). Fact found: in 2025-26 the live-rule ladder's net is 82 % BN-only coins, LIGHT alone 27 %. Mechanism guess: new, thin listings with leveraged longs give the deepest
+ forced selling and the biggest snap-backs (the ladder's best case), but also the -2,400 bp JCT tails. If the edge lives in a handful of young coins, the ladder's SR 2.2 is a few events, the
+ HL ladder (older, HL-listed coins) should expect far less, and ladder40 adds more of the same. Unstated: (i) young = BN-only mostly, so age and venue must be split (b); (ii) leave-top-k-out
+ on the coin that is known AFTER the fact is a fragility measure, not a rule; (iii) nothing here changes the live rule (it already trades whatever ranks top-20). Change my mind: ex-top-3
+ coins SR > 1.5 every year -> concentration is noise, no implication.

@@ -17165,9 +17165,9 @@
    "group": "T",
    "title": "ladder@bn edge concentration: by coin, listing age and HL-listed vs BN-only (PLDH: 82 % of 2025-26 net from BN-only coins, LIGHT 27 %)",
    "src": "research/studies/pldh.py, research/is3/pldh.json, lfl.py kept_idx, is3_le2.universe",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T11:07",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
