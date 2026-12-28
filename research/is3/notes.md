@@ -3205,3 +3205,4 @@ LCON (is3_lcon.py, lcon.json): ex-top-3-coin SR explore/confirm 2.05/2.72 (ex-to
 No chat records (from LCON). The binding limit is E2d: 9 allowed open x W (-55.8 %, 10-10-2025) x size x 1.5 <= 25 %. A rule that sizes old coins up and young down keeps the bound only if
  the worst case for EVERY mix the rule allows stays inside: 9 old fills x s_old x W_old <= .25/1.5. So a gain needs W_old well below .558. On 10-10 everything crashed together, so
  my prior is W_old ~ W_all -> no room. Unstated: young coins carry the 2025-26 return, so sizing them down costs return even if the bound allowed. Change my mind: W_old <= .48 (x1.15 room).
+LAGE a (lage_a.json): W old -49.4 % (10-10, the cascade was in old coins) vs young -21.6 %; old-up room 1.13x < 1.15 -> no gain. Young-up fits the bound but no unseen sample (LCON) and no forward power. LFL stays. CLOSED OPEN.

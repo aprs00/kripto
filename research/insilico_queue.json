@@ -17205,7 +17205,7 @@
    "group": "T",
    "title": "ladder sizing by listing age at the same E2d bound (LCON: old coins steady +60-82 bp/fill, young-coin tails -3,491 bp); precheck decides if any gain is possible",
    "src": "research/is3/lcon.json, lfl.py (E2d sum s_i x .558 x 1.5 <= .25), is3_le2.form_a",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T11:10",
    "sessions": 1,
    "forms": [
@@ -17234,7 +17234,10 @@
      "evidence": "lage_a"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "OPEN",
+   "reason": "sizing old coins up at the same E2d bound has no room (W_old -49.4 % on 10-10 vs -55.8 % all: 1.13x < 1.15); the reverse (young up) is bound-feasible but untestable cleanly (LCON saw both samples; forward young fills ~2/6 wk). Live LFL sizes stay",
+   "closed": "2026-12-28"
   }
  ]
 }
