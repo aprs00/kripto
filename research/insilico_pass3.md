@@ -432,3 +432,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LAGE: no room to size the ladder up on older coins at the same worst-case limit (the 2025-10-10 crash hit old coins hardest). Sizes stay.
 * FEED: fee discounts (Hyperliquid referral/staking, Binance BNB) would save under $2 a year per book; live fees are only about 1-2 % of equity a year in total.
 * FEED: fee discounts (Hyperliquid referral/staking, Binance BNB) would save under $2 a year per book; live fees are only about 1-2 % of equity a year in total.
+* LCON40: the wider top-40 ladder's extra profit is spread across many established coins, not a few lucky young ones; it supports keeping the top-40 ladder running forward.

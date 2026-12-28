@@ -1,0 +1,644 @@
+{
+ "a": {
+  "explore": {
+   "top20_LFL": {
+    "fills": 393,
+    "ann%": 8.9,
+    "SR": 2.89,
+    "top_coins": {
+     "DOGE": 0.16,
+     "1000PEPE": 0.16,
+     "WLD": 0.12
+    },
+    "ex_top1": {
+     "SR": 2.62,
+     "ann%": 7.5
+    },
+    "ex_top3": {
+     "SR": 2.05,
+     "ann%": 5.0
+    },
+    "ex_top5": {
+     "SR": 1.88,
+     "ann%": 3.9
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 482,
+    "ann%": 6.8,
+    "SR": 2.37,
+    "top_coins": {
+     "1000BONK": 0.12,
+     "1000PEPE": 0.11,
+     "DOGE": 0.06
+    },
+    "ex_top1": {
+     "SR": 2.26,
+     "ann%": 6.0
+    },
+    "ex_top3": {
+     "SR": 2.0,
+     "ann%": 4.8
+    },
+    "ex_top5": {
+     "SR": 1.99,
+     "ann%": 4.2
+    }
+   },
+   "top40_share_from_21_40": 0.49
+  },
+  "confirm": {
+   "top20_LFL": {
+    "fills": 340,
+    "ann%": 18.3,
+    "SR": 2.23,
+    "top_coins": {
+     "LIGHT": 0.27,
+     "AKE": 0.13,
+     "LAB": 0.07
+    },
+    "ex_top1": {
+     "SR": 3.34,
+     "ann%": 13.3
+    },
+    "ex_top3": {
+     "SR": 2.72,
+     "ann%": 9.8
+    },
+    "ex_top5": {
+     "SR": 2.42,
+     "ann%": 8.1
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 583,
+    "ann%": 14.6,
+    "SR": 3.09,
+    "top_coins": {
+     "LIGHT": 0.2,
+     "AKE": 0.11,
+     "LAB": 0.05
+    },
+    "ex_top1": {
+     "SR": 3.8,
+     "ann%": 11.7
+    },
+    "ex_top3": {
+     "SR": 3.23,
+     "ann%": 9.4
+    },
+    "ex_top5": {
+     "SR": 2.89,
+     "ann%": 8.2
+    }
+   },
+   "top40_share_from_21_40": 0.33
+  },
+  "2021": {
+   "top20_LFL": {
+    "fills": 157,
+    "ann%": 16.2,
+    "SR": 3.37,
+    "top_coins": {
+     "LINK": 0.09,
+     "CHZ": 0.09,
+     "SUSHI": 0.08
+    },
+    "ex_top1": {
+     "SR": 3.46,
+     "ann%": 14.7
+    },
+    "ex_top3": {
+     "SR": 3.16,
+     "ann%": 11.9
+    },
+    "ex_top5": {
+     "SR": 2.86,
+     "ann%": 9.7
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 217,
+    "ann%": 13.9,
+    "SR": 3.19,
+    "top_coins": {
+     "AAVE": 0.07,
+     "LINK": 0.07,
+     "DOGE": 0.06
+    },
+    "ex_top1": {
+     "SR": 3.15,
+     "ann%": 12.9
+    },
+    "ex_top3": {
+     "SR": 2.97,
+     "ann%": 11.1
+    },
+    "ex_top5": {
+     "SR": 2.81,
+     "ann%": 9.7
+    }
+   },
+   "top40_share_from_21_40": 0.39
+  },
+  "2022": {
+   "top20_LFL": {
+    "fills": 218,
+    "ann%": 1.6,
+    "SR": 0.58,
+    "top_coins": {
+     "DOGE": 1.24,
+     "XRP": 0.39,
+     "GALA": 0.22
+    },
+    "ex_top1": {
+     "SR": -0.18,
+     "ann%": -0.4
+    },
+    "ex_top3": {
+     "SR": -0.67,
+     "ann%": -1.3
+    },
+    "ex_top5": {
+     "SR": -0.99,
+     "ann%": -1.9
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 312,
+    "ann%": 3.3,
+    "SR": 1.19,
+    "top_coins": {
+     "DOGE": 0.36,
+     "AXS": 0.18,
+     "EOS": 0.14
+    },
+    "ex_top1": {
+     "SR": 0.83,
+     "ann%": 2.1
+    },
+    "ex_top3": {
+     "SR": 0.44,
+     "ann%": 1.0
+    },
+    "ex_top5": {
+     "SR": 0.19,
+     "ann%": 0.4
+    }
+   },
+   "top40_share_from_21_40": 0.59
+  },
+  "2023": {
+   "top20_LFL": {
+    "fills": 409,
+    "ann%": 9.6,
+    "SR": 3.37,
+    "top_coins": {
+     "XRP": 0.15,
+     "DOGE": 0.15,
+     "APT": 0.08
+    },
+    "ex_top1": {
+     "SR": 2.94,
+     "ann%": 8.1
+    },
+    "ex_top3": {
+     "SR": 2.37,
+     "ann%": 5.9
+    },
+    "ex_top5": {
+     "SR": 2.04,
+     "ann%": 4.9
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 515,
+    "ann%": 8.9,
+    "SR": 3.46,
+    "top_coins": {
+     "1000SHIB": 0.09,
+     "DOGE": 0.07,
+     "XRP": 0.07
+    },
+    "ex_top1": {
+     "SR": 3.24,
+     "ann%": 8.1
+    },
+    "ex_top3": {
+     "SR": 2.81,
+     "ann%": 6.8
+    },
+    "ex_top5": {
+     "SR": 2.5,
+     "ann%": 5.9
+    }
+   },
+   "top40_share_from_21_40": 0.5
+  },
+  "2024": {
+   "top20_LFL": {
+    "fills": 174,
+    "ann%": 8.0,
+    "SR": 2.48,
+    "top_coins": {
+     "1000PEPE": 0.19,
+     "WLD": 0.19,
+     "DOGE": 0.13
+    },
+    "ex_top1": {
+     "SR": 2.14,
+     "ann%": 6.5
+    },
+    "ex_top3": {
+     "SR": 1.55,
+     "ann%": 3.9
+    },
+    "ex_top5": {
+     "SR": 1.22,
+     "ann%": 2.9
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 212,
+    "ann%": 5.1,
+    "SR": 1.74,
+    "top_coins": {
+     "1000BONK": 0.24,
+     "1000PEPE": 0.13,
+     "WLD": 0.07
+    },
+    "ex_top1": {
+     "SR": 1.48,
+     "ann%": 3.9
+    },
+    "ex_top3": {
+     "SR": 1.17,
+     "ann%": 2.9
+    },
+    "ex_top5": {
+     "SR": 0.91,
+     "ann%": 2.2
+    }
+   },
+   "top40_share_from_21_40": 0.43
+  },
+  "2025": {
+   "top20_LFL": {
+    "fills": 158,
+    "ann%": 16.2,
+    "SR": 1.57,
+    "top_coins": {
+     "LIGHT": 0.56,
+     "COAI": 0.09,
+     "SUI": 0.07
+    },
+    "ex_top1": {
+     "SR": 1.92,
+     "ann%": 7.1
+    },
+    "ex_top3": {
+     "SR": 1.3,
+     "ann%": 4.4
+    },
+    "ex_top5": {
+     "SR": 0.78,
+     "ann%": 2.6
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 258,
+    "ann%": 11.8,
+    "SR": 2.08,
+    "top_coins": {
+     "LIGHT": 0.42,
+     "ASTER": 0.06,
+     "MYX": 0.06
+    },
+    "ex_top1": {
+     "SR": 2.27,
+     "ann%": 6.9
+    },
+    "ex_top3": {
+     "SR": 1.89,
+     "ann%": 5.5
+    },
+    "ex_top5": {
+     "SR": 1.56,
+     "ann%": 4.3
+    }
+   },
+   "top40_share_from_21_40": 0.25
+  },
+  "2026": {
+   "top20_LFL": {
+    "fills": 182,
+    "ann%": 17.3,
+    "SR": 4.81,
+    "top_coins": {
+     "AKE": 0.25,
+     "LAB": 0.13,
+     "BTW": 0.09
+    },
+    "ex_top1": {
+     "SR": 4.31,
+     "ann%": 13.0
+    },
+    "ex_top3": {
+     "SR": 3.45,
+     "ann%": 9.2
+    },
+    "ex_top5": {
+     "SR": 2.63,
+     "ann%": 6.5
+    }
+   },
+   "top40_cap5_029": {
+    "fills": 325,
+    "ann%": 15.1,
+    "SR": 5.62,
+    "top_coins": {
+     "AKE": 0.2,
+     "LAB": 0.08,
+     "BTW": 0.08
+    },
+    "ex_top1": {
+     "SR": 5.0,
+     "ann%": 12.0
+    },
+    "ex_top3": {
+     "SR": 4.3,
+     "ann%": 9.5
+    },
+    "ex_top5": {
+     "SR": 3.45,
+     "ann%": 7.6
+    }
+   },
+   "top40_share_from_21_40": 0.39
+  }
+ },
+ "b": {
+  "explore": {
+   "1-20_young": {
+    "all": {
+     "n": 77,
+     "days": 60,
+     "mean_bp": 92.4,
+     "median_bp": 113.8,
+     "day_t": 1.7,
+     "sum_acct": 0.0206,
+     "worst_bp": -1009.0
+    },
+    "hl_listed": {
+     "n": 61,
+     "days": 50,
+     "mean_bp": 81.6,
+     "median_bp": 119.6,
+     "day_t": 1.31,
+     "sum_acct": 0.0144,
+     "worst_bp": -1009.0
+    },
+    "bn_only": {
+     "n": 16,
+     "days": 15,
+     "mean_bp": 133.3,
+     "median_bp": 106.4,
+     "day_t": 1.68,
+     "sum_acct": 0.0062,
+     "worst_bp": -282.0
+    }
+   },
+   "1-20_old": {
+    "all": {
+     "n": 192,
+     "days": 108,
+     "mean_bp": 56.8,
+     "median_bp": 75.3,
+     "day_t": 2.63,
+     "sum_acct": 0.0316,
+     "worst_bp": -1429.0
+    },
+    "hl_listed": {
+     "n": 175,
+     "days": 99,
+     "mean_bp": 61.0,
+     "median_bp": 74.6,
+     "day_t": 3.41,
+     "sum_acct": 0.031,
+     "worst_bp": -1285.0
+    },
+    "bn_only": {
+     "n": 17,
+     "days": 17,
+     "mean_bp": 13.8,
+     "median_bp": 93.5,
+     "day_t": 0.13,
+     "sum_acct": 0.0007,
+     "worst_bp": -1429.0
+    }
+   },
+   "21-40_young": {
+    "all": {
+     "n": 83,
+     "days": 58,
+     "mean_bp": 108.6,
+     "median_bp": 134.3,
+     "day_t": 2.1,
+     "sum_acct": 0.0261,
+     "worst_bp": -1332.0
+    },
+    "hl_listed": {
+     "n": 58,
+     "days": 43,
+     "mean_bp": 144.9,
+     "median_bp": 166.1,
+     "day_t": 2.5,
+     "sum_acct": 0.0244,
+     "worst_bp": -662.0
+    },
+    "bn_only": {
+     "n": 25,
+     "days": 21,
+     "mean_bp": 24.4,
+     "median_bp": 74.2,
+     "day_t": 0.25,
+     "sum_acct": 0.0018,
+     "worst_bp": -1332.0
+    }
+   },
+   "21-40_old": {
+    "all": {
+     "n": 130,
+     "days": 71,
+     "mean_bp": 63.9,
+     "median_bp": 112.8,
+     "day_t": 2.14,
+     "sum_acct": 0.0241,
+     "worst_bp": -997.0
+    },
+    "hl_listed": {
+     "n": 88,
+     "days": 58,
+     "mean_bp": 43.2,
+     "median_bp": 94.8,
+     "day_t": 1.1,
+     "sum_acct": 0.011,
+     "worst_bp": -997.0
+    },
+    "bn_only": {
+     "n": 42,
+     "days": 29,
+     "mean_bp": 107.3,
+     "median_bp": 143.2,
+     "day_t": 3.14,
+     "sum_acct": 0.0131,
+     "worst_bp": -733.0
+    }
+   }
+  },
+  "confirm": {
+   "1-20_young": {
+    "all": {
+     "n": 132,
+     "days": 114,
+     "mean_bp": 373.2,
+     "median_bp": 207.6,
+     "day_t": 2.35,
+     "sum_acct": 0.1429,
+     "worst_bp": -1984.0
+    },
+    "hl_listed": {
+     "n": 38,
+     "days": 34,
+     "mean_bp": 29.2,
+     "median_bp": 60.1,
+     "day_t": 0.29,
+     "sum_acct": 0.0032,
+     "worst_bp": -935.0
+    },
+    "bn_only": {
+     "n": 94,
+     "days": 82,
+     "mean_bp": 512.2,
+     "median_bp": 310.5,
+     "day_t": 2.36,
+     "sum_acct": 0.1396,
+     "worst_bp": -1984.0
+    }
+   },
+   "1-20_old": {
+    "all": {
+     "n": 170,
+     "days": 94,
+     "mean_bp": 75.0,
+     "median_bp": 72.9,
+     "day_t": 3.8,
+     "sum_acct": 0.037,
+     "worst_bp": -2470.0
+    },
+    "hl_listed": {
+     "n": 137,
+     "days": 72,
+     "mean_bp": 51.5,
+     "median_bp": 65.5,
+     "day_t": 3.68,
+     "sum_acct": 0.0205,
+     "worst_bp": -1531.0
+    },
+    "bn_only": {
+     "n": 33,
+     "days": 28,
+     "mean_bp": 172.4,
+     "median_bp": 359.8,
+     "day_t": 1.22,
+     "sum_acct": 0.0165,
+     "worst_bp": -2470.0
+    }
+   },
+   "21-40_young": {
+    "all": {
+     "n": 144,
+     "days": 119,
+     "mean_bp": 74.1,
+     "median_bp": 138.1,
+     "day_t": 1.56,
+     "sum_acct": 0.0309,
+     "worst_bp": -3027.0
+    },
+    "hl_listed": {
+     "n": 26,
+     "days": 25,
+     "mean_bp": 64.0,
+     "median_bp": 93.4,
+     "day_t": 0.93,
+     "sum_acct": 0.0048,
+     "worst_bp": -926.0
+    },
+    "bn_only": {
+     "n": 118,
+     "days": 99,
+     "mean_bp": 76.3,
+     "median_bp": 151.5,
+     "day_t": 1.55,
+     "sum_acct": 0.0261,
+     "worst_bp": -3027.0
+    }
+   },
+   "21-40_old": {
+    "all": {
+     "n": 137,
+     "days": 97,
+     "mean_bp": 144.5,
+     "median_bp": 125.3,
+     "day_t": 3.33,
+     "sum_acct": 0.0574,
+     "worst_bp": -732.0
+    },
+    "hl_listed": {
+     "n": 94,
+     "days": 65,
+     "mean_bp": 100.5,
+     "median_bp": 116.7,
+     "day_t": 3.39,
+     "sum_acct": 0.0274,
+     "worst_bp": -711.0
+    },
+    "bn_only": {
+     "n": 43,
+     "days": 39,
+     "mean_bp": 240.6,
+     "median_bp": 140.4,
+     "day_t": 2.54,
+     "sum_acct": 0.03,
+     "worst_bp": -732.0
+    }
+   }
+  }
+ },
+ "c": {
+  "1-20_young": {
+   "n": 334,
+   "worst_fill_bp": -1984.0,
+   "p05_bp": -548.0,
+   "worst_minute_acct%": -5.41
+  },
+  "1-20_old": {
+   "n": 660,
+   "worst_fill_bp": -2470.0,
+   "p05_bp": -335.0,
+   "worst_minute_acct%": -6.3
+  },
+  "21-40_young": {
+   "n": 347,
+   "worst_fill_bp": -3027.0,
+   "p05_bp": -658.0,
+   "worst_minute_acct%": -2.55
+  },
+  "21-40_old": {
+   "n": 498,
+   "worst_fill_bp": -2283.0,
+   "p05_bp": -398.0,
+   "worst_minute_acct%": -2.51
+  }
+ }
+}

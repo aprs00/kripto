@@ -3215,3 +3215,5 @@ FEED a-c (feed.json): HL referral 4 % (first $25M), HYPE staking 5 % at >10 HYPE
 No chat records (from LCON). LT40R: top-40 grid avg 2.60 vs top-20 2.19, DSR .84 fail. Ranks 21-40 are smaller, often younger BN-only coins: if LCON's windfall lives there, the top-40 gain is
  the same 2025-26 young-coin luck, and LT40S's forward disaster check should expect fat single-fill tails. Unstated: ranks 21-40 come from the one-bar-late fills (what live can do);
  cap 5/min by rank means 21-40 fill only when 1-20 leave room. Change my mind: ranks 21-40 old coins earn >= top-20 old coins per fill in both samples -> breadth, not windfall.
+LCON40 (is3_lcon40.py, lcon40.json): top-40 cap-5 SR 2.37/3.09 vs top-20 2.89/2.23; ex-top-3 coins 2.00/3.23. Ranks 21-40 OLD coins +64/+145 bp/fill (t 2.1/3.3) >= top-20 old +57/+75:
+ breadth, not windfall. LT40S live 25/28 fills old coins. CLOSED OPEN (supports the forward LT40S; gate unchanged).
