@@ -3210,3 +3210,8 @@ LAGE a (lage_a.json): W old -49.4 % (10-10, the cascade was in old coins) vs you
 ## FEED fee discounts (think-through 11:1x UTC 12-28): certain savings if they matter; read the venues' pages, size them on live fees.
 FEED a-c (feed.json): HL referral 4 % (first $25M), HYPE staking 5 % at >10 HYPE; Binance BNB % unverified (pages empty). Live fees/yr: main $8, main_bn $19, main@pair $9, split $21 per $1,000:
  discounts < $2/yr. CLOSED DEAD. Side fact: fees are .8-1.9 %/yr of equity per main book = the ceiling on any maker saving.
+
+## LCON40 ladder40 edge by coin and age (think-through 11:2x UTC 12-28, before any run)
+No chat records (from LCON). LT40R: top-40 grid avg 2.60 vs top-20 2.19, DSR .84 fail. Ranks 21-40 are smaller, often younger BN-only coins: if LCON's windfall lives there, the top-40 gain is
+ the same 2025-26 young-coin luck, and LT40S's forward disaster check should expect fat single-fill tails. Unstated: ranks 21-40 come from the one-bar-late fills (what live can do);
+ cap 5/min by rank means 21-40 fill only when 1-20 leave room. Change my mind: ranks 21-40 old coins earn >= top-20 old coins per fill in both samples -> breadth, not windfall.

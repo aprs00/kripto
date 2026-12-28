@@ -17285,9 +17285,9 @@
    "group": "T",
    "title": "ladder40 (top-40 capped, live LT40S) edge by coin and listing age: is the top-40 gain a young-coin windfall? (LCON on ranks 21-40)",
    "src": "research/studies/is3_lcon.py, is3_le2.universe t_all, LT40R lt40r.json (grid avg 2.60, DSR .84)",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T11:14",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
