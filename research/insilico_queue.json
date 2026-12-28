@@ -17198,6 +17198,34 @@
    "verdict": "OPEN",
    "reason": "ladder@bn is not a few events: ex-top-3-coin SR 2.05/2.72 explore/confirm; old coins (> 1 y) +60/+82 bp per fill t 3-4 both samples = the steady base (HL-listed the same); 2025-26's extra return (+18 %/yr) came from 90-365-day BN-only coins with fat tails (LIGHT 2025). No rule change; expectations: HL ladder ~3-6 %/yr, BN ladder ex windfalls ~9 %/yr",
    "closed": "2026-12-28"
+  },
+  {
+   "id": "LAGE",
+   "prio": 1.4,
+   "group": "T",
+   "title": "ladder sizing by listing age at the same E2d bound (LCON: old coins steady +60-82 bp/fill, young-coin tails -3,491 bp); precheck decides if any gain is possible",
+   "src": "research/is3/lcon.json, lfl.py (E2d sum s_i x .558 x 1.5 <= .25), is3_le2.form_a",
+   "status": "todo",
+   "due": "2026-12-28T11:10",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: precheck (no returns): per age bin (>365 d vs <=365 d) the worst-minute mean mark of open fills (W_bin, n open >= 3) and per-fill MAE p1/min; the bound allows 9 of the WORST bin, so a gain needs W_old < .558 AND young sized down: compute the max size multiplier on old fills at the same bound",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if the multiplier >= 1.15: prereg (explore 2021-24 / confirm 2025-26, LFL's split and clauses: ann% >= 1.1x C, SR >= C - .05, mdd not > 25 % deeper) and run explore",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: confirm once if b passes; else close with the reason (bound binds on the old bin too / young carry the return)",
+     "status": "planned"
+    }
+   ],
+   "added": "2026-12-28"
   }
  ]
 }
