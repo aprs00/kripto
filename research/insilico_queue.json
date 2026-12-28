@@ -17141,7 +17141,7 @@
      "id": "b",
      "what": "b: run explore/confirm and the 10-10 clause; verdict by the prereg (adoption still waits on HLL3's confirm: HL fills are a proxy)",
      "status": "done",
-     "result": "FAIL c1 only: confirm B 2.3 vs A 0.8 %/yr (+1.5 < 2 pp; SR .84 vs .34), explore 15.5 vs 11.0 pass; c2 pass (HL acct worst7d -30.1 vs -30.7, ruin 0); c3 PASS wide (10-10: HL short legs -3.4 % at daily highs, ladder worst minute -9.3 %, eq .87, buffer 7.5 vs PLD's BN-account fail). Cause: proxy ladder on HL-listed coins earns 3.1 %/yr in confirm (SR 1.42) vs 18.3 % all-coin: 82 % of the BN ladder's 2025-26 net is BN-only coins (137 fills, mean 20 bp vs 3 bp on 203 HL-listed; LIGHT alone 27 %)",
+     "result": "FAIL c1 only: confirm B 2.3 vs A 0.8 %/yr (+1.5 < 2 pp; SR .84 vs .34), explore 15.5 vs 11.0 pass; c2 pass (HL acct worst7d -30.1 vs -30.7, ruin 0); c3 PASS wide (10-10: HL short legs -3.4 % at daily highs, ladder worst minute -9.3 %, eq .87, buffer 7.5 vs PLD's BN-account fail). Cause: proxy ladder on HL-listed coins earns 3.1 %/yr in confirm (SR 1.42) vs 18.3 % all-coin: 82 % of the BN ladder's 2025-26 net is BN-only coins (137 fills, +388 vs +63 bp per fill size-weighted on 203 HL-listed (corrected 12-28 LCON: was account units); LIGHT alone 27 %)",
      "date": "2026-12-28",
      "evidence": "pldh"
     },
@@ -17165,27 +17165,39 @@
    "group": "T",
    "title": "ladder@bn edge concentration: by coin, listing age and HL-listed vs BN-only (PLDH: 82 % of 2025-26 net from BN-only coins, LIGHT 27 %)",
    "src": "research/studies/pldh.py, research/is3/pldh.json, lfl.py kept_idx, is3_le2.universe",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T11:07",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: live rule (top-20, cap 5, slots 5, LFL-C sizes) net per coin per sample/year: top-1/3/5 share, leave-top-1/3-coins-out SR and ann% per year, coin count with net > 0 (descriptive, no rule change)",
-     "status": "planned"
+     "status": "done",
+     "result": "live rule 1,298 fills 2021-26: top coin share explore 16 % / confirm 27 % (LIGHT), 2025 56 %. ex-top-3 coins SR/ann explore 2.05/5.0 %, confirm 2.72/9.8 %; by year ex-top3 SR 3.16/-.67/2.37/1.55/1.30/3.45 (2021-26), ex-top5 2025 .78. Coins net>0 51/69, 55/76. Concentrated in 2025 only; 2022 weak in any form. Not a handful of events",
+     "date": "2026-12-28",
+     "evidence": "lcon"
     },
     {
      "id": "b",
      "what": "b: dose-response by listing age at the fill (days since the coin's first Binance bar: < 30, 30-90, 90-365, > 365), per sample: n, mean/median net bp, day-clustered t; and HL-listed vs BN-only inside each age bin (is it age or venue?)",
-     "status": "planned"
+     "status": "done",
+     "result": "age x venue, size-free bp per fill: >365d coins explore +60 (t 3.1, n 288) confirm +82 (t 3.9, n 201), HL-listed old +64/+67 (t 4.0/4.1); 90-365d confirm +397 mean / +207 median (t 1.7, worst -3,491) = where 2025-26's big money and tails are, 73/89 BN-only. Venue: confirm BN-only 30-365d +302/+478 vs HL-listed +21/+27 (n 18/16). Size-weighted confirm per fill: BN-only +388, HL-listed +63 bp (fixes PLDH's '20 vs 3' = account units)",
+     "date": "2026-12-28",
+     "evidence": "lcon"
     },
     {
      "id": "c",
      "what": "c: tail by bin (worst fill, E2d-style worst minute per bin) and what live holds now: share of live ladder@bn fills since 11-13 per bin; implication written for HLL (HL-listed coins = older bins)",
-     "status": "planned"
+     "status": "done",
+     "result": "tails: 90-365d worst fill -3,491 bp, worst account minute -10.1 % (others -1.7..-7.2); live ladder@bn fills since 11-13 by bin: 24/26 > 365 d, 2 at 90-365 (BTW, FIGHT): live trades the steady old-coin base. HLL implication: HL-listed coins = the +63 bp t 4 base (~3 %/yr at LFL sizes), not the 2025-26 young-coin windfall; plan HL ladder returns on ~3-6 %/yr",
+     "date": "2026-12-28",
+     "evidence": "lcon"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "OPEN",
+   "reason": "ladder@bn is not a few events: ex-top-3-coin SR 2.05/2.72 explore/confirm; old coins (> 1 y) +60/+82 bp per fill t 3-4 both samples = the steady base (HL-listed the same); 2025-26's extra return (+18 %/yr) came from 90-365-day BN-only coins with fat tails (LIGHT 2025). No rule change; expectations: HL ladder ~3-6 %/yr, BN ladder ex windfalls ~9 %/yr",
+   "closed": "2026-12-28"
   }
  ]
 }

@@ -3198,3 +3198,5 @@ No chat records (from PLDH). Fact found: in 2025-26 the live-rule ladder's net i
  HL ladder (older, HL-listed coins) should expect far less, and ladder40 adds more of the same. Unstated: (i) young = BN-only mostly, so age and venue must be split (b); (ii) leave-top-k-out
  on the coin that is known AFTER the fact is a fragility measure, not a rule; (iii) nothing here changes the live rule (it already trades whatever ranks top-20). Change my mind: ex-top-3
  coins SR > 1.5 every year -> concentration is noise, no implication.
+LCON (is3_lcon.py, lcon.json): ex-top-3-coin SR explore/confirm 2.05/2.72 (ex-top5 1.88/2.42); 2025 alone concentrated (LIGHT 56 %, ex-top3 1.30). Old coins >365 d +60/+82 bp/fill t 3.1/3.9 both samples
+ (HL-listed the same, t 4); 90-365 d BN-only = 2025-26 windfall (+478 bp, worst -3,491). Correction: PLDH's "20 vs 3 bp" was account units; size-weighted +388 vs +63 bp. CLOSED OPEN.

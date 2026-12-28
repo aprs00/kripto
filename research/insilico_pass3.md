@@ -427,3 +427,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * S2HC: the $200 Binance twin's lower-than-expected deployment is a fault of the research replica (it ignored size-step rounding), not of the live book.
 * SMEF: research now applies the same size-step rounding as the live $200 books; the $200 Binance numbers barely move, the deployed share drops toward what live shows.
 * PLDH: putting the ladder in the pair book's Hyperliquid account fixes the crash-day risk that sank PLD, but on coins Hyperliquid lists the 2025-26 ladder earned too little in the proxy; re-test with real HL data later. Side fact: most of the Binance ladder's 2025-26 profit came from Binance-only coins.
+* LCON: the Binance ladder's profit is not a few lucky coins (without its best 3 coins it still has Sharpe 2-2.7), and on coins older than a year it earns a steady ~0.6-0.8 % per fill; the extra 2025-26 profit came from young Binance-only coins with big tails.
