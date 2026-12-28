@@ -1,4 +1,4 @@
-HEALTH: OK — review 12-27 13:35 (watchdog: InSilico queue idle 8 h): refilled with LT40Q (prep for the top-40 ladder walk-forward, Track 1); trader hourly (last 13:16), no failed units, pending 0, nothing held back
+HEALTH: OK — review 12-28 01:40 (watchdog: InSilico queue idle 10 h): left idle ON PURPOSE until 08:00 (S2HC due; every track item is date/count-gated); trader hourly (last 01:08), no failed units, pending 0, nothing held back
 
 **Sunday retro 12-27 (no new tests, by the schedule).** Main conclusion: **no main book is closer to an edge this week**. main −5.9 %, main_bn −6.6 %, and both trade exactly as their backtests say (live vs replay corr .98/.96),
 so the losses come from the strategies in a falling month, not from bugs. The money in paper comes from three places: the funding pair (+4.1 % in 30 days, mostly funding), the delisting shorts (3 events, +50 % mean) and the ladder (resting bids, +85 bp per fill on the top-40 version).
