@@ -485,3 +485,4 @@ Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 
 
 * 2026-12-28 (research): STATUS 'Next research session: LT40-WF' survived 16 h after an InSilico session ran LT40-WF, so the research session started on a finished task. Rule: the session that closes an item
   named in STATUS 'Next' rewrites that line in the same commit (CLAUDE.md standing lessons, under "A dated read goes in research/due.json").
+- 2026-12-28 insilico: research small-account minimum = live's step x price effective minimum (kripto/research.effective_minima); S2HC showed the MIN_NOTIONAL replica mis-read live (.84 vs .55). Tracker matches rule.

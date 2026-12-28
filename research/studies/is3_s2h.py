@@ -1,5 +1,6 @@
 """InSilico pass 3, S2H a/c (12-01): the $200 homes under live rules with the ladder sleeve; live twin deployed share vs the replica's band.
   PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_s2h     # -> research/is3/s2h_ac.json
+  (run research.studies.is3_s2hc first: it writes the step x price band that small:main_bn is judged against, SMEF c)
 """
 import json
 
@@ -43,6 +44,14 @@ def main():
                           "live_days": len(lv), "live_median": round(float(lv.median()), 2) if len(lv) else None,
                           "live_by_day": {str(k.date()): round(float(v), 2) for k, v in lv.items()},
                           "inside_band": bool(len(lv) and lo <= float(lv.median()) <= hi)}
+    # SMEF c (12-28): the band above uses MIN_NOTIONAL; live rounds to whole steps (paper.effective_min). The corrected main_bn band is
+    # is3_s2hc's (step x price per bar); quote it next to the live twin, and judge the twin against IT.
+    try:
+        e = json.load(open("research/is3/s2hc_b.json"))["new"]
+        lvm = out["c"]["small:main_bn"]["live_median"]
+        out["c"]["small:main_bn"]["replica_effmin"] = {**e, "inside_band": bool(lvm is not None and e["p10"] <= lvm <= e["p90"])}
+    except FileNotFoundError:
+        pass
     print(json.dumps(out, indent=1))
     json.dump(out, open("research/is3/s2h_ac.json", "w"), indent=1)
 

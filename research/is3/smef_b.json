@@ -1,0 +1,30 @@
+{
+ "small_equity": 200.0,
+ "small_band": 0.05,
+ "flow@bn": {
+  "base": 1.395,
+  "old": {
+   "small_acct_min": 0.608,
+   "small_deployed": 0.228,
+   "small_acct_round": 0.717
+  },
+  "new": {
+   "small_acct_min": 0.523,
+   "small_deployed": 0.196,
+   "small_acct_round": 0.744
+  }
+ },
+ "blend_nested@bn": {
+  "base": 1.479,
+  "old": {
+   "small_acct_min": 0.791,
+   "small_deployed": 0.352,
+   "small_acct_round": 0.653
+  },
+  "new": {
+   "small_acct_min": 0.87,
+   "small_deployed": 0.28,
+   "small_acct_round": 0.501
+  }
+ }
+}

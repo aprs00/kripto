@@ -17005,7 +17005,7 @@
    "group": "T",
    "title": "Research small_minima -> live effective minimum (step x price) for Binance small_acct (from S2HC b: replica min was MIN_NOTIONAL)",
    "src": "S2HC b research/is3/s2hc_b.json, kripto/research.py small_minima/round_to_min, paper.effective_min",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T10:53",
    "sessions": 1,
    "forms": [
@@ -17020,15 +17020,24 @@
     {
      "id": "b",
      "what": "b: wire it into the BN small_acct path (research.evaluate small_acct / small_acct_min for bn datasets) and re-quote main_bn's flow@bn+blend_nested@bn $200 numbers old vs new (no new registry line: evaluation-only, same configs)",
-     "status": "planned"
+     "status": "done",
+     "result": "bnall 1d robust, old (MIN_NOTIONAL) vs new (step x price): flow@bn small_acct_min .61 -> .52, deployed .23 -> .20, round .72 -> .74; blend_nested@bn .79 -> .87, deployed .35 -> .28, round .65 -> .50 (base 1.40/1.48). Shifts within noise; deployed falls as live does. 77 s .58 GB",
+     "date": "2026-12-28",
+     "evidence": "smef_b"
     },
     {
      "id": "c",
      "what": "c: point is3_s2h's replica (twin_deployed band) at the new path; check the band now contains live (.55) and record the new p10/p50 for the retro",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_s2h now quotes the step x price band (from is3_s2hc) next to the old one: small:main_bn live .55 inside the corrected band (.42/.66/1.09) = True; old band False. twin_deployed has no band (nothing to change)",
+     "date": "2026-12-28",
+     "evidence": "s2h_ac"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "FEATURE",
+   "reason": "research's small-account minimum now = live's step x price effective minimum per bar (effective_minima, known-answer tested); $200 BN numbers move .1-.15 SR either way (noise), deployed shares fall toward live; the S2HC replica band now contains live",
+   "closed": "2026-12-28"
   },
   {
    "id": "T3P",

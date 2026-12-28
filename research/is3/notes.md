@@ -3175,3 +3175,5 @@ T3P c (is3_t3p.py, t3p_explore/confirm.json): shipped HL main longs, hi minus lo
  (same sign and size; long_lo 13 % of gross). Closed OPEN for focus per prereg; T3 standalone no power. Track 3 = T6C only.
 S2HC (is3_s2hc.py, s2hc_b.json): live small:main_bn deployed .55 (31 d) = replica with step x price minimum (.55 last 60 d; band .42/.66/1.09). The S2H p10 .57 was MIN_NOTIONAL. LVB 26 d corr .89,
  cost .155 vs .223. CLOSED FEATURE -> SMEF (research small_minima).
+SMEF (kripto/research.py effective_minima; is3_smef.py smef_b.json): robust $200 numbers on bnall old -> new: flow@bn min .61 -> .52 (deployed .23 -> .20), blend_nested@bn .79 -> .87 (.35 -> .28);
+ round-up .72 -> .74 / .65 -> .50. Noise-sized; deployed falls toward live. is3_s2h quotes the corrected band (live .55 inside). CLOSED FEATURE.

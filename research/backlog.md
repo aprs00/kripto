@@ -36,7 +36,7 @@ Read research/findings.md (Index) before picking anything.
 12. [ ] main_scale refit due 2027-01-01 (`scripts.main_scale --write`); LDR (HL main in the listing drought) is read in that session.
 13. [ ] Delisting shorts: delist_ledger judged once at 20 traded events (CONFIRMED if mean AND median > +5 %, t > 2); 6-h book on its own fills (DQSC n 30).
 14. [ ] Event ledgers (E1H, V1E, L2_tail, FT5E): verdict only at their written n; E1 build trigger in research/is3/e1_decision.json.
-15. [ ] SMEF (from S2HC 12-28, insilico queue): research small_minima -> step x price effective minimum; S2HC itself closed FEATURE (live .55 = corrected replica). SMBH: quote small:main_bn as mostly a rounded-up hedge.
+15. [ ] SMBH: quote small:main_bn as mostly a rounded-up hedge in STATUS (S2HC/SMEF 12-28 closed: live deployed .55 = step x price replica; research uses effective_minima).
 16. [ ] Dead-list audit, two per retro. L1 hourly lead-lag and the minute-bar battery audited 12-27 (hold, see findings). weekend_revert, range_retest, tsize_capit, mousetrap audited 12-27 (DLA2/DLA3, hold). + profile levels, spike_high_short (DLA4). + unit-price, US-session momentum (DLA5). Next: PL1 pump tail and the next unaudited DEAD in the Index.
 
 ## Parked (do not start without a written reason that beats tracks 1-3; full text in the archive)

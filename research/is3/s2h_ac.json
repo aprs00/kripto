@@ -235,7 +235,15 @@
     "2026-12-27": 0.5,
     "2026-12-28": 0.67
    },
-   "inside_band": false
+   "inside_band": false,
+   "replica_effmin": {
+    "p10": 0.42,
+    "p50": 0.66,
+    "p90": 1.09,
+    "last60_median": 0.55,
+    "last_date": "2026-12-27",
+    "inside_band": true
+   }
   }
  }
 }
