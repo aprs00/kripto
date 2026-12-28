@@ -430,3 +430,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LCON: the Binance ladder's profit is not a few lucky coins (without its best 3 coins it still has Sharpe 2-2.7), and on coins older than a year it earns a steady ~0.6-0.8 % per fill; the extra 2025-26 profit came from young Binance-only coins with big tails.
 * LAGE: no room to size the ladder up on older coins at the same worst-case limit (the 2025-10-10 crash hit old coins hardest). Sizes stay.
 * LAGE: no room to size the ladder up on older coins at the same worst-case limit (the 2025-10-10 crash hit old coins hardest). Sizes stay.
+* FEED: fee discounts (Hyperliquid referral/staking, Binance BNB) would save under $2 a year per book; live fees are only about 1-2 % of equity a year in total.

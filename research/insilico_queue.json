@@ -17245,9 +17245,9 @@
    "group": "T",
    "title": "Venue fee discounts a funded $1,000 account could take (Binance BNB fee payment, HL staking / referral): rules from the venues' public docs, $/yr on each book's LIVE fees",
    "src": "CLAUDE.md track 2 (a fee saved is certain), docs/assumptions.md row 1 (fee model VIP0), fills table",
-   "status": "todo",
+   "status": "wip",
    "due": "2026-12-28T11:12",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
