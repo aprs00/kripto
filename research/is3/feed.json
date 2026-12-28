@@ -1,0 +1,10 @@
+{"read_utc": "2026-12-28T11:12",
+ "sources": {"hl_fees": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees", "hl_referrals": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals",
+             "bn_fees": "https://www.binance.com/en/fee/futureFee (table empty when fetched)", "bn_faq": "BNB futures-fee FAQ article not found"},
+ "hl": {"tier0_taker_bp": 4.5, "tier0_maker_bp": 1.5, "referral_discount": 0.04, "referral_cap_usd": 25000000,
+        "staking": {">10 HYPE": 0.05, ">100": 0.10, ">1000": 0.15, ">10000": 0.20, ">100000": 0.30, ">500000": 0.40}},
+ "bn": {"bnb_deduction_discount": null, "note": "unverified from Binance pages; commonly cited 10 %, not used"},
+ "live_fees_usd_2026-12-02_to_28": {"main": [0.56, 26], "main_bn": [1.38, 26], "main@pair": [0.61, 24], "split@hl": [0.55, 26], "split@bn": [0.97, 26],
+                                    "shadow:ladder@bn_2000": [0.98, 25], "shadow:fspread_hold@pair_2000": [3.01, 26]},
+ "annual_usd_per_1000": {"main": 7.9, "main_bn": 19.4, "main@pair": 9.3, "split": 21.4, "ladder@bn": 7.2, "fspread_hold@pair": 21.1},
+ "saving_usd_per_year": {"main_bn_bnb10": 1.9, "main_hl_referral4": 0.3, "main_hl_wood5": 0.4}}

@@ -17245,27 +17245,39 @@
    "group": "T",
    "title": "Venue fee discounts a funded $1,000 account could take (Binance BNB fee payment, HL staking / referral): rules from the venues' public docs, $/yr on each book's LIVE fees",
    "src": "CLAUDE.md track 2 (a fee saved is certain), docs/assumptions.md row 1 (fee model VIP0), fills table",
-   "status": "wip",
+   "status": "closed",
    "due": "2026-12-28T11:12",
    "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: read the venues' public fee pages (information only, no API): Binance USD-M BNB fee discount; HL staking tiers and referral discount; write the rules with the page and date",
-     "status": "planned"
+     "status": "done",
+     "result": "read 12-28 (web, information only): HL docs fees: tier 0 taker 4.5 / maker 1.5 bp; HYPE staking >10 HYPE 5 %, >100 10 %, >1k 15 %; referrals: code = 4 % off for the first $25M. Binance: futureFee table empty (dynamic), FAQ article gone: BNB-deduction % for USD-M UNVERIFIED (not used)",
+     "date": "2026-12-28",
+     "evidence": "feed"
     },
     {
      "id": "b",
      "what": "b: live fees per book since 12-02 from the fills table, annualised at $1,000 (main, main_bn, main@pair, split, ladder@bn, fspread pair) -> $/yr and %/yr saved under each discount; minus the cost/risk of holding the discount asset (BNB / HYPE balance needed, its vol)",
-     "status": "planned"
+     "status": "done",
+     "result": "live fees 12-02..28 annualised per $1,000: main $7.9/yr (.8 %), main_bn $19 (1.9 %), main@pair $9, split $21, ladder@bn $7, fspread $21. Savings: BNB 10 % (if true) on main_bn $1.9/yr; HL referral 4 % on main $0.3/yr; HYPE Wood 5 % needs >10 HYPE held (a volatile token worth a large share of the account) for $0.4/yr",
+     "date": "2026-12-28",
+     "evidence": "feed"
     },
     {
      "id": "c",
      "what": "c: decision: paper stays at VIP0 (the gate judged conservatively); the discount goes in docs/assumptions (row 1) and as one STATUS-ready line for the owner's funding note; if the saving > 1 %/yr on a book, say so",
-     "status": "planned"
+     "status": "done",
+     "result": "decision: paper stays VIP0 (conservative); discounts < .2 %/yr on any book = not a lever. Track-2 side fact: total live fees .8-1.9 %/yr per main book = the ceiling for any maker saving. Funding note: an HL referral code is free (4 %); skip BNB/HYPE holdings",
+     "date": "2026-12-28",
+     "evidence": "feed"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "DEAD",
+   "reason": "venue fee discounts are certain but tiny: live fees are $8-21/yr per $1,000 book, so BNB (unverified 10 %) saves ~$2/yr on main_bn, HL referral 4 % ~$0.3/yr; staking needs a volatile token balance far larger than the saving. Not a lever; fees bound any maker saving to ~1 %/yr",
+   "closed": "2026-12-28"
   }
  ]
 }

@@ -3206,3 +3206,7 @@ No chat records (from LCON). The binding limit is E2d: 9 allowed open x W (-55.8
  the worst case for EVERY mix the rule allows stays inside: 9 old fills x s_old x W_old <= .25/1.5. So a gain needs W_old well below .558. On 10-10 everything crashed together, so
  my prior is W_old ~ W_all -> no room. Unstated: young coins carry the 2025-26 return, so sizing them down costs return even if the bound allowed. Change my mind: W_old <= .48 (x1.15 room).
 LAGE a (lage_a.json): W old -49.4 % (10-10, the cascade was in old coins) vs young -21.6 %; old-up room 1.13x < 1.15 -> no gain. Young-up fits the bound but no unseen sample (LCON) and no forward power. LFL stays. CLOSED OPEN.
+
+## FEED fee discounts (think-through 11:1x UTC 12-28): certain savings if they matter; read the venues' pages, size them on live fees.
+FEED a-c (feed.json): HL referral 4 % (first $25M), HYPE staking 5 % at >10 HYPE; Binance BNB % unverified (pages empty). Live fees/yr: main $8, main_bn $19, main@pair $9, split $21 per $1,000:
+ discounts < $2/yr. CLOSED DEAD. Side fact: fees are .8-1.9 %/yr of equity per main book = the ceiling on any maker saving.
