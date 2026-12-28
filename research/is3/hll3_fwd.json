@@ -1,6 +1,7 @@
 {
- "data_last": "2026-12-20 14:00:00+00:00",
- "flow_days": 44,
+ "last_event": "2026-12-27 13:33:00+00:00",
+ "data_last": "2026-12-27 23:00:00+00:00",
+ "flow_days": 45,
  "explore": {
   "all_coins": {
    "n": 7,
@@ -108,51 +109,75 @@
  },
  "forward": {
   "all_coins": {
-   "n": 0
+   "n": 5,
+   "days": 1,
+   "coins": 5,
+   "mean_net_bp": 122.0,
+   "median_net_bp": 115.0,
+   "mean_gross_bp": 133.0,
+   "hit": 1.0,
+   "day_t": NaN,
+   "top3_day_share": 1.0
   },
   "top20": {
-   "n": 0
+   "n": 4,
+   "days": 1,
+   "coins": 4,
+   "mean_net_bp": 123.8,
+   "median_net_bp": 127.1,
+   "mean_gross_bp": 134.8,
+   "hit": 1.0,
+   "day_t": NaN,
+   "top3_day_share": 1.0
   },
   "rank_gt20": {
-   "n": 0
+   "n": 1,
+   "days": 1,
+   "coins": 1,
+   "mean_net_bp": 115.0,
+   "median_net_bp": 115.0,
+   "mean_gross_bp": 126.0,
+   "hit": 1.0,
+   "day_t": NaN,
+   "top3_day_share": 1.0
   }
  },
  "all": {
   "all_coins": {
-   "n": 59,
-   "days": 13,
-   "coins": 45,
-   "mean_net_bp": -69.3,
-   "median_net_bp": 31.2,
-   "mean_gross_bp": -58.3,
-   "hit": 0.64,
-   "day_t": -0.98,
+   "n": 64,
+   "days": 14,
+   "coins": 46,
+   "mean_net_bp": -54.3,
+   "median_net_bp": 38.9,
+   "mean_gross_bp": -43.3,
+   "hit": 0.67,
+   "day_t": -0.82,
    "top3_day_share": NaN
   },
   "top20": {
-   "n": 18,
-   "days": 6,
-   "coins": 14,
-   "mean_net_bp": 123.0,
-   "median_net_bp": 42.5,
-   "mean_gross_bp": 134.0,
-   "hit": 0.83,
-   "day_t": 1.3,
-   "top3_day_share": 0.99
+   "n": 22,
+   "days": 7,
+   "coins": 16,
+   "mean_net_bp": 123.1,
+   "median_net_bp": 64.9,
+   "mean_gross_bp": 134.1,
+   "hit": 0.86,
+   "day_t": 1.61,
+   "top3_day_share": 0.91
   },
   "rank_gt20": {
-   "n": 41,
-   "days": 10,
-   "coins": 34,
-   "mean_net_bp": -153.7,
-   "median_net_bp": 31.2,
-   "mean_gross_bp": -142.7,
-   "hit": 0.56,
-   "day_t": -1.58,
+   "n": 42,
+   "days": 11,
+   "coins": 35,
+   "mean_net_bp": -147.3,
+   "median_net_bp": 31.4,
+   "mean_gross_bp": -136.3,
+   "hit": 0.57,
+   "day_t": -1.53,
    "top3_day_share": NaN
   }
  },
- "distinct_fill_days_top20": 6,
+ "distinct_fill_days_top20": 7,
  "fills_per_minute_max": 23,
  "top20_events": [
   {
@@ -188,6 +213,14 @@
    "period": "unseen"
   },
   {
+   "ts": "2026-12-27 13:33:00+00:00",
+   "coin": "DOGE",
+   "rank": 18.0,
+   "gross": 123.0,
+   "net": 112.0,
+   "period": "forward"
+  },
+  {
    "ts": "2026-11-29 08:22:00+00:00",
    "coin": "ETH",
    "rank": 2.0,
@@ -202,6 +235,14 @@
    "gross": -16.0,
    "net": -27.0,
    "period": "unseen"
+  },
+  {
+   "ts": "2026-12-27 13:33:00+00:00",
+   "coin": "ETH",
+   "rank": 2.0,
+   "gross": 153.0,
+   "net": 142.0,
+   "period": "forward"
   },
   {
    "ts": "2026-11-16 10:29:00+00:00",
@@ -276,6 +317,14 @@
    "period": "unseen"
   },
   {
+   "ts": "2026-12-27 13:33:00+00:00",
+   "coin": "WLD",
+   "rank": 17.0,
+   "gross": 181.0,
+   "net": 170.0,
+   "period": "forward"
+  },
+  {
    "ts": "2026-11-20 04:50:00+00:00",
    "coin": "XMR",
    "rank": 8.0,
@@ -298,6 +347,14 @@
    "gross": 70.0,
    "net": 59.0,
    "period": "unseen"
+  },
+  {
+   "ts": "2026-12-27 02:10:00+00:00",
+   "coin": "kPEPE",
+   "rank": 16.0,
+   "gross": 82.0,
+   "net": 71.0,
+   "period": "forward"
   }
  ],
  "worst_all": [

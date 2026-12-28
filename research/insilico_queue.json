@@ -17085,27 +17085,39 @@
    "group": "T",
    "title": "HL top-20 ladder forward (HLL3 prereg, from 12-23): count vs HLLB build trigger (5 forward flush days positive) and data coverage",
    "src": "research/is3/hll3_a.json hll3_fwd.json hllb_spec.json, research/studies/is3_hll3.py, CLAUDE.md track 1 (bring HLL forward)",
-   "status": "todo",
+   "status": "closed",
    "due": "2026-12-28T11:02",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: rerun is3_hll3 -> hll3_fwd.json: forward (>= 12-23) top-20 fills, distinct flush days, mean/median net, worst; data_last must be < 2 h old",
-     "status": "planned"
+     "status": "done",
+     "result": "is3_hll3 -> hll3_fwd.json (data to 12-27 23:00; today is in the day's jsonl until compaction): forward >= 12-23 top-20: 4 fills on 1 flush day (12-27: ETH/DOGE/WLD 13:33, kPEPE 02:10), net +124 bp mean, +127 median, 4/4 positive. All-period top-20 flush days 7 in 45 data days. 7 s .7 GB",
+     "date": "2026-12-28",
+     "evidence": "hll3_fwd"
     },
     {
      "id": "b",
      "what": "b: HLLB build trigger (5 forward flush days, positive) met? If yes write the build step for the next research session; if no, project the date from the explore/unseen flush-day rate",
-     "status": "planned"
+     "status": "done",
+     "result": "HLLB trigger (5 forward flush days positive): 1/5. At 7 flush days / 45 d the 4 more need ~26 d -> ~2027-01-23 (count clause, read in the retro ledgers; HLL3 confirm read due 01-15 stays). No build yet",
+     "date": "2026-12-28",
+     "evidence": "hll3_fwd"
     },
     {
      "id": "c",
      "what": "c: flow collector coverage of top-20 coin-minutes since 12-23 (holes would silently drop fills), restarts of kripto-flow since 12-23",
-     "status": "planned"
+     "status": "done",
+     "result": "flow feed since 12-23: 75 disconnects, 12.5 min total down, longest 108 s, 0 service restarts; any-coin minutes 7198/7200 on 12-23..27, BTC missing 2 min; top-20 per-coin trade-minute share median .98 (kPEPE .86 = quiet minutes, not holes)",
+     "date": "2026-12-28",
+     "evidence": "hll3_fwd"
     }
    ],
-   "added": "2026-12-28"
+   "added": "2026-12-28",
+   "verdict": "OPEN",
+   "reason": "HL top-20 ladder forward: 1 of 5 flush days for the build trigger (+124 bp, 4/4 fills), feed healthy; projected trigger ~01-23 at the observed rate; nothing to build yet",
+   "closed": "2026-12-28"
   },
   {
    "id": "PLDH",

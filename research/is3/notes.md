@@ -3177,3 +3177,9 @@ S2HC (is3_s2hc.py, s2hc_b.json): live small:main_bn deployed .55 (31 d) = replic
  cost .155 vs .223. CLOSED FEATURE -> SMEF (research small_minima).
 SMEF (kripto/research.py effective_minima; is3_smef.py smef_b.json): robust $200 numbers on bnall old -> new: flow@bn min .61 -> .52 (deployed .23 -> .20), blend_nested@bn .79 -> .87 (.35 -> .28);
  round-up .72 -> .74 / .65 -> .50. Noise-sized; deployed falls toward live. is3_s2h quotes the corrected band (live .55 inside). CLOSED FEATURE.
+
+## HLLF HL ladder forward count (think-through 11:1x UTC 12-28, before any run)
+No chat records (refill, track 1 #2). HLL3 prereg: forward from 12-23, verdict >= 10 flush days & 30 fills (~2027-03); HLLB build trigger = 5 forward flush days positive.
+ Rate so far: top-20 6 flush days in ~39 data days -> ~1/6.5 d, so 5 forward days ~ 32 d after 12-23 (~01-24) unless December is busier. Unstated: a quiet tape gives
+ 0 fills, which must be told from a dead feed (c); a single cascade day can carry 5 coins but counts as 1 day. Change my mind: >= 3 forward flush days already -> earlier build.
+HLLF (hll3_fwd.json): forward top-20 1 flush day (12-27, 4 fills, +124 bp mean, 4/4 +); trigger 5 days -> ~01-23 at 7 days/45 d. Feed: 75 reconnects, 12.5 min down, 7198/7200 minutes. CLOSED OPEN.
