@@ -134,6 +134,10 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
             out[b] = (None, float(sc["alloc"]))
             if risk.get("small_equity"):
                 out[f"small:{b}"] = (None, float(sc["alloc"]))
+        for b in (risk.get("combo_books") or {}):             # BEST1: ladder + delisting short in one account (paper.run_books creates it)
+            out[b] = (None, 1.0)
+            if risk.get("small_equity"):
+                out[f"small:{b}"] = (None, 1.0)
     return out
 
 

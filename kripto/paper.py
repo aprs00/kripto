@@ -588,6 +588,18 @@ def compute_targets(store: Store, entries: dict, panel: dict, last_bar: str) -> 
     return strat_w
 
 
+def event_due(store: Store, book: str, spec, entries: dict, strat_w: dict[str, pd.Series]) -> bool:
+    """Entries with "event_step": true (the delisting shorts) also trade BETWEEN bar closes, in the hourly step in which a name enters or leaves
+    their target. Their rule is timed in hours from first sight; the one-rebalance-per-4h-bar guard made a notice first seen at 05:00 wait
+    for 08:00 (DQLAT: about 4 instead of 10 % per event) and covered the 6-h book after 8 h (found 2026-12-29). Only names count, not sizes:
+    a held short is not re-sized inside a bar."""
+    if spec is None or not entries.get(spec[0], {}).get("event_step") or spec[0] not in strat_w:
+        return False
+    sl = sleeve(store, book)
+    held = {c for c, s in store.positions(book).items() if abs(s - sl.get(c, 0.0)) > 1e-12}
+    return held != {c for c, w in strat_w[spec[0]].items() if w}
+
+
 def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], strat_w: dict[str, pd.Series],
               last_bar: str, main: str, reb) -> list[str]:
     """Kill switch, then rebalance each due book of one venue. `reb(book, target_weights, reason)` trades.
@@ -632,6 +644,14 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
     mk = {f"mk:{main}": float(risk["maker_books"][main])} if main and main in risk.get("maker_books", {}) else {}
     for b, size in mk.items():
         books[b], sizes[b] = None, size
+    # BEST1 (2026-12-29, research/studies/best1.py): a book that trades ONE entry's targets and carries the ladder as an overlay sleeve in the same
+    # account (kripto/ladder.py books()). risk.combo_books = {"best@bn": {"size": 1000, "entry": "delist_short6@bn"}}; twin at small_equity.
+    combo = risk.get("combo_books", {}) if main == "main_bn" else {}
+    for b, x in combo.items():
+        if x["entry"] in entries:
+            books[b], sizes[b] = (x["entry"],), float(x["size"])
+            if small:
+                books[f"small:{b}"], sizes[f"small:{b}"] = (x["entry"],), small
     grouped = {m for g in risk.get("kill_groups", {}).values() for m in g}   # members are killed together by kripto.live (group kill)
     for b in books:
         store.ensure_book(b, sizes[b])
@@ -652,7 +672,7 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
             continue
         if halted:
             continue
-        if store.q("select 1 from rebalances where book=? and bar=?", book, last_bar):
+        if store.q("select 1 from rebalances where book=? and bar=?", book, last_bar) and not event_due(store, book, spec, entries, strat_w):
             continue
         if spec is None:
             live = {n: sc for n, sc in entries.items()
@@ -674,9 +694,9 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
             store.set_meta(sig_key, alloc_sig)
         else:
             n = spec[0]
-            if n not in strat_w:
+            if n not in strat_w and entries[n].get("status") != "retired":
                 continue
-            tgt, due = strat_w[n], True
+            tgt, due = strat_w.get(n, pd.Series(dtype=float)), True      # a combo book whose entry is retired: its own positions are closed, the sleeve stays
         if due:
             reb(book, apply_risk(tgt, risk, {"main": "hl", "main_bn": "bn"}.get(main), cap_mult(store, book, risk)), f"bar {last_bar}")
             store.x("insert or ignore into rebalances values(?,?)", book, last_bar)

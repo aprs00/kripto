@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "state" / "paper.db"
 SLOTS = 5   # kripto.ladder.SLOTS (test_twin_check asserts they agree)
-MAINS = {"main", "main_bn", "main@pair", "split@hl", "split@bn"}   # SVB6 c: the split books are main books (risk.alloc_books)
+MAINS = {"main", "main_bn", "main@pair", "split@hl", "split@bn", "best@bn"}   # SVB6 c: the split books are main books (risk.alloc_books)
 
 
 def sibling(book: str) -> str | None:
