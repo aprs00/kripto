@@ -5,7 +5,9 @@ _Updated 2026-12-29 17:55 UTC (interactive session with the owner). Detail: jour
 ## In plain words
 * **Nothing here is proven enough for real money yet.** All trading is on paper.
 * **Best strategy: `best@bn`, $1,000 on paper since today.** It buys when others are forced to sell in a crash (the ladder), and it shorts coins Binance has just announced it will remove.
-  On 2024-26 prices it made 24 % a year; without its 30 best trades 10.7 %. Plan on 6-11 % a year ($60-110 on $1,000). One extreme coin could cost about 25 % of the account.
+  On 2024-26 prices it made 24 % a year; without its 30 best trades 10.7 %. One extreme coin could cost about 25 % of the account.
+* **Reality check: on two months the tests had never seen (Nov-Dec), the ladder only broke even** (40 trades, 70 % won, -0.06 %). Not broken, not confirmed. Plan on about 5 % a year ($50 on $1,000), not 24 %.
+  The 40-coin version made +3.2 % in the same two months; it runs as its own test book.
 * **The older main books are losing:** Hyperliquid about -6 %, Binance about -6.5 %. The funding pair is up about 4 %.
 * **Fixed today:** the delisting trades could start up to 3 hours late and end 2 hours late; funding payments could be booked twice after a crash; there was no backup of the trading record (now nightly, with a copy on the owner's PC).
 * **Added today:** three more ladder variations (nearer bids, 4-hour hold, sell target). Nothing was scrapped: no running strategy is certain to be bad.

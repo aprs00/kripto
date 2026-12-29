@@ -491,3 +491,4 @@ Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 
   short journal + STATUS, end in <= 20 min; an un-gated idea needs a written case first.
 - 2026-12-29 (interactive): the ladder engine takes per-rule depth, hold and take-profit (kripto/ladder.py RULES), so a variation is one RULES line + one config entry; scripts.ladder_variants compares them and applies the written stop. Retirement bar raised by the owner (CLAUDE.md lifecycle).
 - 2026-12-29 (interactive): lesson "a timing rule is tested through run_books, not through its targets" (the delisting entry rule DQT passed its target tests while the engine's one-rebalance-per-bar guard delayed the trade).
+- 2026-12-29 (interactive): scripts.books (whole table in STATUS), scripts.backup, scripts.ledger_check, plain-language STATUS top. Lesson: a study that reloads a panel per day is a bug (LADF first version, 9 min for nothing).
