@@ -87,8 +87,7 @@ def explore():
     d = d[(d.time >= "2021-01-01") & (d.time < "2023-12-30")]
     z = dict(np.load(PF))
     from research.studies.own1000 import ladders
-    idx = pd.date_range("2021-01-01", "2023-12-31", tz="UTC")
-    lad = ladders(idx)["ladder40", 1]
+    lad = ladders(pd.date_range("2021-01-01", "2026-12-28", tz="UTC"))["ladder40", 1].loc[:"2023-12-31"]
     out = {}
     for k in (8, 10, 14):
         for H in (1, 4, 12, 24):
