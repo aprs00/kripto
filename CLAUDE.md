@@ -207,6 +207,7 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
+.venv/bin/python -m scripts.ladder_variants              # every ladder variation side by side from the live ledger (LADV: near k20, slow 240 min, resting take-profit, top 40)
 scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday (run it via systemd-run, see prompts/research.md): every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
 ```
 
@@ -226,6 +227,9 @@ book also has a `small:` twin at $200 that gets the same targets (what the same 
 retired and closed together with its big sibling. Keep `sum(alloc)` ≤ 1.0 per venue (main and main_bn are separate allocations). Since M1 (2026-11-12) `incubation` = the
 main book's best estimate (design.md 2026-11-10 rule), so allocs are the equal-risk mix, not a 0.25 toe-in. Promotion and
 demotion follow the gates in `docs/design.md §4`. Record the evidence (numbers) in the journal and findings.
+
+**Retiring needs near-certainty (owner, 2026-12-29: *"scrap only ones that you are 100% sure that they utterly suck"*):** a few losing weeks or a failed DSR clause is not enough.
+Retire on a written disaster stop, or when the test AND the live record are both clearly bad and the reason is known.
 
 ## Session types
 * **live watcher** (always on, no Claude): `kripto-live.service` runs `python -m kripto.live`: every 20 s one request per venue

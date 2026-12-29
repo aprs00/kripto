@@ -25,6 +25,7 @@ run f2hi_hl           $PY -m research.studies.f2p_pair_maker --books main shadow
 run f2hi_bn           $PY -m research.studies.f2p_pair_maker --books main_bn shadow:flow@bn shadow:blend_nested@bn --since 2026-12-04T11:00 --out f2hi_bn   # BN per-venue 500 rule
 run squeeze           $PY -m scripts.squeeze_ledger --json research/squeeze_forward.json
 run ladder_replay     $PY -m scripts.ladder_replay
+run ladder_variants   $PY -m scripts.ladder_variants
 run ladder40          $PY -m scripts.ladder40_ledger
 run e1h               $PY -m research.studies.is3_e1h
 run fwd_events        $PY -m research.studies.is3_fwd_events

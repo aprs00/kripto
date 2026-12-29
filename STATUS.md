@@ -3,6 +3,8 @@ HEALTH: OK — review 12-29 08:25: trader hourly (last 08:07, bars 04:00 HL+BN),
 **Lead strategy (12-29 evening, interactive): the ladder ALONE.** 2021-26 history with today's live rule: 12.4 %/yr after costs, positive every year, 5.4 %/yr without its best 50 trades. Live: 26 trades, 69 % wins (history 68 %), +0.4 %.
 Plan on 5-12 %/yr ($50-120 on $1,000); worst-case estimate -17 % in one crash. Spot-perp carry tested the same day: safe, but only ~1.5 %/yr at 2026 funding, not built.
 
+**Ladder variations (12-29):** three more run as paper books beside ladder@bn and ladder40@bn: nearer bids, 4-hour hold, resting sell target. None beat the current ladder in the test. Nothing was scrapped: no strategy is certain to be bad (owner's bar).
+
 **Review 12-29 08:25:** everything ran. No faults, no gate met. The only warning was the expired InSilico hold. Every item on the three focus tracks waits for a written date or count:
 split read 12-31, Binance maker verdict 01-02 (500 orders), FSCM2 01-04, HL maker early stop 01-11, HL ladder confirm 01-15, positioning 01-22 / 02-07.
 I renewed the hold until 01-01 08:00 with the reason written in the queue file. The previous hold came after 8 refills, so this is not a second extension in a row without queueing.
