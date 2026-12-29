@@ -61,6 +61,9 @@ Work only on these three tracks, in this order, until the owner or a written res
    maker-execution SHADOW of each main book (post at the touch, residue at taker after the window) so the saving is measured on real books, not only in a ledger.
 3. **Data only we have** — HL top-account positioning (T6b, explore ends 12-07) and the HL-vs-Binance funding spread. One pre-registered test each, then decide.
 Keep running untouched (no new studies unless a disaster check fires): fspread pair, delisting shorts, carry/flow/blend books, the split books.
+**Update 2026-12-29 (interactive, owner present): the lead is `best@bn`**, one $1,000 Binance paper account with only the ladder and the 6-hour delisting short (findings LADS, BEST1, LADF).
+It is what the owner should be shown first. Before adding anything to it, show that it beats `best@bn` alone; do not dilute it with books that fail the gate (that hid the ladder's result inside main_bn for a month).
+Owner's complaints that day, to act on: results were buried in jargon, a good and a bad book were left out of an update, and the obvious combination of the survivors was never tried until they pushed.
 **Stopped:** new studies of our own plumbing unless a live number disagrees with its replay; new generic trend/momentum/carry variants; new book types.
 **Retire for focus** in the next research session (they cost attention, not edge): candidate shadows with no route to a gate and a duplicate elsewhere
 (write the list and the reason in the journal; keep their history; never retire a book that trades the main books' money).
@@ -207,6 +210,8 @@ scripts/dash.sh                                            # phone-width dashboa
 .venv/bin/python -m scripts.squeeze_ledger                  # live short-squeeze episodes per BN book + what a 2x drift trim would have saved (SQF), retro
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
+.venv/bin/python -m scripts.books [--all]                  # every paper book, best to worst (paste it whole into STATUS.md)
+.venv/bin/python -m scripts.backup [--check]               # ledger + live-only data -> ~/backups/kripto (nightly before the data job; health WARNs after 2 d); owner's PC: scripts/pull_backup.sh
 .venv/bin/python -m scripts.ladder_variants              # every ladder variation side by side from the live ledger (LADV: near k20, slow 240 min, resting take-profit, top 40)
 scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday (run it via systemd-run, see prompts/research.md): every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
 ```

@@ -112,6 +112,8 @@ def books() -> None:
         cfg = {}
     print(dim(f"{'book':13s}{'equity':>9s}{'ret':>8s}{'pos':>4s} {'rebal':>9s}"))
     rows = q("select name,start_equity,halted from books order by name")
+    last = dict((b, e) for b, e, _ in q("select book, equity, max(ts) from equity group by book"))
+    rows.sort(key=lambda r: (r[0].split(":", 1)[-1] != "best@bn", ":" in r[0].removeprefix("small:"), -last.get(r[0], 0) / r[1]))   # lead book, main books, then best to worst
     rows = [r for r in rows if not r[0].startswith("small:")] + [None] + [r for r in rows if r[0].startswith("small:")]
     for row in rows:
         if row is None:     # the same strategies in a $200 account (min order decides what can be held)

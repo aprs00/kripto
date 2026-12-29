@@ -8,6 +8,8 @@ Read research/findings.md (Index) before picking anything.
 **FOCUS (owner reset 2026-12-02, CLAUDE.md): only these three tracks, in this order.** Everything below "Parked" waits until a track result changes the order.
 
 ## Track 1: ladder (resting bids that buy forced selling), the only strategy that passes every check
+0. [ ] **best@bn** (BEST1 12-29): lead account, ladder + delist_short6. First new delisting after 12-29: check entry <= 15 min after first sight and cover at +6 h (paper.event_due), in best@bn too.
+   LADV variations accrue (scripts.ladder_variants). Untried: the take-profit at ~2x size; write its full-book bound first, then judge forward only.
 1. [ ] **LT40 after its WF (LT40R 12-27: gate FAIL on DSR only).** Registered ladder/bntop40_1m: pick 1.75, grid avg 2.60 (top-20 2.19), DSR .84 < .9 (top-20 .97 at the
    same N 99), worst 2.45. Cause: max-in-sample refit picks s10/h240 that under-deliver (pick-avg gap .86). No re-run (RULE 5). LT40S forward = disaster check. Open GENERAL question for
    a retro (not for ladder40 in that session): SELX 12-27 (selx.json) pick < grid avg in 9/9 good grids; weigh "DSR on the record of the rule live trades" in design.md only with a rule-free rationale.

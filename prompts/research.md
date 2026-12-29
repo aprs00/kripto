@@ -72,7 +72,7 @@ Time budget: ~90–120 minutes of wall clock. Heavy compute with `nice -n 19`.
 5. Self-improvement check (always): what slowed you down, confused you, or could make you fool yourself this
    session? Fix one such thing if feasible (tooling, tests, data, memory files, prompts) and log it in the
    process changelog (docs/process_changelog.md).
-6. Update backlog.md (reprioritize; add ideas; move done items to research/backlog_done.md), run `scripts.findings_index` if findings changed, overwrite STATUS.md (it must contain the `scripts.held_back` table under "Held back" and the
+6. Update backlog.md (reprioritize; add ideas; move done items to research/backlog_done.md), run `scripts.findings_index` if findings changed, overwrite STATUS.md (plain-language top for a non-quant owner, then the whole `scripts.books` table, never a selection; it must also contain the `scripts.held_back` table under "Held back" and the
    `scripts.scoreboard` line plus "my mistakes this week" under "Scoreboard"), append to journal/<today>.md, run tests,
    run the trader if you changed kripto/ code, commit, push.
 
@@ -135,6 +135,7 @@ WEEKLY RETROSPECTIVE (Sundays): step back from individual experiments.
 * Up-spike continuation on HL (FT5E 2026-11-29): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_ft5e` (frozen T5e z>=8 breadth>=2 long 60 min; judge at n >= 500 against the sign-flip null, which is POSITIVE (~+67 bp at n 170: simple-return convexity on thin coins), not against 0).
   Quote trades, net bp/trade, day-clustered t, top-3-day share; verdict only at >= 60 z=8 trades AND >= 1 cascade day; no parameter change ever (it is the frozen 11-15 rule).
 * Split forward record (insilico SPF 2026-12-01): `PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_spf score` (the frozen steady-vol split in research/is3/split_frozen.json, registered 2026-12-01 19:37Z, replayed only on bars after it, plus the live virtual line; never edit the frozen file: a new definition = a new record). Quote it in STATUS beside the split line.
+* Lead account `best@bn` (BEST1 2026-12-29): quote its result, `scripts.ladder_variants` (the live ladder variations side by side) and `scripts.backup --check`. A few dozen trades rank nothing.
 * Delisting forward ledger (DSQ d, insilico 2026-11-28): `.venv/bin/python -m scripts.delist_ledger --score` (frozen DSQ_post_announcement_short: short the close of the first
   full hour after a perp's deliveryDate appears in the cached exchangeInfo, cover S-24h, only if trailing-3-d funding is in [-10, 5) bp/day; confirm n 54 median +20 % but
   placebo clause failed). Quote scheduled / scored / traded and the traded mean+median. At >= 20 traded events: CONFIRMED if mean AND median > +5 % with settlement-day t > 2 (power .76, false pass .07); judged once at 20, no extension; then a book (research session).
