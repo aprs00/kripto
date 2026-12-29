@@ -22,6 +22,7 @@ import pandas as pd
 
 from kripto import data
 from kripto.bn import BN
+from kripto import ladder as LD
 from research.studies import is3_e2 as E
 from research.studies import is3_e2risk as RK
 from research.studies import is3_lrp as LR
@@ -60,7 +61,22 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     LR.OUT.mkdir(parents=True, exist_ok=True)
     days = pd.date_range(A, B - pd.Timedelta(days=1), freq="D")
-    U = {d: LR.pit_universe(d.strftime("%Y-%m-%d"), 40) for d in days}
+    # one load of the volume panel: is3_lrp.pit_universe reloads the whole panel for every day (10 s x 58)
+    vol = data.load_panel("bnall", "1d")["volume"].loc["2026-09-15":].copy()
+    hist = {}
+    if LD.UNI_HIST.exists():
+        hist = {u["day"]: u.get("coins40") or u["coins"] for u in map(json.loads, open(LD.UNI_HIST))}
+
+    def pit(d):                                   # same rule as is3_lrp.pit_universe: the logged list, else bnall through day - 2
+        k = d.strftime("%Y-%m-%d")
+        if k in hist:
+            return hist[k][:40]
+        v = vol.loc[:d - pd.Timedelta(days=2)]
+        v = v.loc[:, v.iloc[-1].notna() | v.iloc[-2].notna()]
+        m = v.iloc[-30:].mean()[v.iloc[-30:].notna().sum() >= 20]
+        return list(m.sort_values(ascending=False).index[:40])
+    U = {d: pit(d) for d in days}
+    assert U[days[3]] == LR.pit_universe(days[3].strftime("%Y-%m-%d"), 40)      # known answer: one day against the original function
     coins = sorted({c for u in U.values() for c in u})
     print(len(coins), "coins", flush=True)
     with ThreadPoolExecutor(3) as ex:
