@@ -6,6 +6,7 @@ WorkingDirectory=%h/kripto
 Environment=KRIPTO_HL_INTERVAL=5.0
 ExecStartPre=-%h/kripto/.venv/bin/python -m scripts.backup
 ExecStart=%h/kripto/.venv/bin/python -m scripts.download all --top 80
+ExecStartPost=-%h/kripto/.venv/bin/python -m scripts.one_refit
 Nice=19
 MemoryMax=1500M
 TimeoutStartSec=6h

@@ -153,7 +153,7 @@ def tick(store: P.Store, risk: dict, venues: list[Venue], state: dict, now: floa
                 peak = eq
                 store.x("update books set peak=? where name=?", peak, name)
             out["worst_dd"] = round(min(out["worst_dd"], eq / peak - 1), 4)
-            if name not in grouped and eq < peak * (1 - risk["kill_drawdown"]):
+            if name not in grouped and eq < peak * (1 - P.kill_frac(risk, name)):
                 breach[name] = breach.get(name, 0) + 1
                 if breach[name] >= CONFIRM:
                     with P.trade_lock():

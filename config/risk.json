@@ -103,6 +103,15 @@
     "best@bn": {
       "size": 1000.0,
       "entry": "delist_short6@bn"
+    },
+    "conquer@bn": {
+      "size": 1000.0,
+      "entry": "engine3@bn",
+      "also": [
+        "delist_short6@bn"
+      ],
+      "ladder": "ladder40@bn",
+      "kill": 0.5
     }
   },
   "combo_evidence": "BEST1 (2026-12-29, research/studies/best1.py, prereg bbb6287): ladder@bn + delist_short6@bn in one Binance account at live sizes: 2024-26 24.1 %/yr, SR 2.75, booked mdd -2.6 % vs ladder alone 15.5 %/yr, SR 2.12; without the 25 best fills and 5 best delistings 10.7 %/yr. Seen data, exact notices only from 2024: a forward paper book, not a gate pass.",
@@ -118,5 +127,6 @@
     ],
     "ack": null,
     "evidence": "BEST1 2026-12-29: 90-day running-minimum 2.5 % bound of the 2024-26 replica with its mean HALVED = -3.1 % on daily booked returns, doubled for open-position marks inside the hour (the ladder's worst open minute was -9..-10 %). A review trigger, not a pass test."
-  }
+  },
+  "conquer_evidence": "ONE / ONE2 / ONE3 (2026-12-29): engine3 (blend + flow + 26-signal model, 100 coins) + ladder40 + delist6 in one Binance account at vol .55 (owner asked for >= 50 % a year and accepts the risk). Backtest 2021-04..2026-12 160 %/yr, SR 2.13, mdd -39 %, + every year; with daily means halved the median year is +47 %, 1 in 5 years loses, 1 in 10 draws down > 50 %. Kill at -50 % (the usual -25 % would stop it in an ordinary year). Seen data; the forward paper record is the only clean judge."
 }

@@ -28,7 +28,7 @@ from . import maker as M
 TAKER_FEE_BN = 0.0005
 LIVE_DIR = data.DATA / "bn" / "live_4h"
 INFO_CACHE = data.DATA / "bn" / "live_exchange_info.json"
-UNIVERSE = int(os.environ.get("KRIPTO_BN_UNIVERSE", "60"))
+UNIVERSE = int(os.environ.get("KRIPTO_BN_UNIVERSE", "100"))
 BAR_MS = 4 * 3600 * 1000
 FUND_DIR = data.DATA / "bn" / "live_funding_bn"   # keyed by Binance coin name (venue_pair's cache is keyed by HL name)
 FUND_DAYS = 60

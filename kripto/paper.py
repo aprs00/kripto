@@ -605,6 +605,37 @@ def event_due(store: Store, book: str, spec, entries: dict, strat_w: dict[str, p
     return held != {c for c, w in strat_w[spec[0]].items() if w}
 
 
+def kill_frac(risk: dict, book: str) -> float:
+    """Drawdown that halts a book: risk.kill_drawdown, or a combo book's own "kill" (conquer@bn runs at a vol where -25 % is an ordinary year)."""
+    return float(risk.get("combo_books", {}).get(book.removeprefix("small:"), {}).get("kill", risk["kill_drawdown"]))
+
+
+def combo_step(store: Store, book: str, x: dict, entries: dict, strat_w: dict, marks: dict, last_bar: str) -> tuple[pd.Series | None, bool]:
+    """Targets of a combo book with "also" (event entries on top of a daily engine): (weights or None = nothing to do, is this the engine's own rebalance).
+    A new engine row -> engine + events. Between those, only a name that entered or left the events trades: every other coin's target is what it holds now."""
+    saved = {n: pd.Series(json.loads(w), dtype=float) for n, _, w in store.q("select * from targets")}
+    live = lambda n: entries.get(n, {}).get("status", "retired") != "retired"
+    base = saved.get(x["entry"], pd.Series(dtype=float)) if live(x["entry"]) else pd.Series(dtype=float)
+    ev = pd.Series(dtype=float)
+    for n in x["also"]:
+        if live(n):
+            ev = ev.add(strat_w.get(n, saved.get(n, pd.Series(dtype=float))), fill_value=0.0)
+    ev = ev[ev != 0]
+    fresh = x["entry"] in strat_w and not store.q("select 1 from rebalances where book=? and bar=?", book, last_bar)
+    was = set(json.loads(store.get_meta(f"combo_events:{book}", "[]")))
+    if not fresh and set(ev.index) == was:
+        return None, False
+    if fresh:
+        tgt = base.add(ev, fill_value=0.0)
+    else:
+        eq, sl = book_equity(store, book, marks)[0], sleeve(store, book)
+        tgt = pd.Series({c: (s - sl.get(c, 0.0)) * marks[c] / eq for c, s in store.positions(book).items() if marks.get(c, 0) > 0}, dtype=float)
+        for c in set(ev.index) ^ was:
+            tgt[c] = float(base.get(c, 0.0)) + float(ev.get(c, 0.0))
+    store.set_meta(f"combo_events:{book}", json.dumps(sorted(ev.index)))
+    return tgt, fresh
+
+
 def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], strat_w: dict[str, pd.Series],
               last_bar: str, main: str, reb) -> list[str]:
     """Kill switch, then rebalance each due book of one venue. `reb(book, target_weights, reason)` trades.
@@ -670,12 +701,20 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
         peak = max(store.q("select peak from books where name=?", book)[0][0], eq) if priced else \
             store.q("select peak from books where name=?", book)[0][0]
         store.x("update books set peak=? where name=?", peak, book)
-        if not halted and priced and book not in grouped and eq < peak * (1 - risk["kill_drawdown"]):
+        if not halted and priced and book not in grouped and eq < peak * (1 - kill_frac(risk, book)):
             store.event("ALERT", f"{book}: drawdown kill-switch at equity {eq:.2f} (peak {peak:.2f}); flattening")
             reb(book, pd.Series(dtype=float), "kill_switch")
             store.x("update books set halted=1 where name=?", book)
             continue
         if halted:
+            continue
+        x = combo.get(book.removeprefix("small:"), {})
+        if x.get("also"):
+            tgt, fresh = combo_step(store, book, x, entries, strat_w, marks, last_bar)
+            if tgt is not None:
+                reb(book, apply_risk(tgt, risk, "bn", cap_mult(store, book, risk)), f"bar {last_bar}" if fresh else "event")
+            if fresh:
+                store.x("insert or ignore into rebalances values(?,?)", book, last_bar)
             continue
         if store.q("select 1 from rebalances where book=? and bar=?", book, last_bar) and not event_due(store, book, spec, entries, strat_w):
             continue

@@ -984,3 +984,16 @@ def positioning(panel):
         return pd.DataFrame(np.nan, index=idx[-1:], columns=["BTC"])
     w = PO.targets(close_t - pd.Timedelta(days=1), data.load_panel("hl", "1d")["volume"], PO.tradable_bn())
     return pd.DataFrame([w.to_numpy()], index=idx[-1:], columns=w.index)
+
+
+@register
+def engine3(panel, target_vol=0.55):
+    """ONE3 (2026-12-29, kripto/one.py): blend + flow + 26-signal model netted in one account. Live only: one row, on the bar that closes a UTC day, else all-NaN
+    (= no rebalance). Research calls one.weights on the daily panel."""
+    from . import one
+    c = panel["close"]
+    w = pd.DataFrame(np.nan, c.index, c.columns)
+    if len(c) < 2 or c.index[-1].hour != 20:
+        return w
+    w.iloc[-1] = one.weights(panel, target_vol).iloc[-1].reindex(c.columns).fillna(0.0)
+    return w

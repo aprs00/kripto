@@ -306,5 +306,15 @@
       "take_profit": 0.5
     },
     "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Resting sell order at half the bid depth above the entry, else the 60-minute timer (InSilico tg:226-230). One lever changed against ladder@bn, flat .029. History (seen before, not a test): SR 2.53 / 2.57 vs 2.34 / 2.10, about half the return, worst open minute -4.1 vs -9.0 % at .033. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
+  },
+  "engine3@bn": {
+    "strategy": "engine3",
+    "venue": "bn",
+    "status": "candidate",
+    "alloc": 0.0,
+    "params": {
+      "target_vol": 0.55
+    },
+    "note": "2026-12-29 ONE3 form X (research/is3/one3_X.json): blend + flow + CSM R1 netted, 100-coin universe, vol target .55. Engine alone 2021-04..2026-12: 127 %/yr, SR 1.86 (halves 2.20 / 1.52), mdd -41 %, late 1.73, 2x cost 1.51, without the 10 best coins 1.11, best of 10 scrambles .67. CSM leg earns nothing on 60 coins (ONE2), .6 alone on 100: the fragile part. No walk-forward registered: candidate, no main-book money. Trades conquer@bn (risk.combo_books) with ladder40 and delist_short6."
   }
 }

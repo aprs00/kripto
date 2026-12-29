@@ -111,6 +111,7 @@ DELISTED_BAND = 0.15
 
 
 MAIN = "main_bn"
+COMBO_RULE: dict[str, str] = {}      # combo book -> the ladder rule it carries (risk.combo_books[...]["ladder"]), filled by books()
 
 
 def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, float]]:
@@ -134,7 +135,8 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
             out[b] = (None, float(sc["alloc"]))
             if risk.get("small_equity"):
                 out[f"small:{b}"] = (None, float(sc["alloc"]))
-        for b in (risk.get("combo_books") or {}):             # BEST1: ladder + delisting short in one account (paper.run_books creates it)
+        for b, x in (risk.get("combo_books") or {}).items():  # BEST1: ladder + other books in one account (paper.run_books creates it)
+            COMBO_RULE[b] = x.get("ladder", ENTRY)
             out[b] = (None, 1.0)
             if risk.get("small_equity"):
                 out[f"small:{b}"] = (None, 1.0)
@@ -143,6 +145,8 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
 
 def rule_of(book: str) -> str:
     """Which ladder rule a book trades: shadow:/small:ladder40@bn -> ladder40@bn; everything else (own books, sleeves of main books) -> ladder@bn."""
+    if book.removeprefix("small:") in COMBO_RULE:
+        return COMBO_RULE[book.removeprefix("small:")]
     return next((e for e in RULES if e != ENTRY and book.split(":", 1)[-1] == e), ENTRY)
 
 
