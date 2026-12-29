@@ -271,6 +271,7 @@ Log every process change in `docs/process_changelog.md` (append, newest last). K
   daily windows smooths returns and inflates SR by construction (11-28 PDX: a fake x1.25 'phase diversification' on every leg).
 * **A worst-case bound states its assumed loss; check it against the worst observed on the venue x the exposure the rule ALLOWS** (12-04 LE2/LE4: E2d's -50 % vs -56 % observed with 19 open allowed;
   max_asset .35 vs +365 % HL pumps on single new-listing shorts). Counts behind a verdict are of distinct events (F2H: mk book + sibling replay = same trades twice).
+* **Test a timing rule through the engine (`paper.run_books`), not only its targets** (12-29: the delisting books' "enter in the step that first sees it" was blocked by the one-rebalance-per-4h-bar guard for 4 weeks; entries flagged `event_step` now trade in the hourly step).
 * **An execution parameter research takes from one venue must match every venue's live rule** (11-29 LDD: research band .01 = HL's $10 on Binance data, live BN traded down to $5; the replica never held the micro-caps that cost live 9 %). Live now uses `paper.no_trade_frac()`.
 * **A tracker changes with the rule it tracks** (11-29): any change to live execution (paper.rebalance, venue_pair, min/round rules) updates scripts/live_vs_backtest's
   replay in the same commit; otherwise the next 'fault' it reports is the tool's (SMXB round-up vs a replay that still truncated).

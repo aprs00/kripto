@@ -490,3 +490,4 @@ Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 
   on a filler study raises the multiple-testing load and costs more tokens than the books earn. Rule: prompts/research.md step 0b "GATED DAY" = live check + held_back + scoreboard,
   short journal + STATUS, end in <= 20 min; an un-gated idea needs a written case first.
 - 2026-12-29 (interactive): the ladder engine takes per-rule depth, hold and take-profit (kripto/ladder.py RULES), so a variation is one RULES line + one config entry; scripts.ladder_variants compares them and applies the written stop. Retirement bar raised by the owner (CLAUDE.md lifecycle).
+- 2026-12-29 (interactive): lesson "a timing rule is tested through run_books, not through its targets" (the delisting entry rule DQT passed its target tests while the engine's one-rebalance-per-bar guard delayed the trade).

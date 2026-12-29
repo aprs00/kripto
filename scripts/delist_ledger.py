@@ -253,7 +253,7 @@ DB = ROOT / "state" / "paper.db"
 BOOKS = ("shadow:delist_short@bn", "small:delist_short@bn", "shadow:delist_short6@bn", "small:delist_short6@bn")
 MAX_LAG_MIN, MAX_HOLD6_H, MAX_GAP = 30, 8, 0.03   # DQRB 12-01, written before any live event: DQLAT fill ~10 min; DQXP tails after 8 h; gap = fill/latency fault
 COVER_TOL_H = 0.5      # DLG 12-22: the gap is judged only when the book covered within 30 min of the rule's exit (S-24h / entry + 6 h); the books trade a
-                       # 4-h grid (S-24h book covers at the last step before S-24h, ~-0.9 h; 6-h book at +8 h), so other gaps include 1-2 h of a delisting coin's drift: judged at 3x MAX_GAP (first 3 events: 2-5 pts)
+                       # 4-h grid until 2026-12-29, hourly steps since (event_step) (S-24h book covers at the last step before S-24h, ~-0.9 h; 6-h book at +8 h), so other gaps include 1-2 h of a delisting coin's drift: judged at 3x MAX_GAP (first 3 events: 2-5 pts)
 STEP_LAG_H = 10 / 60   # 12-22: the hourly step fills at ~:09; a cover on the 8-h mark lands seconds past it (GUA 8.0003 h), not a tail
 
 
