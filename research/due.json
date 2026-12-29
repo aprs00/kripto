@@ -55,6 +55,11 @@
    "id": "selx_retro",
    "due": "2027-01-03",
    "what": "retro: weigh SELX (research/is3/selx.json, assumptions row 9): DSR clause on the record of the rule live trades vs on the refit pick; general rationale only, never applied to promote in the same session"
+  },
+  {
+   "id": "csm_forward",
+   "due": "2027-03-31",
+   "what": "rerun research.studies.csm2 UNCHANGED except the end date; score R1 only on days after 2026-12-28 (findings CSM); disaster/keep read, 90 days prove nothing"
   }
  ]
 }
