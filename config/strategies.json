@@ -258,5 +258,51 @@
     "band": 0.0,
     "no_klines": true,
     "note": "2026-12-22 T6L BUILT: follow HL top accounts (own hourly snapshots), traded on Binance: quintile long-short by x, HL 30-d ADV < $5M, 3-day overlapping hold, gross 1, daily at 00:00 UTC. Evidence = 28 EXPLORE days only (2026-11-10..12-07, descriptive, NOT a walk-forward): x IC .065 t 4.0; this form +27.7 bp/d net at 10 bp per unit, t 3.1, worst day -93 bp; best of several forms viewed, so expect far less. band 0 = the study had no no-trade band (venue minimum still applies). Shadow only: alloc stays 0 until the T6C confirm (2027-02-07) passes and the design.md gate is met. Do not tune."
+  },
+  "ladder_near@bn": {
+    "status": "candidate",
+    "venue": "ladder",
+    "alloc": 0.0,
+    "params": {
+      "k": 20,
+      "through_bp": 30,
+      "hold_min": 60,
+      "size": 0.029,
+      "slots": 5,
+      "universe": "top-20 by 30-d mean volume (bnall), volume-rank order",
+      "new_fills_per_minute_cap": 5
+    },
+    "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Bid 20 sigma under the price instead of 30: about 2.4x the fills, smaller each. One lever changed against ladder@bn, flat .029. History (seen before, not a test): SR 2.18 / 1.72 (2021-24 / 2025-26) vs base cell 2.80 / 1.98. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
+  },
+  "ladder_slow@bn": {
+    "status": "candidate",
+    "venue": "ladder",
+    "alloc": 0.0,
+    "params": {
+      "k": 30,
+      "through_bp": 30,
+      "hold_min": 240,
+      "size": 0.029,
+      "slots": 5,
+      "universe": "top-20 by 30-d mean volume (bnall), volume-rank order",
+      "new_fills_per_minute_cap": 5
+    },
+    "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Holds 240 minutes instead of 60. One lever changed against ladder@bn, flat .029. History (seen before, not a test): SR 2.77 / 1.79 vs 2.80 / 1.98. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
+  },
+  "ladder_target@bn": {
+    "status": "candidate",
+    "venue": "ladder",
+    "alloc": 0.0,
+    "params": {
+      "k": 30,
+      "through_bp": 30,
+      "hold_min": 60,
+      "size": 0.029,
+      "slots": 5,
+      "universe": "top-20 by 30-d mean volume (bnall), volume-rank order",
+      "new_fills_per_minute_cap": 5,
+      "take_profit": 0.5
+    },
+    "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Resting sell order at half the bid depth above the entry, else the 60-minute timer (InSilico tg:226-230). One lever changed against ladder@bn, flat .029. History (seen before, not a test): SR 2.53 / 2.57 vs 2.34 / 2.10, about half the return, worst open minute -4.1 vs -9.0 % at .033. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
   }
 }

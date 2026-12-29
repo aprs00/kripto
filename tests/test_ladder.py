@@ -379,3 +379,77 @@ def test_lfl_schedule_keeps_the_full_book_stress_and_sizes_by_index(lad):
     eq = 2000.0
     assert f["SOL"] == pytest.approx(np.floor(LD.LFL_SCHED[1] * eq / qs / 0.01 + 1e-9) * 0.01, rel=1e-6)    # rank 1 -> 2nd open: .054
     assert f["BTC"] == pytest.approx(np.floor(LD.LFL_SCHED[2] * eq / qb / 1e-6 + 1e-9) * 1e-6, rel=1e-3)   # rank 2 -> 3rd open: .027
+
+
+# ---- LADV (2026-12-29): several variations of the ladder side by side ------------------------------------------------------------------------------
+
+def _vary(L, *names):
+    L.cfg = {n: {"status": "candidate", "alloc": 0} for n in names}
+    L.universes = {}
+
+
+def test_near_ladder_fills_alone_and_does_not_lock_the_main_ladder(lad):
+    L, bn, store = lad
+    _vary(L, "ladder_near@bn")
+    L.step()
+    tick(L, bn)
+    i = (bn.now - T0) // M
+    near = [x for x in L.xquotes[20.0]["SOL"] if x[0] <= T0 + i * M][-1][1]
+    main = [x for x in L.quotes["SOL"] if x[0] <= T0 + i * M][-1][1]
+    assert main < near and (1 - main / bn.close["SOL"][i - 1]) == pytest.approx(1.5 * (1 - near / bn.close["SOL"][i - 1]), rel=0.05)
+    bn.low["SOL"][i] = near * (1 - LD.THROUGH) * 0.9999
+    assert tick(L, bn)["fills"] == 2                                       # near books only
+    f = store.q("select book, px, reason from fills")
+    assert {b for b, *_ in f} == {"shadow:ladder_near@bn", "small:ladder_near@bn"} and all(px == pytest.approx(near) for _, px, _ in f)
+    assert L.locked_until("SOL", 20.0) == T0 + i * M + LD.HOLD_MIN * M and L.locked_until("SOL") == -1
+    _hit(L, bn, "SOL")                                                     # a deeper crash a minute later still fills the main ladder
+    tick(L, bn)
+    assert "SOL" in store.positions("shadow:ladder@bn")
+
+
+def test_slow_ladder_holds_four_hours(lad):
+    L, bn, store = lad
+    n = len(bn.close["SOL"])
+    for c in bn.close:                                                     # the fake market needs 240 more minutes
+        bn.close[c] = np.concatenate([bn.close[c], np.full(300, bn.close[c][-1])]); bn.low[c] = np.concatenate([bn.low[c], bn.close[c][n:] * .9995])
+    _vary(L, "ladder_slow@bn")
+    L.step(); tick(L, bn)
+    _hit(L, bn, "SOL")
+    tick(L, bn)
+    o = L.entries("shadow:ladder_slow@bn")["SOL"][0]
+    left = {}
+    while len(left) < 2:
+        tick(L, bn)
+        for b in ("shadow:ladder@bn", "shadow:ladder_slow@bn"):
+            if b not in left and "SOL" not in store.positions(b):
+                left[b] = (bn.now - o) // M
+    assert left == {"shadow:ladder@bn": 61, "shadow:ladder_slow@bn": 241}
+
+
+def test_target_ladder_sells_at_the_resting_price_after_a_restart_and_main_keeps_its_timer(lad):
+    L, bn, store = lad
+    _vary(L, "ladder_target@bn")
+    L.step(); tick(L, bn)
+    i = (bn.now - T0) // M
+    t, bid, dep = [x for x in L.quotes["SOL"] if x[0] <= T0 + i * M][-1]
+    ask = bid * (1 + 0.5 * dep)
+    bn.low["SOL"][i] = bid * 0.99
+    bn.close["SOL"][i] = ask * 1.01                                        # a close above the target in the ENTRY minute must not sell (it may predate the fill)
+    bn.close["SOL"][i + 1] = ask * (1 + LD.TP_THROUGH / 2)                 # touched but not through: no sale
+    bn.close["SOL"][i + 2] = ask * 1.002
+    tick(L, bn)
+    L2 = LD.Ladder(store, bn, L.risk, now_ms=lambda: bn.now, cfg=L.cfg)     # restart: the target lives in the ledger
+    L2.coins, L2.filters, L2.band, L2.bars = L.coins, L.filters, L.band, L.bars
+    assert tick(L2, bn)["exits"] == 0
+    assert tick(L2, bn)["exits"] == 2
+    f = store.q("select book, size, px, fee, reason from fills where size<0")
+    assert {b for b, *_ in f} == {"shadow:ladder_target@bn", "small:ladder_target@bn"} and all(r == "ladder target" for *_, r in f)
+    assert all(px == pytest.approx(ask) and fee == pytest.approx(-s * ask * LD.MAKER_FEE_BN) for _, s, px, fee, _ in f)
+    assert "SOL" in store.positions("shadow:ladder@bn") and "SOL" not in store.positions("shadow:ladder_target@bn")
+
+
+def test_variations_never_touch_main_money(lad):
+    risk = {"start_equity": 1000.0, "shadow_equity": 2000.0, "small_equity": 200.0}
+    new = {"ladder_near@bn", "ladder_slow@bn", "ladder_target@bn"}
+    cfg = {n: {"status": "candidate", "alloc": 0} for n in new}
+    assert new <= set(LD.RULES) and set(LD.books(risk, cfg)) == {f"{p}:{n}" for n in new | {LD.ENTRY} for p in ("shadow", "small")}

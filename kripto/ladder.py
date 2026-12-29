@@ -19,6 +19,7 @@ also an overlay sleeve of main_bn and small:main_bn (books(); positions tracked 
 20 s and enforces the kill switch, and venue_bn accrues their funding. This loop respects `halted`. Heartbeat: meta.ladder_tick.
 Bars (LT40S 2026-12-02): closed 1-min bars come from the public kline websocket (kripto.klws, one connection for every rule's coins + held coins);
 REST klines (1.5 s client) only for the first history per coin and for a coin whose feed bar is late or has a hole (rest_fallbacks in the heartbeat).
+Variations (LADV 2026-12-29): ladder_near@bn (k 20), ladder_slow@bn (240 min), ladder_target@bn (resting take-profit), own books only.
 Books shadow:/small:ladder40@bn (RULES: top 40, <= 5 new fills a minute in volume-rank order) exist while config ladder40@bn is not retired.
 """
 from __future__ import annotations
@@ -69,7 +70,14 @@ UNI_HIST = P.ROOT / "state" / "ladder_universe_hist.jsonl"
 # sum .297 = 9 x .033, so the full-book stress is unchanged (9 open x -55.8 % = 16.6 % < 25 % kill); explore/confirm 8.8/18.3 vs 7.3/11.2 %/yr.
 # Normal vs small mode is judged on the SMALLEST scheduled size. "size" stays the flat equivalent (docs, research replays before 12-22).
 LFL_SCHED = (0.054, 0.054) + (0.027,) * 7
-RULES = {ENTRY: {"topn": 20, "cap": 5, "size": 0.033, "sched": LFL_SCHED}, "ladder40@bn": {"topn": 40, "cap": 5, "size": SIZE}}
+RULES = {ENTRY: {"topn": 20, "cap": 5, "size": 0.033, "sched": LFL_SCHED}, "ladder40@bn": {"topn": 40, "cap": 5, "size": SIZE},
+         # LADV (2026-12-29, owner: several ladder variations; research/studies/ladv.py): each changes ONE lever of ladder@bn, own paper books only.
+         # Optional keys: k (bid depth in sigma), hold (minutes), tp (resting take-profit at entry x (1 + tp x bid depth), filled when a later
+         # 1-min CLOSE is > TP_THROUGH above it, maker fee; else the timer). Size .029 flat: LT40E's E2d bound passes for every one of these cells.
+         "ladder_near@bn": {"topn": 20, "cap": 5, "size": SIZE, "k": 20.0},
+         "ladder_slow@bn": {"topn": 20, "cap": 5, "size": SIZE, "hold": 240},
+         "ladder_target@bn": {"topn": 20, "cap": 5, "size": SIZE, "tp": 0.5}}
+TP_THROUGH = 3e-4
 
 
 def rule_size(rule: str, idx: int) -> float:
@@ -77,6 +85,20 @@ def rule_size(rule: str, idx: int) -> float:
     r = RULES[rule]
     sch = r.get("sched")
     return r["size"] if not sch else sch[min(idx, len(sch) - 1)]
+
+
+def rule_k(rule: str) -> float:
+    return RULES[rule].get("k", K)
+
+
+def rule_hold(rule: str) -> int:
+    return RULES[rule].get("hold", HOLD_MIN)
+
+
+def bid_reason(k: float, o: int, target: float | None = None) -> str:
+    """Fill reason of an entry; the LAST token is always the fill minute. 'ladder bid ...' is the k = K family (its coin lock reads that prefix);
+    another depth has its own prefix, so one rule's fills never lock another depth's quotes. target = the take-profit price (restart-safe)."""
+    return (f"ladder bid " if k == K else f"ladder k{k:g} bid ") + (f"tp={target!r} " if target else "") + str(o)
 
 
 def rule_min_size(rule: str) -> float:
@@ -169,7 +191,9 @@ class Ladder:
         self.rest_fallbacks = 0
         self.feed_wait_s = 0.0                # main() sets FEED_WAIT_S; tests keep 0 (fake clock)
         self.fallback_last: list[str] = []      # last few "<coin>:<none|late|hole>" (diagnosis)
-        self.hit_at: dict[str, int] = {}      # coin -> open ms of its last hit (event lock)
+        self.hit_at: dict[str, int] = {}      # coin -> open ms of its last hit (event lock), depth K
+        self.xquotes: dict[float, dict] = {}  # LADV: quotes / last hits of the rules with another bid depth k
+        self.xhit_at: dict[float, dict] = {}
         self.filters: dict = {}
         self.band: dict = {}
         self.depth: dict = {}
@@ -189,12 +213,19 @@ class Ladder:
                                  b, c)
                 self.store.x("insert or replace into sleeve values(?,?,?,?)", b, c, s, int(r[0][0].split()[-1]) if r else 0)
 
-    def locked_until(self, coin: str) -> int:
+    def _q(self, k: float) -> dict:
+        return self.quotes if k == K else self.xquotes.setdefault(k, {})
+
+    def _h(self, k: float) -> dict:
+        return self.hit_at if k == K else self.xhit_at.setdefault(k, {})
+
+    def locked_until(self, coin: str, k: float = K) -> int:
         """The 60-min lock runs from every HIT, filled or not (research: is3_e2 events_late / is3_lrp.replay set `last` on each event,
         before slots and caps). The fills table keeps it across restarts; self.hit_at adds hits no book took (slots full, capped out:
         LT40S 12-02, common for the capped top-40 book)."""
-        r = self.store.q("select reason from fills where coin=? and reason like 'ladder bid %' order by ts desc limit 1", coin)
-        t = max(int(r[0][0].split()[-1]) if r else -1, self.hit_at.get(coin, -1))
+        r = self.store.q("select reason from fills where coin=? and reason like ? order by ts desc limit 1", coin,
+                         bid_reason(k, 0)[:-1] + "%")
+        t = max(int(r[0][0].split()[-1]) if r else -1, self._h(k).get(coin, -1))
         return t + HOLD_MIN * MIN_MS if t >= 0 else -1
 
     def _fill(self, book, c, d, px, mid, fee, slip, reason, t0=None):
@@ -208,6 +239,12 @@ class Ladder:
                 self.store.c.execute("delete from sleeve where book=? and coin=?", (book, c))
             else:
                 self.store.c.execute("insert or replace into sleeve values(?,?,?,?)", (book, c, d, t0))
+
+    def target(self, book: str, coin: str, t0: int) -> float | None:
+        """Take-profit price of an open position, from its entry fill's reason."""
+        r = self.store.q("select reason from fills where book=? and coin=? and size>0 order by ts desc limit 1", book, coin)
+        w = r[0][0].split() if r else []
+        return float(w[-2][3:]) if len(w) > 2 and w[-1] == str(t0) and w[-2].startswith("tp=") else None
 
     def all_marks(self, books) -> dict[str, float]:
         """Bar closes, plus Binance mark prices when a book holds coins outside the ladder universe (a main book)."""
@@ -265,11 +302,13 @@ class Ladder:
             bk.setdefault(b, 0.0)        # a sleeve left after ladder@bn left the main book: no new fills, exits on schedule
         halted = {n for n, h in self.store.q("select name, halted from books") if h}
         self.quotes = {c: q for c, q in self.quotes.items() if c in self.coins}   # a coin that left the universe has no bid
+        ks = [K] + sorted({rule_k(rule_of(b)) for b in bk} - {K})                 # K first: ladder@bn's own fills are booked before any variation's
+        self.xquotes = {k: {c: q for c, q in v.items() if c in self.coins} for k, v in self.xquotes.items() if k in ks}
         # 1. exits first (frees slots: the backtest frees a slot whose exit time <= the new fill's minute)
         with P.trade_lock():
             for b in bk:
                 for c, (t0, s) in self.entries(b).items():
-                    if b in halted or now < t0 + (HOLD_MIN + 1) * MIN_MS:
+                    if b in halted or now < t0 + (rule_hold(rule_of(b)) + 1) * MIN_MS:
                         continue
                     try:
                         px, mid, slip = V.simulate_fill(self.bn, c, -s, self.depth)
@@ -279,7 +318,8 @@ class Ladder:
                     self._fill(b, c, -s, px, mid, abs(s) * px * V.TAKER_FEE_BN, slip, "ladder exit")
                     out["exits"] += 1
         # 2. new closed bars, judged against quotes placed before each bar opened
-        hits: dict[int, list] = {}
+        hits: dict[tuple, list] = {}     # (minute open ms, k) -> [(coin, bid, bid depth)]
+        news: dict[str, list] = {}
         held_all = {c for b in bk for c in self.entries(b)}
         base = set(self.universes.get(ENTRY, self.coins))
         feed_dead = self.feed is not None and self.feed.age_s() > FEED_STALE_S
@@ -295,17 +335,28 @@ class Ladder:
             except Exception as e:
                 out["errors"].append(f"{c}: {e!r}"[:80])
                 continue
-            for o, lo, _ in new:
-                q = [x for x in self.quotes.get(c, []) if x[0] <= o]
-                if q and lo <= q[-1][1] * (1 - THROUGH) and o > self.locked_until(c):
-                    hits.setdefault(o, []).append((c, q[-1][1]))
-                    self.hit_at[c] = o
-                    break                     # one fill per coin per hour: later bars of this batch are inside the lock
+            if new:
+                news[c] = new
+            for k in ks:
+                for o, lo, _ in new:
+                    q = [x for x in self._q(k).get(c, []) if x[0] <= o]
+                    if q and lo <= q[-1][1] * (1 - THROUGH) and o > self.locked_until(c, k):
+                        hits.setdefault((o, k), []).append((c, q[-1][1], q[-1][2] if len(q[-1]) > 2 else None))
+                        self._h(k)[c] = o
+                        break                 # one fill per coin per hour: later bars of this batch are inside the lock
+        # 2b. resting take-profits (LADV): judged on closed bars after the entry minute, before new entries (frees the slot)
+        for b in [x for x in bk if RULES[rule_of(x)].get("tp") and x not in halted]:
+            with P.trade_lock():
+                for c, (t0, s) in self.entries(b).items():
+                    ask = self.target(b, c, t0) if c in news else None
+                    if ask and any(o > t0 and cl > ask * (1 + TP_THROUGH) for o, _, cl in news[c]):
+                        self._fill(b, c, -s, ask, news[c][-1][2], abs(s) * ask * MAKER_FEE_BN, 0.0, "ladder target")
+                        out["exits"] += 1
         m_all = self.all_marks(bk) if hits else {}
         with P.trade_lock():
-            for o in sorted(hits):
+            for o, k in sorted(hits, key=lambda x: (x[0], x[1] != K, x[1])):
                 for b, frac in bk.items():
-                    if b in halted:
+                    if b in halted or rule_k(rule_of(b)) != k:
                         continue
                     held = self.entries(b)
                     if len(held) >= SLOTS:
@@ -318,12 +369,12 @@ class Ladder:
                     size, cap = (None, None) if rule_min_size(rule) * frac * eq >= MIN_ORDER else (SMALL_SIZE * frac, SMALL_CAP)
                     uni = self.universes.get(rule, self.coins)
                     rank = {c: i for i, c in enumerate(uni)}
-                    mine = [(c, bid) for c, bid in hits[o] if c in rank]
+                    mine = [x for x in hits[o, k] if x[0] in rank]
                     rcap = RULES[rule]["cap"]
                     if rcap is not None:      # LT40S: volume-rank order, at most rcap of the minute's hits (research head(cap) on events)
                         mine = sorted(mine, key=lambda x: rank[x[0]])[:rcap]
                     n_new = 0
-                    for c, bid in mine:
+                    for c, bid, dep in mine:
                         if c in held:
                             continue
                         if cap is not None and n_new >= cap:
@@ -339,21 +390,25 @@ class Ladder:
                                 continue
                         if d <= 0 or d * bid < f.get("min_notional", 5.0):
                             continue
-                        self._fill(b, c, d, bid, self.bars[c][-1][2], d * bid * MAKER_FEE_BN, 0.0, f"ladder bid {o}", t0=o)
+                        self._fill(b, c, d, bid, self.bars[c][-1][2], d * bid * MAKER_FEE_BN, 0.0,
+                                   bid_reason(k, o, bid * (1 + RULES[rule]["tp"] * dep) if RULES[rule].get("tp") and dep else None), t0=o)
                         out["fills"] += 1
                         n_new += 1
         # 3. new quotes from the latest close, valid for minutes opening after now
         for c in self.coins:
             b = self.bars.get(c)
             if not b or b[-1][0] < now - 2 * MIN_MS - 1:      # stale: no quote rather than a quote on old data
-                self.quotes.pop(c, None)
+                for k in ks:
+                    self._q(k).pop(c, None)
                 continue
             sg = sigma([x[2] for x in b])
-            if not (sg > 0) or K * sg > self.band.get(c, DELISTED_BAND):
-                self.quotes.pop(c, None)
-                continue
-            self.quotes[c] = (self.quotes.get(c, []) + [(now, b[-1][2] * (1 - K * sg))])[-3:]
-            out["quotes"] += 1
+            for k in ks:
+                qd = self._q(k)
+                if not (sg > 0) or k * sg > self.band.get(c, DELISTED_BAND):
+                    qd.pop(c, None)
+                    continue
+                qd[c] = (qd.get(c, []) + [(now, b[-1][2] * (1 - k * sg), k * sg)])[-3:]
+                out["quotes"] += k == K
         self.depth.clear()
         if self.feed is not None:
             out["ws_age_s"] = round(min(self.feed.age_s(), 1e6), 1)
