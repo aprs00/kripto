@@ -96,7 +96,7 @@ def main():
     lo = P[P.fid.isin(f.fid)].pivot(index="fid", columns="m", values="lo").reindex(f.fid)
     timer = (f.h60 - RK.COST - f.slip).to_numpy()
     assert float(np.nanmax(np.abs(cl[61].to_numpy() - f.h60.to_numpy()))) < 1e-9
-    tm = f.time.to_numpy()
+    tm = f.time.dt.tz_localize(None).to_numpy()
 
     def marks(until):                                               # until = last open minute of each fill
         m = np.arange(61)
