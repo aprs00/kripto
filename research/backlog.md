@@ -8,7 +8,7 @@ Read research/findings.md (Index) before picking anything.
 **FOCUS (owner reset 2026-12-02, CLAUDE.md): only these three tracks, in this order.** Everything below "Parked" waits until a track result changes the order.
 
 ## Track 1: ladder (resting bids that buy forced selling), the only strategy that passes every check
-00. [ ] **conquer@bn** (ONE3, live 2026-12-29): first rebalance 12-30 00:0x UTC; next review checks fills, gross about 1-2.5x, no ERROR from engine3, positions = one.weights. Weekly: live vs replay. No rule changes from its live results.
+00. [ ] **conquer2@bn and conquer@bn** (PRO2 / ONE3, live 2026-12-29): first rebalance 12-30 00:0x UTC; next review checks fills, gross about 1-2.5x, no ERROR from engine3, positions = one.weights. Weekly: live vs replay. No rule changes from its live results.
 0. [ ] **best@bn** (BEST1 12-29): lead account, ladder + delist_short6. First new delisting after 12-29: check entry <= 15 min after first sight and cover at +6 h (paper.event_due), in best@bn too.
    LADV variations accrue (scripts.ladder_variants). Untried: the take-profit at ~2x size; write its full-book bound first, then judge forward only.
 1. [ ] **LT40 after its WF (LT40R 12-27: gate FAIL on DSR only).** Registered ladder/bntop40_1m: pick 1.75, grid avg 2.60 (top-20 2.19), DSR .84 < .9 (top-20 .97 at the
