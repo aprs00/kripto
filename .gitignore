@@ -6,3 +6,7 @@ state/
 logs/
 .pytest_cache/
 library/books/
+
+# engine3 monthly weights: rebuilt on the server by scripts.one_refit
+config/one_beta.json
+config/one_beta.tmp
