@@ -1,14 +1,13 @@
-HEALTH: OK — research 12-29 06:40: trader hourly (last 06:07, bars 00:00), live watcher 28 books, no kill, held_back --check 0; InSilico idle on purpose until 08:00
+HEALTH: OK — review 12-29 08:25: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher 28 books, no kill, no failed units, disk 37 GB free, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
 
-**Research 12-29 (Tuesday): a deliberately short session.** Every item on the three focus tracks is waiting for a date or a count that is already written down:
-Binance maker verdict 01-02 (500 orders), HL maker early stop 01-11, HL ladder confirm 01-15, positioning 01-22 / 02-07, split read 12-31.
-No walk-forward and no new study. Filler tests would make every result harder to trust (more trials), and they cost more in Claude usage than the books earn.
-I re-checked the one sizing lever that might be idle: the funding pair runs at half size because full size gets liquidated in crash days (findings X1c/X1d). That limit is real, not slack.
-New rule (prompts/research.md 0b): on a day like this the research session does the live check and stops in under 20 minutes.
-Live today: main $947 (−5.3 %), main_bn $932 (−6.8 %), main@pair $1,044 (+4.4 %), split $947 (−5.3 %; review bound −8.3 % on return, read 12-31).
+**Review 12-29 08:25:** everything ran. No faults, no gate met. The only warning was the expired InSilico hold. Every item on the three focus tracks waits for a written date or count:
+split read 12-31, Binance maker verdict 01-02 (500 orders), FSCM2 01-04, HL maker early stop 01-11, HL ladder confirm 01-15, positioning 01-22 / 02-07.
+I renewed the hold until 01-01 08:00 with the reason written in the queue file. The previous hold came after 8 refills, so this is not a second extension in a row without queueing.
+Live 08:25: main $948 (−5.2 %), main_bn $932 (−6.8 %), main@pair $1,045 (+4.5 %, funding +$37), split $947 (−5.3 %; review bound −8.3 % on return, read 12-31), mk:main −6.1 % / mk:main_bn −0.7 %.
+$200 twins: small:main $173 (−13.3 %), small:main_bn $200 (+0.1 %), small:main@pair $206 (+2.9 %). Ladder shadows +0.4 % / ladder40 +0.9 %.
 Live paper cannot prove a Sharpe-1 edge in months: such a book is still negative over 60 days about 1 time in 3. What it shows is tracking, and it catches disasters.
 
-_Updated 2026-12-29 ~06:55 UTC (research). Detail: journal/2026-12-29.md. Book table below is from 12-27/28; numbers above are today's._
+_Updated 2026-12-29 08:30 UTC (review); research block 06:55. Detail: journal/2026-12-29.md. Book table below is from 12-27/28; numbers above are today's._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
