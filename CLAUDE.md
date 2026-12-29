@@ -211,6 +211,7 @@ scripts/dash.sh                                            # phone-width dashboa
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder_replay   # live ladder fills vs research replay on fresh 1-min klines (LRP; both ladder books, or name one), retro; undiagnosed > 0 = bug
 PYTHONPATH=. nice -n 19 .venv/bin/python -m scripts.ladder40_ledger  # forward ledger of the top-40 capped ladder (LT40F, from 12-02), retro; disaster:true -> drop LT40S
 .venv/bin/python -m scripts.books [--all]                  # every paper book, best to worst (paste it whole into STATUS.md)
+.venv/bin/python -m scripts.ledger_check                   # cash, positions and funding of every book add up (hourly in health)
 .venv/bin/python -m scripts.backup [--check]               # ledger + live-only data -> ~/backups/kripto (nightly before the data job; health WARNs after 2 d); owner's PC: scripts/pull_backup.sh
 .venv/bin/python -m scripts.ladder_variants              # every ladder variation side by side from the live ledger (LADV: near k20, slow 240 min, resting take-profit, top 40)
 scripts/retro_ledgers.sh [--since-shadows D] [--since-main D]   # Sunday (run it via systemd-run, see prompts/research.md): every retro ledger + bnall + forward_score in one background job -> logs/retro/<date>/summary.txt
