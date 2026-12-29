@@ -1,0 +1,102 @@
+{
+ "check": {
+  "BTC_corr": 0.99997,
+  "median_abs_basis_bp": 5.8,
+  "coins_basis_gt_1pct_days": {}
+ },
+ "coins": 30,
+ "F1_btc_eth": {
+  "explore": {
+   "ann%": 7.01,
+   "SR": 9.13,
+   "mdd%": -0.4,
+   "worst_day%": -0.15,
+   "2x_cost_ann%": 7.01,
+   "late_ann%": 7.01,
+   "funding_ann%": 6.81,
+   "deployed": 1.0
+  },
+  "confirm": {
+   "ann%": 4.46,
+   "SR": 14.7,
+   "mdd%": -0.06,
+   "worst_day%": -0.05,
+   "2x_cost_ann%": 4.46,
+   "late_ann%": 4.46,
+   "funding_ann%": 4.36,
+   "deployed": 1.0
+  },
+  "by_year%": {
+   "2021": 18.28,
+   "2022": 1.21,
+   "2023": 4.05,
+   "2024": 6.44,
+   "2025": 2.53
+  },
+  "PASS": true
+ },
+ "F2_top5": {
+  "explore": {
+   "ann%": 7.37,
+   "SR": 6.9,
+   "mdd%": -0.19,
+   "worst_day%": -0.16,
+   "2x_cost_ann%": 7.01,
+   "late_ann%": 7.15,
+   "funding_ann%": 7.38,
+   "deployed": 0.38
+  },
+  "confirm": {
+   "ann%": 3.49,
+   "SR": 7.16,
+   "mdd%": -0.14,
+   "worst_day%": -0.07,
+   "2x_cost_ann%": 3.27,
+   "late_ann%": 3.46,
+   "funding_ann%": 3.6,
+   "deployed": 0.37
+  },
+  "by_year%": {
+   "2021": 20.3,
+   "2022": 0.11,
+   "2023": 2.5,
+   "2024": 6.78,
+   "2025": 0.31
+  },
+  "PASS": false
+ },
+ "F3_majors": {
+  "explore": {
+   "ann%": 5.47,
+   "SR": 6.57,
+   "mdd%": -0.15,
+   "worst_day%": -0.12,
+   "2x_cost_ann%": 5.27,
+   "late_ann%": 5.37,
+   "funding_ann%": 5.53,
+   "deployed": 0.28
+  },
+  "confirm": {
+   "ann%": 2.13,
+   "SR": 7.27,
+   "mdd%": -0.1,
+   "worst_day%": -0.06,
+   "2x_cost_ann%": 1.96,
+   "late_ann%": 2.11,
+   "funding_ann%": 2.24,
+   "deployed": 0.27
+  },
+  "by_year%": {
+   "2021": 15.89,
+   "2022": 0.08,
+   "2023": 0.95,
+   "2024": 4.11,
+   "2025": 0.19
+  },
+  "PASS": false
+ },
+ "2026_funding_only_ann%_of_account": {
+  "F1": 1.45,
+  "F2": 0.0
+ }
+}
