@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MONEY = {"main": "main book, Hyperliquid", "main_bn": "main book, Binance", "main@pair": "main book, funding pair", "best@bn": "ladder + delisting shorts, one account", "conquer@bn": "3-strategy engine + ladder + delisting shorts, high risk", "conquer2@bn": "LEAD: smaller engine + 3x ladder + delisting shorts",
+MONEY = {"main": "main book, Hyperliquid", "main_bn": "main book, Binance", "main@pair": "main book, funding pair", "best@bn": "ladder + delisting shorts, one account", "conquer@bn": "3-strategy engine + ladder + delisting shorts, high risk", "conquer2@bn": "LEAD: smaller engine + 2x ladder + delisting shorts",
          "split@hl": "split, Hyperliquid half", "split@bn": "split, Binance half", "mk:main": "main with resting orders", "mk:main_bn": "main_bn with resting orders"}
 
 

@@ -1,13 +1,13 @@
 HEALTH: OK — review 12-29 08:25: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher 28 books, no kill, no failed units, disk 37 GB free, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
 
-_Updated 2026-12-29 19:10 UTC (interactive session with the owner). Detail: journal/2026-12-29.md._
+_Updated 2026-12-29 19:30 UTC (interactive session with the owner). Detail: journal/2026-12-29.md._
 
 ## In plain words
 * **Lead account since tonight: `conquer@bn`, $1,000 on paper, high risk.** Three daily strategies that rarely move together, plus the crash-buying orders and the delisting shorts, in one Binance account.
   Past prices 2021-26: +161 % a year on average, every year up, worst drop -39 %. With past profits cut in half: a middle year of about +47 %, 1 year in 5 loses money, 1 in 10 drops by more than half.
   Over the last 7 weeks it would have been flat (+0.8 %).
-* **Second lead, better balanced: `conquer2@bn`, $1,000 on paper.** Smaller engine, three times the crash buying. Past prices +137 % a year, worst drop -25 %; with profits halved about +48 % in a middle year, 1 year in 9 loses.
-  Last 7 weeks +11.7 %. Even with every attack at once it kept +51 % a year on past prices.
+* **The one to watch: `conquer2@bn`, $1,000 on paper.** Smaller engine (about 45 coins, long and short), twice the crash buying, stops for good at -40 %. Past prices +115 % a year, every year up, worst drop -25 %, +3.4 % on the worst crash day.
+  If the future keeps half of that: about +41 % in a middle year, 1 year in 8 loses, 1 in 8 doubles. If two thirds: +63 %, 1 in 20 loses, 1 in 4 doubles.
 * **Low-risk account: `best@bn`** (crash buying + delisting shorts), about 5 % a year expected.
 * **Back on paper: `blend@bn`**, the strongest single strategy (+40 % a year on past prices; expect about half).
 * **Older main books are losing:** Hyperliquid about -6 %, Binance about -6.5 %. The funding pair is up about 4 %.
