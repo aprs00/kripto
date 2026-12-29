@@ -61,7 +61,9 @@ Work only on these three tracks, in this order, until the owner or a written res
    maker-execution SHADOW of each main book (post at the touch, residue at taker after the window) so the saving is measured on real books, not only in a ledger.
 3. **Data only we have** — HL top-account positioning (T6b, explore ends 12-07) and the HL-vs-Binance funding spread. One pre-registered test each, then decide.
 Keep running untouched (no new studies unless a disaster check fires): fspread pair, delisting shorts, carry/flow/blend books, the split books.
-**Update 2026-12-29 (interactive, owner present): the lead is `best@bn`**, one $1,000 Binance paper account with only the ladder and the 6-hour delisting short (findings LADS, BEST1, LADF: the ladder was flat on the unseen Nov-Dec 2026, so quote ~5 %/yr, never the 24 % backtest alone).
+**Update 2026-12-29 late (owner: "at least 50 %" a year, accepts the risk): the lead is `conquer@bn`** = engine3 (kripto/one.py) + ladder40 + delist6, vol .55, kill -50 % (findings ONE3). Never change its rules on its own live
+results; a different form is a different book. Quote the halved numbers (median year about +47 %, 1 year in 5 loses), never the 160 % backtest alone. The low-risk account is `best@bn`:
+**Earlier the same day: `best@bn`**, one $1,000 Binance paper account with only the ladder and the 6-hour delisting short (findings LADS, BEST1, LADF: the ladder was flat on the unseen Nov-Dec 2026, so quote ~5 %/yr, never the 24 % backtest alone).
 It is what the owner should be shown first. Before adding anything to it, show that it beats `best@bn` alone; do not dilute it with books that fail the gate (that hid the ladder's result inside main_bn for a month).
 Owner's complaints that day, to act on: results were buried in jargon, a good and a bad book were left out of an update, and the obvious combination of the survivors was never tried until they pushed.
 **Stopped:** new studies of our own plumbing unless a live number disagrees with its replay; new generic trend/momentum/carry variants; new book types.

@@ -1,16 +1,15 @@
 HEALTH: OK — review 12-29 08:25: trader hourly (last 08:07, bars 04:00 HL+BN), live watcher 28 books, no kill, no failed units, disk 37 GB free, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
 
-_Updated 2026-12-29 17:55 UTC (interactive session with the owner). Detail: journal/2026-12-29.md._
+_Updated 2026-12-29 18:55 UTC (interactive session with the owner). Detail: journal/2026-12-29.md._
 
 ## In plain words
-* **Nothing here is proven enough for real money yet.** All trading is on paper.
-* **Best strategy: `best@bn`, $1,000 on paper since today.** It buys when others are forced to sell in a crash (the ladder), and it shorts coins Binance has just announced it will remove.
-  On 2024-26 prices it made 24 % a year; without its 30 best trades 10.7 %. One extreme coin could cost about 25 % of the account.
-* **Reality check: on two months the tests had never seen (Nov-Dec), the ladder only broke even** (40 trades, 70 % won, -0.06 %). Not broken, not confirmed. Plan on about 5 % a year ($50 on $1,000), not 24 %.
-  The 40-coin version made +3.2 % in the same two months; it runs as its own test book.
-* **The older main books are losing:** Hyperliquid about -6 %, Binance about -6.5 %. The funding pair is up about 4 %.
-* **Fixed today:** the delisting trades could start up to 3 hours late and end 2 hours late; funding payments could be booked twice after a crash; there was no backup of the trading record (now nightly, with a copy on the owner's PC).
-* **Added today:** three more ladder variations (nearer bids, 4-hour hold, sell target). Nothing was scrapped: no running strategy is certain to be bad.
+* **Lead account since tonight: `conquer@bn`, $1,000 on paper, high risk.** Three daily strategies that rarely move together, plus the crash-buying orders and the delisting shorts, in one Binance account.
+  Past prices 2021-26: +161 % a year on average, every year up, worst drop -39 %. With past profits cut in half: a middle year of about +47 %, 1 year in 5 loses money, 1 in 10 drops by more than half.
+  Over the last 7 weeks it would have been flat (+0.8 %).
+* **Low-risk account: `best@bn`** (crash buying + delisting shorts), about 5 % a year expected.
+* **Back on paper: `blend@bn`**, the strongest single strategy (+40 % a year on past prices; expect about half).
+* **Older main books are losing:** Hyperliquid about -6 %, Binance about -6.5 %. The funding pair is up about 4 %.
+* **Tested and failed today:** option selling, a published trend rule, shorting altcoins, four new ideas of our own. All trading is still on paper.
 * **Needs the owner:** the Claude login ends 2027-01-20. As kripto: `claude setup-token`, then save the token in ~/.config/kripto/claude_oauth_token.
 
 ## Every book, best to worst (17:52 UTC, `scripts.books`)

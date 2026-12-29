@@ -60,6 +60,11 @@
    "id": "csm_forward",
    "due": "2027-03-31",
    "what": "rerun research.studies.csm2 UNCHANGED except the end date; score R1 only on days after 2026-12-28 (findings CSM); disaster/keep read, 90 days prove nothing"
+  },
+  {
+   "id": "conquer_first_week",
+   "due": "2027-01-05",
+   "what": "conquer@bn first week: daily rebalance ran every day, live return vs a replay of kripto/one.py + ladder40 + delist6, config/one_beta.json refitted for 2027-01"
   }
  ]
 }
