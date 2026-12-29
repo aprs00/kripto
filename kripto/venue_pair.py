@@ -95,16 +95,14 @@ def accrue_funding(store: P.Store, marks: dict[str, float], nowms: int | None = 
     nowms = nowms or int(time.time() * 1000)
     last = int(store.get_meta(key, nowms))
     held = [r for r in store.q("select book, coin, size from positions where size!=0") if P.book_venue(r[0]) == "pair"]
+    rows = []
     for book, col, size in held:
         c, v = leg(col)
         pr = _prints((HL_FUND if v == "hl" else BN_FUND_DIR) / f"{c}.parquet")
         pr = pr[(pr["time"] > last) & (pr["time"] <= nowms)]
         for t, rate in zip(pr["time"], pr["fundingRate"]):
-            amt = -size * marks.get(col, 0.0) * float(rate)
-            store.x("update books set cash=cash+? where name=?", amt, book)
-            store.x("insert into funding values(?,?,?,?,?)",
-                    pd.Timestamp(int(t), unit="ms", tz="UTC").isoformat(), book, col, amt, float(rate))
-    store.set_meta(key, nowms)
+            rows.append((book, col, int(t), -size * marks.get(col, 0.0) * float(rate), float(rate)))
+    P.book_funding(store, rows, key, nowms)
 
 
 def pair_marks(hl_marks: dict[str, float], bn_marks: dict[str, float], coins) -> dict[str, float]:

@@ -248,13 +248,7 @@ def accrue_funding(bn: BN, store: P.Store, marks: dict[str, float]):
     rates = {c: [(int(r["fundingTime"]), float(r["fundingRate"]), float(r.get("markPrice") or 0) or marks.get(c, 0.0))
                  for r in bn.funding_rate(sym(c), last + 1, nowms)]
              for c in sorted({c for _, c, _ in held})}
-    for book, c, size in held:
-        for t, rate, mk in rates.get(c, []):
-            amt = -size * mk * rate
-            store.x("update books set cash=cash+? where name=?", amt, book)
-            store.x("insert into funding values(?,?,?,?,?)",
-                    pd.Timestamp(t, unit="ms", tz="UTC").isoformat(), book, c, amt, rate)
-    store.set_meta(key, nowms)
+    P.book_funding(store, [(book, c, t, -size * mk * rate, rate) for book, c, size in held for t, rate, mk in rates.get(c, [])], key, nowms)
 
 
 def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:

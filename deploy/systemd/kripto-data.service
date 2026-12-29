@@ -4,6 +4,7 @@ Description=kripto nightly full data refresh
 Type=oneshot
 WorkingDirectory=%h/kripto
 Environment=KRIPTO_HL_INTERVAL=5.0
+ExecStartPre=-%h/kripto/.venv/bin/python -m scripts.backup
 ExecStart=%h/kripto/.venv/bin/python -m scripts.download all --top 80
 Nice=19
 MemoryMax=1500M

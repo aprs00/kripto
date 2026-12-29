@@ -217,6 +217,12 @@ def gather(root: Path = ROOT, db: Path = DB) -> dict:
                     f.setdefault("disasters", {})[key] = r
     except Exception:
         pass
+    try:   # 12-29: the ledger and the live-only data had no copy anywhere; nightly scripts.backup (kripto-data.service)
+        if root == ROOT:
+            from scripts import backup
+            f["backup_age_d"] = backup.newest_age_days()
+    except Exception:
+        pass
     # Always-on services restart themselves in 30 s, faster than any heartbeat check notices: count real crashes instead
     # (kripto-flow was OOM-killed at every 00:00 compaction 11-14..11-16 and the watchdog never said so).
     f["crashes"] = {}
@@ -379,6 +385,8 @@ def assess(f: dict, now: datetime) -> tuple[str, list[str]]:
         if dz and dz.get("breach"):
             t, r, b = dz["breach"]
             warn.append(f"{key.removesuffix('_disaster')} disaster bound breached {t[:10]}: {r:+.1%} < {b:+.1%}: review (backlog SPW), then set risk.json {key}.ack")
+    if "backup_age_d" in f and (f["backup_age_d"] is None or f["backup_age_d"] > 2):
+        warn.append("no ledger backup " + ("on record" if f["backup_age_d"] is None else f"for {f['backup_age_d']:.1f} d") + " (scripts.backup)")
     d = f.get("disk_free_gb")
     if d is not None and d < 5:
         alert.append(f"disk {d:.1f}G free")

@@ -288,6 +288,16 @@ def hl_held(store: Store) -> list[tuple]:
     return [tuple(r) for r in store.q("select book, coin, size from positions where size!=0") if book_venue(r[0]) == "hl"]
 
 
+def book_funding(store: Store, rows: list[tuple], key: str, nowms: int) -> None:
+    """rows = [(book, coin, print time ms, amount, rate)]. Cash, the funding ledger and the accrual clock move in ONE transaction: before
+    2026-12-29 the clock moved last, so a crash in the loop booked the same payments again in the next hourly run."""
+    with store.c:
+        for book, c, t, amt, rate in rows:
+            store.c.execute("update books set cash=cash+? where name=?", (amt, book))
+            store.c.execute("insert into funding values(?,?,?,?,?)", (pd.Timestamp(int(t), unit="ms", tz="UTC").isoformat(), book, c, amt, rate))
+        store.c.execute("insert or replace into meta values(?,?)", (key, str(nowms)))
+
+
 def accrue_funding(hl: HL, store: Store, marks: dict[str, float], held: list[tuple] | None = None, nowms: int | None = None):
     """Funding since the last accrual on `held` (book, coin, size): the positions held over that period. run_once snapshots
     them BEFORE trading and accrues after the trades (so the API calls do not delay the fills); default = current positions."""
@@ -299,13 +309,8 @@ def accrue_funding(hl: HL, store: Store, marks: dict[str, float], held: list[tup
     for c in coins:
         rows = hl.funding_history(c, last + 1, nowms)
         rates[c] = [(r["time"], float(r["fundingRate"])) for r in rows]
-    for book, c, size in held:
-        for t, rate in rates.get(c, []):
-            amt = -size * marks.get(c, 0.0) * rate
-            store.x("update books set cash=cash+? where name=?", amt, book)
-            store.x("insert into funding values(?,?,?,?,?)",
-                    pd.Timestamp(t, unit="ms", tz="UTC").isoformat(), book, c, amt, rate)
-    store.set_meta("funding_accrued_ms", nowms)
+    book_funding(store, [(book, c, t, -size * marks.get(c, 0.0) * rate, rate) for book, c, size in held for t, rate in rates.get(c, [])],
+                 "funding_accrued_ms", nowms)
 
 
 def sleeve(store: Store, book: str) -> dict[str, float]:
