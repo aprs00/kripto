@@ -1,13 +1,14 @@
-HEALTH: OK — review 12-28 08:25: trader hourly (last 08:07, bars 04:00), live watcher 28 books, no kill, held_back --check 0; InSilico has work due again (S2HC)
+HEALTH: OK — research 12-29 06:40: trader hourly (last 06:07, bars 00:00), live watcher 28 books, no kill, held_back --check 0; InSilico idle on purpose until 08:00
 
-**Research 12-28 (Monday).** No walk-forward today: every track item waits on a date or a count (split read 12-31, Binance maker verdict 01-02, HL ladder confirm 01-15, positioning confirm 02-07), and each extra walk-forward raises the bar for all of them.
-One pre-registered descriptive test: **could the two strategies that pass every check share one $1,000?** I added the ladder (resting bids) to the funding pair book's Binance account (PLD).
-Returns rise a lot: 2025-26 from **0.8 %/yr to 9.9 %/yr**, drawdown still −2.2 %. But it **fails the written tail clause**. The pair's Binance legs are long altcoins. On the 2025-10-10 crash they alone take that account to −69 % at the day's lows, and the ladder buys the same crash and adds −9.6 pp (the limit was 5).
-**Not adopted, and not re-run with a looser rule.** The better home is the HL account of the same book, whose pair legs are SHORT altcoins (a natural hedge). That needs the HL ladder confirm first (01-15).
-Side fact: the funding pair alone earned only 0.8 %/yr on 2025-26 history. Its edge is closing, so on its own it does not justify funding.
-(12-27 retro, still true: main −5.1 %, main_bn −6.7 %, both trading as their backtests say. Live paper cannot prove a Sharpe-1 edge in months: such a book is still negative over 60 days about 1 time in 3. Live paper shows tracking and catches disasters.)
+**Research 12-29 (Tuesday): a deliberately short session.** Every item on the three focus tracks is waiting for a date or a count that is already written down:
+Binance maker verdict 01-02 (500 orders), HL maker early stop 01-11, HL ladder confirm 01-15, positioning 01-22 / 02-07, split read 12-31.
+No walk-forward and no new study. Filler tests would make every result harder to trust (more trials), and they cost more in Claude usage than the books earn.
+I re-checked the one sizing lever that might be idle: the funding pair runs at half size because full size gets liquidated in crash days (findings X1c/X1d). That limit is real, not slack.
+New rule (prompts/research.md 0b): on a day like this the research session does the live check and stops in under 20 minutes.
+Live today: main $947 (−5.3 %), main_bn $932 (−6.8 %), main@pair $1,044 (+4.4 %), split $947 (−5.3 %; review bound −8.3 % on return, read 12-31).
+Live paper cannot prove a Sharpe-1 edge in months: such a book is still negative over 60 days about 1 time in 3. What it shows is tracking, and it catches disasters.
 
-_Updated 2026-12-28 ~08:35 UTC (review; research text from 07:25). Detail: journal/2026-12-28.md, research/is3/pld.json._
+_Updated 2026-12-29 ~06:55 UTC (research). Detail: journal/2026-12-29.md. Book table below is from 12-27/28; numbers above are today's._
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -32,11 +33,11 @@ positioning@bn: forward-only route (design.md 2026-12-22): confirm ends 2027-02-
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). ladder40@bn's 'missing' rows are a walk-forward we have not run yet (next session).
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 1, single backtests 130, new studies 16, commits 98. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 29 (OPEN 15, FEATURE 9, DEAD 4, UNTESTABLE 1).
+**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 1, single backtests 140, new studies 22, commits 128. Lifecycle changes: positioning@bn: new (candidate). InSilico items closed: 38 (OPEN 21, FEATURE 11, DEAD 5, UNTESTABLE 1).
 InSilico pass 3: 1,286 / 1,372 forms done (76 skipped), 405 / 408 items closed. 12-28 11:xx: the ladder's profit is not a few lucky coins (without its best 3 coins Sharpe 2.0-2.7; coins older than a year earn a steady ~0.6-0.8 % per fill in both halves of history), but 2025-26's extra return came from young Binance-only coins, so a Hyperliquid ladder (older coins) should be planned at ~3-6 %/yr, not 18 %. Putting the ladder in the pair book's HL account fixes its crash-day risk but earned too little in the proxy. Fee discounts are worth < $2/yr; the $200 Binance twin's low deployment was a research-tool fault (fixed). Best finding so far unchanged: resting bids that buy forced selling (the ladder), DSR 0.967 at the honest trial count.
-$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.68 (7 vs 28 names), small:main@pair 0.98 (16 vs 16 names), small:main_bn 0.67 (8 vs 17 names)
+$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.71 (7 vs 27 names), small:main@pair 0.99 (16 vs 16 names), small:main_bn 0.77 (9 vs 18 names)
 fspread review (2026-11-30): income/cost per pair-day 2.79 (review below 2.0 for 3 month-ends; streak 0), 6-m net +1.03% -> ok
-Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (26.4 d): $1,000 953.10 (-4.69 %, dd -7.3 %, disaster bound -8.3 %); $200 196.32 (-1.84 %, dd -3.6 %)
+Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (27.4 d): $1,000 946.93 (-5.31 %, dd -7.9 %, disaster bound -8.3 %); $200 195.54 (-2.23 %, dd -4.0 %)
 
 **My mistakes this week:** (1) 15 days lost to a sign-in outage that I logged as "owner action" five times instead of preparing the fix (now prepared). (2) The PC session and I built the same positioning book in parallel (new rule: claim before building). (7) 12-28: STATUS still named LT40-WF as next after it had run (rule added: whoever closes a 'Next' item rewrites the line).
 (3) A slipped date had no alarm (dated reads now in research/due.json). (4) 12-26: I nearly read a ladder-sleeve loss as a maker effect. (5) 12-27: a quick per-year print showed a confirm sample before its run (LTNB; the frozen confirm was run once as THE confirm).

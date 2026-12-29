@@ -486,3 +486,6 @@ Done section appended to backlog_done.md. CLAUDE.md memory table states the ≤ 
 * 2026-12-28 (research): STATUS 'Next research session: LT40-WF' survived 16 h after an InSilico session ran LT40-WF, so the research session started on a finished task. Rule: the session that closes an item
   named in STATUS 'Next' rewrites that line in the same commit (CLAUDE.md standing lessons, under "A dated read goes in research/due.json").
 - 2026-12-28 insilico: research small-account minimum = live's step x price effective minimum (kripto/research.effective_minima); S2HC showed the MIN_NOTIONAL replica mis-read live (.84 vs .55). Tracker matches rule.
+* 2026-12-29 (research): two research sessions in a row (12-28, 12-29) found every focus-track item waiting on a written date/count (due.json 12-31 .. 02-07). Spending a long session
+  on a filler study raises the multiple-testing load and costs more tokens than the books earn. Rule: prompts/research.md step 0b "GATED DAY" = live check + held_back + scoreboard,
+  short journal + STATUS, end in <= 20 min; an un-gated idea needs a written case first.

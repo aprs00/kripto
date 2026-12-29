@@ -8,6 +8,11 @@ Time budget: ~90–120 minutes of wall clock. Heavy compute with `nice -n 19`.
    experiment raises the DSR bar for all of them (N=49 → SR 1.44, N=500 → 1.76) without adding information.
    Read "What the owner wants" in CLAUDE.md: $1,000 of real capital is waiting on evidence, steady risk, and
    small-account edges (maker execution, listings, cross-venue funding, positioning data) come before more generic factors.
+0b. GATED DAY (12-29): if no research/due.json item is due today or tomorrow, every open item in backlog tracks 1-3 is waiting on a written date or count,
+   `scripts.held_back --check` exits 0, and `scripts.health` shows nothing new, then run step 1 plus held_back and scoreboard, write a 3-line journal entry
+   (which gate each track waits on), refresh STATUS, commit and END (≤ 20 min). No new study, no WF, no reading: waiting for data is the design (power), and session
+   tokens cost more than the books earn (CLAUDE.md economics). This is not "nothing to do is a fault": that rule is for a queue or book that SHOULD have work.
+   If you think of an un-gated idea that beats tracks 1-3, write the case in the journal first; it must name who pays and why it cannot wait for the gates.
 1. Live check: compare each shadow/main book's live paper returns with its backtest expectation.
    Apply promotion/demotion gates from docs/design.md §4 where clearly met. Record the numbers.
 2. Choose 2–3 high-expected-value hypotheses (hard cap: 6 new walk-forward experiments per session, counting each
