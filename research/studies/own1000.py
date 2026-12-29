@@ -66,10 +66,12 @@ def ladders(idx):
             p = Z.Q.ns["leg_pnl"](l | {"cost": l["cost"] * m}, min(Z.CAP, Z.C.f6 / 2 if l["young"] else Z.C.f6))
             s = s.add(p.groupby((p.index - pd.Timedelta(hours=1)).floor("D")).sum().reindex(idx).fillna(0.0))
         out["delist6", m] = s
-    # the three December events at the live book's own fills (12-08 HEI, MOVR; 12-15 GUA), scaled to one 4.7 % entry each: see note in the output
-    for d, x in (("2026-12-08", .047 * (-.021 + .207)), ("2026-12-15", .047 * .33)):
-        for m in (1, 2):
-            out["delist6", m].loc[d] += x
+    # the December events at the forward ledger's own scored 6-h result (net of its costs and funding), 4.7 % each
+    for e in json.load(open("research/delist_ledger.json"))["events"].values():
+        if e.get("step_traded") and e.get("h6_status") == "scored":
+            d = pd.Timestamp(e["step_entry"]).floor("D")
+            for m in (1, 2):
+                out["delist6", m].loc[d] += Z.CAP * (e["h6_pnl"] - (m - 1) * 2 * e["step_cost"])
     return out
 
 
@@ -106,7 +108,7 @@ def main():
     for n in ("blend", "blend_nested"):
         w = live_clip(REGISTRY["blend"](h, **cfg[n].get("params", {})), "hl")
         a, b = (bt.run(w, h["close"], h["funding"], hs, band=.01, cost_mult=m) for m in (1, 2))
-        go = a.gross[a.gross > 0].index[0]
+        go = a.gross[a.gross > 0].index[0].strftime("%Y-%m-%d")
         add(f"{n} (Hyperliquid)", a.returns.loc[go:B], b.returns.loc[go:B])
 
     # DAC sleeves
