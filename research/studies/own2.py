@@ -73,7 +73,7 @@ def fetch(need):
         if parts:
             pd.concat(parts).drop_duplicates("t").sort_values("t").to_parquet(f)
         a.write_text(json.dumps(sorted(absent)))
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(12) as ex:                                 # static public archive; kripto.data.bn_download uses 16
         list(ex.map(job, need.items()))
 
 
