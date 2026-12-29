@@ -17,7 +17,12 @@ from kripto import data
 from research.studies import mtl as M
 
 PF = data.DATA / "is3" / "mtl_paths.npz"
-RULE = None           # filled in after EXPLORE, before CONFIRM: {"k":, "H":, "slots":, "cap":, "size":}
+# FROZEN 2026-12-29 after EXPLORE (2021-23), before any 2024+ number. Not the most profitable cells but the spread-out ones (owner: "i do not want to risk losing everything on few trades"):
+# <= 10 new fills an hour, no new ones while >= 20 are open; sizes = 25 % / (29 x worst explore mean mark-low).
+RULE = {"A": {"k": 8, "H": 4, "slots": 20, "cap": 10, "size": .0224}, "B": {"k": 10, "H": 4, "slots": 20, "cap": 10, "size": .0312}}
+# MARKS on 2024-01-01 .. 2026-10-31, each rule by itself, after dropping bids deeper than Binance's PERCENT_PRICE band (ignored in EXPLORE; also shown for 2021-23):
+#  SR >= 1.5;  each of 2024, 2025, 2026 positive;  mean net per trade >= +100 bp with day-clustered t >= 2.5;  positive without its 3 best days;  worst hourly mark > -25 % of equity;
+#  every entry 50 bp worse: SR >= 1.0.  PASS = all. Two rules = two tries; B is nested in A's idea, so A alone passing is enough to go on, B alone is not.
 PH = 25
 
 
@@ -99,5 +104,40 @@ def explore():
     json.dump(out, open("research/is3/mtl2_explore.json", "w"), indent=1)
 
 
+def confirm():
+    from research.studies import is3_e2 as E
+    from research.studies.own1000 import ladders
+    bd = E.bands()
+    d = pd.read_parquet(M.OUT)
+    d["band"] = d.coin.map(bd).fillna(.15)
+    z = dict(np.load(PF))
+    lad = ladders(pd.date_range("2021-01-01", "2026-12-28", tz="UTC"))["ladder40", 1]
+    out = {}
+    for n, u in RULE.items():
+        a = (u["H"], u["slots"], u["cap"])
+        x = d[(d.k == u["k"])]
+        ok = x[x.depth <= x.band]
+        out[n] = {"dropped_by_price_band": round(1 - len(ok) / len(x), 2)}
+        for w, lo, hi in (("2021-23", "2021-01-01", "2023-12-31"), ("2024-26", "2024-01-01", "2026-10-31")):
+            y = ok[(ok.time >= lo) & (ok.time < pd.Timestamp(hi, tz="UTC") - pd.Timedelta(hours=6))]
+            r, o = line(y, z, *a, lo, hi, u["size"])
+            k, net, daily, *_ = account(y, z, *a)
+            g = net.groupby(k.time.dt.floor("1D")).mean()
+            o |= {"t_days": round(float(g.mean() / g.std() * len(g) ** .5), 1), "ann%_without_3_best_days": round(float(daily.sort_values().iloc[:-3].sum()) * u["size"] / len(r) * 36500, 1), "corr_minute_ladder": round(float(r.corr(lad)), 2)}
+            yy = y.assign(slip=y.slip + 50e-4)
+            o["SR_50bp_worse"], o["ann%_50bp_worse"] = (line(yy, z, *a, lo, hi, u["size"])[1][q] for q in ("SR", "ann%"))
+            yy = y.assign(slip=y.slip + 100e-4)
+            o["ann%_100bp_worse"] = line(yy, z, *a, lo, hi, u["size"])[1]["ann%"]
+            out[n][w] = o
+            print(n, w, json.dumps(o), flush=True)
+            if w == "2024-26":
+                fail = [q for q, bad in {"SR": o["SR"] < 1.5, "a losing year": min(o["years%"].values()) <= 0, "mean": o["mean_bp"] < 100, "t": o["t_days"] < 2.5, "3 best days": o["ann%_without_3_best_days"] <= 0,
+                                         "hour mark": o["worst_hour_mark%"] <= -25, "50 bp worse": o["SR_50bp_worse"] < 1.0}.items() if bad]
+                out[n]["FAILED"] = fail
+                out[n]["daily_2024"] = {"start": str(r.index[0].date()), "r": [round(float(q), 6) for q in r]}
+                print(n, "FAILED:", fail or "nothing: PASS", "| dropped by the price band", out[n]["dropped_by_price_band"], flush=True)
+    json.dump(out, open("research/is3/mtl2_confirm.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"paths": paths, "explore": explore}[sys.argv[1]]()
+    {"paths": paths, "explore": explore, "confirm": confirm}[sys.argv[1]]()
