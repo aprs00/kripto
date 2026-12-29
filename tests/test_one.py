@@ -126,3 +126,17 @@ def test_live_config():
     root = Path(__file__).resolve().parents[1] / "config"
     x, c = json.loads((root / "risk.json").read_text())["combo_books"]["conquer@bn"], json.loads((root / "strategies.json").read_text())
     assert x["kill"] == .5 and all(c[n]["status"] != "retired" for n in [x["entry"], *x["also"]]) and x["ladder"] in LD.RULES and c[E]["alloc"] == 0
+
+
+def test_bigger_ladder_is_covered_by_the_books_own_kill_level():
+    """PRO2 S: conquer2's ladder orders are 3x; a full book (9 orders) at the worst observed loss stays above its -50 % kill, and no other book gets the multiple."""
+    root = Path(__file__).resolve().parents[1] / "config"
+    risk, cfg = json.loads((root / "risk.json").read_text()), json.loads((root / "strategies.json").read_text())
+    b = LD.books(risk, cfg)
+    for n, x in risk["combo_books"].items():
+        m = float(x.get("ladder_mult", 1.0))
+        assert b[n] == b[f"small:{n}"] == (None, m)
+        r = LD.RULES[x.get("ladder", LD.ENTRY)]
+        assert (LD.SLOTS - 1 + r["cap"]) * .577 * max(r.get("sched", (r["size"],))) * m <= x.get("kill", risk["kill_drawdown"]) + .04
+    assert b["conquer2@bn"][1] == 3.0 and b["conquer@bn"][1] == b["main_bn"][1] == 1.0
+    assert cfg["engine3_30@bn"]["params"]["target_vol"] == .30

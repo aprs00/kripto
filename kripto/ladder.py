@@ -137,9 +137,10 @@ def books(risk: dict, cfg: dict | None = None) -> dict[str, tuple[float | None, 
                 out[f"small:{b}"] = (None, float(sc["alloc"]))
         for b, x in (risk.get("combo_books") or {}).items():  # BEST1: ladder + other books in one account (paper.run_books creates it)
             COMBO_RULE[b] = x.get("ladder", ENTRY)
-            out[b] = (None, 1.0)
+            m = float(x.get("ladder_mult", 1.0))              # PRO2: order size x m; only for a book whose own kill level covers 9 full orders at the observed worst loss
+            out[b] = (None, m)
             if risk.get("small_equity"):
-                out[f"small:{b}"] = (None, 1.0)
+                out[f"small:{b}"] = (None, m)
     return out
 
 
