@@ -64,7 +64,7 @@
   {
    "id": "conquer_first_week",
    "due": "2027-01-05",
-   "what": "conquer@bn first week: daily rebalance ran every day, live return vs a replay of kripto/one.py + ladder40 + delist6, config/one_beta.json refitted for 2027-01"
+   "what": "conquer2@bn and conquer@bn first week FROM THE 12-31 00:0x REBALANCE (12-30 traded a wrong coin list, journal 12-30): daily rebalance ran every day, live targets vs one.weights on bnall >= .99, live return vs a replay of kripto/one.py + ladder40 + delist6, config/one_beta.json refitted for 2027-01"
   }
  ]
 }
