@@ -1,6 +1,6 @@
-HEALTH: OK — research 12-30 06:40 (gated day): trader hourly, conquer@bn / conquer2@bn made their first rebalance at 00:12 UTC as designed, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
+HEALTH: OK — review 12-30 08:25: trader hourly and a manual run exited 0 (the [pc] conquer configs now verified on the server), data fresh, collector errors=0, no ERROR events, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
 
-_Updated 2026-12-30 06:55 UTC (research, gated day). Detail: journal/2026-12-30.md._
+_Updated 2026-12-30 08:45 UTC (review). Detail: journal/2026-12-30.md._
 
 ## In plain words
 * **12-30: both new accounts placed their first trades at 00:12 UTC.** conquer@bn holds 39 coins at about 1x its equity, conquer2@bn 29 coins at about 0.45x (its engine runs at lower risk, as planned). One day says nothing about profit; the first check against a replay is on 01-05.
@@ -15,37 +15,37 @@ _Updated 2026-12-30 06:55 UTC (research, gated day). Detail: journal/2026-12-30.
 * **Tested and failed today:** option selling, a published trend rule, shorting altcoins, four new ideas of our own. All trading is still on paper.
 * **Needs the owner:** the Claude login ends 2027-01-20. As kripto: `claude setup-token`, then save the token in ~/.config/kripto/claude_oauth_token.
 
-## Every book, best to worst (06:50 UTC 12-30, `scripts.books`)
+## Every book, best to worst (08:45 UTC 12-30, `scripts.books`)
 | book | what | start | now | result | $200 version | since | trades |
 |---|---|---|---|---|---|---|---|
-| blend | test book | $2,000 | $2,376 | +18.8% | +10.5% | 11-09 | 440 |
+| blend | test book | $2,000 | $2,383 | +19.2% | +10.8% | 11-09 | 440 |
 | delist_short@bn | test book | $2,000 | $2,207 | +10.4% | +9.0% | 11-30 | 11 |
-| fspread_hold@pair | test book | $2,000 | $2,173 | +8.7% | +6.5% | 11-12 | 254 |
-| main@pair | main book, funding pair | $1,000 | $1,036 | +3.6% | +2.3% | 11-27 | 68 |
-| flow@bn | test book | $2,000 | $2,070 | +3.5% | +4.0% | 11-09 | 694 |
+| fspread_hold@pair | test book | $2,000 | $2,178 | +8.9% | +6.8% | 11-12 | 254 |
+| main@pair | main book, funding pair | $1,000 | $1,037 | +3.7% | +2.4% | 11-27 | 68 |
+| flow@bn | test book | $2,000 | $2,073 | +3.6% | +4.1% | 11-09 | 694 |
 | delist_short6@bn | test book | $2,000 | $2,063 | +3.1% | +3.1% | 12-01 | 7 |
+| split@bn | split, Binance half | $500 | $505 | +1.0% | +4.0% | 12-01 | 272 |
 | ladder40@bn | test book | $2,000 | $2,016 | +0.8% | +0.9% | 12-02 | 58 |
-| split@bn | split, Binance half | $500 | $504 | +0.7% | +4.0% | 12-01 | 272 |
 | ladder@bn | test book | $2,000 | $2,005 | +0.2% | +0.3% | 11-23 | 54 |
-| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $1,002 | +0.2% | -0.0% | 12-29 | 39 |
-| engine3@bn | test book | $2,000 | $2,003 | +0.2% | -0.0% | 12-29 | 40 |
-| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $1,001 | +0.1% | +0.4% | 12-29 | 29 |
-| engine3_30@bn | test book | $2,000 | $2,002 | +0.1% | +0.4% | 12-29 | 29 |
+| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $1,002 | +0.2% | -0.1% | 12-29 | 39 |
+| engine3@bn | test book | $2,000 | $2,003 | +0.2% | -0.1% | 12-29 | 40 |
+| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $1,001 | +0.1% | +0.3% | 12-29 | 29 |
+| engine3_30@bn | test book | $2,000 | $2,002 | +0.1% | +0.3% | 12-29 | 29 |
 | best@bn | ladder + delisting shorts, one account | $1,000 | $1,000 | +0.0% | +0.0% | 12-29 | 0 |
 | ladder_slow@bn | test book | $2,000 | $1,999 | -0.1% | -0.1% | 12-29 | 2 |
 | ladder_target@bn | test book | $2,000 | $1,998 | -0.1% | -0.1% | 12-29 | 2 |
 | ladder_near@bn | test book | $2,000 | $1,998 | -0.1% | -0.1% | 12-29 | 2 |
-| mk:main_bn | main_bn with resting orders | $1,000 | $993 | -0.7% | – | 12-03 | 155 |
-| positioning@bn | test book | $2,000 | $1,957 | -2.2% | -3.0% | 12-22 | 261 |
-| blend_nested@bn | test book | $2,000 | $1,933 | -3.4% | -4.0% | 11-26 | 196 |
-| carry_trend@bn | test book | $2,000 | $1,899 | -5.1% | -7.7% | 11-26 | 108 |
-| blend@bn | test book | $2,000 | $1,887 | -5.6% | -1.1% | 11-09 | 219 |
-| blend_nested | test book | $2,000 | $1,887 | -5.6% | -10.6% | 11-10 | 251 |
-| main | main book, Hyperliquid | $1,000 | $937 | -6.3% | -14.1% | 11-08 | 177 |
-| main_bn | main book, Binance | $1,000 | $930 | -7.0% | +0.8% | 11-09 | 412 |
-| mk:main | main with resting orders | $1,000 | $928 | -7.2% | – | 12-03 | 118 |
-| split@hl | split, Hyperliquid half | $500 | $454 | -9.3% | -9.2% | 12-01 | 122 |
-| carry@bn | test book | $2,000 | $1,734 | -13.3% | -16.5% | 11-26 | 120 |
+| mk:main_bn | main_bn with resting orders | $1,000 | $995 | -0.5% | – | 12-03 | 155 |
+| positioning@bn | test book | $2,000 | $1,949 | -2.5% | -3.3% | 12-22 | 261 |
+| blend_nested@bn | test book | $2,000 | $1,936 | -3.2% | -3.9% | 11-26 | 196 |
+| carry_trend@bn | test book | $2,000 | $1,901 | -4.9% | -7.6% | 11-26 | 108 |
+| blend@bn | test book | $2,000 | $1,890 | -5.5% | -0.8% | 11-09 | 219 |
+| blend_nested | test book | $2,000 | $1,875 | -6.3% | -10.8% | 11-10 | 251 |
+| main_bn | main book, Binance | $1,000 | $931 | -6.9% | +1.0% | 11-09 | 412 |
+| main | main book, Hyperliquid | $1,000 | $931 | -6.9% | -14.2% | 11-08 | 177 |
+| mk:main | main with resting orders | $1,000 | $922 | -7.8% | – | 12-03 | 118 |
+| split@hl | split, Hyperliquid half | $500 | $450 | -10.1% | -9.4% | 12-01 | 122 |
+| carry@bn | test book | $2,000 | $1,736 | -13.2% | -16.5% | 11-26 | 120 |
 
 A few weeks of results are mostly luck. `blend`'s gain came almost entirely from one crash (12-03..05).
 
