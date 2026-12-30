@@ -315,7 +315,8 @@
     "params": {
       "target_vol": 0.55
     },
-    "note": "2026-12-29 ONE3 form X (research/is3/one3_X.json): blend + flow + CSM R1 netted, 100-coin universe, vol target .55. Engine alone 2021-04..2026-12: 127 %/yr, SR 1.86 (halves 2.20 / 1.52), mdd -41 %, late 1.73, 2x cost 1.51, without the 10 best coins 1.11, best of 10 scrambles .67. CSM leg earns nothing on 60 coins (ONE2), .6 alone on 100: the fragile part. No walk-forward registered: candidate, no main-book money. Trades conquer@bn (risk.combo_books) with ladder40 and delist_short6."
+    "note": "2026-12-29 ONE3 form X (research/is3/one3_X.json): blend + flow + CSM R1 netted, 100-coin universe, vol target .55. Engine alone 2021-04..2026-12: 127 %/yr, SR 1.86 (halves 2.20 / 1.52), mdd -41 %, late 1.73, 2x cost 1.51, without the 10 best coins 1.11, best of 10 scrambles .67. CSM leg earns nothing on 60 coins (ONE2), .6 alone on 100: the fragile part. No walk-forward registered: candidate, no main-book money. Trades conquer@bn (risk.combo_books) with ladder40 and delist_short6. | 2026-12-30 FIX: data = the research panel (all coins) + the day just closed (one.live_panel); the first rebalance (12-30 00:12) used only the 100 coins most traded that day and matched the tested targets at .86.",
+    "no_klines": true
   },
   "engine3_30@bn": {
     "strategy": "engine3",
@@ -325,6 +326,7 @@
     "params": {
       "target_vol": 0.3
     },
-    "note": "2026-12-29 PRO2 S: engine3@bn at vol target .30 for conquer2@bn (risk.combo_books: ladder40 orders x3, delist_short6). Same signals as engine3@bn, evidence there. Candidate, no main-book money."
+    "note": "2026-12-29 PRO2 S: engine3@bn at vol target .30 for conquer2@bn (risk.combo_books: ladder40 orders x3, delist_short6). Same signals as engine3@bn, evidence there. Candidate, no main-book money. | 2026-12-30 FIX: data = the research panel (all coins) + the day just closed (one.live_panel); the first rebalance (12-30 00:12) used only the 100 coins most traded that day and matched the tested targets at .86.",
+    "no_klines": true
   }
 }

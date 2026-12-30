@@ -269,6 +269,7 @@ def run(store: P.Store, cfg: dict, risk: dict, bn: BN | None = None) -> dict:
         store.event("WARN", f"delist ledger record failed: {e!r}")
     dl = delisting_coins(filters)
     own = tuple(n for n, sc in entries.items() if sc.get("no_klines"))      # T6L: their coins stay out of the shared panel
+    own += tuple(b for b, x in (risk.get("combo_books") or {}).items() if x["entry"] in own)          # the combo books that trade such an entry
     coins = refresh(bn, filters, P.held_coins(store, "bn", own), extra=dl)
     try:
         miss = [c for c in dl if not (FUND_DIR / f"{c}.parquet").exists()]

@@ -4,7 +4,9 @@
   120-d vol, averaged over the legs that exist, then the sum scaled to the account's vol target from its trailing 60-d vol. A coin may be OPENED only on a day it is
   among the TOP most traded. Limits (name caps, gross) are applied by the engine (paper.apply_risk), as research's live_clip.
 The model's 26 weights are fitted on bnall once a month by scripts.one_refit and committed nowhere: config/one_beta.json (data through the first of the month only).
-Live gives 4h bars and 220 days: they are summed to UTC days here, so research and live run the same code on the same kind of panel; coin age is capped at 200 days for that reason.
+Input = the research panel itself (bnall, every Binance perp) plus the day that just closed, fetched after 00:00 UTC (live_panel). First version (2026-12-29) took the trader's 4h
+panel of today's 100 most traded coins: 21 of the 100 coins the model ranks were missing, and so were the coins that had been in the list on earlier days; live and tested targets correlated
+.86 instead of 1 (found 12-30). daily() still turns a 4h panel into days (tests, checks).
 """
 from __future__ import annotations
 
@@ -18,6 +20,81 @@ BETA = Path(__file__).resolve().parents[1] / "config" / "one_beta.json"
 H, N, KEEP, TOP, CAP, AGE = 5, 15, 35, 100, .047, 200
 FIT_FROM = "2020-06-01"
 FLOW = {"lookback": 3, "cap": 0.05}      # flow@bn's live config, frozen here so a change there cannot move this account
+
+
+HIST = 400          # days of the research panel used live (90-d features + 120-d vol scaling + the hysteresis path; age is capped at AGE)
+_live: dict = {}
+
+
+def live_panel(day: pd.Timestamp, bn=None, hist: dict | None = None, now: pd.Timestamp | None = None) -> dict:
+    """Research panel through `day` (a UTC day that has closed). Days bnall does not hold yet are fetched from the public fapi: daily klines of every coin that can matter (160 most traded
+    today or over 30 days, listed < 75 days, or not in bnall yet) and all funding prints. Raises rather than trading on a partial panel; the trader then retries next hour."""
+    from . import data
+    if day in _live and hist is None:
+        return _live[day]
+    now = now or pd.Timestamp.now("UTC")
+    if hist is None:
+        if (data.DATA / ".refreshing_bnall").exists():
+            raise RuntimeError("bnall is being refreshed")
+        hist = data.load_panel("bnall", "1d")
+    p = {k: v.loc[v.index <= day].iloc[-HIST:] for k, v in hist.items()}
+    last = p["close"].index[-1]
+    if day - last > pd.Timedelta(days=7):
+        raise RuntimeError(f"bnall ends {last.date()}, too old for {day.date()}")
+    if last < day:
+        if bn is None:
+            from .bn import BN
+            bn = BN(min_interval=1.0)
+        p = _extend(p, last, day, bn, now)
+    n = int(p["close"].iloc[-1].notna().sum())
+    if p["close"].index[-1] != day or n < TOP or not np.isfinite(p["close"]["BTC"].iloc[-1]):
+        raise RuntimeError(f"incomplete panel for {day.date()}: {n} coins")
+    _live.clear()
+    _live[day] = p
+    return p
+
+
+def _extend(p: dict, last: pd.Timestamp, day: pd.Timestamp, bn, now: pd.Timestamp) -> dict:
+    from . import data, positioning as PO
+    ms = lambda t: int(t.timestamp() * 1000)
+    D1 = pd.Timedelta(days=1)
+    stocks = {s.removesuffix("USDT") for s in data.bn_tradfi()}
+    ok = PO.tradable_bn() - stocks
+    vol = pd.Series({t["symbol"].removesuffix("USDT"): float(t["quoteVolume"]) for t in bn.ticker_24h() if t["symbol"].endswith("USDT")})
+    seen = p["close"].notna().sum()
+    want = set(vol[[c for c in vol.index if c in ok]].nlargest(160).index) | set(p["volume"].iloc[-30:].mean().nlargest(160).index) | set(seen[(seen > 0) & (seen < 75)].index) \
+        | (ok - set(p["close"].columns)) | {"BTC"}
+    col = {"close": 4, "high": 2, "low": 3, "volume": 7, "taker_buy": 10}
+    new = {k: {} for k in col}
+    for c in sorted(want & ok):
+        old = c in seen.index and seen[c] > 0
+        rows = bn.klines(c + "USDT", "1d", start_ms=ms(last + D1) if old else ms(day - 98 * D1), limit=99)
+        rows = [r for r in rows if int(r[6]) < ms(now) and int(r[0]) <= ms(day) and float(r[7]) > 0]
+        if rows:
+            t = pd.to_datetime([int(r[0]) for r in rows], unit="ms", utc=True)
+            for k, i in col.items():
+                new[k][c] = pd.Series([float(r[i]) for r in rows], t)
+    fr, a, end = [], ms(last + D1), ms(day + D1)
+    while True:                                                  # prints of every symbol, oldest first, 1000 a page; one at tau pays for the period ending at tau
+        page = bn.get("/fapi/v1/fundingRate", {"startTime": a, "endTime": end, "limit": 1000})
+        fr += page
+        if len(page) < 1000:
+            break
+        b = max(int(x["fundingTime"]) for x in page)
+        a = b if b > a else b + 1
+    for c in sorted(set(new["close"]) - set(p["close"].columns)):          # a coin bnall does not know yet: its earlier prints too
+        fr += [{**x, "symbol": c + "USDT"} for x in bn.funding_rate(c + "USDT", ms(day - 98 * D1), ms(last + D1))]
+    f = pd.DataFrame([(x["symbol"].removesuffix("USDT"), int(x["fundingTime"]), float(x["fundingRate"])) for x in fr if x["symbol"].endswith("USDT")], columns=["c", "t", "r"]).drop_duplicates(["c", "t"])
+    f["d"] = pd.to_datetime(f.t - 1, unit="ms", utc=True).dt.floor("1D")
+    new["funding"] = f.pivot_table(index="d", columns="c", values="r", aggfunc="sum")
+    idx = pd.date_range(p["close"].index[0], day, freq="1D")
+    out = {}
+    for k, v in p.items():
+        x = new[k] if k == "funding" else pd.DataFrame(new[k])
+        cols = list(v.columns) + sorted(set(x.columns) - set(v.columns)) if k != "funding" else None
+        out[k] = v.reindex(index=idx, columns=cols if cols else v.columns).combine_first(x.reindex(index=idx))
+    cols = list(out["close"].columns)
+    return {k: v.reindex(columns=cols).astype(float) for k, v in out.items()}
 
 
 def daily(panel: dict) -> dict:

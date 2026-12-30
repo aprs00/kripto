@@ -65,12 +65,86 @@ def test_fit_uses_only_finished_targets(world):
         one.FIT_FROM = old
 
 
-def test_strategy_trades_once_a_day(world, tmp_path, monkeypatch):
+class FakeBN:
+    """Public client over a daily panel: closed and forming bars, tickers, all-symbol funding pages."""
+    def __init__(self, d, now, page=1000):
+        self.d, self.now, self.page, self.asked = d, now, page, []
+
+    def ticker_24h(self):
+        return [{"symbol": c + "USDT", "quoteVolume": str(x)} for c, x in self.d["volume"].iloc[-1].items()]
+
+    def klines(self, symbol, interval, start_ms=None, limit=1500):
+        c = symbol.removesuffix("USDT")
+        self.asked.append(c)
+        out = []
+        for t in self.d["close"].index:
+            a = int(t.timestamp() * 1000)
+            if a >= start_ms and np.isfinite(self.d["close"].loc[t, c]):
+                v = {k: str(self.d[k].loc[t, c]) for k in self.d}
+                out.append([a, "0", v["high"], v["low"], v["close"], "0", a + 86_400_000 - 1, v["volume"], 1, "0", v["taker_buy"], "0"])
+        return out[:limit]
+
+    def funding_rate(self, symbol, start_ms, end_ms=None):
+        q, self.page = {"startTime": start_ms, "endTime": end_ms, "limit": 10 ** 6}, 10 ** 6
+        out = [r for r in self.get("/fapi/v1/fundingRate", q) if r["symbol"] == symbol]
+        self.page = 1000
+        return out
+
+    def get(self, path, q):
+        assert path == "/fapi/v1/fundingRate"
+        rows = [{"symbol": c + "USDT", "fundingTime": int(t.timestamp() * 1000) + 28_800_000 * (k + 1), "fundingRate": str(self.d["funding"].loc[t, c] / 3)}
+                for t in self.d["close"].index for k in range(3) for c in self.d["close"].columns if np.isfinite(self.d["funding"].loc[t, c])]
+        rows = sorted((r for r in rows if q["startTime"] <= r["fundingTime"] <= q["endTime"]), key=lambda r: r["fundingTime"])
+        return rows[:min(q["limit"], self.page)]
+
+
+@pytest.fixture
+def live(world, monkeypatch):
+    """The research panel ends two days before the last closed day; coin C9 is not in it at all (listed this month)."""
+    d, b = one.daily(world[0]), world[1]
+    from kripto import data, positioning
+    monkeypatch.setattr(positioning, "tradable_bn", lambda: set(d["close"].columns))
+    monkeypatch.setattr(data, "bn_tradfi", lambda: {})
+    monkeypatch.setattr(one, "TOP", 60)
+    one._live.clear()
+    day = d["close"].index[-1]
+    return d, b, day, {k: v.iloc[:-2].drop(columns=["C9"]) for k, v in d.items()}
+
+
+def test_live_panel_equals_the_research_panel_once_the_missing_days_are_fetched(live):
+    d, b, day, hist = live
+    bn = FakeBN(d, None)
+    p = one.live_panel(day, bn, hist, now=day + pd.Timedelta(hours=24, minutes=5))
+    full = {k: v.reindex(columns=p["close"].columns) for k, v in d.items()}
+    for k in full:
+        assert np.allclose(p[k].iloc[-2:].to_numpy(float), full[k].iloc[-2:].to_numpy(float), equal_nan=True), k
+    keep = [c for c in full["close"].columns if c != "C9"]                       # its history before the 99-day window is unknown, everyone else's is whole
+    assert np.allclose(p["close"][keep], full["close"][keep], equal_nan=True) and p["close"]["C9"].notna().sum() == 99
+    full["close"].loc[p["close"]["C9"].isna(), "C9"] = np.nan
+    for k in ("high", "low", "volume", "taker_buy", "funding"):
+        full[k] = full[k].where(full["close"].notna()) if k != "funding" else full[k].where((full["close"].notna()) | (full[k].columns != "C9"))
+        p[k] = p[k].where(p["close"].notna() | (p[k].columns != "C9"))
+    assert np.allclose(one.weights(p, .55, b).iloc[-1], one.weights(full, .55, b).iloc[-1], atol=1e-9)
+
+
+def test_live_panel_never_uses_a_forming_day_and_refuses_partial_data(live):
+    d, b, day, hist = live
+    y = day - pd.Timedelta(days=1)
+    with pytest.raises(RuntimeError, match="incomplete"):                         # asked at 23:00 of the day itself: its bar has not closed
+        one.live_panel(day, FakeBN(d, None), hist, now=day + pd.Timedelta(hours=23))
+    p = one.live_panel(y, FakeBN(d, None), hist, now=day + pd.Timedelta(hours=1))
+    assert p["close"].index[-1] == y
+    with pytest.raises(RuntimeError, match="too old"):
+        one.live_panel(day, FakeBN(d, None), {k: v.iloc[:-9] for k, v in hist.items()}, now=day + pd.Timedelta(hours=25))
+
+
+def test_strategy_trades_once_a_day(world, live, tmp_path, monkeypatch):
     p, b = world
     f = tmp_path / "b.json"; f.write_text(json.dumps(b)); monkeypatch.setattr(one, "BETA", f)
-    w = REGISTRY["engine3"](p)
-    assert w.iloc[-1].notna().all() and w.iloc[:-1].isna().all().all()
-    assert np.allclose(w.iloc[-1], one.weights(p, .55, b).iloc[-1])
+    d, _, day, _ = live
+    monkeypatch.setattr(one, "live_panel", lambda t: d if t == day else pytest.fail("wrong day"))
+    w, ref = REGISTRY["engine3"](p), one.weights(d, .55, b).iloc[-1]
+    assert w.index[-1] == p["close"].index[-1] and np.allclose(w.iloc[-1].reindex(ref.index).fillna(0.0), ref)
     assert REGISTRY["engine3"]({k: v.iloc[:-1] for k, v in p.items()}).isna().all().all()
 
 
@@ -125,7 +199,7 @@ def test_own_kill_level_and_ladder_rule():
 def test_live_config():
     root = Path(__file__).resolve().parents[1] / "config"
     x, c = json.loads((root / "risk.json").read_text())["combo_books"]["conquer@bn"], json.loads((root / "strategies.json").read_text())
-    assert x["kill"] == .5 and all(c[n]["status"] != "retired" for n in [x["entry"], *x["also"]]) and x["ladder"] in LD.RULES and c[E]["alloc"] == 0
+    assert x["kill"] == .5 and all(c[n]["status"] != "retired" for n in [x["entry"], *x["also"]]) and x["ladder"] in LD.RULES and c[E]["alloc"] == 0 and c[E]["no_klines"] and c["engine3_30@bn"]["no_klines"]
 
 
 def test_bigger_ladder_is_covered_by_the_books_own_kill_level():

@@ -989,11 +989,12 @@ def positioning(panel):
 @register
 def engine3(panel, target_vol=0.55):
     """ONE3 (2026-12-29, kripto/one.py): blend + flow + 26-signal model netted in one account. Live only: one row, on the bar that closes a UTC day, else all-NaN
-    (= no rebalance). Research calls one.weights on the daily panel."""
+    (= no rebalance). Only the clock comes from `panel`; the data are the research panel plus the day just closed (one.live_panel), so the columns are the rule's own coins
+    and never enter the other strategies' panel ("no_klines" in the config, as positioning). Research calls one.weights on the daily panel."""
     from . import one
-    c = panel["close"]
-    w = pd.DataFrame(np.nan, c.index, c.columns)
-    if len(c) < 2 or c.index[-1].hour != 20:
-        return w
-    w.iloc[-1] = one.weights(panel, target_vol).iloc[-1].reindex(c.columns).fillna(0.0)
-    return w
+    idx = panel["close"].index
+    if len(idx) < 2 or idx[-1].hour != 20:
+        return pd.DataFrame(np.nan, index=idx[-1:], columns=["BTC"])
+    w = one.weights(one.live_panel(idx[-1].floor("1D")), target_vol).iloc[-1]
+    w = w[w != 0]
+    return pd.DataFrame([w.to_numpy()], index=idx[-1:], columns=w.index)
