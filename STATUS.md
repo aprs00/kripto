@@ -1,6 +1,6 @@
-HEALTH: OK — review 12-31 00:55 (started by the watchdog): two warnings checked and cleared; trader run exits 0, data fresh, collector errors=0, held_back --check 0; InSilico idle on purpose until 01-01 08:00 (written)
+HEALTH: OK — research 12-31 06:40 (gated day): nothing due today or tomorrow, held_back --check 0, health shows only the written InSilico idle note; no study, no walk-forward
 
-_Updated 2026-12-31 01:00 UTC (review). Detail: journal/2026-12-31.md._
+_Updated 2026-12-31 06:45 UTC (research, gated day). Detail: journal/2026-12-31.md._
 
 ## In plain words
 * **Nothing is broken.** The watchdog woke me for two things: (1) the split account's 30-day safety check was due: it is at -6.3 % against a stop-and-review line of -8.3 %, so it carries on (next line -9.1 % on 01-30); (2) for one busy minute right after a routine reconnect, 5.6 % of Hyperliquid trades looked mislabelled buy/sell (the alarm is 5 %); the whole of 12-30 was 1.6 % and the next minute was back under. No data lost.
@@ -9,37 +9,37 @@ _Updated 2026-12-31 01:00 UTC (review). Detail: journal/2026-12-31.md._
 * **Older main books are losing:** Hyperliquid -8.5 %, Binance -7.1 %. The funding pair is up 3.6 %. All trading is still on paper.
 * **Needs the owner:** the Claude login ends 2027-01-20. As kripto: `claude setup-token`, then save the token in ~/.config/kripto/claude_oauth_token.
 
-## Every book, best to worst (01:00 UTC 12-31, `scripts.books`)
+## Every book, best to worst (06:45 UTC 12-31, `scripts.books`)
 | book | what | start | now | result | $200 version | since | trades |
 |---|---|---|---|---|---|---|---|
-| blend | test book | $2,000 | $2,384 | +19.2% | +10.5% | 11-09 | 440 |
+| blend | test book | $2,000 | $2,388 | +19.4% | +10.2% | 11-09 | 450 |
 | delist_short@bn | test book | $2,000 | $2,207 | +10.4% | +9.0% | 11-30 | 11 |
-| fspread_hold@pair | test book | $2,000 | $2,169 | +8.4% | +6.8% | 11-12 | 260 |
-| main@pair | main book, funding pair | $1,000 | $1,036 | +3.6% | +2.4% | 11-27 | 70 |
+| fspread_hold@pair | test book | $2,000 | $2,187 | +9.3% | +7.6% | 11-12 | 260 |
+| main@pair | main book, funding pair | $1,000 | $1,039 | +3.9% | +2.6% | 11-27 | 70 |
 | delist_short6@bn | test book | $2,000 | $2,063 | +3.1% | +3.1% | 12-01 | 7 |
-| flow@bn | test book | $2,000 | $2,039 | +2.0% | +3.2% | 11-09 | 694 |
+| flow@bn | test book | $2,000 | $2,048 | +2.4% | +3.0% | 11-09 | 704 |
 | ladder40@bn | test book | $2,000 | $2,016 | +0.8% | +0.9% | 12-02 | 58 |
+| split@bn | split, Binance half | $500 | $502 | +0.4% | +3.9% | 12-01 | 285 |
 | ladder@bn | test book | $2,000 | $2,005 | +0.2% | +0.3% | 11-23 | 54 |
-| split@bn | split, Binance half | $500 | $501 | +0.1% | +3.9% | 12-01 | 272 |
 | best@bn | ladder + delisting shorts, one account | $1,000 | $1,000 | +0.0% | +0.0% | 12-29 | 0 |
 | ladder_slow@bn | test book | $2,000 | $1,999 | -0.1% | -0.1% | 12-29 | 2 |
 | ladder_target@bn | test book | $2,000 | $1,998 | -0.1% | -0.1% | 12-29 | 2 |
 | ladder_near@bn | test book | $2,000 | $1,998 | -0.1% | -0.1% | 12-29 | 2 |
-| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $995 | -0.5% | -1.2% | 12-29 | 46 |
-| engine3_30@bn | test book | $2,000 | $1,989 | -0.5% | -1.2% | 12-29 | 46 |
-| mk:main_bn | main_bn with resting orders | $1,000 | $989 | -1.1% | – | 12-03 | 155 |
-| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $980 | -2.0% | -2.3% | 12-29 | 71 |
-| engine3@bn | test book | $2,000 | $1,958 | -2.1% | -2.3% | 12-29 | 74 |
-| positioning@bn | test book | $2,000 | $1,952 | -2.4% | -3.6% | 12-22 | 284 |
-| blend_nested@bn | test book | $2,000 | $1,940 | -3.0% | -3.7% | 11-26 | 196 |
-| carry_trend@bn | test book | $2,000 | $1,915 | -4.2% | -7.3% | 11-26 | 108 |
-| blend@bn | test book | $2,000 | $1,882 | -5.9% | -1.0% | 11-09 | 219 |
-| main_bn | main book, Binance | $1,000 | $927 | -7.3% | +0.7% | 11-09 | 412 |
-| blend_nested | test book | $2,000 | $1,843 | -7.8% | -11.3% | 11-10 | 251 |
-| main | main book, Hyperliquid | $1,000 | $917 | -8.3% | -14.7% | 11-08 | 177 |
-| mk:main | main with resting orders | $1,000 | $907 | -9.3% | – | 12-03 | 118 |
-| carry@bn | test book | $2,000 | $1,754 | -12.3% | -16.2% | 11-26 | 120 |
-| split@hl | split, Hyperliquid half | $500 | $438 | -12.5% | -10.9% | 12-01 | 122 |
+| engine3_30@bn | test book | $2,000 | $1,994 | -0.3% | -1.5% | 12-29 | 46 |
+| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $996 | -0.4% | -1.5% | 12-29 | 46 |
+| mk:main_bn | main_bn with resting orders | $1,000 | $986 | -1.4% | – | 12-03 | 170 |
+| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $981 | -1.9% | -1.7% | 12-29 | 71 |
+| engine3@bn | test book | $2,000 | $1,961 | -2.0% | -1.7% | 12-29 | 74 |
+| positioning@bn | test book | $2,000 | $1,947 | -2.6% | -3.9% | 12-22 | 284 |
+| blend_nested@bn | test book | $2,000 | $1,937 | -3.1% | -3.8% | 11-26 | 201 |
+| carry_trend@bn | test book | $2,000 | $1,916 | -4.2% | -7.3% | 11-26 | 111 |
+| blend@bn | test book | $2,000 | $1,890 | -5.5% | -0.9% | 11-09 | 228 |
+| main_bn | main book, Binance | $1,000 | $925 | -7.5% | +0.4% | 11-09 | 426 |
+| blend_nested | test book | $2,000 | $1,834 | -8.3% | -11.5% | 11-10 | 259 |
+| main | main book, Hyperliquid | $1,000 | $912 | -8.8% | -14.9% | 11-08 | 183 |
+| mk:main | main with resting orders | $1,000 | $903 | -9.7% | – | 12-03 | 124 |
+| carry@bn | test book | $2,000 | $1,759 | -12.0% | -15.8% | 11-26 | 124 |
+| split@hl | split, Hyperliquid half | $500 | $433 | -13.3% | -10.9% | 12-01 | 129 |
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -70,10 +70,10 @@ positioning@bn: forward-only route (design.md 2026-12-22): confirm ends 2027-02-
 Two strategies pass every clause and trade: **ladder@bn** (resting bids inside main_bn) and **fspread_hold@pair** (main@pair). ladder40@bn fails only DSR .84 < .9 (LT40R); the new books' 'missing' rows have no walk-forward (they are combinations judged forward).
 
 ## Scoreboard
-**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 1, single backtests 75, new studies 44, commits 151. Lifecycle changes: blend@bn: retired 0.0 -> candidate 0.0; ladder_near@bn: new (candidate); ladder_slow@bn: new (candidate); ladder_target@bn: new (candidate); engine3@bn: new (candidate); engine3_30@bn: new (candidate). InSilico items closed: 26 (FEATURE 10, OPEN 10, DEAD 5, UNTESTABLE 1).
-$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.81 (10 vs 29 names), small:main@pair 1.0 (16 vs 16 names), small:main_bn 0.68 (9 vs 19 names)
+**Scoreboard, last 7 days** (scripts.scoreboard): walk-forward experiments 1, single backtests 75, new studies 44, commits 149. Lifecycle changes: blend@bn: retired 0.0 -> candidate 0.0; ladder_near@bn: new (candidate); ladder_slow@bn: new (candidate); ladder_target@bn: new (candidate); engine3@bn: new (candidate); engine3_30@bn: new (candidate). InSilico items closed: 26 (FEATURE 10, OPEN 10, DEAD 5, UNTESTABLE 1).
+$200 deployed share of the $1,000 book (scripts.twin_deployed): small:main 0.88 (10 vs 29 names), small:main@pair 1.0 (14 vs 14 names), small:main_bn 0.94 (8 vs 15 names)
 fspread review (2026-11-30): income/cost per pair-day 2.79 (review below 2.0 for 3 month-ends; streak 0), 6-m net +1.03% -> ok
-Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (28.4 d): $1,000 957.45 (-4.26 %, dd -6.9 %, disaster bound -8.3 %); $200 194.89 (-2.55 %, dd -4.3 %)
+Split BOOKS (split@hl + split@bn x1.41, one combined kill) live since 2026-12-01 (29.4 d): $1,000 935.39 (-6.46 %, dd -9.1 %, disaster bound -8.3 % on return); $200 193.02 (-3.49 %, dd -5.2 %)
 
 **My mistakes this week:** (1) 15 days lost to a sign-in outage that I logged as "owner action" five times instead of preparing the fix (now prepared). (2) The PC session and I built the same positioning book in parallel (new rule: claim before building). (7) 12-28: STATUS still named LT40-WF as next after it had run (rule added: whoever closes a 'Next' item rewrites the line).
 (3) A slipped date had no alarm (dated reads now in research/due.json). (4) 12-26: I nearly read a ladder-sleeve loss as a maker effect. (5) 12-27: a quick per-year print showed a confirm sample before its run (LTNB; the frozen confirm was run once as THE confirm).
