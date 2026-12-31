@@ -2,9 +2,9 @@
  "_note": "Dated verdicts and checks that live in backlog prose (12-24 research, process fix). scripts.health WARNs once a date has passed (same path as config 'due'). When an item is done, delete its line here in the same commit and write the verdict in findings.md. Count-based clauses (delist 20 events, ladder40 40 fills, E1H/V1E/FT5E n) stay in the retro ledgers.",
  "items": [
   {
-   "id": "split_disaster_30d",
-   "due": "2026-12-31",
-   "what": "split@hl+split@bn vs -8.3 % bound at 30 d (risk.json split_disaster); next bound -9.1 % to 01-30"
+   "id": "split_disaster_60d",
+   "due": "2027-01-30",
+   "what": "split@hl+split@bn vs -9.1 % bound at 60 d (risk.json split_disaster; SPBR may replace it 01-02); 30-d read 12-31: -6.3 %, inside -8.3 %"
   },
   {
    "id": "f2_maker_bn_500",
