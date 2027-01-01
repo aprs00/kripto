@@ -17356,6 +17356,62 @@
    "verdict": "OPEN",
    "reason": "sizing route closed: a take-profit exits only in profit so the allowed worst case is unchanged (E2d mult .99); with slots freed at the ask the 10-10 cascade refills them lower and the observed worst minute is deeper (-4.54 vs -2.73 units). LADV's halved worst minute came from not refilling freed slots. ladder_target@bn stays a flat-size forward paper book",
    "closed": "2027-01-01"
+  },
+  {
+   "id": "LTPR",
+   "prio": 1.31,
+   "group": "T",
+   "title": "ladder_target@bn expectation with honest slot refill: LADV F4's returns (5.1/5.4 %/yr) and the book's -142 bp stop were measured with slots held to the 60-min timer; the live book frees them at the ask",
+   "src": "LTP2 ltp2_a.json, research/studies/ladv.py F4, scripts.ladder_variants, findings LADV",
+   "status": "todo",
+   "due": "2027-01-01T10:49",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: F4 tp .5 with slots freed at the ask (live rule): ann %/yr, SR, mean/median bp per fill, worst minute, fills, by sample 2021-24 / 2025-26, vs the timer-slot F4 and base k30 h60 (descriptive, history seen)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: the live stop 'mean < -142 bp at 40 trades': its false-stop rate and its power under the refill distribution (bootstrap of 40-fill means from 2021-26 fills); rewrite the stop only if its false-stop rate > 5 % (disaster-only wording)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: live ladder_target@bn so far vs its replay (scripts.ladder_variants): fills, hit share at the ask vs history's .61, mean bp; a fault if hit share or fill count is outside the history's 90 % band",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
+  },
+  {
+   "id": "DLA6",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16) next pair: PL1 pump-and-crash tail filter (4 forms) and InSilico T3 spring strength after a liquidation climax (4 forms), read in full",
+   "src": "findings PL1 (11-25), InSilico T3 (11-24); backlog 16",
+   "status": "todo",
+   "due": "2027-01-01T10:49",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: PL1: which formulations, samples, the per-year failure; is the untried intraday-stop form testable now with hourly bn100 + the live watcher's rule (state the test, not a fit)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: InSilico T3: spring strength after a climax - does the ladder's live success (T1 CONFIRMED) contradict T3's DEAD, i.e. was T3 testing the same mechanism at the wrong fill (close vs resting bid)? read forms, say HOLD/REOPEN",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
