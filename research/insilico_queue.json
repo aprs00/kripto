@@ -17363,27 +17363,39 @@
    "group": "T",
    "title": "ladder_target@bn expectation with honest slot refill: LADV F4's returns (5.1/5.4 %/yr) and the book's -142 bp stop were measured with slots held to the 60-min timer; the live book frees them at the ask",
    "src": "LTP2 ltp2_a.json, research/studies/ladv.py F4, scripts.ladder_variants, findings LADV",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T10:49",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: F4 tp .5 with slots freed at the ask (live rule): ann %/yr, SR, mean/median bp per fill, worst minute, fills, by sample 2021-24 / 2025-26, vs the timer-slot F4 and base k30 h60 (descriptive, history seen)",
-     "status": "planned"
+     "status": "done",
+     "result": "refill (live slot rule) 1333 fills: 2021-24 5.6 %/yr SR 2.69, 2025-26 4.2 %/yr SR 1.28 mdd -3.7 (2025 +1.6 %) vs LADV F4 timer-slots 5.1/2.53, 5.4/2.57 and base 7.5/2.34, 11.7/2.10. Mean 67 bp, median 111, hit .61. The 35 extra cascade fills cost 2025. Expectation for ladder_target@bn: ~5 %/yr, SR ~1.3-2.7, below base in both samples",
+     "date": "2027-01-01",
+     "evidence": "ltpr_a"
     },
     {
      "id": "b",
      "what": "b: the live stop 'mean < -142 bp at 40 trades': its false-stop rate and its power under the refill distribution (bootstrap of 40-fill means from 2021-26 fills); rewrite the stop only if its false-stop rate > 5 % (disaster-only wording)",
-     "status": "planned"
+     "status": "done",
+     "result": "stop mean < -142 bp at 40 fills: bootstrap false rate .07 % (p1 of 40-fill mean -64 bp); chronological blocks 1/33 below (-150 bp, the 10-10 block): a disaster check that fires on a 10-10 repeat, false rate < 5 % -> stop kept as written",
+     "date": "2027-01-01",
+     "evidence": "ltpr_a"
     },
     {
      "id": "c",
      "what": "c: live ladder_target@bn so far vs its replay (scripts.ladder_variants): fills, hit share at the ask vs history's .61, mean bp; a fault if hit share or fill count is outside the history's 90 % band",
-     "status": "planned"
+     "status": "done",
+     "result": "live ladder_target@bn 12-29..01-01: 2 closed trades (expected ~1.9 at history's 230/yr), 1 sold at the ask (history .61, 40-trade band .48-.73 not yet applicable), mean +157 bp; ladder@bn 28, ladder40 31. No fault; too few to read",
+     "date": "2027-01-01",
+     "evidence": "ltpr_a"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "OPEN",
+   "reason": "with the live slot rule the take-profit book earns ~5.6/4.2 %/yr (SR 2.69/1.28) vs base 7.5/11.7: LADV's 2025-26 SR 2.57 and halved worst minute came from never refilling freed slots; the stop is a valid disaster check (false rate .07 %, fires on a 10-10 repeat). Book stays a flat-size forward paper book, note corrected",
+   "closed": "2027-01-01"
   },
   {
    "id": "DLA6",

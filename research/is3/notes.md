@@ -3226,3 +3226,11 @@ Unstated / where it breaks: (i) a take-profit exits only IN PROFIT, so it cannot
 Change my mind: the refill-honest observed worst under tp .5 stays <= half the base AND an argument that the allowed worst case is not reachable (none expected).
 LTP2 a (is3_ltp2.py, ltp2_a.json): base worst open minute -2.73 units (10-10-2025); tp .5 LADV timer slots -1.25 but slots freed at the ask (live rule) -4.54 (8 open, refilled lower in the cascade);
  tp 1.0 = base. Max size multiplier E2d .99, observed 1.11, single fill 2.94 -> no x1.5. LADV F4 "-4.1 %" was a slot-model artifact. b, c skipped. CLOSED DEAD (for sizing; tp .5 returns were already below base).
+
+## LTPR ladder_target@bn expectation with honest slot refill (think-through 10:5x UTC 01-01, before any run)
+No chat records (from LTP2). LADV F4 held slots to the 60-min timer; live ladder_target@bn frees them at the ask, so it takes MORE fills (1333 vs 1298 in 2021-26), the extra ones
+ later in the same cascades (deeper entries, often the best fills, but also the 10-10 tail). Expectation for the book and its stop (-142 bp mean at 40 trades) were set on the wrong model.
+Unstated: (i) the extra fills come only in cascades (slots full), so they are correlated with the worst minute; (ii) per-fill net of a tp fill is capped at .5 x depth - 4 bp, the timer ones carry the tail.
+Change my mind: refill ann within +-10 % of F4's 5.1/5.4 -> expectation unchanged, record it; stop's false rate > 5 % -> rewrite as disaster-only.
+LTPR (is3_ltpr.py, ltpr_a.json): live slot rule -> ladder_target 5.6/4.2 %/yr SR 2.69/1.28 (LADV F4 said 5.1/5.4, 2.53/2.57), base 7.5/11.7. 2025 +1.6 %: the 35 extra cascade fills. Stop -142@40: false .07 % boot,
+ 1/33 chrono blocks (10-10). Live 2 trades in 3 d = expected. strategies.json note corrected. CLOSED OPEN.

@@ -305,7 +305,7 @@
       "new_fills_per_minute_cap": 5,
       "take_profit": 0.5
     },
-    "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Resting sell order at half the bid depth above the entry, else the 60-minute timer (InSilico tg:226-230). One lever changed against ladder@bn, flat .029. History (seen before, not a test): SR 2.53 / 2.57 vs 2.34 / 2.10, about half the return, worst open minute -4.1 vs -9.0 % at .033. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
+    "note": "LADV forward paper book (interactive 2026-12-29, owner asked for several ladder variations; research/studies/ladv.py, findings LADV). Resting sell order at half the bid depth above the entry, else the 60-minute timer (InSilico tg:226-230). One lever changed against ladder@bn, flat .029. History (seen before, not a test), corrected by LTPR 2027-01-01 for the live slot rule (slots freed at the ask): 5.6 / 4.2 %/yr, SR 2.69 / 1.28 vs base 7.5 / 11.7, 2.34 / 2.10; worst open minute -15.0 vs -9.0 % at .033 (LTP2: freed slots refill lower in the 10-10 cascade). LADV's SR 2.57 / -4.1 % held slots to the timer. Purpose: live evidence side by side. Disaster stop: mean net/fill < -142 bp at 40 fills (LDF). No main-book money without the design.md gate."
   },
   "engine3@bn": {
     "strategy": "engine3",
