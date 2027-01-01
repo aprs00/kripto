@@ -12,9 +12,11 @@ quoted = the first (m - open) ranks of 1..20 not held; a fill is kept if its ran
 Samples: 2021-24 and 2025-26 (both SEEN by earlier ladder work: a pass earns a forward paper book, never main money).
 PASS (per arm) if in BOTH samples: ann% >= 1.15 x base, SR >= base - .05, and worst open minute (% of equity, all open fills' 1-min lows) not deeper than base;
 plus single fill: -82.5 % x s >= -8 %. If several pass, the smallest m that passes is reported as the candidate (the least breadth lost is not the point; the bound is).
+Form d (added after a failed, 01-01): quote the LOWEST (m - open) free ranks instead (m 5, 6), same size and PASS rule: `... is3_lsq d` -> research/is3/lsq_d.json
   PYTHONPATH=. nice -n 19 .venv/bin/python -m research.studies.is3_lsq -> research/is3/lsq_a.json
 """
 import json
+import sys
 
 import numpy as np
 import pandas as pd
@@ -25,7 +27,7 @@ from research.studies import ladv as LV
 BASE, ARMS = .033, (3, 4, 5, 6)
 
 
-def strict(t, m):
+def strict(t, m, low=False):
     """t sorted by time, rank. Kept rows under quoting only the top (m - open) non-held ranks."""
     open_, keep = [], []                     # (exit time, rank)
     for tm, g in t.groupby("time", sort=True):
@@ -34,7 +36,7 @@ def strict(t, m):
         if free <= 0:
             continue
         held = {r for _, r in open_}
-        quoted = [r for r in range(1, 21) if r not in held][:free]
+        quoted = [r for r in (range(20, 0, -1) if low else range(1, 21)) if r not in held][:free]
         k = g[g["rank"].isin(quoted)].drop_duplicates("rank")
         if len(k):
             keep.append(k)
@@ -60,9 +62,10 @@ def main():
     b = LV.keep(t, 60)
     w, n = worst(b, lo, BASE)
     out["base"] = {**LV.row(LV.daily(b.time, net(b)) * BASE, w, len(b)), "size": BASE, "n_max_open": n, "mean_bp": round(float(net(b).mean()) * 1e4, 1)}
-    for m in ARMS:
+    low = sys.argv[1:] == ["d"]
+    for m in ((5, 6) if low else ARMS):
         s = BASE * 9 / m
-        f = strict(t, m)
+        f = strict(t, m, low)
         w, n = worst(f, lo, s)
         r = {**LV.row(LV.daily(f.time, net(f)) * s, w, len(f)), "size": round(s, 4), "n_max_open": n, "mean_bp": round(float(net(f).mean()) * 1e4, 1),
              "single_fill_worst%": round(-82.5 * s, 1)}
@@ -73,7 +76,7 @@ def main():
     for k, r in out.items():
         print(f"{k:5s}", " | ".join(f"{s} {r[s]['ann%']:5.1f}%/y SR {r[s]['SR']:5.2f} dd {r[s]['mdd%']:5.1f}" for s in LV.SMP),
               f"| worst {r['worst_open_minute%']:6.1f} n_max {r['n_max_open']} | fills {r['fills']} mean {r['mean_bp']} | size {r['size']}", r.get("PASS", ""), r["by_year%"])
-    json.dump(out, open("research/is3/lsq_a.json", "w"), indent=1)
+    json.dump(out, open(f"research/is3/lsq_{'d' if low else 'a'}.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

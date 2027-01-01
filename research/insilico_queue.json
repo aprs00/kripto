@@ -17523,14 +17523,17 @@
    "group": "T",
    "title": "ladder strict quoting: rest bids only on the top (m - open) ranked coins so at most m fills can ever be open, size x 9/m at the SAME E2d bound (findings LFL: 'the bound pays for 9 open, the book usually holds 1-2')",
    "src": "ladder.py SLOTS comment (batch not bounded), LE2/LFL E2d, LTP2/LTPR slot lessons, ladv.py fills",
-   "status": "todo",
+   "status": "wip",
    "due": "2027-01-01T11:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: prereg first (docstring), then on seen 2021-24 / 2025-26: m = 3,4,5,6 vs live rule (cap 5/min, 5 slots, 9 allowed): fills kept, ann %/yr, SR, mdd, worst open minute in % of equity at size .033 x 9/m; PASS = ann >= 1.15 x base in BOTH samples, SR >= base - .05, worst minute no deeper",
-     "status": "planned"
+     "status": "done",
+     "result": "strict quoting of the top (m - open) ranks, size .033 x 9/m: m3/4/5/6 ann 0.4/2.0/3.4/4.6 (2021-24) and -0.1/-0.1/1.0/2.3 (2025-26) vs base 7.5/11.7 %/yr; mean net/fill 7/36/66/88 vs 116 bp; worst minute -4.3..-6.2 vs -9.0 %. Monotone in m: the most liquid ranks barely pay, the edge is breadth (ranks 6-20). FAIL all arms",
+     "date": "2027-01-01",
+     "evidence": "lsq_a"
     },
     {
      "id": "b",

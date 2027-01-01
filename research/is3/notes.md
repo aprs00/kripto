@@ -3250,3 +3250,8 @@ CFW (is3_cfw.py, is3_cfw_v1.py, cfw_a/a2.json): fapi fetch = refreshed bnall exa
  Residual = lots: BTC step .001 ~ $49 < $50 min -> conquer@bn never holds its $60 BTC. Fix: one_refit archives each fit in state/one_beta/<asof>.json (+ test). CLOSED FEATURE.
  Lesson: a targets row is the LAST computation of its bar, not what traded; a monthly refit inside the bar's steps makes them differ. Replays read fills + the archived fit.
 DLA7 (dla7.json): funding_contra HOLD (4 forms, carry not price); fspread continuous HOLD (turnover); live fspread_hold fees 5.7 % of its funding -> no maker test. CLOSED DEAD.
+
+## LSQ ladder strict quoting (think-through 11:1x UTC 01-01, before any run; rule in is3_lsq.py docstring, committed)
+No chat records (from LTP2/LFL). E2d pays for 9 open, the book holds 1-2. Quoting only the top (m - open) non-held ranks makes m a hard cap -> size 9/m. Unstated: (i) the quoted
+ top ranks are the most liquid, older coins (LCON: +60-80 bp/fill, below the young windfall), so per-fill net falls; (ii) in a cascade the strict rule stops at m while the live one
+ keeps buying lower (LTPR: those refills hurt in 2025), so the tail could even improve; (iii) empty-book minutes quote only m coins, losing most rank 6-20 fills. Change my mind: any m passes.
