@@ -17654,6 +17654,34 @@
    "verdict": "OPEN",
    "reason": "HL ladder forward: 2 of 5 flush days (12-27 +, 12-29 two losses), mean -45 bp / median +91 on 6 fills: no build trigger; feed whole; confirm read stays 01-15",
    "closed": "2027-01-01"
+  },
+  {
+   "id": "DLA8",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16) next pair: T8R market-regime filters for the live BN books (6 states x 3 books) and LV3 lowvol by idiosyncratic vol (with LV1: 7 forms), read in full",
+   "src": "findings T8R (11-27), LV3 (11-27); backlog 16",
+   "status": "todo",
+   "due": "2027-01-01T11:13",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: T8R: forms, samples, the diagnosis; is a regime filter for the LEAD books (engine3 in conquer) untested and cheap (state it, no fit: the 2021-26 history is spent for engine3)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: LV3: forms and why dead; any route as a filter for a book that trades (HL main lowvol leg)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdicts HOLD/REOPEN, audit marks, backlog 16 next pair",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
