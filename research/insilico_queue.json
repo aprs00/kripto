@@ -13246,28 +13246,39 @@
    "group": "T",
    "title": "fspread_hold@pair month-end review ratio for 2026-12 (FSCP rule: REVIEW when income/cost per pair-day < 2 at 3 consecutive month-ends, or 6-m net <= 0)",
    "src": "backlog FSCR; FSCM 12-01 (research/is3/fscm_b.json)",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-04T06:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: python -m research.studies.is3_fscp after the Sunday bnall refresh (pair panel through 12-31): 12-31 ratio, streak, 6-m net; scripts.fspread_review line",
-     "status": "planned"
+     "status": "done",
+     "result": "pair panel already ends 12-31 (bnall nightly top-up; run 3 d early): ratio 07..12 = 2.90/2.30/2.02/1.74/2.57/11.36 (monthly income/cost), streak 0, 6-m net +9.40 %, Dec net +8.2 %; top-5 |spread| .69 vs .11-.16 before -> ok, no review",
+     "date": "2027-01-01",
+     "evidence": "fscp_ab"
     },
     {
      "id": "b",
      "what": "b: python -m research.studies.is3_fscm_b with the December common days: live vs backtest income/cost and per pair-day (live held ~40 % more pair-days in Nov: is that still so, and why: universe or band)",
-     "status": "planned"
+     "status": "done",
+     "result": "50 common days 11-12..12-31: live funding 8.39 % of book vs backtest 8.17, cost .67 vs .54 %, income/cost 12.6 vs 15.2, pair-days 380 vs 307 (+24 %, as in Nov: universe/band). Live 50 d: +8.6 % (funding $168, fees $9.6, price +$18.8, price vol 7 %). Concentration: INIT@hl $150 of ~$160 funding since 12-20 = one coin's HL funding spike",
+     "date": "2027-01-01",
+     "evidence": "fscm_b"
     },
     {
      "id": "c",
      "what": "c: if the ratio is < 2.5 at 12-31: the backlog FSCR opportunity-cost question in numbers (fspread's share of main@pair vs the same capital in main_bn's mix, trailing 6 m), written as a recommendation for the next research session",
-     "status": "planned"
+     "status": "skipped",
+     "result": "ratio 11.36 >= 2.5: the opportunity-cost question does not arise this month",
+     "date": "2027-01-01"
     }
    ],
    "added": "2026-12-01",
-   "defer_why": "needs the pair panel through 12-31 (bnall refresh Sun 01-03)"
+   "defer_why": "needs the pair panel through 12-31 (bnall refresh Sun 01-03)",
+   "verdict": "OPEN",
+   "reason": "December month-end: no FSCP review (ratio 11.36, 6-m net +9.4 %); live tracks the replay (funding 8.39 vs 8.17 % of book); December's income is one coin (INIT), so read it as one event, not a revived edge",
+   "closed": "2027-01-01"
   },
   {
    "id": "DQB2",

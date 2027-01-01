@@ -499,6 +499,7 @@ for non-directional books (fspread) or once HL 1h history (kept nightly; HL serv
 - Decaying: net 21 / 19 / 6 / 1.9 % by year 2023–26 (funding 22 / 20 / 9.5 / 6.6 %); ~⅓ of P&L is premium convergence. Unseen 2023-05..2024-06 replication SR 14.2 (FC1C c).
 - Live price-P&L vol ~3× the backtest (X1V: the backtest's own vol on those days); at live-like vol SR ≈ 1.5–2.
 - Two accounts, not one (X1c/X1d): gross 2.0 gets liquidated in cascades; deployable gross 1.0 ≈ +4–5 %/yr before costs (~$40/yr on $1,000); trades in main@pair at alloc 0.5.
+- FSCM2 (01-01): Dec 2026 month-end ratio 11.36 (Aug-Oct 2.02/1.74/2.57), 6-m net +9.4 %; live 50 d +8.6 % on $2,000 (funding 8.39 vs replay 8.17 %), but INIT@hl alone paid $150 of ~$160 since 12-20: one event.
 - Full detail: research/is3/fspread_summary.md.
 
 ### L1 hourly horizon: Binance → HL lead-lag and 1h reversal (library N4; descriptive kill test, no backtest, 2026-11-10) → DEAD at taker costs (audited 2026-12-27: holds)

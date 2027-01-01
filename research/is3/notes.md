@@ -3261,3 +3261,7 @@ LSQ (is3_lsq.py, lsq_a/lsq_d.json): top-(m-open) quoting m3-6 0.4-4.6 / -0.1-2.3
 ## LOT conquer lot/min loss (think-through 11:1x UTC 01-01, before the run): CFW found BTC never opens in conquer@bn; question = how much gross and return the lots cost at $1,000. Change my mind: SR loss > .1.
 LOT (is3_lot.py, lot_ab.json): 12-31 lost gross 9.3 / 9.6 % (BTC); 365 d mean 4.1 / 8.7 % (p90 6.7 / 14.4); SR 1.84->1.83, 1.95->2.00, ann 142.7->139.8, 72.1->72.7. Noise on return; no rule change. CLOSED FEATURE.
 HLLF2 (hll3_fwd2.json): forward 6 fills / 2 flush days (12-27 4/4 +; 12-29 HYPE -294, LIT -474), mean -45 median +91; trigger 2/5 not met; feed 5760/5760 min. CLOSED OPEN.
+
+## FSCM2 fspread month-end 2026-12 (mechanical, 11:1x UTC 01-01, no chat records; pair panel ended 12-31 already, run 3 d before its due)
+FSCM2 (fscp_ab.json, fscm_b.json): ratio Dec 11.36 (Jul-Nov 2.90/2.30/2.02/1.74/2.57), streak 0, 6-m net +9.4 %; live 50 d funding 8.39 vs bt 8.17 % of book, +8.6 % live; INIT@hl = $150 of ~$160
+ Dec funding (one coin's HL funding spike). CLOSED OPEN; next month-end 01-31. Note: Aug-Oct ratios 2.02/1.74 were near the 2.0 line; December is one event.
