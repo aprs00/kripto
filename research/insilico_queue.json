@@ -17735,5 +17735,9 @@
    "reason": "ladder sleeves in conquer@bn, conquer2@bn and best@bn take the source ladder's fills at the configured sizes, same minutes and exits (3 events); no fault",
    "closed": "2027-01-01"
   }
- ]
+ ],
+ "idle_ok": {
+  "until": "2027-01-03T10:00:00Z",
+  "why": "review 01-01 17:40: 12 items closed today (ladder/conquer/dead-list audits); everything money-relevant is dated and belongs to research/retro sessions (F2 BN maker verdict + split bounds 01-02, SELX retro 01-03, conquer first week 01-05). More audits now = usage spent on studies, not money (owner 11-30). Retro 01-03 refills from its ledgers."
+ }
 }

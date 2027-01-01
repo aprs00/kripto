@@ -1,10 +1,10 @@
-HEALTH: OK — review 01-01 08:25: trader, watcher, collectors and ladder all running, no errors; InSilico queue refilled (LTP2)
+HEALTH: OK — review 01-01 17:40 (watchdog call): trader, watcher, collectors and ladder all running, no errors; research slot idle on purpose until 01-03
 
-_Updated 2027-01-01 08:35 UTC (daily review). Detail: journal/2027-01-01.md._
+_Updated 2027-01-01 17:45 UTC (extra review, called by the watchdog). Detail: journal/2027-01-01.md._
 
 ## In plain words
 * **Nothing is broken.** Every hourly trade run succeeded, data is fresh, the Hyperliquid account-positions collector ran at 08:19 with no errors, no ERROR events in 25 h, disk 76 % used.
-* **Fixed today:** the 2-hourly research slot had no work due, so it was idle. I queued one ladder item (LTP2: can the take-profit ladder run at about twice the size without breaking the worst-case loss limit?).
+* **Research slot:** 12 checks were finished today (ladder, the new conquer accounts, old dead ideas). Nothing else worth the budget can be tested before the dated verdicts, so I left the 2-hourly slot idle on purpose until the Sunday review (01-03) instead of paying for more audits.
 * **The two new accounts after 3 days:** `conquer2@bn` (the one to watch) -0.7 %, `conquer@bn` (high risk) -3.3 %. Too early to mean anything; the first check against a replay is on 01-05.
 * **What these accounts can honestly earn:** conquer about +47 % in a middle year (1 year in 5 loses), conquer2 about +41 % (1 year in 8 loses), if the future keeps half of the past. Low-risk `best@bn` about 5 % a year (+0.1 % so far, one ladder trade). Live paper over a few months checks that the accounts trade like their tests; it cannot prove the profit.
 * **Older main books are losing:** Hyperliquid -8.4 %, Binance -7.8 %. The funding pair is up 3.6 %. All trading is still on paper.
