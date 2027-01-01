@@ -17516,6 +17516,62 @@
    "verdict": "DEAD",
    "reason": "audit: funding_contra's four forms incl. the venue gap are carry, not price; fspread's spread-following weights die on turnover and the live hold form pays fees of only 5.7 % of its funding, so no maker form is worth a test",
    "closed": "2027-01-01"
+  },
+  {
+   "id": "LSQ",
+   "prio": 1.28,
+   "group": "T",
+   "title": "ladder strict quoting: rest bids only on the top (m - open) ranked coins so at most m fills can ever be open, size x 9/m at the SAME E2d bound (findings LFL: 'the bound pays for 9 open, the book usually holds 1-2')",
+   "src": "ladder.py SLOTS comment (batch not bounded), LE2/LFL E2d, LTP2/LTPR slot lessons, ladv.py fills",
+   "status": "todo",
+   "due": "2027-01-01T11:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: prereg first (docstring), then on seen 2021-24 / 2025-26: m = 3,4,5,6 vs live rule (cap 5/min, 5 slots, 9 allowed): fills kept, ann %/yr, SR, mdd, worst open minute in % of equity at size .033 x 9/m; PASS = ann >= 1.15 x base in BOTH samples, SR >= base - .05, worst minute no deeper",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: if a passes: dose-response across m and by-year; the single-fill clause at size .033 x 9/m (-82.5 % x s >= -8 %?) and ranks lost (which coins the rule never quotes)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if b passes: forward paper shadow book spec (no main money, history spent) + disaster stop with its false rate; else close with the reason",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
+  },
+  {
+   "id": "LOT",
+   "prio": 2.2,
+   "group": "T",
+   "title": "Binance lot/min-order loss in the conquer books at $1,000 (CFW: BTC step .001 ~ $49 < $50 min, conquer@bn never holds its $60 BTC; held vs target corr .967)",
+   "src": "CFW cfw_a.json, paper.rebalance, paper.effective_min, SMEF",
+   "status": "todo",
+   "due": "2027-01-01T11:06",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: on the 12-31 targets of engine3@bn / engine3_30@bn at $1,000: share of target gross that cannot be held (effective minimum step x price and $5/$50/$20 minima, nearest-lot rounding), by coin",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: the same over the backtest's last 365 days (one.weights on bnall): mean lost gross and the replay SR with vs without the live minima (research.effective_minima) at $1,000",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if lost gross > 5 % or SR loss > .1: propose a rounding rule (round to the nearer tradeable lot incl. up) with the same-commit tracker change; else record 'rounding noise' and close",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
