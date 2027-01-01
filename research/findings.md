@@ -1791,7 +1791,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 - F1 thirds sold at 15/60/240 min SR 2.89/1.98 vs base 2.80/1.98; F2 thirds bid at k 20/30/40 2.97/1.79; F3 all nine 3.19/1.93: better 2021-24, not 2025-26 -> FAIL.
 - F4 take-profit (InSilico tg:226-230; late fills) at .5 x bid depth: SR 2.53/2.57 vs 2.34/2.10, worst minute -4.1 vs -9.0 %, but 5.1/5.4 vs 7.5/11.7 %/yr -> FAIL on return. .25: 1.8/1.5 %/yr; 1.0: 6.9/7.6.
 - Live since 2026-12-29 17:34Z, flat .029, no main money: ladder_near@bn (k20), ladder_slow@bn (240 min), ladder_target@bn (take-profit .5). Read with scripts.ladder_variants; stop mean < -142 bp at 40 trades.
-- Untried: the take-profit at about twice the size (same observed worst minute); needs its own full-book bound first, and a forward judge because the history is spent.
+- LTP2 (01-01, is3_ltp2.py): take-profit at 2x size does NOT fit: with slots freed at the ask (live rule) 10-10-2025 refills them lower, worst minute -4.54 vs base -2.73 units; E2d mult .99. F4's -4.1 % was a no-refill artifact.
 
 ### BEST1 ladder@bn + delist_short6@bn in one Binance account (2026-12-29 PC interactive, research/studies/best1.py, prereg bbb6287, not registered; both histories seen, the combination not) → PASS (paper book best@bn)
 - 2024-26, live sizes (delisting short cut to the 4.7 % name cap): 24.1 %/yr, SR 2.75, booked mdd -2.6 % vs ladder alone 15.5, 2.12, -2.6; halves 12.9 / 30.7 vs 8.3 / 19.7 %/yr; corr .007; 30 of 34 months up. 60 delistings, 77 % won.

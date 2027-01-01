@@ -3217,3 +3217,12 @@ No chat records (from LCON). LT40R: top-40 grid avg 2.60 vs top-20 2.19, DSR .84
  cap 5/min by rank means 21-40 fill only when 1-20 leave room. Change my mind: ranks 21-40 old coins earn >= top-20 old coins per fill in both samples -> breadth, not windfall.
 LCON40 (is3_lcon40.py, lcon40.json): top-40 cap-5 SR 2.37/3.09 vs top-20 2.89/2.23; ex-top-3 coins 2.00/3.23. Ranks 21-40 OLD coins +64/+145 bp/fill (t 2.1/3.3) >= top-20 old +57/+75:
  breadth, not windfall. LT40S live 25/28 fills old coins. CLOSED OPEN (supports the forward LT40S; gate unchanged).
+
+## LTP2 ladder take-profit at ~2x size (think-through 10:5x UTC 01-01, before any run)
+No chat records (refill from LADV F4: tp .5 worst minute -4.1 vs -9.0 %, ann 5.1/5.4 vs 7.5/11.7). Idea: a resting ask halves the observed worst minute, so orders could be ~2x at the same bound.
+Unstated / where it breaks: (i) a take-profit exits only IN PROFIT, so it cannot help a fill that never bounces; the E2d worst case (n allowed open x W fresh-fill loss) is reachable
+ under both rules -> the ALLOWED bound is unchanged by construction; (ii) LADV F4 kept slots at the 60-min timer, so slots freed by the ask were never refilled: the -4.1 % is
+ optimistic; with refill, more fills enter the same cascade lower down; (iii) at 2x the single-fill clause (-82.5 % x s) must also hold.
+Change my mind: the refill-honest observed worst under tp .5 stays <= half the base AND an argument that the allowed worst case is not reachable (none expected).
+LTP2 a (is3_ltp2.py, ltp2_a.json): base worst open minute -2.73 units (10-10-2025); tp .5 LADV timer slots -1.25 but slots freed at the ask (live rule) -4.54 (8 open, refilled lower in the cascade);
+ tp 1.0 = base. Max size multiplier E2d .99, observed 1.11, single fill 2.94 -> no x1.5. LADV F4 "-4.1 %" was a slot-model artifact. b, c skipped. CLOSED DEAD (for sizing; tp .5 returns were already below base).

@@ -433,3 +433,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * FEED: fee discounts (Hyperliquid referral/staking, Binance BNB) would save under $2 a year per book; live fees are only about 1-2 % of equity a year in total.
 * FEED: fee discounts (Hyperliquid referral/staking, Binance BNB) would save under $2 a year per book; live fees are only about 1-2 % of equity a year in total.
 * LCON40: the wider top-40 ladder's extra profit is spread across many established coins, not a few lucky young ones; it supports keeping the top-40 ladder running forward.
+* LTP2: the take-profit ladder cannot be run at double size: once an order is sold at its target, the same crash fills the freed slot lower down, so the worst minute gets deeper (-15 % vs -9 % of the account at today's sizes), not shallower. Sizes stay.

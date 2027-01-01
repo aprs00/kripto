@@ -17325,27 +17325,37 @@
    "group": "T",
    "title": "ladder take-profit at ~2x size (LADV untried form): full-book worst-case bound first, then the forward clause's power, then decide a forward paper book or close",
    "src": "research/studies/ladv.py, research/is3/ladv.json (F4 tp .5: worst minute -4.1 vs -9.0 %, 5.1/5.4 vs 7.5/11.7 %/yr), lfl.py E2d bound, is3_le2.form_a, is3_fjp.py; backlog track 1 item 0",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T08:00",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: bound only (no returns): with the F4 take-profit at .5 and 1.0 x bid depth, size x1.5/x2/x2.5: worst-minute mark of all open fills on the venue (E2d: sum s_i x worst x 1.5 <= .25) and the single-fill clause, against the worst OBSERVED minute x the exposure the rule allows (standing lesson LE2/LE4); report the max size multiplier that fits",
-     "status": "todo"
+     "status": "done",
+     "result": "1298-1333 late k30 fills, 5 slots cap 5/min: base worst open minute -2.73 units (10-10-2025, -9.0 % at .033); tp .5 with LADV's timer slots -1.25 units but with slots freed at the ask (live rule) -4.54 units (-15.0 %, 8 open, cascade refills lower); tp 1.0 = base. Max size multiplier: E2d .99-1.01, observed-units 1.11 (refill), single fill 2.94 -> no x1.5 fits. LADV F4's -4.1 % was a slot-model artifact. DEAD for sizing",
+     "date": "2027-01-01",
+     "evidence": "ltp2_a"
     },
     {
      "id": "b",
      "what": "b: if some multiplier >= 1.5 fits: ann %/yr and SR at that size from ladv's seen history (descriptive only, history spent) vs base ladder40 and ladder_target@bn; gain must be >= 1.2x base ann at no deeper bound, else close",
-     "status": "todo"
+     "status": "skipped",
+     "result": "a: no multiplier >= 1.5 fits the bound",
+     "date": "2027-01-01"
     },
     {
      "id": "c",
      "what": "c: if b passes: forward clause's power from the daily difference series (is3_fjp method): P(fail by luck) and MDE at 40/80 trades; write a disaster-only stop if power is low; decide (paper shadow book at flat size, no main money) or close with the reason",
-     "status": "todo"
+     "status": "skipped",
+     "result": "a: no multiplier >= 1.5 fits the bound",
+     "date": "2027-01-01"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "OPEN",
+   "reason": "sizing route closed: a take-profit exits only in profit so the allowed worst case is unchanged (E2d mult .99); with slots freed at the ask the 10-10 cascade refills them lower and the observed worst minute is deeper (-4.54 vs -2.73 units). LADV's halved worst minute came from not refilling freed slots. ladder_target@bn stays a flat-size forward paper book",
+   "closed": "2027-01-01"
   }
  ]
 }
