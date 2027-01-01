@@ -689,6 +689,7 @@ First run was wrong (ffill across days-long collection gaps when a coin leaves t
 Re-run `--confirm` at ≥ 60 days (≈ 2027-01-15); kill if HL-only fills stay < ⅓ of fills or confirm median ≤ 0.
 12-02 confirm so far (11-28..12-02, --no-bn): 8 fills on 2 days, 6 of them in ONE minute (11-29 08:22 flush), median +23.6 bp, mean −394 (WLFI −33 % in the hour after its fill). Accruing; no verdict.
 HLL3 (12-22 insilico, is3_hll3.py, hll3_a.json): to 12-20 all-coin n 59 mean −69; causal HL top-20 (the T1 form, stated before the run) n 18 / 6 days mean +123 median +43, + in every period (unseen 12-03.. +155, n 12 / 3 d); rank > 20 −154. Fill minutes = the Binance ladder's: transfer check. Prereg HLL3_top20_hl_ladder from 12-23.
+Forward recount 01-01 (HLLF2, hll3_fwd2.json): 6 fills / 2 flush days (12-27 4/4 +; 12-29 HYPE -294, LIT -474 bp), mean -45, median +91; build trigger 2/5, not met; feed whole. Read 01-15.
 
 ### T5b Binance positioning metrics as daily cross-sectional signals (2026-11-27, research/studies/t5b_positioning.py + t5b_diag.py, descriptive) → F3 DEAD 2026-11-28 (three forms failed: stand-alone, long filter, short filter T5D; noise)
 - Explore 2023 (top 60): retail crowding (F1) and top-minus-retail (F2) |IC| < .02: fail. F3 (OI built against the 3-d move) 1d IC .034, t 3.9: rising OI in losers bounces, in winners fades.

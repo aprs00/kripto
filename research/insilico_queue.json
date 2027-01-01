@@ -17610,27 +17610,39 @@
    "group": "T",
    "title": "HL ladder forward recount 5 days on (HLLF 12-28: 1 forward flush day, build trigger 5 days projected ~01-23): does the trigger come earlier, and is the feed whole",
    "src": "HLLF hll3_fwd.json, is3_hll3.py, research/is3/hll3_a.json prereg, HLLB build spec; backlog track 1 #2",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T11:09",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: rerun is3_hll3 (forward >= 12-23 top-20): fills, distinct flush days, mean/median net, worst; data must be < 2 h old",
-     "status": "planned"
+     "status": "done",
+     "result": "hll3_fwd2.json (data to 12-31 23:00): forward >= 12-23 top-20: 6 fills on 2 flush days: 12-27 4/4 + (+71..+170 bp), 12-29 17:43 HYPE -294, LIT -474; mean -45.5, median +91, hit .67, day t -.22. Too few to read (per-fill sd ~1,000 bp)",
+     "date": "2027-01-01",
+     "evidence": "hll3_fwd2"
     },
     {
      "id": "b",
      "what": "b: HLLB trigger (5 forward flush days, positive) met? yes -> write the build step for the next research session in backlog + due.json; no -> re-project the date",
-     "status": "planned"
+     "status": "done",
+     "result": "trigger (5 forward flush days, positive) 2/5 and currently negative: not met. Rate 2 days / 9 d -> 5 days ~01-13..01-23; the HLL3 confirm read stays 01-15 (due.json hll1_confirm). No build",
+     "date": "2027-01-01",
+     "evidence": "hll3_fwd2"
     },
     {
      "id": "c",
      "what": "c: flow feed since 12-28: disconnects, longest gap, service restarts, coin-minute share (holes would drop fills silently)",
-     "status": "planned"
+     "status": "done",
+     "result": "flow feed 12-28..12-31: 5760/5760 any-coin minutes, longest gap 0, BTC/ETH/HYPE 1.00, LIT .994; reconnects 243 -> 279 (36 in 4 d), kripto-flow restarts 0 since 12-01: no holes",
+     "date": "2027-01-01",
+     "evidence": "hll3_fwd2"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "OPEN",
+   "reason": "HL ladder forward: 2 of 5 flush days (12-27 +, 12-29 two losses), mean -45 bp / median +91 on 6 fills: no build trigger; feed whole; confirm read stays 01-15",
+   "closed": "2027-01-01"
   }
  ]
 }
