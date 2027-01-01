@@ -17661,27 +17661,39 @@
    "group": "T",
    "title": "Dead-list audit (backlog 16) next pair: T8R market-regime filters for the live BN books (6 states x 3 books) and LV3 lowvol by idiosyncratic vol (with LV1: 7 forms), read in full",
    "src": "findings T8R (11-27), LV3 (11-27); backlog 16",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T11:13",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: T8R: forms, samples, the diagnosis; is a regime filter for the LEAD books (engine3 in conquer) untested and cheap (state it, no fit: the 2021-26 history is spent for engine3)",
-     "status": "planned"
+     "status": "done",
+     "result": "T8R read in full: 6 lagged states x 3 books, prereg best cell dSR 0.00 (66th pct of random masks), 2022 -0.27; vol targeting absorbs the regime. For the lead books: engine3 already vol-targets and its history is spent (no variants) -> HOLD DEAD, no run",
+     "date": "2027-01-01",
+     "evidence": "dla8"
     },
     {
      "id": "b",
      "what": "b: LV3: forms and why dead; any route as a filter for a book that trades (HL main lowvol leg)",
-     "status": "planned"
+     "status": "done",
+     "result": "LV3 read in full: 7 forms with LV1; median -69..-90 bp but mean +11 bp on the high-idio short (right tail pays back); HL main's lowvol works through its universe (LVH), no filter route -> HOLD DEAD",
+     "date": "2027-01-01",
+     "evidence": "dla8"
     },
     {
      "id": "c",
      "what": "c: verdicts HOLD/REOPEN, audit marks, backlog 16 next pair",
-     "status": "planned"
+     "status": "done",
+     "result": "audit marks on T8R and LV3 (Index + headers); backlog 16 next pair: FSM fspread maker legs and HFY",
+     "date": "2027-01-01",
+     "evidence": "dla8"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "DEAD",
+   "reason": "audit: T8R's regime filters add nothing once books are vol-targeted and engine3's history is spent; LV3's lowvol short loses to the right tail in 7 forms; both diagnoses hold",
+   "closed": "2027-01-01"
   },
   {
    "id": "LCB",

@@ -97,8 +97,8 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - T9D post-only orders for PRB2's slow legs (backlog T9c, library N15; 2026-11-28 insilico, research/studies/is3_t9d.py, not registered) → OPEN (~+1 %/yr on HL, nothing on…
 - T9B alpha-decay of the daily books' target changes (library N8; 2026-11-27 insilico, research/studies/is3_t9b.py, not registered) → DEAD (late runs cost ~nothing)
 - L6V range / HAR vol forecasts for vol targeting (library N6; 2026-11-27 insilico, research/studies/is3_l6v.py, not registered) → OPEN (small, consistent risk gain)
-- T8R market-regime filters for the live BN books (backlog T8; 2026-11-27 insilico, research/studies/is3_t8r.py, F0 harness, not registered) → DEAD (6 states × 3 books)
-- LV3 lowvol by idiosyncratic (BTC-residual) vol (LV1 b; 2026-11-27 insilico, research/studies/is3_lv3.py, not registered) → DEAD (with LV1: 7 forms)
+- T8R market-regime filters for the live BN books (backlog T8; 2026-11-27 insilico, research/studies/is3_t8r.py, F0 harness, not registered) → DEAD (6 states × 3 books) (a…
+- LV3 lowvol by idiosyncratic (BTC-residual) vol (LV1 b; 2026-11-27 insilico, research/studies/is3_lv3.py, not registered) → DEAD (with LV1: 7 forms) (audited 2027-01-01: …
 - LSF listing_short squeezed-tail exit (from LS1; 2026-11-27 insilico, research/studies/is3_lsf.py, F0, not registered) → OPEN (reversed; nothing to change)
 - FSM fspread_hold with maker legs (T9 revisit for a non-directional book; 2026-11-27 insilico, research/studies/is3_fsm.py) → DEAD
 - X1H fspread_hold churn and a wider exit band (from X1C; 2026-11-27 insilico, research/studies/is3_x1h.py, not registered) → OPEN (under the bar)
@@ -893,12 +893,12 @@ bnall 1d top-100, next-7-d vol, 2023 out-of-sample QLIKE: HAR-Parkinson .524, ew
 60 d): ewm20 cuts quarterly tracking error vs the target in 6/6 book × sample cells (explore blend/tsmom/xsmom −9/−18/−23%, confirmT −22/−12/−12%), SR mixed (+.15 … −.21).
 Pre-registered xsmom confirm FAILED (−12% < −20%, SR −0.21). A design-level option for research (backlog L6), not a book change.
 
-### T8R market-regime filters for the live BN books (backlog T8; 2026-11-27 insilico, research/studies/is3_t8r.py, F0 harness, not registered) → DEAD (6 states × 3 books)
+### T8R market-regime filters for the live BN books (backlog T8; 2026-11-27 insilico, research/studies/is3_t8r.py, F0 harness, not registered) → DEAD (6 states × 3 books) (audited 2027-01-01: holds)
 bnall 1d 2021–23, flow@bn / blend@bn / xsmom, states lagged 1 d: BTC 30-d vol, market 7-d funding, BTC vs MA50, BTC 30-d return, breadth, dispersion. Pooled terciles = year dummies; within-year,
 flow is weaker in high BTC vol (SR 2.58/1.76/0.33) and after BTC rallies, but the bad tercile is positive in 2 of 3 years. Hot market funding is GOOD for blend (carry). Pre-registered best cell
 (halve flow when BTC vol > trailing-1y 2/3 quantile): dSR 0.00, 66th pct of random masks, 2022 −0.27 → FAIL. Vol targeting already absorbs the regime.
 
-### LV3 lowvol by idiosyncratic (BTC-residual) vol (LV1 b; 2026-11-27 insilico, research/studies/is3_lv3.py, not registered) → DEAD (with LV1: 7 forms)
+### LV3 lowvol by idiosyncratic (BTC-residual) vol (LV1 b; 2026-11-27 insilico, research/studies/is3_lv3.py, not registered) → DEAD (with LV1: 7 forms) (audited 2027-01-01: holds)
 bnall 1d 2021–23, beta-hedged, net of funding: idio-vol ranking SR −0.32 (top30) / −0.04 (top100) vs total-vol −0.26 / −0.18; idio within total-vol terciles −0.81 / −0.32; Spearman(idio, total) 0.93.
 Why: hedged next-day return of the high-idio quintile has MEDIAN −69…−90 bp but MEAN +11…+12 bp: the typical lottery coin does drift down, but the right tail (pops, squeezes) pays the short back,
 and a short earns the mean. The low-idio long leg = the average coin. The low-vol anomaly does not transfer to crypto perps as a tradeable spread.

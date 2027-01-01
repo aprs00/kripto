@@ -1,0 +1,4 @@
+{"item": "DLA8", "T8R": {"forms": "6 lagged states x 3 books, pooled + within-year terciles, prereg best cell (halve flow when BTC vol high)", "result": "dSR 0.00, 66th pct of random masks, 2022 -0.27",
+  "diagnosis": "vol targeting already absorbs the regime; bad terciles still positive 2/3 years", "route_for_lead_books": "none: engine3 vol-targets, and CLAUDE.md: the 2021-26 history is used up for engine3 (no variants)", "verdict": "HOLD DEAD"},
+ "LV3": {"forms": "7 with LV1 (total vol, idio vol, within-tercile, top30/top100)", "diagnosis": "lottery coins drift down at the median but the right tail pays the short back (mean +11 bp); low-idio long = average coin",
+  "route": "HL main's lowvol leg works for a different reason (LVH: HL-listed universe); no filter use", "verdict": "HOLD DEAD"}}
