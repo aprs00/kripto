@@ -3249,3 +3249,4 @@ CFW (is3_cfw.py, is3_cfw_v1.py, cfw_a/a2.json): fapi fetch = refreshed bnall exa
  config/one_beta.json at 03:05 01-01 (kripto-data ExecStartPost) and the 03:03 step rewrote the targets row for the same 12-31 bar with the Jan fit; the 00:16 trades used the Dec fit (rebuilt: held corr .967).
  Residual = lots: BTC step .001 ~ $49 < $50 min -> conquer@bn never holds its $60 BTC. Fix: one_refit archives each fit in state/one_beta/<asof>.json (+ test). CLOSED FEATURE.
  Lesson: a targets row is the LAST computation of its bar, not what traded; a monthly refit inside the bar's steps makes them differ. Replays read fills + the archived fit.
+DLA7 (dla7.json): funding_contra HOLD (4 forms, carry not price); fspread continuous HOLD (turnover); live fspread_hold fees 5.7 % of its funding -> no maker test. CLOSED DEAD.

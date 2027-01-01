@@ -20,7 +20,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - xsmom_k: top/bottom-k x-sec momentum, k = 3–5, beta-hedged (T11, 2026-11-09) → ALIVE on Binance (weak on HL)
 - xsrev: short-term cross-sectional reversal (2026-11-08, re-run 11-09) → DEAD (audited 2026-11-15: holds)
 - lowvol: betting against volatility, beta-hedged (2026-11-08, re-run 11-09) → OPEN, 4 forms failed on Binance with a diagnosis (LV1 2026-11-26); HL blend leg
-- funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3)
+- funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3) (audited 2027…
 - resrev: BTC-defactored residual reversion with entry threshold (library N5/Pole, 2026-11-09, interactive) → DEAD (audited 2026-11-29: holds)
 - flow: cross-sectional taker-flow imbalance (library N1/N2, 2026-11-09, interactive) → ALIVE (candidate, shadow flow@bn)
 - flow on HL prices: Binance taker flow → trade the same coins on HL (L2b a, dataset hlx, 2026-11-09) → OPEN (two forms failed on costs; audited 2026-12-06, was DEAD)
@@ -448,7 +448,7 @@ moves CONTINUE (price-only SR −0.72), intraday reversal is real (t ≈ 8) but 
 - LVH: works on HL and on bnall restricted to HL-listed coins (.90), not full bnall (.05): a universe effect. Input for the 2027-01-02 refit.
 - Full detail: research/is3/lowvol_summary.md.
 
-### funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3)
+### funding_contra: fade funding spikes vs own history (2026-11-08, re-run 11-09) → DEAD as crowding reversal (FC1 2026-11-26, 4 forms); HL-vs-BN gap OPEN (T3) (audited 2027-01-01: holds)
 - WF HL −0.81, BN −0.42. FC1 (bnall explore 2020–23, rule: price leg t > 2 every year, corr carry < .5): nothing passed; long extreme-negative funding = funding income (carry's tail), not price.
 - Short funding spikes after a stall: −35..−60 bp/d, loss in the worst 1 % (squeezes); the working filter is carry_trend's trend.
 - HL−BN gap (FC1C, HL funding to 2023-05): top-10 % short +39 bp net, 2023 −175 / 2024 +189, U-shaped dose: FAIL; as listing_short / fspread filters: frozen confirms FAIL.

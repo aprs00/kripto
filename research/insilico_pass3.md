@@ -437,3 +437,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LTPR: the live take-profit ladder should earn about 4-6 % a year, not the 5-5.4 % at Sharpe 2.6 first quoted; in 2025-26 its Sharpe is 1.3, below the plain ladder. Its loss stop is sound.
 * DLA6: re-checked two old rejections (a pump filter for momentum longs, and 'bounce strength' after a crash). Both stay rejected; the crash-bounce idea only pays through the ladder's resting bids.
 * CFW: the two lead accounts (conquer, conquer2) trade exactly what their tested rule says. An apparent mismatch was the monthly model refit on 1 January; every month's fit is now kept so the check can be replayed. Bitcoin's lot size means conquer holds no BTC at $1,000.
+* DLA7: two more old rejections re-checked (fading funding spikes; following the HL-Binance funding gap day by day). Both stay rejected; the live funding pair pays only about 6 % of its funding income in fees.

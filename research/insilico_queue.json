@@ -17483,27 +17483,39 @@
    "group": "T",
    "title": "Dead-list audit (backlog 16) next pair: funding_contra (FC1, 4 forms) and fspread continuous re-weighting at taker cost (X1), read in full",
    "src": "findings funding_contra (11-08/FC1 11-26), fspread (X1 11-09); backlog 16",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T10:52",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: funding_contra: forms, samples, why dead; is a form using the HL-vs-BN gap or maker execution still untried and testable (state it, no fit)",
-     "status": "planned"
+     "status": "done",
+     "result": "funding_contra read in full: 4 forms incl. the HL-BN gap (FC1C U-shaped, frozen filter confirms FAIL), diagnosis = carry not price; T3P 12-28 closed the gap as a signal (no power). No untried form with a route -> HOLD DEAD",
+     "date": "2027-01-01",
+     "evidence": "dla7"
     },
     {
      "id": "b",
      "what": "b: fspread continuous re-weighting: 'dead at taker cost' - does the live fspread_hold@pair's fee record (9 $ / 2.2 k in 6 weeks) say a maker or lower-turnover form is worth one test; read FSCP/FSCR first",
-     "status": "planned"
+     "status": "done",
+     "result": "fspread continuous: DEAD only for spread-following weights (turnover 70-410x/yr > funding), already audited 12-06. Live hold form: shadow fees $9.61 vs funding $168 since 11-12 (5.7 %), main@pair $1.25 vs $39: a maker form saves <= ~3 % of income -> no test; HOLD",
+     "date": "2027-01-01",
+     "evidence": "dla7"
     },
     {
      "id": "c",
      "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
-     "status": "planned"
+     "status": "done",
+     "result": "audit marks on funding_contra (Index + header); fspread already marked 12-06; backlog 16 next pair: InSilico T3-class liquidation fade family next unaudited DEAD (range/absorption minute ideas) chosen by the next retro",
+     "date": "2027-01-01",
+     "evidence": "dla7"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "DEAD",
+   "reason": "audit: funding_contra's four forms incl. the venue gap are carry, not price; fspread's spread-following weights die on turnover and the live hold form pays fees of only 5.7 % of its funding, so no maker form is worth a test",
+   "closed": "2027-01-01"
   }
  ]
 }

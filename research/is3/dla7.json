@@ -1,0 +1,6 @@
+{"item": "DLA7", "funding_contra": {"read": "findings header + 5 lines + FC1 summary pointer", "forms": 4, "incl_hl_bn_gap": true, "verdict": "HOLD DEAD",
+  "why": "long extreme-negative funding = carry income not price; short spikes lose in squezes; the HL-BN gap is carry (FC1C U-shaped dose, frozen confirms as filters failed); T3P 12-28 closed the gap as a signal (no power)"},
+ "fspread_continuous": {"read": "findings X1 + audit 12-06 + fspread_hold + X1H", "verdict": "HOLD DEAD (spread-following weights); hold form is live",
+  "live_fees_vs_funding": {"shadow:fspread_hold@pair": {"since": "2026-11-12", "fills": 260, "fees_usd": 9.61, "funding_usd": 168.08, "fee_share_of_funding": 0.057},
+   "main@pair": {"since": "2026-11-27", "fees_usd": 1.25, "funding_usd": 38.98}},
+  "maker_form": "max saving ~half of fees = ~3 % of funding income (~$0.6/month in main@pair): below any test's value; X1H exit band already under the bar"}}
