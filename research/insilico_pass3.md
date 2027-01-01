@@ -438,3 +438,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * DLA6: re-checked two old rejections (a pump filter for momentum longs, and 'bounce strength' after a crash). Both stay rejected; the crash-bounce idea only pays through the ladder's resting bids.
 * CFW: the two lead accounts (conquer, conquer2) trade exactly what their tested rule says. An apparent mismatch was the monthly model refit on 1 January; every month's fit is now kept so the check can be replayed. Bitcoin's lot size means conquer holds no BTC at $1,000.
 * DLA7: two more old rejections re-checked (fading funding spikes; following the HL-Binance funding gap day by day). Both stay rejected; the live funding pair pays only about 6 % of its funding income in fees.
+* LSQ: capping the ladder at a few open trades to make each order bigger loses money: most of the profit comes from spreading small bids over all 20 coins.

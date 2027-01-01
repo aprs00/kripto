@@ -3255,3 +3255,5 @@ DLA7 (dla7.json): funding_contra HOLD (4 forms, carry not price); fspread contin
 No chat records (from LTP2/LFL). E2d pays for 9 open, the book holds 1-2. Quoting only the top (m - open) non-held ranks makes m a hard cap -> size 9/m. Unstated: (i) the quoted
  top ranks are the most liquid, older coins (LCON: +60-80 bp/fill, below the young windfall), so per-fill net falls; (ii) in a cascade the strict rule stops at m while the live one
  keeps buying lower (LTPR: those refills hurt in 2025), so the tail could even improve; (iii) empty-book minutes quote only m coins, losing most rank 6-20 fills. Change my mind: any m passes.
+LSQ (is3_lsq.py, lsq_a/lsq_d.json): top-(m-open) quoting m3-6 0.4-4.6 / -0.1-2.3 %/yr vs base 7.5/11.7 (per fill 7-88 vs 116 bp); lowest-rank quoting m5/6 4.3-4.9 / 4.6-8.6, worst -11.5/-9.6 vs -9.0 %.
+ Breadth beats size under the same bound in both orderings. CLOSED OPEN (two formulations, reason known). Live rule unchanged.

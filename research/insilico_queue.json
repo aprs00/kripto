@@ -17523,7 +17523,7 @@
    "group": "T",
    "title": "ladder strict quoting: rest bids only on the top (m - open) ranked coins so at most m fills can ever be open, size x 9/m at the SAME E2d bound (findings LFL: 'the bound pays for 9 open, the book usually holds 1-2')",
    "src": "ladder.py SLOTS comment (batch not bounded), LE2/LFL E2d, LTP2/LTPR slot lessons, ladv.py fills",
-   "status": "wip",
+   "status": "closed",
    "due": "2027-01-01T11:06",
    "sessions": 1,
    "forms": [
@@ -17538,15 +17538,31 @@
     {
      "id": "b",
      "what": "b: if a passes: dose-response across m and by-year; the single-fill clause at size .033 x 9/m (-82.5 % x s >= -8 %?) and ranks lost (which coins the rule never quotes)",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a and d failed: no arm to dose",
+     "date": "2027-01-01"
     },
     {
      "id": "c",
      "what": "c: if b passes: forward paper shadow book spec (no main money, history spent) + disaster stop with its false rate; else close with the reason",
-     "status": "planned"
+     "status": "skipped",
+     "result": "a and d failed: no forward book",
+     "date": "2027-01-01"
+    },
+    {
+     "id": "d",
+     "what": "d: from a's failure (edge in the less liquid ranks): quote the LOWEST (m - open) free ranks of the top 20 instead (m 5, 6), same size 9/m and PASS rule as a; one run, history seen, forward-only if it passes (added before its run, 11:1x UTC)",
+     "status": "done",
+     "added": "2027-01-01",
+     "result": "lowest-rank strict quoting: m5 4.3/4.6 %/yr SR 1.67/1.73, m6 4.9/8.6 SR 1.80/1.21 vs base 7.5/11.7, 2.34/2.10; mean/fill 98/133 bp but worst minute -11.5/-9.6 vs -9.0 %. FAIL: the size gain does not make up the lost breadth, and illiquid ranks carry the tail",
+     "date": "2027-01-01",
+     "evidence": "lsq_d"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "OPEN",
+   "reason": "a hard cap on open ladder fills (quote only m coins) buys size x9/m but loses more breadth than it gains in both orderings: top ranks earn 7-88 bp/fill, bottom ranks carry a deeper tail; the live rule's many small bids on 20 coins is the better use of the E2d bound",
+   "closed": "2027-01-01"
   },
   {
    "id": "LOT",
