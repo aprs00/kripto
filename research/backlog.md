@@ -40,7 +40,7 @@ Read research/findings.md (Index) before picking anything.
 13. [ ] Delisting shorts: delist_ledger judged once at 20 traded events (CONFIRMED if mean AND median > +5 %, t > 2); 6-h book on its own fills (DQSC n 30).
 14. [ ] Event ledgers (E1H, V1E, L2_tail, FT5E): verdict only at their written n; E1 build trigger in research/is3/e1_decision.json.
 15. [x] SMBH obsolete (12-28 S2HC hand check: small:main_bn holds 8 names, BTC 0 (target $11 < half its $52 effective minimum), deployed .67); S2HC/SMEF closed: live = step x price replica.
-16. [ ] Dead-list audit, two per retro. L1 hourly lead-lag and the minute-bar battery audited 12-27 (hold, see findings). weekend_revert, range_retest, tsize_capit, mousetrap audited 12-27 (DLA2/DLA3, hold). + profile levels, spike_high_short (DLA4). + unit-price, US-session momentum (DLA5). Next: PL1 pump tail and the next unaudited DEAD in the Index.
+16. [ ] Dead-list audit, two per retro. L1 hourly lead-lag and the minute-bar battery audited 12-27 (hold, see findings). weekend_revert, range_retest, tsize_capit, mousetrap audited 12-27 (DLA2/DLA3, hold). + profile levels, spike_high_short (DLA4). + unit-price, US-session momentum (DLA5). + PL1, InSilico T3 (DLA6 01-01). Next: funding_contra (FC1), fspread continuous re-weighting.
 
 ## Parked (do not start without a written reason that beats tracks 1-3; full text in the archive)
 F3 effective-N DSR (gate bookkeeping) · T13 new sleeves · T10 bnall re-runs of survivor-sensitive BN verdicts · T0b HL carry re-check ~2027-05 · L1p single-liquidation

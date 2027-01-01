@@ -17403,27 +17403,39 @@
    "group": "T",
    "title": "Dead-list audit (backlog 16) next pair: PL1 pump-and-crash tail filter (4 forms) and InSilico T3 spring strength after a liquidation climax (4 forms), read in full",
    "src": "findings PL1 (11-25), InSilico T3 (11-24); backlog 16",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T10:49",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: PL1: which formulations, samples, the per-year failure; is the untried intraday-stop form testable now with hourly bn100 + the live watcher's rule (state the test, not a fit)",
-     "status": "planned"
+     "status": "done",
+     "result": "PL1 read in full: 4 filter forms on xsmom@bn longs, each helps only in 2022 (per-year rule), diagnosis stands (pumped thin longs carry momentum's bull-year return). Untried intraday stop: xsmom@bn no longer trades alone, focus reset stops new momentum variants, squeeze risk covered by the 5 % cap + squeeze_ledger -> HOLD DEAD, no run",
+     "date": "2027-01-01",
+     "evidence": "dla6_a"
     },
     {
      "id": "b",
      "what": "b: InSilico T3: spring strength after a climax - does the ladder's live success (T1 CONFIRMED) contradict T3's DEAD, i.e. was T3 testing the same mechanism at the wrong fill (close vs resting bid)? read forms, say HOLD/REOPEN",
-     "status": "planned"
+     "status": "done",
+     "result": "T3 read in full + one explore-only check on ladder fills (958, 2021-24; dla6_b.json): rest-of-hour after minute 3 by spring tercile +118 / +5 / +27 bp (t 5.2/.4/1.8), spearman -.13: a strong spring leaves little, as T3 said; an exit at min 3 gives up +27 bp and frees a slot into the cascade (LTPR); weak spring = price lower = deeper bid, already tested (k40, F2). T1 works on the fill, not the spring -> HOLD DEAD",
+     "date": "2027-01-01",
+     "evidence": "dla6_b"
     },
     {
      "id": "c",
      "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
-     "status": "planned"
+     "status": "done",
+     "result": "audit marks on PL1 and InSilico T3 (Index + headers), DLA6 line under T3; backlog 16 next pair: funding_contra (FC1) and fspread continuous re-weighting",
+     "date": "2027-01-01",
+     "evidence": "dla6_b"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "DEAD",
+   "reason": "audit: PL1's four filters fail the per-year rule and its untried stop is outside the focus; T3's spring shows the same 'bounce used up' shape on the ladder's own fills with no exit or add form left (LTPR, F2)",
+   "closed": "2027-01-01"
   }
  ]
 }

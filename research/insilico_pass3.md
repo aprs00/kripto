@@ -435,3 +435,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LCON40: the wider top-40 ladder's extra profit is spread across many established coins, not a few lucky young ones; it supports keeping the top-40 ladder running forward.
 * LTP2: the take-profit ladder cannot be run at double size: once an order is sold at its target, the same crash fills the freed slot lower down, so the worst minute gets deeper (-15 % vs -9 % of the account at today's sizes), not shallower. Sizes stay.
 * LTPR: the live take-profit ladder should earn about 4-6 % a year, not the 5-5.4 % at Sharpe 2.6 first quoted; in 2025-26 its Sharpe is 1.3, below the plain ladder. Its loss stop is sound.
+* DLA6: re-checked two old rejections (a pump filter for momentum longs, and 'bounce strength' after a crash). Both stay rejected; the crash-bounce idea only pays through the ladder's resting bids.

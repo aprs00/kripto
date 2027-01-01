@@ -1,0 +1,3 @@
+{"item": "DLA6 a", "read": "findings PL1 (header + 4 lines) and R1 (untried intraday stop)", "forms_in_source": 4, "per_year_fail": "each filter helps only in 2022",
+ "untried": "intraday stop via the live watcher on xsmom@bn longs", "why_no_run": "xsmom@bn no longer trades alone (main_bn = flow + blend_nested, lead = engine3); CLAUDE.md focus reset stops new momentum variants; squeeze risk covered by the 5 % cap and scripts.squeeze_ledger",
+ "verdict": "HOLD DEAD"}

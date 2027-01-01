@@ -3234,3 +3234,11 @@ Unstated: (i) the extra fills come only in cascades (slots full), so they are co
 Change my mind: refill ann within +-10 % of F4's 5.1/5.4 -> expectation unchanged, record it; stop's false rate > 5 % -> rewrite as disaster-only.
 LTPR (is3_ltpr.py, ltpr_a.json): live slot rule -> ladder_target 5.6/4.2 %/yr SR 2.69/1.28 (LADV F4 said 5.1/5.4, 2.53/2.57), base 7.5/11.7. 2025 +1.6 %: the 35 extra cascade fills. Stop -142@40: false .07 % boot,
  1/33 chrono blocks (10-10). Live 2 trades in 3 d = expected. strategies.json note corrected. CLOSED OPEN.
+
+## DLA6 dead-list audit: PL1 pump tail + InSilico T3 spring strength (10:5x UTC 01-01, before any run)
+PL1: 4 filter forms on xsmom@bn longs, all helped only in 2022 (per-year fail); diagnosis "pumped thin longs are where momentum earns". Untried: intraday stop. xsmom@bn is no longer a book
+ of its own (main_bn = flow + blend_nested; lead books = engine3), and the focus reset stops new trend/momentum variants -> no route; HOLD unless a live squeeze disaster fires (SQF ledger covers it).
+T3: tested the spring (3-min retrace share) as a predictor of a MARKET fade after the climax close: flat, strong spring = bounce used up, all below taker cost. T1's ladder works on the FILL
+ (resting bid at the extreme, maker), not on the spring, so no contradiction. Unstated: on the ladder's own fills the spring might still tell how much of the hour's bounce is left;
+ one explore-only check (2021-24, e2_paths): return from min 3 to 61 by spring tercile. Change my mind: monotone and > 50 bp between terciles in explore -> REOPEN as an exit form (T4 family).
+DLA6 (dla6_a/b.json): PL1 HOLD DEAD (no run: focus). T3 on ladder fills (explore 958): rest after min 3 by spring tercile +118/+5/+27 bp -> "used up" shape holds, no exit/add form. CLOSED DEAD (audit holds).

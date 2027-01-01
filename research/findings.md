@@ -50,7 +50,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - Stock / commodity perps in `bnall` (2026-11-22 retro, assumptions row 19) → data error fixed; Binance numbers with 2026 in the sample were flattered
 - TF1 clean-data re-run of the Binance walk-forwards (2026-11-25, bnall 1d, same 11-09 grids, data correction) → all survive; no verdict changes
 - W2 first look: Hyperliquid taker flow, our websocket data (2026-11-25, 13 days, 90 coins, research/studies/w2_hl_flow.py) → OPEN (prereg re-check failed 12-22, underpowe…
-- PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms)
+- PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms)…
 - AL1 how to mix main_bn's books (2026-11-25, library N12, research/studies/al1_mix.py, nested 60-d refits, bnall 1d) → 1/N is enough; the mix is under-risked
 - Live candidate list = research universe? (2026-11-22, research/studies/live_universe.py; row 19) → yes on both venues
 - Live fills vs the decision close (2026-11-22, research/studies/fill_delay.py; row 20) → Binance ≈ 0, HL costs about +5 to +17 bp (t 1.3–2.8, 14 runs): OPEN
@@ -63,7 +63,7 @@ Numbers are walk-forward out-of-sample, net of fees + slippage + funding unless 
 - InSilico S1: sources re-read against the rules as coded (2026-11-22) → no verdict, but several older DEADs were verdicts on my translation
 - InSilico S2: every picture and video opened by eye (2026-11-23/24) → no verdict, the stored descriptions hold
 - InSilico T2: forensics of his own dated examples (2026-11-24) → OPEN (nothing beyond 'big down day' / 'a line near price'; underpowered)
-- InSilico T3: context model / spring strength after a liquidation climax (2026-11-24) → DEAD (4 forms; explore COINS10 2021–23, 63k climaxes)
+- InSilico T3: context model / spring strength after a liquidation climax (2026-11-24) → DEAD (4 forms; explore COINS10 2021–23, 63k climaxes) (audited 2027-01-01: holds)
 - InSilico T4: exits as decisions instead of a timer, on the live ladder fills (2026-11-24) → OPEN by the MDE rule, practically: keep the timer
 - InSilico T5: 1-min bounces and continuations by context (2026-11-24) → OPEN (one live idea: up-spike continuation)
 - InSilico P1 / R14 gap fill (2026-11-24) → DEAD (the reverse holds: volume memory)
@@ -636,7 +636,7 @@ Visible metaorders (w2_metaorders.py; one address taking one side in ≥ 3 minut
 no-event windows signed by their own move +25 bp (same-size moves +108 bp): no information beyond the move. Bigger (≥ 5 min, ≥ $250k): 4 h −13 bp (t −1.6), a hint of reversal. Same re-check date.
 W2R 12-22 insilico (is3_w2r.py, w2r.json): pre-registered cells on 25 decision days after 11-25: (4h→24h) IC +.023 t .87, (72h→24h) +.030 t 1.04; resid +.021/+.034; placebo p .18. FAIL the prereg (t > 2); MDE .08 → underpowered (~225 days for t 2 at .025), not dead.
 
-### PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms)
+### PL1 pump-and-crash tail on xsmom@bn's LONG side (2026-11-25, F0 harness, bnall 1d explore 2021–23, research/studies/pl1_pump_tail.py) → DEAD as an entry filter (4 forms) (audited 2027-01-01: holds)
 Block longs when: (a) the 2 best days ≥ the whole 28-d return: dSR +0.11 (100th pct vs random, random median −0.33) but by year −0.07 / +0.77 / −0.23 → fails the per-year rule;
 (b) a ≥ 30% day in 28 d (MAX effect): −0.77; (c) bottom-third liquidity of the universe: −0.58; plus insilico F1c (20-d high on a volume spike): −0.27..−0.72. Diagnosis: pumped
 and thin longs are where momentum earns its bull-year return; every filter helps only in 2022. The −42..−48% nights are the price of that tail. Untried (different idea): an intraday
@@ -710,10 +710,11 @@ His capitulation days (M4e) are ordinary >= -3% down days: 'all trade-size bucke
 +74 (MDE 353). His 85 dated 2020–21 levels: after the first touch price goes THROUGH them more than through distance-matched placebo lines (60 min −18 vs +11 bp, p .03) and they are not touched more often.
 Consequence: M4a now scores the size of the negative bucket shares, not the sign. If his edge is real it is in what candles don't show (book: backlog W2) or in his discretion. research/is3/T2*__*.json, studies/is3_t2*.py.
 
-### InSilico T3: context model / spring strength after a liquidation climax (2026-11-24) → DEAD (4 forms; explore COINS10 2021–23, 63k climaxes)
+### InSilico T3: context model / spring strength after a liquidation climax (2026-11-24) → DEAD (4 forms; explore COINS10 2021–23, 63k climaxes) (audited 2027-01-01: holds)
 tg:167 'the initial mechanical spring tells how strong the bounce will be': no. Fade return by spring decile is flat (+7..+13 bp at 60 min) and turns negative when > 54% is already retraced (−11 bp vs matched, p .02,
 MDE 12.5): a strong spring = bounce used up. A weak spring does not predict continuation (−1 bp vs matched). Ridge on 22 features: OOS IC +0.075 (t 3.2; shuffle −0.003) but = 'fade dumps, ride pumps' (−7.5 bp vs that
 rule); sizing by prediction = sizing by volatility. All below taker cost. Untried: tree models (not installed). Lesson: always test a model against the simplest rule it could be rediscovering, not only against a shuffle.
+DLA6 audit 01-01 (is3_dla6.py, explore only): on the ladder's own fills the rest of the hour after min 3 by spring tercile is +118 / +5 / +27 bp: consistent with T3; no exit or add form (LTPR, F2).
 
 ### InSilico T4: exits as decisions instead of a timer, on the live ladder fills (2026-11-24) → OPEN by the MDE rule, practically: keep the timer
 Explore 2021–23, 1,147 one-bar-late T1k30 fills, baseline = market 61 min after the fill (+148 bp): leave when the bounce stalls −94 bp (p < .001), the same after 15 min −63 (p .007), on the first new down-climax −85
