@@ -1,46 +1,46 @@
-HEALTH: OK — review 12-31 08:25: trader, watcher, collectors and ladder all running; no errors; the only health note is the written InSilico idle (to 01-01 08:00)
+HEALTH: OK — review 01-01 00:40 (watchdog: monthly main_scale due, now written); trader, watcher, collectors and ladder all running, no errors
 
-_Updated 2026-12-31 08:35 UTC (daily review). Detail: journal/2026-12-31.md._
+_Updated 2027-01-01 00:45 UTC (watchdog-started review). Detail: journal/2027-01-01.md._
 
 ## In plain words
-* **Nothing is broken.** Every hourly trade run succeeded, data is fresh, the Hyperliquid account-positions collector ran at 08:18 with no errors.
-* **The crash-buying ladder bought one sharp dip at 08:01 UTC** (BTW fell about 9 % in a minute; every ladder book bought it at maker fee). It is the first trade of the low-risk `best@bn` account (+0.2 %). One of the test variants already sold at its target a minute later.
-* **The two new accounts after 2.5 days:** `conquer2@bn` (the one to watch) +0.1 %, `conquer@bn` (high risk) -1.5 %. Too early to mean anything; the first check against a replay is on 01-05.
-* **What these accounts can honestly earn:** conquer about +47 % in a middle year (1 year in 5 loses), conquer2 about +41 % (1 year in 8 loses), if the future keeps half of the past. Low-risk `best@bn` about 5 % a year. Live paper over a few months checks that the accounts trade like their tests; it cannot prove the profit.
-* **Older main books are losing:** Hyperliquid -8.6 %, Binance -7.3 %. The funding pair is up 3.7 %. The split account passed its 30-day safety check (-6.3 % vs the -8.3 % line). All trading is still on paper.
+* **Nothing is broken.** Every hourly trade run succeeded, data is fresh, the Hyperliquid account-positions collector ran at 00:25 with no errors, the nightly data job finished.
+* **Monthly risk dial reset (routine):** the Hyperliquid main book's size multiplier goes 0.976 -> 0.959 and Binance's 1.156 -> 1.171, so each stays near its 25 % volatility target. Next reset 02-01.
+* **The two new accounts after 3 days:** `conquer2@bn` (the one to watch) -0.3 %, `conquer@bn` (high risk) -2.0 %. Too early to mean anything; the first check against a replay is on 01-05.
+* **What these accounts can honestly earn:** conquer about +47 % in a middle year (1 year in 5 loses), conquer2 about +41 % (1 year in 8 loses), if the future keeps half of the past. Low-risk `best@bn` about 5 % a year (+0.1 % so far, one ladder trade). Live paper over a few months checks that the accounts trade like their tests; it cannot prove the profit.
+* **Older main books are losing:** Hyperliquid -7.7 %, Binance -7.6 %. The funding pair is up 3.5 %. All trading is still on paper.
 * **Needs the owner:** the Claude login ends 2027-01-20. As kripto: `claude setup-token`, then save the token in ~/.config/kripto/claude_oauth_token.
 
-## Every book, best to worst (08:35 UTC 12-31, `scripts.books`)
+## Every book, best to worst (00:40 UTC 01-01, `scripts.books`)
 | book | what | start | now | result | $200 version | since | trades |
 |---|---|---|---|---|---|---|---|
-| blend | test book | $2,000 | $2,390 | +19.5% | +10.4% | 11-09 | 450 |
+| blend | test book | $2,000 | $2,392 | +19.6% | +10.8% | 11-09 | 450 |
 | delist_short@bn | test book | $2,000 | $2,207 | +10.4% | +9.0% | 11-30 | 11 |
-| fspread_hold@pair | test book | $2,000 | $2,180 | +9.0% | +7.3% | 11-12 | 260 |
-| main@pair | main book, funding pair | $1,000 | $1,037 | +3.7% | +2.5% | 11-27 | 70 |
+| fspread_hold@pair | test book | $2,000 | $2,172 | +8.6% | +6.9% | 11-12 | 260 |
+| main@pair | main book, funding pair | $1,000 | $1,035 | +3.5% | +2.4% | 11-27 | 70 |
 | delist_short6@bn | test book | $2,000 | $2,063 | +3.1% | +3.1% | 12-01 | 7 |
-| flow@bn | test book | $2,000 | $2,049 | +2.4% | +2.9% | 11-09 | 704 |
-| ladder40@bn | test book | $2,000 | $2,018 | +0.9% | +1.0% | 12-02 | 59 |
-| split@bn | split, Binance half | $500 | $504 | +0.8% | +4.2% | 12-01 | 286 |
-| ladder@bn | test book | $2,000 | $2,009 | +0.5% | +0.5% | 11-23 | 55 |
-| best@bn | ladder + delisting shorts, one account | $1,000 | $1,002 | +0.2% | +0.2% | 12-29 | 1 |
-| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $1,001 | +0.1% | -1.3% | 12-29 | 47 |
+| flow@bn | test book | $2,000 | $2,022 | +1.1% | +2.9% | 11-09 | 704 |
+| ladder40@bn | test book | $2,000 | $2,017 | +0.8% | +1.0% | 12-02 | 60 |
+| ladder@bn | test book | $2,000 | $2,007 | +0.3% | +0.3% | 11-23 | 56 |
 | ladder_target@bn | test book | $2,000 | $2,002 | +0.1% | +0.1% | 12-29 | 4 |
-| ladder_slow@bn | test book | $2,000 | $2,001 | +0.0% | +0.0% | 12-29 | 3 |
-| engine3_30@bn | test book | $2,000 | $1,999 | -0.0% | -1.5% | 12-29 | 46 |
-| ladder_near@bn | test book | $2,000 | $1,997 | -0.1% | -0.1% | 12-29 | 3 |
-| mk:main_bn | main_bn with resting orders | $1,000 | $987 | -1.3% | – | 12-03 | 170 |
-| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $985 | -1.5% | -1.2% | 12-29 | 72 |
-| engine3@bn | test book | $2,000 | $1,967 | -1.7% | -1.3% | 12-29 | 74 |
-| positioning@bn | test book | $2,000 | $1,950 | -2.5% | -3.5% | 12-22 | 284 |
-| blend_nested@bn | test book | $2,000 | $1,940 | -3.0% | -3.8% | 11-26 | 201 |
-| carry_trend@bn | test book | $2,000 | $1,918 | -4.1% | -7.3% | 11-26 | 111 |
-| blend@bn | test book | $2,000 | $1,901 | -5.0% | -0.7% | 11-09 | 228 |
-| main_bn | main book, Binance | $1,000 | $927 | -7.3% | +0.4% | 11-09 | 427 |
-| blend_nested | test book | $2,000 | $1,838 | -8.1% | -11.5% | 11-10 | 259 |
-| main | main book, Hyperliquid | $1,000 | $914 | -8.6% | -14.8% | 11-08 | 183 |
-| mk:main | main with resting orders | $1,000 | $905 | -9.5% | – | 12-03 | 124 |
-| carry@bn | test book | $2,000 | $1,755 | -12.3% | -15.8% | 11-26 | 124 |
-| split@hl | split, Hyperliquid half | $500 | $435 | -13.0% | -10.4% | 12-01 | 129 |
+| best@bn | ladder + delisting shorts, one account | $1,000 | $1,001 | +0.1% | +0.1% | 12-29 | 2 |
+| ladder_near@bn | test book | $2,000 | $1,996 | -0.2% | -0.2% | 12-29 | 4 |
+| conquer2@bn | LEAD: smaller engine + 2x ladder + delisting shorts | $1,000 | $997 | -0.3% | -0.9% | 12-29 | 55 |
+| ladder_slow@bn | test book | $2,000 | $1,992 | -0.4% | -0.4% | 12-29 | 4 |
+| split@bn | split, Binance half | $500 | $498 | -0.4% | +4.3% | 12-01 | 287 |
+| engine3_30@bn | test book | $2,000 | $1,991 | -0.4% | -1.0% | 12-29 | 54 |
+| mk:main_bn | main_bn with resting orders | $1,000 | $985 | -1.5% | – | 12-03 | 170 |
+| conquer@bn | 3-strategy engine + ladder + delisting shorts, high risk | $1,000 | $980 | -2.0% | -1.8% | 12-29 | 85 |
+| engine3@bn | test book | $2,000 | $1,954 | -2.3% | -1.8% | 12-29 | 87 |
+| positioning@bn | test book | $2,000 | $1,952 | -2.4% | -3.0% | 12-22 | 312 |
+| blend_nested@bn | test book | $2,000 | $1,934 | -3.3% | -3.9% | 11-26 | 201 |
+| carry_trend@bn | test book | $2,000 | $1,917 | -4.1% | -7.6% | 11-26 | 111 |
+| blend@bn | test book | $2,000 | $1,885 | -5.8% | -0.5% | 11-09 | 228 |
+| blend_nested | test book | $2,000 | $1,855 | -7.3% | -10.6% | 11-10 | 259 |
+| main_bn | main book, Binance | $1,000 | $924 | -7.6% | +0.1% | 11-09 | 428 |
+| main | main book, Hyperliquid | $1,000 | $923 | -7.7% | -14.0% | 11-08 | 183 |
+| mk:main | main with resting orders | $1,000 | $914 | -8.6% | – | 12-03 | 124 |
+| split@hl | split, Hyperliquid half | $500 | $442 | -11.7% | -9.2% | 12-01 | 129 |
+| carry@bn | test book | $2,000 | $1,757 | -12.2% | -14.7% | 11-26 | 124 |
 
 ## Held back (written gate clauses applied by `scripts.held_back`; a strategy that fails nothing must trade)
 | strategy | pick | grid avg | DSR | worst | grid med | other venue | status / alloc | fails (written clauses) |
@@ -84,7 +84,7 @@ Ledgers (retro): ladder40 forward 24 fills, mean +85 / median +91 bp, no disaste
 Event ledgers (liquidation fade, thin-book fade, up-spike) all below their verdict counts, nothing distinguishable from the null. Forward ledger: 65 frozen configs, at most 27 forward days: too early (the 30-day rule). The bn datasets stay frozen at 11-30 until December's monthly archive (~01-01).
 
 ## Next (dates in research/due.json)
-12-31 split 30-day read done (-6.3 %, inside -8.3 %; next -9.1 % on 01-30 unless SPBR replaces it 01-02). 01-05 first conquer live-vs-replay check. 01-01 main_scale refit. 01-02 nested refits + Binance maker verdict (500 orders; on course for STOP) + split bounds (SPBR). 01-03 retro: SELX (which config the DSR clause judges).
+12-31 split 30-day read done (-6.3 %, inside -8.3 %; next -9.1 % on 01-30 unless SPBR replaces it 01-02). 01-05 first conquer live-vs-replay check. 01-01 main_scale refit done (next 02-01). 01-02 nested refits + Binance maker verdict (500 orders; on course for STOP) + split bounds (SPBR). 01-03 retro: SELX (which config the DSR clause judges).
 01-11 HL maker early stop. 01-15 HL ladder confirm (HLL3; if it passes: HL ladder sleeve for main + pre-register the ladder in main@pair's HL account). 01-22 positioning 30 live days. 02-07 positioning confirm.
 **Honest expectation if these edges are real:** blend-type books 12–27 %/yr with 20–30 % drawdowns, nearer the low end given 2025–26; ladder 5–12 %/yr of the account that runs it (backtest 12.4);
 funding pair ≈ 1 %/yr on 2025–26 history; maker execution ≈ 0 on Binance (live rule so far negative), ≈ +1 %/yr on HL at best. No main book has shown an after-cost profit live. Real money is your decision, never mine.
