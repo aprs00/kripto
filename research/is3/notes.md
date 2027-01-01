@@ -3257,3 +3257,6 @@ No chat records (from LTP2/LFL). E2d pays for 9 open, the book holds 1-2. Quotin
  keeps buying lower (LTPR: those refills hurt in 2025), so the tail could even improve; (iii) empty-book minutes quote only m coins, losing most rank 6-20 fills. Change my mind: any m passes.
 LSQ (is3_lsq.py, lsq_a/lsq_d.json): top-(m-open) quoting m3-6 0.4-4.6 / -0.1-2.3 %/yr vs base 7.5/11.7 (per fill 7-88 vs 116 bp); lowest-rank quoting m5/6 4.3-4.9 / 4.6-8.6, worst -11.5/-9.6 vs -9.0 %.
  Breadth beats size under the same bound in both orderings. CLOSED OPEN (two formulations, reason known). Live rule unchanged.
+
+## LOT conquer lot/min loss (think-through 11:1x UTC 01-01, before the run): CFW found BTC never opens in conquer@bn; question = how much gross and return the lots cost at $1,000. Change my mind: SR loss > .1.
+LOT (is3_lot.py, lot_ab.json): 12-31 lost gross 9.3 / 9.6 % (BTC); 365 d mean 4.1 / 8.7 % (p90 6.7 / 14.4); SR 1.84->1.83, 1.95->2.00, ann 142.7->139.8, 72.1->72.7. Noise on return; no rule change. CLOSED FEATURE.

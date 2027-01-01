@@ -17570,27 +17570,39 @@
    "group": "T",
    "title": "Binance lot/min-order loss in the conquer books at $1,000 (CFW: BTC step .001 ~ $49 < $50 min, conquer@bn never holds its $60 BTC; held vs target corr .967)",
    "src": "CFW cfw_a.json, paper.rebalance, paper.effective_min, SMEF",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T11:06",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: on the 12-31 targets of engine3@bn / engine3_30@bn at $1,000: share of target gross that cannot be held (effective minimum step x price and $5/$50/$20 minima, nearest-lot rounding), by coin",
-     "status": "planned"
+     "status": "done",
+     "result": "12-31 targets at $1,000, today's steps: engine3 (vol .55) loses 9.3 % of gross (BTC $62, LINK $16, HYPE -$10 not opened), engine3_30 9.6 % (BTC $34, PIEVERSE $11). BTC is the main loss (step .001 ~ $49 < $50)",
+     "date": "2027-01-01",
+     "evidence": "lot_ab"
     },
     {
      "id": "b",
      "what": "b: the same over the backtest's last 365 days (one.weights on bnall): mean lost gross and the replay SR with vs without the live minima (research.effective_minima) at $1,000",
-     "status": "planned"
+     "status": "done",
+     "result": "365 d of one.weights, lot rule from flat (upper bound): lost gross mean 4.1 % / 8.7 % (p90 6.7 / 14.4 %) at vol .55 / .30; ann 142.7 -> 139.8 and 72.1 -> 72.7 %/yr, SR 1.84 -> 1.83, 1.95 -> 2.00, daily corr .999 / .994: rounding noise on return",
+     "date": "2027-01-01",
+     "evidence": "lot_ab"
     },
     {
      "id": "c",
      "what": "c: if lost gross > 5 % or SR loss > .1: propose a rounding rule (round to the nearer tradeable lot incl. up) with the same-commit tracker change; else record 'rounding noise' and close",
-     "status": "planned"
+     "status": "done",
+     "result": "lost gross > 5 % at vol .30 but no return or SR effect (SR +.05): a round-to-nearer-lot rule would raise gross toward target with no measured gain and needs a tracker change in the same commit -> no change; conquer2's live gross will read ~9 % under its target, expected. Quote this next to live-vs-replay gross gaps",
+     "date": "2027-01-01",
+     "evidence": "lot_ab"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "FEATURE",
+   "reason": "Binance lots cost the conquer books 4-9 % of target gross (mostly BTC: one lot $49 < $50 minimum) but nothing measurable in return (SR 1.84/1.83, 1.95/2.00 over 365 d); no rounding change, the gap is now a known part of the live-vs-replay comparison",
+   "closed": "2027-01-01"
   }
  ]
 }

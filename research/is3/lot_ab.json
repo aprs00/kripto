@@ -1,0 +1,60 @@
+{
+ "a": {
+  "engine3@bn": {
+   "gross_research": 1.067,
+   "gross_live_lots": 0.968,
+   "lost_share": 0.093,
+   "n": [
+    40,
+    37
+   ],
+   "not_opened": {
+    "BTC": 61.8,
+    "HYPE": -10.2,
+    "LINK": 15.9
+   }
+  },
+  "engine3_30@bn": {
+   "gross_research": 0.494,
+   "gross_live_lots": 0.446,
+   "lost_share": 0.096,
+   "n": [
+    29,
+    27
+   ],
+   "not_opened": {
+    "BTC": 33.7,
+    "PIEVERSE": 11.2
+   }
+  }
+ },
+ "b_vol0.55": {
+  "days": 365,
+  "research": {
+   "ann%": 142.7,
+   "SR": 1.84
+  },
+  "live_lots": {
+   "ann%": 139.8,
+   "SR": 1.83
+  },
+  "lost_gross_mean": 0.041,
+  "lost_gross_p90": 0.067,
+  "corr_daily": 0.999
+ },
+ "b_vol0.3": {
+  "days": 365,
+  "research": {
+   "ann%": 72.1,
+   "SR": 1.95
+  },
+  "live_lots": {
+   "ann%": 72.7,
+   "SR": 2.0
+  },
+  "lost_gross_mean": 0.087,
+  "lost_gross_p90": 0.144,
+  "corr_daily": 0.994
+ },
+ "max_rss_gb": 0.64
+}

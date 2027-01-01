@@ -1781,6 +1781,7 @@ No retire clause met (FLL: live 3–5th pct, consistent). The flow signal's pric
 ### CFW conquer books' first days vs their rule (from due conquer_first_week; 2027-01-01 insilico, research/studies/is3_cfw.py + is3_cfw_v1.py, not registered) → FEATURE (no fault; fit archive added)
 - Trader's 12-31 inputs (fapi fetch) = refreshed bnall exactly (targets corr 1.000). Held shadow:engine3@bn = the December fit's target (corr .967); residual = Binance lots (BTC step $49 < $50 min: conquer@bn never holds BTC).
 - The stored targets row showed the January fit: scripts.one_refit replaced config/one_beta.json at 03:05 01-01 and the 03:03 step rewrote the row for the same bar. Now every fit is archived (state/one_beta/<asof>.json; Dec rebuilt).
+- LOT (is3_lot.py): lots/minima cost 4.1 / 8.7 % of target gross on 365 d (vol .55 / .30; BTC mostly) but SR 1.84->1.83 / 1.95->2.00: expect live gross ~5-10 % under target; no rounding change.
 
 ### LCON40 top-40 ladder edge by coin and age (from LCON; 2026-12-28 insilico, research/studies/is3_lcon40.py, not registered) → OPEN (breadth is real; gate unchanged)
 - LT40S shape (top-40, cap 5/min, flat .029) vs top-20 LFL: SR explore 2.37 vs 2.89, confirm 3.09 vs 2.23; ex-top-3-coin SR 2.00 vs 2.05 / 3.23 vs 2.72; ranks 21-40 = 49 % / 33 % of net.
