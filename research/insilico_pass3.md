@@ -441,3 +441,4 @@ One line per closed item (full numbers in research/is3/, conclusions in findings
 * LSQ: capping the ladder at a few open trades to make each order bigger loses money: most of the profit comes from spreading small bids over all 20 coins.
 * HLLF2: the Hyperliquid version of the ladder has had only 2 crash days since it started being scored (one good, one bad): far too few to judge; the scheduled read on 15 January stays.
 * FSCM2: the Hyperliquid-Binance funding pair had its best month in December (+8 %), but almost all of it came from one coin (INIT); live matches the replay. No review needed.
+* LCB: the ladder inside the three lead accounts (best, conquer, conquer2) places exactly the trades of the stand-alone ladder, at the intended sizes.

@@ -3265,3 +3265,4 @@ HLLF2 (hll3_fwd2.json): forward 6 fills / 2 flush days (12-27 4/4 +; 12-29 HYPE 
 ## FSCM2 fspread month-end 2026-12 (mechanical, 11:1x UTC 01-01, no chat records; pair panel ended 12-31 already, run 3 d before its due)
 FSCM2 (fscp_ab.json, fscm_b.json): ratio Dec 11.36 (Jul-Nov 2.90/2.30/2.02/1.74/2.57), streak 0, 6-m net +9.4 %; live 50 d funding 8.39 vs bt 8.17 % of book, +8.6 % live; INIT@hl = $150 of ~$160
  Dec funding (one coin's HL funding spike). CLOSED OPEN; next month-end 01-31. Note: Aug-Oct ratios 2.02/1.74 were near the 2.0 line; December is one event.
+LCB (lcb.json): combo-book ladder sleeves = source ladder fills (BTW 12-31, AT 01-01), sizes 1x/2x/LFL as configured. CLOSED FEATURE.

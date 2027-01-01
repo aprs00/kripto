@@ -1,0 +1,7 @@
+{"item": "LCB", "since": "2026-12-29T17:00Z", "source": "fills table, reason like 'ladder%'",
+ "events": [
+  {"coin": "HYPE", "t": "2026-12-29T17:44", "ladder40": 58.09, "ladder": 108.25, "combo": "none: combo books committed 12-29 18:45 UTC (ff56ab4), after the fill"},
+  {"coin": "BTW", "t": "2026-12-31T08:01", "exit": "09:01 all", "shadow_ladder40_2000": 58.32, "conquer2_1000": 57.73, "conquer_1000": 28.43, "best_1000": 53.92, "shadow_ladder_2000": 108.13,
+   "ratios_size_over_equity": {"ladder40": 0.0292, "conquer2": 0.0577, "conquer": 0.0284, "best": 0.0539, "ladder": 0.0541}, "small": {"best": 10.55, "conquer2": 11.14, "conquer": 5.57}},
+  {"coin": "AT", "t": "2027-01-01T08:29", "exit": "09:29 all", "rank": "21-40 (ladder40 only)", "shadow_ladder40_2000": 58.46, "conquer2": 57.58, "conquer": 28.03, "best": "none (top-20 ladder) = correct"}],
+ "verdict": "parity holds: same minutes, same exits, conquer2 = 2 x ladder40 size, conquer = 1 x, best@bn = ladder@bn's LFL first-fill size (.054)"}

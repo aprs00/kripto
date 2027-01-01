@@ -17682,6 +17682,46 @@
     }
    ],
    "added": "2027-01-01"
+  },
+  {
+   "id": "LCB",
+   "prio": 1.26,
+   "group": "T",
+   "title": "ladder sleeve parity in the combo books: conquer@bn, conquer2@bn (ladder40 x2) and best@bn take the same ladder fills as their source ladder book, at the configured size, same minute, same exit",
+   "src": "risk.json combo_books (ladder, ladder_mult), kripto/ladder.py sleeve, BEST1/PRO2",
+   "status": "closed",
+   "due": "2027-01-01T11:14",
+   "sessions": 1,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: every ladder fill since 12-29 in conquer@bn, conquer2@bn, best@bn (+ small twins) vs its source book: same coin/minute, size / equity = 1 or 2 x the source's, exit minute; fills on one side only",
+     "status": "done",
+     "result": "3 ladder events since 12-29: HYPE 12-29 17:44 (before the combo books existed), BTW 12-31 08:01->09:01 in all 8 books, AT 01-01 08:29->09:29 (rank 21-40: ladder40 books only). Size/equity: ladder40 .0292, conquer .0284, conquer2 .0577 (= 2x), best@bn .0539 = ladder@bn's LFL first-fill .054; twins in proportion",
+     "date": "2027-01-01",
+     "evidence": "lcb"
+    },
+    {
+     "id": "b",
+     "what": "b: each mismatch diagnosed and its cost in $",
+     "status": "done",
+     "result": "no mismatch: HYPE absent from the combo books because they were deployed at 18:45 UTC; AT absent from best@bn because it carries the top-20 ladder",
+     "date": "2027-01-01",
+     "evidence": "lcb"
+    },
+    {
+     "id": "c",
+     "what": "c: if a fault: fix with a test, else record 'parity holds'",
+     "status": "done",
+     "result": "parity holds, no fix",
+     "date": "2027-01-01",
+     "evidence": "lcb"
+    }
+   ],
+   "added": "2027-01-01",
+   "verdict": "FEATURE",
+   "reason": "ladder sleeves in conquer@bn, conquer2@bn and best@bn take the source ladder's fills at the configured sizes, same minutes and exits (3 events); no fault",
+   "closed": "2027-01-01"
   }
  ]
 }
