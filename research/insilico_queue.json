@@ -17436,6 +17436,62 @@
    "verdict": "DEAD",
    "reason": "audit: PL1's four filters fail the per-year rule and its untried stop is outside the focus; T3's spring shows the same 'bounce used up' shape on the ladder's own fills with no exit or add form left (LTPR, F2)",
    "closed": "2027-01-01"
+  },
+  {
+   "id": "CFW",
+   "prio": 1.25,
+   "group": "T",
+   "title": "conquer2@bn / conquer@bn first days precheck (due.json conquer_first_week 01-05): live engine3 targets vs one.weights on the refreshed bnall panel, rebalance every day, fills vs targets",
+   "src": "due.json conquer_first_week, kripto/one.py, strategies.engine3, journal 12-30 (wrong coin list)",
+   "status": "todo",
+   "due": "2027-01-01T10:52",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: parity: stored targets engine3@bn / engine3_30@bn for the 12-31 bar vs one.weights(live_panel(12-31, hist=bnall)) at vol .55 / .30: corr, sum |diff|, coins only on one side (>= .99 or a fault)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: each book's daily rebalance bars 12-31, 01-01 in the rebalances table and the fills' coins/sizes vs target x equity (gross within 10 % after min-order rounding)",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: if a or b faults: cause and fix; else record pass and leave the 01-05 replay read to its due date",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
+  },
+  {
+   "id": "DLA7",
+   "prio": 3.0,
+   "group": "T",
+   "title": "Dead-list audit (backlog 16) next pair: funding_contra (FC1, 4 forms) and fspread continuous re-weighting at taker cost (X1), read in full",
+   "src": "findings funding_contra (11-08/FC1 11-26), fspread (X1 11-09); backlog 16",
+   "status": "todo",
+   "due": "2027-01-01T10:52",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: funding_contra: forms, samples, why dead; is a form using the HL-vs-BN gap or maker execution still untried and testable (state it, no fit)",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: fspread continuous re-weighting: 'dead at taker cost' - does the live fspread_hold@pair's fee record (9 $ / 2.2 k in 6 weeks) say a maker or lower-turnover form is worth one test; read FSCP/FSCR first",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: verdicts HOLD/REOPEN, audit marks in findings headers, backlog 16 next pair",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
