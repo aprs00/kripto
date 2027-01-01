@@ -1,8 +1,4 @@
 {
- "idle_ok": {
-  "until": "2027-01-01T08:00",
-  "why": "review 12-29 08:25: research 12-29 (gated day) ran 0 studies on purpose; every track 1-3 item is date/count-gated (split 12-31, F2 BN 500 01-02, FSCM2 01-04, HL maker 01-11, HLL3 01-15, T6C 02-05). Previous idle_ok followed 8 refills (12-28), so this is not a second extension without queueing; next session past 01-01 must queue or close the hold."
- },
  "items": [
   {
    "id": "L1",
@@ -17322,6 +17318,34 @@
    "verdict": "OPEN",
    "reason": "the top-40 ladder's extra breadth is real, not a windfall: ranks 21-40 old coins earn +64/+145 bp per fill (t 2.1/3.3) in both samples, ex-top-3-coin SR 2.0/3.2; tails per fill heavier for young 21-40 (-3,027 bp) but small on the account at .029. No rule change (LT40's gate is DSR on the refit, LT40R); supports the forward LT40S",
    "closed": "2026-12-28"
+  },
+  {
+   "id": "LTP2",
+   "prio": 1.3,
+   "group": "T",
+   "title": "ladder take-profit at ~2x size (LADV untried form): full-book worst-case bound first, then the forward clause's power, then decide a forward paper book or close",
+   "src": "research/studies/ladv.py, research/is3/ladv.json (F4 tp .5: worst minute -4.1 vs -9.0 %, 5.1/5.4 vs 7.5/11.7 %/yr), lfl.py E2d bound, is3_le2.form_a, is3_fjp.py; backlog track 1 item 0",
+   "status": "todo",
+   "due": "2027-01-01T08:00",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: bound only (no returns): with the F4 take-profit at .5 and 1.0 x bid depth, size x1.5/x2/x2.5: worst-minute mark of all open fills on the venue (E2d: sum s_i x worst x 1.5 <= .25) and the single-fill clause, against the worst OBSERVED minute x the exposure the rule allows (standing lesson LE2/LE4); report the max size multiplier that fits",
+     "status": "todo"
+    },
+    {
+     "id": "b",
+     "what": "b: if some multiplier >= 1.5 fits: ann %/yr and SR at that size from ladv's seen history (descriptive only, history spent) vs base ladder40 and ladder_target@bn; gain must be >= 1.2x base ann at no deeper bound, else close",
+     "status": "todo"
+    },
+    {
+     "id": "c",
+     "what": "c: if b passes: forward clause's power from the daily difference series (is3_fjp method): P(fail by luck) and MDE at 40/80 trades; write a disaster-only stop if power is low; decide (paper shadow book at flat size, no main money) or close with the reason",
+     "status": "todo"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
