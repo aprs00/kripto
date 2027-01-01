@@ -17603,6 +17603,34 @@
    "verdict": "FEATURE",
    "reason": "Binance lots cost the conquer books 4-9 % of target gross (mostly BTC: one lot $49 < $50 minimum) but nothing measurable in return (SR 1.84/1.83, 1.95/2.00 over 365 d); no rounding change, the gap is now a known part of the live-vs-replay comparison",
    "closed": "2027-01-01"
+  },
+  {
+   "id": "HLLF2",
+   "prio": 1.27,
+   "group": "T",
+   "title": "HL ladder forward recount 5 days on (HLLF 12-28: 1 forward flush day, build trigger 5 days projected ~01-23): does the trigger come earlier, and is the feed whole",
+   "src": "HLLF hll3_fwd.json, is3_hll3.py, research/is3/hll3_a.json prereg, HLLB build spec; backlog track 1 #2",
+   "status": "todo",
+   "due": "2027-01-01T11:09",
+   "sessions": 0,
+   "forms": [
+    {
+     "id": "a",
+     "what": "a: rerun is3_hll3 (forward >= 12-23 top-20): fills, distinct flush days, mean/median net, worst; data must be < 2 h old",
+     "status": "planned"
+    },
+    {
+     "id": "b",
+     "what": "b: HLLB trigger (5 forward flush days, positive) met? yes -> write the build step for the next research session in backlog + due.json; no -> re-project the date",
+     "status": "planned"
+    },
+    {
+     "id": "c",
+     "what": "c: flow feed since 12-28: disconnects, longest gap, service restarts, coin-minute share (holes would drop fills silently)",
+     "status": "planned"
+    }
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
