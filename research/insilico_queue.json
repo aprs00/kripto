@@ -17443,27 +17443,39 @@
    "group": "T",
    "title": "conquer2@bn / conquer@bn first days precheck (due.json conquer_first_week 01-05): live engine3 targets vs one.weights on the refreshed bnall panel, rebalance every day, fills vs targets",
    "src": "due.json conquer_first_week, kripto/one.py, strategies.engine3, journal 12-30 (wrong coin list)",
-   "status": "todo",
+   "status": "closed",
    "due": "2027-01-01T10:52",
-   "sessions": 0,
+   "sessions": 1,
    "forms": [
     {
      "id": "a",
      "what": "a: parity: stored targets engine3@bn / engine3_30@bn for the 12-31 bar vs one.weights(live_panel(12-31, hist=bnall)) at vol .55 / .30: corr, sum |diff|, coins only on one side (>= .99 or a fault)",
-     "status": "planned"
+     "status": "done",
+     "result": "input parity exact: 12-31 targets from the trader's fapi fetch = refreshed bnall (corr 1.000, diff 0, both vols). But the stored targets row (Jan beta) != what traded: one_refit replaced config/one_beta.json at 03:05 01-01 and the 03:03 step overwrote the row for the same bar. Rebuilt Dec beta reproduces the held shadow book (corr .967 vs .907 for Jan; ALLO/TRX/TRUMP/IDOL explained). No engine fault",
+     "date": "2027-01-01",
+     "evidence": "cfw_a"
     },
     {
      "id": "b",
      "what": "b: each book's daily rebalance bars 12-31, 01-01 in the rebalances table and the fills' coins/sizes vs target x equity (gross within 10 % after min-order rounding)",
-     "status": "planned"
+     "status": "done",
+     "result": "rebalances 12-30 and 12-31 bars present for conquer, conquer2, both shadows and twins; 01-01 00:16 fills 12 / 7; held vs traded (Dec) target corr .967, residual = lot/min rounding: BTC step .001 ~ $49 < $50 min, so conquer@bn's $60 BTC target never opens. Gross .96x / .46x as designed",
+     "date": "2027-01-01",
+     "evidence": "cfw_a"
     },
     {
      "id": "c",
      "what": "c: if a or b faults: cause and fix; else record pass and leave the 01-05 replay read to its due date",
-     "status": "planned"
+     "status": "done",
+     "result": "fix: scripts/one_refit.archive keeps each replaced fit in state/one_beta/<asof>.json (test); Dec fit rebuilt there (flagged). For the 01-05 replay: use the month's archived beta per day and expect 01-02 to trade the refit (~.38 of gross in engine3). Targets rows are rewritten by later steps of the same bar: replays read fills, not targets",
+     "date": "2027-01-01",
+     "evidence": "cfw_a"
     }
    ],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "verdict": "FEATURE",
+   "reason": "conquer books trade their rule: input parity exact, holdings = the December fit's target (corr .967, rest rounding); the stored target differed only because the monthly refit replaced the beta at 03:05 and a later step rewrote the row. Fit archive added so the replay can reproduce what traded",
+   "closed": "2027-01-01"
   },
   {
    "id": "DLA7",

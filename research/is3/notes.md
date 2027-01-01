@@ -3242,3 +3242,10 @@ T3: tested the spring (3-min retrace share) as a predictor of a MARKET fade afte
  (resting bid at the extreme, maker), not on the spring, so no contradiction. Unstated: on the ladder's own fills the spring might still tell how much of the hour's bounce is left;
  one explore-only check (2021-24, e2_paths): return from min 3 to 61 by spring tercile. Change my mind: monotone and > 50 bp between terciles in explore -> REOPEN as an exit form (T4 family).
 DLA6 (dla6_a/b.json): PL1 HOLD DEAD (no run: focus). T3 on ladder fills (explore 958): rest after min 3 by spring tercile +118/+5/+27 bp -> "used up" shape holds, no exit/add form. CLOSED DEAD (audit holds).
+
+## CFW conquer first-days parity (think-through 11:0x UTC 01-01, before the run)
+Precheck of due conquer_first_week (01-05). After the 12-30 .86 fault the live panel = bnall + fapi day: is the trader's target the research target, and does the book hold it?
+CFW (is3_cfw.py, is3_cfw_v1.py, cfw_a/a2.json): fapi fetch = refreshed bnall exactly (corr 1.000). Held book vs stored target .907 looked like a fault: cause = scripts.one_refit replaced
+ config/one_beta.json at 03:05 01-01 (kripto-data ExecStartPost) and the 03:03 step rewrote the targets row for the same 12-31 bar with the Jan fit; the 00:16 trades used the Dec fit (rebuilt: held corr .967).
+ Residual = lots: BTC step .001 ~ $49 < $50 min -> conquer@bn never holds its $60 BTC. Fix: one_refit archives each fit in state/one_beta/<asof>.json (+ test). CLOSED FEATURE.
+ Lesson: a targets row is the LAST computation of its bar, not what traded; a monthly refit inside the bar's steps makes them differ. Replays read fills + the archived fit.

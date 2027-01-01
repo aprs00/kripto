@@ -1,0 +1,89 @@
+{
+ "engine3@bn": {
+  "bar": "2026-12-31 20:00:00+00:00",
+  "day": "2026-12-31",
+  "n_live": 53,
+  "n_research": 53,
+  "corr": 1.0,
+  "gross_live": 1.13,
+  "gross_research": 1.13,
+  "sum_abs_diff": 0.0,
+  "only_live": {},
+  "only_research": {},
+  "top_diff": {
+   "FRAX": [
+    0.0179,
+    0.0179
+   ],
+   "HOME": [
+    0.042,
+    0.042
+   ],
+   "HYPE": [
+    -0.0102,
+    -0.0102
+   ],
+   "INIT": [
+    0.0105,
+    0.0105
+   ],
+   "ZRO": [
+    -0.0233,
+    -0.0233
+   ]
+  }
+ },
+ "engine3_30@bn": {
+  "bar": "2026-12-31 20:00:00+00:00",
+  "day": "2026-12-31",
+  "n_live": 53,
+  "n_research": 53,
+  "corr": 1.0,
+  "gross_live": 0.617,
+  "gross_research": 0.617,
+  "sum_abs_diff": 0.0,
+  "only_live": {},
+  "only_research": {},
+  "top_diff": {
+   "FRAX": [
+    0.0097,
+    0.0097
+   ],
+   "HOME": [
+    0.0229,
+    0.0229
+   ],
+   "HYPE": [
+    -0.0056,
+    -0.0056
+   ],
+   "INIT": [
+    0.0057,
+    0.0057
+   ],
+   "ZRO": [
+    -0.0127,
+    -0.0127
+   ]
+  }
+ },
+ "max_rss_gb": 0.5,
+ "diagnosis": {
+  "stored_target_is": "the 2027-01 beta fit (config/one_beta.json replaced 03:05 01-01 by scripts.one_refit in kripto-data.service; the 03:03 trader step recomputed engine3 for the same 12-31 bar and overwrote the targets row)",
+  "traded_target_was": "the 2026-12 beta (rebuilt: one.fit asof 2026-12-01, beta corr .992 with Jan)",
+  "held_vs_dec_target": {
+   "corr": 0.967,
+   "sum_abs_diff": 0.184
+  },
+  "held_vs_jan_target": {
+   "corr": 0.907,
+   "sum_abs_diff": 0.381
+  },
+  "input_parity_fetch_vs_bnall": {
+   "corr": 1.0,
+   "sum_abs_diff": 0.0
+  },
+  "rounding": "BTC step .001 (~$49) < min $50: conquer@bn's $60 BTC target never opens; shadow $121 target held $49 (one lot)",
+  "fix": "scripts/one_refit.archive: previous fit -> state/one_beta/<asof>.json; December rebuilt there"
+ }
+}
