@@ -2,19 +2,14 @@
  "_note": "Dated verdicts and checks that live in backlog prose (12-24 research, process fix). scripts.health WARNs once a date has passed (same path as config 'due'). When an item is done, delete its line here in the same commit and write the verdict in findings.md. Count-based clauses (delist 20 events, ladder40 40 fills, E1H/V1E/FT5E n) stay in the retro ledgers.",
  "items": [
   {
+   "id": "mk_main_bn_retire",
+   "due": "2027-01-03",
+   "what": "F2 BN maker STOP (review 01-02, findings 'F2 BN maker verdict'): retire mk:main_bn = flatten it at taker, resolve/cancel its pending rows, drop main_bn from risk.maker_books (paper.run_books then stops touching it), test + trader run; do it in the 01-02 research session"
+  },
+  {
    "id": "split_disaster_60d",
    "due": "2027-01-30",
-   "what": "split@hl+split@bn vs -9.1 % bound at 60 d (risk.json split_disaster; SPBR may replace it 01-02); 30-d read 12-31: -6.3 %, inside -8.3 %"
-  },
-  {
-   "id": "f2_maker_bn_500",
-   "due": "2027-01-02",
-   "what": "BN maker verdict at 500 distinct orders (retro f2hi_bn; adopt > max(2,1.3se), stop <= 0)"
-  },
-  {
-   "id": "split_bounds_recompute",
-   "due": "2027-01-02",
-   "what": "APPLY research/is3/spbr_prereg.json (SPBR 12-27: running-min q025 60-/90-d bounds -13.1/-14.7 % replace -9.1/-9.4; general rule for every *_disaster clock) unless live < -8.3 % on 12-31; also check main_bn_disaster by the same rule"
+   "what": "split@hl+split@bn vs -13.1 % running-min bound at 60 d (risk.json split_disaster; SPBR applied 01-02); 30-d read 12-31: -6.3 %, inside -8.3 %"
   },
   {
    "id": "f2h_maker_hl_250",

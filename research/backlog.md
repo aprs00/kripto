@@ -21,9 +21,8 @@ Read research/findings.md (Index) before picking anything.
    LTN/LTNP/LTNB no filter, no surge priority, no coins beyond 40 except via LT40S (findings).
 
 ## Track 2: maker execution for the books that trade (a fee saved is certain money)
-5. [ ] **F2 BN verdict at 500 distinct orders** (due.json f2_maker_bn_500 2027-01-02; retro f2hi_bn): adopt if saving > max(2, 1.3 se), stop if <= 0; adoption = maker
-   becomes main_bn's default execution AND scripts/live_vs_backtest's replay changes in the same commit (standing lesson: a tracker changes with the rule).
-   12-27: BN 392/500, −9.2 bp/unit (maker fills +5.8, 6.6 % taker residue −222 bp, day t −1.07): on course for STOP; HL 145 orders −2.0. No reading before the count.
+5. [ ] **F2 BN maker = STOP (01-02 review: 501 orders, −7.4 bp/unit, residue −179 bp, day t −1.06).** Retire mk:main_bn in the 01-02 research session
+   (due.json mk_main_bn_retire: flatten, clear pending, drop maker_books.main_bn; tests + trader run). A no-chase form (skip unfilled) = new prereg, not a rescue.
 6. [ ] **F2H HL**: early stop at 250 if <= 0 (due 2027-01-11), verdict at 500 (~02-17). F2s half-spread filter: BN 250 ~01-18, HL ~05-20 (research/is3/f2s_prereg.json).
 7. [ ] If BN maker stops: the next certain BN cost lever is none on turnover (BTO dropped); record it and look at the fspread pair's own fees (it pays 9 $/2.2 k in 6 weeks).
 

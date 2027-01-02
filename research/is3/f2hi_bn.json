@@ -1,118 +1,118 @@
 {
  "spec": "Pre-registered before the run (journal 2026-12-04 06:40): replay every live taker fill of shadow:fspread_hold@pair and main@pair since 2026-11-12",
- "fills": 418,
- "replayed": 392,
+ "fills": 520,
+ "replayed": 501,
  "all": {
-  "orders": 392,
-  "days": 21,
-  "maker_share_notional": 0.934,
-  "saving_bp_per_unit": -9.22,
-  "saving_maker_bp": 5.78,
-  "saving_residue_bp": -222.27,
+  "orders": 501,
+  "days": 27,
+  "maker_share_notional": 0.929,
+  "saving_bp_per_unit": -7.39,
+  "saving_maker_bp": 5.79,
+  "saving_residue_bp": -178.77,
   "residue_p10_bp": -318.9,
   "fill_min_q50_q90": [
    2.0,
-   10.0
+   8.0
   ],
-  "day_t": -1.07,
-  "share_days_pos": 0.57
+  "day_t": -1.06,
+  "share_days_pos": 0.56
  },
  "by_venue": {
   "bn": {
-   "orders": 392,
-   "days": 21,
-   "maker_share_notional": 0.934,
-   "saving_bp_per_unit": -9.22,
-   "saving_maker_bp": 5.78,
-   "saving_residue_bp": -222.27,
+   "orders": 501,
+   "days": 27,
+   "maker_share_notional": 0.929,
+   "saving_bp_per_unit": -7.39,
+   "saving_maker_bp": 5.79,
+   "saving_residue_bp": -178.77,
    "residue_p10_bp": -318.9,
-   "fill_min_q50_q90": [
-    2.0,
-    10.0
-   ],
-   "day_t": -1.07,
-   "share_days_pos": 0.57
-  }
- },
- "by_book": {
-  "main_bn": {
-   "orders": 118,
-   "days": 21,
-   "maker_share_notional": 0.948,
-   "saving_bp_per_unit": -7.94,
-   "saving_maker_bp": 5.73,
-   "saving_residue_bp": -258.06,
-   "residue_p10_bp": -424.8,
    "fill_min_q50_q90": [
     2.0,
     8.0
    ],
-   "day_t": -0.97,
-   "share_days_pos": 0.71
-  },
-  "shadow:blend_nested@bn": {
-   "orders": 86,
-   "days": 21,
-   "maker_share_notional": 0.917,
-   "saving_bp_per_unit": -27.83,
-   "saving_maker_bp": 5.89,
-   "saving_residue_bp": -400.52,
-   "residue_p10_bp": -504.3,
+   "day_t": -1.06,
+   "share_days_pos": 0.56
+  }
+ },
+ "by_book": {
+  "main_bn": {
+   "orders": 154,
+   "days": 27,
+   "maker_share_notional": 0.941,
+   "saving_bp_per_unit": -6.99,
+   "saving_maker_bp": 5.63,
+   "saving_residue_bp": -209.02,
+   "residue_p10_bp": -345.4,
    "fill_min_q50_q90": [
     2.0,
-    7.0
+    7.7
    ],
-   "day_t": -0.93,
+   "day_t": -1.06,
+   "share_days_pos": 0.7
+  },
+  "shadow:blend_nested@bn": {
+   "orders": 108,
+   "days": 27,
+   "maker_share_notional": 0.926,
+   "saving_bp_per_unit": -22.58,
+   "saving_maker_bp": 5.62,
+   "saving_residue_bp": -378.04,
+   "residue_p10_bp": -477.8,
+   "fill_min_q50_q90": [
+    2.0,
+    6.8
+   ],
+   "day_t": -0.91,
    "share_days_pos": 0.81
   },
   "shadow:flow@bn": {
-   "orders": 188,
-   "days": 21,
-   "maker_share_notional": 0.938,
-   "saving_bp_per_unit": -1.22,
-   "saving_maker_bp": 5.74,
-   "saving_residue_bp": -107.28,
-   "residue_p10_bp": -192.2,
+   "orders": 239,
+   "days": 27,
+   "maker_share_notional": 0.926,
+   "saving_bp_per_unit": -0.77,
+   "saving_maker_bp": 5.9,
+   "saving_residue_bp": -84.72,
+   "residue_p10_bp": -174.5,
    "fill_min_q50_q90": [
     2.0,
     11.0
    ],
-   "day_t": 0.21,
-   "share_days_pos": 0.67
+   "day_t": 0.36,
+   "share_days_pos": 0.63
   }
  },
  "power_12_03_rule": {
   "60": {
-   "se": 18.06,
-   "false_adopt_gt2_if_0": 0.648,
-   "false_stop_le0_if_4": 0.217
+   "se": 15.34,
+   "false_adopt_gt2_if_0": 0.641,
+   "false_stop_le0_if_4": 0.193
   },
   "120": {
-   "se": 12.91,
-   "false_adopt_gt2_if_0": 0.612,
-   "false_stop_le0_if_4": 0.298
+   "se": 11.57,
+   "false_adopt_gt2_if_0": 0.61,
+   "false_stop_le0_if_4": 0.259
   },
   "250": {
-   "se": 8.67,
-   "false_adopt_gt2_if_0": 0.495,
-   "false_stop_le0_if_4": 0.273
+   "se": 8.15,
+   "false_adopt_gt2_if_0": 0.52,
+   "false_stop_le0_if_4": 0.29
   },
   "500": {
-   "se": 6.07,
-   "false_adopt_gt2_if_0": 0.394,
-   "false_stop_le0_if_4": 0.251
+   "se": 5.67,
+   "false_adopt_gt2_if_0": 0.395,
+   "false_stop_le0_if_4": 0.235
   }
  },
  "since": "2026-12-04T11:00",
  "f2s_class_counts": {
   "bn": {
-   "ge": 112,
-   "lt": 280,
+   "ge": 148,
+   "lt": 353,
    "no_slip": 0,
-   "per_day": 4.91,
-   "eta": "2027-01-24"
+   "per_day": 5.18,
+   "eta": "2027-01-21"
   }
  },
- "run": "2026-12-27T06:44:18+00:00",
+ "run": "2027-01-02T00:36:30+00:00",
  "build": false
 }
