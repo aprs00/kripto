@@ -21,8 +21,7 @@ Read research/findings.md (Index) before picking anything.
    LTN/LTNP/LTNB no filter, no surge priority, no coins beyond 40 except via LT40S (findings).
 
 ## Track 2: maker execution for the books that trade (a fee saved is certain money)
-5. [ ] **F2 BN maker = STOP (01-02 review: 501 orders, −7.4 bp/unit, residue −179 bp, day t −1.06).** Retire mk:main_bn in the 01-02 research session
-   (due.json mk_main_bn_retire: flatten, clear pending, drop maker_books.main_bn; tests + trader run). A no-chase form (skip unfilled) = new prereg, not a rescue.
+5. [x] **F2 BN maker = STOP**, mk:main_bn retired 01-02 (risk.maker_retired). A no-chase form (skip unfilled) = new prereg, not a rescue; not started (track 2 now = HL F2H only).
 6. [ ] **F2H HL**: early stop at 250 if <= 0 (due 2027-01-11), verdict at 500 (~02-17). F2s half-spread filter: BN 250 ~01-18, HL ~05-20 (research/is3/f2s_prereg.json).
 7. [ ] If BN maker stops: the next certain BN cost lever is none on turnover (BTO dropped); record it and look at the fspread pair's own fees (it pays 9 $/2.2 k in 6 weeks).
 
@@ -35,7 +34,7 @@ Read research/findings.md (Index) before picking anything.
 
 ## Running, judged by dated or counted clauses (no work until the clause is due)
 11. [ ] Split books: 12-31 read vs -8.3 % (due split_disaster_30d; SPDP decision rule in research/is3/spdp.json), then APPLY SPBR running-min bounds 01-02 (due).
-12. [ ] main_scale refit due 2027-01-01 (`scripts.main_scale --write`); LDR (HL main in the listing drought) is read in that session.
+12. [ ] blend_nested@bn refit (NPC2 combo) needs the bnall 01-02 bar: do it in the 01-03 retro after its bnall download (config due 01-03). main_scale refit due 2027-01-01 (`scripts.main_scale --write`); LDR (HL main in the listing drought) is read in that session.
 13. [ ] Delisting shorts: delist_ledger judged once at 20 traded events (CONFIRMED if mean AND median > +5 %, t > 2); 6-h book on its own fills (DQSC n 30).
 14. [ ] Event ledgers (E1H, V1E, L2_tail, FT5E): verdict only at their written n; E1 build trigger in research/is3/e1_decision.json.
 15. [x] SMBH obsolete (12-28 S2HC hand check: small:main_bn holds 8 names, BTC 0 (target $11 < half its $52 effective minimum), deployed .67); S2HC/SMEF closed: live = step x price replica.

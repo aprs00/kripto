@@ -229,3 +229,28 @@ def test_maker_book_tracker_known_answer():
     assert p.saving_bp.tolist() == pytest.approx([10.0 + 3.0, -50.0 + 0.0])   # buy 10 bp cheaper + fee 3; sell 50 bp lower, same fee
     s = summary(p)
     assert s["maker_share_notional"] == pytest.approx(199.8 / (199.8 + 9.95), rel=1e-3) and s["fill_min_q50_q90"][0] == 33.0
+
+
+def test_retired_maker_book_is_flattened_at_taker_and_leaves_the_run(env):
+    """F2 STOP 2027-01-02: risk.maker_retired closes mk:<main> once (orders cancelled, positions flattened at taker, final equity row)."""
+    store, cfg, risk, bn = env
+    cfg["tsmom@bn"]["status"], cfg["tsmom@bn"]["alloc"] = "incubation", 1.0
+    V.run(store, cfg, {**risk, "maker_books": {"main_bn": 1000.0}}, bn)
+    pend = store.q("select coin, size from pending where book='mk:main_bn'")
+    assert pend
+    coin, size = pend[0]
+    store.x("insert into positions values(?,?,?)", "mk:main_bn", coin, size)   # as if one order had filled
+    store.x("delete from pending where book='mk:main_bn' and coin=?", coin)
+    bn.klines_1m = lambda *a, **k: []
+    orig = bn.klines
+    bn.klines = lambda s, i, start_ms=None, limit=1500: [] if i == "1m" else orig(s, i, start_ms, limit)
+    V.run(store, cfg, {**risk, "maker_books": {}, "maker_retired": ["main_bn"]}, bn)
+    assert not store.positions("mk:main_bn")
+    assert not store.q("select 1 from pending where book='mk:main_bn'")
+    f = store.q("select coin, size, reason from fills where book='mk:main_bn'")
+    assert f == [(coin, pytest.approx(-size), "retired")]
+    assert store.q("select n_pos from equity where book='mk:main_bn' order by rowid desc limit 1")[0][0] == 0
+    n_eq = store.q("select count(*) from equity where book='mk:main_bn'")[0][0]
+    V.run(store, cfg, {**risk, "maker_books": {}, "maker_retired": ["main_bn"]}, bn)   # closed once: no new rows or fills
+    assert store.q("select count(*) from equity where book='mk:main_bn'")[0][0] == n_eq
+    assert len(store.q("select 1 from fills where book='mk:main_bn'")) == 1

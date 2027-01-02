@@ -678,6 +678,18 @@ def run_books(store: Store, entries: dict, risk: dict, marks: dict[str, float], 
     # F2 (backlog 2026-12-02): maker-execution shadow of a main book, same mix and scale, orders rest at the touch (venue_bn.post_maker).
     # risk.maker_books = {"main_bn": 1000.0} -> book mk:main_bn. No small twin (the measurement is the fee saving, not the min order).
     mk = {f"mk:{main}": float(risk["maker_books"][main])} if main and main in risk.get("maker_books", {}) else {}
+    # F2 STOP (2027-01-02): risk.maker_retired = ["main_bn"] closes mk:<main> once: resting orders cancelled, positions flattened at
+    # taker (reason "retired" never posts), a final equity row; the book then leaves the run (its history stays).
+    if main and main in risk.get("maker_retired", []) and f"mk:{main}" not in mk:
+        b = f"mk:{main}"
+        M.cancel(store, b, now_iso(), "retired")
+        if store.positions(b):
+            reb(b, pd.Series(dtype=float), "retired")
+            store.event("INFO", f"{b}: maker book retired, positions closed")
+        last = store.q("select n_pos from equity where book=? order by ts desc limit 1", b)
+        if last and last[0][0] != len(store.positions(b)):
+            eq, gross = book_equity(store, b, marks)
+            store.x("insert into equity values(?,?,?,?,?)", now_iso(), b, eq, gross, len(store.positions(b)))
     for b, size in mk.items():
         books[b], sizes[b] = None, size
     # BEST1 (2026-12-29, research/studies/best1.py): a book that trades ONE entry's targets and carries the ladder as an overlay sleeve in the same
