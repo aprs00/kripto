@@ -1,6 +1,6 @@
-HEALTH: OK — research 01-02 06:40: everything running; the failed Binance maker test book is closed; Hyperliquid blend refit unchanged
+HEALTH: OK — review 01-02 08:25: everything running, data fresh, ledger adds up; nothing to fix
 
-_Updated 2027-01-02 07:05 UTC (research session). Detail: journal/2027-01-02.md._
+_Updated 2027-01-02 08:30 UTC (daily review; body from the 07:05 research session). Detail: journal/2027-01-02.md._
 
 ## In plain words
 * **Nothing is broken.** The trade run at 06:44 succeeded, data is fresh, the ledger adds up.
